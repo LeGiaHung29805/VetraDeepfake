@@ -1,0 +1,6 @@
+* text=auto
+docs/design/** -text
+docs/prototypes/** -text
+contracts/ENG03* -text
+tests/fixtures/example/** -text
+training/** -text

@@ -1,0 +1,42 @@
+{
+  "schema": "eng03.train.4.4",
+  "model": "M1A",
+  "seed": 44,
+  "device": "cpu",
+  "manifest_sha256": "6881d4c694ec36a143eff0a640386930f1d0fda0f8f754e666ec30e0b75ec706",
+  "pipeline_id": "scratch-e34002a7b6c04b569c19ffd3976ca5f839b9dbbbb792a54e36512e871864f523",
+  "counts": {
+    "train": 4,
+    "validation": 4,
+    "calibration": 4,
+    "test": 4
+  },
+  "history": [
+    {
+      "phase": "initial",
+      "epoch": 1,
+      "loss": 0.7010093331336975,
+      "val_ap": 1.0
+    }
+  ],
+  "synthetic": true,
+  "batch": 2,
+  "accumulate": 4,
+  "epochs": 1,
+  "tune": 1,
+  "patience": 3,
+  "best": {
+    "phase": "initial",
+    "epoch": 1,
+    "loss": 0.7010093331336975,
+    "val_ap": 1.0
+  },
+  "checkpoint_sha256": "4b4980e87f1ee489279bb1f613c9969ea4f45375ab853502f33b52bb8ed2ff7e",
+  "temperature": 10.0,
+  "macro_f1": 0.3333333333333333,
+  "brier": 0.2500035976789622,
+  "roc_auc": 0.125,
+  "ap": 0.41666666666666663,
+  "eer_approx": 0.75,
+  "peak_mib": null
+}

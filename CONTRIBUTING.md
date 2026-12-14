@@ -1,0 +1,31 @@
+# Làm việc cùng nhóm
+
+1. Mở [danh sách mốc](specs/README.md), kiểm tra đầu ra bước trước và chọn task đầu tiên còn mở. Trong PR ghi đường dẫn và mã task, ví dụ `002-data-protocol/T001`.
+2. Tạo branch từ main, ví dụ `git switch -c 002-data-protocol`. Đọc [hiến chương](.specify/memory/constitution.md), spec, plan, tasks và tài liệu thiết kế được dẫn trong spec.
+3. Để chọn một mốc đã có, chạy hai dòng sau từ gốc repo bằng PowerShell 7. Script lưu con trỏ feature riêng trên máy để Codex tiếp tục đúng mốc.
+
+```powershell
+$env:SPECIFY_FEATURE_DIRECTORY = 'specs/002-data-protocol'
+./.specify/scripts/powershell/check-prerequisites.ps1 -RequireSpec -RequireTasks -Json
+```
+
+4. Mở Codex ở gốc repo. Với spec đã chọn, dùng `$speckit-analyze` để rà hoặc `$speckit-implement` kèm mã task. Với tính năng mới, dùng lần lượt `$speckit-specify`, `$speckit-plan`, `$speckit-tasks`, đọc kết quả từng bước trước khi tiếp tục. Phiên bản CLI đã dùng là 1.5.0. [Hướng dẫn GitHub Spec Kit](https://github.com/github/spec-kit)
+5. Kiểm tra bản bàn giao bằng các lệnh dưới đây và chạy các ca SC của task.
+
+```powershell
+python scripts/reference.py
+python -m compileall -q training
+cd frontend
+npm ci
+npm run build
+```
+
+6. Trong PR ghi kết quả quan sát. Với UI ghi thiết bị và fixture. Với ML ghi manifest hash, seed, pipeline_id, số nhóm và cờ synthetic. Đánh dấu task hoàn tất sau khi có bằng chứng.
+
+## Cấu hình và dữ liệu
+
+`.env` ở gốc repo dành cho máy cá nhân. Các biến `VITE_*` được đưa vào client bundle nên chỉ dùng giá trị công khai. Cập nhật `.env.example` khi bổ sung cấu hình. Dữ liệu riêng đặt trong `data/private/`, run thử trong `artifacts/`. Giữ các tệp đã ghi hash làm baseline v4.4. Phát triển adapter mới ngoài baseline. Nếu tiếp nhận bản bàn giao mới, review nội dung, manifest và các spec chịu ảnh hưởng cùng nhau.
+
+## Đưa lên GitHub
+
+Chủ repo chọn tổ chức, quyền truy cập và phạm vi chia sẻ tài liệu thiết kế. Với repository trống tên VetraDeepfake, sau khi kiểm tra commit trên main, dùng `git remote add origin <URL-repository>` rồi `git push -u origin main`. GitHub Actions kiểm tra bundle và build frontend trên Ubuntu.

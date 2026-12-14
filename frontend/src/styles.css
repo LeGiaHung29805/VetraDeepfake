@@ -1,0 +1,11 @@
+:root { font-family: "Source Sans 3", system-ui, sans-serif; color: #172f35; background: #f4f7f5; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { padding: 1.1rem max(5vw, calc((100vw - 58rem) / 2)); background: #113d42; color: white; font-weight: 700; }
+main { max-width: 58rem; margin: 8vh auto; padding: 0 5vw; }
+h1 { font-size: clamp(2.2rem, 6vw, 4.4rem); line-height: 1.05; letter-spacing: -.045em; }
+p { max-width: 65ch; line-height: 1.65; }
+label, dt { display: block; margin: 1.5rem 0 .5rem; font-weight: 650; }
+input { width: 100%; padding: 1.2rem; border: 1px dashed #588078; background: white; border-radius: .6rem; }
+dd { margin: 0; overflow-wrap: anywhere; }
+dl { background: #e5eeea; border-left: 4px solid #367465; padding: .2rem 1.5rem 1.5rem; }

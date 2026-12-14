@@ -1,0 +1,49 @@
+{
+  "schema": "eng03.train.4.4",
+  "model": "M0",
+  "seed": 44,
+  "device": "cpu",
+  "manifest_sha256": "6881d4c694ec36a143eff0a640386930f1d0fda0f8f754e666ec30e0b75ec706",
+  "pipeline_id": "scratch-e34002a7b6c04b569c19ffd3976ca5f839b9dbbbb792a54e36512e871864f523",
+  "counts": {
+    "train": 4,
+    "validation": 4,
+    "calibration": 4,
+    "test": 4
+  },
+  "history": [],
+  "synthetic": true,
+  "batch": 2,
+  "accumulate": 4,
+  "epochs": 1,
+  "tune": 1,
+  "patience": 3,
+  "parameters": {
+    "mean": [
+      0.9932517730102833,
+      6.175867270105761,
+      6.175867270105761,
+      12.316365439716582
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0,
+      0.0002741421732902722
+    ],
+    "weights": [
+      0.0,
+      0.0,
+      0.0,
+      0.5595124864487133
+    ],
+    "bias": 1.1773970346914164
+  },
+  "temperature": 0.8511380382023765,
+  "macro_f1": 0.3333333333333333,
+  "brier": 0.37223161954647466,
+  "roc_auc": 0.0,
+  "ap": 0.6388888888888888,
+  "eer_approx": 1.0,
+  "peak_mib": null
+}

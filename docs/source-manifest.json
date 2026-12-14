@@ -1,0 +1,212 @@
+[
+  {
+    "original": "DOI_CHIEU_ENG02_FIN19.md",
+    "path": "docs/design/DOI_CHIEU_ENG02_FIN19.md",
+    "sha256": "ebec0679f6b5c790df0572e68b59b80ed9faef44e936211fbca1e8f55b570a24"
+  },
+  {
+    "original": "ENG03_01_PRD_v4.4.docx",
+    "path": "docs/design/ENG03_01_PRD_v4.4.docx",
+    "sha256": "1b263b09c9c58cb32ffb544cb0877fcd1ec6bbdb8b929a4b1f5dfb897f214c05"
+  },
+  {
+    "original": "ENG03_02_PID_v4.4.docx",
+    "path": "docs/design/ENG03_02_PID_v4.4.docx",
+    "sha256": "e7831e4c17ef59871260aefc01ec9765bb925c206daa4a609ef5252ee6e4bd75"
+  },
+  {
+    "original": "ENG03_03_Core_Features_and_Protocol_v4.4.docx",
+    "path": "docs/design/ENG03_03_Core_Features_and_Protocol_v4.4.docx",
+    "sha256": "b0608d816541576b219b81506cc89793374df39c6c3986670f7d29217d2c7fcb"
+  },
+  {
+    "original": "ENG03_04_Architecture_Explorer_v4.4.html",
+    "path": "docs/prototypes/ENG03_04_Architecture_Explorer_v4.4.html",
+    "sha256": "03d3ece966c14df5fc6b24982ef6de1e89740f5a3b6e30b609c687903d163db8"
+  },
+  {
+    "original": "ENG03_04_Architecture_v4.4.html",
+    "path": "docs/prototypes/ENG03_04_Architecture_v4.4.html",
+    "sha256": "7a2deb0b309ffe7575d7506cfe79f1b7916556dbd3d97080a2571bc60c8409be"
+  },
+  {
+    "original": "ENG03_05_UI_Workflow_v4.4.html",
+    "path": "docs/prototypes/ENG03_05_UI_Workflow_v4.4.html",
+    "sha256": "fb7398db16cd0fa123a587e95fe937172f6e90e1174d6b5e8f01bffa8a88a06b"
+  },
+  {
+    "original": "ENG03_06_Data_and_ML_Experiment_v4.4.docx",
+    "path": "docs/design/ENG03_06_Data_and_ML_Experiment_v4.4.docx",
+    "sha256": "4de7b29fc71c15f4f78d791b52d00e3aa9ec77a4ce97b932e741d44a1c1d066c"
+  },
+  {
+    "original": "ENG03_07_XAI_and_Evidence_v4.4.docx",
+    "path": "docs/design/ENG03_07_XAI_and_Evidence_v4.4.docx",
+    "sha256": "03702b803c69883789ead0b6b9ed4283f246cb5954f9bd8321d35bbce71e336d"
+  },
+  {
+    "original": "ENG03_08_Agent_and_Orchestrator_v4.4.docx",
+    "path": "docs/design/ENG03_08_Agent_and_Orchestrator_v4.4.docx",
+    "sha256": "95ec3e3b796fbfbb430796e2c1ffdcf329cabd37fef78277c199c78e942e11de"
+  },
+  {
+    "original": "ENG03_09_MLOps_and_Monitoring_v4.4.docx",
+    "path": "docs/design/ENG03_09_MLOps_and_Monitoring_v4.4.docx",
+    "sha256": "91ae65a8819f231985b838afb0bd05c412e69611fb37bca9b51d5d68665147dd"
+  },
+  {
+    "original": "ENG03_10_AgentOps_and_Evaluation_v4.4.docx",
+    "path": "docs/design/ENG03_10_AgentOps_and_Evaluation_v4.4.docx",
+    "sha256": "e991d561c88ca10ce57485cb633671ab2d11d63cea8c53c936541b5e48dc8d86"
+  },
+  {
+    "original": "ENG03_11_Testing_and_Acceptance_v4.4.docx",
+    "path": "docs/design/ENG03_11_Testing_and_Acceptance_v4.4.docx",
+    "sha256": "d2c1d9a53f3804b760c77eb622ebc454ee4de878a7aa4ae3f012b6db7e20ba8e"
+  },
+  {
+    "original": "ENG03_12_Knowledge_Update_v4.4.docx",
+    "path": "docs/design/ENG03_12_Knowledge_Update_v4.4.docx",
+    "sha256": "9c03c091becb7cf3f39cf24fff36559548d8f57302bcc95a8d4276b40d3fd9ee"
+  },
+  {
+    "original": "ENG03_OpenAPI_v4.4.json",
+    "path": "contracts/ENG03_OpenAPI_v4.4.json",
+    "sha256": "5e7249128bf7701466b6168eeafb4e260d695bfab8c519a032c0e64ad10673a6"
+  },
+  {
+    "original": "ENG03_Workbench_v4.4.html",
+    "path": "docs/prototypes/ENG03_Workbench_v4.4.html",
+    "sha256": "224c007872b1eeb79025762ad95f7dfd549a937217adbc3fdfbe2951ad0ad05e"
+  },
+  {
+    "original": "example/clip.json",
+    "path": "tests/fixtures/example/clip.json",
+    "sha256": "97a38c8449cc35c7885728e62a1a3504a626233801638f7dc481b2971c31fa2a"
+  },
+  {
+    "original": "example/gradcam.png",
+    "path": "tests/fixtures/example/gradcam.png",
+    "sha256": "b699fd2dda55afaf4f7aedcb6db2fe197347f950140c1d5f05a2f6d98f2e46d1"
+  },
+  {
+    "original": "example/intensity.png",
+    "path": "tests/fixtures/example/intensity.png",
+    "sha256": "afada6175bae414d3a575d2416d294a0255c182d2635ee9e3ae523707c9825ec"
+  },
+  {
+    "original": "example/M0_train_report.json",
+    "path": "tests/fixtures/example/M0_train_report.json",
+    "sha256": "b39f2a9b80e5511f9266e6d615c821be4b6a13d30b3a2f3e3d85b2b4ffda090e"
+  },
+  {
+    "original": "example/M1A_train_report.json",
+    "path": "tests/fixtures/example/M1A_train_report.json",
+    "sha256": "67152cc3145124de775b79cd7b93c63ece2f91261a313e97a84947359e8dd1de"
+  },
+  {
+    "original": "example/M1B_train_report.json",
+    "path": "tests/fixtures/example/M1B_train_report.json",
+    "sha256": "5c1c8970d6b2497a9100192a8ce60e05c58551a106d1795f7f1a33470aab5a8c"
+  },
+  {
+    "original": "example/M2A_train_report.json",
+    "path": "tests/fixtures/example/M2A_train_report.json",
+    "sha256": "28c9da307f6eb82867cb694da5c88d7e71f028ba227052010a72c893ffbb051d"
+  },
+  {
+    "original": "example/paired_test.json",
+    "path": "tests/fixtures/example/paired_test.json",
+    "sha256": "6ce978f7290aa0570ce71d6083628164298584f97a6f18a2ef1e1fcea56c472a"
+  },
+  {
+    "original": "example/probe.mp4",
+    "path": "tests/fixtures/example/probe.mp4",
+    "sha256": "0c6148cc39b9612cff44e0c878132a4b051fcfcc8425ebca94ac7e706b7f397c"
+  },
+  {
+    "original": "README.md",
+    "path": "docs/design/README.md",
+    "sha256": "5f23665d4de6cdf74311f0136ff851a6c1ddb5f481f0ad611515af1e4c6a23ca"
+  },
+  {
+    "original": "training/Analyze.ps1",
+    "path": "training/Analyze.ps1",
+    "sha256": "0ecaa8be3399609240b2355a95ceaef0913c4b49ba800315c99b588d5a2c2c9e"
+  },
+  {
+    "original": "training/assets.py",
+    "path": "training/assets.py",
+    "sha256": "56784c5f3cb19bad12edad44f886ad20a2248efefaf730535d1c152dd4fa7de5"
+  },
+  {
+    "original": "training/demo/fusion_report.json",
+    "path": "training/demo/fusion_report.json",
+    "sha256": "d4276b88002fe5c198f5a069c48aabfce5a5550fd7bc8bf682c97c86ded3504d"
+  },
+  {
+    "original": "training/demo/scores_demo.csv",
+    "path": "training/demo/scores_demo.csv",
+    "sha256": "f05137992f893d2edfeb80c061d56d244a6cebb2ddb1470373650a46a18ba369"
+  },
+  {
+    "original": "training/ENG03_Kaggle_v4.4.ipynb",
+    "path": "training/ENG03_Kaggle_v4.4.ipynb",
+    "sha256": "fc029217a14d5eea1e2dedcd3463fc960e5d3719f5b4f4c28a5cadbe08fe8e07"
+  },
+  {
+    "original": "training/evaluate.py",
+    "path": "training/evaluate.py",
+    "sha256": "a341d2eb714fd99810ac4c212291aca66360ad1f45325a27eb2a23792aee8486"
+  },
+  {
+    "original": "training/fusion.py",
+    "path": "training/fusion.py",
+    "sha256": "36dcb0d23934de626ac389987eb539a8b00d28cded1a05e621e2d4f15215948e"
+  },
+  {
+    "original": "training/inventory.example.csv",
+    "path": "training/inventory.example.csv",
+    "sha256": "87fe5cb478cbbdc03d8c9894958c47c42f2594b9c9c681ec8bc3fff08b2845c0"
+  },
+  {
+    "original": "training/manifest.example.csv",
+    "path": "training/manifest.example.csv",
+    "sha256": "7fdacde561e1ca7065f0e2a67799bf03ece8d3ea1d81b6fc391b8dbdc17a86e1"
+  },
+  {
+    "original": "training/media.py",
+    "path": "training/media.py",
+    "sha256": "1556beadad282a08256efd2ed45cd5a255738f1a9b30ac87a2ed7b460c368e02"
+  },
+  {
+    "original": "training/pipeline.py",
+    "path": "training/pipeline.py",
+    "sha256": "6de4ff684e7a30ccdc79b652c2cd70ef998005bb58220ea3201ae8e91536e54d"
+  },
+  {
+    "original": "training/predict.py",
+    "path": "training/predict.py",
+    "sha256": "84de0d076d5bca3fe48a5a6ea85c84cb0946b740275ccf572bb97c37a4532432"
+  },
+  {
+    "original": "training/README.md",
+    "path": "training/README.md",
+    "sha256": "a93c7c92d0de50c117f015c5fd7aa82d23fafb9db661ecd89838b06489a2c9a6"
+  },
+  {
+    "original": "training/requirements.txt",
+    "path": "training/requirements.txt",
+    "sha256": "ab58ea02a54ef8b562b88a669d9195efb986881dd541cc7afaec33288abca18d"
+  },
+  {
+    "original": "training/split.py",
+    "path": "training/split.py",
+    "sha256": "36267efd5be48b53431467593b68360e1169a5cc433f719effadf6768d32ea8d"
+  },
+  {
+    "original": "training/train.py",
+    "path": "training/train.py",
+    "sha256": "5231016862f10a0bd0971cc19fe368e7a154872771dd150b2fee5bd2542fddab"
+  }
+]

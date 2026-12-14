@@ -1,0 +1,17 @@
+clip_id,path,group_id,split,y_v,y_a
+demo_0_v0a0,clips/demo_0_v0a0.mp4,source_0,train,0,0
+demo_0_v0a1,clips/demo_0_v0a1.mp4,source_0,train,0,1
+demo_0_v1a0,clips/demo_0_v1a0.mp4,source_0,train,1,0
+demo_0_v1a1,clips/demo_0_v1a1.mp4,source_0,train,1,1
+demo_1_v0a0,clips/demo_1_v0a0.mp4,source_1,validation,0,0
+demo_1_v0a1,clips/demo_1_v0a1.mp4,source_1,validation,0,1
+demo_1_v1a0,clips/demo_1_v1a0.mp4,source_1,validation,1,0
+demo_1_v1a1,clips/demo_1_v1a1.mp4,source_1,validation,1,1
+demo_2_v0a0,clips/demo_2_v0a0.mp4,source_2,calibration,0,0
+demo_2_v0a1,clips/demo_2_v0a1.mp4,source_2,calibration,0,1
+demo_2_v1a0,clips/demo_2_v1a0.mp4,source_2,calibration,1,0
+demo_2_v1a1,clips/demo_2_v1a1.mp4,source_2,calibration,1,1
+demo_3_v0a0,clips/demo_3_v0a0.mp4,source_3,test,0,0
+demo_3_v0a1,clips/demo_3_v0a1.mp4,source_3,test,0,1
+demo_3_v1a0,clips/demo_3_v1a0.mp4,source_3,test,1,0
+demo_3_v1a1,clips/demo_3_v1a1.mp4,source_3,test,1,1
