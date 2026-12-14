@@ -25,4 +25,13 @@ Khi mất telemetry đánh dấu partial và as_of; khi KB/LLM lỗi vẫn trả
 
 ## Đầu ra để chuyển bước
 
+### Module thực hiện
+
+- [backend/app/model_registry](../../backend/app/model_registry/README.md) — Quản lý gói mô hình.
+- [frontend/src/features/admin/models](../../frontend/src/features/admin/models/README.md) — Quản lý mô hình.
+- [backend/app/monitoring](../../backend/app/monitoring/README.md) — Trace và chỉ số vận hành.
+- [frontend/src/features/admin/monitoring](../../frontend/src/features/admin/monitoring/README.md) — Dashboard và tra trace.
+
+### Điều kiện bàn giao
+
 Biên bản nghiệm thu, báo cáo hồi quy và quy trình rollback. Người nghiệm thu chạy lần lượt các ca SC ở trên và ghi kết quả thực tế vào PR.

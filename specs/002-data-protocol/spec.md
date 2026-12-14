@@ -24,4 +24,10 @@ Nguồn có hai người nối bắc cầu phải cùng nhóm; nhãn chưa rõ p
 
 ## Đầu ra để chuyển bước
 
+### Module thực hiện
+
+- [ml/datasets](../../ml/datasets/README.md) — Lập inventory và chia nhóm.
+
+### Điều kiện bàn giao
+
 Manifest có hash, seed, số người/nguồn/nhãn theo split. Người nghiệm thu chạy lần lượt các ca SC ở trên và ghi kết quả thực tế vào PR.

@@ -24,4 +24,16 @@ Media sai hash phải chặn ghép; sự kiện MANUAL thiếu timestamp dùng d
 
 ## Đầu ra để chuyển bước
 
+### Module thực hiện
+
+- [frontend/src/features/scenarios](../../frontend/src/features/scenarios/README.md) — Thư viện tình huống mẫu.
+
+- [dl/explainability](../../dl/explainability/README.md) — Trích XAI theo đoạn.
+- [backend/app/evidence](../../backend/app/evidence/README.md) — Chuẩn hóa căn cứ.
+- [frontend/src/features/results](../../frontend/src/features/results/README.md) — Trang kết quả.
+- [frontend/src/features/evidence](../../frontend/src/features/evidence/README.md) — Timeline hình và tiếng.
+- [frontend/src/features/history](../../frontend/src/features/history/README.md) — Danh sách và tiếp tục hồ sơ.
+
+### Điều kiện bàn giao
+
 Trang kết quả có timeline, căn cứ có nguồn và đường xem khi thiếu kênh. Người nghiệm thu chạy lần lượt các ca SC ở trên và ghi kết quả thực tế vào PR.

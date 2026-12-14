@@ -25,4 +25,17 @@ Upload quá lớn trả 413, không hỗ trợ trả 415; worker khởi động 
 
 ## Đầu ra để chuyển bước
 
+### Module thực hiện
+
+- [backend/app/access](../../backend/app/access/README.md) — Phân quyền.
+- [backend/app/health](../../backend/app/health/README.md) — Health và readiness.
+- [backend/app/analysis](../../backend/app/analysis/README.md) — Tiếp nhận video.
+- [backend/app/jobs](../../backend/app/jobs/README.md) — Tiến trình và hủy job.
+- [backend/app/inference](../../backend/app/inference/README.md) — Worker suy luận.
+- [backend/app/history](../../backend/app/history/README.md) — Lịch sử hồ sơ.
+- [frontend/src/features/submission](../../frontend/src/features/submission/README.md) — Gửi video.
+- [frontend/src/features/job-status](../../frontend/src/features/job-status/README.md) — Theo dõi tác vụ.
+
+### Điều kiện bàn giao
+
 Dịch vụ /analyze, /jobs, /assessments, /health và /ready có contract test. Người nghiệm thu chạy lần lượt các ca SC ở trên và ghi kết quả thực tế vào PR.

@@ -25,4 +25,10 @@ Tệp JSON sai schema hoặc P1 ngoài miền phải xóa kết quả cũ và b�
 
 ## Đầu ra để chuyển bước
 
+### Module thực hiện
+
+- [frontend/src/features/report-import](../../frontend/src/features/report-import/README.md) — Đọc kết quả cục bộ.
+
+### Điều kiện bàn giao
+
 Trang React đọc tệp cục bộ, bundle demo và manifest nguồn. Người nghiệm thu chạy lần lượt các ca SC ở trên và ghi kết quả thực tế vào PR.

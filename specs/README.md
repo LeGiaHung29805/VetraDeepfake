@@ -1,5 +1,7 @@
 # Thứ tự triển khai
 
+[Pipeline chi tiết theo thư mục code](PIPELINE.md) nối từng chức năng ML, DL, backend và frontend với đầu vào, cách thực hiện, sản phẩm bàn giao và ca nghiệm thu.
+
 Đọc từ trên xuống. Mỗi dòng có đầu ra riêng; mở spec để đọc hành vi và trường hợp biên, plan để xem thứ tự thực hiện, tasks để theo dõi nghiệm thu. Mốc 001 là nền tảng đã dựng. Mốc 002–009 là công việc của nhóm; mã và dữ liệu từ ENG03 là đầu vào tham chiếu.
 
 | Bước | Đặc tả | Kế hoạch | Công việc | Sản phẩm bàn giao |

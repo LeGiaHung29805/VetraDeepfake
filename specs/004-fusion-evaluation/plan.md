@@ -6,7 +6,7 @@ Cache hai kênh, manifest và train report từ bước 003. Đối chiếu 06 D
 
 ## Trình tự triển khai
 
-### 1. Fit M3 tuyến tính và M4 có trọng số theo chất lượng bằng training/fusion.py --input trên scores.csv; lưu fusion_report.json.
+### 1. Fit M3 tuyến tính và M4 có trọng số theo chất lượng bằng training/pipeline.py fit trên cache extract; lưu fusion_report.json.
 
 Kiểm tra trước khi tiếp tục: Hash đầu vào, pipeline_id và hash manifest khớp cache; fit nhiệt độ bằng calibration.
 
@@ -20,7 +20,7 @@ Kiểm tra trước khi tiếp tục: Chỉ xuất khoảng 95% khi đủ điề
 
 ## Bảo vệ phép so sánh ghép cặp
 
-Trong thư mục training của bản dựng, chạy `python fusion.py --input runs/cache/scores.csv --out runs/fusion`, sau đó `python evaluate.py --cache runs/cache --report runs/fusion/fusion_report.json --out runs/paired_test.json`. Dùng thư mục run mới cho mỗi lần fit. Đối chiếu mẫu số paired với số clip đủ nhãn trong từng ô V/A. Ghi sai số riêng khi chỉ một kênh bị can thiệp.
+Trong thư mục training của bản dựng, chạy `python pipeline.py fit --cache runs/cache --out runs/fusion`, sau đó `python evaluate.py --cache runs/cache --report runs/fusion/fusion_report.json --out runs/paired_test.json`. Dùng thư mục run mới cho mỗi lần fit. Đối chiếu mẫu số paired với số clip đủ nhãn trong từng ô V/A. Ghi sai số riêng khi chỉ một kênh bị can thiệp.
 
 Đối chiếu DL04, DL06, DL08 trong [ma trận nghiệm thu ENG03](../../tests/README.md).
 

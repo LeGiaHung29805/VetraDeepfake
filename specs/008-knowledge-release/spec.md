@@ -24,4 +24,17 @@ Rollback về bản chứa thẻ đã thu hồi vẫn phải chặn thẻ; quét
 
 ## Đầu ra để chuyển bước
 
+### Module thực hiện
+
+- [backend/app/knowledge_sources](../../backend/app/knowledge_sources/README.md) — Nguồn và tác vụ quét.
+- [frontend/src/features/admin/sources](../../frontend/src/features/admin/sources/README.md) — Quản lý nguồn.
+- [backend/app/knowledge_review](../../backend/app/knowledge_review/README.md) — Biên tập và kiểm thử thẻ.
+- [frontend/src/features/admin/reviews](../../frontend/src/features/admin/reviews/README.md) — Duyệt đề xuất.
+- [backend/app/knowledge_releases](../../backend/app/knowledge_releases/README.md) — Phát hành và thu hồi.
+- [frontend/src/features/admin/releases](../../frontend/src/features/admin/releases/README.md) — Quản lý bản phát hành.
+- [backend/app/feedback_review](../../backend/app/feedback_review/README.md) — Rà phản hồi.
+- [frontend/src/features/admin/feedback](../../frontend/src/features/admin/feedback/README.md) — Rà phản hồi người dùng.
+
+### Điều kiện bàn giao
+
 Nguồn, đề xuất, báo cáo kiểm thử, manifest bản phát hành và danh sách thu hồi. Người nghiệm thu chạy lần lượt các ca SC ở trên và ghi kết quả thực tế vào PR.

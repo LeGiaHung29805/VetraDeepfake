@@ -8,6 +8,7 @@ __pycache__/
 artifacts/
 runs/
 models/
+!frontend/src/features/admin/models/
 training/data/
 data/private/
 *.pt

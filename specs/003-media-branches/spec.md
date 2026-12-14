@@ -25,4 +25,13 @@ Clip im tiếng, nhiều mặt hoặc không tìm được mặt phải có lý 
 
 ## Đầu ra để chuyển bước
 
+### Module thực hiện
+
+- [dl/preprocessing](../../dl/preprocessing/README.md) — Giải mã và tạo cache.
+- [ml/baselines](../../ml/baselines/README.md) — M0 kiểm tra thiên lệch nguồn.
+- [dl/vision](../../dl/vision/README.md) — M1 phân tích khuôn mặt.
+- [dl/audio](../../dl/audio/README.md) — M2 phân tích giọng.
+
+### Điều kiện bàn giao
+
 Cache, checkpoint, train report và coverage riêng cho từng kênh. Người nghiệm thu chạy lần lượt các ca SC ở trên và ghi kết quả thực tế vào PR.

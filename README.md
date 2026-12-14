@@ -28,15 +28,18 @@ Lệnh kiểm SHA-256 và dựng lại bố cục của ZIP. Trong Workbench ch�
 
 ## Bản đồ dự án
 
+**Bắt đầu chia việc tại [pipeline theo chức năng](specs/PIPELINE.md).** Mỗi hàng chỉ rõ thư mục viết code, đầu vào, phần xử lý và ca kiểm tra để bàn giao sang bước sau.
+
 | Vị trí | Nội dung |
 |---|---|
 | [frontend/](frontend/README.md) | Ứng dụng React, TypeScript và Vite |
+| [ml/](ml/README.md) | Dữ liệu, baseline metadata M0, hợp nhất điểm và đánh giá |
+| [dl/](dl/README.md) | Tiền xử lý audio/video, mạng hình M1, mạng âm M2, giải thích theo đoạn |
 | [backend/](backend/README.md) · [contracts/](contracts/) | Phạm vi dịch vụ và hợp đồng OpenAPI |
 | [training/](training/) · [data/](data/README.md) | Pipeline, notebook Kaggle và quy trình chuẩn bị dữ liệu |
 | [tests/fixtures/example/](tests/fixtures/example/) | Video dựng, căn cứ XAI và báo cáo mẫu |
 | [docs/](docs/README.md) | Tài liệu nguồn và đường dẫn đọc theo vai trò |
 | [specs/](specs/README.md) | Chín bước, mỗi bước có spec, plan và tasks |
-| [.specify/](.specify/) · [.agents/skills/](.agents/skills/) | Workflow, template và skill Codex của GitHub Spec Kit |
 | [scripts/](scripts/) · [.github/](.github/) | Kiểm tra nguồn, CI và mẫu pull request |
 
 Thành viên mới đọc [quy trình đóng góp](CONTRIBUTING.md) và [bước 002 về dữ liệu](specs/002-data-protocol/spec.md). Các số liệu huấn luyện mẫu dùng dữ liệu tổng hợp. Đánh giá chất lượng mô hình cần tập nghiên cứu độc lập.

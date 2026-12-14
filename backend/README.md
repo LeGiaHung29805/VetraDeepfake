@@ -1,5 +1,29 @@
 # Backend VetraDeepfake
 
+## Thư mục chức năng
+
+| Vị trí | Trách nhiệm | Mốc |
+|---|---|---|
+| [app/content_events](app/content_events/README.md) | Trích sự kiện nội dung | 007 |
+| [app/access](app/access/README.md) | Phân quyền | 005 |
+| [app/health](app/health/README.md) | Health và readiness | 005 |
+| [app/analysis](app/analysis/README.md) | Tiếp nhận video | 005 |
+| [app/jobs](app/jobs/README.md) | Tiến trình và hủy job | 005 |
+| [app/inference](app/inference/README.md) | Worker suy luận | 005 |
+| [app/history](app/history/README.md) | Lịch sử hồ sơ | 005 |
+| [app/evidence](app/evidence/README.md) | Chuẩn hóa căn cứ | 006 |
+| [app/verification](app/verification/README.md) | Điều phối phiên xác minh | 007 |
+| [app/decision_policy](app/decision_policy/README.md) | Ra quyết định và OneCall | 007 |
+| [app/feedback](app/feedback/README.md) | Tiếp nhận phản hồi | 007 |
+| [app/knowledge_sources](app/knowledge_sources/README.md) | Nguồn và tác vụ quét | 008 |
+| [app/knowledge_review](app/knowledge_review/README.md) | Biên tập và kiểm thử thẻ | 008 |
+| [app/knowledge_releases](app/knowledge_releases/README.md) | Phát hành và thu hồi | 008 |
+| [app/feedback_review](app/feedback_review/README.md) | Rà phản hồi | 008 |
+| [app/model_registry](app/model_registry/README.md) | Quản lý gói mô hình | 009 |
+| [app/monitoring](app/monitoring/README.md) | Trace và chỉ số vận hành | 009 |
+
+## Hướng dẫn phát triển
+
 Hợp đồng mục tiêu gồm 26 thao tác trên 24 đường dẫn. Khi triển khai [bước 005](../specs/005-analysis-api/plan.md), đặt mã dịch vụ và worker ở đây. Tách lớp HTTP, lưu trữ phiên/job và adapter inference để kiểm thử từng phần. Dùng PostgreSQL theo tài liệu 03 cho các cập nhật cần giao dịch.
 
 Thứ tự tích hợp là job phân tích → bằng chứng → xác minh → quản trị tri thức → vận hành. Mỗi thay đổi API cần đối chiếu request, response, mã lỗi, quyền và phiên bản trong [OpenAPI](../contracts/ENG03_OpenAPI_v4.4.json).

@@ -24,4 +24,18 @@ Hai tab gửi cùng expected_version chỉ được một ghi mới; gửi lại
 
 ## Đầu ra để chuyển bước
 
+### Module thực hiện
+
+- [frontend/src/features/preferences](../../frontend/src/features/preferences/README.md) — Tùy chọn hỗ trợ.
+
+- [backend/app/content_events](../../backend/app/content_events/README.md) — Trích sự kiện nội dung.
+
+- [backend/app/verification](../../backend/app/verification/README.md) — Điều phối phiên xác minh.
+- [backend/app/decision_policy](../../backend/app/decision_policy/README.md) — Ra quyết định và OneCall.
+- [frontend/src/features/verification](../../frontend/src/features/verification/README.md) — Hỏi và sửa dữ kiện.
+- [backend/app/feedback](../../backend/app/feedback/README.md) — Tiếp nhận phản hồi.
+- [frontend/src/features/feedback](../../frontend/src/features/feedback/README.md) — Gửi phản hồi.
+
+### Điều kiện bàn giao
+
 Session có version, revision, dấu vết dữ kiện và lượt diễn giải. Người nghiệm thu chạy lần lượt các ca SC ở trên và ghi kết quả thực tế vào PR.
