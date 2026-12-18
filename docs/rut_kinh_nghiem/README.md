@@ -1,0 +1,258 @@
+# Nhật ký kinh nghiệm VetraDeepfake
+
+## 18/12/2026 · M1A T010 · FFT, DCT, Haar trên Kaggle
+
+Ba job riêng tư v1, ba phần `vetra-cache-2fps-0/1/2` v1, Tesla T4, PyTorch 2.11.0+cu130, seed 44. [Bảng đo, chi phí và khoảng 95%](../../reports/m1-frequency-44.md) · [Từng epoch](../../reports/m1-frequency-44-epochs.csv) · [Lệnh kiểm](../../training/AP-RUNS.md).
+
+| Phiên COMPLETE | Tốt nhất / dừng | AP | Recall / FPR | TP / FP | s/epoch trung vị | Đỉnh MiB | Giờ GPU |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| vetra-ap-fft44 | 52 / 62 | 61,85% | 7,63% / 1,98% | 101 / 52 | 49,3 | 10.704,6 | 0,980 |
+| vetra-ap-dct44 | 49 / 59 | 62,75% | 9,44% / 1,95% | 125 / 51 | 63,4 | 591,4 | 1,156 |
+| vetra-ap-haar44 | 85 / 95 | 59,80% | 7,78% / 1,95% | 103 / 51 | 46,4 | 11.160,4 | 1,360 |
+
+- Luồng log bị ngắt trong khi Kaggle tiếp tục chạy. Kiểm `kernels status` và `kernels list --mine` trước khi gửi Haar để tránh trùng phiên. Nối lại `kernels logs -f` khi log cũ đứng ở epoch 29. Lấy kết quả v1 sau COMPLETE, dùng lịch trong `report.json` để kiểm lại toàn bộ quyết định.
+- DCT giữ cache validation trong RAM máy do đầu ra 64 kênh. So cả thời gian và độ trễ vì đỉnh VRAM riêng lẻ dễ gây hiểu nhầm. Đã đối chiếu ba phép biến đổi với NumPy, SciPy và công thức Haar. Năm checkpoint qua kiểm probe CPU, đủ 3.946 clip mỗi phiên. Tách bảng tổng hợp khỏi logit, trọng số và chỉ mục riêng.
+
+## 18/12/2026 · backend/006 · Đếm hồ sơ và kiểm quyền xuất
+
+- Nối trực tiếp hồ sơ với nhiều lần chốt và nhiều lỗi làm sai số lượt mở. Tính số lần chốt theo request_id trước khi cộng, dùng EXISTS cho timeout. Bài thử một ca có hai lần chốt và một ca có hai lỗi kiểm hai tình huống này độc lập.
+- Mã giả danh rút gọn có thể trùng. Chỉ dùng khi hiển thị và lọc. GET chi tiết và xuất phải có case_ref đầy đủ, tổ chức và vai trò do phiên xác định. Dùng trường cho phép trong truy vấn và schema trả về. Chạy [kiểm thử API](../../backend/tests/test_case_investigation.py) trước và sau khi rút quyền.
+- TypeScript báo TS2488 và TS2769 khi lặp FormData với cấu hình DOM của dự án. Đã chuyển sang forEach cho bộ lọc, get cho từng trường đăng nhập. Build và [Chromium HTTPS](../../frontend/tests/operator.mjs) qua. Tài khoản, mật khẩu và mã TOTP thử chỉ dùng ở schema tạm, không tạo tài khoản mặc định trên cụm phát triển.
+
+## 18/12/2026 · M1 seed 44 và training/003 FR-08
+
+[So sánh và đường học](../../reports/m1-comparison.md) ghi các job Kaggle riêng tư v1 trên ba cache 2 FPS v1. `vetra-m1a-screen02`, `vetra-m1-efficientnet-pilot01`, `vetra-m1-recipes01` và `vetra-m1a-srm44` COMPLETE theo lịch cũ. Kaggle từ chối phiên thứ ba khi đủ hai GPU, đã đợi phiên cũ hoàn tất rồi mới gửi lại. Kiểm trên Windows thấy hash head khác Linux do phép nhân và cộng làm tròn khác nhau. Đã tái tạo cả hai cách tính từ cùng seed, yêu cầu hash A và B trên cùng máy trùng tuyệt đối. M1B T003 đã chấm lại imagenet01 trên đúng 3.946 mã. Điểm từng clip và trọng số giữ ngoài Git.
+
+Giao thức `vetra.ap-stop.1` chạy mới E01 và E04, không dùng các lượt 1–5 epoch để chọn. [Lịch LR, loss, AP và giây từng epoch](../../reports/m1-ap-44.csv) cho thấy cần tách bộ đếm chững khỏi lưu checkpoint. `python -m unittest discover -s training -p "test_*.py" -v` qua 23 ca, gồm khôi phục CPU và từ chối trạng thái hỏng. `python training/review_ap.py artifacts/ap-runs/rgb44-v1/ap artifacts/ap-runs/srm44-v1/ap --out artifacts/ap-runs/verified-m1-44.json` tái tính kết quả và kiểm probe. E04 có thêm 18 TP, chênh lệch Recall chưa rõ qua bootstrap. Hai phiên dùng khoảng 2,01 giờ GPU cộng dồn. Chưa đủ seed để chọn cấu hình. Các nhánh đổi từ phiên khác, không stage hay commit.
+
+## 18/12/2026 · backend/005 · Mốc theo phiên bản và vòng đời tệp
+
+- Backend từng ghi 0–1 giây trong khi trình phát tự chọn 0–6 hoặc 6–12. Dùng chung [manifest phiên bản 2](../../backend/app/analysis/fixtures.json) theo hash. Giữ đầu vào hash gói mô hình của 001, không sửa bản cũ. Quan sát OTP đã có từ v1 vẫn cảnh báo, thiếu liên kết v2 thì không tua hay báo đoạn.
+- Lần chạy Chromium đầu dừng khi chọn tệp sau khi đổi ca. Danh sách có thể cập nhật trước chi tiết. Đóng trình phát cũ ngay khi chọn yêu cầu khác, kiểm lại quyền và ID đoạn sau khi băm, hủy URL blob khi đổi quyền hoặc rời trang. Đợi tiêu đề đúng mẫu trong bài thử. [Sáu mẫu đã qua HTTPS](../../frontend/tests/server.mjs).
+- Khi chạy hai tiến trình pytest cùng nâng cấp schema, PostgreSQL báo `tuple concurrently updated` trong m01. Các schema thử riêng vẫn dùng chung quyền trên public. Chạy một lệnh pytest cho cả backend và hợp đồng với VETRA_BROWSER_TEST=1. Bộ kiểm thử frontend độc lập dùng Vite và không tạo schema PostgreSQL.
+
+## 18/12/2026 · backend/002 T007 · Kiểm ngoại lệ OTP
+
+Ca 03 từng trả PAUSE nhưng vẫn cấp câu PRESS. GET hồ sơ trước start chưa có events. Chỉ kiểm action sẽ bỏ sót cả hai lỗi. Đã tách đọc tín hiệu từ đoạn mẫu khỏi mở phiên, kiểm AUTH trực tiếp trước khi cấp câu đầu và câu kế tiếp. Xác nhận trên PostgreSQL cả số dòng asked_questions và phản hồi Session, context. Khi quan sát đến muộn, giữ bộ đếm đã dùng và đóng câu chờ. Kiểm luôn trường hợp tự khai, phủ định, trích dẫn, chưa chắc và PAY kèm PRESS để tránh tắt câu hỏi quá rộng.
+
+[Chromium](../../frontend/tests/server.mjs) kiểm cảnh báo trước start, tải lại và mở sửa. Khi thử ba trường hợp không trực tiếp, giữ nguyên video và chỉ thay polarity của phản hồi xem trước trong trình duyệt. Gỡ thay thế trước khi chạy phiên thật trên bộ mẫu. [Kiểm thử backend](../../backend/tests/test_verification_history.py) dùng câu mẫu thay thế từ đầu để đối chiếu phân loại và cấp câu.
+
+## 18/12/2026 · Agent 001 · Kiểm nghĩa mã và nguồn trước khi chọn câu
+
+[Đối chiếu ENG03 với bản dựng](../../specs/agent/001-agent-orchestration/research.md) cho thấy FIRST ở bản cũ diễn đạt giao dịch lần đầu, còn K05 cần yêu cầu trả trước. Giữ cách đọc theo phiên bản, thử phản ví dụ “người nhận mới” và cặp R1/R2 riêng. Ca 10 hiện có lời dựng, không mặc định có phép đo SYNC. Cờ include_explanation của giao diện hiện dùng để lấy mẫu, không chứng minh quyền gửi nội dung cho bên ngoài.
+
+Đã đọc mã và kiểm cấu trúc tài liệu, chưa kiểm hành vi Agent. Khi nhánh chuyển giữa lúc soạn, đã kiểm lại HEAD và dùng đúng nhánh đã tạo, không tạo nhánh trùng. Với Spec Kit, truyền rõ thư mục mốc vì con trỏ cục bộ dùng chung có thể đổi.
+
+## 18/12/2026 · Backend/002 và đổi chủ giữa hai tab
+
+- Khi gửi lại một lệnh sau mở sửa, đọc thẳng phiên hiện tại có thể trả nhầm revision hoặc tính lại đóng góp. So MAC của ý định trước khi tra dữ kiện có thể đã bị rút. Dùng version_after, result_revision và khoảng hiệu lực để trả lại đúng phiên. Kiểm [A07, A18, CT06 và CT07](../../backend/tests/test_verification_history.py).
+- Rút dữ kiện cha khi đề xuất con đang chờ phải đóng cả đề xuất và câu mất điều kiện. Lưu mã lượt kết thúc để phân biệt với một đề xuất vẫn còn ở phiên bản trước. Không phát lại câu khi tải trang.
+- Trên Windows, đôi khi máy chủ HTTPS thử mất thời gian đóng kết nối Chromium dù không còn tác vụ. Dùng SelectorEventLoop riêng cho luồng thử và đóng context trình duyệt. Kiểm thử hai tab từng chờ nút Làm mới sau khi phiên đã hết. Thay bằng tín hiệu thay đổi đăng nhập qua BroadcastChannel, không truyền danh tính hoặc token. Tab nhận tín hiệu xóa dữ liệu cũ và kiểm lại cookie. [Kiểm thử](../../frontend/tests/server.mjs) yêu cầu tab thứ hai về đăng nhập rồi chuyển sang chủ mới tự động.
+- Kiểm tra nhánh trước khi bàn giao. Nhiều phiên chung thư mục có thể chuyển HEAD cùng commit và vẫn nhìn thấy mọi tệp chưa commit. Không gộp toàn bộ thay đổi của thư mục vào nhánh tính năng.
+
+## 18/12/2026 · Backend/001 và quyền trên HTTPS
+
+Khi gắn giao diện sau các router, FastAPI tạo lại schema làm mất requestBody của multipart dù kiểm thử app riêng đã qua. Cố định bản schema sau khi ghép sáu thao tác và kiểm lại /openapi.json từ HTTPS. Dùng browser.newContext để kiểm hai tab chung cookie, đóng context trước trình duyệt và giới hạn thời gian chờ tắt máy chủ thử trên Windows. [45 ca qua](../../reports/acceptance.md). Kiểm nhánh bằng repo tạm có tệp chưa commit, tên trùng tăng -02, tên sai bị chặn. Nhánh Git không cách ly thay đổi chưa commit khi hai phiên chung thư mục.
+
+## 18/12/2026 · Tổ chức M1 và M2 theo nhóm thử nghiệm
+
+Cách liệt kê mỗi mã thí nghiệm như một mô hình làm khó theo dõi quyết định chọn cấu hình. Đã chuyển sáu nhóm vào hai thư mục `experiments`, giữ tên run, mã task và bằng chứng. M1B tinh chỉnh ImageNet, M2B đóng băng AASIST-L. Khi sửa mục lục phải phân biệt mốc 003–004 theo từng mảng. Đã khôi phục hai dòng frontend bị trỏ sang training, đối chiếu với mục lục frontend. Chạy `check-prerequisites.ps1 -RequireSpec -RequireTasks -Json` cho 15 thư mục và khôi phục con trỏ. Dùng Python kiểm đường dẫn cũ, liên kết, bảng, mã task và số clip từ index. Chỉ thay đổi tài liệu.
+
+## 18/12/2026 · So đúng tập clip trước khi train lại Fusion
+
+Đã dùng Python đếm theo split, mode và nhãn từ `artifacts/vetra-result-1/index.json`. Trên validation, M2A có 4.134 clip có âm còn `scores.csv` chỉ gồm 3.946 B3, thiếu 188 B2. Trên test tạm hai mẫu số lần lượt là 1.335 và 1.238. [Kế hoạch M2](../../specs/training/m2-comparison.md) yêu cầu ghép đúng mã trước khi xếp hạng. Đã kiểm số âm validation cho M1, M2 và Fusion lần lượt 2.622, 2.720, 1.963. Đọc `pipeline.py` và `fusion.py` cho thấy lệnh fit cũ dùng điểm đóng băng và đọc cả test. [Kế hoạch 004](../../specs/training/004-fusion-evaluation/plan.md) tách bước đọc split và yêu cầu điểm ngoài fold cho nhánh tự học. Đã kiểm Spec Kit 13 thư mục với `check-prerequisites.ps1 -RequireSpec -RequireTasks -Json`, khôi phục con trỏ và kiểm liên kết, bảng, mã task bằng Python. Chưa train lại.
+
+## 18/12/2026 · M0 V1 và phép so M1 trên cùng kiến trúc
+
+Đã dùng Python đọc tham số JSON, đối chiếu ba chỉ mục 2 FPS với manifest split 44, tái tính năm chỉ số và nạp probe CPU. [Kết quả M0](../../reports/m0-metadata.md) khớp báo cáo. Hai cột kích thước đều hằng. M0 học OR nên không xếp cùng nhánh hình. Đã kiểm AP và số đếm validation M1A, M1C từ điểm từng clip, đối chiếu M1B qua báo cáo. Dùng riêng scores.csv cho cả M1 sẽ thiếu một clip B1 trên test tạm. [Kế hoạch M1](../../specs/training/m1-comparison.md) yêu cầu xuất điểm hình riêng, giữ nguyên đầu vào Fusion. Đã kiểm Spec Kit 13 thư mục, 476 liên kết cục bộ, bảng và mã task. Con trỏ Spec Kit được khôi phục sau kiểm tra.
+
+## 18/12/2026 · training/003 · M1A screen01 v1 · T003, T005–T007
+
+Nhánh `003-single-channel-training`, [báo cáo](../../reports/m1a-screen01.md). Tesla T4, cache 2 FPS v1 cả ba phần, LAV-DF Balanced v1, seed 44, SHA-256 manifest `9cb12fbb795b01166317d3cd3f001b5b28a1584aeb02dce2409e9f6d154b2581`. Nạp 258,7 giây, epoch 44,7–59,5 giây, đỉnh 10.706 MiB tính cả lô validation. AP trung bình logit E01 34,22%, E02 33,74%. Cùng Recall 2,04%. E01 tái lập 5 epoch đầu V1, chưa đủ để loại biến thể học chậm. Đã nạp lại CPU và xác minh `verified.json`.
+
+Trên máy này, OpenCV 5.1.0.95 thiếu CascadeClassifier. Dùng OpenCV 4.14.0.94 trong `artifacts/m1a-cv4` trước `artifacts/m1a-deps` trên PYTHONPATH và bổ sung cloudpickle cho joblib. Stream trực tiếp bị ngắt, `kaggle kernels logs legiahung2908/vetra-m1a-screen01/1 --follow` kết nối lại. Hàm face_samples trả bốn phần, đã sửa bộ kiểm tra lấy phần ảnh đầu và chạy lại thành công. Quy tắc Git `models/` trước đây ẩn cả đặc tả. Đã mở ngoại lệ cho Markdown trong specs/training/models, giữ nguyên quy tắc bỏ qua trọng số và cache.
+
+## 18/12/2026 · M1A · chuẩn bị thử đặc trưng và thuật toán
+
+Đã tính lại từ `artifacts/m1a-measured/m1a_scores.json` trên 3.946 clip validation của split 44, 2 FPS. V1 đạt AP 59,52%, Recall 7,02%, FPR 1,91%. Trong 2.622 clip không sửa hình, 52 báo nhầm còn đạt giới hạn 2%, 53 đã vượt. [Kế hoạch](../../specs/training/models/M1/experiments/M1A/plan.md) tách bước tìm cấu hình vì `train.py` đang tự chấm test. `cache_parts.py` lấy ảnh mặt mà bỏ mốc thời gian nên cần tạo chuỗi có mốc thời gian trước khi thử chuyển động. Đã kiểm `check-prerequisites.ps1 -RequireSpec -RequireTasks -Json`, mã thử nghiệm, liên kết và 17 task. Chỉ T001–T002 có dấu hoàn thành từ trước.
+
+## 18/12/2026 · M1A dùng riêng kênh hình
+
+Nhánh `003-single-channel-training`, training/003. Đã đối chiếu bằng Python 14.760 dòng manifest với `artifacts/vetra-result-1/index.json` và kiểm hash manifest, pipeline_id với báo cáo M1A V1. Không có group_id chung giữa các tập. Sau lọc B1/B3, số clip không sửa hình / sửa hình lần lượt là 4.944 / 2.453 ở train, 2.622 / 1.324 ở validation, 811 / 417 ở calibration và 818 / 421 ở test tạm. Clip chỉ sửa âm vẫn có y_v = 0. Chưa xác minh độc lập danh tính.
+
+## 18/12/2026 · tra kế hoạch theo mô hình
+
+Tách trang theo mô hình dễ khiến người đọc chạy trùng bước. [Mục lục training](../../specs/training/README.md) ghi rõ M1C và M2B cùng bước extract, M3 và M4 cùng bước fit. Mã công việc cục bộ cần đi kèm đường dẫn mô hình. Đã chạy `check-prerequisites.ps1 -RequireSpec -RequireTasks -Json` cho 4 mốc và 8 mô hình, kiểm liên kết, mã task, 4 hash checkpoint, probe và số đo cảnh báo Fusion. Đã khôi phục con trỏ Spec Kit cục bộ sau khi kiểm tra.
+
+## 18/12/2026 · validation y_v của các nhánh hình
+
+Nhánh `003-single-channel-training`, LAV-DF Balanced v1, [split 44](../../reports/data-split.md), 2 fps. Đã kiểm SHA-256 của `artifacts/vetra-result-1/scores.csv` theo index và khớp 3.946 mã clip, nhãn validation với `artifacts/m1a-measured/m1a_scores.json`. Xếp giảm dần theo điểm, gộp đồng điểm và tối đa hóa Recall với FPR ≤ 2%. M1A V1 đạt AP 59,52%, TP 93/1.324, FP 50/2.622. M1C Xception đóng băng dùng z_v đạt AP 31,58%, TP 18/1.324, FP 52/2.622. Báo cáo M1B cùng manifest và cỡ mẫu ghi AP 53,55%, TP 84, FP 52. M1B khác batch và lịch train, chưa thể tách ảnh hưởng của kiến trúc. Chưa thử optimizer khác trên M1A.
+
+## 18/12/2026 · training/003 T003–T004 · hai ngưỡng M1A V1
+
+LAV-DF Balanced v1, seed 44, 2 fps, [manifest phát triển](../../reports/data-split.md). Đã đối chiếu bằng Python mã clip và nhãn y_v của `artifacts/m1a-measured/m1a_scores.json` với B1/B3 trong `artifacts/vetra-result-1/index.json` trên validation và test tạm. Đếm theo điều kiện điểm ≥ ngưỡng. Ở 0,5 phát hiện 301/421 clip sửa hình (71,50%) và báo nhầm 194/818 clip không sửa hình (23,72%). Ở ngưỡng đã khóa trên validation trong `m1a_alerts.json`, hai số lần lượt là 29/421 và 10/818. Macro-F1 72,81% thuộc ngưỡng 0,5. Khi báo kết quả cần ghi rõ ngưỡng, kể cả khi dùng cùng checkpoint.
+
+## 18/12/2026 · đo M1A V1 và so M1B trên nhãn sửa hình
+
+Kaggle vetra-m1a-v1-alerts phiên bản 2 COMPLETE. Job cũ hết thời gian không gắn được trực tiếp. Dùng bộ trọng số riêng tư vetra-m1a-v1-weights và ba phần cache 2 fps. Đã xác minh SHA-256 checkpoint, khớp mã clip, split, nhóm nguồn và y_v. AP validation 59,52% và AP test tạm 64,09% tái lập đúng M1A V1. Dùng training/measure_m1a.py để đóng gói nếu cần tái lập. Điểm từng clip tại artifacts/m1a-measured/m1a_scores.json.
+
+Chọn ngưỡng tối đa Recall với FPR validation ≤ 2%, giữ nguyên khi chấm test tạm. M1A V1 ngưỡng 0,8042279638289901, FPR validation 50/2.622. M1B ngưỡng 0,6674219454747942, FPR validation 52/2.622.
+
+| Model | TP | FN | FP | TN | Recall | FPR | FDR |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| M1A V1 | 29 | 392 | 10 | 808 | 6,89% | 1,22% | 25,64% |
+| M1B | 16 | 405 | 10 | 808 | 3,80% | 1,22% | 38,46% |
+
+Giữ M1A V1 làm đối chứng. Cả hai bỏ sót đa số clip sửa hình. Không chỉnh ngưỡng theo test và không dùng điểm này thay cho Fusion.
+
+## 18/12/2026 · Nền backend 009 và quyền 004
+
+PostgreSQL 15.14 có sẵn nên dùng initdb riêng, SCRAM và cổng 55439, không thay dịch vụ máy. M03 lần đầu lỗi số cột FK do chỉ định cặp khóa con nhưng tham chiếu PK đơn. Đã chỉ rõ bộ (request_id, session_id) và (request_id, receipt_id), chạy lại tới m06, thử FK sai hồ sơ. Kiểm xác thực và CSRF bằng client HTTPS vì cookie Secure. Dùng httpx2 theo môi trường Starlette hiện tại. Đã sửa thiếu import pytest và chạy lại trọn bộ 36 ca. Khi phục hồi cần sổ xóa độc lập với bản sao. [Biên bản](../../reports/backend-009-004.md).
+
+## 18/12/2026 · training/003 T003–T004 · M1B imagenet01
+
+[Kaggle phiên bản 1](https://www.kaggle.com/code/legiahung2908/vetra-cached-m1b-imagenet01) COMPLETE. Đóng gói bằng `python training/package_cached_train.py M1B imagenet01`. Ba phần cache 2 fps v1, seed 44, batch 8 × 1, không cân lớp, 7.397 train, 3.946 validation, 1.228 calibration và 1.239 test tạm. Chạy 3.299 giây gồm nạp cache và train. EfficientNet-B0 học đầu phân loại 10 epoch rồi tinh chỉnh khối cuối 5 epoch. Tốt nhất ở epoch cuối. AP validation 53,55%, thấp hơn M1A V1 (59,52%) và cao hơn M1A V2 (39,99%). Khác cả batch và kiến trúc. Giữ M1A V1 làm mốc.
+
+Đích y_v. AP test 57,52%, ROC-AUC 77,93%, macro-F1 57,07% tại 0,5. Ngưỡng cảnh báo 0,667422 chọn trên validation có FPR 1,98%. Test tạm TP 16, FN 405, FP 10, TN 808. Recall 3,80%, FPR 1,22%, FDR 38,46%. Không so trực tiếp với Fusion dùng nhãn OR. Chưa phù hợp cảnh báo. Đối chiếu SHA-256 best.pt với train_report.json trong artifacts/vetra-m1b-imagenet01/M1B, predict.py chạy probe thành công trên CPU và từ chối bản sao có hash sai.
+
+## 18/12/2026 · so sánh Fusion V1/V2 sau khi Kaggle hết thời gian
+
+Đã đối chiếu log với artifacts/vetra-result-1/{V1,V2}/paired_test.json, cùng hash manifest và scores.csv. M3 được chọn ở cả hai vòng. Test tạm đủ đôi gồm 610 clip thật và 628 clip bị sửa, loại 51 clip thật và 47 clip bị sửa thiếu kênh.
+
+| Bản | Ngưỡng validation | TP | FN | FP | TN | Recall | FPR | FDR |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| V1 | 0,573872395 | 18 | 610 | 11 | 599 | 2,87% | 1,80% | 37,93% |
+| V2 | 0,502850926 | 9 | 619 | 16 | 594 | 1,43% | 2,62% | 64,00% |
+
+Tăng trọng số lớp thật lên 2 không cải thiện M3 ở lần này. FPR V2 trên validation là 1,94% nhưng vượt giới hạn 2% trên test tạm. Không chỉnh lại theo test. Giữ V1 làm đối chứng. Cả hai bỏ sót quá nhiều để cảnh báo thực tế. M2A V2 chưa xong không ảnh hưởng phép so này vì Fusion dùng M1C/M2B. Tách job CNN theo model để giảm thiệt hại khi hết phiên.
+
+## 18/12/2026 · kiểm tra nạp lại từ phiên Kaggle độc lập
+
+[Job kiểm tra v1](https://www.kaggle.com/code/legiahung2908/vetra-verify-cache-2fps) COMPLETE. Gắn ba kernel_sources, không gắn video gốc. Đọc 14.760 metadata trong 1,28 giây, 14.757 clip âm trong 219,44 giây và 13.810 clip hình trong 537,52 giây. Đã giải nén và xác minh toàn bộ 312 khối. Bằng chứng tại artifacts/cache-verified/verify/verified.json. Không chạy lại extract 2 fps cho cùng manifest. Đây là thời gian nạp, chưa đo tốc độ epoch mới.
+
+## 18/12/2026 · Backend 009 · Đối chiếu hợp đồng trước khi thiết kế lưu trữ
+
+Đọc nhầm danh sách tham số rỗng thành miễn xác thực sẽ mở sai health và ready. Đã kiểm trực tiếp security cấp gốc, từng thao tác và x-required-role trong OpenAPI v4.4. Cả 26 thao tác kế thừa bearerAuth. Session đóng schema và thiếu question_id. Dùng [đề xuất đọc context riêng](../../specs/backend/009-backend-foundation/contracts/http.md) và kiểm schema bằng Draft202012Validator. Khi kiểm trên Windows, dùng Get-ChildItem để chọn thư mục theo mẫu hoặc rg với đường dẫn gốc và bộ lọc -g. Không truyền wildcard thư mục trực tiếp cho rg.
+
+Lưu version phiên, revision quyết định và lần chốt riêng. Cần kiểm rút share_codes sau chốt và phát lại cùng mã để tránh cộng lại đóng góp. Quyền media không làm tệp đã hết hạn khả dụng. [Các ca DB và CT](../../specs/backend/009-backend-foundation/quickstart.md) mới là thiết kế kiểm thử.
+
+18/12/2026 · Frontend 001 · Dùng một bố cục cho cả trường hợp bỏ qua hội thoại. So sánh vị trí video khi bật tùy chọn, xem bản rút gọn, mở quyền riêng tư và sửa lại. Kiểm thử phát hiện câu hỏi còn trong hộp thoại ẩn sau khi tắt trợ lý. Chỉ dựng lịch sử câu trả lời ở bước xác nhận khi trợ lý bật.
+
+## 18/12/2026 · ba lần tạo cache đã hoàn tất
+
+| Script Kaggle · version 1 | Clip | Thời gian xử lý CPU | Kết quả |
+|---|---:|---:|---|
+| vetra-cache-2fps-0 | 4.920 | 4.927 giây | COMPLETE · 104 khối |
+| vetra-cache-2fps-1 | 4.920 | 6.322 giây | COMPLETE · 104 khối |
+| vetra-cache-2fps-2 | 4.920 | 6.286 giây | COMPLETE · 104 khối |
+
+Đã so từng clip_id, group_id, split và hai nhãn với manifest 44. Đủ 14.760 SHA-256 clip khác nhau, B3 13.807, B2 950, B1 3 khớp tổng của V1. Chỉ mục đã tải về artifacts/cache-verified. Không dùng kích thước hiển thị bởi kernels files để ước lượng dung lượng giải nén. Tổng dữ liệu mẫu thô hai kênh là 48.934.813.760 byte. Nạp một kênh mỗi lần. Giữ nguyên ba output riêng tư và dùng lại theo [hướng dẫn](../next_turn/cache-kaggle.md).
+
+18/12/2026 · Frontend 001 · Chọn Có từng đổi lưới khi Vee suy nghĩ và tự cuộn 667 px ở 1366 × 768 do focus vào khung xác nhận. Giữ lưới xuyên suốt, dùng preventScroll, giới hạn vùng dữ kiện. So sánh vị trí video trước và sau lựa chọn, đo tâm Vee và thử các nhánh sửa, bỏ qua, thu hồi.
+
+18/12/2026 · Frontend 001 · Khi lịch sử nhiều lượt, giới hạn chiều cao theo 100dvh và theo dõi thay đổi kích thước vùng chat để đưa câu mới vào tầm nhìn. Trên điện thoại dùng hàng lưới riêng cho bằng chứng để tránh đè lên chân trang. Kiểm tra lại khi phát từ mốc thời gian và trả lời đến lượt ba.
+
+Frontend 001 · Căn hai cột theo nhóm nội dung giúp tránh khoảng trống dưới video. Kiểm tra vị trí khung chat, quyền riêng tư và lý do theo câu hỏi ở cả hai bố cục. Đổi khóa vùng giải thích theo câu hỏi để không giữ mục đang mở từ lượt trước.
+
+Frontend 001 · Khi đổi ô nhập sang textarea, chuẩn hóa khoảng trắng trước khi diễn giải. Kiểm tra gửi Chưa và rõ trên hai dòng, xác nhận và xem câu kế tiếp.
+
+Frontend 001 · Kiểm cả mốc 881 px khi vừa chuyển sang hai cột. Câu hỏi có thể bị khuất khi xuống dòng dù trang không tràn ngang. So sánh khung câu hỏi với vùng hội thoại sau khi đổi kích thước.
+
+Frontend 001 · Đặt nút dừng ngoài luồng flex để tránh lệch tâm Vee. Thay kiểm thử slogan bằng kiểm tra phần đầu chat không còn chữ.
+
+**Frontend 001 · Vee tròn** · Quy tắc giảm chuyển động cũ xóa transform trên toàn trang, làm mất nửa mặt SVG vì phép lật tĩnh cũng bị loại. Đổi sang tắt animation và transition. Kiểm hai mắt có tọa độ khác nhau, kiểm vòng lặp và nút dừng độc lập với kết luận.
+
+**Vee · Khung chat** · Tên nhân vật và vai trò nằm chung tiêu đề nên tìm đúng toàn bộ chữ Vee có thể không khớp. Đã kiểm theo trạng thái .vee.ask và nhãn Trả lời Vee. Kiểm riêng ảnh 360 px và 1440 px để tránh cắt tai hoặc lẫn chữ từ bảng concept.
+
+## 17/12/2026 · cache Kaggle 2 fps cho lần train sau
+
+V1/V2 lưu features.npz trong /tmp nên kết thúc phiên sẽ mất mẫu CNN. Mỗi epoch M1A đầu mất khoảng 6 phút. Job đã xuất index.json và scores.csv nên khi fit lại Fusion chỉ cần hai file đó từ output V1/V2 đã hoàn tất. Không dùng mẫu CNN để thay thế điểm Xception/AASIST-L.
+
+Đã gửi riêng ba job CPU, mỗi job 4.920 clip. Chỉ giải mã, cắt mặt và lấy cửa sổ âm, không gọi model. Không thay đổi GPU V1/V2. Mỗi phần lưu dữ liệu không mất thông tin, tách hình và tiếng thành khối 96 clip. Cách đọc mới chỉ giải nén kênh cần dùng một lần vào thư mục tạm và đọc qua bản đồ bộ nhớ. Tránh tải từng file nén ở mọi epoch.
+
+Đã thử khôi phục chính xác mẫu hình, âm thanh và metadata trên bộ kiểm thử nhỏ. Từ chối khối hỏng, thiếu phần và sai FPS. Batch 8 tích lũy 1 giữ số mẫu mỗi bước bằng 2 × 4 trước đây nhưng thay đổi thống kê BatchNorm. Phải ghi thành cấu hình mới. Đo lại thời gian và AP trước khi kết luận tăng tốc. [Quy trình](../next_turn/cache-kaggle.md).
+
+## Frontend 002–006 · Giọng đọc và kiểm tra độc lập
+
+Tên nút Phản hồi đổi khi có bộ đếm làm kiểm thử theo vai trò thất bại. Đã đặt nhãn cố định cho điều hướng và hai danh sách nhận định, căn cứ. Kiểm cùng một mã hồ sơ sau khi đổi media sang chat, đóng yêu cầu, chốt lại và rút quyền cuối. Tách thời gian chờ điều hướng sau khi tải Vite lần đầu vượt 6 giây. Dạng sóng từ PCM dựng không dùng để kết luận khả năng giả giọng.
+
+## 17/12/2026 · Tài khoản và giám sát frontend/001
+
+Tại 360 px ô chọn dài bị flex co còn 0 px. Đã cố định 20 px và kiểm bằng thao tác chọn thực trong kịch bản xuyên suốt. Bộ lọc đang chọn bị mất tương phản khi hover, đã sửa thứ tự ưu tiên CSS và chạy lại axe-core. Thử URL hồ sơ sau đổi tài khoản, kiểm xóa chỉ tác động đến chủ hiện tại và không đặt lại kho tri thức chung. Không dùng độ trễ mô phỏng làm số liệu thí điểm.
+
+## 17/12/2026 · Kiểm trực tiếp máy chủ frontend
+
+Bản build và Vite kiểm thử qua nhưng cổng 5173 trả module FaceLab rỗng khi ghi tệp. Kiểm lại nội dung phản hồi, cập nhật mốc sửa tệp để Vite nạp lại rồi xác nhận trực tiếp các màn hình. axe-core báo nhãn khung hình không khớp đơn vị hiển thị, đã đổi cùng dùng giây và chạy lại. Kiểm màu khi hoạt họa đã ổn định hoặc tắt chuyển động.
+
+## 17/12/2026 · cache, Fusion V1 và M0
+
+Log artifacts/vetra-6h.log. Trích xong 14.760 clip sau khoảng 5 giờ 34 phút xử lý extract. B3 đủ đôi 13.807, B2 chỉ âm 950, B1 chỉ hình 3. Dùng lại scores.csv cho mọi phép fit Fusion với cùng hai bộ trích. Không thay FPS nếu chỉ đổi hàm mất mát.
+
+M3 được chọn theo validation, ngưỡng 0,573872395. Test tạm có 11/610 báo nhầm và chỉ 18/628 ca phát hiện. FPR 1,80% đạt giới hạn nhưng Recall 2,87% rất thấp, FDR 37,93%. Không dùng làm cảnh báo thực tế. M0 đạt AP 0,6614 và macro-F1 0,6250 trên toàn test tạm. Kiểm tra khả năng lệch nguồn qua metadata. Mẫu đánh giá M0 khác mẫu đủ đôi. Không so trực tiếp điểm hai tập. Đợi V2 để đánh giá thay đổi trọng số, giữ nguyên test.
+
+## 17/12/2026 · Frontend 001 · Workbench
+
+Từ “không” cuối câu hỏi chuyển tiền từng làm quét S03 loại nhầm ví dụ. Kiểm phủ định theo vị trí và chạy lại ca trùng. Bộ lọc Tài khoản còn giữ khi quay về danh sách, cần chọn Tất cả trước khi thử ca 10. Kiểm lại tám vùng và ca 10/14 bằng npm test. Với Grad-CAM, tái tạo ảnh đỉnh bằng cùng phép cắt và nội suy rồi so từng pixel với ảnh fixture. Lớp đích REAL phải được ghi rõ để tránh hiểu vùng sáng là vị trí giả mạo.
+
+## 17/12/2026 · Video và chat Mầm
+
+Dừng ngay sau khi tua có thể làm play() trả AbortError. Đã tách trường hợp này khỏi lỗi giải mã, thử dừng ngay rồi phát lại vượt 6,1 giây. Kiểm selector theo vai trò nút để không nhầm với câu trả lời đã gửi. Kiểm hoạt họa riêng với reducedMotion tắt và bật.
+
+## 17/12/2026 · Phân tách giao diện
+
+Kiểm riêng đường dẫn #admin trong Vite dev và bản build. Khi quay lại từ quản trị cần giữ phiên cũ và chỉ dùng bản mới khi mở hồ sơ mới. Đã chạy npm test ở ba kích thước và dò bundle sau npm run build. Không coi thử nghiệm điều hướng là kiểm thử phân quyền máy chủ.
+
+## 17/12/2026 · frontend/001 · UI cục bộ
+
+Playwright tìm Chromium 1259 trong khi máy có bản 1255. Dùng CHROMIUM_PATH chọn bản đã cài và chạy npm test trong frontend. Dùng video đổi một byte để kiểm SHA-256 trước khi phát. Kiểm currentTime sau khi chọn mốc thay vì chỉ xem nhãn thời gian. [Kết quả](../../reports/acceptance.md).
+
+## 17/12/2026 · Tách thư mục specs
+
+Số mốc nay lặp giữa các mảng. Dùng mã kèm tên mảng và chỉ định SPECIFY_FEATURE_DIRECTORY đầy đủ. Đã kiểm cả 11 đường dẫn, chọn lại frontend/001. Khi cập nhật liên kết, training/README.md bị đổi kiểu xuống dòng. Đã đối chiếu nội dung và khôi phục đúng checksum. Các ghi chú bên dưới giữ mã lịch sử. Mốc 002 cũ là training/001, 003 cũ thành training/002 và training/003, 010 thành frontend/001.
+
+## 17/12/2026 · 010 · Kiểm bộ bàn giao
+
+`python scripts/reference.py` dừng ở training/evaluate.py. So SHA-256 từng tệp trong docs/source-manifest.json với bản làm việc thấy evaluate.py, fusion.py, pipeline.py và train.py khác bản gốc. Bốn bản tại HEAD 165d326 đều khớp. Đây là các thay đổi đã có trước khi viết spec. Giữ nguyên mã và manifest. Khi kiểm giao diện dùng fixture có hash khớp, không suy kết quả nghiệm thu toàn bộ từ việc kiểm riêng fixture.
+
+## 17/12/2026 · 002 và 003/T001 trên Tesla T4
+
+Kaggle đã kiểm 14.760 clip khác byte, đúng hash manifest, đủ 5 tài sản đúng digest. Probe ra B3, chưa hiệu chuẩn, peak 370,4 MiB. Log đến 1.000/14.760 sau 2.433 giây kể từ đầu job. Nếu stream đứng im, kết nối lại để đọc log đã tích lũy trước khi kết luận job treo. Bằng chứng cục bộ trong artifacts/vetra-check.log. Không chạy lại extract chỉ vì stream cũ không cập nhật.
+
+## 17/12/2026 · khởi chạy Kaggle phiên bản 1
+
+Đã tạo [split 44](../../reports/data-split.md) và gửi job riêng tư V1/V2. CLI dùng thư viện trong artifacts/kaggle-deps, đã bổ sung six. GPU Tesla T4. Xem artifacts/vetra-live.log và artifacts/vetra-watch1.log trước khi thao tác. Journal trong output là rut_kinh_nghiem.md. Không chạy lại nếu đã có kết quả cùng manifest và cấu hình.
+
+V1 trích 2 fps, batch trích 8 để tận dụng GPU, CNN batch 2 tích lũy 4, tối đa 25 epoch, patience 5. Fit Fusion ngay sau extract vì chỉ phụ thuộc vào M1C/M2B. V2 dùng lại cache, split và M0. Thay đổi riêng từng thí nghiệm bằng trọng số lớp dương theo tỷ lệ âm/dương của train cho CNN và trọng số lớp thật 2 cho Fusion. M1B tùy chọn chưa đưa vào job. Không kết luận hiệu quả trước khi xem kết quả.
+
+## 17/12/2026 · kiểm FPR của Fusion
+
+Đọc fusion_alerts trong paired_test.json. coverage.V0A0.error_rate dùng ngưỡng đối chứng 0,5. Kiểm FPR bằng số đếm trước khi làm tròn. Một báo nhầm trên 50 clip thật đạt đúng 2%, một trên 49 vượt mức. Chưa có kết quả trên LAV-DF.
+
+## 17/12/2026 · chốt cách đo trước V1
+
+Theo [bảng mục tiêu](../next_turn/metrics.md), ghi tỷ lệ lớp dương sau lọc trước khi đọc AP. Ví dụ 33% mẫu sửa tiếng và AP 0,38 tương ứng tăng 5 điểm phần trăm so với tỷ lệ lớp dương. Ghi cả số clip đủ đôi trên tổng clip để phát hiện trường hợp điểm tăng do loại nhiều clip khó. Chưa có kết quả V1 thực đo.
+
+## 17/12/2026 · trước khi chạy LAV-DF
+
+Các điểm dưới đây rút từ [audit](../../data/LAV-DF-KAGGLE-AUDIT.md), [sổ tay](../../training/README.md) và [quy trình dữ liệu](../../data/DATASETS.md). Chưa có số đo train thực tế trong phiên này.
+
+| Bước | Rủi ro | Cách kiểm tra và xử lý |
+|---|---|---|
+| 002 | Balanced v1 thiếu mã người và video VoxCeleb2 gốc | Gom theo original, tìm ánh xạ người và nguồn. Báo phần chưa xác minh. Không tự tạo ID người để vượt kiểm tra. |
+| 002 | split.py chia lại toàn bộ inventory, train và fit tự chấm test | Giữ riêng test công bố. Dùng manifest phát triển có test tạm tách theo nhóm. Lưu hai hash riêng. |
+| 002 | Cân 50/50 toàn clip vẫn lệch từng kênh | Đếm bốn ô trước và sau lọc. Chỉ cân train theo đích. V1A0 có y_v=1, y_a=0 và OR=1. |
+| 003 hình | Theo metadata, 2 fps bỏ lỡ đoạn sửa ở 798/6.042 clip sửa hình | Thử 5 fps trên tập phát triển, đo lại sau giải mã và lọc mặt. Đổi FPS phải trích lại và fit lại Fusion. |
+| 003 tiếng | Cửa sổ ngẫu nhiên có thể chỉ chứa tiếng thật dù clip bị sửa | Đối chiếu fake_periods. Nếu học theo đoạn, thay cách chọn và gán nhãn cửa sổ rồi kiểm thử riêng. |
+| 003 bộ nhớ | Hết VRAM hoặc mất phiên Kaggle | Thử batch 1, accumulate 8. Ghi peak_mib và thời gian. Xác minh index và cấu hình trước khi dùng lại cache. train.py chưa khôi phục optimizer giữa epoch. |
+| 004 | Nhầm CNN tự học là đầu vào Fusion | Kiểm nguồn scores.csv. Baseline dùng M1C/M2B. Nếu thay bằng CNN cần dự đoán ngoài fold theo nhóm, đổi phiên bản và hiệu chuẩn lại. |
+| 004 | So sánh cùng clip bị hiểu thành đủ bốn biến thể mỗi nguồn | Audit chỉ có 13 nhóm đủ bốn nhãn. Báo riêng nhóm, clip và độ phủ. Không dùng fixture hay demo làm kết quả nghiên cứu. |
+| Mở rộng | SEA-Spoof và RADAR là audio rời | Kiểm thử bộ đọc, nhãn và suy luận âm thanh trước. Không gán y_v=0 cho kênh chưa biết. Giữ MOZAIC và RADAR ngoài mọi bước chọn model. |
+
+## Mẫu ghi sau mỗi lần chạy
+
+- Ngày, nhánh, task và run ID
+- Phiên bản dữ liệu, hash, cấu hình, thiết bị và lệnh tái hiện
+- Hiện tượng và bằng chứng từ log hoặc report
+- Nguyên nhân đã xác minh, phần còn nghi ngờ
+- Cách xử lý đã thử, số đo trước/sau và kiểm tra cần lặp
+- Việc tiếp theo trong [bàn giao](../next_turn/README.md)

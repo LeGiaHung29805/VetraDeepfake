@@ -1,6 +1,6 @@
 # Tiến trình và hủy job
 
-Mốc [005-analysis-api](../../../specs/005-analysis-api/spec.md) · phạm vi cần triển khai.
+Mốc [backend/001-analysis-api](../../../specs/backend/001-analysis-api/spec.md) · phạm vi cần triển khai.
 
 - **Đầu vào:** request_id, chủ hồ sơ và trạng thái job.
 - **Xử lý:** Đọc trạng thái hoặc ghi yêu cầu hủy. Phối hợp với worker qua lease và bỏ kết quả đến muộn.

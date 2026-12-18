@@ -1,6 +1,6 @@
 # Gửi phản hồi
 
-Mốc [007-verification-policy](../../../../specs/007-verification-policy/spec.md) · phạm vi cần triển khai.
+Mốc [backend/002-verification-policy](../../../../specs/backend/002-verification-policy/spec.md) · [gửi phản hồi trong hồ sơ máy chủ](../verification/Verification.tsx).
 
 - **Đầu vào:** Hồ sơ và lựa chọn của người dùng.
 - **Xử lý:** Cho xem lại dữ liệu sắp gửi, hiển thị trạng thái chờ, thành công hoặc lỗi.

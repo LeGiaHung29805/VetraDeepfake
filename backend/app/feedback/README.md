@@ -1,6 +1,6 @@
 # Tiếp nhận phản hồi
 
-Mốc [007-verification-policy](../../../specs/007-verification-policy/spec.md) · phạm vi cần triển khai.
+Mốc [backend/002-verification-policy](../../../specs/backend/002-verification-policy/spec.md) · [xử lý phản hồi](service.py) cho bản hướng dẫn cụ thể.
 
 - **Đầu vào:** Feedback có liên kết hồ sơ.
 - **Xử lý:** Kiểm quyền và mã phản hồi, lưu biên nhận để hàng đợi người duyệt đọc được.

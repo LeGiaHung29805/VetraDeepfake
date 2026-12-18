@@ -1,6 +1,6 @@
 # Đọc kết quả cục bộ
 
-Mốc [001-developer-workbench](../../../../specs/001-developer-workbench/spec.md) · đã có màn hình React.
+Mốc [workspace/001-developer-workbench](../../../../specs/workspace/001-developer-workbench/spec.md) · đã có màn hình React.
 
 - **Đầu vào:** Tệp eng03.clip.4.4.
 - **Xử lý:** Kiểm tra schema, thời lượng, mã pipeline và miền P1. Xóa trạng thái cũ trước mỗi lần đọc.

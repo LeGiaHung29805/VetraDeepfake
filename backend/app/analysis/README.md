@@ -1,6 +1,6 @@
 # Tiếp nhận video
 
-Mốc [005-analysis-api](../../../specs/005-analysis-api/spec.md) · phạm vi cần triển khai.
+Mốc [backend/001-analysis-api](../../../specs/backend/001-analysis-api/spec.md) · [đã kiểm bằng video mẫu](../../../reports/acceptance.md). Xem [HTTP](routes.py), [kiểm media](service.py), [giao dịch](store.py) và [worker](../jobs/runner.py).
 
 - **Đầu vào:** Media multipart và thông tin người gửi.
 - **Xử lý:** Kiểm container thực, tối đa 30 MiB, 30 giây, 4096 × 2304 pixel tính theo tích. Ghi job, chủ sở hữu và gói xử lý.

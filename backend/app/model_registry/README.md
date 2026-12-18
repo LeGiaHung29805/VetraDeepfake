@@ -1,6 +1,6 @@
 # Quản lý gói mô hình
 
-Mốc [009-operations-acceptance](../../../specs/009-operations-acceptance/spec.md) · phạm vi cần triển khai.
+Mốc [operations/001-operations-acceptance](../../../specs/operations/001-operations-acceptance/spec.md) · phạm vi cần triển khai.
 
 - **Đầu vào:** Model bundle, calibration, kết quả nghiệm thu và quyền operator.
 - **Xử lý:** Đối chiếu digest và compatibility, chuyển gói cho lần phân tích mới, lưu dấu vết đổi bản.

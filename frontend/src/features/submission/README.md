@@ -1,6 +1,6 @@
 # Gửi video
 
-Mốc [005-analysis-api](../../../../specs/005-analysis-api/spec.md) · phạm vi cần triển khai.
+Mốc [backend/001-analysis-api](../../../../specs/backend/001-analysis-api/spec.md) · phạm vi cần triển khai.
 
 - **Đầu vào:** Tệp video do người dùng chọn.
 - **Xử lý:** Hiện giới hạn trước khi gửi, gửi multipart, gắn request_id khi server chấp nhận và giải thích lỗi 413/415.

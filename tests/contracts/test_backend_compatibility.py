@@ -1,0 +1,77 @@
+"""Baseline checks only. New endpoints are mounted separately from ENG03 v4.4."""
+
+import json
+from collections import Counter
+from pathlib import Path
+
+from jsonschema import Draft202012Validator
+
+from backend.app.main import create_app
+from backend.app.storage.db import engine
+
+ROOT = Path(__file__).resolve().parents[2]
+SPEC = json.loads(
+    (ROOT / "contracts/ENG03_OpenAPI_v4.4.json").read_text(encoding="utf-8")
+)
+
+
+def test_v44_contract_inventory():
+    operations = [
+        (method, op) for path in SPEC["paths"].values() for method, op in path.items()
+    ]
+    assert len(operations) == 26 and len(SPEC["paths"]) == 24
+    assert Counter(op["x-required-role"] for m, op in operations) == {
+        "user": 11,
+        "editor": 4,
+        "reviewer": 4,
+        "publisher": 4,
+        "operator": 3,
+    }
+    for method, op in operations:
+        assert op.get("security", SPEC["security"]) == [{"bearerAuth": []}]
+        if method in {"post", "delete"}:
+            assert any(
+                p["name"] == "Idempotency-Key" and p["required"]
+                for p in op["parameters"]
+            )
+        assert {"401", "403", "409", "422", "503"} <= op["responses"].keys()
+    for schema in SPEC["components"]["schemas"].values():
+        Draft202012Validator.check_schema(schema)
+
+
+def test_ct01_ct02_ct08():
+    legacy = SPEC["components"]["schemas"]
+    assert "question_id" not in legacy["Session"]["properties"]
+    assert legacy["Session"]["additionalProperties"] is False
+    assert "partial" in legacy["Monitoring"]["required"]
+    proposed = json.loads(
+        next(ROOT.glob("specs/backend/009-*/contracts/context.schema.json")).read_text(
+            encoding="utf8"
+        )
+    )
+    Draft202012Validator.check_schema(proposed)
+    paths = create_app(engine("app", True), test=True).openapi()["paths"]
+    legacy_paths = set(paths).intersection(SPEC["paths"])
+    assert len(legacy_paths) == 10
+    assert sum(len(paths[p]) for p in legacy_paths) == 11
+    for p in legacy_paths:
+        assert paths[p].keys() == SPEC["paths"][p].keys()
+        for method, op in paths[p].items():
+            assert op["responses"] == SPEC["paths"][p][method]["responses"]
+            assert op.get("requestBody") == SPEC["paths"][p][method].get("requestBody")
+            assert op["security"] == [{"bearerAuth": []}]
+    extras = set(paths) - legacy_paths
+    investigation = {
+        "/api/v1/admin/" + path
+        for path in ("users", "cases", "cases/{id}", "cases/{id}/summary")
+    }
+    for path in investigation:
+        assert set(paths[path]) == {"get"}
+        assert paths[path]["get"]["security"] == [{"staffSession": []}]
+    extras -= investigation
+    assert len(extras) == 14
+    assert {
+        p.rsplit("/", 1)[1]
+        for p in extras
+        if "/auth/" not in p and "/consents" not in p
+    } == {"context", "stop", "reopen", "revisions", "evidence"}

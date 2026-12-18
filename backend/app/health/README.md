@@ -1,6 +1,6 @@
 # Health và readiness
 
-Mốc [005-analysis-api](../../../specs/005-analysis-api/spec.md) · phạm vi cần triển khai.
+Mốc [backend/001-analysis-api](../../../specs/backend/001-analysis-api/spec.md) · phạm vi cần triển khai.
 
 - **Đầu vào:** Trạng thái tiến trình, DB và gói inference.
 - **Xử lý:** Tách kiểm tra tiến trình sống khỏi kiểm tra phụ thuộc sẵn sàng nhận job.

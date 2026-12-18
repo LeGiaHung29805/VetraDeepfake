@@ -1,17 +1,64 @@
-# Thứ tự triển khai
+# Danh mục đặc tả
 
-[Pipeline chi tiết theo thư mục code](PIPELINE.md) nối từng chức năng ML, DL, backend và frontend với đầu vào, cách thực hiện, sản phẩm bàn giao và ca nghiệm thu.
+Mỗi mảng đánh số riêng từ 001. Ghi đủ mảng và mã khi dẫn task, ví dụ `frontend/001 T001`. Xem [pipeline](PIPELINE.md) và [runbook nghiên cứu](research-runbook.md).
 
-Đọc từ trên xuống. Mỗi dòng có đầu ra riêng; mở spec để đọc hành vi và trường hợp biên, plan để xem thứ tự thực hiện, tasks để theo dõi nghiệm thu. Mốc 001 là nền tảng đã dựng. Mốc 002–009 là công việc của nhóm; mã và dữ liệu từ ENG03 là đầu vào tham chiếu.
+Sau workspace/001 có thể làm song song frontend/001 bằng mẫu và training/001–004. Backend bắt đầu ở [nền 009](backend/009-backend-foundation/plan.md), làm danh tính 004 trước tiếp nhận 001. Xem [thứ tự tích hợp](backend/README.md) cho bằng chứng, xác minh, quản trị và vận hành.
 
-| Bước | Đặc tả | Kế hoạch | Công việc | Sản phẩm bàn giao |
+## [Agent](agent/README.md)
+
+| Mốc | Đặc tả | Kế hoạch | Công việc | Đầu ra |
 |---|---|---|---|---|
-| 001 | [Khởi động workspace và đọc hồ sơ mẫu](001-developer-workbench/spec.md) | [Plan](001-developer-workbench/plan.md) | [Tasks](001-developer-workbench/tasks.md) | Trang React đọc tệp cục bộ, bundle demo và manifest nguồn. |
-| 002 | [Lập inventory và khóa tập dữ liệu](002-data-protocol/spec.md) | [Plan](002-data-protocol/plan.md) | [Tasks](002-data-protocol/tasks.md) | Manifest có hash, seed, số người/nguồn/nhãn theo split. |
-| 003 | [Trích xuất tín hiệu và huấn luyện mô hình đơn kênh](003-media-branches/spec.md) | [Plan](003-media-branches/plan.md) | [Tasks](003-media-branches/tasks.md) | Cache, checkpoint, train report và coverage riêng cho từng kênh. |
-| 004 | [Hiệu chuẩn Fusion và kiểm định theo nhóm](004-fusion-evaluation/spec.md) | [Plan](004-fusion-evaluation/plan.md) | [Tasks](004-fusion-evaluation/tasks.md) | Báo cáo sáu phương án, độ phủ theo nhóm và phiên bản hiệu chuẩn. |
-| 005 | [Nhận video và quản lý vòng đời tác vụ](005-analysis-api/spec.md) | [Plan](005-analysis-api/plan.md) | [Tasks](005-analysis-api/tasks.md) | Dịch vụ /analyze, /jobs, /assessments, /health và /ready có contract test. |
-| 006 | [Hiển thị căn cứ theo đoạn và kết quả kỹ thuật](006-evidence-ui/spec.md) | [Plan](006-evidence-ui/plan.md) | [Tasks](006-evidence-ui/tasks.md) | Trang kết quả có timeline, căn cứ có nguồn và đường xem khi thiếu kênh. |
-| 007 | [Xác nhận dữ kiện và chốt hướng dẫn](007-verification-policy/spec.md) | [Plan](007-verification-policy/plan.md) | [Tasks](007-verification-policy/tasks.md) | Session có version, revision, dấu vết dữ kiện và lượt diễn giải. |
-| 008 | [Duyệt nguồn, xuất bản và thu hồi tri thức](008-knowledge-release/spec.md) | [Plan](008-knowledge-release/plan.md) | [Tasks](008-knowledge-release/tasks.md) | Nguồn, đề xuất, báo cáo kiểm thử, manifest bản phát hành và danh sách thu hồi. |
-| 009 | [Diễn tập vận hành và nghiệm thu thí điểm](009-operations-acceptance/spec.md) | [Plan](009-operations-acceptance/plan.md) | [Tasks](009-operations-acceptance/tasks.md) | Biên bản nghiệm thu, báo cáo hồi quy và quy trình rollback. |
+| 001 | [Vee hỗ trợ xác minh video](agent/001-agent-orchestration/spec.md) | [Plan](agent/001-agent-orchestration/plan.md) | [Tasks](agent/001-agent-orchestration/tasks.md) | Bản chờ duyệt, [16 ca nghiệm thu dự kiến](agent/001-agent-orchestration/quickstart.md) |
+
+## [Frontend](frontend/README.md)
+
+| Mốc | Đặc tả | Kế hoạch | Công việc | Đầu ra |
+|---|---|---|---|---|
+| 001 | [Trải nghiệm Vệt và thiết kế giao diện](frontend/001-frontend-experience/spec.md) | [Plan](frontend/001-frontend-experience/plan.md) | [Tasks](frontend/001-frontend-experience/tasks.md) | Thiết kế, hợp đồng giao diện và 27 task |
+| 002 | [Kết quả kỹ thuật, timeline và căn cứ](frontend/002-evidence-ui/spec.md) | [Plan](frontend/002-evidence-ui/plan.md) | [Tasks](frontend/002-evidence-ui/tasks.md) | Trình phát, nguồn và giới hạn tín hiệu |
+| 003 | [Âm thanh và lời thoại](frontend/003-audio-speech/spec.md) | [Plan](frontend/003-audio-speech/plan.md) | [Tasks](frontend/003-audio-speech/tasks.md) | Bản mẫu cục bộ |
+| 004 | [Điều tra hồ sơ](frontend/004-case-investigation/spec.md) | [Plan](frontend/004-case-investigation/plan.md) | [Tasks](frontend/004-case-investigation/tasks.md) | Đã kiểm vận hành qua HTTPS trên mẫu |
+| 005 | [Quyền riêng tư theo hồ sơ](frontend/005-privacy-consent/spec.md) | [Plan](frontend/005-privacy-consent/plan.md) | [Tasks](frontend/005-privacy-consent/tasks.md) | Bản mẫu cục bộ |
+| 006 | [Chuyên viên kiểm tra kết quả](frontend/006-human-review/spec.md) | [Plan](frontend/006-human-review/plan.md) | [Tasks](frontend/006-human-review/tasks.md) | Bản mẫu cục bộ |
+
+## [Huấn luyện ML và DL](training/README.md)
+
+[Tra đặc tả và công việc theo mô hình](training/README.md) · Mở nhanh kế hoạch từng nhánh
+
+- **Metadata** · [M0](training/models/M0/plan.md) · [Kết quả V1](../reports/m0-metadata.md)
+- **Hình** · [M1 · Phát hiện khuôn mặt giả](training/models/M1/spec.md) · [Kế hoạch thử nghiệm](training/models/M1/plan.md) · [Công việc](training/models/M1/tasks.md)
+- **Tiếng** · [M2 · Phát hiện giọng nói giả](training/models/M2/spec.md) · [Kế hoạch thử nghiệm](training/models/M2/plan.md) · [Công việc](training/models/M2/tasks.md)
+- **Fusion** · [Chọn M1 và M2](training/model-selection.md) · [Train lại Fusion](training/004-fusion-evaluation/plan.md) · [M3](training/models/M3/plan.md) · [M4](training/models/M4/plan.md)
+
+| Mốc | Đặc tả | Kế hoạch | Công việc | Đầu ra |
+|---|---|---|---|---|
+| 001 | [Kiểm kê dữ liệu và khóa split](training/001-data-protocol/spec.md) | [Plan](training/001-data-protocol/plan.md) | [Tasks](training/001-data-protocol/tasks.md) | Manifest, hash và báo cáo split |
+| 002 | [Trích xuất hình và tiếng · M1C, M2B](training/002-media-branches/spec.md) | [Plan](training/002-media-branches/plan.md) | [Tasks](training/002-media-branches/tasks.md) | Cache, điểm đóng băng và độ phủ |
+| 003 | [Train đơn kênh và chọn M1, M2](training/003-single-channel-training/spec.md) | [Plan](training/003-single-channel-training/plan.md) | [Tasks](training/003-single-channel-training/tasks.md) | M0 riêng, hai bảng so sánh và cặp đã khóa |
+| 004 | [Train lại M3 và M4, hiệu chuẩn và kiểm định](training/004-fusion-evaluation/spec.md) | [Plan](training/004-fusion-evaluation/plan.md) | [Tasks](training/004-fusion-evaluation/tasks.md) | Điểm ngoài fold, báo cáo so sánh và gói Fusion đã khóa |
+
+## [Backend](backend/README.md)
+
+| Mốc | Đặc tả | Kế hoạch | Công việc | Đầu ra |
+|---|---|---|---|---|
+| 001 | [Tiếp nhận video và quản lý tác vụ](backend/001-analysis-api/spec.md) | [Plan](backend/001-analysis-api/plan.md) | [Tasks](backend/001-analysis-api/tasks.md) | Dịch vụ phân tích và lịch sử |
+| 002 | [Xác minh dữ kiện và chốt hướng dẫn](backend/002-verification-policy/spec.md) | [Plan](backend/002-verification-policy/plan.md) | [Tasks](backend/002-verification-policy/tasks.md) | Phiên và lịch sử quyết định |
+| 003 | [Duyệt, phát hành và thu hồi tri thức](backend/003-knowledge-release/spec.md) | [Plan](backend/003-knowledge-release/plan.md) | [Tasks](backend/003-knowledge-release/tasks.md) | Bản tri thức và danh sách thu hồi |
+| 004 | [Tài khoản và quyền theo mục đích](backend/004-identity-consent/spec.md) | [Plan](backend/004-identity-consent/plan.md) | [Tasks](backend/004-identity-consent/tasks.md) | Hợp đồng đề xuất |
+| 005 | [Bằng chứng hình, tiếng và lời thoại](backend/005-media-evidence/spec.md) | [Plan](backend/005-media-evidence/plan.md) | [Tasks](backend/005-media-evidence/tasks.md) | Hợp đồng đề xuất |
+| 006 | [Danh sách người dùng và điều tra ca](backend/006-case-investigation/spec.md) | [Plan](backend/006-case-investigation/plan.md) | [Tasks](backend/006-case-investigation/tasks.md) | Đã kiểm T001–T003 trên mẫu |
+| 007 | [Tiếp nhận và phản hồi chuyên viên](backend/007-human-review/spec.md) | [Plan](backend/007-human-review/plan.md) | [Tasks](backend/007-human-review/tasks.md) | Hợp đồng đề xuất |
+| 008 | [Sức khỏe dịch vụ và giám sát vận hành](backend/008-system-monitoring/spec.md) | [Plan](backend/008-system-monitoring/plan.md) | [Tasks](backend/008-system-monitoring/tasks.md) | Hợp đồng đề xuất |
+| 009 | [Nền dữ liệu và ngữ cảnh hồ sơ](backend/009-backend-foundation/spec.md) | [Plan](backend/009-backend-foundation/plan.md) | [Tasks](backend/009-backend-foundation/tasks.md) | Thiết kế dùng chung, triển khai trước tích hợp |
+
+## [Nền tảng dự án](workspace/README.md)
+
+| Mốc | Đặc tả | Kế hoạch | Công việc | Đầu ra |
+|---|---|---|---|---|
+| 001 | [Khởi động workspace và đọc hồ sơ mẫu](workspace/001-developer-workbench/spec.md) | [Plan](workspace/001-developer-workbench/plan.md) | [Tasks](workspace/001-developer-workbench/tasks.md) | Trang React đọc tệp cục bộ, bundle demo và manifest nguồn |
+
+## [Vận hành](operations/README.md)
+
+| Mốc | Đặc tả | Kế hoạch | Công việc | Đầu ra |
+|---|---|---|---|---|
+| 001 | [Vận hành và nghiệm thu](operations/001-operations-acceptance/spec.md) | [Plan](operations/001-operations-acceptance/plan.md) | [Tasks](operations/001-operations-acceptance/tasks.md) | Hồi quy và quy trình rollback |

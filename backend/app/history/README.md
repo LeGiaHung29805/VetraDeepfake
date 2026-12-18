@@ -1,6 +1,6 @@
 # Lịch sử hồ sơ
 
-Mốc [005-analysis-api](../../../specs/005-analysis-api/spec.md) · phạm vi cần triển khai.
+Mốc [backend/001-analysis-api](../../../specs/backend/001-analysis-api/spec.md) · phạm vi cần triển khai.
 
 - **Đầu vào:** User, cursor và bộ lọc của hợp đồng.
 - **Xử lý:** Lọc theo chủ sở hữu trước khi phân trang, chỉ trả thông tin tóm tắt.

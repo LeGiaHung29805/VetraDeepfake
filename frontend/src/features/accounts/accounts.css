@@ -1,0 +1,126 @@
+.identity {
+  min-height: 75vh;
+  display: grid;
+  place-items: center;
+  padding: clamp(18px, 4vw, 64px);
+  background: #f3f8f6;
+}
+.account-card {
+  max-width: 880px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  overflow: hidden;
+  box-shadow: 0 16px 60px #113c3310;
+}
+.account-card aside,
+.account-card section {
+  padding: clamp(22px, 4vw, 48px);
+}
+.account-card aside {
+  display: flex;
+  align-items: start;
+  flex-direction: column;
+  justify-content: center;
+  background: radial-gradient(circle at 15% 110%, #9edcc3, transparent 50%), #e4f5ef;
+  color: #18473e;
+}
+.account-card aside h2 {
+  font-size: clamp(25px, 3vw, 36px);
+  line-height: 1.18;
+  margin: 26px 0 0;
+  letter-spacing: -1px;
+}
+.account-card small {
+  line-height: 1.6;
+  margin-top: 22px;
+}
+.account-card h1 {
+  font-size: 29px;
+  margin: 18px 0;
+}
+.account-card label {
+  font-weight: 500;
+  display: grid;
+  gap: 6px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+.account-card input {
+  min-width: 0;
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #b9d0ca;
+  border-radius: 10px;
+  font: inherit;
+}
+.account-card button {
+  width: 100%;
+}
+.account-card .link {
+  font-size: 14px;
+}
+.account-card [role='alert'] {
+  color: #a22f19;
+}
+.account-card section {
+  min-width: 0;
+}
+.account-login {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #006553;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px;
+  border-radius: 12px;
+  background: #ebf6f1;
+}
+.account-login span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100px;
+}
+@media (max-width: 1030px) {
+  .bar nav {
+    gap: 14px;
+  }
+  .account-login span {
+    display: none;
+  }
+}
+@media (max-width: 680px) {
+  .account-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .account-card aside h2,
+  .account-card aside p {
+    display: none;
+  }
+  .account-card aside {
+    padding: 16px 22px;
+  }
+  .account-card small {
+    margin-top: 8px;
+  }
+  .account-card section {
+    padding-top: 12px;
+  }
+  .account-login {
+    padding: 7px;
+  }
+  .tools .help {
+    padding: 0 4px;
+  }
+}
+@media (max-width: 390px) {
+  .tools .help {
+    font-size: 0;
+    gap: 0;
+  }
+  .bar .tools {
+    gap: 1px;
+  }
+}

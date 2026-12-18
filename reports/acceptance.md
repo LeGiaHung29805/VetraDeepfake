@@ -1,0 +1,120 @@
+# Nghiệm thu Vetra
+
+## 18/12/2026 · Backend/006 T001–T003 và frontend/004 T003
+
+**TESTED_SYNTHETIC** · Nhánh `006-case-investigation`. Windows, PostgreSQL 15.14 m06 trong vetra_test, Python 3.12, Chromium HTTPS cục bộ. Dùng [MP4 dựng](../backend/app/analysis/fixtures.json), tài khoản thử có TOTP, hai tổ chức và các vai trò người dùng, vận hành, chuyên viên. [Cách thử](../backend/RUNBOOK.md) · [Hợp đồng](../specs/backend/contracts-v2.md).
+
+| Ca | Kết quả | Bằng chứng |
+|---|---|---|
+| SC-01, OP01 | PASS | [API](../backend/tests/test_case_investigation.py) lọc trước khi giới hạn, phân biệt hai ca cùng clip. Ca 01 có hai lần chốt ở bản 2 và 4, P1 vẫn 0,79. Đếm một lượt mở và hai lần chốt. Hai sự kiện timeout của một ca chỉ tạo một dòng. |
+| SC-02 | PASS | Khác tổ chức nhận 404 khi đọc chi tiết hoặc xuất. Thiếu phiên nhân viên nhận 401. Chuyên viên thiếu quyền vận hành và nhân viên bị rút vai trò nhận 403. Hồ sơ xóa hoặc hết hạn biến mất. Mẫu 08 giữ P1 null. |
+| CT09 và phần xuất A21 | PASS trong phạm vi 006 | Đối chiếu chín trường JSON trước và sau khi rút quyền media. Dấu kiểm ở tên người dùng, mã khách gửi và nhãn bằng chứng không xuất hiện. Mã nội bộ của yêu cầu không dùng thay case_ref. Chưa nghiệm thu phần in và toàn bộ nhật ký A21. |
+| Frontend/004 SC-01–02 | PASS | [Playwright](../frontend/tests/operator.mjs) đăng nhập vận hành qua 004, chọn người dùng, lọc, xem các tab, nhấn Escape, kiểm tệp tải xuống và kiểm phiên nhân viên mất hiệu lực sau khi chuyển tài khoản. Không có media hay câu trả lời trong màn hình vận hành. Kiểm độ rộng 360, 768 và 1440 px. |
+| T004–T006, OP02, CT05, SC-03–04 | NOT_RUN | Hoãn phân trang cố định theo snapshot và kiểm xuất mở rộng. Hiện có giới hạn 20 mục mặc định, tối đa 100, cờ truncated và từ chối cursor. |
+
+Với `VETRA_BROWSER_TEST=1`, `python -m pytest -q backend/tests tests/contracts` qua 88/88 trong 209,79 giây gồm hai bài Chromium HTTPS. Build, npm test, Ruff và Prettier qua. Kiểm tra cục bộ cho thấy bốn đường dẫn đã có schema và yêu cầu phiên STAFF, truy cập ẩn danh nhận 401 private, no-store. Không tạo tài khoản vận hành thật.
+
+## 18/12/2026 · Backend/005 · Bằng chứng tại máy
+
+**TESTED_SYNTHETIC** · Nhánh `005-media-evidence`, PostgreSQL 15.14 trong vetra_test, Python 3.12, Windows, Chromium trên HTTPS loopback. Phiên bản `fixture-content-v2` dùng [sáu SHA-256](../backend/app/analysis/fixtures.json) của MP4 dựng dài 18 giây. [Hướng dẫn thử](../backend/RUNBOOK.md) · [Công việc](../specs/backend/005-media-evidence/tasks.md).
+
+| Ca | Trạng thái | Kỳ vọng và kết quả |
+|---|---|---|
+| T001, T002 · SC-01, EV03 | PASS | [Kiểm metadata](../backend/tests/test_media_evidence.py) cho thấy mẫu 08 thiếu tiếng, không có đoạn. Probe 5 giây khớp SHA-256, chỉ ánh xạ Grad-CAM ở 2000 ms, giữ quality và các cửa sổ âm thanh 200 ms. Clip thiếu mô tả vùng cắt nên ca dương dùng vùng cắt do test cấp. Thiếu mô tả thì bỏ bản đồ. |
+| T002, T003 · SC-02, EV01 phần metadata | PASS | A và B cùng digest, mỗi bên chỉ đọc được hồ sơ của mình. Đổi request trả 404, tráo ID khi gửi phản hồi trả 422, cookie đã đăng xuất trả 401, hồ sơ xóa trả 404. Kiểm liên kết tài sản dẫn xuất ở mức hàm, chưa mở đường đọc ảnh. |
+| T004 · SC-03, EV03 | PASS | [Biên nửa mở](../backend/tests/test_evidence_boundaries.py) cho phép cuối bằng thời lượng, chặn đảo mốc, vượt 1 ms, mốc 6000 ms trên clip 5000 ms, sai digest, thiếu lớp đích và sync không hợp lệ. MANUAL không mốc không tua. |
+| T003, T007 · A06, SC-05 | PASS | [Chromium](../frontend/tests/server.mjs) ghép cả sáu tệp, chặn tệp khác, chuyển kênh, không hiện bản đồ giả, tua 01/03/10/14 từ giây 6 và 02 từ giây 0. Mẫu 08 không có nút tua. Đối chiếu ID phản hồi SEGMENT, thu hồi quyền, mở lại và đổi chủ qua hai tab. Kiểm khoảng kết thúc bằng API ở 12 và 6 giây. |
+| 002 T007 · hồi quy | PASS | Quan sát OTP của hồ sơ v1 còn cảnh báo và giữ 0 câu, không trở thành mục tua v2. Dữ liệu thiếu liên kết trả NO_SEGMENT. |
+| T005–T006 · SC-04, EV01 phần byte, EV02, EV04 | NOT_RUN | Chờ quyết định lưu media. Chưa cấp Range, xem từ xa hay hủy luồng. |
+| T008 · SC-06 | BLOCKED | Chờ 010 T008 và phép đo được duyệt. Không có kết quả đo chất lượng mô hình từ đợt này. |
+
+Với `VETRA_BROWSER_TEST=1`, lệnh `python -m pytest -q backend/tests tests/contracts` đạt 83/83 trong 185,84 giây, gồm cả Chromium HTTPS. Build TypeScript và Vite, `npm --prefix frontend test` ở 360/768/1440 px và Ruff đều qua. Đã kiểm OpenAPI có schema Manifest và bảo vệ Bearer, trang thử HTTPS trả đúng bản JavaScript. Lần chạy riêng hai tiến trình pytest từng xung đột khi thiết lập schema, kết quả trên là một lần chạy đầy đủ sau khi tách khỏi tiến trình khác.
+
+## 18/12/2026 · Backend/002 T007 · Ngoại lệ OTP
+
+**TESTED_SYNTHETIC** · Nhánh `002-otp-exception`. Với `VETRA_BROWSER_TEST=1`, `python -m pytest -q backend/tests tests/contracts` qua 64/64 ca trong 189,34 giây. `npm run build`, `npm test` và Ruff đều qua. [SC-06](../specs/backend/002-verification-policy/spec.md) · [CT03](../specs/backend/009-backend-foundation/quickstart.md) · [Cách thử](../backend/RUNBOOK.md).
+
+- [Dịch vụ và PostgreSQL](../backend/tests/test_verification_history.py) · Mẫu 03 trả AUTH trực tiếp trong Assessment trước khi có phiên. GET không tạo phiên hoặc quyết định. Start mặc định, đọc lại, tự khai AUTH=NO, chốt, mở sửa và rút xác nhận đều giữ PAUSE, P1 0,08, không có câu chờ và không có dòng cấp câu. Xung đột giữ cả AUTH và CONFLICT.
+- Quan sát OCR trực tiếp bổ sung sau khi đã hỏi một câu làm đóng câu đang chờ khi tiếp tục phiên. Số đã hỏi vẫn là 1. Không phát lại câu cũ, không tạo trùng revision. Trên mẫu 03 với lời phủ định, trích dẫn hoặc chưa chắc, câu PRESS vẫn xuất hiện. Tự khai AUTH=YES và PAY kèm PRESS có thể dẫn tới PAUSE nhưng không áp dụng ngoại lệ.
+- [Chromium trên HTTPS](../frontend/tests/server.mjs) · Màn hình 360 × 800 hiển thị cảnh báo trước start. Kiểm riêng ba polarity khác bằng thay thế phản hồi GET trong trình duyệt. Sau khi gỡ thay thế, xác nhận start không gửi MANUAL_ONLY. API và giao diện không có câu chủ động sau tải lại, xác nhận trái quan sát và mở sửa.
+- Chỉ kiểm dữ liệu dựng. T008, căn cứ thật và chuẩn hóa thời gian đoạn theo 005 còn tách riêng. Không thay đổi P1, agent hay training.
+
+## 18/12/2026 · Backend/002 và giao diện xác minh
+
+**TESTED_SYNTHETIC** · Nhánh `002-verification-policy`. `VETRA_BROWSER_TEST=1` và `python -m pytest -q backend/tests tests/contracts` qua 58/58 ca trong 128,27 giây. Ruff, npm run build và npm test đều qua. Đã kiểm máy chủ HTTPS sau khi cập nhật frontend. [Hợp đồng](../specs/backend/002-verification-policy/integration.md) · [Cách chạy](../backend/RUNBOOK.md) · [Kiểm thử dịch vụ](../backend/tests/test_verification_history.py) · [Kiểm thử API](../tests/contracts/test_analysis_api.py) · [Kiểm thử Chromium](../frontend/tests/server.mjs).
+
+| Mục | Bằng chứng |
+|---|---|
+| T001 · SC-01 · A04–05, A17 | Mẫu 02 có P1 0,96, công bố nguồn và NO_MATCH. Mẫu 03 có P1 0,08, yêu cầu OTP trực tiếp và PAUSE. Xác nhận trái quan sát vẫn giữ PAUSE và cờ CONFLICT. Kiểm cụm phủ định, trích dẫn, mơ hồ, nguồn ASR/OCR/MANUAL, từ chối trường ghi đè action. |
+| T002 · SC-02 · A07, A18, DB03, DB05 | Mẫu 01 chuyển VERIFY → PAUSE → VERIFY, kết thúc version 6, revision 4, chốt bản 2 và 4. P1 0,79 và ghim ban đầu giữ nguyên. Hai lệnh cùng version chỉ một ghi thành công. Cùng event đổi khóa trả lại kết quả cũ, đổi nội dung trả 409. |
+| T003 · SC-03 · CT02 | Trên HTTPS, Chromium khôi phục câu thứ hai và đề xuất chưa xác nhận sau tải lại, mở sửa, rút dữ kiện, xem hai lần chốt, gửi phản hồi có biên nhận và rút góp mã. Kiểm 360 × 800 và cửa sổ mặc định 1280 × 720. Đăng xuất ở tab thứ nhất xóa dữ liệu ở tab thứ hai và đổi chủ không cần bấm tải lại. SEGMENT thiếu ID hoặc dùng ID hồ sơ khác trả 422. |
+| T004 · SC-04 · A08, DB04, CT03 | Ca 10 rút DUBBED, loại REPOST và DISCLOSE phụ thuộc, giữ APP độc lập. Đổi thành UNKNOWN không xác nhận lồng tiếng. Rút khi còn đề xuất con cũng đóng đề xuất và câu phụ thuộc. Tải lại không tăng bộ đếm. Bỏ qua, dừng và bắt đầu thủ công cho trạng thái riêng. |
+| T005 · SC-05 · CT04, CT06–07 | Tối đa một đóng góp sau chốt. Mở sửa hoặc rút quyền đưa về 0. Gửi lại chốt cũ không tái cấp. Sai phiên bản quyền trả 409 và rollback. Client cũ thiếu cả hai header chỉ chốt. Lịch sử phân trang giữ bản cha và kiểm chữ ký cursor. |
+| T006 · hợp đồng | Đối chiếu Session, Assessment, Receipt, Page, Error với ENG03 v4.4 và context với schema 009. Có 23 đường dẫn OpenAPI trên máy chủ cục bộ. Thử ngoài quyền, xóa hồ sơ và hết hạn phiên. |
+
+**Giới hạn** · Dùng dữ liệu minh họa của sáu MP4. Không chạy nhận dạng, trích bằng chứng thật, tự chọn câu bằng agent hoặc gọi mô hình sinh. Số gọi diễn giải mạng bằng 0. Chưa kiểm timeout nhà cung cấp tương lai hay quy trình phát hành tri thức 003. Chưa merge vào main.
+
+## 18/12/2026 · Backend/001, backend/004 T003 và frontend/005 T003
+
+**TESTED_SYNTHETIC** · Nhánh `001-analysis-api`. [Cách chạy](../backend/RUNBOOK.md). PostgreSQL 15.14, migration m06. Bộ pytest với VETRA_BROWSER_TEST=1 qua 45 ca trong 76,80 giây. Ruff, uv lock --check, npm run build và npm test qua. Schema thử riêng cho từng ca. Bản chạy 8443 trả 200 cho trang chính, MP4 mẫu và OpenAPI với 14 đường dẫn. GET ready thiếu bearer trả 401.
+
+| Ca | Kết quả và nguồn kiểm |
+|---|---|
+| SC-01, SC-02, SC-05 · A01–A03 | [Vòng đời](../backend/tests/test_analysis_lifecycle.py) kiểm thiếu gói, thiếu decoder, MIME khai sai, tệp ngoài danh sách, sai container và multipart. FFmpeg dựng MP4 dài 30 giây, thêm hộp free để đủ 31.457.280 byte, cho phép riêng trong test và nhận 202. Thêm một byte trả 413. Kiểm metadata 30.001 ms và diện tích vượt 9.437.184 trả 422. Hàng đợi 16 việc trả 429 và Retry-After cho khóa mới. Khóa cũ giữ mã, thay ý định trả 409. |
+| SC-03, SC-06 · A19–A20, DB01–02, DB08, DB11 | [Giao dịch](../backend/tests/test_foundation.py) và [vòng đời](../backend/tests/test_analysis_lifecycle.py) kiểm hai chủ cùng tệp, retry, lease, worker trả muộn, xóa và đọc khi thiếu tệp. Kết quả mô phỏng COMPLETED/OK hoặc COMPLETED/ABSTAIN. Lỗi xử lý FAILED. Xóa trả biên nhận có thể lấy lại theo đúng chủ và khóa. [Kiểm lưu giữ](../backend/tests/test_retention.py). |
+| SC-04 | [Hợp đồng HTTP](../tests/contracts/test_analysis_api.py) kiểm sáu thao tác bằng bearer, đối chiếu Health, Accepted, Assessment, Page, Receipt, Error với ENG03 v4.4. [Kiểm kê](../tests/contracts/test_backend_compatibility.py) so phương thức và schema công bố. Không sửa hợp đồng gốc. |
+| T003 của 004 và frontend/005 | [Phiên và quyền](../backend/tests/test_identity_consent.py) và [Chromium](../frontend/tests/server.mjs) trên [HTTPS tạm](../backend/tests/test_browser.py). Đăng ký, gửi mẫu, cấp, tải lại, rút, xung đột phiên bản, video hết hạn, xóa, đổi chủ, kiểm tab thứ hai và đăng nhập lại. Không lộ quyền của chủ cũ. |
+
+**Còn mở** · Backend/001 T003 chưa nối engine thật. Dùng sáu MP4 tổng hợp có SHA-256 cố định. Điểm theo kịch bản, không dùng để kết luận video thật giả. Không nhận video riêng. Chưa nghiệm thu model thật, phát lại byte Range của backend/005 hoặc chính sách giữ clip thật. Trường include_explanation được xét khi so ý định, chưa sinh diễn giải.
+
+## Frontend/001 · 17/12/2026
+
+**18/12/2026 · backend/009 và 004 · TESTED_SYNTHETIC** · [Biên bản riêng](backend-009-004.md). 36 kiểm thử qua. Chưa tích hợp frontend/005, upload và Range.
+
+**18/12/2026 · Bước 3 và 4 · TESTED_UI** · Build và npm test qua. Đã kiểm giữ vị trí video và nút thao tác khi đổi tùy chọn, mở bản rút gọn, rút mã chủ đề, cấp quyền và quay lại sửa. Kiểm Chromium ở 320 × 640, 375 × 667, 360 × 800, 768 × 850, 1024 × 600, 1280 × 720, 1366 × 768 và 1440 × 900. Ảnh artifacts/ui-check/vee-three1366.png và vee-four1366.png.
+
+**18/12/2026 · Vee và lựa chọn · TESTED_UI** · Build và npm test qua. Đo tâm Vee, vị trí video, câu hỏi, ô nhập và nút xác nhận qua các lựa chọn ở 320 × 640, 375 × 667, 360 × 800, 768 × 850, 1024 × 600, 1280 × 720, 1366 × 768 và 1440 × 900. Ảnh artifacts/ui-check/vee-screen1366.png và vee-confirm1366.png.
+
+**18/12/2026 · Bước 2 · TESTED_UI** · Build và npm test qua. Kiểm thêm trên Chromium từ 320 × 640 đến 1440 × 900, gồm 1280 × 720 và 1366 × 768, qua ba lượt hỏi và phát video từ mốc 00:06. Ảnh tại artifacts/ui-check/vee-screen1366.png và vee-screen375.png. Chưa kiểm bàn phím ảo trên máy thật.
+
+**Giải thích trong chat · TESTED_UI** · Build và npm test qua. Kiểm lý do theo câu hỏi và thứ tự video, chat, quyền riêng tư. Ảnh sau khi chọn Chưa rõ ở artifacts/ui-check/vee-pair1440.png và vee-explain.png.
+
+**Chat bước 2 · TESTED_UI** · Build và npm test qua. Đã kiểm riêng Shift + Enter, Enter và câu tiếp theo trên mẫu Nhờ chuyển tiền, ảnh ở artifacts/ui-check/vee-chat{360,881,1440}.png.
+
+**Bước 2 · TESTED_UI** · Build và npm test qua. Đã kiểm riêng vị trí câu hỏi, thứ tự các khối và căn hai cột trên Chromium ở 360, 768, 881, 1024 và 1440 px. Thử bốn tab bằng chứng trên hồ sơ mẫu Nhờ chuyển tiền.
+
+**Vee tròn · TESTED_UI** · Build và npm test qua. Chromium 360/768/1440 px chạy 18 tình huống, kiểm vị trí hai mắt ở chế độ giảm chuyển động. Kiểm hoạt họa lặp, tạm dừng và tiếp tục khi nhập, suy nghĩ và kết quả. Đã xem ảnh 360 và 1440 px.
+
+**Vee · TESTED_UI** · npm run build và npm test qua, Chromium 360, 768, 1440 px. Kiểm 18 tình huống mẫu, hoạt họa suy nghĩ, kết quả và giảm chuyển động. Ảnh minh họa là các tư thế trên bảng concept được cung cấp, không thay đổi luật đánh giá.
+
+**Frontend 002–006 · TESTED_UI / TESTED_SYNTHETIC** · npm run build và npm test qua trên Chromium 360, 768, 1440 px. Kiểm 18 kịch bản HAX hiện có, đăng nhập, phân tách chủ, ca 08 thiếu tiếng, nghe đoạn 01, báo sai theo đoạn, cấm operator mở video, xuất theo danh sách cho phép, training không cấp quyền xem, nhận ca rồi chuyển media sang chat, đóng ca và chốt lại, rút quyền cuối. Kiểm riêng video 01 phát 6–12 s và 02 phát 0–6 s trên Vite 5173. Không ghi nhận yêu cầu ngoài qua bộ kiểm thử. [Đặc tả backend](../specs/backend/contracts-v2.md) và [19 ca hợp đồng](../specs/backend/contract-tests.md) chưa triển khai hay nghiệm thu máy chủ. Quyền thử chỉ kiểm giao diện và dữ liệu trong bộ nhớ.
+
+
+**17/12/2026 · TESTED_UI / TESTED_SYNTHETIC** · [Tài khoản và giám sát](../specs/frontend/001-frontend-experience/accounts-monitoring.md). npm run build và npm test qua. Trên Chromium ở 360, 768, 1440 px, thử trùng tên, sai mật khẩu, tài khoản người dùng bị từ chối tại cổng Admin, chặn URL hồ sơ sau đổi người, đăng nhập lại, lọc và mở ca theo người, kiểm không lộ lời nhập, chia sẻ chủ đề, xóa đúng chủ, diễn tập mất giám sát và dừng bộ xử lý. Tại 360 px thử thêm hủy, lỗi và chạy lại video mẫu. Không có yêu cầu gửi dữ liệu ra ngoài theo bộ kiểm thử. Chưa nghiệm thu backend, quyền thật, xử lý tệp cá nhân hoặc độ trễ thực.
+
+**17/12/2026 · Tổng quan, đối chiếu và Mầm · TESTED_UI / TESTED_SYNTHETIC** · [Đặc tả](../specs/frontend/001-frontend-experience/admin-evidence.md). npm run build và npm test qua. Trên 360/768/1440, kiểm giữ vai trò khi vào Phát hành, nhảy tới đoạn trích, Bỏ qua bằng Enter, mặc định hai lựa chọn tắt, bản tải không có câu gõ, chọn Răng 3,5 giây và tua bàn phím đến 3,55 giây. Kiểm tra thêm lọc trace và lịch sử M0/M1B. Không có yêu cầu ra ngoài theo bộ chặn trong bài thử. SC02 chưa thể nghiệm thu, SC03 chưa khảo sát 4/5 người, SC05 thiếu quyền thật và SC06 chưa thử đầy đủ với công nghệ hỗ trợ.
+
+**17/12/2026 · TESTED_UI / TESTED_SYNTHETIC** · [Phân tích tám vùng mặt và bảy mục quản trị](../specs/frontend/001-frontend-experience/admin-evidence.md). npm run build và npm test qua. Chromium kiểm 18 tình huống ở 360, 768 và 1440 px. Kiểm bổ sung ca 14 K05, thu hồi qua quay lui, ca 10 K02, hết thời gian, tám nút vùng, nhập train/Fusion/paired và từ chối JSON rỗng. Không ghi nhận yêu cầu ra ngoài trong bài thử.
+
+Khung số 4 ở 2 fps, crop (96,73) cạnh 386 trên ảnh đệm 560, đổi về 256 với OpenCV 4 INTER_LINEAR. Ghép 60% ảnh và 40% INFERNO từ intensity.png khớp gradcam.png, sai khác lớn nhất 0. Má phải ảnh 220/255 ở lớp REAL. Không có bằng chứng để kết luận từng vùng bị sửa.
+
+**17/12/2026 · Mầm · TESTED_UI / TESTED_SYNTHETIC** · [Bốn giai đoạn](../specs/frontend/001-frontend-experience/context-chat.md). npm run build và npm test qua trên Windows, Chromium 1255. Kiểm trước chốt không lộ mức, câu mơ hồ, xác nhận câu gõ, dừng, thu hồi, tối đa 3 câu và các mức sau chốt. Kiểm ponder → nod + announce, tắt chuyển động, tua và phát lại. ffprobe xác nhận 6 video H.264, 960×540, 18 giây, không âm thanh. Tài sản frontend/public/samples dựng bằng đồ họa vector từ lời thoại Workbench, không dùng clip nghiên cứu. Chưa kiểm định mức rủi ro thực tế.
+
+**Cập nhật tách User và Admin** · [18 ca HAX](hax.md) trên 3 viewport qua Playwright. Bộ nhập JSON, phát video ghép và xuất báo cáo kỹ thuật nay ở #admin trên dev. Bản build người dùng không chứa màn hình quản trị. Kết quả SC01 bên dưới vẫn áp dụng cho trang kỹ thuật. Người dùng có 6 tình huống, video riêng chỉ xem trước. Chưa xác nhận quyền thật.
+
+Bản phát triển 001-frontend-experience trên nền 165d326. Codex chạy Chromium 1255 (thư mục bản cài Playwright) trên Windows, vai người xem, không kết nối dịch vụ. [Kịch bản](../frontend/tests/frontend.mjs) chạy từ frontend bằng `npm test` với CHROMIUM_PATH. `npm run build` đã qua TypeScript và Vite.
+
+| Phạm vi | Mong đợi và quan sát | Trạng thái |
+|---|---|---|
+| T001–T004 · SC06 một phần | Trang chủ và ca 01 không tràn ngang ở 360, 768 và 1440 px khi giảm chuyển động. Đổi màn, mở hướng dẫn, Escape đóng, Enter mở lại mẫu sau khi lọc. | TESTED_UI |
+| T006–T008 · SC01 | clip.json hiển thị 5 giây, chưa hiệu chuẩn. Mở lại được. Báo lỗi khi JSON sai, P1 = 1,1 hoặc vượt 16 MiB. Video sửa một byte bị chặn. Không ghi nhận yêu cầu gửi tệp. | TESTED_UI |
+| T012–T014 · SC03 cục bộ | probe.mp4 ghép thành công, currentTime bằng 0,5 và 2 giây khi chọn mốc tương ứng. Giải mã được ảnh Grad-CAM. Dải P1 đúng tại 0, 0,35, 0,65, 0,85 và 1. | TESTED_UI |
+| SC03–04 mẫu | Ca 01 xác nhận và rút thúc ép đổi hướng dẫn, giữ 0,79. Ca 03 điểm 0,08 vẫn tạm dừng. Lọc tài khoản còn 2 ca. Xóa hồ sơ trở lại lịch sử. | TESTED_SYNTHETIC |
+| Phần còn lại | Chưa đo trên người dùng, chưa rà đủ HAX và trình đọc màn hình. Chưa nghiệm thu backend, phân quyền, xác minh trực tuyến và vận hành. | NOT_RUN_REAL |
+
+SHA-256 trong tests/fixtures/example
+
+- clip.json · 97a38c8449cc35c7885728e62a1a3504a626233801638f7dc481b2971c31fa2a
+- probe.mp4 · 0c6148cc39b9612cff44e0c878132a4b051fcfcc8425ebca94ac7e706b7f397c
+
+Các ca mô phỏng dùng dữ liệu từ Workbench. Không dùng kết quả trên để đánh giá chất lượng mô hình.

@@ -1,0 +1,1120 @@
+.case-view {
+  padding: 18px 0 48px;
+}
+.case-title {
+  justify-content: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 8px 0 24px;
+}
+.case-title h1 {
+  font-size: 34px;
+  margin: 0;
+  letter-spacing: -1.3px;
+}
+.steps {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 26px;
+  color: #61706d;
+  gap: 12px;
+}
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.steps li:not(:last-child) {
+  flex: 1;
+}
+.steps li:not(:last-child):after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #d2ded8;
+  margin: 0 5px;
+}
+.steps li.active {
+  color: var(--green);
+  font-weight: 600;
+}
+.steps span {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  background: #eaf0ed;
+}
+.steps .active span {
+  background: #d9f3e9;
+}
+.steps [aria-current] span {
+  background: #086d59;
+  color: white;
+  box-shadow: 0 0 0 4px #d9f3e9;
+}
+.steps .lucide {
+  width: 16px;
+}
+.work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+  align-items: start;
+  gap: 24px;
+}
+.watch {
+  padding: 14px 14px 22px;
+}
+.watch video {
+  display: block;
+  margin: 0;
+  aspect-ratio: 16/9;
+  object-fit: contain;
+}
+.case-view small {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #526864;
+}
+.watch small {
+  display: block;
+  margin: 12px 8px 8px;
+}
+.watch .row {
+  margin: 8px;
+  flex-wrap: wrap;
+}
+.watch h2,
+.chat h2 {
+  font-size: 20px;
+}
+.watch blockquote {
+  font-size: 17px;
+  line-height: 1.55;
+  margin: 0 8px;
+  padding: 16px 18px;
+  border-radius: 0 10px 10px 0;
+  background: #f1f8f5;
+}
+.seek {
+  font-variant-numeric: tabular-nums;
+  color: var(--green);
+}
+.seek .lucide {
+  width: 15px;
+  fill: currentColor;
+}
+.safety {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #90331e;
+  margin: 12px 0;
+  padding: 15px;
+  border-radius: 12px;
+  background: #fff0e8;
+  font-weight: 600;
+}
+.chat {
+  overflow: hidden;
+  --accent: #08725a;
+  --pale: #ebf9f1;
+}
+.chat.high {
+  --accent: #9a3520;
+  --pale: #fff0e9;
+}
+.chat.medium {
+  --accent: #79500c;
+  --pale: #fff6df;
+}
+.chat.unknown {
+  --accent: #425b74;
+  --pale: #eff4fb;
+}
+.companion {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 22px;
+  background: linear-gradient(100deg, #fff2df, #fffaf3);
+  border-bottom: 1px solid var(--line);
+}
+.dots i {
+  width: 5px;
+  height: 5px;
+  background: #08725a;
+  border-radius: 100%;
+}
+.conversation {
+  padding: 22px;
+  max-height: 405px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.bubble {
+  padding: 12px 16px;
+  border-radius: 5px 17px 17px 17px;
+  background: #f1f5f4;
+  color: #233f39;
+  max-width: 92%;
+  width: fit-content;
+  margin-bottom: 12px;
+  line-height: 1.55;
+}
+.reply {
+  margin-left: auto;
+  color: white;
+  background: #0c735f;
+  border-radius: 17px 5px 17px 17px;
+}
+.dots {
+  display: flex;
+  gap: 6px;
+  padding: 17px;
+}
+.compose {
+  padding: 0 22px 14px;
+}
+.compose h3 {
+  margin-top: 0;
+}
+.compose .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 15px;
+}
+.actions .secondary {
+  border-color: #9bc8ba;
+  color: #076854;
+  border-radius: 24px;
+  min-height: 44px;
+}
+.compose form {
+  display: flex;
+  gap: 8px;
+  padding: 5px 6px 5px 16px;
+  border: 1px solid #b9cfc7;
+  border-radius: 15px;
+}
+.compose form:focus-within {
+  border-color: #08725a;
+}
+.compose textarea {
+  min-width: 0;
+  flex: 1;
+  border: none;
+  font: inherit;
+  font-size: 16px;
+  background: transparent;
+}
+.compose form button {
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+}
+.compose form button:disabled {
+  background: #e3efeb;
+  color: #437267;
+  cursor: default;
+}
+.compose small,
+.conclusion small {
+  display: block;
+  margin: 9px 0;
+}
+.compose .row {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.fact {
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.finish {
+  width: 100%;
+  margin: 10px 0;
+}
+.conclusion {
+  padding: 20px 24px;
+}
+.rating {
+  background: var(--pale);
+  color: var(--accent);
+  border-radius: 14px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.rating small {
+  margin: 0;
+  color: inherit;
+}
+.rating h2 {
+  font-size: 26px;
+}
+.rating .lucide {
+  width: 35px;
+  height: 35px;
+}
+.notes {
+  margin-top: 22px;
+  padding: 18px 24px;
+}
+.notes .tabs {
+  max-width: 310px;
+  margin-bottom: 10px;
+}
+.notes p {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+.notes .feedback {
+  max-width: 440px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rating {
+    animation: announce 0.56s ease-out;
+  }
+  .dots i {
+    animation: bounce 0.7s infinite alternate;
+  }
+  .dots i:nth-child(2) {
+    animation-delay: 0.14s;
+  }
+  .dots i:last-child {
+    animation-delay: 0.28s;
+  }
+  @keyframes announce {
+    0% {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    65% {
+      transform: scale(1.035);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes bounce {
+    to {
+      transform: translateY(-4px);
+      opacity: 0.45;
+    }
+  }
+}
+@media (max-width: 880px) {
+  .work {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .case-view {
+    max-width: 640px;
+  }
+  .watch video {
+    max-height: 300px;
+  }
+  .case-title h1 {
+    font-size: 26px;
+  }
+}
+@media (max-width: 600px) {
+  .steps {
+    gap: 0;
+    margin: 0 -7px 16px;
+  }
+  .steps li,
+  .steps li:not(:last-child) {
+    flex: 1;
+    flex-direction: column;
+    font-size: 11px;
+    gap: 6px;
+  }
+  .steps li:not(:last-child):after {
+    display: none;
+  }
+  .watch {
+    padding: 8px;
+  }
+  .watch h2 {
+    font-size: 16px;
+  }
+  .case-view small {
+    font-size: 12px;
+  }
+  .watch blockquote {
+    font-size: 15px;
+    padding: 10px;
+    margin: 5px;
+  }
+  .watch .row {
+    margin: 0 5px;
+    gap: 3px;
+  }
+  .seek {
+    font-size: 12px;
+  }
+  .case-title {
+    gap: 7px;
+    margin-bottom: 18px;
+  }
+  .case-title h1 {
+    font-size: 23px;
+  }
+  .conversation,
+  .compose,
+  .conclusion,
+  .notes {
+    padding: 14px;
+  }
+  .compose {
+    padding-top: 0;
+  }
+  .companion {
+    padding: 5px 10px;
+  }
+  .actions .secondary {
+    padding: 0 13px;
+  }
+  .case-view .row {
+    flex-wrap: wrap;
+  }
+  .case-view {
+    padding-top: 6px;
+  }
+  .bubble {
+    font-size: 14px;
+  }
+  .badge {
+    font-size: 11px;
+  }
+}
+
+.quote-link {
+  margin: 10px 20px 0;
+  padding: 0 12px;
+  gap: 8px;
+  font-size: 13px;
+  color: #146957;
+  background: #eff7f5;
+  border-radius: 10px;
+}
+.quote-link.selected {
+  color: white;
+  background: #106e5d;
+}
+.watch blockquote.playing {
+  box-shadow: inset 4px 0 #0b886d;
+  background: #e1f5ed;
+}
+.media-answer {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 14px;
+  background: #f1f6f5;
+  font-size: 15px;
+}
+.media-answer p {
+  margin: 6px 0;
+}
+.ask-help,
+.brief {
+  font-size: 14px;
+  margin: 10px 0 14px;
+  line-height: 1.55;
+  color: #335650;
+}
+.brief p {
+  white-space: pre-line;
+}
+.brief label,
+.brief a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chat .bubble,
+  .chat .media-answer {
+    animation: enter-bubble 0.28s ease-out;
+  }
+  .watch blockquote,
+  .quote-link {
+    transition: background-color 0.24s ease;
+  }
+  @keyframes enter-bubble {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+.compose .brief input[type='checkbox'] {
+  flex: 0 0 20px;
+  width: 20px;
+  min-width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: #087561;
+}
+.compose .brief label {
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.companion {
+  gap: 22px;
+  padding: 10px 26px;
+}
+.chat .bubble {
+  font-size: 17px;
+  line-height: 1.6;
+  padding: 15px 19px;
+}
+.chat .bubble:not(.reply) {
+  background: #f5f6f4;
+}
+.chat .actions button {
+  min-height: 48px;
+}
+.chat .compose form textarea {
+  font-size: clamp(17px, 1.35vw, 19px);
+  line-height: 1.45;
+  padding: 6px 0;
+  resize: vertical;
+  min-height: 3.6em;
+  max-height: 10em;
+  field-sizing: content;
+}
+.context-step .compose form {
+  align-items: center;
+  border-color: #83b6a8;
+}
+.context-step .compose .actions button {
+  font-size: clamp(16px, 1.35vw, 18px);
+}
+
+@media (min-width: 881px) {
+  .wrap.case-view {
+    width: min(1310px, 94%);
+  }
+  .chat .conversation {
+    padding: 22px 28px 10px;
+    min-height: 215px;
+  }
+  .chat .compose,
+  .chat .conclusion {
+    padding-inline: 28px;
+    padding-bottom: 24px;
+  }
+  .chat .quote-link {
+    margin: 18px 28px 0;
+  }
+}
+@media (max-width: 1100px) {
+  .companion {
+    padding: 12px 16px;
+    gap: 13px;
+  }
+}
+@media (max-width: 550px) {
+  .companion {
+    padding: 12px;
+    gap: 12px;
+  }
+  .chat .bubble {
+    font-size: 16px;
+    padding: 12px 14px;
+    max-width: 98%;
+  }
+  .chat .conversation {
+    max-height: 340px;
+  }
+}
+
+.case-player {
+  grid-area: player;
+  min-width: 0;
+}
+.work > .notes {
+  grid-area: notes;
+  min-width: 0;
+}
+.context-step .compose .actions:has(+ form) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.context-step .compose .actions:has(+ form) button {
+  border-radius: 12px;
+  padding: 0 6px;
+  min-height: 52px;
+}
+.context-step .chat .current-question {
+  color: #114b3e;
+  font-weight: 600;
+}
+.context-step .conversation {
+  padding-bottom: 0;
+}
+.context-step .chat .bubble {
+  padding: 14px 18px;
+  font-size: clamp(18px, 1.45vw, 20px);
+  overflow-wrap: anywhere;
+}
+.context-step .chat .bubble.current-question {
+  font-size: clamp(19px, 1.6vw, 22px);
+  background: #e6f5ee;
+}
+.context-step .chat .compose {
+  padding-bottom: 12px;
+}
+
+/* Keep the video and reply controls in view. Only the transcript and evidence scroll. */
+#root:has(.in-context) {
+  --review-bar: 58px;
+}
+#root:has(.in-context) .bar {
+  height: var(--review-bar);
+}
+.in-context.case-view {
+  height: calc(100dvh - var(--review-bar) - 1px);
+  min-height: 600px;
+  padding: 4px 0 12px;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  max-width: none;
+  width: min(1340px, 95%);
+}
+.in-context .case-actions,
+.in-context .case-title {
+  grid-area: 1 / 1;
+}
+.in-context .case-title {
+  justify-self: center;
+  align-self: center;
+  margin: 0;
+}
+.in-context .case-title h1 {
+  font-size: 22px;
+  letter-spacing: -0.5px;
+}
+.in-context .steps {
+  margin: 0 0 6px;
+}
+.in-context .steps span {
+  width: 24px;
+  height: 24px;
+}
+.case-view .work.context-step {
+  grid-template-areas: 'player chat';
+  grid-template-columns: minmax(320px, 44fr) minmax(0, 56fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+  min-height: 0;
+}
+.context-step .case-player,
+.context-step .chat {
+  min-height: 0;
+  min-width: 0;
+}
+.context-step .watch,
+.context-step .chat {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+}
+.context-step .watch {
+  padding: 12px;
+}
+.context-step .watch video {
+  flex: none;
+  max-height: min(39dvh, 54%);
+}
+.context-step .video-details {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding: 0 4px;
+}
+.context-step .watch small,
+.context-step .watch .row {
+  margin: 5px 0;
+}
+.context-step .case-evidence {
+  margin: 4px 0 0;
+  padding-top: 6px;
+}
+.context-step .lane-body {
+  padding-top: 6px;
+}
+.context-step .companion {
+  justify-content: center;
+  flex: none;
+  padding: 7px 20px;
+}
+.context-step .companion .vee {
+  width: var(--vee-size);
+}
+.context-step .companion .vee-toggle {
+  top: 50%;
+  transform: translateY(-50%);
+}
+.context-step .chat .quote-link {
+  position: absolute;
+  margin: 0;
+  top: calc(var(--vee-size) / 2 + 7px);
+  left: 14px;
+  transform: translateY(-50%);
+  width: max-content;
+  background: #fff;
+  border: 1px solid #ecdcca;
+}
+.context-step .chat .conversation {
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: none;
+  padding: 14px 20px 0;
+}
+.context-step .chat .compose {
+  padding: 0 20px 6px;
+  border-top: 1px solid #e4ece8;
+}
+.context-step .ask-help {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+}
+.context-step .compose .row {
+  flex-wrap: nowrap;
+}
+.context-step .compose .link {
+  min-height: 38px;
+  font-size: 14px;
+  padding: 0;
+}
+.context-step .compose .actions {
+  margin-bottom: 8px;
+}
+.context-step .compose .actions:has(+ form) button {
+  min-height: 44px;
+}
+.context-step .chat .compose form textarea {
+  min-height: 44px;
+  max-height: 80px;
+}
+.context-step .compose small {
+  margin: 4px 0 0;
+}
+.context-step dialog {
+  margin: auto;
+  max-height: 88dvh;
+  overflow: auto;
+}
+.context-step dialog .primary {
+  margin-top: 16px;
+}
+.context-step .case-options {
+  width: min(550px, 95%);
+  padding: 22px;
+}
+.case-options .access-card {
+  margin: 0;
+  padding: 0 0 12px;
+  box-shadow: none;
+  border: 0;
+}
+.chat-tools {
+  border-top: 1px solid #dfe9e5;
+}
+@media (max-width: 980px), (max-height: 760px) {
+  .context-step .chat .bubble {
+    padding: 9px 12px;
+    margin-bottom: 8px;
+    font-size: 17px;
+    line-height: 1.4;
+  }
+  .context-step .chat .bubble.current-question {
+    font-size: 18px;
+  }
+  .context-step .chat .compose,
+  .context-step .chat .conversation {
+    padding-inline: 12px;
+  }
+  .context-step .companion {
+    padding-inline: 10px;
+  }
+  .context-step .chat .quote-link {
+    font-size: 13px;
+    padding: 0 6px;
+    left: 8px;
+  }
+}
+@media (max-width: 767px) {
+  #root:has(.in-context) {
+    --review-bar: 50px;
+  }
+  .in-context.case-view {
+    height: auto;
+    min-height: 0;
+    grid-template-rows: auto auto auto;
+    gap: 4px;
+    padding: 0 0 6px;
+  }
+  .in-context .case-actions button {
+    font-size: 0;
+    gap: 0;
+    width: 44px;
+    justify-content: center;
+  }
+  .in-context .case-title {
+    max-width: calc(100% - 92px);
+    flex-wrap: nowrap;
+  }
+  .in-context .case-title h1 {
+    font-size: 16px;
+    line-height: 1.2;
+  }
+  .in-context .steps li {
+    font-size: 11px;
+    flex-direction: row;
+    gap: 4px;
+    justify-content: center;
+  }
+  .in-context .steps span {
+    width: 18px;
+    height: 18px;
+  }
+  .case-view .work.context-step {
+    --video-height: min(23dvh, 53vw);
+    grid-template-areas: 'player' 'chat' 'evidence';
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows:
+      var(--video-height) max(360px, calc(100dvh - var(--video-height) - 141px))
+      auto;
+    gap: 6px;
+    position: relative;
+  }
+  .context-step .case-player,
+  .context-step .watch {
+    display: contents;
+  }
+  .context-step .watch video {
+    grid-area: player;
+    max-height: 100%;
+    height: 100%;
+  }
+  .context-step .video-details {
+    grid-area: evidence;
+    background: white;
+    padding: 12px;
+    border-radius: 14px;
+  }
+  .context-step .companion {
+    padding: 5px 10px;
+  }
+  .context-step .chat .quote-link {
+    top: calc(var(--vee-size) / 2 + 5px);
+    font-size: 12px;
+    gap: 4px;
+  }
+  .context-step .chat .conversation {
+    padding-top: 8px;
+  }
+  .context-step .compose .link {
+    font-size: 13px;
+    min-height: 34px;
+  }
+  .context-step .compose small {
+    font-size: 11px;
+  }
+  .context-step .compose .actions {
+    gap: 5px;
+  }
+  .context-step .chat .compose form textarea {
+    max-height: 48px;
+    font-size: 16px;
+  }
+}
+
+@media (max-height: 720px) and (max-width: 767px) {
+  .context-step .compose .link {
+    min-height: 30px;
+  }
+  .context-step .chat .bubble {
+    font-size: 16px;
+    padding: 6px 10px;
+  }
+  .context-step .chat .bubble.current-question {
+    font-size: 17px;
+  }
+  .case-view .work.context-step {
+    --video-height: 21dvh;
+  }
+}
+
+.context-step .chat {
+  --vee-size: clamp(100px, min(18dvh, 16vw), 186px);
+  container-type: inline-size;
+}
+.context-step .chat .quote-link.selected {
+  background: #106e5d;
+  border-color: #106e5d;
+}
+@container (max-width: 665px) {
+  .context-step .quote-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+.context-step .chat .confirmation {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 0;
+  min-height: 0;
+  padding-top: 6px;
+}
+.context-step .review-fields {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding-right: 4px;
+}
+.context-step .review-heading h3 {
+  margin: 0;
+}
+.context-step .confirmation .finish {
+  flex: none;
+  margin: 6px 0 2px;
+}
+.context-step .review-fields .row {
+  flex-wrap: wrap;
+  gap: 2px 10px;
+}
+.context-step .fact span {
+  flex: 1;
+}
+.context-step .review-fields .brief {
+  margin-block: 0;
+}
+.context-step .review-fields .brief label {
+  min-height: 36px;
+}
+@media (max-width: 767px) {
+  .context-step .chat {
+    --vee-size: clamp(74px, 11dvh, 104px);
+  }
+  .context-step .review-heading h3 {
+    font-size: 15px;
+  }
+}
+@media (max-height: 700px) and (min-width: 768px) {
+  .context-step .chat {
+    --vee-size: 100px;
+  }
+}
+
+@media (max-width: 359px) and (max-height: 680px) {
+  .case-view .work.context-step {
+    --video-height: 19dvh;
+  }
+  .context-step .chat .bubble.current-question {
+    font-size: 16px;
+  }
+}
+@media (min-width: 768px) and (max-height: 650px) {
+  .in-context.case-view {
+    min-height: 530px;
+  }
+  .context-step .chat .bubble {
+    font-size: 16px;
+    line-height: 1.3;
+  }
+  .context-step .compose .link {
+    min-height: 30px;
+  }
+}
+
+.context-step .review-heading {
+  flex: none;
+  gap: 6px;
+  padding-block: 4px;
+  border-bottom: 1px solid #e3eee9;
+}
+.context-step .review-heading h3 {
+  letter-spacing: -0.3px;
+}
+.context-step .review-fields,
+.context-step .result-details {
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  scrollbar-gutter: stable;
+  background:
+    linear-gradient(white 35%, transparent) center top / 100% 26px local,
+    linear-gradient(transparent, white 65%) center bottom / 100% 26px local,
+    linear-gradient(#12483416, transparent) center top / 100% 10px scroll,
+    linear-gradient(transparent, #12483416) center bottom / 100% 10px scroll;
+  background-repeat: no-repeat;
+}
+.context-step .review-fields {
+  padding-top: 6px;
+}
+.context-step .review-fields .brief {
+  margin-top: 10px;
+  padding: 0 14px 8px;
+  border-radius: 12px;
+  background: #f4f8f6;
+}
+.context-step .review-fields .brief:not([open]) {
+  padding-bottom: 0;
+}
+.context-step .confirmation .finish {
+  margin-top: 12px;
+}
+.context-step .conclusion {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding: 14px 20px 10px;
+  gap: 8px;
+}
+.context-step .rating {
+  flex: none;
+  padding: 12px 14px;
+}
+.context-step .rating > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  flex: 1;
+}
+.context-step .rating small {
+  font-size: 15px;
+  font-weight: 600;
+}
+.context-step .rating h2 {
+  font-size: 23px;
+  line-height: 1.2;
+  margin: 0;
+}
+.context-step .result-details {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  flex: 1;
+  padding: 0 6px 0 2px;
+  line-height: 1.45;
+}
+.result-details h3 {
+  margin: 10px 0 4px;
+}
+.result-details .media-answer {
+  padding: 10px 14px;
+  margin: 12px 0;
+}
+.result-details .media-answer p {
+  margin: 3px 0;
+}
+.result-details .notes {
+  padding: 0;
+  margin: 0;
+}
+.result-details .notes .tabs,
+.result-details .notes .feedback {
+  max-width: none;
+}
+.result-actions {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid #e3eee9;
+  padding-top: 10px;
+  gap: 8px;
+}
+.result-actions small {
+  grid-column: 1/-1;
+  margin: 0;
+}
+.result-actions button {
+  min-width: 0;
+  padding: 4px 8px;
+  line-height: 1.25;
+  min-height: 44px;
+}
+@container (max-width: 500px) {
+  .context-step .conclusion {
+    padding: 8px 10px;
+    gap: 5px;
+  }
+  .context-step .rating {
+    padding: 8px;
+    gap: 6px;
+  }
+  .context-step .rating small {
+    font-size: 13px;
+  }
+  .context-step .rating h2 {
+    font-size: 19px;
+  }
+  .context-step .rating .lucide {
+    width: 26px;
+    height: 26px;
+  }
+  .context-step .result-actions {
+    padding-top: 6px;
+    gap: 5px;
+  }
+  .context-step .result-actions button {
+    font-size: 13px;
+    padding: 3px;
+  }
+  .context-step .result-actions svg {
+    display: none;
+  }
+  .context-step .result-details {
+    font-size: 15px;
+  }
+  .context-step .review-heading h3 {
+    font-size: 14px;
+  }
+  .context-step .review-fields .brief {
+    padding-inline: 8px;
+  }
+  .context-step .review-heading .link {
+    font-size: 12px;
+  }
+}
+
+@container (max-width: 420px) {
+  .context-step .fact {
+    font-size: 13px;
+  }
+  .context-step .review-fields .brief {
+    margin-top: 4px;
+  }
+  .context-step .review-fields .brief summary {
+    padding-block: 8px;
+  }
+}

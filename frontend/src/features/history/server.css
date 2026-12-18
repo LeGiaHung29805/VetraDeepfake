@@ -1,0 +1,96 @@
+.server {
+  overflow-wrap: anywhere;
+}
+.server .server-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 10px 0 24px;
+}
+.server .brand,
+.server h2 {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.server-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: start;
+  gap: 24px;
+}
+.server .block {
+  margin-top: 22px;
+}
+.server form {
+  max-width: 490px;
+}
+.server form label {
+  display: block;
+  font-size: 15px;
+  margin-top: 20px;
+}
+.server form input,
+.server select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #829f96;
+  background: white;
+  border-radius: 10px;
+  color: inherit;
+  font: inherit;
+  margin: 8px 0;
+}
+.server select,
+.server details,
+.server .badge {
+  margin: 16px 0;
+}
+.server video {
+  width: 100%;
+  max-height: 240px;
+  display: block;
+  margin-bottom: 18px;
+  background: #102824;
+  border-radius: 12px;
+}
+.server-row {
+  display: grid;
+  text-align: left;
+  width: 100%;
+  gap: 6px;
+  border-top: 1px solid var(--line);
+  padding: 14px;
+}
+.server-row[aria-pressed='true'],
+.server-row:hover {
+  background: var(--light);
+  color: var(--green);
+}
+.server .setting input {
+  flex-shrink: 0;
+}
+.server [role='alert'] {
+  color: #942d2d;
+}
+.server button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+@media (max-width: 780px) {
+  .server-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .server .block {
+    padding: 18px;
+  }
+  .server-grid > div {
+    display: contents;
+  }
+  .server-grid > div > section:last-child {
+    order: 3;
+  }
+}

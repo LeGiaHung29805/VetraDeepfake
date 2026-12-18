@@ -1,0 +1,4 @@
+interface:
+  display_name: "VetraDeepfake Training"
+  short_description: "Tiếp tục huấn luyện và đánh giá VetraDeepfake"
+  default_prompt: "Dùng $vetra-training để kiểm tra bàn giao và tiếp tục task thực nghiệm đang mở."

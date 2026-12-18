@@ -1,0 +1,80 @@
+.server .otp-warning {
+  background: #fff1da;
+  color: #783b13;
+  border-left: 4px solid #aa530d;
+  margin: 14px 0;
+  padding: 16px;
+  border-radius: 8px;
+}
+.server .otp-warning p {
+  color: inherit;
+  margin: 6px 0 0;
+}
+.verification {
+  margin: 22px 0;
+  border-block: 1px solid var(--line);
+  padding: 4px 0 18px;
+}
+.verification fieldset {
+  border: 0;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+}
+.verification .guidance,
+.verification .proposal {
+  border-radius: 14px;
+  padding: 18px;
+  background: var(--light);
+  margin: 14px 0;
+}
+.verification .guidance.PAUSE {
+  background: #fff1da;
+  color: #783b13;
+}
+.verification .guidance h3 {
+  margin: 0.5rem 0;
+}
+.verification .guidance p {
+  color: inherit;
+  margin: 0.5rem 0;
+}
+.verification .verify-actions,
+.verification .fact-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.verification .fact-line {
+  justify-content: space-between;
+}
+.verification small {
+  display: block;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.verification .revision {
+  padding: 12px;
+  border-left: 3px solid var(--green);
+  margin: 12px 0;
+  background: #f8fbfa;
+}
+.verification .revision p {
+  margin: 4px 0;
+}
+.verification select {
+  font-size: 15px;
+}
+.verification summary {
+  font-weight: 600;
+  color: var(--green);
+  padding: 8px 0;
+}
+.verification button:disabled {
+  opacity: 0.6;
+}
+.verification .setting input {
+  flex-shrink: 0;
+}

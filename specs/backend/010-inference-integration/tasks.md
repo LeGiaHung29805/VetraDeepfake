@@ -1,0 +1,32 @@
+# Công việc 010 · Tích hợp suy luận
+
+[Spec](spec.md) · [Plan](plan.md) · [IN01–07](quickstart.md) · Đường dẫn tính từ gốc repo. Chưa triển khai.
+
+## 1. Chuẩn bị
+- [ ] T001 FR-01 · Kiểm biên bản training/004 T009 và quyền trong reports/fusion-evaluation.md. Ghi phạm vi và tình trạng thiếu gói vào reports/acceptance.md.
+
+## 2. Điều kiện chung
+- [ ] T002 FR-01, FR-06 · Tách cấu hình thử, kho và giới hạn tài nguyên ở backend/app/inference/config.py. Từ chối cấu hình thiếu hoặc lẫn fixture.
+
+## 3. US1 · Chỉ nhận đúng gói
+- [ ] T003 [P] [US1] FR-01 · Kiểm đầu vào tại backend/app/inference/bundle.py theo [data-model.md](data-model.md) `Bundle.identity`, `Bundle.branches` và `Bundle.fusion`. Kiểm hash trước nạp và probe khi ready.
+- [ ] T004 [P] [US1] FR-02 · Ghim và lọc đúng môi trường tại backend/app/analysis/store.py và backend/app/jobs/leases.py theo [data-model.md](data-model.md) `Job.pin`. Giữ bản cũ qua đổi con trỏ.
+- [ ] T005 [US1] SC-01, SC-02 · Chạy IN01–02 tại backend/tests/test_inference_bundle.py, gồm gói sai và job khác môi trường.
+
+## 4. US2 · Tái lập tín hiệu và P1
+- [ ] T006 [P] [US2] FR-03 · Tái lập biến đổi và điểm từng kênh trong backend/app/inference/channels.py theo [data-model.md](data-model.md) `Measurement.channels`.
+- [ ] T007 [P] [US2] FR-03, FR-04 · Ánh xạ M3/M4, hiệu chuẩn và thiếu kênh trong backend/app/inference/fusion.py theo [data-model.md](data-model.md) `Measurement.technical`. Kiểm bằng logit định trước.
+- [ ] T008 [US2] FR-05 · Liên kết kết quả và mã thiếu ở backend/app/inference/result.py theo [data-model.md](data-model.md) `Measurement.evidence` và hợp đồng 005. Kiểm schema v4.4 trước trả.
+- [ ] T009 [US2] SC-03, SC-04, SC-05 · So tham chiếu và quyền bằng IN03–05 ở backend/tests/test_inference_parity.py. Kiểm riêng phần đã nối của 002, 005.
+
+## 5. US3 · Hoàn tất và phục hồi
+- [ ] T010 [P] [US3] FR-05, FR-06 · Nối worker tại backend/app/jobs/runner.py và backend/app/jobs/leases.py, kiểm heartbeat, giao dịch ghi một lần và dọn tệp. Đồng triển khai với 001 T003.
+- [ ] T011 [P] [US3] FR-07 · Tạo bộ đối chiếu ở backend/tests/inference_comparison.py theo [data-model.md](data-model.md) `Comparison.run`. Khóa dung sai trước đo.
+- [ ] T012 [US3] SC-05, SC-06, SC-07 · Chạy lại IN05 đầu cuối, IN06–07 và kiểm API 001 tại backend/tests/test_inference_worker.py. Đối chiếu lỗi với số đo 008.
+
+## 6. Bàn giao
+- [ ] T013 FR-07 · Ghi IN01–07, ca còn chặn và quyết định vào reports/acceptance.md. Kiểm điều kiện [mở từng phạm vi](../README.md).
+
+## Phụ thuộc và cách chia việc
+
+T001 → T002 → US1 → US2 → US3 → T013. Trong mỗi nhóm có thể làm song song T003/T004, T006/T007 và T010/T011. Bắt đầu với US1 trong kho thử. T008 cần hợp đồng mốc thời gian và nguồn của 005 T001, T004. T008 không chờ 005 T008 kiểm bằng chứng thật. Có thể chuẩn bị ca hợp lệ và ca từ chối trước khi nhận gói. Chỉ đánh dấu phần thật sau đối chiếu trên gói thật. T009 kiểm độc lập đầu ra của bộ suy luận, T012 mới kiểm đường worker. 001 T003 nhận bằng chứng T012, không phải điều kiện để bắt đầu 010.

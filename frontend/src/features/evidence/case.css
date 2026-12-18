@@ -1,0 +1,159 @@
+.owner-evidence {
+  margin: 22px 0;
+  padding: 16px;
+  border: 1px solid #c9ded5;
+  border-radius: 16px;
+  background: #f8fcfa;
+}
+.owner-evidence input[type='file'] {
+  display: block;
+  max-width: 100%;
+  margin: 8px 0;
+}
+.owner-evidence input::file-selector-button {
+  padding: 10px;
+  border: 1px solid #96b4a9;
+  background: white;
+  color: #065e51;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.owner-evidence video[hidden] {
+  display: none;
+}
+.owner-evidence .seek:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.case-evidence {
+  margin: 14px 5px 0;
+  border-top: 1px solid #deebe6;
+  padding-top: 12px;
+}
+.lanes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+.lanes button {
+  font-size: 13px;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  color: #36594f;
+  border-radius: 11px;
+  padding: 8px 2px;
+  flex-wrap: wrap;
+  min-height: 44px;
+}
+.lanes svg {
+  width: 17px;
+  height: 17px;
+}
+.lanes button[aria-pressed='true'] {
+  background: #dff4ec;
+  color: #005344;
+  font-weight: 650;
+}
+.lane-body {
+  padding: 14px 4px 0;
+}
+.lane-body p,
+.access-card p {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 9px 0;
+  color: #405e57;
+}
+.lane-body > svg,
+.lane-body input {
+  display: block;
+  width: 100%;
+  accent-color: #006654;
+}
+.lane-body .row {
+  margin: 4px 0;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.lane-body .link {
+  font-size: 13px;
+}
+.access-card {
+  margin-top: 16px;
+  padding: 20px;
+}
+.access-card h2 {
+  display: flex;
+  gap: 9px;
+  font-size: 19px;
+  line-height: 1.4;
+}
+.access-card h2 svg {
+  color: #087766;
+  flex: none;
+}
+.access-card .setting {
+  font-size: 14px;
+  gap: 10px;
+  cursor: pointer;
+}
+.access-card input {
+  flex: none;
+}
+.access-card small,
+.request b {
+  display: block;
+}
+.access-card details,
+.request {
+  margin-top: 14px;
+  font-size: 14px;
+}
+.request {
+  background: #eff7f4;
+  padding: 14px;
+  border-radius: 14px;
+}
+.request small {
+  margin-top: 8px;
+}
+.request button:disabled {
+  opacity: 1;
+  color: #52675e;
+  background: #e4ece7;
+}
+.case-view .work {
+  grid-template-areas: 'player chat' 'privacy chat' 'notes notes';
+  grid-template-rows: auto 1fr;
+  row-gap: 0;
+}
+.case-view .work > .chat {
+  grid-area: chat;
+}
+.case-view .work > .access-card {
+  grid-area: privacy;
+}
+@media (max-width: 880px) {
+  .case-view .work {
+    grid-template-areas: 'player' 'chat' 'privacy' 'notes';
+    grid-template-rows: auto;
+    row-gap: 16px;
+  }
+  .access-card {
+    margin: 0;
+  }
+}
+@media (max-width: 550px) {
+  .lanes button {
+    flex-direction: column;
+    font-size: 12px;
+  }
+  .access-card {
+    padding: 14px;
+  }
+  .lane-body .row {
+    justify-content: start;
+  }
+}

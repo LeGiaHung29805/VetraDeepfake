@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vetra Feature Branch"
+  short_description: "Tạo nhánh riêng cho mỗi lần bổ sung tính năng"
+  default_prompt: "Use $vetra-feature-branch to create a new branch before changing Vetra."

@@ -1,6 +1,6 @@
 # Rà phản hồi
 
-Mốc [008-knowledge-release](../../../specs/008-knowledge-release/spec.md) · phạm vi cần triển khai.
+Mốc [backend/003-knowledge-release](../../../specs/backend/003-knowledge-release/spec.md) · phạm vi cần triển khai.
 
 - **Đầu vào:** Phản hồi đã nhận và quyền reviewer.
 - **Xử lý:** Ghi kết quả rà, lý do và liên kết phản hồi nguồn.

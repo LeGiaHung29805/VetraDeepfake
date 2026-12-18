@@ -1,0 +1,147 @@
+.operator {
+  max-width: 1180px;
+}
+.op-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.operator header {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 38px;
+}
+.operator .console-logo {
+  margin: 0 auto 0 0;
+}
+.op-section,
+.op-login {
+  padding: clamp(16px, 3vw, 32px);
+}
+.op-login {
+  max-width: 480px;
+  margin: 5vh auto;
+}
+.op-login .primary {
+  width: 100%;
+  margin-top: 14px;
+}
+.op-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 212px), 1fr));
+  gap: 12px;
+  align-items: end;
+}
+.desk .op-filters label:not(.setting) {
+  margin: 0;
+}
+.op-filters input,
+.op-filters select,
+.op-login input {
+  width: 100%;
+  box-sizing: border-box;
+}
+.op-filters .row {
+  min-height: 46px;
+}
+.op-owner {
+  grid-column: 1/-1;
+  color: #075b4c;
+}
+.op-section > p,
+.op-detail p,
+.op-login p {
+  color: #536962;
+  line-height: 1.6;
+  font-size: 14px;
+}
+.op-section > p {
+  margin: 24px 0 12px;
+}
+.operator .op-row {
+  display: grid;
+  width: 100%;
+  text-align: left;
+  grid-template-columns: 1fr 1.1fr 1.3fr 1.1fr 24px;
+  gap: 12px;
+  padding: 18px 8px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.op-row small {
+  display: block;
+  color: #526864;
+  font-weight: 400;
+}
+.op-row:hover {
+  background: #f6faf8;
+}
+.op-risk {
+  font-weight: 600;
+  color: #086c59;
+}
+.op-risk.PAUSE {
+  color: #9b431b;
+}
+.op-detail {
+  width: min(740px, 94vw);
+  max-height: 90dvh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  padding: clamp(16px, 3vw, 32px);
+  color: inherit;
+}
+.op-detail h2 {
+  margin: 0;
+}
+.op-detail dl > div {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.op-detail dt {
+  color: #526864;
+}
+.op-detail dd {
+  margin: 0;
+}
+.op-detail .primary {
+  margin-top: 14px;
+}
+.op-locked {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f4f7f6;
+  border-radius: 12px;
+  padding: 18px;
+}
+.op-locked svg {
+  flex-shrink: 0;
+}
+@media (max-width: 760px) {
+  .operator .op-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 12px;
+  }
+  .op-row > svg {
+    display: none;
+  }
+  .op-detail dl > div {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  .desk.operator h1 {
+    font-size: 26px;
+  }
+  .operator header {
+    margin-bottom: 22px;
+  }
+}

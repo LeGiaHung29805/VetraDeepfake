@@ -1,6 +1,6 @@
 # Nguồn và tác vụ quét
 
-Mốc [008-knowledge-release](../../../specs/008-knowledge-release/spec.md) · phạm vi cần triển khai.
+Mốc [backend/003-knowledge-release](../../../specs/backend/003-knowledge-release/spec.md) · phạm vi cần triển khai.
 
 - **Đầu vào:** Nguồn đăng ký, quyền thu thập và phiên bản.
 - **Xử lý:** Kiểm quyền, đưa scan vào hàng đợi, khử trùng và cung cấp tiến trình theo job_id.

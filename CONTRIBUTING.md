@@ -1,15 +1,15 @@
 # Làm việc cùng nhóm
 
-1. Mở [danh sách mốc](specs/README.md), kiểm tra đầu ra bước trước và chọn task đầu tiên còn mở. Trong PR ghi đường dẫn và mã task, ví dụ `002-data-protocol/T001`.
-2. Tạo branch từ main, ví dụ `git switch -c 002-data-protocol`. Đọc [hiến chương](.specify/memory/constitution.md), spec, plan, tasks và tài liệu thiết kế được dẫn trong spec.
+1. Mở [danh sách mốc](specs/README.md), kiểm tra đầu ra bước trước và chọn task đầu tiên còn mở. Trong PR ghi đường dẫn và mã task, ví dụ `training/001-data-protocol/T001`.
+2. Chọn nhánh theo [bảng bàn giao](docs/next_turn/README.md). Giữ tên nhánh hiện hữu khi số thứ tự thư mục thay đổi. Đọc [hiến chương](.specify/memory/constitution.md), spec, plan, tasks và tài liệu thiết kế được dẫn trong spec.
 3. Để chọn một mốc đã có, chạy hai dòng sau từ gốc repo bằng PowerShell 7. Script lưu con trỏ feature riêng trên máy để Codex tiếp tục đúng mốc.
 
 ```powershell
-$env:SPECIFY_FEATURE_DIRECTORY = 'specs/002-data-protocol'
+$env:SPECIFY_FEATURE_DIRECTORY = 'specs/training/001-data-protocol'
 ./.specify/scripts/powershell/check-prerequisites.ps1 -RequireSpec -RequireTasks -Json
 ```
 
-4. Mở Codex ở gốc repo. Với spec đã chọn, dùng `$speckit-analyze` để rà hoặc `$speckit-implement` kèm mã task. Với tính năng mới, dùng lần lượt `$speckit-specify`, `$speckit-plan`, `$speckit-tasks`, đọc kết quả từng bước trước khi tiếp tục. Phiên bản CLI đã dùng là 1.5.0. [Hướng dẫn GitHub Spec Kit](https://github.com/github/spec-kit)
+4. Mở Codex ở gốc repo. Với spec đã chọn, dùng `$speckit-analyze` để rà hoặc `$speckit-implement` kèm mã task. Với tính năng mới, đặt SPECIFY_FEATURE_DIRECTORY theo mẫu `specs/<mảng>/<NNN>-<tên>` với số kế tiếp trong mảng, rồi dùng lần lượt `$speckit-specify`, `$speckit-plan`, `$speckit-tasks`, đọc kết quả từng bước trước khi tiếp tục. Phiên bản CLI đã dùng là 1.5.0. [Hướng dẫn GitHub Spec Kit](https://github.com/github/spec-kit)
 5. Kiểm tra bản bàn giao bằng các lệnh dưới đây và chạy các ca SC của task.
 
 ```powershell

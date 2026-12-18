@@ -1,0 +1,248 @@
+import { chromium } from 'playwright'
+import assert from 'node:assert/strict'
+
+const origin = process.argv[3]
+assert.match(origin, /^https:\/\/127\.0\.0\.1:\d+$/)
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
+try {
+  const context = await browser.newContext({ ignoreHTTPSErrors: true })
+  const page = await context.newPage()
+  const schema = await (await context.request.get(origin + '/openapi.json')).json()
+  assert.ok(schema.paths['/api/v1/deepfake/analyze'].post.requestBody)
+  page.setDefaultTimeout(10000)
+  page.on('pageerror', (e) => {
+    console.error(e)
+    process.exitCode = 1
+  })
+  const button = (name) => page.getByRole('button', { name, exact: true }).click()
+  const check = (text) => page.getByText(text, { exact: false }).first().waitFor()
+  const access = page.getByLabel('Cho chuyên viên xem video')
+  async function enter(name, create = true) {
+    if (create) {
+      await button('Tạo tài khoản')
+      await page.getByLabel('Tên hiển thị').fill(name)
+    }
+    await page.getByLabel('Tên đăng nhập').fill(name)
+    await page.getByLabel('Mật khẩu').fill('test-password-only')
+    await button(create ? 'Đăng ký' : 'Đăng nhập')
+    await check('Hồ sơ của ' + name)
+  }
+  const picker = (tab = page) => tab.getByLabel('Chọn video trên thiết bị')
+  const video = (tab = page) => tab.locator('.owner-evidence video')
+  const file = (id) => 'public/samples/' + id + (id === '08' ? '' : '-voice') + '.mp4'
+  const outgoing = []
+  page.on('request', (req) => {
+    if (req.method() !== 'GET') outgoing.push(req.url())
+  })
+  async function play(id, start) {
+    const before = outgoing.length
+    const response = page.waitForResponse((res) => res.url().endsWith('/evidence') && res.ok())
+    await picker().setInputFiles(file(id))
+    await check('Đã khớp tệp với hồ sơ.').catch(async (err) => {
+      console.error(id, await page.locator('.owner-evidence [role=status]').allTextContents())
+      throw err
+    })
+    const data = await (await response).json()
+    assert.equal(outgoing.length, before)
+    if (start === null) {
+      assert.equal(await page.locator('.owner-evidence .seek').count(), 0)
+      await check('Không có đoạn khớp')
+      return
+    }
+    const seek = page.locator('.owner-evidence .seek')
+    assert.equal(await seek.isEnabled(), true)
+    await seek.click()
+    const at = await video().evaluate((v) => {
+      v.pause()
+      return v.currentTime
+    })
+    assert.ok(at >= start && at < start + 1, 'Unexpected seek to ' + at)
+    await button('Hình ảnh')
+    await check('Không có bản đồ vùng mặt')
+    assert.equal(await page.locator('.owner-evidence img').count(), 0)
+    await button('Đồng bộ')
+    await check('Không có phép đo đồng bộ')
+    await button('Giọng nói')
+    await page.getByLabel('Tua theo dạng sóng').waitFor()
+    await button('Nội dung')
+    return data.evidence[0].id
+  }
+  async function feedback(id) {
+    await page.getByLabel('Mục phản hồi').selectOption('SEGMENT')
+    const received = page.waitForResponse((res) => res.url().endsWith('/feedback'))
+    await button('Gửi phản hồi')
+    const response = await received
+    assert.equal(response.status(), 200)
+    assert.equal(response.request().postDataJSON().evidence_id, id)
+    await check('Đã ghi nhận phản hồi')
+  }
+  await page.goto(origin)
+  await enter('alice')
+  await button('Gửi video mẫu')
+  await check('Video đã hết hạn')
+  assert.equal(await access.isChecked(), false)
+  await picker().setInputFiles(file('02'))
+  await check('Tệp không khớp')
+  assert.equal(await video().getAttribute('src'), null)
+  await play('01', 6)
+  await access.click()
+  await check('Lịch sử quyền · 1')
+  await page.reload()
+  await page.locator('.server-row').first().click()
+  await check('Lịch sử quyền · 1')
+  assert.equal(await access.isChecked(), true)
+  assert.equal(await video().getAttribute('src'), null)
+  await play('01', 6)
+  await access.click()
+  await check('Lịch sử quyền · 2')
+  assert.equal(await video().getAttribute('src'), null)
+  assert.equal(await access.isChecked(), false)
+  await button('Bắt đầu xác minh')
+  await check('Câu 1/3')
+  await button('Có')
+  await check('Tạm dừng')
+  await page.reload()
+  await check('Câu 2/3')
+  await button('Dừng hỏi')
+  await check('Đã dừng hỏi.')
+  await button('Chốt hướng dẫn')
+  await button('Mở sửa hướng dẫn')
+  await button('Rút Bị thúc giục')
+  await check('Xác minh thêm')
+  await page.getByText('Bổ sung hoặc sửa dữ kiện').click()
+  await page.getByLabel('Dữ kiện', { exact: true }).selectOption('PAY')
+  await page.getByLabel('Giá trị', { exact: true }).selectOption('YES')
+  await button('Xem đề xuất')
+  await page.reload()
+  await button('Xác nhận dữ kiện')
+  await page.getByLabel('Cho phép góp mã chủ đề').check()
+  await button('Chốt hướng dẫn')
+  await button('Rút quyền góp mã')
+  await check('Lịch sử quyền · 4')
+  await page.getByText('Lịch sử hướng dẫn · 5 bản').click()
+  assert.equal(await page.locator('.revision').filter({ hasText: 'Đã chốt' }).count(), 2)
+  const id01 = await play('01', 6)
+  await page.getByText('Phản hồi về bản 5').click()
+  await feedback(id01)
+  await page.setViewportSize({ width: 360, height: 800 })
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
+  await page.getByLabel('Tình huống').selectOption('08')
+  await button('Gửi video mẫu')
+  await check('Chưa đủ tín hiệu')
+  assert.equal(await video().getAttribute('src'), null)
+  await play('08', null)
+  await button('Giọng nói')
+  await check('Mẫu này không có âm thanh')
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
+  await button('Xóa hồ sơ')
+  await button('Xác nhận xóa')
+  await check('Đã tiếp nhận yêu cầu xóa')
+  const other = await page.context().newPage()
+  await other.goto(origin)
+  await other.locator('.server-row').first().click()
+  await other.getByText('Lịch sử quyền · 4').waitFor()
+  await other.getByText('Bản 5 · Đã chốt').waitFor()
+  await picker(other).setInputFiles(file('01'))
+  await video(other).waitFor()
+  await button('Đăng xuất')
+  await other.getByRole('button', { name: 'Đăng nhập', exact: true }).waitFor()
+  assert.equal(await other.getByRole('checkbox').count(), 0)
+  assert.equal(await video(other).count(), 0)
+  await enter('bobby')
+  await other.getByText('Hồ sơ của bobby').waitFor()
+  assert.equal(await other.getByRole('checkbox').count(), 0)
+  await other.close()
+  await check('Chưa có hồ sơ.')
+  assert.equal(await access.count(), 0)
+  await button('Đăng xuất')
+  await enter('alice', false)
+  await page.locator('.server-row').first().click()
+  await check('Lịch sử quyền · 4')
+  await check('Bản 5 · Đã chốt')
+  assert.equal(await access.isChecked(), false)
+  assert.equal(await page.locator('.server-row').count(), 1)
+  // SC-06. Test the pre-session alert independently of the verification command.
+  await page.getByLabel('Tình huống').selectOption('03')
+  const starts = []
+  page.on('request', (req) => {
+    if (req.url().endsWith('/verify/start')) starts.push(req.headers()['verification-mode'])
+  })
+  await button('Gửi video mẫu')
+  const alert = page.getByRole('alert').filter({ hasText: 'Không chia sẻ mã OTP' })
+  await alert.waitFor()
+  assert.equal(starts.length, 0)
+  // Keep the same sample ID and vary only the observed polarity in the UI.
+  // These response overrides are removed before the real session starts.
+  const jobs = '**/web/api/v1/deepfake/jobs/*'
+  for (const polarity of ['NEGATED', 'QUOTED', 'UNCERTAIN']) {
+    await page.route(jobs, async (route) => {
+      const response = await route.fetch()
+      const data = await response.json()
+      data.events = data.events.map((e) => ({ ...e, polarity }))
+      await route.fulfill({ response, json: data })
+    })
+    await page.reload()
+    await check('Trả lời tối đa ba câu')
+    assert.equal(await alert.count(), 0)
+    await page.unroute(jobs)
+  }
+  await page.reload()
+  await alert.waitFor()
+  assert.equal(starts.length, 0)
+  const started = page.waitForResponse((res) => res.url().endsWith('/verify/start'))
+  await button('Bắt đầu xác minh')
+  const session = await (await started).json()
+  assert.deepEqual(starts, [undefined])
+  const noQuestions = async () => {
+    await alert.waitFor()
+    await page.getByRole('heading', { name: 'Tạm dừng', exact: true }).waitFor()
+    assert.equal(await page.getByText(/^Câu [1-3]\/3/).count(), 0)
+    assert.equal(await page.getByRole('button', { name: 'Dừng hỏi' }).count(), 0)
+    const url = origin + '/web/api/v1/deepfake/verify/sessions/' + session.session_id
+    const state = await (await context.request.get(url)).json()
+    const ctx = await (await context.request.get(url + '/context')).json()
+    assert.equal(state.action, 'PAUSE')
+    assert.equal(state.asked_count, 0)
+    assert.equal(ctx.asked_count, 0)
+    assert.equal(ctx.current_question, undefined)
+  }
+  await noQuestions()
+  await page.reload()
+  await noQuestions()
+  await page.getByText('Bổ sung hoặc sửa dữ kiện').click()
+  await page.getByLabel('Dữ kiện', { exact: true }).selectOption('AUTH')
+  await page.getByLabel('Giá trị', { exact: true }).selectOption('NO')
+  await button('Xem đề xuất')
+  await button('Xác nhận dữ kiện')
+  await check('Lời xác nhận khác với quan sát')
+  await noQuestions()
+  await button('Chốt hướng dẫn')
+  await button('Mở sửa hướng dẫn')
+  await check('Bản 3 · Đang xem xét')
+  await noQuestions()
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
+  console.log('SC-06 · OTP, polarity, zero questions, conflict, reload, reopen OK')
+  await play('03', 6)
+  for (const id of ['02', '10', '14']) {
+    await page.getByLabel('Tình huống').selectOption(id)
+    const accepted = page.waitForResponse((res) => res.url().endsWith('/analyze'))
+    await button('Gửi video mẫu')
+    const rid = (await (await accepted).json()).request_id
+    await check(rid.slice(0, 8))
+    await check('Bằng chứng minh họa · Mẫu ' + id)
+    const evidenceId = await play(id, id === '02' ? 0 : 6)
+    await button('Bắt đầu xác minh')
+    await page.getByText('Phản hồi về bản 1').click()
+    await feedback(evidenceId)
+    assert.equal(
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      true,
+    )
+  }
+  console.log('SC-05 · six local videos, SHA-256, playback, consent, SEGMENT OK')
+  await page.goto('about:blank')
+  await context.close()
+  console.log('HTTPS · owner, consent, expiry, delete, reload, account change OK')
+} finally {
+  await browser.close()
+}

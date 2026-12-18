@@ -1,6 +1,6 @@
 # Theo dõi tác vụ
 
-Mốc [005-analysis-api](../../../../specs/005-analysis-api/spec.md) · phạm vi cần triển khai.
+Mốc [backend/001-analysis-api](../../../../specs/backend/001-analysis-api/spec.md) · phạm vi cần triển khai.
 
 - **Đầu vào:** request_id và kết quả poll.
 - **Xử lý:** Hiện trạng thái hàng đợi, đang chạy, lỗi, hủy hoặc hoàn tất. Dừng poll khi rời hồ sơ hoặc có trạng thái cuối.

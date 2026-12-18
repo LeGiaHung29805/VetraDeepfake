@@ -1,6 +1,6 @@
 # Phân quyền
 
-Mốc [005-analysis-api](../../../specs/005-analysis-api/spec.md) · phạm vi cần triển khai.
+Mốc [backend/001-analysis-api](../../../specs/backend/001-analysis-api/spec.md) · phạm vi cần triển khai.
 
 - **Đầu vào:** Danh tính đã xác thực, role và chủ hồ sơ.
 - **Xử lý:** Đối chiếu x-required-role từng operation. Lọc ownership khi đọc và khi ghi trong cùng giao dịch.

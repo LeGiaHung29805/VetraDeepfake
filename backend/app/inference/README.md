@@ -1,6 +1,6 @@
 # Worker suy luận
 
-Mốc [005-analysis-api](../../../specs/005-analysis-api/spec.md) · phạm vi cần triển khai.
+Mốc [backend/001-analysis-api](../../../specs/backend/001-analysis-api/spec.md) · phạm vi cần triển khai.
 
 - **Đầu vào:** Job hợp lệ, media và phiên bản model/calibration đã ghim.
 - **Xử lý:** Lấy lease, gọi adapter hai nhánh, xác định B1/B2/B3/NONE. Ghi technical, provenance và trạng thái cuối nguyên tử.
