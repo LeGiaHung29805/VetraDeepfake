@@ -1,4 +1,4 @@
-"""Create a fresh numbered local branch, never update an existing ref."""
+"""Create a fresh feature/ or fix/ local branch, never update an existing ref."""
 
 import argparse
 import re
@@ -14,8 +14,12 @@ def main():
     parser.add_argument("name")
     parser.add_argument("--base", default="main")
     args = parser.parse_args()
-    if not re.fullmatch(r"[0-9]{3}-[a-z0-9]+(?:-[a-z0-9]+)*", args.name):
-        parser.error("Expected NNN-feature-name")
+    if not re.fullmatch(r"(?:feature|fix)/[a-z0-9]+(?:[._-][a-z0-9]+)*", args.name):
+        parser.error("Expected feature/<name> or fix/<name>")
+    if subprocess.run(
+        ["git", "check-ref-format", "--branch", args.name], check=False, capture_output=True
+    ).returncode:
+        parser.error("Invalid Git branch name")
     refs = git("for-each-ref", "--format=%(refname:short)", "refs/heads").splitlines()
     if args.base not in refs:
         parser.error("Expected existing local base branch")
@@ -24,7 +28,7 @@ def main():
     taken = {item.lower() for item in refs}
     name = args.name
     suffix = 2
-    while name in taken:
+    while name.lower() in taken:
         name = f"{args.name}-{suffix:02}"
         suffix += 1
     git("switch", "--no-guess", "-c", name, "refs/heads/" + args.base)

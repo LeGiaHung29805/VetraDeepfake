@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   ApiError,
   call,
@@ -12,7 +12,7 @@ import {
 import { interval, type Evidence } from '../evidence/manifest'
 import './verification.css'
 
-const codes: Record<string, string> = {
+export const codes: Record<string, string> = {
   PRESS: 'Bị thúc giục',
   PAY: 'Yêu cầu chuyển tiền',
   AUTH: 'Yêu cầu mã xác thực',
@@ -26,20 +26,20 @@ const codes: Record<string, string> = {
   UNVERIFIED_ORIGIN: 'Nguồn đáng ngờ',
   CONFLICT: 'Lời xác nhận khác với quan sát',
 }
-const actions: Record<string, string> = {
+export const actions: Record<string, string> = {
   PAUSE: 'Tạm dừng',
   VERIFY: 'Xác minh thêm',
   INSUFFICIENT: 'Chưa đủ dữ kiện',
   NO_MATCH: 'Chưa khớp quy tắc',
 }
-const advice: Record<string, string> = {
+export const advice: Record<string, string> = {
   PAUSE: 'Không gửi mã, chuyển tiền hay cài ứng dụng. Gọi lại qua số đã lưu.',
   VERIFY: 'Hãy kiểm tra với người gửi qua một kênh độc lập.',
   INSUFFICIENT: 'Hãy xin bản gốc hoặc hỏi lại người gửi.',
   NO_MATCH: 'Kết quả này không bảo đảm an toàn.',
 }
-const values: Record<string, string> = { YES: 'Có', NO: 'Không', UNKNOWN: 'Chưa rõ' }
-const names = (keys: string[]) => keys.map((k) => codes[k] ?? k).join(' · ')
+export const values: Record<string, string> = { YES: 'Có', NO: 'Không', UNKNOWN: 'Chưa rõ' }
+export const names = (keys: string[]) => keys.map((k) => codes[k] ?? k).join(' · ')
 type Fact = { code: string; value: string; fact_id: string; depends_on: string[] }
 type Context = {
   version: number
@@ -48,7 +48,7 @@ type Context = {
   asked_count: number
   finalized: boolean
   facts: Fact[]
-  current_question?: { question_id: string; ordinal: number }
+  current_question?: { question_id: string; ordinal: number; reason_code: string }
   pending_proposal?: { proposal_id: string; items: Fact[] }
   consent_version: number
 }
@@ -66,7 +66,22 @@ type Revision = {
   finalized_at?: string
 }
 type HistoryPage = { items: Revision[]; next_cursor?: string }
+export type VerificationView = {
+  sid?: string
+  data?: { s: Session; c: Context; report: Report }
+  past: HistoryPage
+  error: string
+  disabled: boolean
+  busy: boolean
+  expired: boolean
+  sent: string
+  skipQuestions: boolean
+  send: (op: string, fields?: Record<string, unknown>, headers?: Record<string, string>) => void
+  reload: () => void
+  more: () => void
+}
 type Props = {
+  children?: (view: VerificationView) => ReactNode
   segment?: Evidence
   rid: string
   user: User
@@ -79,6 +94,7 @@ type Props = {
 
 export default function Verification({
   rid,
+  children,
   segment,
   user,
   initial,
@@ -100,10 +116,12 @@ export default function Verification({
   const [reason, rate] = useState('USEFUL')
   const [sent, receipt] = useState('')
   const generation = useRef(0)
+  const requests = useRef(new AbortController())
   const retry = useRef<{ payload: string; key: ReturnType<typeof crypto.randomUUID> } | null>(null)
   const path = W + '/verify/sessions/' + sid
   const historyPath = W + '/assessments/' + rid + '/revisions'
-  const get = <T,>(url: string) => call<T>(url, 'GET', undefined, user)
+  const get = <T,>(url: string) =>
+    call<T>(url, 'GET', undefined, user, undefined, undefined, requests.current.signal)
   const c = data?.c,
     d = data?.report.decision
   const disabled = locked || busy
@@ -178,10 +196,12 @@ export default function Verification({
     }
   }
   useEffect(() => {
+    requests.current = new AbortController()
     if (initial && !sid) setSid(initial)
     if (sid) void run(load)
     return () => {
       generation.current++
+      requests.current.abort()
     }
   }, [sid, initial, user])
   useEffect(() => {
@@ -260,6 +280,27 @@ export default function Verification({
       }
     })
   }
+  if (children)
+    return children({
+      sid,
+      data,
+      past,
+      error,
+      disabled,
+      busy,
+      expired,
+      sent,
+      skipQuestions,
+      send,
+      reload: () => void run(load),
+      more: () =>
+        void run(async (id) => {
+          const next = await get<HistoryPage>(
+            historyPath + '?cursor=' + encodeURIComponent(past.next_cursor!),
+          )
+          if (id === generation.current) setPast({ ...next, items: [...past.items, ...next.items] })
+        }),
+    })
   return (
     <section className="verification" aria-label="Xác minh dữ kiện">
       <h3>Xác minh dữ kiện</h3>

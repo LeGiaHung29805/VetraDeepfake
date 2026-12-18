@@ -1,0 +1,332 @@
+.service-case .case-title h1 {
+  font-size: clamp(23px, 3vw, 34px);
+}
+.service-player {
+  padding-bottom: 14px;
+}
+.service-player video[hidden] {
+  display: none;
+}
+.service-video-empty {
+  min-height: 240px;
+  background: #f0f6f3;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  text-align: center;
+  padding: 20px;
+}
+.service-video-empty > svg {
+  color: #669d8b;
+  width: 38px;
+  height: 38px;
+}
+.service-player .service-file {
+  margin: 16px 8px 0;
+  font-size: 13px;
+}
+.service-file summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+.service-file input {
+  max-width: 100%;
+}
+.service-player .row {
+  justify-content: space-between;
+}
+.service-case .service-chat {
+  display: flex;
+  flex-direction: column;
+  min-height: 620px;
+}
+.service-case .service-chat .companion {
+  justify-content: center;
+  position: relative;
+  min-height: 194px;
+}
+.service-case .service-chat .conversation {
+  flex: 1;
+  min-height: 170px;
+  max-height: 340px;
+  padding: 20px;
+}
+.service-case .service-chat .compose {
+  padding: 16px 20px 20px;
+  border-top: 1px solid var(--line);
+  margin-top: auto;
+}
+.service-compose-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 13px;
+}
+.service-compose-top > details {
+  max-width: 70%;
+}
+.service-compose-top summary {
+  cursor: pointer;
+  color: #076854;
+}
+.service-compose-top p {
+  line-height: 1.6;
+}
+.service-case fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.service-case .compose .actions {
+  display: flex;
+  gap: 9px;
+  flex-wrap: nowrap;
+}
+.service-case .compose .actions button {
+  flex: 1;
+  white-space: normal;
+  line-height: 1.5;
+}
+.service-case .compose form {
+  display: flex;
+  align-items: flex-end;
+  background: #fff;
+  border: 1px solid #b9cfc7;
+  border-radius: 14px;
+  padding: 7px;
+  margin-bottom: 8px;
+}
+.service-case .compose textarea {
+  resize: vertical;
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  max-height: 100px;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.6;
+  border: 0;
+  background: transparent;
+  padding: 6px 8px;
+}
+.service-case .compose form button {
+  padding: 10px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #e3f3ed;
+  color: #076854;
+}
+.service-case .compose .setting {
+  font-size: 13px;
+  line-height: 1.6;
+}
+.service-case .compose .setting input {
+  flex-shrink: 0;
+}
+.service-case .compose .finish {
+  display: flex;
+  width: 100%;
+  margin-top: 14px;
+}
+.service-inline-error {
+  margin: 12px 18px;
+  color: #9b431b;
+}
+.service-case .quote-link {
+  align-self: flex-start;
+}
+.service-case .conclusion {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 360px;
+}
+.service-case .result-details {
+  flex: 1;
+  max-height: 305px;
+  overflow: auto;
+  padding: 18px 22px;
+}
+.service-case .result-details p {
+  line-height: 1.7;
+}
+.service-case .rating {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 22px;
+}
+.service-case .result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 18px 22px;
+  border-top: 1px solid var(--line);
+  margin-top: auto;
+}
+.service-case .result-actions .primary,
+.service-case .result-actions .secondary {
+  flex: 1;
+}
+.service-case .case-options {
+  width: min(680px, 94vw);
+  max-height: 86dvh;
+  overflow: auto;
+}
+.service-case .case-options h2 {
+  font-size: 21px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.service-case .case-options .row {
+  justify-content: space-between;
+}
+.service-case .case-options select {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #a5c2b5;
+  border-radius: 10px;
+  background: white;
+  font: inherit;
+}
+.service-case .case-options .setting {
+  line-height: 1.6;
+}
+.service-case .case-options details {
+  margin: 18px 0;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.service-case .case-options details p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+.service-confirm {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #082d2477;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.service-confirm > .panel {
+  padding: 28px;
+  max-width: 480px;
+}
+.service-confirm button {
+  margin: 5px;
+}
+.service-case .safety p {
+  font-weight: 400;
+  margin-bottom: 0;
+}
+@media (max-width: 880px) {
+  .service-case .service-chat {
+    min-height: 560px;
+  }
+  .service-case .service-chat .companion {
+    min-height: 150px;
+  }
+  .service-case .case-player {
+    position: static;
+  }
+}
+@media (max-width: 600px) {
+  .service-case .service-chat .conversation {
+    max-height: 300px;
+    padding: 15px;
+  }
+  .service-case .service-chat .compose {
+    padding: 14px;
+  }
+  .service-case .bubble {
+    max-width: 100%;
+    font-size: 15px;
+  }
+  .service-case .bubble h2 {
+    font-size: 18px;
+  }
+  .service-video-empty {
+    min-height: 180px;
+  }
+  .service-case .steps {
+    margin-inline: 0;
+  }
+  .service-case .case-title {
+    gap: 10px;
+  }
+  .service-case .case-options {
+    padding: 18px;
+  }
+}
+
+.service-confirm:not([open]) {
+  display: none;
+}
+.service-confirm[open] {
+  display: block;
+  inset: 0;
+  width: min(480px, 90vw);
+  height: fit-content;
+  background: white;
+  padding: 28px;
+  z-index: 100;
+}
+.service-confirm::backdrop {
+  background: #082d2477;
+}
+
+.service-case .service-chat {
+  min-height: 0;
+}
+.service-case .service-chat .conversation {
+  min-height: 0;
+  max-height: none;
+  flex: 1 1 0;
+}
+.service-case .service-video-empty {
+  grid-area: player;
+}
+.service-case:focus {
+  outline: none;
+}
+.service-case:has(> .safety) {
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+}
+@media (max-width: 767px) {
+  .service-case .case-actions a {
+    font-size: 0;
+    width: 44px;
+    justify-content: center;
+  }
+  .service-case .case-actions a svg {
+    width: 18px;
+  }
+  .service-case .case-title h1 {
+    font-size: 16px;
+    line-height: 1.25;
+  }
+  .service-case .case-title .badge {
+    font-size: 11px;
+    white-space: nowrap;
+    padding: 5px 8px;
+  }
+  .service-case .service-chat .companion {
+    min-height: 120px;
+  }
+  .service-case:has(> .safety) {
+    grid-template-rows: auto auto auto auto;
+  }
+}

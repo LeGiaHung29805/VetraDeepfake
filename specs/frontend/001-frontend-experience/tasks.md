@@ -1,12 +1,14 @@
 # Công việc frontend/001 · Frontend
 
+**19/12/2026 · Vee ghép dịch vụ trên mẫu** · [Phạm vi và vị trí hiện hành](integration.md) · [Bằng chứng](../../../reports/vee-integration.md). T009–T010 giữ mở cho đường tiếp nhận tệp thật. T015, T025–T027 còn phần đối chiếu ngoài phạm vi dịch vụ đang có.
+
 **17/12/2026 · Bổ sung FR01–07** · [Tài khoản, giám sát và rà soát hai giao diện](accounts-monitoring.md). T009–T011 và T025–T027 còn mở cho dịch vụ, quyền thật và kiểm thử ngoài trình duyệt tự động.
 
 **17/12/2026 · US5** · [Bản mẫu theo Workbench](admin-evidence.md). T021–T024 dùng chung Knowledge.tsx, Admin.tsx, Models.tsx và shared/context.ts. Đã thử luồng cục bộ, các mục tích hợp quyền và dịch vụ vẫn mở.
 
 **Cập nhật US3–US4** · [Video và chat Vee](context-chat.md) thay thứ tự công bố kết quả trước hội thoại trong bản mẫu. Giữ nhắc an toàn tức thời khi xin OTP. Chưa nghiệm thu dịch vụ thật.
 
-[Rà 18 HAX trên bản mẫu](../../../reports/hax.md) · T026 mở đến khi hoàn tất SC06, bao gồm trình đọc màn hình. T016–T019 và T023 mới có một phần trên dữ liệu mẫu.
+[Rà 18 HAX trên bản mẫu](../../../reports/hax.md) · T026 mở đến khi hoàn tất SC06, bao gồm trình đọc màn hình. T016–T020 đã nối dịch vụ trên mẫu trong đợt 19/12. T023 còn một phần cục bộ.
 
 [Spec](spec.md) · [UI](ui.md) · [Dữ liệu](data-model.md) · [API](contracts/api.md) · [Ca SC](quickstart.md)
 
@@ -21,7 +23,7 @@
 ## 2 · Nền tảng
 - [x] T003 Tách nguồn local/demo/service, định danh lượt xem và dọn dữ liệu khi đổi hồ sơ trong frontend/src/shared/context.ts.
 - [x] T004 [P] Dựng trạng thái lỗi, rỗng, bận và thông báo có nhãn trong frontend/src/shared/Status.tsx.
-- [ ] T005 Tạo client có phân quyền, hủy yêu cầu, xử lý lỗi và khóa chống lặp theo hợp đồng trong frontend/src/shared/api.ts. Chỉ bắt buộc cho tích hợp thật.
+- [x] T005 Tạo client có phân quyền, hủy yêu cầu, xử lý lỗi và khóa chống lặp theo hợp đồng trong frontend/src/shared/api.ts. Chỉ bắt buộc cho tích hợp thật.
 
 ## 3 · US1 P1 · Mở trên máy
 - [x] T006 [P] [US1] Giữ kiểm tra workspace/001, xuất thêm mốc, hash và XAI hợp lệ trong frontend/src/features/report-import/ReportImport.tsx.
@@ -31,7 +33,7 @@
 ## 4 · US2 P1 · Gửi và theo dõi
 - [ ] T009 [P] [US2] Dựng chọn clip, tiền kiểm, TTL, đồng ý và gửi một lần trong frontend/src/features/submission/Submission.tsx.
 - [ ] T010 [P] [US2] Xử lý trạng thái, hủy và phản hồi trễ trong frontend/src/features/job-status/JobStatus.tsx.
-- [ ] T011 [US2] Nối backend/001 qua frontend/src/app/App.tsx và đối chiếu SC02 trong reports/acceptance.md.
+- [x] T011 [US2] Nối backend/001 qua frontend/src/app/App.tsx và đối chiếu SC02 trong reports/acceptance.md.
 
 ## 5 · US3 P1 · Đọc căn cứ
 - [x] T012 [P] [US3] Dựng bộ lọc và các ca 01/02/03/10/14 trong frontend/src/features/scenarios/Scenarios.tsx theo Workbench.
@@ -40,11 +42,11 @@
 - [ ] T015 [US3] Ghép local, mẫu và dữ liệu frontend/002 khi có trong frontend/src/app/App.tsx. Ghi riêng từng nguồn cho SC03 trong reports/acceptance.md.
 
 ## 6 · US4 P2 · Xác minh
-- [ ] T016 [P] [US4] Dựng xác nhận, sửa, rút, bỏ qua, dừng và xử lý xung đột trong frontend/src/features/verification/Verification.tsx. Áp dụng giới hạn Session.
-- [ ] T017 [P] [US4] Dựng hai lựa chọn, chốt và hiển thị hướng dẫn dự phòng trong frontend/src/features/preferences/Preferences.tsx.
-- [ ] T018 [P] [US4] Nối phân trang, tiếp tục và xóa trong frontend/src/features/history/History.tsx.
-- [ ] T019 [P] [US4] Xem trước bản xuất trong frontend/src/features/results/Export.tsx và gửi phản hồi trong frontend/src/features/feedback/Feedback.tsx.
-- [ ] T020 [US4] Nối backend/002 trong frontend/src/app/App.tsx và ghi SC04 trong reports/acceptance.md.
+- [x] T016 [P] [US4] Dựng xác nhận, sửa, rút, bỏ qua, dừng và xử lý xung đột trong frontend/src/features/verification/Verification.tsx. Áp dụng giới hạn Session.
+- [x] T017 [P] [US4] Dựng hai lựa chọn, chốt và hiển thị hướng dẫn dự phòng trong frontend/src/features/verification/ServiceCase.tsx qua lựa chọn giải thích và góp mã.
+- [x] T018 [P] [US4] Nối phân trang, tiếp tục và xóa trong frontend/src/app/HostedApp.tsx và frontend/src/shared/workspace.ts.
+- [x] T019 [P] [US4] Xem trước bản xuất trong frontend/src/features/verification/ServiceCase.tsx và gửi phản hồi qua Verification.tsx.
+- [x] T020 [US4] Nối backend/002 trong frontend/src/app/App.tsx và ghi SC04 trong reports/acceptance.md.
 
 ## 7 · US5 P3 · Quản trị
 - [ ] T021 [P] [US5] Dựng đăng ký, quét, trùng và đề xuất trong frontend/src/features/admin/sources/Sources.tsx.
