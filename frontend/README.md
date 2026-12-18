@@ -1,6 +1,8 @@
 # Frontend VetraDeepfake
 
-**Xác minh 002** · Sau khi gửi mẫu trên máy chủ, chọn **Bắt đầu xác minh** hoặc **Tự bổ sung**. [Các bước thử](../backend/RUNBOOK.md) · [Giao diện](src/features/verification/Verification.tsx).
+**Vee trực tuyến · 19/12/2026** · Mở [HTTPS cục bộ](https://127.0.0.1:8443/) để dùng khung Vee mới với tài khoản và lịch sử trong database. [Phạm vi tích hợp](../specs/frontend/001-frontend-experience/integration.md) · [Kiểm thử](../reports/vee-integration.md). Chạy npm run dev vẫn mở bản thử cục bộ dùng dữ liệu trong tab.
+
+**Xác minh 002** · Đăng nhập, chọn mẫu để tự mở phiên cùng Vee. Trả lời, xác nhận dữ kiện rồi chọn **Xem kết quả**. Trong kết quả có **Sửa ngữ cảnh** và **Tùy chọn hồ sơ**. [Các bước thử](../backend/RUNBOOK.md) · [Giao diện](src/features/verification/Verification.tsx).
 
 **Hồ sơ máy chủ** · [Chạy backend và build giao diện](../backend/RUNBOOK.md) rồi mở [HTTPS cục bộ](https://127.0.0.1:8443/). Đăng ký, gửi một trong sáu video mẫu, xem lịch sử và rút quyền. Kết quả mô phỏng. Tài khoản máy chủ tách biệt với bản mẫu Vite.
 

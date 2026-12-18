@@ -1,0 +1,375 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import {
+  ApiError,
+  call,
+  U,
+  W,
+  type User,
+  type Page,
+  type Assessment,
+  type Grants,
+} from '../features/history/server'
+import { mediaPath, readManifest, type OwnerManifest } from '../features/evidence/manifest'
+
+export type WorkspaceCase = Assessment & { grants: Grants; manifest?: OwnerManifest }
+export function useWorkspace(requestId?: string) {
+  const [user, setUser] = useState<User>()
+  const [page, setPage] = useState<Page>({ items: [] })
+  const [item, setItem] = useState<WorkspaceCase>()
+  const [busy, setBusy] = useState(false)
+  const [checking, setChecking] = useState(true)
+  const [error, setError] = useState('')
+  const epoch = useRef(0)
+  const active = useRef<AbortController | null>(null)
+  const userRef = useRef<User | undefined>(undefined)
+  const requestRef = useRef(requestId)
+  requestRef.current = requestId
+  const intents = useRef(new Map<string, string>())
+  const channel = useRef<BroadcastChannel | null>(null)
+  const key = (name: string) => {
+    const k = intents.current.get(name) ?? crypto.randomUUID()
+    intents.current.set(name, k)
+    return k
+  }
+  function clear() {
+    epoch.current++
+    active.current?.abort()
+    userRef.current = undefined
+    setUser(undefined)
+    setItem(undefined)
+    setPage({ items: [] })
+    setBusy(false)
+    setChecking(false)
+    intents.current.clear()
+  }
+  async function run(task: (valid: () => boolean, signal: AbortSignal) => Promise<void>) {
+    active.current?.abort()
+    const controller = new AbortController()
+    active.current = controller
+    const version = ++epoch.current
+    const valid = () => version === epoch.current && !controller.signal.aborted
+    setBusy(true)
+    setError('')
+    try {
+      await task(valid, controller.signal)
+    } catch (e) {
+      if (!valid()) return
+      if (e instanceof ApiError) {
+        if ([401, 403].includes(e.status)) clear()
+        if (e.status === 404) {
+          setItem(undefined)
+          setPage({ items: [] })
+        }
+        setError(e.message)
+      } else setError('Chưa kết nối được. Hãy thử lại để kiểm tra trạng thái.')
+    } finally {
+      if (valid()) {
+        setBusy(false)
+        setChecking(false)
+      }
+    }
+  }
+  async function loadCase(u: User, rid: string, signal: AbortSignal) {
+    const [result, grants, history] = await Promise.all([
+      call<Assessment>(W + '/jobs/' + rid, 'GET', undefined, u, undefined, undefined, signal),
+      call<Grants>(
+        U + '/assessments/' + rid + '/consents',
+        'GET',
+        undefined,
+        u,
+        undefined,
+        undefined,
+        signal,
+      ),
+      call<Page>(W + '/assessments?limit=100', 'GET', undefined, u, undefined, undefined, signal),
+    ])
+    let linked = history.items.find((s) => s.request_id === rid)
+    let cursor = history.next_cursor
+    while (!linked && cursor) {
+      const next = await call<Page>(
+        W + '/assessments?limit=100&cursor=' + encodeURIComponent(cursor),
+        'GET',
+        undefined,
+        u,
+        undefined,
+        undefined,
+        signal,
+      )
+      linked = next.items.find((s) => s.request_id === rid)
+      cursor = next.next_cursor
+    }
+    const current: WorkspaceCase = {
+      ...result,
+      grants,
+      session_id: linked?.session_id,
+    }
+    if (result.state === 'COMPLETED') {
+      try {
+        current.manifest = await readManifest(u, rid)
+      } catch (e) {
+        if (e instanceof ApiError && [401, 403, 404].includes(e.status) && e.code !== 'NO_MANIFEST')
+          throw e
+      }
+    }
+    return current
+  }
+  const refresh = useCallback(() => {
+    void run(async (valid, signal) => {
+      let current: User
+      try {
+        current = await call<User>(
+          U + '/auth/me',
+          'GET',
+          undefined,
+          undefined,
+          undefined,
+          undefined,
+          signal,
+        )
+      } catch (e) {
+        if (e instanceof ApiError && e.status === 401) {
+          if (valid()) clear()
+          return
+        }
+        throw e
+      }
+      if (!valid()) return
+      if (userRef.current?.id !== current.id) {
+        setItem(undefined)
+        setPage({ items: [] })
+        intents.current.clear()
+      }
+      userRef.current = current
+      setUser(current)
+      const rid = requestRef.current
+      const [history, selected] = await Promise.all([
+        call<Page>(
+          W + '/assessments?limit=12',
+          'GET',
+          undefined,
+          current,
+          undefined,
+          undefined,
+          signal,
+        ),
+        rid ? loadCase(current, rid, signal) : undefined,
+      ])
+      if (valid()) {
+        setPage(history)
+        setItem(selected)
+      }
+    })
+  }, [])
+  useEffect(() => {
+    refresh()
+    return () => {
+      epoch.current++
+      active.current?.abort()
+    }
+  }, [requestId])
+  useEffect(() => {
+    const events =
+      typeof BroadcastChannel === 'function' ? new BroadcastChannel('vetra-session') : null
+    channel.current = events
+    if (events)
+      events.onmessage = () => {
+        clear()
+        refresh()
+      }
+    const sync = () => {
+      if (!document.hidden) refresh()
+    }
+    window.addEventListener('focus', sync)
+    window.addEventListener('pageshow', sync)
+    document.addEventListener('visibilitychange', sync)
+    const timer = window.setInterval(sync, 30000)
+    return () => {
+      events?.close()
+      clearInterval(timer)
+      window.removeEventListener('focus', sync)
+      window.removeEventListener('pageshow', sync)
+      document.removeEventListener('visibilitychange', sync)
+    }
+  }, [])
+  useEffect(() => {
+    if (!item || !user || !['QUEUED', 'RUNNING'].includes(item.state)) return
+    const controller = new AbortController()
+    let alive = true
+    let timer: ReturnType<typeof setTimeout>
+    let delay = 500
+    const poll = async () => {
+      try {
+        const current = await loadCase(user, item.request_id, controller.signal)
+        if (!alive) return
+        setItem(current)
+        if (['QUEUED', 'RUNNING'].includes(current.state)) {
+          delay = Math.min(delay * 1.5, 4000)
+          timer = setTimeout(() => void poll(), delay)
+        }
+      } catch {
+        if (alive) {
+          setItem(undefined)
+          refresh()
+        }
+      }
+    }
+    timer = setTimeout(() => void poll(), delay)
+    return () => {
+      alive = false
+      clearTimeout(timer)
+      controller.abort()
+    }
+  }, [item?.state, item?.request_id, user?.id])
+
+  async function authenticate(
+    body: { handle: string; password: string; display_name?: string },
+    register: boolean,
+  ) {
+    await run(async (valid, signal) => {
+      if (register)
+        await call(
+          U + '/auth/register',
+          'POST',
+          body,
+          undefined,
+          key('register:' + body.handle),
+          undefined,
+          signal,
+        )
+      if (!valid()) return
+      const current = await call<User>(
+        U + '/auth/login',
+        'POST',
+        { handle: body.handle, password: body.password },
+        undefined,
+        undefined,
+        undefined,
+        signal,
+      )
+      if (!valid()) return
+      setItem(undefined)
+      setPage({ items: [] })
+      setUser(current)
+      userRef.current = current
+      channel.current?.postMessage('changed')
+      if (requestRef.current) {
+        const selected = await loadCase(current, requestRef.current, signal)
+        if (valid()) setItem(selected)
+      }
+      if (valid()) location.hash = requestRef.current ? 'ho-so/' + requestRef.current : 'mau'
+    })
+  }
+  const logout = () =>
+    run(async (valid, signal) => {
+      if (!userRef.current) return
+      await call(U + '/auth/logout', 'POST', {}, userRef.current, undefined, undefined, signal)
+      if (valid()) {
+        channel.current?.postMessage('changed')
+        clear()
+        location.hash = 'kiem-tra'
+      }
+    })
+  const openSample = (sample: string) =>
+    run(async (valid, signal) => {
+      const current = userRef.current
+      if (!current) {
+        location.hash = 'dang-nhap'
+        return
+      }
+      const response = await fetch(mediaPath(sample), { signal })
+      if (!response.ok) throw new Error()
+      const form = new FormData()
+      form.set('media', await response.blob(), 'sample.mp4')
+      if (!valid()) return
+      const accepted = await call<{ request_id: string }>(
+        W + '/analyze',
+        'POST',
+        form,
+        current,
+        key('sample:' + sample),
+        undefined,
+        signal,
+      )
+      if (valid()) {
+        intents.current.delete('sample:' + sample)
+        setItem(undefined)
+        location.hash = 'ho-so/' + accepted.request_id
+      }
+    })
+  const erase = () =>
+    run(async (valid, signal) => {
+      const current = userRef.current
+      if (!current || !item) return
+      await call(
+        W + '/jobs/' + item.request_id,
+        'DELETE',
+        undefined,
+        current,
+        key('erase:' + item.request_id),
+        undefined,
+        signal,
+      )
+      if (valid()) {
+        setItem(undefined)
+        setPage((p) => ({
+          ...p,
+          items: p.items.filter((row) => row.request_id !== item.request_id),
+        }))
+        location.hash = 'lich-su'
+        refresh()
+      }
+    })
+  const toggle = (scope: keyof Grants['scopes']) =>
+    run(async (valid, signal) => {
+      const current = userRef.current
+      if (!current || !item) return
+      const intent = scope + item.request_id + item.grants.version
+      await call(
+        U + '/assessments/' + item.request_id + '/consents/' + scope,
+        'PUT',
+        {
+          enabled: !item.grants.scopes[scope],
+          expected_version: item.grants.version,
+          notice_version: item.grants.notice_version,
+        },
+        current,
+        key(intent),
+        undefined,
+        signal,
+      )
+      if (valid()) {
+        intents.current.delete(intent)
+        refresh()
+      }
+    })
+  const more = () =>
+    run(async (valid, signal) => {
+      if (!userRef.current || !page.next_cursor) return
+      const next = await call<Page>(
+        W + '/assessments?limit=12&cursor=' + encodeURIComponent(page.next_cursor),
+        'GET',
+        undefined,
+        userRef.current,
+        undefined,
+        undefined,
+        signal,
+      )
+      if (valid()) setPage((p) => ({ ...next, items: [...p.items, ...next.items] }))
+    })
+  return {
+    user,
+    page,
+    item,
+    busy,
+    checking,
+    error,
+    refresh,
+    authenticate,
+    logout,
+    openSample,
+    erase,
+    toggle,
+    more,
+  }
+}
+export type Workspace = ReturnType<typeof useWorkspace>

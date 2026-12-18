@@ -1,5 +1,7 @@
 # Vetra Backend 009, 004, 001, 002, 005 và 006
 
+**Giao diện Vee mới** · [Mở bản HTTPS](https://127.0.0.1:8443/) với tài khoản và lịch sử chung. Video mẫu mở sau khi kiểm đúng manifest và SHA-256. [Mô tả tích hợp](../specs/frontend/001-frontend-experience/integration.md).
+
 Bản phát triển cục bộ trên Windows, Python 3.12, PostgreSQL 15.14. [Thiết kế](../specs/backend/README.md) · [Mô hình](../specs/backend/009-backend-foundation/data-model.md) · [Bằng chứng](../reports/backend-009-004.md).
 
 ## Khởi động từ gốc repo
@@ -61,24 +63,19 @@ Mở [ứng dụng cùng nguồn](https://127.0.0.1:8443/). Đăng ký bằng bi
 
 ## Xem bằng chứng tại máy 005
 
-1. Mở [ứng dụng HTTPS](https://127.0.0.1:8443/), gửi mẫu **Nhờ chuyển tiền** và chờ hồ sơ hoàn tất. Trong **Bằng chứng minh họa**, chọn `frontend/public/samples/01-voice.mp4` từ thư mục dự án. Chọn nhầm `02-voice.mp4` sẽ bị từ chối, kể cả khi đổi tên tệp.
-2. Sau khi khớp SHA-256 và thời lượng, nhấn **Xem đoạn**. Video bắt đầu ở giây 6 và dừng ở giây 12. Đổi sang **Giọng nói** để nghe lại. Âm lượng, lời và chữ minh họa không xác định danh tính. Mẫu 02 dùng giây 0–6. Mẫu 08 không có âm thanh hay đoạn để tua.
-3. Mở xác minh rồi chọn **Phản hồi về bản hiện tại** theo số bản trên màn hình. Mục **Đoạn minh họa** ghi nguồn, khoảng và gửi đúng ID trong manifest. Đổi hồ sơ, rút quyền video, ẩn tab hoặc đăng xuất sẽ đóng tệp. Mở lại cần chọn tệp lần nữa. Quá trình ghép chỉ đọc tại máy và kiểm lại quyền, không gửi video hay gia hạn.
-4. Hồ sơ cũ thiếu liên kết hợp lệ trả `NO_SEGMENT`. Muốn thử mốc mới, gửi một lượt mẫu mới. Không sửa các bản đã chốt.
+Mở một tình huống trên HTTPS. Trình phát tự đối chiếu bản mẫu công khai với manifest hồ sơ trước khi ghép. Chọn **Xem đoạn** hoặc **Giọng nói** để nghe lại căn cứ. Mẫu 01, 03, 10 và 14 dùng giây 6–12, mẫu 02 dùng giây 0–6. Mẫu 08 thiếu tiếng và không có đoạn để tua.
 
-API cho chủ hồ sơ là `GET /api/v1/deepfake/assessments/{request_id}/evidence` với Bearer hoặc đường dẫn cùng nguồn có tiền tố `/web` với cookie và X-CSRF-Token. Phản hồi riêng tư `no-store` có phiên bản, R, hạn hồ sơ, digest nguồn, thời lượng, trạng thái kênh, lý do thiếu và các đoạn. Mã 401 khi phiên đã mất hiệu lực, 404 khi hồ sơ ngoài phạm vi, 409 khi chưa hoàn tất. [Manifest mẫu](app/analysis/fixtures.json) và [cách mở rộng](app/evidence/README.md). Chính sách hiện tại chỉ cho phép ghép tại máy. Máy chủ không phát byte, không cấp URL kho và không cho chuyên viên xem media.
+Trong **Chọn video trên thiết bị**, có thể chọn lại bản khớp hồ sơ. Tệp khác bị từ chối kể cả khi đổi tên. Ghép tệp không gửi video hoặc gia hạn tài sản. Tắt, ẩn trang hoặc đổi hồ sơ sẽ giải phóng URL phát. Khi quay lại có thể mở lại video mẫu sau khi kiểm quyền. Hồ sơ cũ thiếu đoạn khớp vẫn giữ tóm tắt và không tự thêm mốc.
+
+API cho chủ hồ sơ là GET /api/v1/deepfake/assessments/{request_id}/evidence với Bearer hoặc đường dẫn cùng nguồn có tiền tố /web với cookie và X-CSRF-Token. Phản hồi private, no-store có phiên bản, R, hạn hồ sơ, digest nguồn, thời lượng, trạng thái kênh, lý do thiếu và các đoạn. Đọc byte từ xa và màn hình chuyên viên vẫn đóng theo phạm vi 005.
 
 ## Xác minh và chốt hướng dẫn 002
 
-**Thử ngoại lệ OTP (T007)** · Chọn **Yêu cầu mã OTP** và gửi video mẫu. Khi có kết quả, cảnh báo **Không chia sẻ mã OTP** xuất hiện trước khi bạn mở phiên. Bấm **Bắt đầu xác minh**. Kiểm tra hướng dẫn **Tạm dừng** và không có câu chủ động. Trong mục bổ sung, thử chọn **Yêu cầu mã xác thực** → **Không**, xem đề xuất và xác nhận. Hướng dẫn vẫn là **Tạm dừng**, kèm lý do lời xác nhận khác với quan sát. Chốt rồi mở sửa và tải lại để kiểm tra. Mẫu 01 bên dưới vẫn có câu hỏi tiếp theo khi chuyển sang Tạm dừng.
-
-1. Tại trang HTTPS chọn **Nhờ chuyển tiền**, gửi mẫu và bấm **Bắt đầu xác minh**. Câu đầu hỏi về thúc giục. Trả lời Có để chuyển sang Tạm dừng. Tải lại trang trong cùng tab để kiểm tra câu thứ hai và điểm 0,79.
-2. **Bỏ qua câu này** chỉ bỏ một câu. **Dừng hỏi** giữ các dữ kiện đã xác nhận. Chọn **Tự bổ sung** từ đầu để tạo phiên không hỏi. Tối đa ba câu chủ động trong cả phiên, kể cả khi mở sửa.
-3. **Chốt hướng dẫn**, **Mở sửa hướng dẫn** và rút dữ kiện bị thúc giục. Mở phần bổ sung để đổi giá trị, xem đề xuất rồi xác nhận hoặc bỏ. Thử chốt lần nữa và so sánh lịch sử. Ca **Phỏng vấn lồng tiếng** còn cho thử rút câu cha và kiểm tra câu phụ thuộc.
-4. Để thử góp mã, xác nhận Có cho một chủ đề đủ điều kiện như PAY. Đánh dấu đồng ý khi chốt, sau đó chọn **Rút quyền góp mã**. Không dùng quyền chat hoặc quyền cải thiện mô hình thay thế. Mở phần phản hồi để góp ý về bản đang xem.
-5. Chạy kiểm thử HTTPS như cuối tài liệu. Bộ kiểm thử tự dựng schema riêng và đóng máy chủ thử. Dữ kiện xác nhận của một hồ sơ không được dùng để điền hồ sơ mới.
-
-Nguồn ASR/OCR và mốc thời gian trong môi trường mẫu là dữ liệu minh họa. Backend dùng luật policy-4.4, bộ câu cố định default-v1, hướng dẫn mẫu và không gọi dịch vụ sinh văn bản. [Điểm mở rộng](../specs/backend/002-verification-policy/integration.md).
+1. Mở trang HTTPS, đăng ký bằng biệt danh và mật khẩu thử từ 12 ký tự. Chọn **Tình huống mẫu**, mở **Nhờ chuyển tiền**. Máy chủ lưu hồ sơ và Vee hiện câu hỏi đang chờ. Không tự phát video.
+2. Trả lời Có, Không, Chưa rõ, hoặc nhập một câu ngắn. Lời nhập đi qua bước đề xuất trước khi bạn xác nhận. **Bỏ qua câu này** và **Dừng hỏi** là hai thao tác riêng.
+3. Ở bước xác nhận, có thể rút dữ kiện, chọn/tắt giải thích và đồng ý góp mã nếu có dữ kiện đủ điều kiện. Chọn **Xem kết quả** để chốt trên máy chủ. Câu hỏi, mã phiên và quyết định lấy từ backend, không lấy từ luật mô phỏng trong tab.
+4. Chọn **Sửa ngữ cảnh**, rút một dữ kiện rồi chốt lại. Tải trang và mở từ **Lịch sử** để kiểm tra cùng hồ sơ. P1 vẫn giữ nguyên. Điểm, quyền, các lần chốt, phản hồi và bản rút gọn nằm trong **Tùy chọn hồ sơ**.
+5. Với mẫu **Yêu cầu mã OTP**, cảnh báo **Không chia sẻ mã OTP** xuất hiện ngay và không có câu hỏi chủ động. Vẫn cho tự bổ sung và xác nhận. Chọn xem kết quả sẽ thấy hướng dẫn Tạm dừng. Đóng tab hoặc đổi người dùng không làm mất hồ sơ đã lưu trong database.
 
 ## Hợp đồng 004 đang hoạt động
 

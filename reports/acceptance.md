@@ -1,5 +1,11 @@
 # Nghiệm thu Vetra
 
+## 19/12/2026 · Frontend/001 · Vee ghép dịch vụ
+
+**TESTED_SYNTHETIC** · Nhánh 001-vee-integration từ develop 150726a. [Phạm vi](../specs/frontend/001-frontend-experience/integration.md) · [Kết quả và giới hạn](vee-integration.md). Hai bài Chromium HTTPS với PostgreSQL vetra_test qua trong 123,79 giây, gồm sáu mẫu, cùng phiên tài khoản, câu hỏi có ID, chốt và mở sửa, SHA-256, quyền và phản hồi SEGMENT. Lịch sử 13 hồ sơ kiểm qua hai trang 12+1. Kiểm tắt diễn giải, tải bản rút gọn, xóa và đổi chủ, đăng xuất từ tab khác. Khung Vee được xem ở 360/768/1440 px. npm test, build, Ruff, Prettier và diff --check qua.
+
+Không suy ra đã kiểm video thật, toàn bộ 26 thao tác hoặc khảo sát người dùng. Giữ T009–T010 cho nhận tệp thật, T015, T025–T027 cho phần còn lại. Mã agent và training không thay đổi. Chưa commit, push hoặc merge.
+
 ## 18/12/2026 · Backend/006 T001–T003 và frontend/004 T003
 
 **TESTED_SYNTHETIC** · Nhánh `006-case-investigation`. Windows, PostgreSQL 15.14 m06 trong vetra_test, Python 3.12, Chromium HTTPS cục bộ. Dùng [MP4 dựng](../backend/app/analysis/fixtures.json), tài khoản thử có TOTP, hai tổ chức và các vai trò người dùng, vận hành, chuyên viên. [Cách thử](../backend/RUNBOOK.md) · [Hợp đồng](../specs/backend/contracts-v2.md).

@@ -1,5 +1,15 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 19/12/2026 · Ghép Vee bằng phiên và ID do backend cấp
+
+Tách HostedApp khỏi DemoApp để bản HTTPS không khởi tạo kho tài khoản mô phỏng. Dùng chung client, workspace và phần điều phối version/idempotency đã kiểm. Trình bày Vee lấy nguyên câu hỏi Session cùng question_id trong Context, giữ ngân hàng câu hỏi đã ghim.
+
+Ảnh kiểm thử phát hiện thanh điều hướng lệch vì class bar nằm sai tầng và tiêu đề mobile chồng vùng thao tác. Dùng lại cấu trúc khung gốc, đưa chi tiết video vào vùng cuộn riêng và giữ nút kết quả ngoài vùng hội thoại. Checkbox quyền đợi xác nhận từ API, nên bài thử cần click rồi đợi version thay đổi. Đăng xuất phải đợi phiên kết thúc trước khi điều hướng lại. Các trạng thái danh sách cần đợi tải xong trước khi kết luận rỗng. [Báo cáo](../../reports/vee-integration.md).
+
+## 18/12/2026 · Frontend mới và màn hình API đang tách
+
+Build và kiểm thử từng giao diện có thể đạt dù điều hướng dùng hai nguồn phiên khác nhau. Rà soát production build trên HTTPS cho thấy AccountPage và Review ở luồng mẫu không ghi vào backend, trong khi ServerCases gọi API riêng. Phải theo dõi request khi chuyển từ màn hình mới sang bước chốt, kiểm auth/me và đọc lại hồ sơ sau tải trang. Đối chiếu ý nghĩa question_id trước khi ghép câu trả lời vì callback và FIRST là hai dữ kiện khác nhau. [Báo cáo và ảnh thử](../../reports/frontend-backend-audit.md).
+
 ## 18/12/2026 · Đẩy nhánh và tích hợp develop
 
 22 nhánh ban đầu cùng tại 165d326, trong khi mã mới nằm ở thư mục làm việc chung. Push nhánh đơn thuần sẽ chưa lưu phần này. Đã dùng index tạm để lưu snapshot trên develop, tạo worktree riêng và giữ nguyên index cùng tệp của thư mục gốc. Kiểm merge-base cho tất cả nhánh để xác nhận đã được bao gồm.

@@ -34,7 +34,7 @@ export function CaseEvidence({
 }) {
   const s = item.scenario
   return (
-    <Channels
+    <EvidenceChannels
       sample={s.id}
       quote={s.quote}
       description={s.question}
@@ -48,7 +48,7 @@ export function CaseEvidence({
   )
 }
 
-function Channels({
+export function EvidenceChannels({
   sample,
   quote,
   description,
@@ -312,7 +312,7 @@ export function OwnerEvidence({
           Đóng video
         </button>
       )}
-      <Channels
+      <EvidenceChannels
         key={String(ready)}
         sample={manifest.sample}
         player={player}

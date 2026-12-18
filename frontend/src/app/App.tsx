@@ -21,9 +21,8 @@ import { Status } from '../shared/Status'
 import { AccountPage } from '../features/accounts/AccountPage'
 import { demoUsers, guest, sampleCases, type Account } from '../features/accounts/accounts'
 import type { Settings } from '../shared/context'
+const HostedApp = lazy(() => import('./HostedApp'))
 const hosted = !!document.querySelector('meta[name="vetra-web"]')
-const Operator = lazy(() => import('../features/admin/Operator'))
-const ServerCases = lazy(() => import('../features/history/ServerCases'))
 const Admin = import.meta.env.DEV ? lazy(() => import('../features/admin/Admin')) : null
 const nav = [
   ['kiem-tra', 'Trang chủ'],
@@ -37,6 +36,15 @@ function route() {
 }
 type Modal = 'help' | 'options' | 'clear' | 'remove' | 'again'
 export function App() {
+  return hosted ? (
+    <Suspense fallback={<Status message="Đang kết nối…" />}>
+      <HostedApp />
+    </Suspense>
+  ) : (
+    <DemoApp />
+  )
+}
+function DemoApp() {
   const [page, setPage] = useState(route),
     [menu, setMenu] = useState(false),
     [records, setItems] = useState<Session[]>(sampleCases)
@@ -144,18 +152,6 @@ export function App() {
     resetPreview((n) => n + 1)
     location.replace(a ? '#tai-khoan' : '#kiem-tra')
   }
-  if (hosted && page === 'van-hanh')
-    return (
-      <Suspense fallback={<Status message="Đang kết nối…" />}>
-        <Operator />
-      </Suspense>
-    )
-  if (hosted && page === 'may-chu')
-    return (
-      <Suspense fallback={<Status message="Đang kết nối…" />}>
-        <ServerCases />
-      </Suspense>
-    )
   if (Admin && page === 'admin' && !operator)
     return <AccountPage mode="admin" accounts={[]} enter={() => authorize(true)} />
   if (page === 'dang-ky' || page === 'dang-nhap' || (page === 'tai-khoan' && !person))
