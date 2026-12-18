@@ -20,6 +20,6 @@ Hai bài Chromium HTTPS trên PostgreSQL vetra_test đạt trong 123,79 giây. B
 
 Đã mở thêm một tài khoản xem thử cục bộ và hồ sơ mẫu 01 trên cụm phát triển để người dùng xem giao diện trong trình duyệt. Thông tin đăng nhập chỉ lưu tại thư mục riêng của cụm, ngoài Git.
 
-Mã ứng dụng đang dùng dữ liệu tổng hợp. Suy luận trên video thật và các dịch vụ còn hoãn giữ nguyên phạm vi. Chưa merge vào main hoặc develop.
+Mã ứng dụng đang dùng dữ liệu tổng hợp. Suy luận trên video thật và các dịch vụ còn hoãn giữ nguyên phạm vi. Đã push nhánh 001-vee-integration tại 1e36535 và merge vào develop tại 0a8fc41 theo yêu cầu người dùng. main giữ nguyên 165d326. Các nhánh mới dùng feature/ hoặc fix/ theo Agent.md và skill vetra-feature-branch.
 
 Đã kiểm thêm lịch sử 13 hồ sơ qua hai trang 12+1 và mở lại hồ sơ cũ sau tải trang. npm test qua tại 360/768/1440 px, build TypeScript/Vite, Ruff, Prettier và git diff --check đều đạt. Không có thay đổi trong backend/app, training hoặc specs/agent.

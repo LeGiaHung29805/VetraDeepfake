@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 19/12/2026 · Tiền tố nhánh và tích hợp Vee
+
+Giữ tên nhánh 001-vee-integration theo chỉ định, chỉ áp dụng feature/ và fix/ cho nhánh mới. Script kiểm cả mẫu tên và git check-ref-format, không ghi đè nhánh có sẵn, giữ hậu tố khi trùng và cho chọn --base. Năm kiểm thử dùng repository tạm kiểm hai tiền tố, phiên bản, nhánh gốc, tên trùng, tên sai và bảo toàn main. Ruff yêu cầu subprocess.run khai báo rõ check=False khi đọc returncode. Push nhánh trước, merge vào develop rồi đối chiếu tổ tiên và remote; giữ working tree gốc đang có thay đổi.
+
 ## 19/12/2026 · Ghép Vee bằng phiên và ID do backend cấp
 
 Tách HostedApp khỏi DemoApp để bản HTTPS không khởi tạo kho tài khoản mô phỏng. Dùng chung client, workspace và phần điều phối version/idempotency đã kiểm. Trình bày Vee lấy nguyên câu hỏi Session cùng question_id trong Context, giữ ngân hàng câu hỏi đã ghim.
