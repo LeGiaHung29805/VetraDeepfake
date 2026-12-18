@@ -29,3 +29,9 @@ npm run build
 ## Đưa lên GitHub
 
 Chủ repo chọn tổ chức, quyền truy cập và phạm vi chia sẻ tài liệu thiết kế. Với repository trống tên VetraDeepfake, sau khi kiểm tra commit trên main, dùng `git remote add origin <URL-repository>` rồi `git push -u origin main`. GitHub Actions kiểm tra bundle và build frontend trên Ubuntu.
+
+## Đặt tên nhánh
+
+Nhánh mới dùng feature/ cho tính năng mới hoặc bổ sung chức năng, fix/ cho sửa lỗi của phiên bản hoặc chức năng đã có. Dùng chữ thường và tên ngắn có nghĩa, có thể kèm mã spec hoặc phiên bản. Ví dụ feature/001-vee-integration và fix/v1.0.0-otp. Giữ tên các nhánh hiện hữu khi tiếp tục công việc.
+
+Dùng skill vetra-feature-branch và chỉ định nhánh gốc đã kiểm tra qua --base, ví dụ --base develop khi phát triển từ develop hoặc --base release-v1 khi sửa bản đó. Không merge vào main khi chưa được người dùng review và đồng ý rõ ràng.
