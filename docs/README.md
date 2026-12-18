@@ -17,3 +17,5 @@ VetraDeepfake dùng cách tách frontend React/Vite, tài liệu, test và scrip
 ## Đường đi của một hồ sơ
 
 Trong bản đang chạy, pipeline Python xuất clip.json và giao diện đọc tệp cục bộ. Theo thiết kế đích, API nhận video → worker kiểm tra chất lượng từng kênh → mô hình trả bằng chứng và P1 nếu có hiệu chuẩn → policy dùng sự kiện đã xác nhận để đưa hướng dẫn. Mỗi assessment ghim phiên bản mô hình, hiệu chuẩn và tri thức để tái hiện lịch sử. Nội dung mới từ quản trị qua kiểm thử và duyệt trước khi dùng cho lần kiểm tra kế tiếp.
+
+Bốn script nghiên cứu gốc được giữ tại [baseline ENG03 v4.4](baseline/eng03-v4.4/README.md) với SHA-256 ban đầu. Mã hiện hành ở training/ tiếp tục dùng cho phát triển. Lệnh reference --assemble dựng lại đường dẫn gốc bên trong artifacts/eng03-v4.4.

@@ -4,3 +4,4 @@ docs/prototypes/** -text
 contracts/ENG03* -text
 tests/fixtures/example/** -text
 training/** -text
+docs/baseline/eng03-v4.4/** -text

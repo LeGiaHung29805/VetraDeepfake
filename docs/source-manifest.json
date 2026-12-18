@@ -156,12 +156,12 @@
   },
   {
     "original": "training/evaluate.py",
-    "path": "training/evaluate.py",
+    "path": "docs/baseline/eng03-v4.4/training/evaluate.py",
     "sha256": "a341d2eb714fd99810ac4c212291aca66360ad1f45325a27eb2a23792aee8486"
   },
   {
     "original": "training/fusion.py",
-    "path": "training/fusion.py",
+    "path": "docs/baseline/eng03-v4.4/training/fusion.py",
     "sha256": "36dcb0d23934de626ac389987eb539a8b00d28cded1a05e621e2d4f15215948e"
   },
   {
@@ -181,7 +181,7 @@
   },
   {
     "original": "training/pipeline.py",
-    "path": "training/pipeline.py",
+    "path": "docs/baseline/eng03-v4.4/training/pipeline.py",
     "sha256": "6de4ff684e7a30ccdc79b652c2cd70ef998005bb58220ea3201ae8e91536e54d"
   },
   {
@@ -206,7 +206,7 @@
   },
   {
     "original": "training/train.py",
-    "path": "training/train.py",
+    "path": "docs/baseline/eng03-v4.4/training/train.py",
     "sha256": "5231016862f10a0bd0971cc19fe368e7a154872771dd150b2fee5bd2542fddab"
   }
 ]
