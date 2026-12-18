@@ -1,5 +1,13 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 18/12/2026 · Đẩy nhánh và tích hợp develop
+
+22 nhánh ban đầu cùng tại 165d326, trong khi mã mới nằm ở thư mục làm việc chung. Push nhánh đơn thuần sẽ chưa lưu phần này. Đã dùng index tạm để lưu snapshot trên develop, tạo worktree riêng và giữ nguyên index cùng tệp của thư mục gốc. Kiểm merge-base cho tất cả nhánh để xác nhận đã được bao gồm.
+
+CI phát hiện bốn script nghiên cứu khác bản ENG03 gốc. Lấy đúng byte từ 165d326, giữ trong docs/baseline/eng03-v4.4, sửa đường dẫn manifest và giữ nguyên SHA-256. Không thay checksum để chấp nhận mã đã đổi. Cần thuộc tính -text cho các tệp gốc để checkout trên Windows giữ nguyên xuống dòng. scripts/reference.py --assemble và GitHub Actions đều qua.
+
+Kiểm thử phải dùng đúng môi trường. Backend dùng backend/.venv của thư mục gốc và cụm PostgreSQL Vetra đang chạy. Unit test CPU cần các thư viện trong artifacts/m1-vision-deps, artifacts/m1a-cv4, artifacts/m1a-deps trên PYTHONPATH và nguồn Xception ghim cho ca tương ứng. Chỉ các dữ liệu dựng tạm được dùng trong lần kiểm. [Báo cáo](../../reports/git-develop-integration.md).
+
 ## 18/12/2026 · M1A T010 · FFT, DCT, Haar trên Kaggle
 
 Ba job riêng tư v1, ba phần `vetra-cache-2fps-0/1/2` v1, Tesla T4, PyTorch 2.11.0+cu130, seed 44. [Bảng đo, chi phí và khoảng 95%](../../reports/m1-frequency-44.md) · [Từng epoch](../../reports/m1-frequency-44-epochs.csv) · [Lệnh kiểm](../../training/AP-RUNS.md).
