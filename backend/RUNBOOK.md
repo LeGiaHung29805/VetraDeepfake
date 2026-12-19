@@ -1,5 +1,7 @@
 # Vetra Backend 001–009 · Môi trường mẫu
 
+**Vite/API chạy riêng** · [Profile HTTPS local](DEV-HTTPS.md): Vite `https://localhost:5173`, API `https://localhost:8445`, dùng chứng chỉ sẵn có, không cài CA. Runner ghép bản build phía dưới tiếp tục dùng `backend.serve`.
+
 ## Quản trị tri thức 003 · m10
 
 Mở [Quản trị tri thức](https://127.0.0.1:8443/#tri-thuc), dùng tài khoản STAFF/TOTP được cấp riêng qua backend.staff: editor cho nguồn/scan/sửa, reviewer khác người soạn cho riêng tư/test/duyệt, publisher cho build/publish/revoke/rollback; operator xem. Không có tài khoản mặc định. Danh sách sẽ rỗng nếu chưa đăng ký nguồn. Không seed tự động trên dev. [Thiết kế, quyền và giới hạn](../specs/backend/003-knowledge-release/workflow.md) · [Bằng chứng](../reports/knowledge-management-workflow.md).

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 
 const origin = process.argv[3]
-assert.match(origin, /^https:\/\/127\.0\.0\.1:\d+$/)
+assert.match(origin, /^https:\/\/(?:127\.0\.0\.1|localhost):\d+$/)
 const { accounts } = JSON.parse(fs.readFileSync(0, 'utf8'))
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH,
@@ -13,7 +13,7 @@ const pages = {}
 try {
   for (const role of ['editor', 'reviewer', 'publisher']) {
     const ctx = await browser.newContext({
-      ignoreHTTPSErrors: true,
+      ignoreHTTPSErrors: process.env.VETRA_STRICT_TLS !== '1',
       timezoneId: 'UTC',
       viewport: { width: 1440, height: 1000 },
     })
