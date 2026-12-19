@@ -1,5 +1,7 @@
 # Backend VetraDeepfake
 
+**Backend/008** · Đã có sự kiện đo, heartbeat, dashboard và trace operator trong tổ chức, schema m08. [Thiết kế và giới hạn](../specs/backend/008-system-monitoring/integration.md) · [Kiểm thử](../reports/backend-008.md). JSON v4.4 giữ nguyên; client mới opt-in ops-v2. Một worker CPU fixture, chưa nghiệm thu tải hoặc suy luận thật.
+
 **007 · 19/12/2026** · [Review theo bản chốt dùng chat đã xác nhận](../specs/backend/007-human-review/integration.md), khu vực chuyên viên có TOTP, nâng cấp chỉ mục m07. [Hướng dẫn](RUNBOOK.md).
 
 **006 · 18/12/2026** · [Điều tra hồ sơ theo tổ chức](app/monitoring/cases.py) · [Hướng dẫn thử với tài khoản vận hành](RUNBOOK.md).

@@ -1,4 +1,14 @@
-# Vetra Backend 009, 004, 001, 002, 005, 006 và 007
+# Vetra Backend 009, 004, 001, 002, 005, 006, 007 và 008
+
+## Giám sát 008
+
+Schema mới nhất m08: thêm ba bảng đo/heartbeat và hai mốc claim trong job_leases; migration cộng thêm, không sửa bản chốt/P1. Sao lưu trước nâng bằng tài khoản migrate, giữ dump ngoài Git; nâng cả vetra và vetra_test bằng các lệnh phía dưới. Không chạy nhiều tiến trình Alembic đồng thời với test tạo schema.
+
+[Vận hành](https://127.0.0.1:8443/#van-hanh) → **Sức khỏe dịch vụ**, cần operator đã cấp và TOTP. Không có tài khoản nhân viên mặc định. UI chọn ca mẫu; ca thật được lọc riêng. Các ca trước m08 thiếu ACCEPTED/received_at hiện partial, không backfill số đo giả. Chờ heartbeat tối đa một chu kỳ 10 giây; quá 30 giây không còn tươi. API và worker cục bộ cùng tiến trình.
+
+Kiểm `Accept: application/vnd.vetra.ops-v2+json` cho dữ liệu có n/missing/missing_sources. JSON mặc định giữ đúng schema v4.4. Không đưa cookie/bearer/TOTP vào log hoặc lệnh chia sẻ. [Hợp đồng và mẫu số](../specs/backend/008-system-monitoring/integration.md) · [Báo cáo](../reports/backend-008.md).
+
+Tái lập kiểm hồi quy từ gốc bằng `VETRA_BROWSER_TEST=1` và pytest backend/tests tests/contracts. Chạy riêng `backend/tests/test_monitoring_performance.py` để ghi artifacts/008-one-worker.json. Đây là một worker CPU fixture, chưa phải A20 đầy đủ hoặc đo model thật; 001 T009 và 010 IN07 còn mở.
 
 **Giao diện Vee mới** · [Mở bản HTTPS](https://127.0.0.1:8443/) với tài khoản và lịch sử chung. Video mẫu mở sau khi kiểm đúng manifest và SHA-256. [Mô tả tích hợp](../specs/frontend/001-frontend-experience/integration.md).
 

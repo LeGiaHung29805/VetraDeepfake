@@ -1,0 +1,1641 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Vetra monitoring / backend 008",
+    "version": "ops-v2"
+  },
+  "paths": {
+    "/api/v1/admin/monitoring/overview": {
+      "get": {
+        "operationId": "get_operator_monitoring_overview",
+        "summary": "Tổng hợp trong cửa sổ vận hành",
+        "tags": [
+          "operator"
+        ],
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "From"
+            }
+          },
+          {
+            "name": "before",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Before"
+            }
+          },
+          {
+            "name": "device",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "cpu",
+                    "cuda",
+                    "unknown"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Device"
+            }
+          },
+          {
+            "name": "model_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Model Id"
+            }
+          },
+          {
+            "name": "synthetic",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Synthetic"
+            }
+          },
+          {
+            "name": "workers",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 64,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Workers"
+            }
+          },
+          {
+            "name": "accept",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Accept"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công hoặc đã nhận tác vụ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Monitoring"
+                }
+              },
+              "application/vnd.vetra.ops-v2+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpsOverview"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          },
+          "406": {
+            "description": "No acceptable representation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-required-role": "operator",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "STAFF operator with MFA. application/json preserves v4.4; opt into application/vnd.vetra.ops-v2+json for explicit missing values, denominators and redacted trace. Vary: Accept; Cache-Control: no-store."
+      }
+    },
+    "/web/api/v1/admin/monitoring/overview": {
+      "get": {
+        "operationId": "get_operator_monitoring_overview_web",
+        "summary": "Tổng hợp trong cửa sổ vận hành",
+        "tags": [
+          "operator"
+        ],
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "From"
+            }
+          },
+          {
+            "name": "before",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Before"
+            }
+          },
+          {
+            "name": "device",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "cpu",
+                    "cuda",
+                    "unknown"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Device"
+            }
+          },
+          {
+            "name": "model_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Model Id"
+            }
+          },
+          {
+            "name": "synthetic",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Synthetic"
+            }
+          },
+          {
+            "name": "workers",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 64,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Workers"
+            }
+          },
+          {
+            "name": "accept",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Accept"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công hoặc đã nhận tác vụ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Monitoring"
+                }
+              },
+              "application/vnd.vetra.ops-v2+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpsOverview"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          },
+          "406": {
+            "description": "No acceptable representation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-required-role": "operator",
+        "security": [
+          {
+            "staffCookie": []
+          }
+        ],
+        "description": "STAFF operator with MFA. application/json preserves v4.4; opt into application/vnd.vetra.ops-v2+json for explicit missing values, denominators and redacted trace. Vary: Accept; Cache-Control: no-store. Same-origin cookie gateway; Authorization rejected."
+      }
+    },
+    "/api/v1/admin/monitoring/traces/{trace_id}": {
+      "get": {
+        "operationId": "get_operator_monitoring_traces_trace_id_",
+        "summary": "Đọc trace đã loại thông tin riêng",
+        "tags": [
+          "operator"
+        ],
+        "parameters": [
+          {
+            "name": "trace_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "accept",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Accept"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công hoặc đã nhận tác vụ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Trace"
+                }
+              },
+              "application/vnd.vetra.ops-v2+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpsTrace"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          },
+          "406": {
+            "description": "No acceptable representation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-required-role": "operator",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "STAFF operator with MFA. application/json preserves v4.4; opt into application/vnd.vetra.ops-v2+json for explicit missing values, denominators and redacted trace. Vary: Accept; Cache-Control: no-store."
+      }
+    },
+    "/web/api/v1/admin/monitoring/traces/{trace_id}": {
+      "get": {
+        "operationId": "get_operator_monitoring_traces_trace_id__web",
+        "summary": "Đọc trace đã loại thông tin riêng",
+        "tags": [
+          "operator"
+        ],
+        "parameters": [
+          {
+            "name": "trace_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "accept",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Accept"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công hoặc đã nhận tác vụ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Trace"
+                }
+              },
+              "application/vnd.vetra.ops-v2+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpsTrace"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          },
+          "406": {
+            "description": "No acceptable representation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-required-role": "operator",
+        "security": [
+          {
+            "staffCookie": []
+          }
+        ],
+        "description": "STAFF operator with MFA. application/json preserves v4.4; opt into application/vnd.vetra.ops-v2+json for explicit missing values, denominators and redacted trace. Vary: Accept; Cache-Control: no-store. Same-origin cookie gateway; Authorization rejected."
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "trace_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "message_vi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "current_version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "retry_after_s": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "trace_id",
+          "code",
+          "message_vi"
+        ],
+        "additionalProperties": false
+      },
+      "OpsTrace": {
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "const": "ops-v2",
+            "title": "Schema Version",
+            "default": "ops-v2"
+          },
+          "trace_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Trace Id"
+          },
+          "case_ref": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Case Ref"
+          },
+          "synthetic": {
+            "type": "boolean",
+            "title": "Synthetic"
+          },
+          "generated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Generated At"
+          },
+          "as_of": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "As Of"
+          },
+          "partial": {
+            "type": "boolean",
+            "title": "Partial"
+          },
+          "missing_sources": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missing Sources"
+          },
+          "pins": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OpsTracePins"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/OpsTraceEvent"
+            },
+            "type": "array",
+            "title": "Events"
+          },
+          "truncated": {
+            "type": "boolean",
+            "title": "Truncated"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "trace_id",
+          "case_ref",
+          "synthetic",
+          "generated_at",
+          "as_of",
+          "partial",
+          "missing_sources",
+          "pins",
+          "events",
+          "truncated"
+        ],
+        "title": "OpsTrace"
+      },
+      "OpsTraceEvent": {
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Event Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "ACCEPTED",
+              "REJECTED",
+              "DUPLICATE",
+              "START",
+              "COMPLETE",
+              "ERROR",
+              "TIMEOUT",
+              "RETRY",
+              "FINALIZE"
+            ],
+            "title": "Kind"
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "ADMISSION",
+              "WORKER",
+              "VERIFICATION"
+            ],
+            "title": "Stage"
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Observed At"
+          },
+          "duration_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Ms"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "event_id",
+          "kind",
+          "stage",
+          "observed_at"
+        ],
+        "title": "OpsTraceEvent"
+      },
+      "OpsTracePins": {
+        "properties": {
+          "model_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Model Id"
+          },
+          "release_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Release Id"
+          },
+          "calibration_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Calibration Id"
+          },
+          "policy_id": {
+            "type": "string",
+            "title": "Policy Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "model_id",
+          "release_id",
+          "calibration_id",
+          "policy_id"
+        ],
+        "title": "OpsTracePins"
+      },
+      "Trace": {
+        "type": "object",
+        "properties": {
+          "trace_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "stages": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "partial": {
+            "type": "boolean"
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "assessment": {
+            "$ref": "#/components/schemas/Decision"
+          },
+          "explanation": {
+            "$ref": "#/components/schemas/Explanation"
+          }
+        },
+        "required": [
+          "trace_id",
+          "stages",
+          "as_of",
+          "partial"
+        ],
+        "additionalProperties": false
+      },
+      "Explanation": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "enum": [
+              "template",
+              "kb",
+              "llm"
+            ]
+          },
+          "llm_calls": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "hit": {
+            "type": "string",
+            "enum": [
+              "HINT",
+              "MATCH",
+              "MISS",
+              "REVOKED"
+            ]
+          },
+          "card_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text_vi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "grounded": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "provider",
+          "llm_calls"
+        ],
+        "additionalProperties": false
+      },
+      "Decision": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "PAUSE",
+              "VERIFY",
+              "INSUFFICIENT",
+              "NO_MATCH"
+            ]
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "policy": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "revision",
+          "action",
+          "reasons",
+          "policy"
+        ],
+        "additionalProperties": false
+      },
+      "OpsOverview": {
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "const": "ops-v2",
+            "title": "Schema Version",
+            "default": "ops-v2"
+          },
+          "generated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Generated At"
+          },
+          "as_of": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "As Of"
+          },
+          "partial": {
+            "type": "boolean",
+            "title": "Partial"
+          },
+          "missing_sources": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missing Sources"
+          },
+          "missing_fields": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Missing Fields"
+          },
+          "window": {
+            "$ref": "#/components/schemas/OpsWindow"
+          },
+          "services": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/OpsService"
+            },
+            "propertyNames": {
+              "enum": [
+                "api",
+                "worker"
+              ]
+            },
+            "type": "object",
+            "title": "Services"
+          },
+          "counts": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Counts"
+          },
+          "denominators": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Denominators"
+          },
+          "latency": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/OpsDistribution"
+            },
+            "propertyNames": {
+              "enum": [
+                "wait",
+                "process",
+                "total"
+              ]
+            },
+            "type": "object",
+            "title": "Latency"
+          },
+          "coverage": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/OpsCoverage"
+            },
+            "propertyNames": {
+              "enum": [
+                "visual",
+                "audio",
+                "sync"
+              ]
+            },
+            "type": "object",
+            "title": "Coverage"
+          },
+          "groups": {
+            "items": {
+              "$ref": "#/components/schemas/OpsResourceGroup"
+            },
+            "type": "array",
+            "title": "Groups"
+          },
+          "current_model": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OpsModelRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "candidate_model": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OpsModelRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "case_traces": {
+            "items": {
+              "$ref": "#/components/schemas/OpsCaseTrace"
+            },
+            "type": "array",
+            "title": "Case Traces"
+          },
+          "case_traces_truncated": {
+            "type": "boolean",
+            "title": "Case Traces Truncated"
+          },
+          "truncated": {
+            "type": "boolean",
+            "title": "Truncated",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "generated_at",
+          "as_of",
+          "partial",
+          "missing_sources",
+          "missing_fields",
+          "window",
+          "services",
+          "counts",
+          "denominators",
+          "latency",
+          "coverage",
+          "groups",
+          "current_model",
+          "case_traces",
+          "case_traces_truncated"
+        ],
+        "title": "OpsOverview"
+      },
+      "OpsCaseTrace": {
+        "properties": {
+          "case_ref": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Case Ref"
+          },
+          "trace_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Trace Id"
+          },
+          "opened_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Opened At"
+          },
+          "state": {
+            "type": "string",
+            "title": "State"
+          },
+          "model_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Model Id"
+          },
+          "has_timeout": {
+            "type": "boolean",
+            "title": "Has Timeout"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "case_ref",
+          "trace_id",
+          "opened_at",
+          "state",
+          "model_id",
+          "has_timeout"
+        ],
+        "title": "OpsCaseTrace"
+      },
+      "OpsModelRef": {
+        "properties": {
+          "model_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Model Id"
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          },
+          "calibration_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Calibration Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "model_id",
+          "model_version",
+          "calibration_id"
+        ],
+        "title": "OpsModelRef"
+      },
+      "OpsResourceGroup": {
+        "properties": {
+          "environment": {
+            "type": "string",
+            "title": "Environment"
+          },
+          "device": {
+            "type": "string",
+            "enum": [
+              "cpu",
+              "cuda",
+              "unknown"
+            ],
+            "title": "Device"
+          },
+          "workers": {
+            "type": "integer",
+            "title": "Workers"
+          },
+          "model_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Id"
+          },
+          "latency": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/OpsDistribution"
+            },
+            "propertyNames": {
+              "enum": [
+                "wait",
+                "process",
+                "total"
+              ]
+            },
+            "type": "object",
+            "title": "Latency"
+          },
+          "ram_peak_bytes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ram Peak Bytes"
+          },
+          "ram_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ram Reason"
+          },
+          "vram_peak_bytes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vram Peak Bytes"
+          },
+          "vram_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vram Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "environment",
+          "device",
+          "workers",
+          "model_id",
+          "latency",
+          "ram_peak_bytes",
+          "ram_reason",
+          "vram_peak_bytes",
+          "vram_reason"
+        ],
+        "title": "OpsResourceGroup"
+      },
+      "OpsDistribution": {
+        "properties": {
+          "n": {
+            "type": "integer",
+            "title": "N"
+          },
+          "missing": {
+            "type": "integer",
+            "title": "Missing"
+          },
+          "p50_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P50 Ms"
+          },
+          "p95_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P95 Ms"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "n",
+          "missing",
+          "p50_ms",
+          "p95_ms",
+          "reason"
+        ],
+        "title": "OpsDistribution"
+      },
+      "OpsCoverage": {
+        "properties": {
+          "usable": {
+            "type": "integer",
+            "title": "Usable"
+          },
+          "observed": {
+            "type": "integer",
+            "title": "Observed"
+          },
+          "unobserved": {
+            "type": "integer",
+            "title": "Unobserved"
+          },
+          "ratio": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ratio"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "usable",
+          "observed",
+          "unobserved",
+          "ratio",
+          "reason"
+        ],
+        "title": "OpsCoverage"
+      },
+      "OpsService": {
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "ALIVE",
+              "STALE",
+              "UNKNOWN"
+            ],
+            "title": "State"
+          },
+          "observed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observed At"
+          },
+          "live_instances": {
+            "type": "integer",
+            "title": "Live Instances"
+          },
+          "expected_instances": {
+            "type": "integer",
+            "title": "Expected Instances"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "state",
+          "observed_at",
+          "live_instances",
+          "expected_instances",
+          "reason"
+        ],
+        "title": "OpsService"
+      },
+      "OpsWindow": {
+        "properties": {
+          "from": {
+            "type": "string",
+            "format": "date-time",
+            "title": "From"
+          },
+          "before": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Before"
+          },
+          "device": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device"
+          },
+          "model_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Id"
+          },
+          "synthetic": {
+            "type": "boolean",
+            "title": "Synthetic"
+          },
+          "workers": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Workers"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "from",
+          "before",
+          "device",
+          "model_id",
+          "synthetic",
+          "workers"
+        ],
+        "title": "OpsWindow"
+      },
+      "Monitoring": {
+        "type": "object",
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "partial": {
+            "type": "boolean"
+          },
+          "attempts": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "assessments": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "explain_calls": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "kb_matches": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "dups": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "revoked": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "as_of",
+          "partial",
+          "attempts",
+          "assessments",
+          "explain_calls",
+          "kb_matches",
+          "dups",
+          "revoked"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      },
+      "staffCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "__Host-vetra-staff"
+      }
+    },
+    "responses": {
+      "E503": {
+        "description": "Dịch vụ chưa sẵn sàng",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "E429": {
+        "description": "Quá tải",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "headers": {
+          "Retry-After": {
+            "description": "Thời gian đợi tính bằng giây",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      },
+      "E422": {
+        "description": "Dữ liệu hoặc thời lượng không hợp lệ",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "E409": {
+        "description": "Sai phiên bản hoặc khóa lặp khác payload",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "E404": {
+        "description": "Không tìm thấy hoặc ngoài phạm vi",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "E403": {
+        "description": "Thiếu quyền",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "E401": {
+        "description": "Chưa xác thực",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "E400": {
+        "description": "Sai dữ liệu",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    }
+  }
+}

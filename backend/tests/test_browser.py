@@ -108,3 +108,54 @@ def test_human_review_website(env, tmp_path):
             cwd=frontend,
             timeout=170,
         )
+
+
+def test_monitoring_website(env, tmp_path):
+    from uuid import uuid4
+
+    from backend.app.monitoring import telemetry
+    from backend.app.storage.db import execute, one
+    from backend.app.storage.transactions import now
+
+    from .test_human_review import finalized
+
+    cases = [finalized(env, handle=h) for h in ("alice", "bobby", "carol")]
+    x = cases[0]
+    x.cmd(2, "reopen", revision=2)
+    x.cmd(3, "finalize", share_codes=False, include_explanation=True)
+    marker = "PRIVATE-008-CANARY"
+    with env.migrate.begin() as c:
+        execute(c, "UPDATE principals SET display_name=:m WHERE realm='USER'", m=marker)
+        execute(c, "UPDATE analysis_requests SET client_case_ref=:m", m=marker)
+        row = one(
+            c, "SELECT org_id,trace_id,expires_at FROM analysis_requests WHERE request_id=:r", r=x.r
+        )
+    with env.app.begin() as c:
+        for index in range(2):
+            kw = {
+                "org": row.org_id,
+                "request_id": x.r,
+                "trace_id": row.trace_id,
+                "synthetic": True,
+                "kind": "TIMEOUT",
+                "event_id": uuid4(),
+                "observed_at": now(),
+                "expires_at": row.expires_at,
+            }
+            telemetry.record(c, **kw)
+            if index == 0:
+                telemetry.record(c, **kw)
+    _, login, secret = provision(env)
+    with serve_site(env, tmp_path) as (frontend, origin):
+        step = int(time.time() // 30)
+        totp = pyotp.TOTP(secret)
+        codes = {step + i: totp.at((step + i) * 30) for i in range(6)}
+        subprocess.run(
+            ["node", "tests/frontend.mjs", "--monitoring", origin],
+            check=True,
+            input=json.dumps(
+                {"login": login, "codes": codes, "model": str(env.bundle), "marker": marker}
+            ).encode(),
+            cwd=frontend,
+            timeout=170,
+        )

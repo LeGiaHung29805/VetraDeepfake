@@ -1,5 +1,7 @@
 # Kế hoạch · Sức khỏe dịch vụ và giám sát vận hành
 
+**[Tích hợp đã triển khai](integration.md)** · [Bằng chứng](../../../reports/backend-008.md): 110/110 hồi quy, PostgreSQL m08, frontend HTTPS và số đo một worker CPU fixture. 001 T009, 010 IN07 và operations/001 giữ điều kiện còn mở riêng.
+
 ## Summary
 
 Người vận hành phát hiện suy giảm và truy vết từ bộ đếm đến các ca bị ảnh hưởng.

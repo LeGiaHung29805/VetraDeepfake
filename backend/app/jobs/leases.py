@@ -1,5 +1,6 @@
 from datetime import timedelta
 
+from ..monitoring import telemetry
 from ..storage.db import execute, one
 from ..storage.transactions import Problem, emit, now
 
@@ -33,7 +34,7 @@ def claim(c, worker, *, at=None, synthetic_only=False):
             "UPDATE analysis_requests SET state='RUNNING',version=version+1 WHERE request_id=:r",
             r=r,
         )
-        return one(
+        lease = one(
             c,
             """UPDATE job_leases SET generation=generation+1,attempt=attempt+1,
         worker_id=:w,lease_until=:end,heartbeat_at=:at WHERE request_id=:r
@@ -44,6 +45,19 @@ def claim(c, worker, *, at=None, synthetic_only=False):
             end=min(job.deadline, at + timedelta(seconds=30)),
             b=job.bundle_id,
         )
+        telemetry.optional(
+            c,
+            lambda r=r: execute(
+                c,
+                "UPDATE job_leases SET started_at=:at,first_started_at=coalesce(first_started_at,:at) WHERE request_id=:r",
+                r=r,
+                at=at,
+            ),
+        )
+        if job.attempt:
+            telemetry.optional(c, lambda r=r: telemetry.case_event(c, r, "RETRY", at=at))
+        telemetry.optional(c, lambda r=r: telemetry.case_event(c, r, "START", at=at))
+        return lease
 
 
 def check(c, job, at):
@@ -95,6 +109,22 @@ def complete(c, job, measurement, *, at=None):
             **measurement,
         )
         state, reason = "COMPLETED", None
+        if measurement["mode"] in ("B1", "B2", "B3"):
+
+            def channels():
+                for channel, usable in [
+                    ("visual", measurement["mode"] in ("B1", "B3")),
+                    ("audio", measurement["mode"] in ("B2", "B3")),
+                ]:
+                    execute(
+                        c,
+                        "INSERT INTO monitoring_channels VALUES(:r,:ch,:usable) ON CONFLICT DO NOTHING",
+                        r=r,
+                        ch=channel,
+                        usable=usable,
+                    )
+
+            telemetry.optional(c, channels)
     else:
         state, reason = "FAILED", "INFERENCE_FAILED"
     execute(

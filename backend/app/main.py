@@ -15,9 +15,10 @@ from .access.http import token_type
 from .analysis import routes as analysis
 from .evidence import media
 from .feedback_review import routes as human_review
+from .monitoring import ops_routes
 from .monitoring import routes as investigation
 from .storage.db import engine
-from .storage.transactions import Problem
+from .storage.transactions import Problem, now
 from .verification import routes as verification
 
 USER = "/api/v1/deepfake"
@@ -37,6 +38,7 @@ def error(e):
         401: "Thông tin xác thực không hợp lệ.",
         403: "Không có quyền thực hiện.",
         404: "Không tìm thấy hồ sơ.",
+        406: "Định dạng phản hồi không được hỗ trợ.",
         409: "Dữ liệu đã thay đổi hoặc bị trùng.",
         413: "Video vượt quá 30 MiB.",
         415: "Định dạng video không được hỗ trợ.",
@@ -44,7 +46,11 @@ def error(e):
         429: "Vui lòng thử lại sau.",
         503: "Dịch vụ chưa sẵn sàng.",
     }
-    body = {"trace_id": str(uuid4()), "code": e.code, "message_vi": messages[e.status]}
+    body = {
+        "trace_id": str(getattr(e, "trace_id", None) or uuid4()),
+        "code": e.code,
+        "message_vi": messages[e.status],
+    }
     if e.current is not None:
         body["current_version"] = e.current
     if e.status in (429, 503):
@@ -68,6 +74,7 @@ def create_app(database=None, *, test=False, lifespan=None, test_origin="https:/
 
     @api.middleware("http")
     async def protect(req: Request, call_next):
+        req.state.received_at = now()
         if req.method in ("PUT", "POST", "DELETE"):
             direct = req.url.path in (
                 USER + "/analyze",
@@ -140,6 +147,7 @@ def create_app(database=None, *, test=False, lifespan=None, test_origin="https:/
     mount(ADMIN, "STAFF")
     investigation.mount(api, db, test, ADMIN)
     human_review.mount(api, db, test, USER, ADMIN)
+    ops_routes.mount(api, db, test, ADMIN)
 
     @api.get(USER + "/assessments/{request_id}/consents")
     def get_scopes(request_id: UUID, request: Request):
@@ -194,6 +202,12 @@ def create_app(database=None, *, test=False, lifespan=None, test_origin="https:/
                     "security": baseline["security"],
                     "parameters": source["parameters"] + extensions,
                 }
+    from .monitoring.models import OPS_MEDIA
+
+    for suffix, name in [("overview", "OpsOverview"), ("traces/{trace_id}", "OpsTrace")]:
+        schema["paths"][ADMIN + "/monitoring/" + suffix]["get"]["responses"]["200"]["content"][
+            OPS_MEDIA
+        ] = {"schema": {"$ref": "#/components/schemas/" + name}}
     # Mounting the compiled site invalidates FastAPI's automatic schema cache.
     # The two HTML routes are private to the host and do not extend ENG03.
     api.openapi = lambda: schema

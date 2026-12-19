@@ -123,3 +123,16 @@ Xem [quy tắc khôi phục](contracts/context.md) về khác biệt giữa vers
 | Gửi sự kiện, kiểm thu hồi | outbox_events(next_attempt_at,event_id) khi published_at rỗng, ku_revocations(target_kind,target_id,effective_at) |
 
 Kiểm chi phí đọc và ghi trên dữ liệu dựng có nhiều chủ, cùng mốc giờ và nhiều revision. Tránh tạo lại chỉ mục đã có từ PK/U. Chỉ phân vùng log hoặc tách kho đọc khi có số đo. Không đánh chỉ mục toàn văn lời riêng.
+
+## Migration m08 · Chỉ số vận hành
+
+[Thiết kế 008](../008-system-monitoring/integration.md) · [DDL](../../../backend/migrations/versions/m08_monitoring.py). Migration cộng thêm từ m07, không đổi P1, bản chốt hoặc dữ kiện.
+
+| Bảng/trường | Khóa, giới hạn và mở rộng |
+|---|---|
+| monitoring_events | PK event_id; org_id, request_id nullable, trace_id, kind có danh sách; môi trường/nguồn, thiết bị, số worker, model_id; mốc nhận/quan sát/hết hạn, ba độ trễ, đỉnh RAM/VRAM, payload_hash, deliveries. Chỉ REJECTED được thiếu request_id. Trigger so tổ chức/trace/synthetic/gói/hạn với hồ sơ và pin. UNIQUE ACCEPTED/request_id; chỉ mục tổ chức+nguồn+cửa sổ, ca, trace và hạn. Không có payload văn bản hoặc nội dung người dùng. |
+| monitoring_channels | PK(request_id, channel), usable; channel visual/audio/sync. Không có dòng nghĩa là chưa quan sát. FK hồ sơ ON DELETE CASCADE. |
+| service_heartbeats | PK(org, source, instance, synthetic, environment, device, worker_count); observed_at/expires_at và chỉ mục độ tươi. api/worker là danh sách cố định; instance UUID riêng tiến trình. |
+| job_leases | first_started_at giữ lần claim đầu, started_at giữ claim gần nhất; nullable cho dòng trước nâng. |
+
+App/worker được SELECT/INSERT sự kiện/kênh/heartbeat, UPDATE chỉ deliveries và hai mốc heartbeat. Purge được SELECT/DELETE sự kiện và heartbeat; channels xóa theo hồ sơ. Không cấp UPDATE số đo hoặc quyền mới trên P1. FK sự kiện theo hồ sơ CASCADE. Event có request không sống lâu hơn hồ sơ, event từ chối thử giữ bảy ngày, heartbeat một ngày; purge bỏ bản hết hạn. Có thể thêm rollup/cursor hoặc adapter nguồn thật theo migration kế tiếp, không đổi định nghĩa mẫu số hoặc suy luận số thiếu.

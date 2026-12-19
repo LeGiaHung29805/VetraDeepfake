@@ -1,0 +1,137 @@
+.ops-monitor {
+  min-width: 0;
+}
+.operator .ops-nav {
+  position: static;
+  margin: 16px 0;
+  flex-wrap: wrap;
+}
+.ops-monitor > .row,
+.ops-detail .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.ops-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 24px 0;
+  align-items: end;
+}
+.ops-monitor label {
+  display: grid;
+  gap: 8px;
+}
+.ops-monitor .setting {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.ops-monitor .setting input {
+  width: auto;
+  min-height: auto;
+}
+.ops-monitor input,
+.ops-monitor select {
+  min-height: 44px;
+  width: 100%;
+  padding: 10px;
+  background: white;
+  border: 1px solid #cadad5;
+  border-radius: 8px;
+}
+.ops-stats,
+.ops-sources {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+.ops-stat {
+  padding: 20px;
+  display: grid;
+  gap: 10px;
+}
+.ops-stat strong {
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  color: #006d5f;
+}
+.ops-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.88rem;
+}
+.ops-warning {
+  background: #fff5dc;
+  color: #65470d;
+  border: 1px solid #ead8a9;
+  padding: 16px;
+  border-radius: 12px;
+  margin: 16px 0;
+}
+.ops-monitor .block {
+  margin: 20px 0;
+}
+.ops-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.ops-monitor table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 550px;
+}
+.ops-monitor th,
+.ops-monitor td {
+  padding: 12px 8px;
+  border-bottom: 1px solid #dce6e2;
+}
+.ops-group {
+  border-top: 1px solid #dce6e2;
+  padding: 16px 0;
+  overflow-wrap: anywhere;
+}
+.ops-case {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  width: 100%;
+  border-top: 1px solid #dce6e2;
+  padding: 16px 6px;
+  height: auto;
+  text-align: left;
+  border-radius: 0;
+}
+.ops-detail {
+  width: min(760px, calc(100vw - 24px));
+  max-height: 85dvh;
+  overflow: auto;
+  border: 1px solid #d1dfd9;
+  border-radius: 18px;
+  padding: 24px;
+  color: #183f38;
+}
+.ops-detail p {
+  overflow-wrap: anywhere;
+}
+.ops-detail::backdrop {
+  background: #133d3780;
+}
+.ops-detail li {
+  border-bottom: 1px solid #dce6e2;
+  padding: 14px 0;
+}
+@media (max-width: 480px) {
+  .ops-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ops-detail {
+    padding: 16px;
+  }
+}

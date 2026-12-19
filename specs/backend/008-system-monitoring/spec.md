@@ -1,6 +1,8 @@
 # backend/008 · Sức khỏe dịch vụ và giám sát vận hành
 
-18/12/2026 · PLANNED · US3 đo cơ bản trước, dashboard và truy vết đầy đủ sau. · [Kế hoạch](plan.md) · [Công việc](tasks.md)
+**[Tích hợp đã triển khai](integration.md)** · [Bằng chứng](../../../reports/backend-008.md): 110/110 hồi quy, PostgreSQL m08, frontend HTTPS và số đo một worker CPU fixture. 001 T009, 010 IN07 và operations/001 giữ điều kiện còn mở riêng.
+
+19/12/2026 · TESTED_SYNTHETIC · Bộ đo, dashboard và trace đã nối; một worker CPU fixture. Tải 2/4 worker và suy luận thật chưa chạy. · [Kế hoạch](plan.md) · [Công việc](tasks.md)
 
 ## User Scenarios & Testing
 

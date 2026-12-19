@@ -152,6 +152,13 @@ def sweep(db, delete_object, at=None, *, test=None):
         execute(c, "DELETE FROM auth_sessions WHERE expires_at<=:at", at=at)
         execute(c, "DELETE FROM auth_limits WHERE until_at<=:at", at=at)
         execute(c, "DELETE FROM audit_and_orchestration_logs WHERE expires_at<=:at", at=at)
+        from ..monitoring.telemetry import optional
+
+        for table in ("monitoring_events", "service_heartbeats"):
+            optional(
+                c,
+                lambda table=table: execute(c, f"DELETE FROM {table} WHERE expires_at<=:at", at=at),
+            )
         execute(c, "DELETE FROM erased_intents WHERE expires_at<=:at", at=at)
         execute(
             c, "DELETE FROM idempotency_records WHERE request_id IS NULL AND expires_at<=:at", at=at

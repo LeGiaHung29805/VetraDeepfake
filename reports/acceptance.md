@@ -1,5 +1,11 @@
 # Nghiệm thu Vetra
 
+## 19/12/2026 · Backend/008 T001–T008 và frontend giám sát
+
+**TESTED_SYNTHETIC** · Nhánh feature/008-system-monitoring. [Báo cáo](backend-008.md) · [Tích hợp](../specs/backend/008-system-monitoring/integration.md). 110/110 ca hồi quy qua trong 350,32 giây, gồm bốn luồng HTTPS; hai ca sau bổ sung biên cửa sổ/hợp đồng qua lại trong 9,15 giây, không cộng trùng. Build/typecheck, npm test 360/768/1440, Ruff, Prettier và 42 checksum qua. Hai database lên m08/61 bảng, có dump trước nâng, bản HTTPS mới đã bật.
+
+MO01–03: 3 ca/4 chốt/2 timeout/1 ca ảnh hưởng; khử lặp, nguồn thiếu null/partial, tách synthetic, kiểm operator/tổ chức/thu hồi/xóa và trace đã lược. Một worker CPU fixture đo n=6; P95 wait/process/total 363/449/798 ms ở lượt này, RAM đỉnh tiến trình cha 309735424 byte, VRAM CPU_ONLY; không phải SLA hoặc suy luận thật. A20 2/4 worker, mất DB dưới tải, 010 IN07 và operations/001 đầy đủ NOT_RUN. Không sửa agent/training; chưa commit, push hoặc merge.
+
 ## 19/12/2026 · Backend/007 T001–T006 và frontend/006 T003
 
 **TESTED_SYNTHETIC** · Nhánh feature/007-human-review từ develop 742ca0d. [Thiết kế/phạm vi](../specs/backend/007-human-review/integration.md) · [Báo cáo và các nhóm kiểm](backend-007.md). Đã kiểm 100 ca riêng biệt: 84 qua ở hồi quy 99 ca, 14 ca SQL qua ở lượt kiểm lại, ca kiểm kê còn lại và một ca schema mới qua trong bộ 4 hợp đồng. Không cộng trùng lượt chạy. Chromium dùng hai phiên, TOTP, tạo/nhận/hủy, thu hồi, outcome/reason, tải lại, bản chốt mới và chặn ý kiến cũ; xem ảnh 360/768/1440 px. Build, npm test, Ruff, Prettier và checksum gốc qua. Hai database đã lên m07, API HTTPS đã khởi động lại.

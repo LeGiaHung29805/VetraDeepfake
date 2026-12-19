@@ -11,6 +11,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from ..analysis.service import sample, verify
 from ..content_events.fixtures import evidence
+from ..monitoring import telemetry
 from ..storage.db import one
 from ..storage.purge import sweep
 from ..storage.transactions import Problem
@@ -99,8 +100,12 @@ def lifespan_for(db):
 
     def loop():
         due = 0
+        heartbeat_due = 0
         while not stop.is_set():
             try:
+                if time.monotonic() >= heartbeat_due:
+                    telemetry.tick(db.app)
+                    heartbeat_due = time.monotonic() + 10
                 if time.monotonic() >= due:
                     due = time.monotonic() + 60
                     sweep(db, reject_unknown_object)

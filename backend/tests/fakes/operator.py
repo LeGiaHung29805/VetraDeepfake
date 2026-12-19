@@ -7,8 +7,8 @@ from backend.tests.conftest import person
 from cryptography.fernet import Fernet
 
 
-def provision(env, role="operator"):
-    login = {"handle": "test-" + role, "password": "only-a-test-password"}
+def provision(env, role="operator", *, handle=None):
+    login = {"handle": handle or "test-" + role, "password": "only-a-test-password"}
     secret = pyotp.random_base32()
     with env.migrate.begin() as c:
         actor = person(c, role)

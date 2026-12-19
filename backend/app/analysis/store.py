@@ -9,7 +9,17 @@ from ..storage.transactions import Intent, Problem, emit, lock, mac, now
 
 
 def accept(
-    c, a, key, sha, *, client_ref=None, explain=False, verify_bundle=None, at=None, capacity=16
+    c,
+    a,
+    key,
+    sha,
+    *,
+    client_ref=None,
+    explain=False,
+    verify_bundle=None,
+    at=None,
+    capacity=16,
+    received_at=None,
 ):
     at = at or now()
     if a.realm != "USER" or "user" not in a.roles:
@@ -26,7 +36,11 @@ def accept(
     ):
         raise Problem(404, "NOT_FOUND")
     if intent.old:
-        return owner(c, a, intent.old.result_id, at=at).request_id
+        r = owner(c, a, intent.old.result_id, at=at).request_id
+        from ..monitoring.telemetry import case_event, optional
+
+        optional(c, lambda: case_event(c, r, "DUPLICATE"))
+        return r
     lock(c, "admission:fixture")
     if (
         execute(
@@ -74,5 +88,5 @@ def accept(
     )
     execute(c, "insert into job_leases(request_id,available_at) values(:r,:at)", r=r, at=at)
     intent.save("Accepted", r, r=r)
-    emit(c, r, "QUEUED")
+    emit(c, r, "QUEUED", received_at=received_at)
     return r

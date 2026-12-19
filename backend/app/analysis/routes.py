@@ -1,5 +1,5 @@
 from typing import Annotated
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from fastapi import Query, Request, Response
 from starlette.concurrency import run_in_threadpool
@@ -7,7 +7,9 @@ from starlette.concurrency import run_in_threadpool
 from ..access import auth
 from ..access.scope import owner
 from ..history.queries import history
+from ..monitoring import telemetry
 from ..storage.purge import remove
+from ..storage.transactions import Problem
 from ..verification import views
 from . import service
 from .store import accept
@@ -27,11 +29,18 @@ def mount(router, db, test, prefix, Token):
             service.ready(c)
         return {"status": "OK"}
 
-    def submit(token, key, sha, ref, explain):
+    def submit(token, key, sha, ref, explain, *, received_at=None):
         with db.begin() as c:
             a = auth.bearer(c, token, test)
             r = accept(
-                c, a, key, sha, client_ref=ref, explain=explain, verify_bundle=service.verify
+                c,
+                a,
+                key,
+                sha,
+                client_ref=ref,
+                explain=explain,
+                verify_bundle=service.verify,
+                received_at=received_at,
             )
             return {
                 "request_id": r,
@@ -42,8 +51,25 @@ def mount(router, db, test, prefix, Token):
     @router.post("/analyze", status_code=202)
     async def analyze(request: Request, response: Response, token: Token):
         await run_in_threadpool(health, token)
-        fields = await service.parse(request)
-        result = await run_in_threadpool(submit, token, request.headers["idempotency-key"], *fields)
+        try:
+            fields = await service.parse(request)
+            result = await run_in_threadpool(
+                submit,
+                token,
+                request.headers["idempotency-key"],
+                *fields,
+                received_at=request.state.received_at,
+            )
+        except Problem as problem:
+            problem.trace_id = uuid4()
+
+            def rejected(trace_id=problem.trace_id):
+                with db.begin() as c:
+                    actor = auth.bearer(c, token, test)
+                telemetry.rejection(db, actor, trace_id)
+
+            await run_in_threadpool(rejected)
+            raise
         response.headers["Location"] = prefix + "/jobs/" + str(result["request_id"])
         return result
 

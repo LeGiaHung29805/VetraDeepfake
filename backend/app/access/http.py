@@ -9,7 +9,7 @@ from ..storage.transactions import Problem
 from . import auth
 
 
-def token_type(db, test):
+def token_type(db, test, realm="USER"):
     security = HTTPBearer(scheme_name="bearerAuth", auto_error=False)
 
     def credential(
@@ -19,7 +19,7 @@ def token_type(db, test):
             if request.headers.get("authorization"):
                 raise Problem(403, "WEB_AUTH")
             with db.begin() as c:
-                return auth.web_bearer(c, request, test)
+                return auth.web_bearer(c, request, test, realm)
         if not header:
             raise Problem(401, "BEARER_REQUIRED")
         return header.credentials

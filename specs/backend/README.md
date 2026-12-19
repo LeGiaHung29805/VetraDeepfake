@@ -1,5 +1,7 @@
 # Backend · Kế hoạch cho đề tài VetraDeepfake
 
+**19/12/2026 · 008 T001–T008** · [Tích hợp](008-system-monitoring/integration.md), [báo cáo](../../reports/backend-008.md): m08, operator dashboard và trace qua HTTPS; chỉ nguồn tổng hợp và một worker CPU. 001 T009, 010 IN07 và operations/001 còn điều kiện riêng.
+
 18/12/2026 · [Danh mục dự án](../README.md) · [Chạy thử](../../backend/RUNBOOK.md) · [Nghiệm thu](../../reports/acceptance.md) · [Bằng chứng nền](../../reports/backend-009-004.md)
 
 Mục tiêu vòng đầu là tái lập kết quả hình và tiếng trên video có quyền sử dụng, chỉ ra căn cứ theo thời gian và kiểm tra hướng dẫn độc lập với điểm kỹ thuật P1. Số thư mục là mã tham chiếu. Cột ưu tiên dưới đây dùng cho lập kế hoạch, tách biệt với tên điểm P1.
@@ -12,15 +14,15 @@ Mục tiêu vòng đầu là tái lập kết quả hình và tiếng trên vide
 | P0 | 005 | Đã kiểm [manifest và ghép tại máy](005-media-evidence/tasks.md) trên 6 mẫu | Truyền byte, xem từ xa và lưu media cho chuyên viên |
 | P0 | 010 + 001 T003 | Đối chiếu suy luận thật trên clip được phép trong môi trường cô lập sau training/004 T009 | Mở nhận video cá nhân khi đủ điều kiện |
 | P1 | 002 | Đã kiểm ngoại lệ OTP trên mẫu ở [002 T007](002-verification-policy/integration.md). Nối căn cứ thật sau 005 và 010. Giữ luật cố định | Agent, chọn câu tự động, diễn giải qua mạng |
-| P1 | 008 | Thu sự kiện từ đầu, đo tài nguyên, lỗi, độ trễ và độ phủ | Dashboard đầy đủ và nghiệm thu vận hành |
+| P1 | 008 | [Đã nối bộ đo và dashboard](008-system-monitoring/integration.md), trace tối thiểu, m08 và một worker CPU fixture | Tải 2/4 worker, số đo suy luận thật và nghiệm thu vận hành đầy đủ |
 | P2 | 003 + 006 | Bộ tri thức thủ công có phiên bản, danh sách và báo cáo đã lược trong một tổ chức | Quét nguồn, dây chuyền phát hành và phân trang quy mô lớn |
 | P3 | 007 | Đã triển khai review theo bản chốt dùng chat đã xác nhận, [tích hợp và điều kiện](007-human-review/integration.md) | Media chuyên viên từ xa sau EV01–04 |
 
-**Việc có thể làm ngay** · 009 T021–T022 và đo cơ bản 008. Có thể soạn ca đối chiếu 010 trong lúc chờ gói. Dùng một dịch vụ chia module, một PostgreSQL và worker theo nhu cầu. Không bắt buộc hoàn thành P2/P3 để báo cáo kết quả nghiên cứu.
+**Việc có thể làm ngay** · 009 T021–T022, 001 T009 và tích hợp nguồn thật cho 008 qua 010. Có thể soạn ca đối chiếu 010 trong lúc chờ gói. Dùng một dịch vụ chia module, một PostgreSQL và worker theo nhu cầu. Không bắt buộc hoàn thành P2/P3 để báo cáo kết quả nghiên cứu.
 
 ## Bằng chứng và điều kiện chuyển bước
 
-- **Hiện có** · 009 m01–m06, 004, 001, 002, phần xem tại máy của 005 và [điều tra trong tổ chức của 006](006-case-investigation/tasks.md) đã có kiểm thử cục bộ với PostgreSQL và Chromium, chỉ sáu MP4 tổng hợp, điểm theo kịch bản và câu hỏi cố định. Nhãn ASR/OCR trên mẫu là minh họa. 003, 005–008 chưa nghiệm thu dịch vụ đầy đủ. 010 mới là kế hoạch. Xem [trạng thái từng nhóm ca](contract-tests.md).
+- **Hiện có** · 009 m01–m06, 004, 001, 002, phần xem tại máy của 005 và [điều tra trong tổ chức của 006](006-case-investigation/tasks.md) đã có kiểm thử cục bộ với PostgreSQL và Chromium, chỉ sáu MP4 tổng hợp, điểm theo kịch bản và câu hỏi cố định. Nhãn ASR/OCR trên mẫu là minh họa. 007 và 008 đã kiểm dịch vụ trên mẫu; phần media từ xa, tải và vận hành đầy đủ vẫn chưa nghiệm thu. 010 mới là kế hoạch. Xem [trạng thái từng nhóm ca](contract-tests.md).
 - **Đối chiếu nội bộ** · Chỉ dùng clip ngoài train có quyền, kho cô lập và thời hạn được phép cho lần đo. Kiểm [IN01–07](010-inference-integration/quickstart.md). Ghi riêng phần 002/005 chưa nối. Không dùng kết quả mẫu hay phép tái lập để khẳng định chất lượng cảnh báo.
 - **Trước nhận tệp cá nhân** · Cần quyết định bằng văn bản về [hạn và xóa](009-backend-foundation/lifecycle.md), thông báo trước gửi, kiểm quyền, kho riêng, dọn và phục hồi, gói đã duyệt và kiểm tải A20. Chỉ bật đọc từ xa sau EV01–04. Quyền xem không kéo dài hạn lưu. Thiếu điều kiện thì vẫn đóng đường tương ứng.
 - **Thí điểm** · [Operations/001](../operations/001-operations-acceptance/spec.md) quyết định theo G2/G5, chất lượng, tải, quyền, rollback và hồi quy 26 thao tác. Các phần hoãn vẫn phải báo NOT_RUN hoặc BLOCKED khi đánh giá toàn bộ ENG03.

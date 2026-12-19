@@ -52,12 +52,28 @@ def test_ct01_ct02_ct08():
     Draft202012Validator.check_schema(proposed)
     paths = create_app(engine("app", True), test=True).openapi()["paths"]
     legacy_paths = set(paths).intersection(SPEC["paths"])
-    assert len(legacy_paths) == 10
-    assert sum(len(paths[p]) for p in legacy_paths) == 11
+    assert len(legacy_paths) == 12
+    assert sum(len(paths[p]) for p in legacy_paths) == 13
     for p in legacy_paths:
         assert paths[p].keys() == SPEC["paths"][p].keys()
         for method, op in paths[p].items():
-            assert op["responses"] == SPEC["paths"][p][method]["responses"]
+            if "/monitoring/" in p:
+                before = SPEC["paths"][p][method]["responses"]
+                assert op["responses"].keys() == before.keys()
+                for code, response in before.items():
+                    if code == "200":
+                        assert (
+                            op["responses"][code]["content"]["application/json"]
+                            == response["content"]["application/json"]
+                        )
+                        assert (
+                            "application/vnd.vetra.ops-v2+json"
+                            in op["responses"][code]["content"]
+                        )
+                    else:
+                        assert op["responses"][code] == response
+            else:
+                assert op["responses"] == SPEC["paths"][p][method]["responses"]
             assert op.get("requestBody") == SPEC["paths"][p][method].get("requestBody")
             assert op["security"] == [{"bearerAuth": []}]
     extras = set(paths) - legacy_paths

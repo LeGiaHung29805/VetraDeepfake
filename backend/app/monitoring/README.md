@@ -7,20 +7,12 @@
 - Đường mẫu xác định tình huống từ danh mục digest đã đăng ký của 001. Khi bổ sung nguồn khác, cần có mã tình huống đã xác minh hoặc để trống. Gói và bản phát hành lấy từ ku_pins. Mẫu cố định của 002 có 0 lượt gọi. Khi có thêm phương thức, đọc nguồn đo số lần gọi đã duyệt trước khi hiển thị.
 - Mở rộng riêng theo [T004–T006](../../../specs/backend/006-case-investigation/tasks.md) khi cần cố định tập ID và cấp cursor gắn quyền.
 
-## Chỉ số ở bước sau
+## Giám sát backend/008
 
-Mốc [operations/001-operations-acceptance](../../../specs/operations/001-operations-acceptance/spec.md) · phạm vi cần triển khai.
+Đã triển khai [008](../../../specs/backend/008-system-monitoring/integration.md), gồm bộ đo nội bộ, dashboard và trace đã lược. [Bằng chứng](../../../reports/backend-008.md). Operations/001 còn nghiệm thu tải, promote và rollback.
 
-- **Đầu vào:** Các sự kiện job, phiên, giải thích và release.
-- **Xử lý:** Tổng hợp attempts, calls, dups, lỗi và độ trễ theo cửa sổ. Rút gọn dữ liệu nhận diện khi lưu trace.
-- **Bàn giao:** Monitoring và Trace có as_of, partial.
-- **Nghiệm thu:** Mất một phần telemetry phải ghi partial; trace không chứa raw media.
-
-## Thao tác trong hợp đồng
-
-| Endpoint | Vai trò | HTTP thành công |
-|---|---|---|
-| `GET /api/v1/admin/monitoring/traces/{trace_id}` | operator | 200 |
-| `GET /api/v1/admin/monitoring/overview` | operator | 200 |
-
-Tra schema, tham số và mã lỗi trong [OpenAPI v4.4](../../../contracts/ENG03_OpenAPI_v4.4.json).
+- `telemetry.py` ghi sự kiện có kiểu và heartbeat; savepoint bảo vệ nghiệp vụ. `metrics.py` khử lặp, tính phân vị nearest-rank và mẫu số.
+- `overview.py` lọc tổ chức/nguồn/lứa hồ sơ trước khi ghép, giới hạn kết quả, trả partial khi thiếu đo. `ops_routes.py` giữ JSON v4.4 và thêm media type ops-v2.
+- `models.py` dùng tên Ops* riêng, không sửa component gốc hoặc quyền đọc của 006. Hợp đồng máy đọc tại [monitoring.openapi.json](../../../specs/backend/008-system-monitoring/contracts/monitoring.openapi.json).
+- Hai GET `/api/v1/admin/monitoring/overview` và `/api/v1/admin/monitoring/traces/{trace_id}` cần STAFF operator. Lớp `/web` dùng cookie cùng nguồn; UI opt-in ops-v2.
+- Đo hiện tại: một worker CPU giải mã video mẫu, RSS tiến trình cha; chưa đo 2/4 worker, GPU hoặc 010 IN07.

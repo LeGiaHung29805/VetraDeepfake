@@ -93,3 +93,7 @@ Mở rộng GET A/monitoring/overview và GET A/monitoring/traces/{trace_id} c�
 - Số hồ sơ đếm theo request_id dù chưa chốt. Khi phân nhóm theo kết quả chốt chỉ lấy lần cuối mỗi hồ sơ, báo riêng nhóm chưa chốt. Tổng lượt chốt theo revision. Tách attempts, explain_calls, timeout_events, affected_cases, retries, duplicate_events. Khử trùng theo event_id trước khi tổng hợp.
 - P95 sắp tăng và lấy phần tử hạng ceil(0,95 × n), chỉ dùng mẫu có duration_ms hợp lệ. Không có quan sát thì trả null kèm mẫu số 0. Coverage từng kênh là số ca có kênh dùng được trên số ca đã quan sát kênh đó. Báo riêng số không quan sát được.
 - Khi mất heartbeat trả partial=true, giữ as_of cuối, không kết luận dịch vụ khỏe. Lỗi diễn giải dùng quy tắc dự phòng trong ngân sách một lượt. Không tự chuyển model. Diễn tập lỗi và quay lui trong môi trường thử, kiểm quyết định ghim của hồ sơ cũ.
+
+## Backend/008 đã tích hợp
+
+Hai GET monitoring giữ JSON v4.4 và thêm biểu diễn ops-v2 qua Accept, cùng đường dẫn; `/web` là gateway cookie STAFF. [Chi tiết](008-system-monitoring/integration.md) · [OpenAPI riêng](008-system-monitoring/contracts/monitoring.openapi.json) · [Bằng chứng](../../reports/backend-008.md). Tách lứa hồ sơ với từ chối trước tiếp nhận, lần chốt với ca, lỗi với ca ảnh hưởng và retry với duplicate; n/missing/partial là một phần hợp đồng. Không công bố bộ đếm dựng như nguồn thực. Candidate, promote/rollback và tải 2/4 worker chưa nghiệm thu.

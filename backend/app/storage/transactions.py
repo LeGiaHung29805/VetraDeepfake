@@ -38,14 +38,18 @@ def lock(c, name):
     execute(c, "SELECT pg_advisory_xact_lock(hashtextextended(:key,0))", key=name)
 
 
-def emit(c, r, event, ref=None):
-    return execute(
+def emit(c, r, event, ref=None, *, received_at=None):
+    event_id = execute(
         c,
         "INSERT INTO outbox_events(aggregate_id,type,payload_ref) VALUES (:r,:e,:p) RETURNING event_id",
         r=r,
         e=event,
         p=ref,
     ).scalar_one()
+    from ..monitoring.telemetry import outbox_event
+
+    outbox_event(c, r, event, event_id, ref, received_at=received_at)
+    return event_id
 
 
 def consume(c, consumer, event_id, handle):
