@@ -1,5 +1,7 @@
 # Làm việc cùng nhóm
 
+Sau mỗi lượt đã kiểm tra, commit đúng phần công việc và push nhánh lên origin theo ủy quyền thường trực trong Agent.md. Xác minh commit trên remote, rồi chuyển worktree Codex sang detached HEAD tại commit bàn giao để nhả nhánh. Giữ nguyên cây làm việc đang có thay đổi của người dùng. Nếu push lỗi, giữ commit cục bộ, báo nguyên nhân và nhả nhánh. Chỉ merge develop khi có yêu cầu. Merge main cần review và đồng ý rõ ràng.
+
 1. Mở [danh sách mốc](specs/README.md), kiểm tra đầu ra bước trước và chọn task đầu tiên còn mở. Trong PR ghi đường dẫn và mã task, ví dụ `training/001-data-protocol/T001`.
 2. Chọn nhánh theo [bảng bàn giao](docs/next_turn/README.md). Giữ tên nhánh hiện hữu khi số thứ tự thư mục thay đổi. Đọc [hiến chương](.specify/memory/constitution.md), spec, plan, tasks và tài liệu thiết kế được dẫn trong spec.
 3. Để chọn một mốc đã có, chạy hai dòng sau từ gốc repo bằng PowerShell 7. Script lưu con trỏ feature riêng trên máy để Codex tiếp tục đúng mốc.

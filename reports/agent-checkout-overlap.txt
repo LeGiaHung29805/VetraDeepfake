@@ -1,0 +1,420 @@
+Giao duong dan khi checkout tu HEAD 165d326 sang feature/002-agent-specs 5d769d0
+M = tracked da sua, ?? = chua theo doi
+
+ M .env.example
+ M .gitignore
+ M CONTRIBUTING.md
+ M README.md
+ M backend/README.md
+ M backend/app/access/README.md
+ M backend/app/analysis/README.md
+ M backend/app/content_events/README.md
+ M backend/app/decision_policy/README.md
+ M backend/app/evidence/README.md
+ M backend/app/feedback/README.md
+ M backend/app/feedback_review/README.md
+ M backend/app/health/README.md
+ M backend/app/history/README.md
+ M backend/app/inference/README.md
+ M backend/app/jobs/README.md
+ M backend/app/knowledge_releases/README.md
+ M backend/app/knowledge_review/README.md
+ M backend/app/knowledge_sources/README.md
+ M backend/app/model_registry/README.md
+ M backend/app/monitoring/README.md
+ M backend/app/verification/README.md
+ M data/README.md
+ M dl/audio/README.md
+ M dl/explainability/README.md
+ M dl/preprocessing/README.md
+ M dl/vision/README.md
+ M docs/README.md
+ M frontend/README.md
+ M frontend/index.html
+ M frontend/package-lock.json
+ M frontend/package.json
+ M frontend/src/features/admin/feedback/README.md
+ M frontend/src/features/admin/models/README.md
+ M frontend/src/features/admin/monitoring/README.md
+ M frontend/src/features/admin/releases/README.md
+ M frontend/src/features/admin/reviews/README.md
+ M frontend/src/features/admin/sources/README.md
+ M frontend/src/features/evidence/README.md
+ M frontend/src/features/feedback/README.md
+ M frontend/src/features/history/README.md
+ M frontend/src/features/job-status/README.md
+ M frontend/src/features/preferences/README.md
+ M frontend/src/features/report-import/README.md
+ M frontend/src/features/report-import/ReportImport.tsx
+ M frontend/src/features/results/README.md
+ M frontend/src/features/scenarios/README.md
+ M frontend/src/features/submission/README.md
+ M frontend/src/features/verification/README.md
+ M frontend/src/main.tsx
+ M frontend/src/styles.css
+ M ml/baselines/README.md
+ M ml/datasets/README.md
+ M ml/evaluation/README.md
+ M ml/fusion/README.md
+ D specs/003-media-branches/plan.md
+ D specs/003-media-branches/spec.md
+ D specs/004-fusion-evaluation/plan.md
+ D specs/004-fusion-evaluation/spec.md
+ D specs/004-fusion-evaluation/tasks.md
+ D specs/005-analysis-api/plan.md
+ D specs/005-analysis-api/spec.md
+ D specs/005-analysis-api/tasks.md
+ D specs/007-verification-policy/plan.md
+ D specs/007-verification-policy/spec.md
+ D specs/007-verification-policy/tasks.md
+ D specs/008-knowledge-release/plan.md
+ D specs/008-knowledge-release/spec.md
+ D specs/008-knowledge-release/tasks.md
+ M specs/PIPELINE.md
+ M specs/README.md
+ M specs/research-runbook.md
+ M training/evaluate.py
+ M training/fusion.py
+ M training/pipeline.py
+ M training/train.py
+?? .agents/skills/vetra-feature-branch/SKILL.md
+?? .agents/skills/vetra-feature-branch/agents/openai.yaml
+?? .agents/skills/vetra-feature-branch/scripts/start.py
+?? .agents/skills/vetra-feature-branch/tests/test_start.py
+?? .agents/skills/vetra-training/SKILL.md
+?? .agents/skills/vetra-training/agents/openai.yaml
+?? AGENTS.md
+?? Agent.md
+?? TREE.md
+?? backend/.gitignore
+?? backend/RUNBOOK.md
+?? backend/__init__.py
+?? backend/alembic.ini
+?? backend/app/__init__.py
+?? backend/app/access/auth.py
+?? backend/app/access/consent.py
+?? backend/app/access/http.py
+?? backend/app/access/reviews.py
+?? backend/app/access/scope.py
+?? backend/app/analysis/fixtures.json
+?? backend/app/analysis/routes.py
+?? backend/app/analysis/service.py
+?? backend/app/analysis/store.py
+?? backend/app/content_events/fixtures.py
+?? backend/app/content_events/rules.py
+?? backend/app/decision_policy/rules.py
+?? backend/app/evidence/__init__.py
+?? backend/app/evidence/media.py
+?? backend/app/evidence/timeline.py
+?? backend/app/feedback/service.py
+?? backend/app/history/queries.py
+?? backend/app/history/replay.py
+?? backend/app/jobs/leases.py
+?? backend/app/jobs/runner.py
+?? backend/app/main.py
+?? backend/app/monitoring/__init__.py
+?? backend/app/monitoring/cases.py
+?? backend/app/monitoring/routes.py
+?? backend/app/storage/db.py
+?? backend/app/storage/projections.py
+?? backend/app/storage/purge.py
+?? backend/app/storage/transactions.py
+?? backend/app/verification/routes.py
+?? backend/app/verification/service.py
+?? backend/app/verification/store.py
+?? backend/app/verification/views.py
+?? backend/local_db.py
+?? backend/migrations/env.py
+?? backend/migrations/script.py.mako
+?? backend/migrations/versions/m01_core.py
+?? backend/migrations/versions/m02_analysis.py
+?? backend/migrations/versions/m03_context.py
+?? backend/migrations/versions/m04_release_review.py
+?? backend/migrations/versions/m05_integrity.py
+?? backend/migrations/versions/m06_lifecycle.py
+?? backend/pyproject.toml
+?? backend/serve.py
+?? backend/staff.py
+?? backend/tests/__init__.py
+?? backend/tests/conftest.py
+?? backend/tests/fakes/inference.py
+?? backend/tests/fakes/operator.py
+?? backend/tests/test_access_projections.py
+?? backend/tests/test_analysis_lifecycle.py
+?? backend/tests/test_browser.py
+?? backend/tests/test_case_investigation.py
+?? backend/tests/test_consent_races.py
+?? backend/tests/test_context_store.py
+?? backend/tests/test_evidence_boundaries.py
+?? backend/tests/test_foundation.py
+?? backend/tests/test_identity_consent.py
+?? backend/tests/test_media_evidence.py
+?? backend/tests/test_migrations.py
+?? backend/tests/test_retention.py
+?? backend/tests/test_verification_history.py
+?? backend/uv.lock
+?? data/DATASETS.md
+?? data/LAV-DF-KAGGLE-AUDIT.md
+?? docs/next_turn/README.md
+?? docs/next_turn/cache-kaggle.md
+?? docs/next_turn/metrics.md
+?? docs/rut_kinh_nghiem/README.md
+?? frontend/public/samples/01-voice.mp4
+?? frontend/public/samples/01.jpg
+?? frontend/public/samples/01.mp4
+?? frontend/public/samples/02-voice.mp4
+?? frontend/public/samples/02.jpg
+?? frontend/public/samples/02.mp4
+?? frontend/public/samples/03-voice.mp4
+?? frontend/public/samples/03.jpg
+?? frontend/public/samples/03.mp4
+?? frontend/public/samples/08.jpg
+?? frontend/public/samples/08.mp4
+?? frontend/public/samples/10-voice.mp4
+?? frontend/public/samples/10.jpg
+?? frontend/public/samples/10.mp4
+?? frontend/public/samples/14-voice.mp4
+?? frontend/public/samples/14.jpg
+?? frontend/public/samples/14.mp4
+?? frontend/scripts/probe.py
+?? frontend/scripts/voice.py
+?? frontend/src/app/App.tsx
+?? frontend/src/app/Art.tsx
+?? frontend/src/features/accounts/AccountPage.tsx
+?? frontend/src/features/accounts/accounts.css
+?? frontend/src/features/accounts/accounts.ts
+?? frontend/src/features/admin/Admin.tsx
+?? frontend/src/features/admin/Investigation.tsx
+?? frontend/src/features/admin/Knowledge.tsx
+?? frontend/src/features/admin/Models.tsx
+?? frontend/src/features/admin/Monitor.tsx
+?? frontend/src/features/admin/Operator.tsx
+?? frontend/src/features/admin/admin.css
+?? frontend/src/features/admin/monitor.css
+?? frontend/src/features/admin/operator.css
+?? frontend/src/features/admin/operatorApi.ts
+?? frontend/src/features/evidence/CaseEvidence.tsx
+?? frontend/src/features/evidence/FaceLab.tsx
+?? frontend/src/features/evidence/LocalMedia.tsx
+?? frontend/src/features/evidence/Timeline.tsx
+?? frontend/src/features/evidence/case.css
+?? frontend/src/features/evidence/face.css
+?? frontend/src/features/evidence/manifest.ts
+?? frontend/src/features/evidence/probe-motion.json
+?? frontend/src/features/evidence/probe-peak.png
+?? frontend/src/features/evidence/probe-strip.webp
+?? frontend/src/features/evidence/waves.json
+?? frontend/src/features/history/ServerCases.tsx
+?? frontend/src/features/history/server.css
+?? frontend/src/features/history/server.ts
+?? frontend/src/features/results/Results.tsx
+?? frontend/src/features/scenarios/Scenarios.tsx
+?? frontend/src/features/submission/Preview.tsx
+?? frontend/src/features/verification/Consent.tsx
+?? frontend/src/features/verification/FeedbackForm.tsx
+?? frontend/src/features/verification/Review.tsx
+?? frontend/src/features/verification/Update.tsx
+?? frontend/src/features/verification/Vee.tsx
+?? frontend/src/features/verification/Verification.tsx
+?? frontend/src/features/verification/flow.ts
+?? frontend/src/features/verification/review.css
+?? frontend/src/features/verification/vee-concept.png
+?? frontend/src/features/verification/vee.css
+?? frontend/src/features/verification/verification.css
+?? frontend/src/shared/Status.tsx
+?? frontend/src/shared/context.ts
+?? frontend/tests/frontend.mjs
+?? frontend/tests/operator.mjs
+?? frontend/tests/server.mjs
+?? reports/acceptance.md
+?? reports/backend-009-004.md
+?? reports/data-split.md
+?? reports/hax.md
+?? reports/m0-metadata.md
+?? reports/m1-ap-44.csv
+?? reports/m1-ap-44.svg
+?? reports/m1-comparison.md
+?? reports/m1-frequency-44-epochs.csv
+?? reports/m1-frequency-44.csv
+?? reports/m1-frequency-44.md
+?? reports/m1-frequency-44.svg
+?? reports/m1a-screen01.md
+?? specs/agent/001-agent-orchestration/checklists/requirements.md
+?? specs/agent/001-agent-orchestration/contracts/orchestration.md
+?? specs/agent/001-agent-orchestration/data-model.md
+?? specs/agent/001-agent-orchestration/plan.md
+?? specs/agent/001-agent-orchestration/quickstart.md
+?? specs/agent/001-agent-orchestration/research.md
+?? specs/agent/001-agent-orchestration/spec.md
+?? specs/agent/001-agent-orchestration/tasks.md
+?? specs/agent/README.md
+?? specs/backend/001-analysis-api/plan.md
+?? specs/backend/001-analysis-api/spec.md
+?? specs/backend/001-analysis-api/tasks.md
+?? specs/backend/002-verification-policy/integration.md
+?? specs/backend/002-verification-policy/plan.md
+?? specs/backend/002-verification-policy/spec.md
+?? specs/backend/002-verification-policy/tasks.md
+?? specs/backend/003-knowledge-release/plan.md
+?? specs/backend/003-knowledge-release/spec.md
+?? specs/backend/003-knowledge-release/tasks.md
+?? specs/backend/004-identity-consent/plan.md
+?? specs/backend/004-identity-consent/spec.md
+?? specs/backend/004-identity-consent/tasks.md
+?? specs/backend/005-media-evidence/plan.md
+?? specs/backend/005-media-evidence/spec.md
+?? specs/backend/005-media-evidence/tasks.md
+?? specs/backend/006-case-investigation/plan.md
+?? specs/backend/006-case-investigation/spec.md
+?? specs/backend/006-case-investigation/tasks.md
+?? specs/backend/007-human-review/plan.md
+?? specs/backend/007-human-review/spec.md
+?? specs/backend/007-human-review/tasks.md
+?? specs/backend/008-system-monitoring/plan.md
+?? specs/backend/008-system-monitoring/spec.md
+?? specs/backend/008-system-monitoring/tasks.md
+?? specs/backend/009-backend-foundation/checklists/requirements.md
+?? specs/backend/009-backend-foundation/contracts/context.md
+?? specs/backend/009-backend-foundation/contracts/context.schema.json
+?? specs/backend/009-backend-foundation/contracts/http.md
+?? specs/backend/009-backend-foundation/data-model.md
+?? specs/backend/009-backend-foundation/lifecycle.md
+?? specs/backend/009-backend-foundation/plan.md
+?? specs/backend/009-backend-foundation/quickstart.md
+?? specs/backend/009-backend-foundation/research.md
+?? specs/backend/009-backend-foundation/spec.md
+?? specs/backend/009-backend-foundation/tasks.md
+?? specs/backend/010-inference-integration/checklists/requirements.md
+?? specs/backend/010-inference-integration/contracts/inference.md
+?? specs/backend/010-inference-integration/data-model.md
+?? specs/backend/010-inference-integration/plan.md
+?? specs/backend/010-inference-integration/quickstart.md
+?? specs/backend/010-inference-integration/research.md
+?? specs/backend/010-inference-integration/spec.md
+?? specs/backend/010-inference-integration/tasks.md
+?? specs/backend/README.md
+?? specs/backend/contract-tests.md
+?? specs/backend/contracts-v2.md
+?? specs/frontend/001-frontend-experience/accounts-monitoring.md
+?? specs/frontend/001-frontend-experience/admin-evidence.md
+?? specs/frontend/001-frontend-experience/checklists/requirements.md
+?? specs/frontend/001-frontend-experience/context-chat.md
+?? specs/frontend/001-frontend-experience/contracts/api.md
+?? specs/frontend/001-frontend-experience/data-model.md
+?? specs/frontend/001-frontend-experience/plan.md
+?? specs/frontend/001-frontend-experience/quickstart.md
+?? specs/frontend/001-frontend-experience/research.md
+?? specs/frontend/001-frontend-experience/spec.md
+?? specs/frontend/001-frontend-experience/tasks.md
+?? specs/frontend/001-frontend-experience/ui.md
+?? specs/frontend/002-evidence-ui/plan.md
+?? specs/frontend/002-evidence-ui/spec.md
+?? specs/frontend/002-evidence-ui/tasks.md
+?? specs/frontend/003-audio-speech/plan.md
+?? specs/frontend/003-audio-speech/spec.md
+?? specs/frontend/003-audio-speech/tasks.md
+?? specs/frontend/004-case-investigation/plan.md
+?? specs/frontend/004-case-investigation/spec.md
+?? specs/frontend/004-case-investigation/tasks.md
+?? specs/frontend/005-privacy-consent/plan.md
+?? specs/frontend/005-privacy-consent/spec.md
+?? specs/frontend/005-privacy-consent/tasks.md
+?? specs/frontend/006-human-review/plan.md
+?? specs/frontend/006-human-review/spec.md
+?? specs/frontend/006-human-review/tasks.md
+?? specs/frontend/README.md
+?? specs/operations/001-operations-acceptance/plan.md
+?? specs/operations/001-operations-acceptance/spec.md
+?? specs/operations/001-operations-acceptance/tasks.md
+?? specs/operations/README.md
+?? specs/training/001-data-protocol/plan.md
+?? specs/training/001-data-protocol/spec.md
+?? specs/training/001-data-protocol/tasks.md
+?? specs/training/002-media-branches/plan.md
+?? specs/training/002-media-branches/spec.md
+?? specs/training/002-media-branches/tasks.md
+?? specs/training/003-single-channel-training/plan.md
+?? specs/training/003-single-channel-training/spec.md
+?? specs/training/003-single-channel-training/tasks.md
+?? specs/training/004-fusion-evaluation/plan.md
+?? specs/training/004-fusion-evaluation/spec.md
+?? specs/training/004-fusion-evaluation/tasks.md
+?? specs/training/README.md
+?? specs/training/early-stopping.md
+?? specs/training/m1-comparison.md
+?? specs/training/m2-comparison.md
+?? specs/training/model-selection.md
+?? specs/training/models/M0/plan.md
+?? specs/training/models/M0/spec.md
+?? specs/training/models/M0/tasks.md
+?? specs/training/models/M1/architecture.md
+?? specs/training/models/M1/experiments/M1A/plan.md
+?? specs/training/models/M1/experiments/M1A/spec.md
+?? specs/training/models/M1/experiments/M1A/tasks.md
+?? specs/training/models/M1/experiments/M1B/plan.md
+?? specs/training/models/M1/experiments/M1B/spec.md
+?? specs/training/models/M1/experiments/M1B/tasks.md
+?? specs/training/models/M1/experiments/M1C/plan.md
+?? specs/training/models/M1/experiments/M1C/spec.md
+?? specs/training/models/M1/experiments/M1C/tasks.md
+?? specs/training/models/M1/plan.md
+?? specs/training/models/M1/spec.md
+?? specs/training/models/M1/tasks.md
+?? specs/training/models/M2/experiments/M2A-VI/plan.md
+?? specs/training/models/M2/experiments/M2A-VI/spec.md
+?? specs/training/models/M2/experiments/M2A-VI/tasks.md
+?? specs/training/models/M2/experiments/M2A/plan.md
+?? specs/training/models/M2/experiments/M2A/spec.md
+?? specs/training/models/M2/experiments/M2A/tasks.md
+?? specs/training/models/M2/experiments/M2B/plan.md
+?? specs/training/models/M2/experiments/M2B/spec.md
+?? specs/training/models/M2/experiments/M2B/tasks.md
+?? specs/training/models/M2/plan.md
+?? specs/training/models/M2/spec.md
+?? specs/training/models/M2/tasks.md
+?? specs/training/models/M3/plan.md
+?? specs/training/models/M3/spec.md
+?? specs/training/models/M3/tasks.md
+?? specs/training/models/M4/plan.md
+?? specs/training/models/M4/spec.md
+?? specs/training/models/M4/tasks.md
+?? specs/workspace/001-developer-workbench/plan.md
+?? specs/workspace/001-developer-workbench/spec.md
+?? specs/workspace/001-developer-workbench/tasks.md
+?? specs/workspace/README.md
+?? tests/contracts/conftest.py
+?? tests/contracts/test_analysis_api.py
+?? tests/contracts/test_backend_compatibility.py
+?? training/AP-RUNS.md
+?? training/cache_parts.py
+?? training/cache_reader.py
+?? training/collect_v12.py
+?? training/early_stopping.py
+?? training/kaggle_v12.py
+?? training/lavdf_dev.py
+?? training/m1_arch.py
+?? training/m1_frequency.py
+?? training/m1_pair.py
+?? training/m1_recipes.py
+?? training/m1a_cache.py
+?? training/m1a_screen.py
+?? training/measure_m1a.py
+?? training/package_ap.py
+?? training/package_cache.py
+?? training/package_cached_train.py
+?? training/package_m1_pair.py
+?? training/review_ap.py
+?? training/review_arch.py
+?? training/review_m1.py
+?? training/review_m1a.py
+?? training/run_v12.py
+?? training/test_cache_parts.py
+?? training/test_early_stopping.py
+?? training/test_m1_arch.py
+?? training/test_m1_frequency.py
+?? training/test_m1_pair.py
+?? training/test_m1_recipes.py
+?? training/test_m1a_screen.py
+?? training/test_review_m1.py
+?? training/train_ap.py
+?? training/verify_cache.py

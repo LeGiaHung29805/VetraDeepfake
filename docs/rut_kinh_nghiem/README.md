@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 19/12/2026 · Checkout và nhả nhánh sau push
+
+Phân biệt giao với commit tính năng và giao với toàn bộ chênh lệch hai nhánh. Cây E ở nền 165d326 nên 12 tệp trùng phần specs trở thành 417 đường dẫn có thể chặn checkout. Sao lưu tệp, index/worktree binary diff và SHA-256 ra ngoài Git trước thao tác. Dùng worktree riêng để review. Sau push xác minh remote, chuyển detached HEAD tại commit bàn giao. Không tự stash cây đang được dùng.
+
 ## 19/12/2026 · Rà chéo Agent 001–007 trên feature/002-agent-specs
 
 Khi bàn giao nhánh, kiểm tra worktree đang giữ nhánh và trạng thái thư mục đích. Lần này đã đối chiếu SHA-256 của cả 82 tệp trước và sau khi tách HEAD. Chỉ phần đã commit mới đi theo nhánh khi checkout ở nơi khác. Cây E có thay đổi trùng đường dẫn nên giữ nguyên toàn bộ.
