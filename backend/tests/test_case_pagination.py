@@ -136,7 +136,8 @@ def test_a21_ct09_live_delete_expiry_and_owner_change(env):
         ).scalar_one()
 
 
-def test_concurrent_search_limit_is_atomic(env, monkeypatch):
+@pytest.mark.parametrize("constraint", ["count", "members"])
+def test_concurrent_search_limit_is_atomic(env, monkeypatch, constraint):
     from concurrent.futures import ThreadPoolExecutor
 
     from backend.app.monitoring import pagination
@@ -145,7 +146,10 @@ def test_concurrent_search_limit_is_atomic(env, monkeypatch):
 
     seed(env, 4)
     _, op = staff(env)
-    monkeypatch.setattr(pagination, "MAX_ACTIVE", 1)
+    if constraint == "count":
+        monkeypatch.setattr(pagination, "MAX_ACTIVE", 1)
+    else:
+        monkeypatch.setattr(pagination, "MAX_MEMBERS", 4)
 
     def request():
         try:
@@ -280,6 +284,33 @@ def test_op01_sc04_export_allowlist_even_with_reviewer_role(env):
     with env.app.begin() as c:
         remove(c, person_actor(c, x.r), x.r, uuid4().hex)
     assert web.get(A + path + "/summary").status_code == 404
+
+
+def test_interactive_search_does_not_hit_quota_after_twelve_filters(env):
+    seed(env, 3)
+    web, _ = staff(env)
+    # Applying and clearing several filters during one review must remain usable.
+    for index in range(13):
+        read(web, "/cases", q=f"{index:08x}")
+    with env.app.begin() as c:
+        assert execute(c, "SELECT count(*) FROM investigation_snapshots").scalar_one() == 13
+
+
+def test_snapshot_member_budget_rolls_back_but_allows_existing_pages(env, monkeypatch):
+    from backend.app.monitoring import pagination
+
+    seed(env, 4)
+    web, _ = staff(env)
+    monkeypatch.setattr(pagination, "MAX_MEMBERS", 8)
+    first = read(web, "/cases", limit=1)
+    read(web, "/cases", limit=1)
+    response = web.get(A + "/cases", params={"limit": 1})
+    assert response.status_code == 429 and response.json()["code"] == "SEARCH_LIMIT"
+    assert int(response.headers["Retry-After"]) > 0
+    assert read(web, "/cases", limit=1, cursor=first["next_cursor"])["items"]
+    with env.app.begin() as c:
+        assert execute(c, "SELECT count(*) FROM investigation_snapshots").scalar_one() == 2
+        assert execute(c, "SELECT count(*) FROM investigation_snapshot_items").scalar_one() == 8
 
 
 def person_actor(c, request_id):

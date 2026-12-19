@@ -13,7 +13,8 @@ from ..storage.transactions import Problem, lock, mac, now
 
 TTL = timedelta(minutes=10)
 MAX_ITEMS = 10_000
-MAX_ACTIVE = 12
+MAX_ACTIVE = 32
+MAX_MEMBERS = 120_000
 PURPOSE = "operator-cases-v1"
 
 
@@ -159,5 +160,26 @@ def begin(c, actor, filters, selection, params):
         cap=MAX_ITEMS + 1,
     ).rowcount
     if inserted > MAX_ITEMS:
+        raise Problem(422, "SEARCH_TOO_BROAD")
+    # Permit small interactive searches without increasing the old 12x10k row budget.
+    usage = rows(
+        c,
+        """SELECT s.expires_at,count(*) n FROM investigation_snapshots s
+        JOIN investigation_snapshot_items m USING(snapshot_id)
+        WHERE s.principal_id=:p AND s.snapshot_id<>:sid
+        GROUP BY s.expires_at ORDER BY s.expires_at""",
+        p=actor.id,
+        sid=snapshot.snapshot_id,
+    )
+    excess = inserted + sum(item.n for item in usage) - MAX_MEMBERS
+    if excess > 0:
+        for item in usage:
+            excess -= item.n
+            if excess <= 0:
+                raise Problem(
+                    429,
+                    "SEARCH_LIMIT",
+                    retry_after_s=max(1, math.ceil((item.expires_at - at).total_seconds())),
+                )
         raise Problem(422, "SEARCH_TOO_BROAD")
     return snapshot, None, roles, filtered

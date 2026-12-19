@@ -1,5 +1,7 @@
 # Backend/006 T004–T006 · Tìm kiếm, phân trang và xuất hồ sơ
 
+**Bản review sau bàn giao** · [Review trực tiếp trong Codex](backend-006-local-review.md) sửa điều phối refresh/retry và chuyển quota thành32 tập nhỏ/tổng120.000 thành viên, giữ ngân sách lưu tối đa cũ. Các số12 tập và bằng chứng bên dưới mô tả bản feature ban đầu tại8598cde.
+
 Nhánh `feature/backend-006-case-search-export`, từ develop `35e4bdd`. Worktree `C:/Users/Acer/.codex/worktrees/backend-006-case-search-export/VetraDeepfake`. **TESTED_SYNTHETIC · T004–T006 hoàn tất · Chờ review.**
 
 [Thiết kế/hợp đồng](../specs/backend/006-case-investigation/integration.md) · [Tasks](../specs/backend/006-case-investigation/tasks.md)

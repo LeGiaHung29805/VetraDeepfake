@@ -1,5 +1,7 @@
 # Công việc · Danh sách người dùng và điều tra ca
 
+**Review local trong Codex** · [Báo cáo sửa](../../../reports/backend-006-local-review.md): giữ list khi detail404, đúng filter khi retry, phân biệt lỗi/rỗng;32 snapshot nhỏ với tổng120.000 thành viên/operator. Kiểm UI thực và hồi quy quota/cạnh tranh, không thay migration hoặc agent/training.
+
 [Kiểm thử trên mẫu](../../../reports/acceptance.md) · [Cách thử trên HTTPS](../../../backend/RUNBOOK.md)
 
 **20/12/2026 · US1–US2 TESTED_SYNTHETIC** · [Báo cáo](../../../reports/backend-006-pagination.md): m12, snapshot/phân trang, xuất allowlist và frontend. Lượt rộng 184 đạt/1 lỗi schema/2 bỏ qua; sửa tên schema và kiểm lại 24/24, gồm hai bài tách cổng. Chờ review nhánh.

@@ -1,5 +1,9 @@
 # Nghiệm thu Vetra
 
+## 20/12/2026 · Review 006 trực tiếp trong Codex
+
+[Báo cáo](backend-006-local-review.md): tương tác trong iab, 43 ca mẫu/ba trang, tìm theo mã/chủ, bộ lọc kết hợp, Escape, hai file JSON tải thật (P1=0,79/revision3 và P1=null), xóa ca đang mở, hết hạn cursor và mất vai trò. Sửa mất danh sách khi chi tiết404, quota12 tập quá chặt và thử lại sai bộ lọc/báo rỗng sai. Giới hạn mới32 tập nhỏ nhưng tổng120.000 thành viên/operator, giữ trần lưu cũ; rollback/quyền/TTL giữ nguyên. Backend/contracts21/21 đạt trong106,92s; cạnh tranh cả số tập và ngân sách2/2 đạt trong8,94s (có ca trùng). Build/typecheck đạt, không dùng Chrome cá nhân hoặc thay agent/training. Preview5191/API8463 là schema thử riêng, không sửa public data hoặc migration. Chờ review nhánh fix/backend-006-local-search-review, chưa merge develop/main.
+
 ## 20/12/2026 · Backend/006 T004–T006
 
 [Báo cáo và tái lập](backend-006-pagination.md): snapshot/keyset có hạn, tìm theo mã trong tổ chức, lọc trước phân trang, chèn trùng timestamp/backdate, thu hồi/xóa/đổi chủ và xuất allowlist chín trường dù có vai trò chuyên viên. Nối frontend giữ trang/bộ lọc, hết hạn và quyền. Đối chiếu SC03–04, OP01–02, A21, CT05, CT09 trên dữ liệu tổng hợp. Lượt rộng184 đạt/1 lỗi tham chiếu schema/2 bỏ qua trong1273,18s; đổi tên CaseExportSummary, giữ baseline và kiểm lại24/24 trong264,92s (gồm hai bài tách cổng và toàn bộ contracts). Có187 ca riêng biệt đạt qua các lượt, không phải một lượt cuối187/187. Build/npm test, 4 cấu hình, Ruff/Prettier/42 checksum qua. Hai DB local đã backup ngoài Git rồi nâng m12/72 bảng/READY. Preview5190/API8462 TLS mặc định, không JS error; không thay agent/training hoặc nghiệm thu suy luận/tải sản xuất. Chờ review nhánh feature/backend-006-case-search-export, chưa merge develop/main.

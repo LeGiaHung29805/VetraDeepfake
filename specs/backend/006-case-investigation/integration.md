@@ -22,10 +22,10 @@ Cursor dùng HMAC và Fernet có sẵn của dự án, giữ kín ID nội bộ 
 | Không có quyền operator | 403 ROLE_REQUIRED; phiên không hợp lệ trả 401 |
 | Cursor/bộ lọc sai schema | 422 INVALID_BODY |
 | Tập kết quả quá 10.000 ca | 422 SEARCH_TOO_BROAD; rollback toàn snapshot, yêu cầu thu hẹp lọc |
-| Quá 12 snapshot còn hạn mỗi operator | 429 SEARCH_LIMIT, Retry-After tới hạn gần nhất |
+| Quá 32 snapshot còn hạn hoặc tổng 120.000 thành viên snapshot mỗi operator | 429 SEARCH_LIMIT, Retry-After tới hạn gần nhất |
 | Chi tiết/bản xuất ngoài phạm vi, đã xóa hoặc hết hạn | 404 NOT_FOUND |
 
-Snapshot hết hạn sau 10 phút. Lật trang/đọc lại không gia hạn. Advisory lock theo operator giữ giới hạn khi nhiều yêu cầu tạo tập đồng thời. Sweep xóa snapshot hết hạn và cascade thành viên; lần tìm mới cũng dọn snapshot hết hạn của chính operator. GET `/users` giữ `{items,truncated}`, mặc định 20, tối đa 100 và yêu cầu lọc hẹp khi còn kết quả; không tuyên bố đã có phân trang người dùng.
+Snapshot hết hạn sau 10 phút. Lật trang/đọc lại không gia hạn. Advisory lock theo operator giữ cả giới hạn số tập và ngân sách thành viên khi nhiều yêu cầu tạo tập đồng thời. Tối đa 32 tập nhỏ nhưng tổng không quá 120.000 thành viên, giữ nguyên mức lưu tối đa cũ 12 × 10.000. Vượt ngân sách rollback nguyên tử; Retry-After chờ đủ số tập cũ hết hạn để lần tìm mới vừa ngân sách. Sweep xóa snapshot hết hạn và cascade thành viên; lần tìm mới cũng dọn snapshot hết hạn của chính operator. GET `/users` giữ `{items,truncated}`, mặc định 20, tối đa 100 và yêu cầu lọc hẹp khi còn kết quả; không tuyên bố đã có phân trang người dùng.
 
 ## Migration m12 và tóm tắt
 

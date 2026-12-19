@@ -30,6 +30,6 @@ Phụ thuộc backend/006. Thử bằng dữ liệu tổng hợp trước. Khôn
 
 ## US2 · Nối phân trang backend/006
 
-FR-03 · Giữ bộ lọc và trang khi mở/đóng chi tiết hoặc đọc lại quyền. Có Trang trước/Trang sau; Làm mới tạo tập tìm kiếm mới, đổi bộ lọc trở về trang đầu. Hiển thị mốc đọc và hạn của tập, phân biệt hết hạn với danh sách rỗng. Không lưu cursor qua tài khoản hoặc vào localStorage/URL.
+FR-03 · Giữ bộ lọc và trang khi mở/đóng chi tiết hoặc đọc lại quyền. Có Trang trước/Trang sau; Làm mới tạo tập tìm kiếm mới, đổi bộ lọc trở về trang đầu. Hiển thị mốc đọc và hạn của tập, phân biệt hết hạn với danh sách rỗng. Không lưu cursor qua tài khoản hoặc vào localStorage/URL. Giữ bộ lọc vừa yêu cầu khi tìm bị lỗi để Làm mới thử lại đúng ý định. Khi chi tiết trả 404 nhưng danh sách còn quyền, đóng chi tiết và giữ danh sách; 401/403 vẫn xóa dữ liệu cũ. Phân biệt lỗi tải với tìm hợp lệ không có kết quả.
 
 SC-03 · Với 43 ca trùng thời điểm, chèn ca mới/xóa/đổi chủ sau trang đầu: đi đủ các trang còn quyền trong tập gốc, không ghép ca mới; Escape giữ trang 2. Cursor hết hạn phải bỏ dữ liệu cũ, cho tìm lại. Mất vai trò phải đóng chi tiết và danh sách. Kiểm 360/768/1440 px qua HTTPS theo [006 US2](../../backend/006-case-investigation/integration.md).

@@ -192,9 +192,11 @@ export default function Operator() {
           ? 'Danh sách đã hết hạn hoặc quyền đã thay đổi. Bấm Làm mới để tìm lại.'
           : e instanceof ApiError && e.code === 'SEARCH_TOO_BROAD'
             ? 'Có quá nhiều hồ sơ. Hãy thu hẹp thời gian hoặc bộ lọc rồi tìm lại.'
-            : e instanceof ApiError
-              ? e.message
-              : 'Không thể kết nối. Vui lòng thử lại.',
+            : e instanceof ApiError && e.code === 'SEARCH_LIMIT'
+              ? 'Đã đạt giới hạn tìm kiếm tạm thời. ' + e.message
+              : e instanceof ApiError
+                ? e.message
+                : 'Không thể kết nối. Vui lòng thử lại.',
       )
     } finally {
       if (valid()) lock(false)
@@ -224,7 +226,13 @@ export default function Operator() {
       login(current)
       const [result, selected] = await Promise.all([
         list(current, next),
-        same && item ? detail(current, item.case_ref) : undefined,
+        same && item
+          ? detail(current, item.case_ref).catch((error: unknown) => {
+              // A removed case does not invalidate the independently authorized list.
+              if (error instanceof ApiError && error.status === 404) return undefined
+              throw error
+            })
+          : undefined,
       ])
       if (valid()) {
         show(result)
@@ -233,7 +241,10 @@ export default function Operator() {
           cursor: result.kind === 'cases' ? result.results.page_cursor : undefined,
         })
         if (restart) history([])
-        open(selected && selected.subject_ref === item?.subject_ref ? selected : undefined)
+        const available = selected && selected.subject_ref === item?.subject_ref
+        open(available ? selected : undefined)
+        if (same && item && !available)
+          notify('Hồ sơ đang xem không còn khả dụng. Danh sách đã được cập nhật.')
       }
     })
   }
@@ -298,6 +309,8 @@ export default function Operator() {
   }
   function apply(next: Search, trail: (string | undefined)[] = []) {
     if (!user) return
+    // Retry the requested filters after an error, rather than the previous successful set.
+    filter(next)
     void run(async (valid) => {
       const result = await list(user, next)
       if (valid()) {
@@ -456,14 +469,16 @@ export default function Operator() {
                 <p role="status">
                   {busy
                     ? 'Đang tải…'
-                    : data?.results.truncated
-                      ? data.kind === 'cases'
-                        ? data.results.items.length +
-                          ' kết quả trên trang này. Còn trang tiếp theo.'
-                        : 'Chỉ hiển thị 20 kết quả đầu. Hãy thu hẹp bộ lọc.'
-                      : data?.results.items.length
-                        ? data.results.items.length + ' kết quả'
-                        : 'Không có kết quả.'}
+                    : !data && message
+                      ? 'Chưa thể tải danh sách. Vui lòng thử lại.'
+                      : data?.results.truncated
+                        ? data.kind === 'cases'
+                          ? data.results.items.length +
+                            ' kết quả trên trang này. Còn trang tiếp theo.'
+                          : 'Chỉ hiển thị 20 kết quả đầu. Hãy thu hẹp bộ lọc.'
+                        : data?.results.items.length
+                          ? data.results.items.length + ' kết quả'
+                          : 'Không có kết quả.'}
                 </p>
                 {data?.kind === 'cases' && (
                   <div className="op-pagination" aria-label="Phân trang hồ sơ">
