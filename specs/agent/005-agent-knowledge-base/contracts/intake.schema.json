@@ -1,0 +1,273 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hai luồng tiếp nhận thủ công, dữ liệu giả lập",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "kind",
+    "scope",
+    "locale",
+    "items"
+  ],
+  "properties": {
+    "format": {
+      "const": "vee-review/0.1"
+    },
+    "kind": {
+      "const": "intake"
+    },
+    "scope": {
+      "const": "DRAFT_ONLY"
+    },
+    "locale": {
+      "const": "vi"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "stream",
+          "consent",
+          "topic",
+          "sources",
+          "expected",
+          "can_publish"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+          },
+          "stream": {
+            "enum": [
+              "DOCUMENT",
+              "FEEDBACK"
+            ]
+          },
+          "consent": {
+            "enum": [
+              "NA",
+              "GRANTED",
+              "DENIED",
+              "WITHDRAWN"
+            ]
+          },
+          "topic": {
+            "enum": [
+              null,
+              "AUTH",
+              "PAY",
+              "PRESS",
+              "APP",
+              "FIRST",
+              "MISMATCH",
+              "DUBBED",
+              "RECOVER",
+              "REPOST",
+              "UNVERIFIED_ORIGIN",
+              "DISCLOSE"
+            ]
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9]*[0-9]{2}$"
+            },
+            "minItems": 0,
+            "maxItems": 8,
+            "uniqueItems": true
+          },
+          "expected": {
+            "enum": [
+              "REFERENCE_ONLY",
+              "NEEDS_SOURCE",
+              "REVIEW_TOPIC",
+              "DROP",
+              "ERASE"
+            ]
+          },
+          "can_publish": {
+            "const": false
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "stream": {
+                  "const": "DOCUMENT"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "consent": {
+                  "const": "NA"
+                },
+                "topic": {
+                  "enum": [
+                    "AUTH",
+                    "PAY",
+                    "PRESS",
+                    "APP",
+                    "FIRST",
+                    "MISMATCH",
+                    "DUBBED",
+                    "RECOVER",
+                    "REPOST",
+                    "UNVERIFIED_ORIGIN",
+                    "DISCLOSE"
+                  ]
+                },
+                "sources": {
+                  "minItems": 1
+                },
+                "expected": {
+                  "const": "REFERENCE_ONLY"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "stream": {
+                  "const": "FEEDBACK"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "consent": {
+                  "enum": [
+                    "GRANTED",
+                    "DENIED",
+                    "WITHDRAWN"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "consent": {
+                  "const": "DENIED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "topic": {
+                  "const": null
+                },
+                "sources": {
+                  "maxItems": 0
+                },
+                "expected": {
+                  "const": "DROP"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "consent": {
+                  "const": "WITHDRAWN"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "topic": {
+                  "const": null
+                },
+                "sources": {
+                  "maxItems": 0
+                },
+                "expected": {
+                  "const": "ERASE"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "consent": {
+                  "const": "GRANTED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "topic": {
+                  "enum": [
+                    "AUTH",
+                    "PAY",
+                    "PRESS",
+                    "APP",
+                    "FIRST",
+                    "MISMATCH",
+                    "DUBBED",
+                    "RECOVER",
+                    "REPOST",
+                    "UNVERIFIED_ORIGIN",
+                    "DISCLOSE"
+                  ]
+                },
+                "expected": {
+                  "enum": [
+                    "NEEDS_SOURCE",
+                    "REVIEW_TOPIC"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "expected": {
+                  "const": "NEEDS_SOURCE"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "sources": {
+                  "maxItems": 0
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "expected": {
+                  "const": "REVIEW_TOPIC"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "sources": {
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 500,
+      "uniqueItems": true
+    }
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "format": "vee-review/0.1",
+  "kind": "rules",
+  "scope": "DRAFT_ONLY",
+  "locale": "vi",
+  "items": [
+    {
+      "id": "R01",
+      "rank": 1,
+      "all": [
+        "AUTH"
+      ],
+      "action": "PAUSE",
+      "why": "Tạm dừng khi có yêu cầu bí mật đủ căn cứ.",
+      "sources": [
+        "VN01",
+        "AU01"
+      ]
+    },
+    {
+      "id": "R02",
+      "rank": 2,
+      "all": [
+        "PAY",
+        "PRESS"
+      ],
+      "action": "PAUSE",
+      "why": "Yêu cầu chuyển tiền kèm áp lực.",
+      "sources": [
+        "US01",
+        "VN01"
+      ]
+    },
+    {
+      "id": "R03",
+      "rank": 3,
+      "all": [
+        "PAY",
+        "MISMATCH"
+      ],
+      "action": "PAUSE",
+      "why": "Có yêu cầu trả tiền và người xem xác nhận sai bên nhận.",
+      "sources": [
+        "AU01",
+        "US01"
+      ]
+    },
+    {
+      "id": "R04",
+      "rank": 4,
+      "all": [
+        "APP",
+        "PRESS"
+      ],
+      "action": "PAUSE",
+      "why": "Cài ứng dụng hoặc mở liên kết trong tình huống bị ép.",
+      "sources": [
+        "VN02",
+        "AU01"
+      ]
+    },
+    {
+      "id": "R05",
+      "rank": 5,
+      "all": [
+        "FIRST",
+        "PRESS"
+      ],
+      "action": "PAUSE",
+      "why": "Yêu cầu trả trước kèm thúc ép.",
+      "sources": [
+        "VN01",
+        "AU01"
+      ]
+    },
+    {
+      "id": "R06",
+      "rank": 6,
+      "all": [
+        "PAY"
+      ],
+      "action": "VERIFY",
+      "why": "Đề nghị thanh toán cần đối chiếu.",
+      "sources": [
+        "US01",
+        "VN01"
+      ]
+    },
+    {
+      "id": "R07",
+      "rank": 7,
+      "all": [
+        "FIRST"
+      ],
+      "action": "VERIFY",
+      "why": "Kiểm lại điều kiện trả trước.",
+      "sources": [
+        "VN01",
+        "HELP01"
+      ]
+    },
+    {
+      "id": "R08",
+      "rank": 8,
+      "all": [
+        "APP"
+      ],
+      "action": "VERIFY",
+      "why": "Đối chiếu nguồn yêu cầu thao tác.",
+      "sources": [
+        "VN02",
+        "AU01"
+      ]
+    },
+    {
+      "id": "R09",
+      "rank": 9,
+      "all": [
+        "PRESS"
+      ],
+      "action": "VERIFY",
+      "why": "Làm rõ áp lực hành động.",
+      "sources": [
+        "US01",
+        "AU01"
+      ]
+    },
+    {
+      "id": "R10",
+      "rank": 10,
+      "all": [
+        "MISMATCH"
+      ],
+      "action": "VERIFY",
+      "why": "Đối chiếu sự khác biệt đã xác nhận.",
+      "sources": [
+        "AU01",
+        "US01"
+      ]
+    },
+    {
+      "id": "R11",
+      "rank": 11,
+      "all": [
+        "UNVERIFIED_ORIGIN"
+      ],
+      "action": "VERIFY",
+      "why": "Kiểm tra nguồn nghi ngờ.",
+      "sources": [
+        "US01",
+        "VN01"
+      ]
+    },
+    {
+      "id": "R12",
+      "rank": 12,
+      "all": [
+        "CONFLICT"
+      ],
+      "action": "VERIFY",
+      "why": "Giữ cả hai nguồn mâu thuẫn.",
+      "sources": [
+        "GOV01",
+        "NLP01"
+      ]
+    },
+    {
+      "id": "R13",
+      "rank": 13,
+      "all": [
+        "NO_CONTENT"
+      ],
+      "action": "INSUFFICIENT",
+      "why": "Chưa có nội dung dùng được.",
+      "sources": [
+        "HAX02",
+        "PROV01"
+      ]
+    },
+    {
+      "id": "R14",
+      "rank": 14,
+      "all": [],
+      "action": "NO_MATCH",
+      "why": "Chưa có quy tắc phù hợp, không bảo đảm an toàn.",
+      "sources": [
+        "HAX02",
+        "GOV01"
+      ]
+    }
+  ]
+}

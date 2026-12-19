@@ -1,6 +1,6 @@
 # Kiểm tra chất lượng đặc tả Vee
 
-18/12/2026 · [Bản chờ duyệt](../spec.md). Dấu kiểm chỉ ghi kết quả rà tài liệu.
+19/12/2026 · [Bản chờ duyệt](../spec.md). Dấu kiểm chỉ ghi kết quả rà tài liệu.
 
 ## Nội dung
 
@@ -27,6 +27,8 @@
 - [x] Định nghĩa cách đánh giá lại mà không tác động hồ sơ.
 - [x] Quy tắc nghiệp vụ đọc được độc lập với thiết kế kỹ thuật.
 
+- [x] Tách giới hạn cũ và ứng viên vi-2, mẫu giải thích cùng [chỉ số M001](../../metrics.md#m001).
+
 ## Ghi chú
 
-Đã đối chiếu “trả phí trước” với ENG03 `03, `12. US1 ca 10 yêu cầu đầu vào có phép đo, không mặc định ca dựng hiện tại đã có. Chưa nghiệm thu chức năng hoặc phê duyệt phạm vi.
+Đã đối chiếu “trả phí trước” với ENG03 phần 03 và 12. US1 ca 10 yêu cầu đầu vào có phép đo, không mặc định ca dựng hiện tại đã có. Chưa nghiệm thu chức năng hoặc phê duyệt phạm vi.

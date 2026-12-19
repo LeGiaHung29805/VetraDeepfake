@@ -1,0 +1,129 @@
+{
+  "format": "vee-review/0.1",
+  "kind": "events",
+  "scope": "DRAFT_ONLY",
+  "locale": "vi",
+  "items": [
+    {
+      "id": "AUTH",
+      "name": "Yêu cầu cung cấp bí mật xác thực",
+      "boundary": "Phân biệt mã đăng nhập với mã hàng, ưu đãi và ví dụ cảnh báo.",
+      "origin": "OBSERVED_OR_CONFIRMED",
+      "sources": [
+        "VN01",
+        "AU01",
+        "HELP01"
+      ]
+    },
+    {
+      "id": "PAY",
+      "name": "Yêu cầu thanh toán",
+      "boundary": "Phải có lời đề nghị giao tiền. Không suy từ việc nhắc giá hoặc giao dịch cũ.",
+      "origin": "OBSERVED_OR_CONFIRMED",
+      "sources": [
+        "US01",
+        "VN01",
+        "AU01"
+      ]
+    },
+    {
+      "id": "PRESS",
+      "name": "Thúc ép hoặc cản trở xác minh",
+      "boundary": "Cần hành động bị ép và đối tượng liên quan. Tách nhịp nhanh và cảm giác cá nhân.",
+      "origin": "OBSERVED_OR_CONFIRMED",
+      "sources": [
+        "US01",
+        "AU01"
+      ]
+    },
+    {
+      "id": "APP",
+      "name": "Yêu cầu cài ứng dụng hoặc mở liên kết",
+      "boundary": "Phân biệt hành động được yêu cầu với mô tả ứng dụng.",
+      "origin": "OBSERVED_OR_CONFIRMED",
+      "sources": [
+        "VN02",
+        "AU01"
+      ]
+    },
+    {
+      "id": "FIRST",
+      "name": "Yêu cầu nộp phí trước khi nhận dịch vụ",
+      "boundary": "Trả trước là điều kiện. Loại lần đầu, người nhận mới, báo giá và câu phủ định.",
+      "origin": "OBSERVED_OR_CONFIRMED",
+      "sources": [
+        "VN01",
+        "HELP01"
+      ]
+    },
+    {
+      "id": "MISMATCH",
+      "name": "Tên bên nhận khác bên liên hệ",
+      "boundary": "Chỉ tự khai được xác nhận. Không suy từ tên, danh bạ hoặc người nhận mới.",
+      "origin": "SELF_ONLY",
+      "sources": [
+        "AU01",
+        "US01"
+      ]
+    },
+    {
+      "id": "DUBBED",
+      "name": "Lồng tiếng hoặc bản dịch có giọng thay thế",
+      "boundary": "Thông tin tự khai cần xác nhận. Không suy nguyên nhân từ SYNC.",
+      "origin": "SELF_ONLY",
+      "sources": [
+        "AV01",
+        "PROV01"
+      ]
+    },
+    {
+      "id": "RECOVER",
+      "name": "Nội dung hỗ trợ khôi phục tài khoản",
+      "boundary": "Không đồng nhất với khôi phục tệp hoặc đòi lại tiền.",
+      "origin": "OBSERVED_OR_CONFIRMED",
+      "sources": [
+        "VN01",
+        "HELP01"
+      ]
+    },
+    {
+      "id": "REPOST",
+      "name": "Nội dung được đăng lại",
+      "boundary": "Tách đăng lại, bản gốc và chuyển định dạng.",
+      "origin": "OBSERVED_OR_CONFIRMED",
+      "sources": [
+        "PROV01",
+        "AV01"
+      ]
+    },
+    {
+      "id": "UNVERIFIED_ORIGIN",
+      "name": "Có căn cứ nghi ngờ nguồn liên hệ",
+      "boundary": "Phân biệt nghi ngờ cụ thể và thiếu thông tin. Không gán theo vùng miền.",
+      "origin": "SELF_ONLY",
+      "sources": [
+        "US01",
+        "AU01"
+      ]
+    },
+    {
+      "id": "DISCLOSE",
+      "name": "Công bố nội dung tổng hợp hoặc bản dịch",
+      "boundary": "Chỉ ghi điều được công bố. Không chứng thực nguồn hay ý định.",
+      "origin": "OBSERVED_OR_CONFIRMED",
+      "sources": [
+        "PROV01",
+        "AV01"
+      ]
+    },
+    {
+      "id": "SYNC",
+      "name": "Đo được độ lệch hình và tiếng",
+      "boundary": "Chỉ nhận khi có phép đo hợp lệ, hai kênh và đoạn đúng hồ sơ.",
+      "origin": "MEASUREMENT",
+      "sources": [
+        "AV01"
+      ]
+    }
+  ]
+}

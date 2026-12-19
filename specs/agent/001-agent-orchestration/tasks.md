@@ -7,7 +7,7 @@ Tất cả công việc bên dưới thuộc giai đoạn triển khai sau khi d
 ## 1. Chuẩn bị
 
 - [ ] T001 Đối chiếu [002 T007](../../backend/002-verification-policy/tasks.md) và ghi kết quả ca AUTH mặc định, số câu, tải lại và mở sửa vào reports/acceptance.md. Giữ lỗi nền ở đúng mốc.
-- [ ] T002 [P] Khóa bộ thử, nhãn hành động, phản ví dụ, phiên bản cũ và mới tại backend/tests/agent_fixtures.py. Tách SYNC dựng, thiếu SYNC, RECOVER và điều kiện trả trước theo [đối chiếu](research.md).
+- [ ] T002 [P] Khóa bộ thử, nhãn hành động, phản ví dụ, phiên bản cũ và mới tại backend/tests/agent_fixtures.py. Kiểm [ảnh chụp phiên](contracts/session.schema.json) theo [data-model.md](data-model.md) `session.id`, `session.op`, `session.version`, `session.revision`, `session.action`, `session.mode`, `session.question`, `session.pending`, `session.yes`, `session.finalized`, `session.asked_count`, `session.observed`, `session.explain_used`, `session.technical_ref`, `session.sources`. Tách SYNC dựng, thiếu SYNC, RECOVER và điều kiện trả trước theo [đối chiếu](research.md).
 
 ## 2. Điều kiện chung
 
@@ -20,8 +20,8 @@ Tất cả công việc bên dưới thuộc giai đoạn triển khai sau khi d
 Mục tiêu là nhận đúng hỗ trợ ở lượt đầu. Kiểm AG01–04 bằng ngữ cảnh dựng không cần bộ hiểu lời tự do.
 
 - [ ] T006 [P] [US1] FR-01–04 · Viết AG01–04 và ca đổi ID trùng ý ở backend/tests/test_agent_gate.py. Đổi điểm P1 trên hai đầu vào tương đương phải giữ cách hỏi.
-- [ ] T007 [P] [US1] FR-02–04 · Cài bộ lọc, thứ tự và lựa chọn ổn định theo hợp đồng tại backend/app/verification/gate.py theo [data-model.md](data-model.md) `Gate.mode`, `Gate.question`.
-- [ ] T008 [US1] FR-02–04 · Nối start và kiểm lại trước phát câu tại backend/app/verification/service.py và backend/app/verification/store.py. Kiểm một câu mở, kiểm dừng, không tăng số khi đọc hoặc thử lại.
+- [ ] T007 [P] [US1] FR-02–04 · Cài bộ lọc, thứ tự và lựa chọn ổn định theo [004](../004-agent-question-bank/data-model.md) và [003](../003-agent-rule-base/data-model.md) tại backend/app/verification/gate.py theo [data-model.md](data-model.md) `Gate.mode`, `Gate.question`.
+- [ ] T008 [US1] FR-02–04 · Nối start và kiểm lại trước phát câu tại backend/app/verification/service.py và backend/app/verification/store.py. Tách bộ cũ và vi-2 cho A07. Kiểm một câu mở, kiểm dừng, không tăng số khi đọc hoặc thử lại.
 - [ ] T009 [US1] FR-01–04 · Hiển thị cảnh báo trước chốt, lý do, nguồn và giới hạn đúng version tại frontend/src/features/verification/Verification.tsx. Kiểm bàn phím và MANUAL_ONLY trong frontend/tests/server.mjs. Không dùng luật demo cho hồ sơ máy chủ.
 
 ## 4. US2 · Xác nhận, sửa và giữ quyền kiểm soát (P1)
@@ -39,7 +39,7 @@ Mục tiêu là dùng được K02, K05 đúng nguồn. Kiểm AG10–11 với h
 
 - [ ] T014 [P] [US3] FR-09 · Viết ca thiếu điều kiện, đối chứng, phát hành, thu hồi giữa hai lượt và quay lui tại backend/tests/test_agent_knowledge.py.
 - [ ] T015 [P] [US3] FR-09 · Lọc và ánh xạ kết quả bộ đọc của 003 tại backend/app/verification/knowledge.py theo [data-model.md](data-model.md) `Knowledge.hit`. Bảo toàn dữ kiện độc lập. Lỗi tra không sinh MISS.
-- [ ] T016 [US3] FR-01, FR-09 · Kiểm lại nguồn khi chốt, tải lại và đọc bản cũ tại backend/app/verification/views.py. Hiển thị trích dẫn và giới hạn tại frontend/src/features/verification/Verification.tsx. Kiểm không dùng event_id thay evidence_id. Tách kết quả dựng và tích hợp thật.
+- [ ] T016 [US3] FR-01, FR-09 · Kiểm lại nguồn khi chốt, tải lại và đọc bản cũ tại backend/app/verification/views.py. Theo [005](../005-agent-knowledge-base/data-model.md), kiểm hợp đồng đọc nguồn theo revision trước khi hiển thị trích dẫn và giới hạn tại frontend/src/features/verification/Verification.tsx. Kiểm không dùng event_id thay evidence_id. Tách kết quả dựng và tích hợp thật.
 
 ## 6. US4 · Diễn giải một lượt bằng mô phỏng (P3)
 
@@ -51,7 +51,7 @@ Mục tiêu là chứng minh giới hạn ngân sách. Kiểm AG12–14 với b�
 
 ## 7. Hồi quy và bàn giao
 
-- [ ] T020 [P] FR-11 · Kiểm replay AG15 tại backend/tests/test_agent_replay.py. Tính V0–V3 theo phần đã triển khai, số tuyệt đối, mẫu số và lỗi trên cùng nhóm tại reports/agent-evaluation.md.
+- [ ] T020 [P] FR-11 · Kiểm replay AG15 tại backend/tests/test_agent_replay.py. Dùng [M001](../metrics.md#m001) và [007](../007-agent-evaluation/data-model.md). Tính V0–V3 theo phần đã triển khai, số tuyệt đối, mẫu số và lỗi trên cùng nhóm tại reports/agent-evaluation.md.
 - [ ] T021 [P] FR-02, FR-08, FR-11 · Thử AG16, mất bộ chọn, thiết bị và bàn phím theo frontend/tests/server.mjs. Ghi thao tác đã quan sát tách khỏi thử hiểu với người tham gia tại reports/hax.md.
 - [ ] T022 FR-01–11 · Chạy lại các ca thuộc đợt bàn giao. Ghi phiên bản, nguồn, quyền, ca chưa chạy, điều kiện dừng và kết quả quay lui tại reports/acceptance.md. Cập nhật docs/next_turn/README.md và docs/rut_kinh_nghiem/README.md.
 

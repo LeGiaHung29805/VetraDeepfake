@@ -1,0 +1,20 @@
+# Rà soát đặc tả 005
+
+[Đặc tả](../spec.md) · 19/12/2026 · Dấu kiểm dưới đây chỉ dành cho tài liệu.
+
+## Nội dung
+
+- [x] Có mục tiêu, đối tượng sử dụng và ba tình huống độc lập.
+- [x] Tách yêu cầu nghiệp vụ khỏi thiết kế kỹ thuật và giới hạn mở rộng.
+
+## Độ đầy đủ
+
+- [x] Sáu yêu cầu có ca tương ứng, gồm phản ví dụ và điều kiện biên.
+- [x] Có đối chứng, mẫu số, ngưỡng đề xuất và điều kiện dừng ở [bảng đo](../../metrics.md#m005).
+- [x] Quyền và giới hạn của mẫu được nêu rõ. Không còn ô để trống trong đặc tả.
+
+## Sẵn sàng trình duyệt
+
+- [x] Đã phân biệt mẫu biên soạn với kết quả đo và dữ liệu được phát hành.
+
+Điểm cần duyệt trong mốc này là không thẻ ngoài quyền, sai phiên bản hay đã rút xuất hiện. Mỗi thẻ đủ điều kiện phải trỏ được về đúng bản nguồn.

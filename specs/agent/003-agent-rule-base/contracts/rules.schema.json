@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bảng quyết định có thứ tự, đối chiếu policy-4.4",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "kind",
+    "scope",
+    "locale",
+    "items"
+  ],
+  "properties": {
+    "format": {
+      "const": "vee-review/0.1"
+    },
+    "kind": {
+      "const": "rules"
+    },
+    "scope": {
+      "const": "DRAFT_ONLY"
+    },
+    "locale": {
+      "const": "vi"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "rank",
+          "all",
+          "action",
+          "why",
+          "sources"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^R[0-9]{2}$"
+          },
+          "rank": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99
+          },
+          "all": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "AUTH",
+                "PAY",
+                "PRESS",
+                "APP",
+                "FIRST",
+                "MISMATCH",
+                "DUBBED",
+                "RECOVER",
+                "REPOST",
+                "UNVERIFIED_ORIGIN",
+                "DISCLOSE",
+                "CONFLICT",
+                "NO_CONTENT"
+              ]
+            },
+            "minItems": 0,
+            "maxItems": 2,
+            "uniqueItems": true
+          },
+          "action": {
+            "enum": [
+              "PAUSE",
+              "VERIFY",
+              "INSUFFICIENT",
+              "NO_MATCH"
+            ]
+          },
+          "why": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9]*[0-9]{2}$"
+            },
+            "minItems": 1,
+            "maxItems": 8,
+            "uniqueItems": true
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "action": {
+                  "const": "NO_MATCH"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "all": {
+                  "maxItems": 0
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "all": {
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 500,
+      "uniqueItems": true
+    }
+  }
+}

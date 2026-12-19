@@ -1,5 +1,15 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 19/12/2026 · Checkout và nhả nhánh sau push
+
+Phân biệt giao với commit tính năng và giao với toàn bộ chênh lệch hai nhánh. Cây E ở nền 165d326 nên 12 tệp trùng phần specs trở thành 417 đường dẫn có thể chặn checkout. Sao lưu tệp, index/worktree binary diff và SHA-256 ra ngoài Git trước thao tác. Dùng worktree riêng để review. Sau push xác minh remote, chuyển detached HEAD tại commit bàn giao. Không tự stash cây đang được dùng.
+
+## 19/12/2026 · Rà chéo Agent 001–007 trên feature/002-agent-specs
+
+Khi bàn giao nhánh, kiểm tra worktree đang giữ nhánh và trạng thái thư mục đích. Lần này đã đối chiếu SHA-256 của cả 82 tệp trước và sau khi tách HEAD. Chỉ phần đã commit mới đi theo nhánh khi checkout ở nơi khác. Cây E có thay đổi trùng đường dẫn nên giữ nguyên toàn bộ.
+
+Đối chiếu trực tiếp policy-4.4, A07 và ENG03 trước khi đặt nhãn. Không dùng SYNC đơn độc làm sự kiện policy. DUBBED có thể giúp giải thích dù hành động vẫn INSUFFICIENT. Giữ riêng bộ cũ còn câu thứ hai và bộ đề xuất đóng câu khi PAUSE. Alias thủ công K05 chỉ gợi ý, tách kiểm từ điển trích có phiên bản. Schema ban đầu loại nhầm A11Y01, đã sửa mẫu ID và kiểm lại từng tham chiếu. Bổ sung nhánh Q07, Q08, xung đột và phản ví dụ để đi đủ 14 luật, 8 ý hỏi và 6 thẻ ứng viên. [Kiểm tệp và đối chiếu](../../specs/agent/review.md) chỉ xác nhận nhất quán nội bộ. Giữ DEV_ONLY riêng, không dùng 48 ca này để tuyên bố hiệu quả hoặc hết thiên lệch.
+
 ## 19/12/2026 · Tiền tố nhánh và tích hợp Vee
 
 Giữ tên nhánh 001-vee-integration theo chỉ định, chỉ áp dụng feature/ và fix/ cho nhánh mới. Script kiểm cả mẫu tên và git check-ref-format, không ghi đè nhánh có sẵn, giữ hậu tố khi trùng và cho chọn --base. Năm kiểm thử dùng repository tạm kiểm hai tiền tố, phiên bản, nhánh gốc, tên trùng, tên sai và bảo toàn main. Ruff yêu cầu subprocess.run khai báo rõ check=False khi đọc returncode. Push nhánh trước, merge vào develop rồi đối chiếu tổ tiên và remote; giữ working tree gốc đang có thay đổi.

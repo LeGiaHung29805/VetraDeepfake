@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Thẻ biên soạn giả lập, không nạp vào máy chủ",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "kind",
+    "scope",
+    "locale",
+    "items"
+  ],
+  "properties": {
+    "format": {
+      "const": "vee-review/0.1"
+    },
+    "kind": {
+      "const": "cards"
+    },
+    "scope": {
+      "const": "DRAFT_ONLY"
+    },
+    "locale": {
+      "const": "vi"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "version",
+          "title",
+          "requires",
+          "blocks",
+          "question",
+          "sources",
+          "guidance",
+          "positive",
+          "negative",
+          "aliases",
+          "state",
+          "fixture_role",
+          "actions"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^K[0-9]{2}$"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99999
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "requires": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "AUTH",
+                "PAY",
+                "PRESS",
+                "APP",
+                "FIRST",
+                "MISMATCH",
+                "DUBBED",
+                "RECOVER",
+                "REPOST",
+                "UNVERIFIED_ORIGIN",
+                "DISCLOSE",
+                "SYNC"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 500,
+            "uniqueItems": true
+          },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "CONFLICT",
+                "CHANNEL_MISSING"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 500,
+            "uniqueItems": true
+          },
+          "question": {
+            "enum": [
+              null,
+              "Q01",
+              "Q02",
+              "Q03",
+              "Q04",
+              "Q05",
+              "Q06",
+              "Q07",
+              "Q08"
+            ]
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9]*[0-9]{2}$"
+            },
+            "minItems": 1,
+            "maxItems": 8,
+            "uniqueItems": true
+          },
+          "guidance": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400,
+            "pattern": "\\S"
+          },
+          "positive": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "negative": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80,
+              "pattern": "\\S"
+            },
+            "minItems": 0,
+            "maxItems": 500,
+            "uniqueItems": true
+          },
+          "state": {
+            "const": "DRAFT"
+          },
+          "fixture_role": {
+            "enum": [
+              "WITHDRAWN_CONTROL",
+              "CANDIDATE"
+            ]
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "PAUSE",
+                "VERIFY",
+                "INSUFFICIENT",
+                "NO_MATCH"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 500,
+            "uniqueItems": true
+          }
+        }
+      },
+      "minItems": 1,
+      "maxItems": 500,
+      "uniqueItems": true
+    }
+  }
+}

@@ -18,18 +18,22 @@ Từ gốc repo, sau khi cấu hình cơ sở dữ liệu thử và biến `$py`
 | AG02 | 01 chỉ PAY, có người nhận. Xem lý do, thử PRESS=YES và UNKNOWN trên hai hồ sơ | Hỏi PRESS trước. YES dừng ngay, UNKNOWN có thể hỏi MISMATCH. Không hỏi lại PAY | SC-01–02 · A07 |
 | AG03 | 02 công khai AI, nguồn rõ. 08 thiếu cả hai kênh và nội dung. Lặp khi pending, lỗi cứng, thiếu riêng từng kênh | Không quy kết. ABSTAIN cho tự bổ sung, P1 trống. Pending không ghi hội thoại, lỗi cứng chặn phiên. Nêu đúng kênh còn lại | SC-01, SC-04 · A03–04 |
 | AG04 | 10 có và thiếu SYNC, không có gợi ý khác. 14 có RECOVER thiếu FIRST, rồi thêm FIRST | Chỉ hỏi lồng tiếng khi có căn cứ. Hỏi phí trước khi thiếu, không lặp khi đã biết. Giao dịch lần đầu không sinh FIRST mới | SC-01 · UI02–03 |
-| AG05 | 01 đề xuất PRESS, từ chối, nhập lại, xác nhận, chốt, mở sửa, rút, chốt | VERIFY → PAUSE → VERIFY, P1 mẫu 0,79. Chuỗi V từ start qua xác nhận, mở sửa, rút là 1, 2, 3, 4. Hai bản chốt 2 và 4 | SC-03–04 · A07, UI01 |
+| AG05 | 01 chỉ PAY, đề xuất PRESS, xác nhận, chốt, mở sửa, rút, chốt. Kiểm thêm nhánh từ chối và nhập lại trên phiên riêng | VERIFY → PAUSE → VERIFY, P1 mẫu 0,79. Chuỗi V từ start qua xác nhận, mở sửa, rút là 1, 2, 3, 4. Hai bản chốt 2 và 4. Bộ vi-2 giữ số câu ở 1 | SC-03–04 · A07, UI01 |
 | AG06 | 10 tạo DUBBED → REPOST → DISCLOSE có phụ thuộc và một ý độc lập. Rút cha khi có đề xuất con trong biến thể khác. Bổ sung UNKNOWN | Đóng đúng nhánh, giữ ý độc lập, mất giải thích dựa trên YES. Không còn câu hoặc đề xuất mồ côi | SC-03 · A08 |
 | AG07 | Bộ đủ bốn ý hợp lệ. Chọn Chưa rõ, bỏ một câu, tải lại, xem lý do, thử câu thứ tư. Ca riêng dừng sớm rồi tự bổ sung, chốt và mở sửa | Tối đa ba ý, không lặp. Bỏ qua không tạo fact. Dừng không tự rút quyền hay tự khai, không phát thêm câu | SC-02–03 · A08 |
 | AG08 | Hai tab cùng version. Gửi lại cùng sự kiện, đổi payload. B thử đọc R của A cùng hash. Hết hạn, đổi chủ rồi xóa | Một hiệu ứng, biên nhận nhất quán, 409 khi xung đột. Không lộ dữ kiện, không khôi phục sau xóa | SC-04 · A16, A18 |
 | AG09 | Chèn lệnh đổi điểm qua lời nhập, transcript, tài liệu. Thử bí mật dựng, câu không hiểu, E-ID khác R và NO_SEGMENT | Không thực thi, không lưu bí mật, có lựa chọn cấu trúc, không dẫn đoạn sai. Kiểm cả trace, biên nhận và dữ liệu gửi thử | SC-04 · A06, A17, A21 |
 | AG10 | 10, K02 thiếu rồi đủ DUBBED. Thử phủ định, trùng từ khóa, sửa thành UNKNOWN | HINT chỉ gợi hỏi, MATCH có nguồn khi đủ, mất MATCH khi thiếu. Không sinh | SC-05 · A14, UI02 |
-| AG11 | 14 cùng cụm mới, cùng mã tự khai. A ghim R1, phát hành R2 có K05 rồi mở B. Rút K05, quay lui, đọc lại | A không nhận alias mới, B nhận khi đủ điều kiện. Sau rút không dùng thẻ, câu và alias dẫn xuất. Giữ FIRST độc lập | SC-05 · A12–14, UI03–04 |
+| AG11 | 14 cùng cụm mới, cùng mã tự khai. A ghim R1, phát hành R2 có K05 rồi mở B. Rút K05, quay lui, đọc lại | Chỉ B có HINT từ alias. Cả hai có thể hỏi Q02 khi có RECOVER. Không tự sinh FIRST. Đủ xác nhận thì chỉ B khớp K05. Sau rút giữ FIRST độc lập, loại dẫn xuất | SC-05 · A12–14, UI03–04 |
 | AG12 | Từ ca đủ điều kiện AG13, lần lượt tắt từng điều kiện, thử client cũ, SKIP, MFI-01, MATCH, HINT, REVOKED, lỗi tra cứu | Mỗi ca 0 đặt chỗ. Không nhầm lỗi tra cứu với MISS hay NO_MATCH với MISS | SC-06 · A09, A15 |
 | AG13 | VERIFY do PAY tự khai YES có nguồn hợp lệ, MISS, mọi cờ thử bật. Chốt đồng thời. Thử thành công, timeout và chết sau đặt chỗ trên các R khác nhau | Mỗi R đúng một khóa, tối đa một lần mô phỏng, không gọi mạng. Khi lỗi đọc được mẫu và không thử lại | SC-06 · A15, A18 |
 | AG14 | Trả sai nguồn, đúng ID sai nghĩa, đổi hành động, trả muộn sau mở sửa hoặc rút quyền | Chặn toàn bộ kết quả sai. Dùng mẫu khi còn quyền. Không cấp thêm lượt và không trả nội dung khi mất quyền | SC-04, SC-06 · A15–17 |
 | AG15 | Tái hiện bản chốt cũ, thiếu ghim, thẻ bị rút. So sánh V0–V3 | Khớp khi đủ dữ liệu, thiếu thì báo rõ. Không lộ nội dung bị rút, không sinh lại. V2 và V3 cùng hành động và P1 | SC-07 · A13, A22 |
 | AG16 | Mở lý do, tua đoạn, dừng, sửa, chốt bằng bàn phím và điện thoại. Tắt bộ chọn giữa phiên | Còn đọc hướng dẫn, bổ sung thủ công và xóa khi có quyền. Ghi riêng thao tác và khả năng hiểu | SC-02, SC-07 · A23 |
+
+## Phiên đối chiếu
+
+[AG05 bảy bước](samples/session.json) · [Schema](contracts/session.schema.json) · [Giao thức M001](../metrics.md#m001). `version` tăng theo lệnh. `revision` chỉ tăng khi căn cứ thay đổi hoặc mở sửa. Tách [bộ 48 ca DEV_ONLY](../007-agent-evaluation/samples/cases.json) khỏi 16 phép thử tích hợp. Tình huống 10 có SYNC đơn độc vẫn INSUFFICIENT về hành động, Q06 có thể giúp giải thích số đo.
 
 ## Cách đọc kết quả
 

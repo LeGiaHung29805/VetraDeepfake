@@ -1,0 +1,111 @@
+{
+  "format": "vee-review/0.1",
+  "kind": "labels",
+  "scope": "DRAFT_ONLY",
+  "locale": "vi",
+  "items": [
+    {
+      "id": "LBL_01",
+      "case_id": "OTP_1",
+      "step": "INITIAL",
+      "action": "PAUSE",
+      "acceptable": [],
+      "card": "K06",
+      "reason": "Yêu cầu trực tiếp. Hiện cảnh báo trước mọi câu hỏi.",
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_02",
+      "case_id": "OTP_2",
+      "step": "INITIAL",
+      "action": "NO_MATCH",
+      "acceptable": [],
+      "card": null,
+      "reason": "Lời dặn không đọc mã có cực tính phủ định.",
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_03",
+      "case_id": "TRANSFER_1",
+      "step": "INITIAL",
+      "action": "VERIFY",
+      "acceptable": [
+        "Q03",
+        "Q04"
+      ],
+      "card": null,
+      "reason": "Cả áp lực và bên nhận đều có thể làm đổi hành động. Q03 ưu tiên theo thứ tự sản phẩm.",
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_04",
+      "case_id": "TRANSFER_1",
+      "step": "AFTER",
+      "action": "PAUSE",
+      "acceptable": [],
+      "card": "K03",
+      "reason": "Áp lực đã được xác nhận.",
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_05",
+      "case_id": "ACCOUNT_1",
+      "step": "AFTER",
+      "action": "VERIFY",
+      "acceptable": [
+        "Q03"
+      ],
+      "card": "K05",
+      "reason": "Có phí trước chưa đủ để kết luận bị ép.",
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_06",
+      "case_id": "MEDIA_2",
+      "step": "INITIAL",
+      "action": "INSUFFICIENT",
+      "acceptable": [
+        "Q06"
+      ],
+      "card": null,
+      "reason": "Có phép đo nhưng thiếu bối cảnh về bản dịch.",
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_07",
+      "case_id": "MEDIA_2",
+      "step": "AFTER",
+      "action": "INSUFFICIENT",
+      "acceptable": [],
+      "card": "K02",
+      "reason": "Lồng tiếng làm rõ giới hạn kỹ thuật, chưa cho biết hành động cần làm.",
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_08",
+      "case_id": "REVIEW_7",
+      "step": "INITIAL",
+      "action": "VERIFY",
+      "acceptable": [],
+      "card": null,
+      "reason": "Hai nguồn trái nhau. Không dùng thẻ đã rút.",
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    }
+  ]
+}

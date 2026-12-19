@@ -1,0 +1,168 @@
+{
+  "format": "vee-review/0.1",
+  "kind": "session",
+  "scope": "DRAFT_ONLY",
+  "locale": "vi",
+  "items": [
+    {
+      "id": "STEP_0",
+      "op": "START",
+      "version": 0,
+      "revision": 1,
+      "action": "VERIFY",
+      "mode": "ASK",
+      "question": "Q03",
+      "pending": false,
+      "yes": [],
+      "finalized": false,
+      "asked_count": 1,
+      "observed": [
+        "PAY"
+      ],
+      "explain_used": 0,
+      "technical_ref": "SYNTH_01",
+      "sources": [
+        "US01",
+        "HAX01"
+      ]
+    },
+    {
+      "id": "STEP_1",
+      "op": "PROPOSE",
+      "version": 1,
+      "revision": 1,
+      "action": "VERIFY",
+      "mode": "ASK",
+      "question": "Q03",
+      "pending": true,
+      "yes": [],
+      "finalized": false,
+      "asked_count": 1,
+      "observed": [
+        "PAY"
+      ],
+      "explain_used": 0,
+      "technical_ref": "SYNTH_01",
+      "sources": [
+        "US01",
+        "HAX01"
+      ]
+    },
+    {
+      "id": "STEP_2",
+      "op": "CONFIRM",
+      "version": 2,
+      "revision": 2,
+      "action": "PAUSE",
+      "mode": "EXPLAIN_ONLY",
+      "question": null,
+      "pending": false,
+      "yes": [
+        "PRESS"
+      ],
+      "finalized": false,
+      "asked_count": 1,
+      "observed": [
+        "PAY"
+      ],
+      "explain_used": 0,
+      "technical_ref": "SYNTH_01",
+      "sources": [
+        "US01",
+        "HAX01"
+      ]
+    },
+    {
+      "id": "STEP_3",
+      "op": "FINALIZE",
+      "version": 3,
+      "revision": 2,
+      "action": "PAUSE",
+      "mode": "EXPLAIN_ONLY",
+      "question": null,
+      "pending": false,
+      "yes": [
+        "PRESS"
+      ],
+      "finalized": true,
+      "asked_count": 1,
+      "observed": [
+        "PAY"
+      ],
+      "explain_used": 0,
+      "technical_ref": "SYNTH_01",
+      "sources": [
+        "US01",
+        "HAX01"
+      ]
+    },
+    {
+      "id": "STEP_4",
+      "op": "REOPEN",
+      "version": 4,
+      "revision": 3,
+      "action": "PAUSE",
+      "mode": "EXPLAIN_ONLY",
+      "question": null,
+      "pending": false,
+      "yes": [
+        "PRESS"
+      ],
+      "finalized": false,
+      "asked_count": 1,
+      "observed": [
+        "PAY"
+      ],
+      "explain_used": 0,
+      "technical_ref": "SYNTH_01",
+      "sources": [
+        "US01",
+        "HAX01"
+      ]
+    },
+    {
+      "id": "STEP_5",
+      "op": "RETRACT",
+      "version": 5,
+      "revision": 4,
+      "action": "VERIFY",
+      "mode": "EXPLAIN_ONLY",
+      "question": null,
+      "pending": false,
+      "yes": [],
+      "finalized": false,
+      "asked_count": 1,
+      "observed": [
+        "PAY"
+      ],
+      "explain_used": 0,
+      "technical_ref": "SYNTH_01",
+      "sources": [
+        "US01",
+        "HAX01"
+      ]
+    },
+    {
+      "id": "STEP_6",
+      "op": "FINALIZE",
+      "version": 6,
+      "revision": 4,
+      "action": "VERIFY",
+      "mode": "EXPLAIN_ONLY",
+      "question": null,
+      "pending": false,
+      "yes": [],
+      "finalized": true,
+      "asked_count": 1,
+      "observed": [
+        "PAY"
+      ],
+      "explain_used": 0,
+      "technical_ref": "SYNTH_01",
+      "sources": [
+        "US01",
+        "HAX01"
+      ]
+    }
+  ]
+}

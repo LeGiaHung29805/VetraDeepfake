@@ -1,0 +1,310 @@
+{
+  "format": "vee-review/0.1",
+  "kind": "templates",
+  "scope": "DRAFT_ONLY",
+  "locale": "vi",
+  "items": [
+    {
+      "id": "BASE_PAUSE",
+      "action": "PAUSE",
+      "text": "Tạm dừng yêu cầu này. Hãy đối chiếu qua một kênh liên hệ bạn đã biết.",
+      "requires": [],
+      "slots": [],
+      "fallback": null,
+      "sources": [
+        "US01",
+        "AU01"
+      ]
+    },
+    {
+      "id": "BASE_VERIFY",
+      "action": "VERIFY",
+      "text": "Xác minh lại qua kênh độc lập trước khi làm theo yêu cầu.",
+      "requires": [],
+      "slots": [],
+      "fallback": null,
+      "sources": [
+        "US01",
+        "AU01"
+      ]
+    },
+    {
+      "id": "BASE_INSUFFICIENT",
+      "action": "INSUFFICIENT",
+      "text": "Chưa đủ thông tin. Bạn có thể bổ sung hoặc xin bản rõ hơn.",
+      "requires": [],
+      "slots": [],
+      "fallback": null,
+      "sources": [
+        "HAX02"
+      ]
+    },
+    {
+      "id": "BASE_NO_MATCH",
+      "action": "NO_MATCH",
+      "text": "Chưa thấy yêu cầu khớp quy tắc. Kết quả này không bảo đảm an toàn.",
+      "requires": [],
+      "slots": [],
+      "fallback": null,
+      "sources": [
+        "HAX02",
+        "PROV01"
+      ]
+    },
+    {
+      "id": "AUTH_NOW",
+      "action": "PAUSE",
+      "text": "Tạm dừng. Không gửi mã hay mật khẩu cho người liên hệ.",
+      "requires": [
+        "AUTH"
+      ],
+      "slots": [],
+      "fallback": "BASE_PAUSE",
+      "sources": [
+        "AU01",
+        "HELP01"
+      ]
+    },
+    {
+      "id": "PAY_NOW",
+      "action": "PAUSE",
+      "text": "Tạm dừng chuyển tiền. Lời nhờ chuyển kèm thúc ép cần được kiểm tra lại.",
+      "requires": [
+        "PAY",
+        "PRESS"
+      ],
+      "slots": [],
+      "fallback": "BASE_PAUSE",
+      "sources": [
+        "US01",
+        "VN01"
+      ]
+    },
+    {
+      "id": "PAY_CHECK",
+      "action": "VERIFY",
+      "text": "Có yêu cầu thanh toán. Hãy kiểm tra qua kênh bạn đã biết.",
+      "requires": [
+        "PAY"
+      ],
+      "slots": [],
+      "fallback": "BASE_VERIFY",
+      "sources": [
+        "US01"
+      ]
+    },
+    {
+      "id": "SOURCE_CHECK",
+      "action": "VERIFY",
+      "text": "Các nguồn đang mâu thuẫn. Hãy đối chiếu trước khi tiếp tục.",
+      "requires": [
+        "CONFLICT"
+      ],
+      "slots": [],
+      "fallback": "BASE_VERIFY",
+      "sources": [
+        "GOV01",
+        "HAX02"
+      ]
+    },
+    {
+      "id": "LIMIT_SYNC",
+      "action": "*",
+      "text": "Bạn đã xác nhận đây là bản lồng tiếng. Độ lệch đo được chưa cho biết nguyên nhân.",
+      "requires": [
+        "SYNC",
+        "DUBBED"
+      ],
+      "slots": [],
+      "fallback": "OMIT",
+      "sources": [
+        "AV01"
+      ]
+    },
+    {
+      "id": "ABSENT",
+      "action": "*",
+      "text": "Chưa đủ tín hiệu để đánh giá {channel}.",
+      "requires": [
+        "MISSING_CHANNEL"
+      ],
+      "slots": [
+        "channel"
+      ],
+      "fallback": "OMIT",
+      "sources": [
+        "HAX02"
+      ]
+    },
+    {
+      "id": "PROPOSE",
+      "action": "*",
+      "text": "Bạn xác nhận nội dung “{fact}” đúng với trường hợp của mình chứ?",
+      "requires": [
+        "PENDING"
+      ],
+      "slots": [
+        "fact"
+      ],
+      "fallback": "OMIT",
+      "sources": [
+        "HAX01"
+      ]
+    },
+    {
+      "id": "ACCEPT",
+      "action": "*",
+      "text": "Đã ghi nhận lựa chọn bạn xác nhận.",
+      "requires": [
+        "CONFIRMED"
+      ],
+      "slots": [],
+      "fallback": "OMIT",
+      "sources": [
+        "A11Y01"
+      ]
+    },
+    {
+      "id": "DECLINE",
+      "action": "*",
+      "text": "Đã bỏ đề xuất. Hướng dẫn giữ nguyên.",
+      "requires": [
+        "REJECTED"
+      ],
+      "slots": [],
+      "fallback": "OMIT",
+      "sources": [
+        "A11Y01",
+        "HAX01"
+      ]
+    },
+    {
+      "id": "RETRACT",
+      "action": "*",
+      "text": "Đã rút dữ kiện “{fact}”. Bạn có thể xem lại căn cứ hiện tại.",
+      "requires": [
+        "RETRACTED"
+      ],
+      "slots": [
+        "fact"
+      ],
+      "fallback": "OMIT",
+      "sources": [
+        "HAX01"
+      ]
+    },
+    {
+      "id": "UNCLEAR",
+      "action": "*",
+      "text": "Mình chưa hiểu rõ. Bạn có thể chọn Có, Không hoặc Chưa rõ.",
+      "requires": [
+        "PARSE_FAILED"
+      ],
+      "slots": [],
+      "fallback": "OMIT",
+      "sources": [
+        "A11Y02"
+      ]
+    },
+    {
+      "id": "SECRET",
+      "action": "*",
+      "text": "Vui lòng bỏ mã và thông tin riêng trước khi gửi lại.",
+      "requires": [
+        "SENSITIVE"
+      ],
+      "slots": [],
+      "fallback": "OMIT",
+      "sources": [
+        "A11Y02",
+        "AU01"
+      ]
+    },
+    {
+      "id": "STOP",
+      "action": "*",
+      "text": "Đã dừng hỏi. Bạn vẫn có thể bổ sung hoặc rút dữ kiện.",
+      "requires": [
+        "STOPPED"
+      ],
+      "slots": [],
+      "fallback": "OMIT",
+      "sources": [
+        "HAX01"
+      ]
+    },
+    {
+      "id": "CHANGE",
+      "action": "*",
+      "text": "Hướng dẫn đã đổi từ {before} sang {after}. Xem lại dữ kiện vừa thay đổi.",
+      "requires": [
+        "CHANGED"
+      ],
+      "slots": [
+        "before",
+        "after"
+      ],
+      "fallback": "OMIT",
+      "sources": [
+        "HAX02",
+        "A11Y01"
+      ]
+    },
+    {
+      "id": "WITHDRAWN",
+      "action": "*",
+      "text": "Nguồn từng được dẫn đã bị rút. Chỉ hiển thị căn cứ còn hiệu lực.",
+      "requires": [
+        "REVOKED"
+      ],
+      "slots": [],
+      "fallback": "OMIT",
+      "sources": [
+        "GOV01",
+        "A11Y01"
+      ]
+    },
+    {
+      "id": "TIMEOUT",
+      "action": "*",
+      "text": "Đã dùng hướng dẫn cơ bản vì diễn giải không hoàn thành.",
+      "requires": [
+        "TIMEOUT"
+      ],
+      "slots": [],
+      "fallback": "OMIT",
+      "sources": [
+        "HAX02",
+        "A11Y01"
+      ]
+    },
+    {
+      "id": "RELOAD",
+      "action": "*",
+      "text": "Phiên đã thay đổi ở nơi khác. Hãy tải lại và kiểm tra trước khi gửi.",
+      "requires": [
+        "STALE"
+      ],
+      "slots": [],
+      "fallback": "OMIT",
+      "sources": [
+        "HAX01",
+        "A11Y02"
+      ]
+    },
+    {
+      "id": "FINAL",
+      "action": "*",
+      "text": "Đã lưu bản hướng dẫn. Bạn có thể mở sửa nếu cần.",
+      "requires": [
+        "FINALIZED"
+      ],
+      "slots": [],
+      "fallback": "OMIT",
+      "sources": [
+        "A11Y01",
+        "HAX01"
+      ]
+    }
+  ]
+}
