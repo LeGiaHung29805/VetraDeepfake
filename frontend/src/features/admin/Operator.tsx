@@ -157,6 +157,7 @@ export default function Operator() {
   const [user, login] = useState<Staff>()
   const [pane, setPane] = useState('cases')
   const [search, filter] = useState(initial)
+  const [previous, history] = useState<(string | undefined)[]>([])
   const [data, show] = useState<Listing>()
   const [item, open] = useState<CaseDetail>()
   const [busy, lock] = useState(false)
@@ -170,6 +171,7 @@ export default function Operator() {
     open(undefined)
     show(undefined)
     filter(initial)
+    history([])
     lock(false)
     notify('')
   }
@@ -185,13 +187,21 @@ export default function Operator() {
       open(undefined)
       show(undefined)
       if (e instanceof ApiError && [401, 403].includes(e.status)) clear()
-      notify(e instanceof ApiError ? e.message : 'Không thể kết nối. Vui lòng thử lại.')
+      notify(
+        e instanceof ApiError && e.code === 'CURSOR'
+          ? 'Danh sách đã hết hạn hoặc quyền đã thay đổi. Bấm Làm mới để tìm lại.'
+          : e instanceof ApiError && e.code === 'SEARCH_TOO_BROAD'
+            ? 'Có quá nhiều hồ sơ. Hãy thu hẹp thời gian hoặc bộ lọc rồi tìm lại.'
+            : e instanceof ApiError
+              ? e.message
+              : 'Không thể kết nối. Vui lòng thử lại.',
+      )
     } finally {
       if (valid()) lock(false)
     }
   }
 
-  function refresh() {
+  function refresh(restart = false) {
     void run(async (valid) => {
       let current: Staff
       try {
@@ -204,11 +214,12 @@ export default function Operator() {
       if (!current.capabilities.includes('operator'))
         throw new ApiError(403, 'Tài khoản chưa có quyền vận hành.')
       const same = current.id === user?.id
-      const next = same ? search : initial
+      const next = same ? { ...search, cursor: restart ? undefined : search.cursor } : initial
       if (!same) {
         open(undefined)
         show(undefined)
         filter(initial)
+        history([])
       }
       login(current)
       const [result, selected] = await Promise.all([
@@ -217,7 +228,12 @@ export default function Operator() {
       ])
       if (valid()) {
         show(result)
-        open(selected)
+        filter({
+          ...next,
+          cursor: result.kind === 'cases' ? result.results.page_cursor : undefined,
+        })
+        if (restart) history([])
+        open(selected && selected.subject_ref === item?.subject_ref ? selected : undefined)
       }
     })
   }
@@ -270,16 +286,28 @@ export default function Operator() {
         throw new ApiError(403, 'Tài khoản chưa có quyền vận hành.')
       login(current)
       const result = await list(current, initial)
-      if (valid()) show(result)
+      if (valid()) {
+        show(result)
+        filter({
+          ...initial,
+          cursor: result.kind === 'cases' ? result.results.page_cursor : undefined,
+        })
+        history([])
+      }
     })
   }
-  function apply(next: Search) {
+  function apply(next: Search, trail: (string | undefined)[] = []) {
     if (!user) return
     void run(async (valid) => {
       const result = await list(user, next)
       if (valid()) {
-        filter(next)
+        filter({
+          ...next,
+          cursor: result.kind === 'cases' ? result.results.page_cursor : undefined,
+        })
         show(result)
+        history(trail)
+        open(undefined)
       }
     })
   }
@@ -326,7 +354,13 @@ export default function Operator() {
           <p>Dùng tài khoản nhân viên đã được cấp quyền và mã từ ứng dụng xác thực.</p>
           <label>
             Tên đăng nhập
-            <input name="handle" autoComplete="username" required minLength={3} maxLength={60} />
+            <input
+              name="handle"
+              autoComplete="username"
+              required
+              minLength={3}
+              maxLength={60}
+            />
           </label>
           <label>
             Mật khẩu
@@ -408,7 +442,7 @@ export default function Operator() {
                     </button>
                   ))}
                 </div>
-                <button className="link" disabled={busy} onClick={refresh}>
+                <button className="link" disabled={busy} onClick={() => refresh(true)}>
                   Làm mới
                 </button>
               </div>
@@ -423,11 +457,47 @@ export default function Operator() {
                   {busy
                     ? 'Đang tải…'
                     : data?.results.truncated
-                      ? 'Chỉ hiển thị 20 kết quả đầu. Hãy thu hẹp bộ lọc.'
+                      ? data.kind === 'cases'
+                        ? data.results.items.length +
+                          ' kết quả trên trang này. Còn trang tiếp theo.'
+                        : 'Chỉ hiển thị 20 kết quả đầu. Hãy thu hẹp bộ lọc.'
                       : data?.results.items.length
                         ? data.results.items.length + ' kết quả'
                         : 'Không có kết quả.'}
                 </p>
+                {data?.kind === 'cases' && (
+                  <div className="op-pagination" aria-label="Phân trang hồ sơ">
+                    <p>
+                      Danh sách lúc {date(data.results.as_of)}. Có hiệu lực đến{' '}
+                      {date(data.results.snapshot_expires_at)}. Làm mới để lấy hồ sơ mới.
+                    </p>
+                    <div className="row">
+                      <button
+                        className="secondary"
+                        disabled={busy || !previous.length}
+                        onClick={() =>
+                          apply({ ...search, cursor: previous.at(-1) }, previous.slice(0, -1))
+                        }
+                      >
+                        Trang trước
+                      </button>
+                      <span aria-current="page">Trang {previous.length + 1}</span>
+                      <button
+                        className="secondary"
+                        disabled={busy || !data.results.next_cursor}
+                        onClick={() =>
+                          data.results.next_cursor &&
+                          apply({ ...search, cursor: data.results.next_cursor }, [
+                            ...previous,
+                            search.cursor,
+                          ])
+                        }
+                      >
+                        Trang sau
+                      </button>
+                    </div>
+                  </div>
+                )}
                 {data?.kind === 'users' &&
                   data.results.items.map((s) => (
                     <button
@@ -435,13 +505,18 @@ export default function Operator() {
                       key={s.subject_ref}
                       disabled={busy}
                       onClick={() =>
-                        apply({ kind: 'cases', query: 'subject_ref=' + s.subject_ref })
+                        apply({
+                          kind: 'cases',
+                          query: 'subject_ref=' + s.subject_ref,
+                        })
                       }
                     >
                       <strong>{s.alias}</strong>
                       <span>Tạo {date(s.created_at)}</span>
                       <span>
-                        {s.last_case_at ? 'Mở gần nhất ' + date(s.last_case_at) : 'Chưa mở hồ sơ'}
+                        {s.last_case_at
+                          ? 'Mở gần nhất ' + date(s.last_case_at)
+                          : 'Chưa mở hồ sơ'}
                       </span>
                       <span>
                         {s.opened_count} hồ sơ · {s.finalized_count} lượt chốt
@@ -454,6 +529,7 @@ export default function Operator() {
                     <button
                       className="op-row"
                       key={c.case_ref}
+                      data-case-ref={c.case_ref}
                       disabled={busy}
                       onClick={() => inspect(c.case_ref)}
                     >

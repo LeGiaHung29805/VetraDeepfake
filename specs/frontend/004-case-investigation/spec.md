@@ -27,3 +27,9 @@ Hồ sơ có mã riêng, liên kết chủ và phiên bản phân tích. Mỗi l
 ## Assumptions
 
 Phụ thuộc backend/006. Thử bằng dữ liệu tổng hợp trước. Không dùng sự đồng ý cải thiện mô hình thay cho quyền xem xét thủ công.
+
+## US2 · Nối phân trang backend/006
+
+FR-03 · Giữ bộ lọc và trang khi mở/đóng chi tiết hoặc đọc lại quyền. Có Trang trước/Trang sau; Làm mới tạo tập tìm kiếm mới, đổi bộ lọc trở về trang đầu. Hiển thị mốc đọc và hạn của tập, phân biệt hết hạn với danh sách rỗng. Không lưu cursor qua tài khoản hoặc vào localStorage/URL.
+
+SC-03 · Với 43 ca trùng thời điểm, chèn ca mới/xóa/đổi chủ sau trang đầu: đi đủ các trang còn quyền trong tập gốc, không ghép ca mới; Escape giữ trang 2. Cursor hết hạn phải bỏ dữ liệu cũ, cho tìm lại. Mất vai trò phải đóng chi tiết và danh sách. Kiểm 360/768/1440 px qua HTTPS theo [006 US2](../../backend/006-case-investigation/integration.md).

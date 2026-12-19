@@ -58,12 +58,12 @@ def error(e):
     if e.current is not None:
         body["current_version"] = e.current
     if e.status in (429, 503):
-        body["retry_after_s"] = 60
+        body["retry_after_s"] = e.retry_after_s
     return JSONResponse(
         body,
         status_code=e.status,
         headers={"Cache-Control": "private, no-store"}
-        | ({"Retry-After": "60"} if "retry_after_s" in body else {}),
+        | ({"Retry-After": str(body["retry_after_s"])} if "retry_after_s" in body else {}),
     )
 
 

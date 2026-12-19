@@ -55,15 +55,26 @@ export type CaseDetail = CaseRow & {
   }[]
 }
 type Results<T> = { items: T[]; truncated: boolean }
+export type CasePage = Results<CaseRow> & {
+  page_cursor: string
+  next_cursor: string | null
+  as_of: string
+  snapshot_expires_at: string
+}
 export type Listing =
-  { kind: 'users'; results: Results<Subject> } | { kind: 'cases'; results: Results<CaseRow> }
-export type Search = { kind: Listing['kind']; query: string }
+  { kind: 'users'; results: Results<Subject> } | { kind: 'cases'; results: CasePage }
+export type Search = { kind: Listing['kind']; query: string; cursor?: string }
 export const date = (s: string) => new Date(s).toLocaleString('vi-VN')
-export async function list(user: Operator, { kind, query }: Search): Promise<Listing> {
-  const path = admin + '/' + kind + '?' + query
+export async function list(user: Operator, { kind, query, cursor }: Search): Promise<Listing> {
+  const params = new URLSearchParams(query)
+  if (kind === 'cases' && cursor) params.set('cursor', cursor)
+  const path = admin + '/' + kind + '?' + params.toString()
   if (kind === 'users')
-    return { kind, results: await call<Results<Subject>>(path, 'GET', undefined, user) }
-  return { kind, results: await call<Results<CaseRow>>(path, 'GET', undefined, user) }
+    return {
+      kind,
+      results: await call<Results<Subject>>(path, 'GET', undefined, user),
+    }
+  return { kind, results: await call<CasePage>(path, 'GET', undefined, user) }
 }
 export function detail(user: Operator, ref: string) {
   return call<CaseDetail>(admin + '/cases/' + ref, 'GET', undefined, user)

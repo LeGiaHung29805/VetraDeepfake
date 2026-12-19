@@ -1,5 +1,9 @@
 # Nghiệm thu Vetra
 
+## 20/12/2026 · Backend/006 T004–T006
+
+[Báo cáo và tái lập](backend-006-pagination.md): snapshot/keyset có hạn, tìm theo mã trong tổ chức, lọc trước phân trang, chèn trùng timestamp/backdate, thu hồi/xóa/đổi chủ và xuất allowlist chín trường dù có vai trò chuyên viên. Nối frontend giữ trang/bộ lọc, hết hạn và quyền. Đối chiếu SC03–04, OP01–02, A21, CT05, CT09 trên dữ liệu tổng hợp. Lượt rộng184 đạt/1 lỗi tham chiếu schema/2 bỏ qua trong1273,18s; đổi tên CaseExportSummary, giữ baseline và kiểm lại24/24 trong264,92s (gồm hai bài tách cổng và toàn bộ contracts). Có187 ca riêng biệt đạt qua các lượt, không phải một lượt cuối187/187. Build/npm test, 4 cấu hình, Ruff/Prettier/42 checksum qua. Hai DB local đã backup ngoài Git rồi nâng m12/72 bảng/READY. Preview5190/API8462 TLS mặc định, không JS error; không thay agent/training hoặc nghiệm thu suy luận/tải sản xuất. Chờ review nhánh feature/backend-006-case-search-export, chưa merge develop/main.
+
 ## 20/12/2026 · Merge 009 vào develop
 
 Theo yêu cầu merge 7df9840 lên develop 3a06f67, giữ User/STAFF và Vee mới. [Báo cáo](merge-backend-009-develop.md): xử lý xung đột, bố cục 320×640 và lifecycle StrictMode/refresh khi chốt. Lượt rộng 32 đạt/1 lỗi; hai ca bị ảnh hưởng kiểm lại 2/2 đạt sau sửa trong 268,34 giây, tổng 33 ca riêng biệt. Kiểm năm viewport, sáu mẫu, focus giữa finalize và 23 biên nhận đến VERIFIED. Build/npm test/4 cấu hình HTTPS/Ruff/Prettier/42 checksum qua. Hai DB local phục hồi crash bằng cụm sẵn có, không restore/migrate public. Push develop theo ủy quyền, không merge/push main, không thay training hoặc specs-agent.

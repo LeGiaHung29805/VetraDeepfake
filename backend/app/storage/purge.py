@@ -279,6 +279,7 @@ def sweep(db, delete_object, at=None, *, test=None):
             "knowledge_scan_jobs",
             "knowledge_release_builds",
             "knowledge_workflow_events",
+            "investigation_snapshots",
         ):
             optional(
                 c,

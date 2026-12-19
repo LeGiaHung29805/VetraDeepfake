@@ -11,8 +11,9 @@ from .db import execute, one, setting
 
 
 class Problem(Exception):
-    def __init__(self, status, code, current=None):
+    def __init__(self, status, code, current=None, *, retry_after_s=60):
         self.status, self.code, self.current = status, code, current
+        self.retry_after_s = retry_after_s
         super().__init__(code)
 
 

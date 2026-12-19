@@ -21,7 +21,7 @@ def mount(api, db, test, prefix):
     def users(request: Request, filters: Annotated[cases.Search, Query()]):
         return read(request, cases.users, filters)
 
-    @router.get("/cases", response_model=cases.Results[cases.CaseRow])
+    @router.get("/cases", response_model=cases.CasePage)
     def index(request: Request, filters: Annotated[cases.CaseFilters, Query()]):
         return read(request, cases.cases, filters)
 

@@ -159,3 +159,14 @@ App/worker được SELECT/INSERT sự kiện/kênh/heartbeat, UPDATE chỉ deli
 | manual_release_heads | PK(org_id,environment,locale), FK ghép (org_id,release_id) → manifest, version. Ngăn pointer trỏ bộ của tổ chức khác; CAS và khóa giao dịch khi thay. |
 
 App chỉ SELECT hai bảng mới; CLI quản trị dùng role migrate sau xác thực publisher/TOTP và kiểm lại các vai trò độc lập. Nguồn/thẻ có namespace tổ chức, question/index version gắn hash manifest. Dùng lại ku_sources/documents/proposals, proposal_tests, knowledge_base/question_bank, ku_releases/release_items/revocations. Reader kiểm nguồn/thu hồi ở từng lần đọc; giữ pin hồ sơ và snapshot. Hạn ngừng phục vụ từng nguồn/bộ không kéo dài retention hồ sơ. Chỉ fixture; chính sách dọn nguồn có quyền thật cần chốt trước khi mở môi trường đó.
+
+## Migration m12 · Tập tìm kiếm vận hành có hạn
+
+[006 US2](../006-case-investigation/integration.md) · [DDL](../../../backend/migrations/versions/m12_case_search.py). Bổ sung từ m11 hai bảng metadata tạm, không đổi các bản phân tích/chốt/quyền. Tổng public khi nâng là 72 bảng = 71 bảng ứng dụng + alembic_version.
+
+| Bảng | Khóa, giới hạn và lợi ích |
+|---|---|
+| investigation_snapshots | PK snapshot_id; FK tổ chức/operator; mục đích có phiên bản, MAC bộ lọc và grant, cỡ trang 1–100, created_at/expires_at với CHECK hạn không quá 10 phút. Chỉ mục theo hạn và operator/hạn. App tạo/đọc và xóa header để dọn, không UPDATE; purge đọc/xóa, worker không có quyền. |
+| investigation_snapshot_items | PK(snapshot_id,opened_at,request_id), UNIQUE(snapshot_id,request_id); chủ tại lúc chốt tập, FK cascade theo snapshot/request/chủ. Chỉ mục request và owner để dọn theo FK. Chỉ giữ ID và thứ tự, không giữ nội dung hồ sơ. |
+
+Dùng lại org_history từ m01 cho keyset hồ sơ. Tập tối đa 10.000 ca; advisory lock giữ tối đa 12 tập còn hạn/operator khi nhiều tiến trình tìm đồng thời. Sweep dọn theo hạn, xóa hồ sơ dọn thành viên theo FK; mỗi trang vẫn kiểm quyền, chủ gốc, hết hạn và xóa. Không dùng snapshot tạm làm nhật ký điều tra bền vững hoặc phục hồi dữ liệu đã rút quyền.
