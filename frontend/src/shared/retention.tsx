@@ -97,7 +97,11 @@ export function RetentionDialog({
       className="service-confirm"
       ref={dialog}
       aria-label="Thời hạn lưu trước khi gửi"
-      onCancel={close}
+      onCancel={(event) => {
+        // Escape must follow the same in-flight rule as the disabled cancel button.
+        event.preventDefault()
+        if (!busy) close()
+      }}
     >
       <RetentionSummary notice={notice} />
       {error && <p role="alert">{error}</p>}

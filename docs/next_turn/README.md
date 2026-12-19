@@ -1,5 +1,12 @@
 # Tiếp tục train VetraDeepfake
 
+## 20/12/2026 · Rà gửi mẫu001 · UI còn BLOCKED
+
+Nhánh `fix/backend-001-sample-retry-review` từ feature001/27f516a. [Báo cáo](../../reports/backend-001-retry-review.md). Sửa focus/timer refresh ngắt command/xóa lỗi modal; Escape phải theo busy như nút hủy. Chỉ hai tệp frontend, không đổi agent/training/backend/DB/CA. API errors4/4, build/typecheck/Prettier/42 checksum đạt. HTTP thật Vite5192→API8464 kiểm ready/429/503/Retry-After/retry/pollABSTAIN; đóng body202 rồi retry cùng key vẫn đúng mã Location cũ.
+
+Người dùng yêu cầu review trong Codex, đã open_in_codex queued rồi CUA getState/createBrowserTab đều báo Local browser access is unavailable for this chat/browsers rỗng. Người dùng đã mở tab và yêu cầu thử lại; inventory vẫn lỗi. Không mở Chrome cá nhân. Focus/Escape/countdown UI chưa được kiểm trực tiếp; không tuyên bố hoàn tất review giao diện. Preview/helper/schema tạm ở artifacts/001-review từ lượt trước, fault tắt/drain bật, Vite HMR có sửa mới. Push nhánh rồi detached để nhả nhánh, chờ review; chưa merge develop/main. Đừng đổi cây E: đang có ghi chú/branch-map dở.
+
+
 ## 20/12/2026 · Backend/001 T008–T009
 
 Nhánh review `feature/backend-001-readiness-load-control` từ develop `529fe4c`. [Báo cáo](../../reports/backend-001-readiness-load.md), [A20 đã lược](../../reports/backend-001-load.json). Đã triển khai Runtime/readiness/probe container và I/O workspace, cấu hình queue/1–2–4 worker/Retry-After, heartbeat riêng, telemetry008 đúng số worker, nối frontend giữ intent và poll qua sự cố. Chế độ real503, không chạy mẫu thay inference; không mở upload riêng, không thêm migration/bảng, không sửa agent/training. T008–T009 giữ mở nghiệm thu thật vì010 T005/IN07 và bundle được duyệt còn thiếu.

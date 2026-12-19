@@ -1,5 +1,10 @@
 # Nghiệm thu Vetra
 
+## 20/12/2026 · Rà luồng gửi mẫu001 · PARTIAL
+
+[Báo cáo](backend-001-retry-review.md): sửa hai lỗi từ rà mã (focus/timer ngắt gửi/xóa lỗi modal, Escape đóng khi busy), API errors4/4, build/typecheck/Prettier/42 checksum đạt. HTTP Vite5192→API8464 trên schema tạm kiểm429/503/Retry-After/poll/ABSTAIN và mất body202 rồi retry cùng key giữ mã khớp Location. **Review UI trực tiếp BLOCKED**: CUA không có browser, vẫn lỗi sau người dùng đã mở tab và thử lại; không mở Chrome cá nhân, không gọi HTTP là bằng chứng UI. Không thay agent/training/DB/backend/CA, không merge develop/main.
+
+
 ## 20/12/2026 · Backend/001 T008–T009 · PARTIAL_SYNTHETIC
 
 [Báo cáo](backend-001-readiness-load.md) · [Số đo](backend-001-load.json). Đã nối ready với tiếp nhận, probe/giải mã MP4/MOV/WebM tổng hợp và I/O thư mục riêng, cấu hình queue/1–2–4 worker, heartbeat/telemetry và frontend xử lý429/503/Retry-After, giữ intent/hồ sơ khi thử lại/poll. Không thêm migration/bảng; không thay agent/training. Load12 mẫu/cấu hình: cả ba12/12 hoàn tất,0 lỗi/timeout/missing; P95 total19,673/12,043/8,015giây, ngân sách mẫu60giây khai báo trước. Queue cạnh tranh và đóng kết nối DB thật của schema thử kiểm429/503/rollback/phục hồi riêng. Không dùng thời lượng pytest làm P95.

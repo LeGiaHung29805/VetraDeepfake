@@ -43,6 +43,8 @@ export function useWorkspace(requestId?: string) {
   const [deletion, setDeletion] = useState<EraseReceipt>()
   const [deletions, setDeletions] = useState<DeletionPage>({ items: [] })
   const [admission, setAdmission] = useState<{ sample: string; notice: RetentionNotice }>()
+  const admissionRef = useRef(admission)
+  admissionRef.current = admission
   // undefined selects the latest on first load; null keeps a dismissed panel closed.
   const selectedDeletion = useRef<string | null | undefined>(undefined)
   const epoch = useRef(0)
@@ -60,6 +62,7 @@ export function useWorkspace(requestId?: string) {
   function clear() {
     epoch.current++
     active.current?.abort()
+    active.current = null
     userRef.current = undefined
     setUser(undefined)
     setItem(undefined)
@@ -110,6 +113,7 @@ export function useWorkspace(requestId?: string) {
       }
     } finally {
       if (valid()) {
+        active.current = null
         setBusy(false)
         setChecking(false)
       }
@@ -283,7 +287,9 @@ export function useWorkspace(requestId?: string) {
         refresh()
       }
     const sync = () => {
-      if (!document.hidden) refresh()
+      // Background focus/timers must not cancel a command or dismiss its retry message.
+      // Broadcast session changes above still invalidate access immediately.
+      if (!document.hidden && !active.current && !admissionRef.current) refresh()
     }
     window.addEventListener('focus', sync)
     window.addEventListener('pageshow', sync)
