@@ -30,6 +30,7 @@ import { clock } from '../evidence/manifest'
 import { Status } from '../../shared/Status'
 import './review.css'
 import './service-case.css'
+import { RetentionDetails } from '../../shared/retention'
 
 const reasons: Record<string, string> = {
   PRESS:
@@ -100,6 +101,7 @@ export function ServiceCase({
                   : 'Bạn có thể chọn một tình huống khác.'}
           </p>
           <p>Mã hồ sơ · {rid.slice(0, 8)}</p>
+          <RetentionDetails value={item.retention} />
           <button className="danger" disabled={workspace.busy} onClick={() => setRemove(true)}>
             Hủy và xóa hồ sơ
           </button>
@@ -128,6 +130,8 @@ export function ServiceCase({
       grants={item.grants}
       segment={item.manifest?.evidence[0]}
       refresh={workspace.refresh}
+      autoStart
+      manualOnly={!askByDefault}
     >
       {(view) => (
         <ServiceReview workspace={workspace} item={item} view={view} askByDefault={askByDefault} />
@@ -146,7 +150,7 @@ function ServiceReview({
   view: VerificationView
   askByDefault: boolean
 }) {
-  const { data, sid, disabled, busy, error, expired, send, skipQuestions } = view
+  const { data, disabled, busy, error, expired, send, skipQuestions } = view
   const ctx = data?.c
   const decision = data?.report.decision
   const question = skipQuestions ? undefined : ctx?.current_question
@@ -155,7 +159,6 @@ function ServiceReview({
   const step = done ? 3 : !ctx ? 0 : question && !ctx.stopped ? 1 : 2
   const player = useRef<HTMLVideoElement>(null)
   const options = useRef<HTMLDialogElement>(null)
-  const initial = useRef(false)
   const feed = useRef<HTMLDivElement>(null)
   const phaseHeading = useRef<HTMLHeadingElement>(null)
   const whyQuestion = useRef<HTMLDialogElement>(null)
@@ -208,12 +211,6 @@ function ServiceReview({
   )
   const startSession = () =>
     send('start', {}, askByDefault ? {} : { 'Verification-Mode': 'MANUAL_ONLY' })
-  useEffect(() => {
-    if (!sid && !initial.current) {
-      initial.current = true
-      startSession()
-    }
-  }, [sid])
   useEffect(() => {
     feed.current?.scrollTo({ top: 0 })
     if (step > 0) phaseHeading.current?.focus({ preventScroll: true })
@@ -660,6 +657,7 @@ function ServiceReview({
             Đóng
           </button>
         </div>
+        <RetentionDetails value={item.retention} />
         {ctx && !done && (
           <details className="result-preferences">
             <summary>Tùy chọn kết quả</summary>

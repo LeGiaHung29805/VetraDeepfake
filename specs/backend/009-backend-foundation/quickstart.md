@@ -4,6 +4,8 @@
 
 ## Kiểm tài liệu ngay bây giờ
 
+**T021–T024** · [Tích hợp và giới hạn](integration.md) · [Báo cáo kiểm thử](../../../reports/backend-009-completion.md). Chạy từ gốc bằng Python backend hiện có: `python -m pytest backend/tests tests/contracts -p backend.tests.contract_probe -q`. Bật `VETRA_BROWSER_TEST=1`, `VETRA_DEV_BROWSER_TEST=1` và đặt `CHROMIUM_PATH` để chạy thêm các luồng Chromium. Build frontend trước khi kiểm HTTPS. Plugin ghi kiểm kê HTTP không chứa payload vào `artifacts/backend-009/contract-coverage.json`; số thao tác được gọi không đồng nghĩa tất cả chức năng đã được cấp phép mở. Không chạy Alembic hoặc các lượt DB test đồng thời.
+
 Chạy từ gốc repo bằng PowerShell 7. Script kiểm vị trí và tệp đầu vào. Kết quả không xác nhận hành vi DB hay HTTP.
 
 ```powershell
@@ -58,4 +60,4 @@ Ghi từng dòng vào reports/acceptance.md khi chạy thật, kèm mã ca, comm
 
 ## Bổ sung sau kiểm mẫu
 
-Chạy [HTTP01–03](contracts/http.md) cho SC-07 của phần đã bật. Đối chiếu [tình trạng theo lớp](../contract-tests.md) trước khi ghi đạt. DB12 còn cần diễn tập dữ liệu cũ theo lô. CT08 còn cần kiểm phản hồi thương lượng của 008. Không dùng kiểm kê schema thay cho hồi quy HTTP.
+Chạy [HTTP01–03](contracts/http.md) cho SC-07 của phần đã bật. Đối chiếu [tình trạng theo lớp](../contract-tests.md) trước khi ghi đạt. T021–T024 bổ sung DB12 với dữ liệu m10 theo lô/dừng/chạy lại, DB08–09 với pg_dump/restore cô lập và kho filesystem thật; CT08 kiểm JSON gốc, ops-v2 và 406. [Báo cáo](../../../reports/backend-009-completion.md) ghi các lượt kiểm và giới hạn. Không dùng kiểm kê schema thay cho hồi quy HTTP hoặc dùng diễn tập tổng hợp để kết luận production.

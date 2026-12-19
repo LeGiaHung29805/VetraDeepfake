@@ -1,0 +1,44 @@
+.service-confirm[aria-label='Thời hạn lưu trước khi gửi'] {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 24px;
+}
+.retention-notice {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.retention-notice h2 {
+  font-size: 1.4rem;
+}
+.retention-notice ul {
+  padding-inline-start: 22px;
+}
+.retention-notice li + li {
+  margin-top: 8px;
+}
+.retention-details {
+  margin: 12px 0;
+}
+[aria-label='Tiến độ xóa'] p {
+  overflow-wrap: anywhere;
+}
+.deletion-history summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.deletion-history ul {
+  padding: 0;
+  list-style: none;
+}
+.deletion-history li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line, #d6e5e1);
+}
+.deletion-history time {
+  font-size: 0.9rem;
+}

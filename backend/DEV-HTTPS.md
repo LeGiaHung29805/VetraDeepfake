@@ -1,5 +1,7 @@
 # Local: Vite và API chạy riêng qua HTTPS
 
+**Review 009** · Bản [hạn lưu/biên nhận](../reports/backend-009-local-review.md) đang dùng frontend 5180/API 8452 để không trùng các worktree khác. Trên Windows, backend.dev và fixture split HTTPS dùng chung Runner/Selector để xử lý việc trình duyệt đóng TLS keep-alive; giữ kiểm chứng chỉ/hostname. Đổi mã Python phải khởi động lại đúng API của worktree đang review.
+
 Mở hai terminal từ gốc repo, dùng Python backend và dependencies frontend hiện có:
 
 ```powershell

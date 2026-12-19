@@ -102,4 +102,6 @@ def mount(api, db, test, prefix):
             return send(overview.trace(c, a, trace_id), extended)
 
     api.include_router(router)
-    api.include_router(router, prefix="/web", include_in_schema=False)
+    from ..http_contracts import include_web
+
+    include_web(api, router)

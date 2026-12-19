@@ -102,6 +102,8 @@ type Props = {
   locked: boolean
   grants: Grants
   refresh: () => void
+  autoStart?: boolean
+  manualOnly?: boolean
 }
 
 export default function Verification({
@@ -114,6 +116,8 @@ export default function Verification({
   locked,
   grants,
   refresh,
+  autoStart = false,
+  manualOnly = false,
 }: Props) {
   const [sid, setSid] = useState(initial)
   const [data, setData] = useState<{ s: Session; c: Context; report: Report }>()
@@ -176,6 +180,7 @@ export default function Verification({
   }
   async function run(task: (id: number) => Promise<void>, phase: VeeState = 'WAITING') {
     const id = ++generation.current
+    busyRef.current = true
     setBusy(true)
     setError('')
     setVeeState(phase)
@@ -216,18 +221,31 @@ export default function Verification({
         } else setError(e.message)
       } else setError('Chưa nhận được phản hồi. Thử lại để kiểm tra kết quả.')
     } finally {
-      if (id === generation.current) setBusy(false)
+      if (id === generation.current) {
+        busyRef.current = false
+        setBusy(false)
+      }
     }
   }
   useEffect(() => {
-    requests.current = new AbortController()
     if (initial && !sid) setSid(initial)
+  }, [initial, sid])
+  // Once a session exists, a metadata refresh must not restart its active command.
+  const startMode = sid ? null : manualOnly
+  useEffect(() => {
+    requests.current = new AbortController()
     if (sid) void run(load)
+    else if (autoStart && !initial)
+      send('start', {}, startMode ? { 'Verification-Mode': 'MANUAL_ONLY' } : {})
+    else {
+      busyRef.current = false
+      setBusy(false)
+    }
     return () => {
       generation.current++
       requests.current.abort()
     }
-  }, [sid, initial, user])
+  }, [sid, user.id, user.csrf_token, autoStart, startMode])
   useEffect(() => {
     if (!sid) return
     const update = () => {
@@ -237,6 +255,7 @@ export default function Verification({
       }
     }
     const focus = () => {
+      if (busyRef.current) return
       setData(undefined)
       update()
     }

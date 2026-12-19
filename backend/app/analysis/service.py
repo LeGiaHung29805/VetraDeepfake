@@ -82,11 +82,9 @@ def sample(digest):
 
 def ready(c):
     verify(c)
-    if not one(
-        c,
-        "SELECT 1 FROM retention_policies WHERE retention_policy_id='fixture-v1' AND synthetic_only",
-    ):
-        raise Problem(503, "POLICY_UNAVAILABLE")
+    from ..storage.retention import policy
+
+    policy(c)
     if not shutil.which("ffprobe") or not shutil.which("ffmpeg"):
         raise Problem(503, "DECODER_UNAVAILABLE")
     for digest in FIXTURES:

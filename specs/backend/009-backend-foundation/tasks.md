@@ -52,12 +52,14 @@ Mục tiêu FR-06–09. Kiểm DB06–10, CT01, CT06–08 bằng quyền dựng 
 
 T001 + T002 → T003 → T004 và T005. US1 có thể dựng T006 song song M02, T008 và T009 sau M02. Thử T016 ngay khi có M02. Chỉ giao bản tối thiểu dùng mẫu sau T010 và kiểm xóa. US2 có thể soạn T011 khi chuẩn bị M03, T013 và T014 dùng chung cấu trúc đã chốt. US3 có thể làm T015 song song phần mở rộng T016, sau đó T017 và kiểm lại các đường xóa. T019 chuẩn bị độc lập từ hợp đồng, xác nhận từng ca khi dịch vụ tương ứng tồn tại. T020 chốt phần nền sau cả ba nhóm. Ngân sách diễn giải chỉ là ràng buộc thiết kế tương lai.
 
-## 7. Phần còn mở
+## 7. Hoàn thiện hợp đồng và vòng đời
 
-- [ ] T021 [US4] FR-10 · SC-07 · Hoàn thiện schema mở rộng trong backend/app/main.py và các router. Kiểm hợp đồng máy đọc, quyền và phản hồi thật theo HTTP01–03 tại tests/contracts/test_backend_compatibility.py. Giữ nguyên ENG03 v4.4.
-- [ ] T022 [US3] FR-08 · SC-05 · Thông báo hạn trước gửi, biên nhận và trạng thái dọn theo [lifecycle](lifecycle.md) trong backend/app/storage/purge.py và frontend/src/features/history/ServerCases.tsx. Kiểm chủ, hết hạn, chặn kho và retry tại backend/tests/test_retention.py. Chỉ mở sau kiểm hợp đồng.
-- [ ] T023 [US3] FR-08 · SC-05 · Kiểm DB08, DB09 và DB12 đầy đủ tại backend/tests/test_migrations.py và backend/tests/test_retention.py. Thử nâng cấp dữ liệu cũ theo lô, dừng, phục hồi bản sao cô lập với sổ độc lập, áp lại thu hồi và kiểm kho thật. Ghi phạm vi phục hồi tại reports/acceptance.md.
-- [ ] T024 [US4] FR-10 · SC-07 · Đối soát CT01–09 qua HTTP khi từng mốc mở, kể cả CT08 với 008. Gắn kết quả hồi quy toàn bộ 26 thao tác của operations/001 T003 vào reports/acceptance.md.
+- [x] T021 [US4] FR-10 · SC-07 · Hoàn thiện schema mở rộng trong backend/app/main.py và các router. Kiểm hợp đồng máy đọc, quyền và phản hồi thật theo HTTP01–03 tại tests/contracts/test_backend_compatibility.py. Giữ nguyên ENG03 v4.4.
+- [x] T022 [US3] FR-08 · SC-05 · Thông báo hạn trước gửi, biên nhận và trạng thái dọn theo [lifecycle](lifecycle.md) trong backend/app/storage/purge.py và frontend/src/features/history/ServerCases.tsx. Kiểm chủ, hết hạn, chặn kho và retry tại backend/tests/test_retention.py. Chỉ mở sau kiểm hợp đồng.
+- [x] T023 [US3] FR-08 · SC-05 · Kiểm DB08, DB09 và DB12 đầy đủ tại backend/tests/test_migrations.py và backend/tests/test_retention.py. Thử nâng cấp dữ liệu cũ theo lô, dừng, phục hồi bản sao cô lập với sổ độc lập, áp lại thu hồi và kiểm kho thật. Ghi phạm vi phục hồi tại reports/acceptance.md.
+- [x] T024 [US4] FR-10 · SC-07 · Đối soát CT01–09 qua HTTP khi từng mốc mở, kể cả CT08 với 008. Gắn kết quả hồi quy toàn bộ 26 thao tác của operations/001 T003 vào reports/acceptance.md.
+
+**Bằng chứng T021–T024** · [Báo cáo](../../../reports/backend-009-completion.md): 177 ca riêng biệt đạt qua lượt đầy đủ và kiểm lại; 7 luồng HTTPS, 26 thao tác gốc có payload kiểm schema (25 có thành công, models/promote vẫn đóng). m11/70 bảng trên hai DB local, dump trước nâng, P1 không đổi. Chỉ phục hồi bản sao test cô lập với filesystem thật; chưa nghiệm thu production, S3 hoặc operations/001 T003 đầy đủ.
 
 ## Đối chiếu yêu cầu và nghiệm thu
 

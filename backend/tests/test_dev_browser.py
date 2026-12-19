@@ -1,6 +1,5 @@
 """Opt-in workflow through separate Vite/API HTTPS servers and a disposable DB schema."""
 
-import asyncio
 import json
 import os
 import socket
@@ -16,7 +15,7 @@ import pyotp
 import pytest
 import uvicorn
 
-from backend.dev import api_application, options
+from backend.dev import api_application, options, run_development_server
 
 from .fakes.operator import provision
 
@@ -26,17 +25,10 @@ pytestmark = pytest.mark.skipif(
 )
 
 
-def test_split_https_knowledge_workflow(env, tmp_path):
+@pytest.fixture
+def split_https(env, tmp_path, caplog):
     config = options([])
     frontend = Path(__file__).resolve().parents[2] / "frontend"
-    accounts = {}
-    for role in ("editor", "reviewer", "publisher"):
-        _, login, secret = provision(env, role)
-        step = int(time.time() // 30)
-        accounts[role] = {
-            "login": login,
-            "codes": {step + i: pyotp.TOTP(secret).at((step + i) * 30) for i in range(16)},
-        }
     with socket.socket() as api_socket, socket.socket() as web_socket:
         api_socket.bind(("127.0.0.1", 0))
         web_socket.bind(("127.0.0.1", 0))
@@ -57,8 +49,7 @@ def test_split_https_knowledge_workflow(env, tmp_path):
         )
 
         def serve():
-            with asyncio.Runner(loop_factory=asyncio.SelectorEventLoop) as runner:
-                runner.run(api.serve(sockets=[api_socket]))
+            run_development_server(api, sockets=[api_socket])
 
         thread = Thread(target=serve, daemon=True)
         thread.start()
@@ -98,18 +89,7 @@ def test_split_https_knowledge_workflow(env, tmp_path):
                         time.sleep(0.1)
                 else:
                     pytest.fail("Split HTTPS frontend did not become ready")
-                result = subprocess.run(
-                    ["node", "tests/frontend.mjs", "--workflow", web_origin],
-                    input=json.dumps({"accounts": accounts}).encode(),
-                    cwd=frontend,
-                    env=process_env,
-                    capture_output=True,
-                    check=False,
-                    timeout=240,
-                )
-                # Browser credentials are disposable, but do not include stdin in failures.
-                assert result.returncode == 0, result.stdout.decode() + result.stderr.decode()
-                assert "workflow" in result.stdout.decode().lower()
+                yield frontend, web_origin, process_env
         finally:
             if vite is not None:
                 vite.terminate()
@@ -117,3 +97,66 @@ def test_split_https_knowledge_workflow(env, tmp_path):
             api.should_exit = True
             thread.join(20)
             assert not thread.is_alive()
+            assert not any(
+                "_ProactorBasePipeTransport" in record.getMessage() for record in caplog.records
+            )
+
+
+def test_split_https_knowledge_workflow(env, split_https):
+    frontend, web_origin, process_env = split_https
+    accounts = {}
+    for role in ("editor", "reviewer", "publisher"):
+        _, login, secret = provision(env, role)
+        step = int(time.time() // 30)
+        accounts[role] = {
+            "login": login,
+            "codes": {step + i: pyotp.TOTP(secret).at((step + i) * 30) for i in range(16)},
+        }
+    result = subprocess.run(
+        ["node", "tests/frontend.mjs", "--workflow", web_origin],
+        input=json.dumps({"accounts": accounts}).encode(),
+        cwd=frontend,
+        env=process_env,
+        capture_output=True,
+        check=False,
+        timeout=240,
+    )
+    assert result.returncode == 0, result.stdout.decode() + result.stderr.decode()
+    assert "workflow" in result.stdout.decode().lower()
+
+
+def test_split_https_retention_receipt_history(env, split_https):
+    from datetime import timedelta
+
+    from backend.app.analysis.store import accept
+    from backend.app.storage.purge import remove
+    from backend.app.storage.transactions import Actor, now
+
+    from .test_identity_consent import client, signup
+
+    frontend, web_origin, process_env = split_https
+    web = client(env)
+    user = signup(web, "receipt-history")
+    with env.app.begin() as c:
+        actor = Actor(user["id"], env.a.org, test=True)
+        for index in range(21):
+            at = now() - timedelta(minutes=index + 1)
+            rid = accept(c, actor, f"receipt-{index}", bytes(32), at=at)
+            oldest = remove(c, actor, rid, f"erase-{index}", at=at)
+    result = subprocess.run(
+        ["node", "tests/retention.mjs", web_origin, "--seeded"],
+        input=json.dumps(
+            {
+                "login": {"handle": "receipt-history", "password": "only-a-test-password"},
+                "oldest_receipt": str(oldest),
+                "seeded_receipts": 21,
+            }
+        ).encode(),
+        cwd=frontend,
+        env=process_env,
+        capture_output=True,
+        check=False,
+        timeout=180,
+    )
+    assert result.returncode == 0, result.stdout.decode() + result.stderr.decode()
+    assert '"pagination":true' in result.stdout.decode()

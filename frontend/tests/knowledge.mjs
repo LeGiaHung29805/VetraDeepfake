@@ -1,6 +1,7 @@
 import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import { fillOtp } from './otp.mjs'
 
 const origin = process.argv[3]
 assert.match(origin, /^https:\/\/127\.0\.0\.1:\d+$/)
@@ -38,7 +39,7 @@ try {
   await desk.goto(origin + '/staff/#van-hanh')
   await desk.getByLabel('Tên đăng nhập', { exact: true }).fill(login.handle)
   await desk.getByLabel('Mật khẩu', { exact: true }).fill(login.password)
-  await desk.getByLabel('Mã xác thực', { exact: true }).fill(codes[Math.floor(Date.now() / 30000)])
+  await fillOtp(desk, codes)
   await desk.getByRole('button', { name: 'Đăng nhập', exact: true }).click()
   await desk.getByRole('button', { name: 'Bộ hướng dẫn', exact: true }).click()
   await desk.getByRole('heading', { name: 'R2 · Hiện hành', exact: true }).waitFor()

@@ -1,5 +1,11 @@
 # Phân quyền, thời hạn lưu và quy trình xóa
 
+## Hiện thực m11 · Chính sách mẫu
+
+[T021–T024](integration.md) bổ sung thông báo trước upload, snapshot hạn bất biến và tiến độ xóa sau tải lại trang. Chính sách fixture-v1 có hạn dọn 1 giờ, backup 7 ngày và receipt 8 ngày; mọi giá trị là thử nghiệm. Các header Retention-Policy/Retention-Notice xác nhận đúng phiên bản trước đọc multipart web. VERIFIED chỉ xác nhận dọn trực tuyến tại thời điểm nêu trong biên nhận. Lỗi/quá deadline tiếp tục khóa đọc và hiện trạng thái chờ/bị chặn. Kho riêng quét cả tệp muộn sau lần kiểm trước, cập nhật BLOCKED khi còn tệp không dọn được, không gia hạn marker khi retry.
+
+Diễn tập phục hồi chỉ chạy trong namespace thử riêng. Sổ độc lập có chữ ký, instance_id và mốc chụp tối thiểu bằng mốc backup. Khóa API/worker, vô hiệu lease và phiên đăng nhập cũ, áp lại xóa/quyền/role/KB, dọn quá hạn và kiểm filesystem trước READY. Adapter set không ký của bản nền không còn mở được gate. Chính sách cá nhân/production vẫn cần quyết định riêng bên dưới.
+
 ## Phần mở rộng tri thức m10
 
 Scan job hết hạn sau 7 ngày, build artifact sau 15 phút, audit/replay workflow sau 8 ngày; purge dọn bằng quyền riêng. Nội dung đã phát hành immutable, đọc luôn kiểm nguồn/hạn/thu hồi; rollback không xóa revocation. Dữ liệu topic chỉ tổng hợp đóng góp còn đồng ý, không tự trở thành thẻ. Nguồn thật cần chốt chính sách riêng trước bật connector. [Thiết kế và bảng quyền](../003-knowledge-release/workflow.md).

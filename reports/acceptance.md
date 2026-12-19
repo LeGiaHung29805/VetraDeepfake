@@ -1,5 +1,19 @@
 # Nghiệm thu Vetra
 
+## 20/12/2026 · Merge 009 vào develop
+
+Theo yêu cầu merge 7df9840 lên develop 3a06f67, giữ User/STAFF và Vee mới. [Báo cáo](merge-backend-009-develop.md): xử lý xung đột, bố cục 320×640 và lifecycle StrictMode/refresh khi chốt. Lượt rộng 32 đạt/1 lỗi; hai ca bị ảnh hưởng kiểm lại 2/2 đạt sau sửa trong 268,34 giây, tổng 33 ca riêng biệt. Kiểm năm viewport, sáu mẫu, focus giữa finalize và 23 biên nhận đến VERIFIED. Build/npm test/4 cấu hình HTTPS/Ruff/Prettier/42 checksum qua. Hai DB local phục hồi crash bằng cụm sẵn có, không restore/migrate public. Push develop theo ủy quyền, không merge/push main, không thay training hoặc specs-agent.
+
+## 19/12/2026 · Review local backend/009
+
+Nhánh fix/backend-009-local-retention-review từ f6c5757. [Báo cáo](backend-009-local-review.md): sửa biên nhận cũ bị ẩn, lựa chọn khi làm mới và callback Proactor của Windows dev. Bộ liên quan 14/14 đạt trong 162,21 giây; profile/split HTTPS sau sửa 15/15 đạt trong 104,31 giây, có ca trùng không cộng. Kiểm 23 biên nhận, phân trang 20, ID ngoài trang đầu, đóng/mở/làm mới, HTTP404 sau xóa, polling VERIFIED và hạn backup riêng. Live headless trên 5180/8452, build/npm test, Ruff/Prettier/42 checksum qua. Codex mở đúng URL; E2E dùng phiên headless riêng vì công cụ điều khiển tab Codex không kết nối. Không sửa agent/training hoặc migration; chờ người dùng review, không merge develop/main.
+
+## 19/12/2026 · Backend/009 T021–T024 và frontend hạn lưu/xóa
+
+**TESTED_SYNTHETIC** · [Bằng chứng và cách chạy/review](backend-009-completion.md) · [Thiết kế](../specs/backend/009-backend-foundation/integration.md). Lượt cuối 176 passed, 1 lỗi setup DDL trong 718,85 giây; ca đó cùng ca phục hồi sổ ngoài dump kiểm lại riêng 2/2 đạt trong 10,34 giây. Tổng **177 ca riêng biệt đạt**, gồm **7 luồng HTTPS**, không cộng trùng lượt kiểm lại. CT01–09/HTTP01–03/DB08–09/DB12 đối chiếu trong báo cáo. Probe kiểm payload của **26/26 thao tác gốc**; 25 có thành công, models/promote giữ 503 BLOCKED_OPERATIONS_APPROVAL. Không đánh dấu operations/001 T003 hoặc phát hành model thành công.
+
+Hai database local vetra/vetra_test lên **m11, mỗi bên 70 bảng public (69 ứng dụng + alembic_version)**, có pg_dump trước nâng, backfill 2/0 hồ sơ và P1 không đổi. Diễn tập full schema pg_dump/restore, sổ ký ghi ra tệp độc lập, áp lại xóa/thu hồi/quyền/TOTP, gate/lease và filesystem thật chỉ chạy trên schema UUID thử. Không phục hồi public/live, chưa nghiệm thu S3/production hoặc video cá nhân. Frontend notice trước multipart, kiểm lại policy tại acceptance, hạn tuyệt đối, receipt/retry/BLOCKED/overdue và tải lại được kiểm; build/npm test/Ruff/Prettier/42 checksum qua. Auto-review chặn lệnh preview nền với lý do blocked by policy; báo cáo có lệnh chạy tay bằng chứng chỉ sẵn có, không cài CA. Nhánh feature/backend-009-api-retention-recovery chờ review, không merge develop/main; agent/training không đổi.
+
 ## 19/12/2026 · Backend/003 T001–T006 và frontend
 
 **TESTED_SYNTHETIC · 141/141 ca qua trong 509,40 giây**, gồm sáu luồng HTTPS; ba ca bị ảnh hưởng sau chỉnh quyền/ảnh/contract kiểm lại qua trong 38,22 giây, không cộng trùng. T001–T006/SC-01–05, A09–14/UI02–04/DB06/CT06 được kiểm trên nguồn tổng hợp; frontend typecheck/build/npm test 360/768/1440, Ruff/Prettier/42 checksum qua. Hai DB m10, mỗi bên 68 bảng, có dump ngoài Git trước nâng. [Thiết kế](../specs/backend/003-knowledge-release/workflow.md) · [Bằng chứng chi tiết](knowledge-management-workflow.md) · [Bản HTTPS](https://127.0.0.1:8443/#tri-thuc). Cần STAFF/TOTP đúng vai trò, không có tài khoản mặc định. Connector nguồn thật/chỉ mục ngữ nghĩa/cursor/tải lớn chưa nghiệm thu. Nhánh feature/knowledge-management-workflow chờ review, có 101 tệp phụ thuộc chưa commit từ 003/007/008; không sửa agent/training, chưa commit/push/merge.

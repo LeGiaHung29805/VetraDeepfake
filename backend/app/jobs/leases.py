@@ -7,6 +7,8 @@ from ..storage.transactions import Problem, emit, now
 
 def claim(c, worker, *, at=None, synthetic_only=False):
     at = at or now()
+    if not one(c, "SELECT 1 FROM recovery_state WHERE singleton AND state='READY'"):
+        return None
     while True:
         job = one(
             c,
@@ -61,6 +63,8 @@ def claim(c, worker, *, at=None, synthetic_only=False):
 
 
 def check(c, job, at):
+    if not one(c, "SELECT 1 FROM recovery_state WHERE singleton AND state='READY'"):
+        raise Problem(503, "RECOVERY_PENDING")
     pin = one(
         c,
         """SELECT r.deadline,b.calibration_version FROM analysis_requests r JOIN job_leases l USING(request_id)

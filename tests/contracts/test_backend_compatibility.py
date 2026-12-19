@@ -52,14 +52,14 @@ def test_ct01_ct02_ct08():
     Draft202012Validator.check_schema(proposed)
     paths = create_app(engine("app", True), test=True).openapi()["paths"]
     legacy_paths = set(paths).intersection(SPEC["paths"])
-    assert len(legacy_paths) == 23
-    assert sum(len(paths[p]) for p in legacy_paths) == 25
+    assert len(legacy_paths) == 24
+    assert sum(len(paths[p]) for p in legacy_paths) == 26
     for p in legacy_paths:
         assert paths[p].keys() == SPEC["paths"][p].keys()
         for method, op in paths[p].items():
             if "/monitoring/" in p:
                 before = SPEC["paths"][p][method]["responses"]
-                assert op["responses"].keys() == before.keys()
+                assert set(op["responses"]) == set(before) | {"406"}
                 for code, response in before.items():
                     if code == "200":
                         assert (
@@ -125,6 +125,16 @@ def test_ct01_ct02_ct08():
     assert set(paths[receipt_path]) == {"get"}
     assert paths[receipt_path]["get"]["security"] == [{"bearerAuth": []}]
     extras.remove(receipt_path)
+    foundation = {
+        "/api/v1/deepfake/retention",
+        "/api/v1/deepfake/assessments/{request_id}/retention",
+        "/api/v1/deepfake/deletions",
+    }
+    assert foundation <= extras
+    for path in foundation:
+        assert set(paths[path]) == {"get"}
+        assert paths[path]["get"]["security"] == [{"bearerAuth": []}]
+    extras -= foundation
     assert len(extras) == 14
     assert {
         p.rsplit("/", 1)[1]

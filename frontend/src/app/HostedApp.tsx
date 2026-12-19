@@ -11,6 +11,7 @@ import { Vee } from '../features/verification/Vee'
 import { veeStates } from '../features/verification/veeStates'
 import { Status } from '../shared/Status'
 import { UserHelp, useVeePreferences } from './UserHelp'
+import { RetentionDialog, DeletionStatus, DeletionHistory } from '../shared/retention'
 import './hosted.css'
 const labels: Record<string, string> = {
   QUEUED: 'Đang chờ',
@@ -76,6 +77,14 @@ export default function HostedApp() {
       >
         Đến nội dung chính
       </a>
+      {workspace.admission && (
+        <RetentionDialog
+          notice={workspace.admission.notice}
+          busy={busy}
+          confirm={() => void workspace.confirmSample()}
+          close={workspace.cancelAdmission}
+        />
+      )}
       <header>
         <div className="wrap bar">
           <a className="brand" href="#kiem-tra" aria-label="Vệt · Trang chủ">
@@ -182,22 +191,31 @@ export default function HostedApp() {
             </button>
           </div>
           {workspace.deletion && (
-            <div className="panel vee-service-status" role="status">
-              <Vee state={workspace.deletion.state} />
-              <span>
-                {workspace.deletion.status === 'VERIFIED'
-                  ? 'Đã xác nhận xóa dữ liệu.'
-                  : workspace.deletion.status === 'BLOCKED'
-                    ? 'Yêu cầu xóa cần được xử lý thêm.'
-                    : workspace.deletion.state === 'CANCELLED'
-                      ? 'Đã dừng phân tích. Đang xử lý yêu cầu xóa hồ sơ.'
-                      : 'Đã tiếp nhận yêu cầu xóa hồ sơ.'}
-              </span>
-              <button className="link" onClick={workspace.dismissDeletion}>
-                Đóng
-              </button>
+            <div>
+              <DeletionStatus value={workspace.deletion} refresh={workspace.refresh} />
+              <div className="vee-service-status">
+                <Vee state={workspace.deletion.state} />
+                <span>
+                  {workspace.deletion.status === 'VERIFIED'
+                    ? 'Đã xác nhận dọn dữ liệu trực tuyến.'
+                    : workspace.deletion.status === 'BLOCKED'
+                      ? 'Yêu cầu xóa cần được xử lý thêm.'
+                      : workspace.deletion.state === 'CANCELLED'
+                        ? 'Đã dừng phân tích. Đang xử lý yêu cầu xóa hồ sơ.'
+                        : 'Đã tiếp nhận yêu cầu xóa hồ sơ.'}
+                </span>
+                <button className="link" onClick={workspace.dismissDeletion}>
+                  Đóng
+                </button>
+              </div>
             </div>
           )}
+          <DeletionHistory
+            page={workspace.deletions}
+            busy={busy}
+            open={(receipt) => void workspace.openReceipt(receipt)}
+            more={() => void workspace.moreReceipts()}
+          />
           <p>Tiếp tục xác minh hoặc xem lại hướng dẫn đã chốt. Hồ sơ thử được giữ tối đa 7 ngày.</p>
           {workspace.busy && !workspace.page.items.length ? (
             <Status message="Đang tải lịch sử…" />

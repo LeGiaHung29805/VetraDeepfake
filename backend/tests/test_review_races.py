@@ -16,8 +16,8 @@ from .test_context_store import opened, turn
 from .test_retention import asset
 
 
-def ready(env):
-    r = opened(env)
+def ready(env, open_case=opened):
+    r = open_case(env)
     proposal = turn(env, r, 0, "propose", answers={"PRESS": "YES"})
     turn(env, r, 1, "confirm", proposal=proposal["id"])
     turn(env, r, 2, "finalize")
@@ -180,7 +180,9 @@ def test_m07_upgrades_existing_review_without_rewriting_history(db):
         db.a = person(c)
         db.reviewer = person(c, "case_reviewer")
         db.bundle = seed(c)
-    r = ready(db)
+    from .fakes.legacy import opened_m06
+
+    r = ready(db, open_case=opened_m06)
     rid = review(db, r)
     with db.app.begin() as c:
         before = cases.owner_history(c, db.a, r)

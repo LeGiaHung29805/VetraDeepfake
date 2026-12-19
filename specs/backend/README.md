@@ -1,5 +1,7 @@
 # Backend · Kế hoạch cho đề tài VetraDeepfake
 
+**Backend/009 T021–T024** · [Tích hợp](009-backend-foundation/integration.md): hợp đồng máy đọc API/web, thông báo hạn trước gửi, receipt xóa và diễn tập nâng m11/phục hồi cô lập. Frontend đọc cùng policy và trạng thái dọn. [Bằng chứng và giới hạn](../../reports/backend-009-completion.md). Chỉ dữ liệu tổng hợp; models/promote vẫn bị chặn theo điều kiện vận hành.
+
 **Backend/003 T001–T008** · [Quy trình quản trị tri thức](003-knowledge-release/workflow.md), m10: nguồn, scan, biên tập/riêng tư/test/duyệt, build/publish/revoke/rollback và frontend. Giữ reader/CLI US3 và pin cũ. [Bằng chứng](../../reports/knowledge-management-workflow.md); nguồn tổng hợp, connector thật và tải lớn chưa nghiệm thu.
 
 **19/12/2026 · 008 T001–T008** · [Tích hợp](008-system-monitoring/integration.md), [báo cáo](../../reports/backend-008.md): m08, operator dashboard và trace qua HTTPS; chỉ nguồn tổng hợp và một worker CPU. 001 T009, 010 IN07 và operations/001 còn điều kiện riêng.
@@ -20,7 +22,7 @@ Mục tiêu vòng đầu là tái lập kết quả hình và tiếng trên vide
 | P2 | 003 + 006 | Quy trình tri thức có kiểm duyệt, bản ghim và thu hồi; điều tra theo tổ chức | Adapter nguồn thật, chỉ mục ngữ nghĩa và phân trang quy mô lớn |
 | P3 | 007 | Đã triển khai review theo bản chốt dùng chat đã xác nhận, [tích hợp và điều kiện](007-human-review/integration.md) | Media chuyên viên từ xa sau EV01–04 |
 
-**Việc có thể làm ngay** · 009 T021–T022, 001 T009 và tích hợp nguồn thật cho 008 qua 010. Có thể soạn ca đối chiếu 010 trong lúc chờ gói. Dùng một dịch vụ chia module, một PostgreSQL và worker theo nhu cầu. Không bắt buộc hoàn thành P2/P3 để báo cáo kết quả nghiên cứu.
+**Việc tiếp theo** · Review 009 T021–T024; tiếp tục kiểm môi trường/tải 001 T008–T009, 006 T004–T006 hoặc soạn ca đối chiếu 010 trong lúc chờ gói đã duyệt. Tích hợp số liệu suy luận thật cho 008 qua 010 sau khi đủ điều kiện. Dùng một dịch vụ chia module, một PostgreSQL và worker theo nhu cầu. Không bắt buộc hoàn thành P2/P3 để báo cáo kết quả nghiên cứu.
 
 ## Bằng chứng và điều kiện chuyển bước
 
@@ -45,5 +47,5 @@ Mục tiêu vòng đầu là tái lập kết quả hình và tiếng trên vide
 | 006 | [Danh sách người dùng và điều tra ca](006-case-investigation/spec.md) | [Plan](006-case-investigation/plan.md) | [Tasks](006-case-investigation/tasks.md) | Mở rộng theo giai đoạn |
 | 007 | [Tiếp nhận và phản hồi chuyên viên](007-human-review/spec.md) | [Plan](007-human-review/plan.md) | [Tasks](007-human-review/tasks.md) | Mở rộng theo giai đoạn |
 | 008 | [Sức khỏe dịch vụ và giám sát vận hành](008-system-monitoring/spec.md) | [Plan](008-system-monitoring/plan.md) | [Tasks](008-system-monitoring/tasks.md) | Mở rộng theo giai đoạn |
-| 009 | [Nền dữ liệu và ngữ cảnh hồ sơ](009-backend-foundation/spec.md) | [Plan](009-backend-foundation/plan.md) | [Tasks](009-backend-foundation/tasks.md) | Nền PostgreSQL m06 trên mẫu |
+| 009 | [Nền dữ liệu và ngữ cảnh hồ sơ](009-backend-foundation/spec.md) | [Plan](009-backend-foundation/plan.md) | [Tasks](009-backend-foundation/tasks.md) | Nền PostgreSQL m11 trên mẫu, hợp đồng và receipt |
 | 010 | [Tích hợp suy luận thật](010-inference-integration/spec.md) | [Plan](010-inference-integration/plan.md) | [Tasks](010-inference-integration/tasks.md) | Gói đã kiểm, đối chiếu với training và worker |

@@ -1,5 +1,13 @@
 # Mô hình PostgreSQL cho một lần kiểm tra
 
+## Bổ sung m11 · Hợp đồng và vòng đời
+
+Thêm hai bảng, tổng public 70 gồm alembic_version. `retention_policy_heads(environment,retention_policy_id,version)` chọn chính sách; app chỉ đọc, đổi chính sách bằng bản mới vì dòng policy bất biến. `recovery_state(singleton,instance_id,state,checkpoint,updated_at)` giữ định danh bộ dữ liệu và gate LOCKED/READY; chỉ migrate được ghi, app/worker đọc để khóa phục vụ và lease.
+
+Policy bổ sung notice_version cùng deletion/backup/receipt TTL có CHECK cửa sổ. `analysis_requests.retention_snapshot` là JSONB theo schema đóng, có fingerprint/notice version và hạn tuyệt đối, giới hạn 8 KiB và bất biến sau ghi. Chỉ mục partial hỗ trợ backfill các dòng NULL theo request_id, SKIP LOCKED và giao dịch mỗi lô; không quét toàn bảng ở từng lô. Thiếu chủ hợp lệ thì dừng. Không sửa P1 hoặc phiên bản ghim.
+
+`deletion_jobs` thêm updated_at, receipt_expires_at và backup_expires_at; chỉ mục theo chủ giả danh/thời gian và hạn biên nhận. Mặc định/trigger tương thích writer trước m11. 202 chỉ là biên nhận nhận việc; VERIFIED là đối soát trực tuyến, còn hạn bản sao riêng. Cursor biên nhận ràng buộc chủ/tổ chức/limit/mốc chụp và hết hạn 10 phút. [Hợp đồng và diễn tập](integration.md).
+
 ## Bổ sung m10 · Quy trình tri thức
 
 Thêm knowledge_source_registry (namespace/connector), knowledge_scan_jobs (lease/generation/checkpoint), knowledge_workflow_cards (draft/provenance/privacy/test), knowledge_release_builds (artifact/hash/head version) và knowledge_workflow_events (audit/replay nhỏ). Tái dùng toàn bộ ku_*/proposal_tests/knowledge_base/question_bank/manual_release_heads; không tạo kho kiến thức song song. Tổng 68 bảng public gồm alembic_version. Composite FK org/source, unique org/document và chỉ mục queue/history/expiry bảo vệ luồng nhiều tổ chức. [Thiết kế đầy đủ](../003-knowledge-release/workflow.md) · [Migration](../../../backend/migrations/versions/m10_knowledge_workflow.py).

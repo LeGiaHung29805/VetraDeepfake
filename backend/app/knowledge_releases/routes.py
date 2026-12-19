@@ -4,6 +4,7 @@ from fastapi import APIRouter, Request
 
 from ..access import auth
 from ..access.http import token_type
+from ..http_contracts import include_web
 from ..storage.transactions import Problem
 from .models import ManualKnowledgeView, ManualReleaseListing
 from .service import listing, owner_view
@@ -48,4 +49,4 @@ def mount(api, db, test, user, admin):
 
     for router in (users, operators):
         api.include_router(router)
-        api.include_router(router, prefix="/web", include_in_schema=False)
+        include_web(api, router)

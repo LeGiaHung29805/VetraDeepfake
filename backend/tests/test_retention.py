@@ -17,13 +17,16 @@ from .test_context_store import opened, turn
 def asset(env, r, clock):
     ref = uuid4()
     with env.app.begin() as c:
+        digest = execute(
+            c, "SELECT source_sha256 FROM analysis_requests WHERE request_id=:r", r=r
+        ).scalar_one()
         execute(
             c,
             """INSERT INTO media_assets(request_id,kind,object_ref,source_sha256,sha256,content_type,byte_length,expires_at)
             VALUES(:r,'original',:ref,:h,:h,'video/mp4',1,least(:at,(SELECT created_at FROM analysis_requests WHERE request_id=:r))+interval '1 hour')""",
             r=r,
             ref=ref,
-            h=bytes(32),
+            h=digest,
             at=clock.time,
         )
     return ref

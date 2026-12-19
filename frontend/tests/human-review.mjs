@@ -1,6 +1,7 @@
 import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import { fillOtp } from './otp.mjs'
 
 const origin = process.argv[3]
 assert.match(origin, /^https:\/\/127\.0\.0\.1:\d+$/)
@@ -68,7 +69,7 @@ try {
   await staff.goto(origin + '/staff/#chuyen-vien')
   await staff.getByLabel('Tên đăng nhập', { exact: true }).fill(login.handle)
   await staff.getByLabel('Mật khẩu', { exact: true }).fill(login.password)
-  await staff.getByLabel('Mã xác thực', { exact: true }).fill(codes[Math.floor(Date.now() / 30000)])
+  await fillOtp(staff, codes)
   await click(staff, 'Đăng nhập chuyên viên')
   await claim(first.review_id)
   fs.mkdirSync('../artifacts/review-007', { recursive: true })

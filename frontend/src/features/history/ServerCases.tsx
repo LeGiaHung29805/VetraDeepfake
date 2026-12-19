@@ -18,6 +18,14 @@ import './server.css'
 import Verification from '../verification/Verification'
 import { OwnerEvidence } from '../evidence/CaseEvidence'
 import { mediaPath as filename, readManifest, type OwnerManifest } from '../evidence/manifest'
+import {
+  RetentionSummary,
+  RetentionDetails,
+  DeletionStatus,
+  type RetentionNotice,
+  type CaseRetention,
+  type DeletionReceipt,
+} from '../../shared/retention'
 
 const labels: Record<string, string> = {
   QUEUED: 'Đang chờ',
@@ -49,6 +57,10 @@ export default function ServerCases() {
   const [item, show] = useState<Assessment & { manifest?: OwnerManifest }>()
   const [grants, consent] = useState<Grants>()
   const [remove, confirm] = useState(false)
+  const [notice, setNotice] = useState<RetentionNotice>()
+  const [acceptedNotice, acceptNotice] = useState(false)
+  const [retained, setRetained] = useState<CaseRetention>()
+  const [deletion, setDeletion] = useState<DeletionReceipt>()
   const generation = useRef(0)
   const sessionEvents = useRef<BroadcastChannel | null>(null)
   const pending = useRef(new Map<string, ReturnType<typeof crypto.randomUUID>>())
@@ -60,6 +72,10 @@ export default function ServerCases() {
     show(undefined)
     consent(undefined)
     confirm(false)
+    setNotice(undefined)
+    setRetained(undefined)
+    setDeletion(undefined)
+    acceptNotice(false)
     pending.current.clear()
   }
   function intent(action: string) {
@@ -110,10 +126,18 @@ export default function ServerCases() {
     )
     if (!valid()) return
     list((prev) => (cursor ? { ...next, items: [...prev.items, ...next.items] } : next))
+    const [policy, receipts] = await Promise.all([
+      call<RetentionNotice>(W + '/retention', 'GET', undefined, u),
+      call<{ items: DeletionReceipt[] }>(W + '/deletions?limit=20', 'GET', undefined, u),
+    ])
+    if (!valid()) return
+    setNotice(policy)
+    setDeletion(receipts.items[0])
     if (selected) {
-      const [result, rights] = await Promise.all([
+      const [result, rights, retention] = await Promise.all([
         fetchAssessment(u, selected),
         call<Grants>(U + '/assessments/' + selected + '/consents', 'GET', undefined, u),
+        call<CaseRetention>(W + '/assessments/' + selected + '/retention', 'GET', undefined, u),
       ])
       if (valid()) {
         const sid =
@@ -123,6 +147,7 @@ export default function ServerCases() {
         history.replaceState({ rid: selected, sid, owner: u.id }, '')
         show({ ...result, session_id: sid })
         consent(rights)
+        setRetained(retention)
         confirm(false)
       }
     }
@@ -146,6 +171,7 @@ export default function ServerCases() {
       await load(u, valid, same ? rid : saved?.rid)
     })
   }
+  useEffect(() => acceptNotice(false), [notice?.policy_version, user?.id])
   useEffect(() => {
     refresh()
     // Send no identity data. Always revalidate the cookie at the server.
@@ -225,7 +251,14 @@ export default function ServerCases() {
   }
   const upload = () =>
     run(async (valid) => {
-      if (!user) return
+      if (!user || !notice || !acceptedNotice) return
+      const latest = await call<RetentionNotice>(W + '/retention', 'GET', undefined, user)
+      if (latest.policy_version !== notice.policy_version) {
+        setNotice(latest)
+        acceptNotice(false)
+        notify('Chính sách lưu vừa thay đổi. Hãy xem lại trước khi gửi.')
+        return
+      }
       const source = await fetch(filename(sample))
       if (!source.ok) throw new Error()
       const form = new FormData()
@@ -237,6 +270,7 @@ export default function ServerCases() {
         form,
         user,
         intent(sample),
+        { 'Retention-Policy': notice.policy_version, 'Retention-Notice': notice.notice_version },
       )
       if (!valid()) return
       await load(user, valid, accepted.request_id)
@@ -317,6 +351,7 @@ export default function ServerCases() {
         thiết bị.
       </p>
       {message && <p role="alert">{message}</p>}
+      {user && deletion && <DeletionStatus value={deletion} refresh={refresh} />}
       {!user ? (
         <form className="panel block" onSubmit={enter}>
           <h2>{register ? 'Tạo tài khoản' : 'Đăng nhập'}</h2>
@@ -377,7 +412,21 @@ export default function ServerCases() {
                 ))}
               </select>
               <video src={filename(sample)} controls playsInline preload="metadata" />
-              <button className="primary" disabled={busy} onClick={upload}>
+              {notice && <RetentionSummary notice={notice} />}
+              <label>
+                <input
+                  type="checkbox"
+                  checked={acceptedNotice}
+                  disabled={busy || !notice}
+                  onChange={(event) => acceptNotice(event.target.checked)}
+                />
+                Tôi đã xem thời hạn lưu trước khi gửi mẫu
+              </label>
+              <button
+                className="primary"
+                disabled={busy || !notice || !acceptedNotice}
+                onClick={upload}
+              >
                 Gửi video mẫu <ArrowRight />
               </button>
             </section>
@@ -430,6 +479,7 @@ export default function ServerCases() {
             ) : (
               <>
                 <span className="badge">Mô phỏng · {rid?.slice(0, 8)}</span>
+                {retained && <RetentionDetails value={retained} />}
                 <h2 role="status">{labels[item.state]}</h2>
                 {hasDirectAuth(item.events) && (
                   <div className="otp-warning" role="alert">
