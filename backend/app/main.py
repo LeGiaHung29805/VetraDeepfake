@@ -16,6 +16,7 @@ from .analysis import routes as analysis
 from .evidence import media
 from .feedback_review import routes as human_review
 from .knowledge_releases import routes as manual_knowledge
+from .knowledge_review import routes as knowledge_workflow
 from .monitoring import ops_routes
 from .monitoring import routes as investigation
 from .storage.db import engine
@@ -77,10 +78,17 @@ def create_app(database=None, *, test=False, lifespan=None, test_origin="https:/
     async def protect(req: Request, call_next):
         req.state.received_at = now()
         if req.method in ("PUT", "POST", "DELETE"):
-            direct = req.url.path in (
-                USER + "/analyze",
-                USER + "/feedback",
-            ) or req.url.path.startswith((USER + "/jobs/", USER + "/verify/"))
+            direct = (
+                req.url.path
+                in (
+                    USER + "/analyze",
+                    USER + "/feedback",
+                )
+                or req.url.path.startswith(
+                    (USER + "/jobs/", USER + "/verify/", ADMIN + "/knowledge/")
+                )
+                or req.url.path == ADMIN + "/feedback/review"
+            )
             if req.headers.get("origin") != origin and (not direct or "origin" in req.headers):
                 return error(Problem(403, "ORIGIN"))
             if not 1 <= len(req.headers.get("idempotency-key", "")) <= 200:
@@ -150,6 +158,7 @@ def create_app(database=None, *, test=False, lifespan=None, test_origin="https:/
     human_review.mount(api, db, test, USER, ADMIN)
     ops_routes.mount(api, db, test, ADMIN)
     manual_knowledge.mount(api, db, test, USER, ADMIN)
+    knowledge_workflow.mount(api, db, test, ADMIN)
 
     @api.get(USER + "/assessments/{request_id}/consents")
     def get_scopes(request_id: UUID, request: Request):
@@ -211,6 +220,18 @@ def create_app(database=None, *, test=False, lifespan=None, test_origin="https:/
             OPS_MEDIA
         ] = {"schema": {"$ref": "#/components/schemas/" + name}}
     # Mounting the compiled site invalidates FastAPI's automatic schema cache.
+    for path, operations in schema["paths"].items():
+        if path.startswith(ADMIN + "/knowledge/") and path not in baseline["paths"]:
+            for method, operation in operations.items():
+                if method in ("post", "put"):
+                    operation.setdefault("parameters", []).append(
+                        {
+                            "name": "Idempotency-Key",
+                            "in": "header",
+                            "required": True,
+                            "schema": {"type": "string", "minLength": 1, "maxLength": 200},
+                        }
+                    )
     # The two HTML routes are private to the host and do not extend ENG03.
     api.openapi = lambda: schema
     return api

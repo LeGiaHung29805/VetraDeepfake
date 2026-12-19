@@ -21,7 +21,7 @@ def confirmed(c, r, revision):
         {
             "question_id": f.question_id,
             "question": (question_text(c, r, f.fact_code) or f.fact_code)
-            if f.question_bank_version.startswith("manual-v1:")
+            if f.question_bank_version.startswith(("manual-v1:", "workflow-v1:"))
             else f.prompt
             or (
                 QUESTIONS.get(f.fact_code, f.fact_code)

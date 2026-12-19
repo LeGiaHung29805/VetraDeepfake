@@ -78,6 +78,19 @@
           "maxItems": 11,
           "title": "Negative Codes",
           "type": "array"
+        },
+        "document_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Document Id"
         }
       },
       "required": [
@@ -173,6 +186,23 @@
           "minLength": 1,
           "title": "Excerpt",
           "type": "string"
+        },
+        "documents": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/WorkflowDocument"
+              },
+              "maxItems": 100,
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Documents"
         }
       },
       "required": [
@@ -185,12 +215,37 @@
       ],
       "title": "ManualSource",
       "type": "object"
+    },
+    "WorkflowDocument": {
+      "additionalProperties": false,
+      "properties": {
+        "document_id": {
+          "format": "uuid",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "excerpt": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Excerpt",
+          "type": "string"
+        }
+      },
+      "required": [
+        "document_id",
+        "excerpt"
+      ],
+      "title": "WorkflowDocument",
+      "type": "object"
     }
   },
   "additionalProperties": false,
   "properties": {
     "format_version": {
-      "const": "manual-v1",
+      "enum": [
+        "manual-v1",
+        "workflow-v1"
+      ],
       "title": "Format Version",
       "type": "string"
     },

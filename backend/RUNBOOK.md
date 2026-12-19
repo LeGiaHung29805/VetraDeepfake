@@ -1,8 +1,18 @@
-# Vetra Backend 009, 004, 001, 002, 005, 006, 007 và 008
+# Vetra Backend 001–009 · Môi trường mẫu
+
+## Quản trị tri thức 003 · m10
+
+Mở [Quản trị tri thức](https://127.0.0.1:8443/#tri-thuc), dùng tài khoản STAFF/TOTP được cấp riêng qua backend.staff: editor cho nguồn/scan/sửa, reviewer khác người soạn cho riêng tư/test/duyệt, publisher cho build/publish/revoke/rollback; operator xem. Không có tài khoản mặc định. Danh sách sẽ rỗng nếu chưa đăng ký nguồn. Không seed tự động trên dev. [Thiết kế, quyền và giới hạn](../specs/backend/003-knowledge-release/workflow.md) · [Bằng chứng](../reports/knowledge-management-workflow.md).
+
+Editor chọn connector `fixture-guidance-v1`, khai rights_ref/scope/hạn, quét rồi chờ COMPLETED. Reviewer xác nhận riêng tư, chạy ca dương FIRST,PRESS và ca loại trừ FIRST, sau đó duyệt. Publisher chọn thẻ đã duyệt → dựng → xem hash/xác nhận → phát hành. Sửa thẻ phải duyệt lại. Muốn quay lui chọn bản và xác nhận với head hiện hành. Revoke yêu cầu xác nhận, áp dụng cả alias/câu dẫn xuất và không bị rollback xóa. Khi xung đột 409 phải xem phiên bản mới trước gửi lại.
+
+Schema mới nhất là m10: thêm năm bảng workflow, tổng 68 bảng public. Sao lưu vetra bằng pg_dump --format=custom với mật khẩu từ cấu hình kín, lưu ngoài Git, kiểm pg_restore --list rồi nâng tuần tự hai database. Không chạy Alembic đồng thời với pytest DB. Migration forward-only; phục hồi qua dump đã kiểm. Không downgrade xóa bảng. Job 7 ngày, build 15 phút, event workflow 8 ngày được worker purge dọn; provenance/release không theo TTL này.
+
+Chạy từ đúng worktree feature/knowledge-management-workflow sau npm run build. Một tiến trình API/worker trên 8443; kiểm listener và command line trước khi dừng bản cũ. Adapter hiện không tải URL hoặc gọi dịch vụ ngoài; mở nguồn thật là bước riêng chưa cấu hình.
 
 ## Giám sát 008
 
-Schema mới nhất m08: thêm ba bảng đo/heartbeat và hai mốc claim trong job_leases; migration cộng thêm, không sửa bản chốt/P1. Sao lưu trước nâng bằng tài khoản migrate, giữ dump ngoài Git; nâng cả vetra và vetra_test bằng các lệnh phía dưới. Không chạy nhiều tiến trình Alembic đồng thời với test tạo schema.
+Mốc giám sát m08: thêm ba bảng đo/heartbeat và hai mốc claim trong job_leases; migration cộng thêm, không sửa bản chốt/P1. Sao lưu trước nâng bằng tài khoản migrate, giữ dump ngoài Git; nâng cả vetra và vetra_test bằng các lệnh phía dưới. Không chạy nhiều tiến trình Alembic đồng thời với test tạo schema.
 
 [Vận hành](https://127.0.0.1:8443/#van-hanh) → **Sức khỏe dịch vụ**, cần operator đã cấp và TOTP. Không có tài khoản nhân viên mặc định. UI chọn ca mẫu; ca thật được lọc riêng. Các ca trước m08 thiếu ACCEPTED/received_at hiện partial, không backfill số đo giả. Chờ heartbeat tối đa một chu kỳ 10 giây; quá 30 giây không còn tươi. API và worker cục bộ cùng tiến trình.
 
@@ -141,7 +151,7 @@ Nâng cả database phát triển và kiểm thử tới head bằng lệnh Alem
 
 ## Bộ hướng dẫn thủ công 003
 
-Schema mới nhất m09: thêm manual_release_manifests và manual_release_heads, không tự nạp nội dung hoặc đổi bản hiện hành. Nâng cả vetra/vetra_test sau sao lưu; không chạy Alembic đồng thời với schema thử. Database có 63 bảng public, gồm alembic_version.
+Mốc US3 m09 thêm manual_release_manifests và manual_release_heads, không tự nạp nội dung hoặc đổi bản hiện hành. m10 ở đầu tài liệu mở thêm quy trình trực tuyến, tổng hiện tại 68 bảng public. Nâng cả vetra/vetra_test sau sao lưu; không chạy Alembic đồng thời với schema thử.
 
 [Tích hợp và lệnh CLI](../specs/backend/003-knowledge-release/integration.md) · [JSON Schema manifest](../specs/backend/003-knowledge-release/contracts/manual-manifest.schema.json) · [Bằng chứng](../reports/backend-003.md). Từ terminal quản trị riêng, chạy python -m backend.knowledge check <file>, rồi install <file> --initial hoặc --expected-current <UUID>. Các thao tác ghi hỏi publisher/password/TOTP qua lời nhắc. Manifest cần người soạn editor và người duyệt reviewer khác nhau, cùng tổ chức, có quyền hiện hành, cùng hồ sơ duyệt thủ công ngoài ứng dụng. Công cụ check không xác nhận phê duyệt hoặc quyền DB.
 

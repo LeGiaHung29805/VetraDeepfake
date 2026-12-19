@@ -25,6 +25,22 @@ def digest(value):
     return hashlib.sha256(canonical(value)).digest()
 
 
+def card_payload(card):
+    value = card.model_dump(mode="json")
+    if value.get("document_id") is None:
+        value.pop("document_id", None)
+    return value
+
+
+def manifest_payload(manifest):
+    value = manifest.model_dump(mode="json")
+    value["cards"] = [card_payload(c) for c in manifest.cards]
+    for source in value["sources"]:
+        if source.get("documents") is None:
+            source.pop("documents", None)
+    return value
+
+
 def key(org, name):
     return f"manual:{org}:{name}"
 
@@ -36,7 +52,7 @@ def approvals(c, a, manifest):
             c,
             """SELECT g.principal_id FROM role_grants g JOIN principals p USING(principal_id,org_id)
             WHERE g.principal_id=:p AND g.org_id=:o AND g.role=:role AND p.realm='STAFF' AND p.status='ACTIVE'
-            AND g.valid_from<=now() AND g.revoked_at IS NULL FOR SHARE OF g,p""",
+            AND g.valid_from<=now() AND g.revoked_at IS NULL""",
             p=uid,
             o=a.org,
             role=role,
@@ -46,7 +62,9 @@ def approvals(c, a, manifest):
 
 def install(c, a, value, expected_current):
     m = ManualManifest.model_validate(value)
-    payload = m.model_dump(mode="json")
+    payload = manifest_payload(m)
+    if m.format_version != "manual-v1":
+        raise Problem(422, "WORKFLOW_PUBLICATION_REQUIRED")
     if len(canonical(payload)) > 250000:
         raise Problem(422, "MANIFEST_SIZE")
     approvals(c, a, m)
@@ -125,7 +143,7 @@ def install(c, a, value, expected_current):
                 id=card.id,
                 v=str(card.version),
             )
-            if not approval or approval.item != card.model_dump(mode="json"):
+            if not approval or approval.item != card_payload(card):
                 raise Problem(409, "IMMUTABLE_CARD")
             if (
                 prior.approved_text,
@@ -161,7 +179,7 @@ def install(c, a, value, expected_current):
                 "INSERT INTO proposal_tests(proposal_id,version,input_hash,positive,negative,passed) VALUES(:p,:v,:h,true,true,true)",
                 p=proposal,
                 v=card.version,
-                h=digest(card.model_dump(mode="json")),
+                h=digest(card_payload(card)),
             )
             execute(
                 c,
@@ -247,14 +265,14 @@ def _read(c, org, release):
     if not row:
         return None
     m = ManualManifest.model_validate(row.payload)
-    payload = m.model_dump(mode="json")
+    payload = manifest_payload(m)
     h = digest(payload)
     if (
         h != row.manifest_hash
         or digest(payload["cards"]) != row.kb_hash
         or digest(payload["questions"]) != row.questions_hash
         or digest([(x.id, x.aliases) for x in m.cards]) != row.index_hash
-        or row.question_bank_version != "manual-v1:" + h.hex()
+        or row.question_bank_version != m.format_version + ":" + h.hex()
     ):
         return None
     revoked = {
@@ -275,25 +293,28 @@ def _read(c, org, release):
         FROM ku_sources s JOIN ku_documents d USING(source_id)
         WHERE s.source_id=ANY(:ids) AND d.revision_hash=ANY(:hashes)""",
         ids=[key(org, s.id) for s in m.sources],
-        hashes=[digest(s.excerpt) for s in m.sources],
+        hashes=[digest(d.excerpt) for s in m.sources for d in (s.documents or [s])],
     )
     valid_sources = {
         s.id
         for s in m.sources
-        if any(
-            x.source_id == key(org, s.id)
-            and x.external_id == s.id
-            and x.redacted_body == s.excerpt
-            and x.host == s.host
-            and x.rights_ref == s.rights_ref
-            and x.rights_scope == s.rights_scope
-            and x.status == "APPROVED"
-            and x.expires_at > now()
-            and s.expires_at > now()
-            and x.privacy_state == "APPROVED"
-            and x.revision_hash == digest(s.excerpt)
-            and ("SOURCE", key(org, s.id)) not in revoked
-            for x in source_rows
+        if all(
+            any(
+                x.source_id == key(org, s.id)
+                and x.redacted_body == doc.excerpt
+                and (not s.documents or x.document_id == doc.document_id)
+                and x.host == s.host
+                and x.rights_ref == s.rights_ref
+                and x.rights_scope == s.rights_scope
+                and x.status == "APPROVED"
+                and x.expires_at > now()
+                and s.expires_at > now()
+                and x.privacy_state == "APPROVED"
+                and x.revision_hash == digest(doc.excerpt)
+                and ("SOURCE", key(org, s.id)) not in revoked
+                for x in source_rows
+            )
+            for doc in (s.documents or [s])
         )
     }
     reason = (
@@ -319,8 +340,12 @@ def _read(c, org, release):
             and any(
                 d.document_id == x.source_revision
                 and d.source_id == key(org, card.source_id)
-                and d.revision_hash
-                == digest(next(s.excerpt for s in m.sources if s.id == card.source_id))
+                and (
+                    d.document_id == card.document_id
+                    if card.document_id
+                    else d.revision_hash
+                    == digest(next(s.excerpt for s in m.sources if s.id == card.source_id))
+                )
                 for d in source_rows
             )
             and x.version == card.version
@@ -462,9 +487,7 @@ def revoke(c, a, kind, target, reason):
         table, column = (
             ("ku_sources", "source_id") if kind == "SOURCE" else ("knowledge_base", "card_id")
         )
-        if not one(
-            c, f"SELECT {column} FROM {table} WHERE {column}=:id LIMIT 1 FOR UPDATE", id=target
-        ):
+        if not one(c, f"SELECT {column} FROM {table} WHERE {column}=:id LIMIT 1", id=target):
             raise Problem(404, "NOT_FOUND")
     execute(
         c,

@@ -1,6 +1,6 @@
 # Backend · Kế hoạch cho đề tài VetraDeepfake
 
-**Backend/003 T007–T008** · [US3 bộ thủ công](003-knowledge-release/integration.md), m09, bộ đọc theo pin, CLI có TOTP và frontend người dùng/vận hành. [Bằng chứng](../../reports/backend-003.md). T001–T006 còn hoãn theo spec.
+**Backend/003 T001–T008** · [Quy trình quản trị tri thức](003-knowledge-release/workflow.md), m10: nguồn, scan, biên tập/riêng tư/test/duyệt, build/publish/revoke/rollback và frontend. Giữ reader/CLI US3 và pin cũ. [Bằng chứng](../../reports/knowledge-management-workflow.md); nguồn tổng hợp, connector thật và tải lớn chưa nghiệm thu.
 
 **19/12/2026 · 008 T001–T008** · [Tích hợp](008-system-monitoring/integration.md), [báo cáo](../../reports/backend-008.md): m08, operator dashboard và trace qua HTTPS; chỉ nguồn tổng hợp và một worker CPU. 001 T009, 010 IN07 và operations/001 còn điều kiện riêng.
 
@@ -17,7 +17,7 @@ Mục tiêu vòng đầu là tái lập kết quả hình và tiếng trên vide
 | P0 | 010 + 001 T003 | Đối chiếu suy luận thật trên clip được phép trong môi trường cô lập sau training/004 T009 | Mở nhận video cá nhân khi đủ điều kiện |
 | P1 | 002 | Đã kiểm ngoại lệ OTP trên mẫu ở [002 T007](002-verification-policy/integration.md). Nối căn cứ thật sau 005 và 010. Giữ luật cố định | Agent, chọn câu tự động, diễn giải qua mạng |
 | P1 | 008 | [Đã nối bộ đo và dashboard](008-system-monitoring/integration.md), trace tối thiểu, m08 và một worker CPU fixture | Tải 2/4 worker, số đo suy luận thật và nghiệm thu vận hành đầy đủ |
-| P2 | 003 + 006 | Bộ tri thức thủ công có phiên bản, danh sách và báo cáo đã lược trong một tổ chức | Quét nguồn, dây chuyền phát hành và phân trang quy mô lớn |
+| P2 | 003 + 006 | Quy trình tri thức có kiểm duyệt, bản ghim và thu hồi; điều tra theo tổ chức | Adapter nguồn thật, chỉ mục ngữ nghĩa và phân trang quy mô lớn |
 | P3 | 007 | Đã triển khai review theo bản chốt dùng chat đã xác nhận, [tích hợp và điều kiện](007-human-review/integration.md) | Media chuyên viên từ xa sau EV01–04 |
 
 **Việc có thể làm ngay** · 009 T021–T022, 001 T009 và tích hợp nguồn thật cho 008 qua 010. Có thể soạn ca đối chiếu 010 trong lúc chờ gói. Dùng một dịch vụ chia module, một PostgreSQL và worker theo nhu cầu. Không bắt buộc hoàn thành P2/P3 để báo cáo kết quả nghiên cứu.

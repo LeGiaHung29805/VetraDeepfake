@@ -154,7 +154,13 @@ def sweep(db, delete_object, at=None, *, test=None):
         execute(c, "DELETE FROM audit_and_orchestration_logs WHERE expires_at<=:at", at=at)
         from ..monitoring.telemetry import optional
 
-        for table in ("monitoring_events", "service_heartbeats"):
+        for table in (
+            "monitoring_events",
+            "service_heartbeats",
+            "knowledge_scan_jobs",
+            "knowledge_release_builds",
+            "knowledge_workflow_events",
+        ):
             optional(
                 c,
                 lambda table=table: execute(c, f"DELETE FROM {table} WHERE expires_at<=:at", at=at),

@@ -1,5 +1,9 @@
 # Nghiệm thu Vetra
 
+## 19/12/2026 · Backend/003 T001–T006 và frontend
+
+**TESTED_SYNTHETIC · 141/141 ca qua trong 509,40 giây**, gồm sáu luồng HTTPS; ba ca bị ảnh hưởng sau chỉnh quyền/ảnh/contract kiểm lại qua trong 38,22 giây, không cộng trùng. T001–T006/SC-01–05, A09–14/UI02–04/DB06/CT06 được kiểm trên nguồn tổng hợp; frontend typecheck/build/npm test 360/768/1440, Ruff/Prettier/42 checksum qua. Hai DB m10, mỗi bên 68 bảng, có dump ngoài Git trước nâng. [Thiết kế](../specs/backend/003-knowledge-release/workflow.md) · [Bằng chứng chi tiết](knowledge-management-workflow.md) · [Bản HTTPS](https://127.0.0.1:8443/#tri-thuc). Cần STAFF/TOTP đúng vai trò, không có tài khoản mặc định. Connector nguồn thật/chỉ mục ngữ nghĩa/cursor/tải lớn chưa nghiệm thu. Nhánh feature/knowledge-management-workflow chờ review, có 101 tệp phụ thuộc chưa commit từ 003/007/008; không sửa agent/training, chưa commit/push/merge.
+
 ## 19/12/2026 · Backend/003 US3 T007–T008
 
 **TESTED_SYNTHETIC** · Nhánh feature/003-knowledge-release. [Báo cáo](backend-003.md) · [Tích hợp](../specs/backend/003-knowledge-release/integration.md). 128/128 hồi quy qua trong 371,46 giây; bốn ca bổ sung qua lại 9,76 giây và một ca rollback qua lại 4,46 giây, không cộng trùng. Năm luồng HTTPS, build/typecheck, npm test 360/768/1440, Ruff, Prettier và 42 checksum qua. Hai database m09/63 bảng, dump trước nâng ngoài Git, API mới đã bật.

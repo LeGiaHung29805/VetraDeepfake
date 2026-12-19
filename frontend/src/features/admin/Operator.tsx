@@ -300,6 +300,7 @@ export default function Operator() {
         <a className="link" href="#may-chu">
           Về trang kiểm tra
         </a>
+        <a href="#tri-thuc">Quản trị tri thức</a>
         {user && (
           <button
             className="secondary"

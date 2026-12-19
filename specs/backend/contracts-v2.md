@@ -1,5 +1,7 @@
 # Hợp đồng mở rộng đề xuất · 18/12/2026
 
+**003 · Hiện hành** · 12 thao tác Knowledge/feedback gốc đã bật, bổ sung workspace/build và PUT source/proposal. [OpenAPI kèm alias cookie](003-knowledge-release/contracts/knowledge-workflow.openapi.json) · [Quyền và vòng duyệt](003-knowledge-release/workflow.md). Giữ nguyên schema/request/response v4.4; 25/26 thao tác gốc đã mount, models/promote còn ngoài phạm vi.
+
 [Đối chiếu OpenAPI và phần bổ sung 009](009-backend-foundation/contracts/http.md) · [Mô hình dữ liệu](009-backend-foundation/data-model.md) · [Quyền và xóa](009-backend-foundation/lifecycle.md). Các tên assessment_id và request_id cùng chỉ một hồ sơ.
 
 Tài liệu thiết kế cho backend/004–008. Mốc 004 đã có [dịch vụ web cục bộ](../../backend/RUNBOOK.md) gồm 9 đường dẫn. 005 đã mở manifest cho chủ hồ sơ. 006 đã mở bốn thao tác đọc trong một tổ chức. 007 đã mở review dùng chat đã xác nhận theo [phạm vi tích hợp](007-human-review/integration.md). Các API đọc byte và 008 vẫn ở mức đề xuất. Bổ sung cho [26 thao tác nền](../frontend/001-frontend-experience/contracts/api.md), giữ nguyên đường dẫn v1 hiện có. Tiền tố U là /api/v1/deepfake, A là /api/v1/admin. Các đường dẫn trong bảng nối trực tiếp với tiền tố. Thời gian UTC theo RFC 3339. Mã hồ sơ và mã yêu cầu đầy đủ là định danh bất biến, độc lập với mã tình huống. Mã rút gọn trên màn hình chỉ để đọc.

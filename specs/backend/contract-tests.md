@@ -1,5 +1,7 @@
 # Ma trận nghiệm thu dịch vụ 004–008
 
+**003 T001–T006** · SC-01–05 đã kiểm bằng PostgreSQL và HTTPS với nguồn tổng hợp: scan/dedupe/lease, duyệt độc lập/version/test, publish cạnh tranh/quyền bị rút, pin/thu hồi/rollback và 100 đóng góp không tự xuất. [Bằng chứng](../../reports/knowledge-management-workflow.md), test_knowledge_workflow.py và test_release_integrity.py; chưa nghiệm thu nguồn thật/chỉ mục ngữ nghĩa/tải lớn.
+
 [Hợp đồng](contracts-v2.md) · [Kiểm thêm 12 ca lưu trữ và 9 ca hợp đồng](009-backend-foundation/quickstart.md) · ID01–05 đã kiểm qua FastAPI với PostgreSQL. Các ca còn lại mới kiểm một phần ở tầng lưu trữ. Xem [biên bản](../../reports/backend-009-004.md). Kiểm từng nhóm trước khi mở chức năng tương ứng. Không bắt các luồng mẫu độc lập chờ đủ 19 ca. Dùng người dùng A và B, người vận hành O, chuyên viên R và S, người duyệt tri thức K. Tạo hai hồ sơ khác chủ cùng digest và một phiên đã hết hạn. Mỗi hàng phải lưu trace_id đã lược, trạng thái thực và so sánh với mong đợi.
 
 | Mã | Chuẩn bị và thao tác | Kết quả cần kiểm |
@@ -43,4 +45,4 @@ Ghi theo mã mốc, task, SC và mã ca, phiên bản, môi trường, thiết b
 
 ### 003 US3 · Bộ thủ công
 
-[Báo cáo](../../reports/backend-003.md): A09/A12–14, DB06 và SC-06 qua nguồn tổng hợp, pin R1/R2, P1=0,62 không đổi, thu hồi thẻ/nguồn, quyền/tổ chức, ca dương/âm, lỗi hash/nguồn và hai publisher đua head. UI người dùng/vận hành qua HTTPS và kiểm mất nội dung sau thu hồi. Các ca scan/proposal/publish đầy đủ, index bên ngoài và dữ liệu thật còn NOT_RUN theo US1/US2.
+[Báo cáo lịch sử US3](../../reports/backend-003.md): A09/A12–14, DB06 và SC-06 qua nguồn tổng hợp, pin R1/R2, P1=0,62 không đổi, thu hồi thẻ/nguồn, quyền/tổ chức, ca dương/âm, lỗi hash/nguồn và hai publisher đua head. UI người dùng/vận hành qua HTTPS và kiểm mất nội dung sau thu hồi. Scan/proposal/publish trực tuyến đã được kiểm thêm trong [đợt US1/US2](../../reports/knowledge-management-workflow.md); index bên ngoài và dữ liệu thật còn NOT_RUN.

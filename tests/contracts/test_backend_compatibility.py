@@ -52,8 +52,8 @@ def test_ct01_ct02_ct08():
     Draft202012Validator.check_schema(proposed)
     paths = create_app(engine("app", True), test=True).openapi()["paths"]
     legacy_paths = set(paths).intersection(SPEC["paths"])
-    assert len(legacy_paths) == 12
-    assert sum(len(paths[p]) for p in legacy_paths) == 13
+    assert len(legacy_paths) == 23
+    assert sum(len(paths[p]) for p in legacy_paths) == 25
     for p in legacy_paths:
         assert paths[p].keys() == SPEC["paths"][p].keys()
         for method, op in paths[p].items():
@@ -109,6 +109,18 @@ def test_ct01_ct02_ct08():
         assert set(paths[path]) == {"get"}
         assert paths[path]["get"]["security"] == [{"bearerAuth": []}]
     extras -= manual
+    workflow = {
+        "/api/v1/admin/knowledge/workspace": {"get"},
+        "/api/v1/admin/knowledge/build": {"post"},
+        "/api/v1/admin/knowledge/sources/{source_id}": {"put"},
+        "/api/v1/admin/knowledge/proposals/{card_id}": {"put"},
+    }
+    assert set(workflow) <= extras
+    for path, methods in workflow.items():
+        assert set(paths[path]) == methods
+        for method in methods:
+            assert paths[path][method]["security"] == [{"bearerAuth": []}]
+    extras -= set(workflow)
     assert len(extras) == 14
     assert {
         p.rsplit("/", 1)[1]

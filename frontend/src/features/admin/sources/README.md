@@ -1,8 +1,5 @@
 # Quản lý nguồn
 
-Mốc [backend/003-knowledge-release](../../../../../specs/backend/003-knowledge-release/spec.md) · phạm vi cần triển khai.
+Đã nối máy chủ tại `#tri-thuc` bằng [KnowledgeDesk.tsx](../KnowledgeDesk.tsx) và [knowledgeApi.ts](../knowledgeApi.ts): đăng ký nguồn có quyền, scan/poll, trạng thái trùng/cách ly và ngừng nguồn. Các thao tác dùng STAFF cookie/CSRF, khóa chống lặp và quyền do server kiểm.
 
-- **Đầu vào:** Danh sách nguồn được phép và scan job.
-- **Xử lý:** Nhập nguồn, hiển thị quyền sử dụng, khởi chạy và theo dõi scan.
-- **Bàn giao:** Trạng thái scan và số bản trùng.
-- **Nghiệm thu:** Nguồn thiếu quyền được giải thích tại màn hình.
+[Thiết kế và giới hạn](../../../../../specs/backend/003-knowledge-release/workflow.md) · [Bằng chứng](../../../../../reports/knowledge-management-workflow.md) · [Kiểm HTTPS](../../../../tests/knowledge-workflow.mjs). Thư mục này mô tả trách nhiệm; dùng chung một workspace, không nhân bản store.

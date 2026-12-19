@@ -18,6 +18,11 @@ class ManualModel(BaseModel):
         return value.astimezone(UTC) if isinstance(value, datetime) else value
 
 
+class WorkflowDocument(ManualModel):
+    document_id: UUID
+    excerpt: str = Field(min_length=1, max_length=4000)
+
+
 class ManualSource(ManualModel):
     id: str = Field(pattern=r"^[A-Za-z0-9_-]{1,60}$")
     host: str = Field(min_length=1, max_length=120, pattern=r"^[A-Za-z0-9.-]+$")
@@ -25,6 +30,7 @@ class ManualSource(ManualModel):
     rights_scope: Literal["INTERNAL", "REDISTRIBUTE"]
     expires_at: AwareDatetime
     excerpt: str = Field(min_length=1, max_length=4000)
+    documents: list[WorkflowDocument] | None = Field(default=None, min_length=1, max_length=100)
 
 
 class ManualCard(ManualModel):
@@ -39,6 +45,7 @@ class ManualCard(ManualModel):
     aliases: list[str] = Field(max_length=11)
     positive_codes: list[str] = Field(max_length=11)
     negative_codes: list[str] = Field(max_length=11)
+    document_id: UUID | None = None
 
     def matches(self, codes):
         return set(self.required_codes) <= set(codes) and not set(self.excluded_codes) & set(codes)
@@ -69,7 +76,7 @@ class ManualQuestion(ManualModel):
 
 
 class ManualManifest(ManualModel):
-    format_version: Literal["manual-v1"]
+    format_version: Literal["manual-v1", "workflow-v1"]
     label: str = Field(min_length=1, max_length=80)
     environment: Literal["fixture"]
     locale: Literal["vi"]
@@ -97,6 +104,10 @@ class ManualManifest(ManualModel):
             raise ValueError("Duplicate question")
         if any(c.source_id not in sources for c in self.cards):
             raise ValueError("Unknown source")
+        if self.format_version == "workflow-v1":
+            docs = {s.id: {d.document_id for d in (s.documents or [])} for s in self.sources}
+            if any(c.document_id not in docs[c.source_id] for c in self.cards):
+                raise ValueError("Unknown approved document")
         if any(
             q.source_id not in sources
             or q.code not in CODES

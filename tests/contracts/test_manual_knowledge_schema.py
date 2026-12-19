@@ -26,7 +26,7 @@ def test_manual_schema_does_not_replace_frozen_contracts():
             ]["schema"]["$ref"]
             == "#/components/schemas/" + model
         )
-    assert "/api/v1/admin/knowledge/publish" not in schema["paths"]
+    assert "/api/v1/admin/knowledge/publish" in schema["paths"]
     root = Path(__file__).parents[2] / "specs/backend/003-knowledge-release/contracts"
     manifest = json.loads(
         (root / "manual-manifest.schema.json").read_text(encoding="utf-8")

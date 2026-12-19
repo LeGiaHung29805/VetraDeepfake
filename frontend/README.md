@@ -1,5 +1,7 @@
 # Frontend VetraDeepfake
 
+**003 · Quản trị tri thức** · `#tri-thuc` dùng KnowledgeDesk/knowledgeApi, STAFF cookie/CSRF, poll 15 giây, phân quyền editor/reviewer/publisher/operator và version conflict. [Luồng và giới hạn](../specs/backend/003-knowledge-release/workflow.md) · [Bằng chứng](../reports/knowledge-management-workflow.md).
+
 **Hướng dẫn backend/003 US3** · Kết quả hiển thị nguồn bộ/thẻ đã ghim. Vận hành → Bộ hướng dẫn đọc danh sách máy chủ trong tổ chức; cập nhật khi nguồn bị thu hồi. [Phạm vi và giới hạn](../specs/backend/003-knowledge-release/integration.md). Không có thao tác publish trực tuyến ở bước này.
 
 **Giám sát backend/008** · Vào [Vận hành](https://127.0.0.1:8443/#van-hanh), đăng nhập operator/TOTP rồi chọn **Sức khỏe dịch vụ**. Đã nối số liệu máy chủ, bộ lọc, missing/partial, tài nguyên và trace đã lược. [Phạm vi](../specs/backend/008-system-monitoring/integration.md) · [Kiểm thử](../reports/backend-008.md).

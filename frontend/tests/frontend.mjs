@@ -3,6 +3,10 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { createServer } from 'vite'
 // The HTTPS suite uses a disposable backend schema supplied by test_browser.py.
+if (process.argv[2] === '--workflow') {
+  await import('./knowledge-workflow.mjs')
+  process.exit(process.exitCode ?? 0)
+}
 if (process.argv[2] === '--knowledge') {
   await import('./knowledge.mjs')
   process.exit(process.exitCode ?? 0)

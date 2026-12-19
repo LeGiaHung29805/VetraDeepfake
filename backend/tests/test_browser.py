@@ -213,3 +213,23 @@ def test_manual_knowledge_website(env, tmp_path):
         thread.join(10)
     assert not thread.is_alive()
     assert not errors
+
+
+def test_knowledge_workflow_website(env, tmp_path):
+    accounts = {}
+    for role in ("editor", "reviewer", "publisher"):
+        _, login, secret = provision(env, role)
+        step = int(time.time() // 30)
+        totp = pyotp.TOTP(secret)
+        accounts[role] = {
+            "login": login,
+            "codes": {step + i: totp.at((step + i) * 30) for i in range(12)},
+        }
+    with serve_site(env, tmp_path) as (frontend, origin):
+        subprocess.run(
+            ["node", "tests/frontend.mjs", "--workflow", origin],
+            check=True,
+            input=json.dumps({"accounts": accounts}).encode(),
+            cwd=frontend,
+            timeout=240,
+        )

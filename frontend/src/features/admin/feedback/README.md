@@ -1,8 +1,5 @@
 # Rà phản hồi người dùng
 
-Mốc [backend/003-knowledge-release](../../../../../specs/backend/003-knowledge-release/spec.md) · phạm vi cần triển khai.
+Đã nối máy chủ tại `#tri-thuc` bằng [KnowledgeDesk.tsx](../KnowledgeDesk.tsx) và [knowledgeApi.ts](../knowledgeApi.ts): rà mã phản hồi theo version và chủ đề tổng hợp đã đồng ý; không tự tạo thẻ từ đóng góp. Các thao tác dùng STAFF cookie/CSRF, khóa chống lặp và quyền do server kiểm.
 
-- **Đầu vào:** Phản hồi được giao và quyết định reviewer.
-- **Xử lý:** Hiển thị ngữ cảnh phù hợp quyền, cho sửa lý do trước khi gửi duyệt.
-- **Bàn giao:** Trạng thái xử lý phản hồi.
-- **Nghiệm thu:** Lỗi quyền hoặc lỗi lưu giữ nguyên dữ liệu đang xem.
+[Thiết kế và giới hạn](../../../../../specs/backend/003-knowledge-release/workflow.md) · [Bằng chứng](../../../../../reports/knowledge-management-workflow.md) · [Kiểm HTTPS](../../../../tests/knowledge-workflow.mjs). Thư mục này mô tả trách nhiệm; dùng chung một workspace, không nhân bản store.

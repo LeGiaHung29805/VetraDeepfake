@@ -121,7 +121,7 @@ class FixturePolicy:
             or pin.policy_version != "policy-4.4"
             or (
                 pin.question_bank_version != "default-v1"
-                and not pin.question_bank_version.startswith("manual-v1:")
+                and not pin.question_bank_version.startswith(("manual-v1:", "workflow-v1:"))
             )
         ):
             raise Problem(409, "UNSUPPORTED_PIN")

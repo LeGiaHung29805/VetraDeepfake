@@ -1,5 +1,9 @@
 # Phân quyền, thời hạn lưu và quy trình xóa
 
+## Phần mở rộng tri thức m10
+
+Scan job hết hạn sau 7 ngày, build artifact sau 15 phút, audit/replay workflow sau 8 ngày; purge dọn bằng quyền riêng. Nội dung đã phát hành immutable, đọc luôn kiểm nguồn/hạn/thu hồi; rollback không xóa revocation. Dữ liệu topic chỉ tổng hợp đóng góp còn đồng ý, không tự trở thành thẻ. Nguồn thật cần chốt chính sách riêng trước bật connector. [Thiết kế và bảng quyền](../003-knowledge-release/workflow.md).
+
 [Quan hệ](data-model.md) · [Hợp đồng mở rộng](../contracts-v2.md) · [Ca kiểm](quickstart.md)
 
 ## Ai được xem gì

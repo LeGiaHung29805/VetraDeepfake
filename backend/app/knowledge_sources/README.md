@@ -1,6 +1,8 @@
 # Nguồn và tác vụ quét
 
-Mốc [backend/003-knowledge-release](../../../specs/backend/003-knowledge-release/spec.md) · phạm vi cần triển khai.
+catalog.py đăng ký connector có giới hạn; scanner.py claim lease/generation, fetch ngoài SQL và commit document/proposal/checkpoint nguyên tử. Không mở URL tùy ý. Hash/dedupe/fingerprint và cách ly nội dung cần lược được kiểm trong backend/tests/test_knowledge_workflow.py. Thêm PUT nguồn và GET workspace theo hợp đồng mở rộng.
+
+Mốc [backend/003-knowledge-release](../../../specs/backend/003-knowledge-release/spec.md) · đã triển khai US1/US2 trên nguồn tổng hợp. [Thiết kế m10](../../../specs/backend/003-knowledge-release/workflow.md) · [Bằng chứng](../../../reports/knowledge-management-workflow.md).
 
 - **Đầu vào:** Nguồn đăng ký, quyền thu thập và phiên bản.
 - **Xử lý:** Kiểm quyền, đưa scan vào hàng đợi, khử trùng và cung cấp tiến trình theo job_id.

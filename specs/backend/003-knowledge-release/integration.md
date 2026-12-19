@@ -1,5 +1,7 @@
 # Backend/003 · Bộ thủ công US3
 
+**Lịch sử triển khai US3 tại m09.** Hiện US1/US2 đã được bổ sung theo yêu cầu mới: xem [thiết kế m10](workflow.md) và [báo cáo mới](../../../reports/knowledge-management-workflow.md). Các giới hạn “còn hoãn”, quyền app chỉ SELECT và API chưa bật bên dưới chỉ mô tả thời điểm bàn giao US3; không dùng làm trạng thái hiện hành.
+
 Nhánh `feature/003-knowledge-release`, từ develop `742ca0d`, có snapshot phụ thuộc 007–008 chưa commit. [Bằng chứng](../../../reports/backend-003.md) · [Manifest schema](contracts/manual-manifest.schema.json) · [OpenAPI](contracts/manual-knowledge.openapi.json).
 
 ## Phạm vi

@@ -1,5 +1,7 @@
 # Backend/003 US3 · Bộ thủ công và frontend
 
+**Báo cáo lịch sử US3/m09.** Đợt tiếp theo đã mở T001–T006 và quyền publish có kiểm soát ở m10. Xem [báo cáo hiện hành](knowledge-management-workflow.md); các tuyên bố API còn hoãn/quyền chỉ đọc trong báo cáo này thuộc thời điểm US3.
+
 19/12/2026 · Nhánh feature/003-knowledge-release, từ develop 742ca0d. Worktree C:/Users/Acer/.codex/worktrees/003-knowledge-release/VetraDeepfake. [Phạm vi và thiết kế](../specs/backend/003-knowledge-release/integration.md) · [Manifest schema](../specs/backend/003-knowledge-release/contracts/manual-manifest.schema.json) · [OpenAPI](../specs/backend/003-knowledge-release/contracts/manual-knowledge.openapi.json).
 
 ## Kết quả

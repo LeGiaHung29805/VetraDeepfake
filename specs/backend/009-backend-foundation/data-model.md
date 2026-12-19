@@ -1,5 +1,9 @@
 # Mô hình PostgreSQL cho một lần kiểm tra
 
+## Bổ sung m10 · Quy trình tri thức
+
+Thêm knowledge_source_registry (namespace/connector), knowledge_scan_jobs (lease/generation/checkpoint), knowledge_workflow_cards (draft/provenance/privacy/test), knowledge_release_builds (artifact/hash/head version) và knowledge_workflow_events (audit/replay nhỏ). Tái dùng toàn bộ ku_*/proposal_tests/knowledge_base/question_bank/manual_release_heads; không tạo kho kiến thức song song. Tổng 68 bảng public gồm alembic_version. Composite FK org/source, unique org/document và chỉ mục queue/history/expiry bảo vệ luồng nhiều tổ chức. [Thiết kế đầy đủ](../003-knowledge-release/workflow.md) · [Migration](../../../backend/migrations/versions/m10_knowledge_workflow.py).
+
 [Phạm vi](spec.md) · [Hợp đồng ngữ cảnh](contracts/context.md) · [Quyền và xóa](lifecycle.md) · [Thứ tự migration](plan.md)
 
 **Khóa chính của nghiệp vụ là `request_id`.** Một lần tiếp nhận tạo một hồ sơ. Trong hợp đồng 004–008, `assessment_id` là tên khác của chính khóa này. Kết quả kỹ thuật, phiên, hướng dẫn, chốt và rà soát là các bản ghi con khác nhau. Không có bảng “trí nhớ người dùng” dùng chung cho mọi video.

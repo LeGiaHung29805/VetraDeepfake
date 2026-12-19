@@ -1,5 +1,7 @@
 # Ranh giới HTTP và đề xuất tương thích
 
+**003 US1/US2 · m10** · Đã mount đủ 12 thao tác tri thức/feedback theo schema gốc; bốn extension phục vụ biên tập và build riêng. [OpenAPI máy đọc](../../003-knowledge-release/contracts/knowledge-workflow.openapi.json) có đường gốc bearer và alias cookie/CSRF. [Luật quyền, version và publish](../../003-knowledge-release/workflow.md).
+
 [OpenAPI ENG03 v4.4](../../../../contracts/ENG03_OpenAPI_v4.4.json) là chuẩn gốc. [Bảng 004–008](../../contracts-v2.md) và phần mở rộng bên dưới là đề xuất. Đã bật xác thực và quyền 004, phân tích 001 cùng [xác minh 002](../../002-verification-policy/integration.md) trên môi trường mẫu. Tên tệp contracts-v2.md là vòng thiết kế, không đổi tiền tố URL. U = `/api/v1/deepfake`, A = `/api/v1/admin`.
 
 ## 1. Giữ đường cơ sở

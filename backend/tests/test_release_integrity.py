@@ -173,7 +173,7 @@ def test_manual_api_roles_scope_default_and_schema(env):
         ).allowed
         assert not one(
             c,
-            "SELECT has_table_privilege(current_user,'manual_release_manifests','INSERT') allowed",
+            "SELECT has_table_privilege(current_user,'manual_release_manifests','UPDATE') allowed",
         ).allowed
     x = Case(env)
     assert x.web.get("/web" + A + "/knowledge/manual/releases").status_code == 401
