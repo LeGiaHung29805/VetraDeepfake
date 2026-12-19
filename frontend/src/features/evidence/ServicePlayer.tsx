@@ -2,22 +2,28 @@ import type { EvidenceFocus } from '../verification/Vee'
 import { useEffect, useRef, useState, type RefObject } from 'react'
 import { Play, FolderOpen } from 'lucide-react'
 import { EvidenceChannels } from './CaseEvidence'
-import { interval, mediaPath, readManifest, type OwnerManifest } from './manifest'
+import { mediaPath, readManifest, type OwnerManifest } from './manifest'
 import type { User } from '../history/server'
 export function ServicePlayer({
   manifest,
   user,
   player,
   onInspect,
+  onReady,
   onLostAccess,
 }: {
   manifest: OwnerManifest
   user: User
   player: RefObject<HTMLVideoElement | null>
   onInspect?: (focus: EvidenceFocus) => void
+  onReady?: (ready: boolean) => void
   onLostAccess: () => void
 }) {
   const [ready, setReady] = useState(false)
+  useEffect(() => {
+    onReady?.(ready)
+    return () => onReady?.(false)
+  }, [ready, onReady])
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const url = useRef('')
@@ -139,24 +145,7 @@ export function ServicePlayer({
             ? 'Không có âm thanh'
             : 'Phụ đề và giọng đọc tổng hợp'}
         </small>
-        <div className="row">
-          <h2>Đoạn cần chú ý</h2>
-          {span && (
-            <button
-              className="link"
-              disabled={!ready}
-              onClick={() => {
-                if (player.current) {
-                  player.current.pause()
-                  player.current.currentTime = span.start_ms / 1000
-                }
-              }}
-            >
-              <Play />
-              {interval(span)}
-            </button>
-          )}
-        </div>
+        <h2>{span ? 'Đoạn cần chú ý' : 'Bằng chứng trong video'}</h2>
         <EvidenceChannels
           onInspect={onInspect}
           sample={manifest.sample}
@@ -166,7 +155,7 @@ export function ServicePlayer({
           quote={span?.label}
           description={
             span
-              ? 'Nguồn ' + span.source + ' · Đoạn minh họa. Nội dung này không xác định người nói.'
+              ? 'Lời nhắn trích từ video minh họa.'
               : 'Không có đoạn khớp để tua. Bạn vẫn có thể bổ sung ngữ cảnh.'
           }
         />

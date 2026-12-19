@@ -1,5 +1,18 @@
 # Vệt · 18 tình huống HAX · 17/12/2026
 
+## Kiểm trực tiếp các bước 2–4 với Vee
+
+Đối chiếu Prototype ENG03, đặc tả frontend và [18 hướng dẫn HAX của Microsoft](https://www.microsoft.com/en-us/haxtoolkit/ai-guidelines/). Bảng bên dưới ghi phạm vi toàn giao diện User. Lần rà này tập trung vào các hành vi sau trên bản HTTPS dùng video mẫu.
+
+| Màn hình | Thay đổi và hành vi kiểm lại | HAX |
+|---|---|---|
+| Bổ sung | Một câu hỏi đang xét, nút trả lời nhanh, ô gõ và mốc mở lời nhắn. Lý do hỏi mở theo yêu cầu. Enter gửi, Shift+Enter xuống dòng và Enter khi đang chọn chữ bằng bộ gõ được giữ cho bộ gõ. Dữ kiện trước đó mở rộng khi cần. | G3, G4, G7, G8, G10, G11, G12 |
+| Xác nhận | Một danh sách dữ kiện, thao tác rút ngay cạnh mục. Bổ sung mở hộp nhập riêng, giữ bản nháp sau khi từ chối đề xuất. Với ca OTP trực tiếp, cảnh báo xuất hiện ngay. | G3, G5, G8, G9, G10, G16 |
+| Kết quả | Đưa hành động và lý do lên đầu. Nguồn hướng dẫn, dữ kiện đã xác nhận và tùy chọn hồ sơ mở khi cần. Có đường quay về lịch sử hoặc sửa ngữ cảnh. | G2, G4, G9, G11, G14, G15, G16, G18 |
+| Xuyên suốt | Kiểm khung video và hành động chính ở 320 × 640, 360 × 667, 768 × 850, 1280 × 720 và 1440 × 900 bằng Chromium. Kiểm luồng bàn phím, hoạt họa khi bật và chế độ giảm chuyển động. Kiểm sáu video mẫu và điều hướng User. | G1, G4, G7, G12, G13, G17 |
+
+[Kịch bản kiểm HTTPS](../frontend/tests/server.mjs). Phạm vi là dữ liệu mẫu trên Chromium. Mức hiểu, độ tin cậy thực tế, công bằng thống kê và trải nghiệm với trình đọc màn hình vẫn cần đánh giá riêng.
+
 ## Rà soát giao diện User trên HTTPS
 
 Đối chiếu [Microsoft HAX Design Library](https://www.microsoft.com/en-us/haxtoolkit/library/). Các màn hình nhân sự nằm ở `/staff/`. Giao diện User chỉ có lối vào kiểm chứng, lịch sử, tài khoản và trợ giúp. Quyền truy cập hồ sơ và thao tác nhân sự do backend kiểm tra.

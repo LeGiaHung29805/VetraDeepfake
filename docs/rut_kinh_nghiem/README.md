@@ -1,5 +1,7 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+**Vee · Thao tác chính trong khung nhìn** · Sau khi mở tùy chọn bằng chứng, `flex: 1` ở vỏ User đẩy nút **Xem kết quả** khỏi màn hình 1280 × 720. Giữ kích thước khung theo viewport và cho phần nội dung phụ cuộn trong vùng riêng. Dùng Playwright đo tọa độ câu hỏi, video và nút ở từng kích thước, vì kiểm từ khóa có thể vẫn qua khi thành phần nằm dưới màn hình. Ca OTP có thể vào thẳng bước xác nhận. Kịch bản mở hồ sơ cần chờ cả bước hỏi và bước xác nhận.
+
 **Tách User và STAFF** · Điều hướng nội bộ đặt ở cổng nhân sự, quyền STAFF/TOTP giữ ở backend. Dùng liên kết cũ để chuyển tới cổng mới. Bài kiểm thử xác nhận khách và User không có link nội bộ, Escape khôi phục focus, hồ sơ mới nhận đúng MANUAL_ONLY khi tắt hỏi. Chạy build xong rồi mới kiểm Chromium trên bản dist.
 
 **19/12/2026 · Vite/API riêng và chứng chỉ có sẵn** · Browser Windows/Python và APIRequestContext Playwright/Node có thể dùng trust store khác nhau. Không bỏ kiểm tra TLS để sửa test: dùng fetch trong browser và chứng chỉ tin cậy riêng cho proxy/request Node, vẫn kiểm hostname. Một phiên test lỗi đã thu hồi; tiếp theo dùng finally cleanup và không in ngoại lệ chứa cookie/password. Giữ Origin để CSRF hoạt động; inject dấu hiệu HostedApp chỉ trong mode local-backend. Đồng bộ thứ tự `.env` với Vite, tách cache theo cổng khi chạy song song; DB test tuần tự trên schema tạm. [Bằng chứng](../../reports/dev-vite-https.md).

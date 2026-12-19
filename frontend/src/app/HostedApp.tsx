@@ -33,7 +33,7 @@ export default function HostedApp() {
     const change = () => {
       setRoute(getRoute())
       setMenu(false)
-      window.scrollTo(0, 0)
+      if (getRoute() !== 'video-rieng') window.scrollTo(0, 0)
     }
     window.addEventListener('hashchange', change)
     return () => window.removeEventListener('hashchange', change)
@@ -56,6 +56,7 @@ export default function HostedApp() {
       target.id = 'user-content'
       target.tabIndex = -1
       target.focus({ preventScroll: true })
+      if (route === 'video-rieng') document.getElementById('video-rieng')?.scrollIntoView()
     }
   }, [route, checking])
   function open(s: Scenario) {

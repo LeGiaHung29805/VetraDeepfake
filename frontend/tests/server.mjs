@@ -48,7 +48,10 @@ try {
     await page.locator('#case-' + id).click()
     const rid = (await (await accepted).json()).request_id
     await page.locator('.service-case h1').waitFor()
-    await page.locator('.service-chat .bubble.check,.service-chat .bubble.ask').first().waitFor()
+    await page
+      .locator('.service-chat .bubble.check, .service-chat .bubble.ask, .service-confirmation')
+      .first()
+      .waitFor()
     assert.ok(page.url().endsWith('/' + rid))
     return rid
   }
@@ -56,6 +59,13 @@ try {
     await button('Tùy chọn hồ sơ')
     await options.waitFor()
   }
+  const viewports = [
+    [320, 640],
+    [360, 667],
+    [768, 850],
+    [1280, 720],
+    [1440, 900],
+  ]
   const fits = async () =>
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
   await page.goto(origin)
@@ -78,12 +88,52 @@ try {
     )
     await fits()
   }
+  await link('Xem video riêng')
+  await page.waitForFunction(
+    () => document.querySelector('#video-rieng').getBoundingClientRect().top < innerHeight,
+  )
   await create('alice')
   assert.equal(await page.locator(staffLinks).count(), 0)
   const rid = await open('01')
   await page.getByRole('heading', { name: 'Người gửi có thúc giục bạn làm ngay không?' }).waitFor()
   await page.locator('video:not([hidden])').waitFor()
   await page.locator('.vee[data-state="ASK_CONTEXT"]').waitFor()
+  const portrait = page.locator('.vee-art')
+  assert.equal(await portrait.evaluate((el) => getComputedStyle(el).animationName), 'none')
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  const askingMotion = await portrait.evaluate((el) => getComputedStyle(el).animationName)
+  assert.notEqual(askingMotion, 'none')
+  await button('Tạm dừng hoạt họa Vee')
+  assert.equal(await portrait.evaluate((el) => getComputedStyle(el).animationPlayState), 'paused')
+  await button('Phát hoạt họa Vee')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  for (const [width, height] of viewports) {
+    await page.setViewportSize({ width, height })
+    await fits()
+    const question = await page.locator('.bubble.ask h2').boundingBox()
+    const feed = await page.locator('.service-chat .conversation').boundingBox()
+    const choice = await page.getByRole('button', { name: 'Có', exact: true }).boundingBox()
+    await snap('01-vee-question-' + width)
+    assert(
+      question &&
+        feed &&
+        choice &&
+        question.y >= feed.y - 1 &&
+        question.y + question.height <= feed.y + feed.height + 1 &&
+        choice.y + choice.height <= height,
+      JSON.stringify({
+        width,
+        height,
+        question,
+        feed,
+        choice,
+        scroll: await page.evaluate(() => scrollY),
+      }),
+    )
+  }
+  await button('Vì sao Vee hỏi?')
+  await page.getByRole('dialog', { name: 'Vì sao Vee hỏi?' }).waitFor()
+  await page.keyboard.press('Escape')
   await snap('01-vee-question')
   const writesBeforeFile = writes.length
   await page.getByText('Chọn video trên thiết bị', { exact: true }).click()
@@ -114,8 +164,25 @@ try {
   assert.equal(await page.locator('.rating').count(), 0)
   await button('Dừng hỏi')
   await page.getByRole('heading', { name: 'Kiểm tra lại ngữ cảnh' }).waitFor()
+  assert.equal(await page.getByLabel('Trả lời Vee').isVisible(), false)
+  assert.equal(await page.getByLabel('Cho phép góp mã chủ đề khi chốt lần này').isVisible(), false)
+  for (const [width, height] of viewports) {
+    await page.setViewportSize({ width, height })
+    await fits()
+    const finish = await page
+      .getByRole('button', { name: 'Xem kết quả', exact: true })
+      .boundingBox()
+    await snap('02-vee-confirm-' + width)
+    assert(
+      finish && finish.y + finish.height <= height,
+      JSON.stringify({ width, height, finish, scroll: await page.evaluate(() => scrollY) }),
+    )
+  }
   await snap('02-vee-confirm')
+  await openOptions()
+  await options.getByText('Tùy chọn kết quả', { exact: true }).click()
   await page.getByLabel('Kèm giải thích khi xem kết quả').uncheck()
+  await button('Đóng')
   const finishing = page.waitForResponse((r) => r.url().endsWith('/verify/finalize'))
   await button('Xem kết quả')
   const completed = await finishing
@@ -126,9 +193,30 @@ try {
   await page.getByRole('heading', { name: 'Tạm dừng', exact: true }).waitFor()
   await page.reload()
   await page.getByRole('heading', { name: 'Tạm dừng', exact: true }).waitFor()
-  for (const width of [360, 768, 1440]) {
-    await page.setViewportSize({ width, height: 900 })
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  const resultMotion = await portrait.evaluate((el) => getComputedStyle(el).animationName)
+  assert.notEqual(resultMotion, 'none')
+  assert.notEqual(resultMotion, askingMotion)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  for (const [width, height] of viewports) {
+    await page.setViewportSize({ width, height })
     await fits()
+    const back = await page.getByRole('link', { name: 'Về lịch sử', exact: true }).boundingBox()
+    const advice = await page.locator('.service-advice').boundingBox()
+    const details = await result().boundingBox()
+    const video = await page.locator('video:not([hidden])').boundingBox()
+    assert(
+      back &&
+        advice &&
+        details &&
+        video &&
+        back.y + back.height <= height &&
+        advice.y >= details.y &&
+        advice.y + advice.height <= details.y + details.height &&
+        video.y >= 0 &&
+        video.y + video.height <= height,
+      JSON.stringify({ width, height, back, advice, details, video }),
+    )
     await snap('03-result-' + width)
     await openOptions()
     if (!(await options.getByText('Điểm kỹ thuật mẫu 0,79').isVisible()))
@@ -199,7 +287,15 @@ try {
   await text('Không chia sẻ mã OTP.')
   assert.equal(await page.getByRole('button', { name: 'Có', exact: true }).count(), 0)
   assert.equal(await page.locator('.rating').count(), 0)
-  await page.getByLabel('Trả lời Vee').fill('AUTH=NO')
+  await button('Bổ sung thông tin')
+  const response = page.getByLabel('Trả lời Vee')
+  await response.fill('AUTH=NO')
+  await response.press('Enter')
+  await text('Mình hiểu như thế này')
+  assert.match(await page.locator('[aria-current="step"]').innerText(), /Xác nhận/)
+  await button('Sửa câu trả lời')
+  await button('Bổ sung thông tin')
+  assert.equal(await response.inputValue(), 'AUTH=NO')
   await button('Gửi câu trả lời')
   await text('Mình hiểu như thế này')
   await button('Xác nhận dữ kiện')

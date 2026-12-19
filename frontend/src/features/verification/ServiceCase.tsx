@@ -152,11 +152,15 @@ function ServiceReview({
   const question = skipQuestions ? undefined : ctx?.current_question
   const pending = ctx?.pending_proposal
   const done = !!ctx?.finalized
-  const step = done ? 3 : !ctx ? 0 : pending || (question && !ctx.stopped) ? 1 : 2
+  const step = done ? 3 : !ctx ? 0 : question && !ctx.stopped ? 1 : 2
   const player = useRef<HTMLVideoElement>(null)
   const options = useRef<HTMLDialogElement>(null)
   const initial = useRef(false)
   const feed = useRef<HTMLDivElement>(null)
+  const phaseHeading = useRef<HTMLHeadingElement>(null)
+  const whyQuestion = useRef<HTMLDialogElement>(null)
+  const addContext = useRef<HTMLDialogElement>(null)
+  const [videoReady, setVideoReady] = useState(false)
   const [draft, setDraft] = useState('')
   const [paused, pause] = useState(false)
   const [extra, explain] = useState(true)
@@ -211,14 +215,37 @@ function ServiceReview({
     }
   }, [sid])
   useEffect(() => {
-    if (pending) setDraft('')
-    feed.current?.scrollTo({ top: feed.current.scrollHeight })
-  }, [ctx?.version])
+    feed.current?.scrollTo({ top: 0 })
+    if (step > 0) phaseHeading.current?.focus({ preventScroll: true })
+  }, [step, question?.question_id, pending?.proposal_id])
   useEffect(() => setShare(false), [item.grants.version, ctx?.version])
   function propose(e: FormEvent) {
     e.preventDefault()
-    if (draft.trim()) send('propose', { text: draft.trim() })
+    if (!draft.trim() || disabled) return
+    addContext.current?.close()
+    send('propose', { text: draft.trim() })
   }
+  const reply = (
+    <form className="vee-reply-form" onSubmit={propose}>
+      <textarea
+        aria-label="Trả lời Vee"
+        aria-describedby="vee-reply-hint"
+        value={draft}
+        maxLength={350}
+        onChange={(event) => setDraft(event.target.value)}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+            event.preventDefault()
+            event.currentTarget.form?.requestSubmit()
+          }
+        }}
+        placeholder="Nhập câu trả lời ngắn…"
+      />
+      <button aria-label="Gửi câu trả lời" disabled={!draft.trim()}>
+        <Send />
+      </button>
+    </form>
+  )
   function finalize() {
     send(
       'finalize',
@@ -264,10 +291,7 @@ function ServiceReview({
           <ShieldAlert />
           <div>
             <strong>Không chia sẻ mã OTP.</strong>
-            <p>
-              Đoạn video có yêu cầu cung cấp mã xác thực. Bạn có thể dừng trao đổi và kiểm tra qua
-              kênh chính thức.
-            </p>
+            <p>Hãy liên lạc qua kênh chính thức để kiểm tra yêu cầu.</p>
           </div>
         </div>
       )}
@@ -280,6 +304,7 @@ function ServiceReview({
               user={workspace.user!}
               player={player}
               onInspect={setFocus}
+              onReady={setVideoReady}
               onLostAccess={workspace.refresh}
             />
           ) : (
@@ -306,13 +331,14 @@ function ServiceReview({
           {segment && (
             <button
               className="quote-link"
-              aria-label="Đối chiếu lời nhắn"
+              aria-label={'Xem lời nhắn tại ' + clock(segment.start_ms)}
+              disabled={!videoReady}
               onClick={() => {
                 const el = player.current
                 if (el?.src) {
                   el.pause()
                   el.currentTime = segment.start_ms / 1000
-                  el.focus()
+                  el.focus({ preventScroll: true })
                 }
               }}
             >
@@ -356,8 +382,10 @@ function ServiceReview({
               <div className="rating" tabIndex={-1} aria-live="polite">
                 <ShieldCheck />
                 <div>
-                  <small>Việc nên làm tiếp theo</small>
-                  <h2>{actions[decision.action]}</h2>
+                  <small>Khuyến cáo</small>
+                  <h2 ref={phaseHeading} tabIndex={-1}>
+                    {actions[decision.action]}
+                  </h2>
                 </div>
               </div>
               <div
@@ -366,6 +394,17 @@ function ServiceReview({
                 aria-label="Giải thích và khuyến cáo"
                 tabIndex={0}
               >
+                <p className="service-advice">
+                  {advice[decision.action] ?? 'Hãy xác minh yêu cầu trước khi làm theo.'}
+                </p>
+                <details open>
+                  <summary>Vì sao?</summary>
+                  <p>{names(decision.reasons) || 'Chưa có căn cứ phù hợp để kết luận thêm.'}</p>
+                  <small>
+                    Hướng dẫn dựa trên căn cứ và dữ kiện đã xác nhận. Không xác minh danh tính hay ý
+                    định người gửi.
+                  </small>
+                </details>
                 {data.report.knowledge_update_available && (
                   <p data-vee-notice="KN_UPDATED">
                     {veeStates.KN_UPDATED.title}. Hồ sơ này dùng bản tri thức đã ghi khi tiếp nhận.
@@ -376,7 +415,6 @@ function ServiceReview({
                   technicalState === 'PARTIAL_AUDIO') && (
                   <small>{veeStates[technicalState].title}.</small>
                 )}
-                <p>{data.report.explanation?.text_vi ?? advice[decision.action]}</p>
                 {data.report.knowledge && (
                   <details className="knowledge-source" data-testid="knowledge-source">
                     <summary>
@@ -396,17 +434,9 @@ function ServiceReview({
                     ) : (
                       <p>Chưa có thẻ bổ sung khớp với bản hướng dẫn này.</p>
                     )}
-                    <small>Đổi bộ hướng dẫn không thay đổi điểm kỹ thuật của video.</small>
+                    {data.report.explanation?.text_vi && <p>{data.report.explanation.text_vi}</p>}
                   </details>
                 )}
-                <details open>
-                  <summary>Vì sao?</summary>
-                  <p>{names(decision.reasons) || 'Chưa có căn cứ phù hợp để kết luận thêm.'}</p>
-                  <small>
-                    Hướng dẫn dựa trên căn cứ và dữ kiện đã xác nhận. Không xác minh danh tính hay ý
-                    định người gửi.
-                  </small>
-                </details>
                 <details>
                   <summary>Những điều bạn đã xác nhận</summary>
                   {ctx.facts.length ? (
@@ -422,13 +452,13 @@ function ServiceReview({
               </div>
               <div className="result-actions">
                 <button
-                  className="primary"
+                  className="secondary"
                   disabled={disabled}
                   onClick={() => send('reopen', { revision: ctx.revision })}
                 >
                   Sửa ngữ cảnh
                 </button>
-                <a className="secondary" href="#lich-su">
+                <a className="primary" href="#lich-su">
                   Về lịch sử
                 </a>
                 <button className="link" onClick={() => options.current?.showModal()}>
@@ -438,70 +468,85 @@ function ServiceReview({
             </div>
           ) : (
             <>
-              <div className="conversation" ref={feed} aria-live="polite">
-                <p className="bubble">
-                  {segment
-                    ? 'Cùng xem lại lời nhắn trong video và bổ sung những điều bạn biết.'
-                    : 'Mẫu này thiếu tín hiệu để trích dẫn. Mình chỉ hỏi thêm những điều bạn biết.'}
-                </p>
-                {ctx.facts.map((f) => (
-                  <div className="bubble reply" key={f.fact_id}>
-                    {codes[f.code] ?? f.code} · {values[f.value]}
-                  </div>
-                ))}
+              <div
+                className="conversation"
+                ref={feed}
+                aria-label={step === 2 ? 'Dữ kiện đã ghi nhận' : 'Hội thoại'}
+              >
                 {pending ? (
                   <div className="bubble check">
-                    <h2>Mình hiểu như thế này</h2>
-                    {pending.items.map((f, i) => (
-                      <p key={f.code + i}>
-                        {codes[f.code] ?? f.code} · {values[f.value]}
+                    <h2 ref={phaseHeading} tabIndex={-1}>
+                      Mình hiểu như thế này
+                    </h2>
+                    {pending.items.map((fact) => (
+                      <p key={fact.code}>
+                        {codes[fact.code] ?? fact.code} · {values[fact.value]}
                       </p>
                     ))}
                     <small>Chỉ dùng khi bạn xác nhận.</small>
                   </div>
                 ) : question && !ctx.stopped ? (
                   <div className="bubble ask">
-                    <h2>{data.s.question}</h2>
-                    <small>Câu {question.ordinal}/3</small>
+                    <small>Câu {question.ordinal}</small>
+                    <h2 ref={phaseHeading} tabIndex={-1}>
+                      {data.s.question ?? 'Câu hỏi đã thay đổi. Hãy tải lại phiên.'}
+                    </h2>
                   </div>
                 ) : (
-                  <div className="bubble check">
-                    <h2>Kiểm tra lại ngữ cảnh</h2>
-                    <p>
-                      {skipQuestions
-                        ? 'Đã bỏ qua phần hỏi vì có yêu cầu cung cấp mã xác thực.'
-                        : ctx.stopped
-                          ? 'Đã dừng hỏi.'
-                          : 'Mình đã ghi nhận các câu trả lời của bạn.'}{' '}
-                      Bạn có thể bổ sung hoặc rút dữ kiện trước khi xem kết quả.
-                    </p>
-                    {ctx.facts.map((f) => (
-                      <p key={f.fact_id}>
-                        {codes[f.code] ?? f.code} · {values[f.value]}{' '}
-                        <button
-                          className="link"
-                          disabled={disabled}
-                          onClick={() => send('retract', { fact_id: f.fact_id })}
-                        >
-                          Rút {codes[f.code] ?? f.code}
-                        </button>
+                  <div className="service-confirmation">
+                    <h2 ref={phaseHeading} tabIndex={-1}>
+                      Kiểm tra lại ngữ cảnh
+                    </h2>
+                    {ctx.facts.length ? (
+                      <ul>
+                        {ctx.facts.map((fact) => (
+                          <li key={fact.fact_id}>
+                            <span>
+                              {codes[fact.code] ?? fact.code} <strong>{values[fact.value]}</strong>
+                            </span>
+                            <button
+                              className="link"
+                              aria-label={'Rút ' + (codes[fact.code] ?? fact.code)}
+                              disabled={disabled}
+                              onClick={() => send('retract', { fact_id: fact.fact_id })}
+                            >
+                              Rút
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p>Chưa có thông tin bạn xác nhận. Vee sẽ dùng căn cứ sẵn có trong video.</p>
+                    )}
+                  </div>
+                )}
+                {step === 1 && ctx.facts.length > 0 && (
+                  <details className="service-previous">
+                    <summary>Đã trả lời · {ctx.facts.length}</summary>
+                    {ctx.facts.map((fact) => (
+                      <p key={fact.fact_id}>
+                        {codes[fact.code] ?? fact.code} · {values[fact.value]}
                       </p>
                     ))}
-                  </div>
+                  </details>
                 )}
               </div>
               <div className="compose">
                 <div className="service-compose-top">
-                  {question && (
-                    <details>
-                      <summary>Vì sao Vee hỏi?</summary>
-                      <p>
-                        {reasons[question.reason_code] ??
-                          'Câu hỏi giúp đối chiếu ngữ cảnh video qua thông tin bạn xác nhận.'}
-                      </p>
-                    </details>
+                  {question && !pending && (
+                    <button
+                      className="link"
+                      aria-haspopup="dialog"
+                      onClick={() => whyQuestion.current?.showModal()}
+                    >
+                      Vì sao Vee hỏi?
+                    </button>
                   )}
-                  <button className="link" onClick={() => options.current?.showModal()}>
+                  <button
+                    className="link"
+                    aria-haspopup="dialog"
+                    onClick={() => options.current?.showModal()}
+                  >
                     Tùy chọn hồ sơ
                   </button>
                 </div>
@@ -510,7 +555,10 @@ function ServiceReview({
                     <div className="actions">
                       <button
                         className="primary"
-                        onClick={() => send('confirm', { proposal_id: pending.proposal_id })}
+                        onClick={() => {
+                          setDraft('')
+                          send('confirm', { proposal_id: pending.proposal_id })
+                        }}
                       >
                         Xác nhận dữ kiện
                       </button>
@@ -521,72 +569,59 @@ function ServiceReview({
                         Sửa câu trả lời
                       </button>
                     </div>
-                  ) : question && !ctx.stopped ? (
-                    <div className="actions">
-                      {Object.entries(values).map(([value, label]) => (
-                        <button
-                          key={value}
-                          className="secondary"
-                          onClick={() =>
-                            send('quick', { question_id: question.question_id, value })
-                          }
-                        >
-                          {label}
-                        </button>
-                      ))}
-                    </div>
-                  ) : null}
-                  {!pending && (
-                    <form onSubmit={propose}>
-                      <textarea
-                        aria-label="Trả lời Vee"
-                        value={draft}
-                        maxLength={1000}
-                        onChange={(e) => setDraft(e.target.value)}
-                        placeholder="Nhập câu trả lời ngắn…"
-                      />
-                      <button aria-label="Gửi câu trả lời" disabled={!draft.trim()}>
-                        <Send />
-                      </button>
-                    </form>
-                  )}
-                  <small>Trả lời ngắn, không nhập mật khẩu hay mã OTP.</small>
-                  {question && !ctx.stopped && !pending ? (
-                    <div className="row">
-                      <button className="link" onClick={() => send('stop')}>
-                        Dừng hỏi
-                      </button>
-                      <button className="link" onClick={() => send('skip')}>
-                        Bỏ qua câu này
-                      </button>
-                    </div>
-                  ) : null}
-                  {!question && !pending && (
+                  ) : step === 1 && question ? (
                     <>
-                      <label className="setting">
-                        <input
-                          type="checkbox"
-                          checked={extra}
-                          onChange={(e) => explain(e.target.checked)}
-                        />
-                        Kèm giải thích khi xem kết quả
-                      </label>
-                      <label className="setting">
-                        <input
-                          type="checkbox"
-                          checked={share && !!eligible}
-                          disabled={!eligible}
-                          onChange={(e) => setShare(e.target.checked)}
-                        />
-                        Cho phép góp mã chủ đề khi chốt lần này
-                      </label>
-                      <small>
-                        Chỉ góp mã chủ đề đủ điều kiện. Không chia sẻ video hoặc hội thoại.
-                      </small>
-                      <button className="primary finish" onClick={finalize}>
+                      <div className="actions">
+                        {Object.entries(values).map(([value, label]) => (
+                          <button
+                            key={value}
+                            className="secondary"
+                            disabled={!data.s.question}
+                            onClick={() => {
+                              setDraft('')
+                              send('quick', { question_id: question.question_id, value })
+                            }}
+                          >
+                            {label}
+                          </button>
+                        ))}
+                      </div>
+                      {reply}
+                      <small id="vee-reply-hint">Đừng nhập mật khẩu hoặc mã OTP.</small>
+                      <div className="row">
+                        <button
+                          className="link"
+                          onClick={() => {
+                            setDraft('')
+                            send('stop')
+                          }}
+                        >
+                          Dừng hỏi
+                        </button>
+                        <button
+                          className="link"
+                          onClick={() => {
+                            setDraft('')
+                            send('skip')
+                          }}
+                        >
+                          Bỏ qua câu này
+                        </button>
+                      </div>
+                    </>
+                  ) : (
+                    <div className="actions confirm-actions">
+                      <button
+                        className="secondary"
+                        aria-haspopup="dialog"
+                        onClick={() => addContext.current?.showModal()}
+                      >
+                        Bổ sung thông tin
+                      </button>
+                      <button className="primary" onClick={finalize}>
                         Xem kết quả
                       </button>
-                    </>
+                    </div>
                   )}
                 </fieldset>
               </div>
@@ -594,6 +629,27 @@ function ServiceReview({
           )}
         </section>
       </div>
+      <dialog className="case-options" ref={whyQuestion} aria-labelledby="vee-why-title">
+        <h2 id="vee-why-title">Vì sao Vee hỏi?</h2>
+        <p>
+          {question &&
+            (reasons[question.reason_code] ??
+              'Câu hỏi giúp đối chiếu ngữ cảnh video qua thông tin bạn xác nhận.')}
+        </p>
+        <button className="primary" onClick={() => whyQuestion.current?.close()}>
+          Tiếp tục trả lời
+        </button>
+      </dialog>
+      {step === 2 && !pending && (
+        <dialog className="case-options" ref={addContext} aria-labelledby="vee-add-title">
+          <h2 id="vee-add-title">Bổ sung thông tin</h2>
+          <p id="vee-reply-hint">Gõ điều bạn biết về lời nhắn. Đừng nhập mật khẩu hoặc mã OTP.</p>
+          <fieldset disabled={disabled}>{reply}</fieldset>
+          <button className="secondary" onClick={() => addContext.current?.close()}>
+            Đóng
+          </button>
+        </dialog>
+      )}
       <dialog className="case-options" ref={options} aria-label="Tùy chọn hồ sơ">
         <div className="row">
           <h2>
@@ -604,6 +660,28 @@ function ServiceReview({
             Đóng
           </button>
         </div>
+        {ctx && !done && (
+          <details className="result-preferences">
+            <summary>Tùy chọn kết quả</summary>
+            <label className="setting">
+              <input type="checkbox" checked={extra} onChange={(e) => explain(e.target.checked)} />
+              Kèm giải thích khi xem kết quả
+            </label>
+            {eligible && (
+              <>
+                <label className="setting">
+                  <input
+                    type="checkbox"
+                    checked={share}
+                    onChange={(e) => setShare(e.target.checked)}
+                  />
+                  Cho phép góp mã chủ đề khi chốt lần này
+                </label>
+                <p>Chỉ góp mã chủ đề. Video và hội thoại không được gửi kèm.</p>
+              </>
+            )}
+          </details>
+        )}
         <CaseOptions workspace={workspace} item={item} view={view} />
       </dialog>
       <ConfirmErase open={remove} close={() => setRemove(false)} workspace={workspace} />
@@ -720,7 +798,10 @@ function CaseOptions({
         <details>
           <summary>Xem trước bản rút gọn</summary>
           <p>Chỉ gồm mã hồ sơ và kết quả có cấu trúc. Không có video, tên tệp hay lời bạn nhập.</p>
-          <pre>{JSON.stringify(report, null, 2)}</pre>
+          <p>
+            {actions[report.action ?? ''] ?? 'Chưa có hướng dẫn'} · Bản {report.revision}
+          </p>
+          {report.reason_codes.length > 0 && <p>{names(report.reason_codes)}</p>}
           <button className="secondary" onClick={download}>
             Tải bản rút gọn
           </button>
