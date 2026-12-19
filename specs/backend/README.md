@@ -1,5 +1,7 @@
 # Backend · Kế hoạch cho đề tài VetraDeepfake
 
+**Backend/003 T007–T008** · [US3 bộ thủ công](003-knowledge-release/integration.md), m09, bộ đọc theo pin, CLI có TOTP và frontend người dùng/vận hành. [Bằng chứng](../../reports/backend-003.md). T001–T006 còn hoãn theo spec.
+
 **19/12/2026 · 008 T001–T008** · [Tích hợp](008-system-monitoring/integration.md), [báo cáo](../../reports/backend-008.md): m08, operator dashboard và trace qua HTTPS; chỉ nguồn tổng hợp và một worker CPU. 001 T009, 010 IN07 và operations/001 còn điều kiện riêng.
 
 18/12/2026 · [Danh mục dự án](../README.md) · [Chạy thử](../../backend/RUNBOOK.md) · [Nghiệm thu](../../reports/acceptance.md) · [Bằng chứng nền](../../reports/backend-009-004.md)

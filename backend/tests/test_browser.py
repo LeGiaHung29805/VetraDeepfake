@@ -159,3 +159,57 @@ def test_monitoring_website(env, tmp_path):
             cwd=frontend,
             timeout=170,
         )
+
+
+def test_manual_knowledge_website(env, tmp_path):
+    from threading import Event
+
+    from sqlalchemy.exc import SQLAlchemyError
+
+    from backend.app.knowledge_releases import service
+    from backend.app.storage.transactions import Problem
+
+    from .test_release_integrity import install
+
+    release, _, people = install(env)
+    x = Case(env, "14-voice.mp4")
+    x.quick(0)
+    x.quick(1)
+    x.cmd(2, "finalize", share_codes=False, include_explanation=True)
+    install(env, "R2", expected=release, people=people)
+    _, login, secret = provision(env)
+    signal = tmp_path / "revoke.request"
+    stop = Event()
+    errors = []
+
+    def revoke():
+        try:
+            while not stop.wait(0.05):
+                if signal.exists():
+                    with env.migrate.begin() as c:
+                        service.revoke(c, people[2], "CARD", "K05", "SOURCE_WITHDRAWN")
+                    return
+        except (SQLAlchemyError, Problem, OSError) as e:
+            errors.append(e)
+
+    thread = Thread(target=revoke, daemon=True)
+    thread.start()
+    try:
+        with serve_site(env, tmp_path) as (frontend, origin):
+            step = int(time.time() // 30)
+            totp = pyotp.TOTP(secret)
+            codes = {step + i: totp.at((step + i) * 30) for i in range(8)}
+            subprocess.run(
+                ["node", "tests/frontend.mjs", "--knowledge", origin],
+                check=True,
+                input=json.dumps(
+                    {"rid": x.r, "login": login, "codes": codes, "signal": str(signal)}
+                ).encode(),
+                cwd=frontend,
+                timeout=170,
+            )
+    finally:
+        stop.set()
+        thread.join(10)
+    assert not thread.is_alive()
+    assert not errors

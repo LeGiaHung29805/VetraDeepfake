@@ -59,8 +59,13 @@ def accept(
     )
     if not pin:
         raise Problem(503, "MISSING_BUNDLE")
+    from ..knowledge_releases.service import head
+
+    manual = head(c, a.org)
+    if manual:
+        pin = dict(pin) | dict(manual)
     if verify_bundle:
-        verify_bundle(c, pin.bundle_id)
+        verify_bundle(c, pin["bundle_id"])
     r = uuid4()
     execute(
         c,
@@ -75,16 +80,16 @@ def accept(
         sha=sha,
         at=at,
         deadline=at + timedelta(minutes=10),
-        expiry=at + pin.case_ttl,
+        expiry=at + pin["case_ttl"],
     )
     execute(
         c,
         """INSERT INTO ku_pins VALUES(:r,:bundle,'policy-4.4',:release,:bank,:idx,'vi','fixture','fallback-1')""",
         r=r,
-        bundle=pin.bundle_id,
-        release=pin.release_id,
-        bank=pin.question_bank_version or "default-v1",
-        idx=pin.index_version,
+        bundle=pin["bundle_id"],
+        release=pin["release_id"],
+        bank=pin["question_bank_version"] or "default-v1",
+        idx=pin["index_version"],
     )
     execute(c, "insert into job_leases(request_id,available_at) values(:r,:at)", r=r, at=at)
     intent.save("Accepted", r, r=r)

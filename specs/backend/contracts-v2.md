@@ -97,3 +97,7 @@ Mở rộng GET A/monitoring/overview và GET A/monitoring/traces/{trace_id} c�
 ## Backend/008 đã tích hợp
 
 Hai GET monitoring giữ JSON v4.4 và thêm biểu diễn ops-v2 qua Accept, cùng đường dẫn; `/web` là gateway cookie STAFF. [Chi tiết](008-system-monitoring/integration.md) · [OpenAPI riêng](008-system-monitoring/contracts/monitoring.openapi.json) · [Bằng chứng](../../reports/backend-008.md). Tách lứa hồ sơ với từ chối trước tiếp nhận, lần chốt với ca, lỗi với ca ảnh hưởng và retry với duplicate; n/missing/partial là một phần hợp đồng. Không công bố bộ đếm dựng như nguồn thực. Candidate, promote/rollback và tải 2/4 worker chưa nghiệm thu.
+
+## Backend/003 US3 đã tích hợp
+
+[Tích hợp](003-knowledge-release/integration.md) · [OpenAPI](003-knowledge-release/contracts/manual-knowledge.openapi.json) · [Manifest schema](003-knowledge-release/contracts/manual-manifest.schema.json). Hai GET mới: U/assessments/{request_id}/knowledge cho chủ và A/knowledge/manual/releases cho STAFF operator/editor/reviewer/publisher; alias /web dùng cookie. Giữ P1 và pin, thu hồi áp dụng cả bộ cũ, alias không tạo fact/MATCH. Không suy bộ thủ công đã hoàn thành quy trình US1/US2 còn hoãn.

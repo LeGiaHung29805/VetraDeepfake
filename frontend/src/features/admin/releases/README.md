@@ -1,8 +1,5 @@
-# Quản lý bản phát hành
+# Bộ hướng dẫn từ máy chủ
 
-Mốc [backend/003-knowledge-release](../../../../../specs/backend/003-knowledge-release/spec.md) · phạm vi cần triển khai.
+Vận hành → **Bộ hướng dẫn** dùng [ManualReleases.tsx](ManualReleases.tsx), phiên STAFF/TOTP operator và GET manual/releases. [Phạm vi US3](../../../../../specs/backend/003-knowledge-release/integration.md) · [Bằng chứng](../../../../../reports/backend-003.md).
 
-- **Đầu vào:** Danh sách release, thẻ và quyền publisher.
-- **Xử lý:** Xem thay đổi, xác nhận publish/revoke/rollback và làm mới phiên bản đang dùng.
-- **Bàn giao:** Bản hoạt động và lịch sử thao tác.
-- **Nghiệm thu:** Ca 14 giữ R1 ở hồ sơ cũ; kiểm tra mới dùng R2.
+Đọc bộ trong tổ chức, pointer hiện hành, hạn, số thẻ/câu hỏi còn dùng được và trạng thái thiếu. Poll 15 giây và khi trở lại; hủy request/bỏ phản hồi cũ, xóa dữ liệu khi mất phiên. Không có nút phát hành, chỉnh sửa hoặc thu hồi trên trình duyệt. US1/US2 còn hoãn.

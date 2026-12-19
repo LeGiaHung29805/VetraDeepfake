@@ -93,3 +93,7 @@ GET summary cho chủ còn đề xuất. Giao diện đọc hạn và tình tr�
 ## 5. Monitoring backend/008
 
 Đã nối hai GET monitoring gốc và lớp cookie STAFF `/web`; không sửa Monitoring/Trace v4.4. Với Accept `application/vnd.vetra.ops-v2+json`, trả schema Ops* có mẫu số, null/lý do thiếu và trace tối thiểu. Có Vary: Accept, no-store, 406 khi không thể thương lượng. Operator/MFA và tổ chức kiểm mỗi lần đọc; không nhận org_id hoặc ROLE từ query. GET cùng nguồn không cần CSRF; Authorization bị chặn trên lớp `/web`. [Hợp đồng máy đọc](../../008-system-monitoring/contracts/monitoring.openapi.json), [quy tắc cửa sổ và tương thích](../../008-system-monitoring/integration.md). Phần kiểm kê cũ ở mục 4 là mốc lịch sử; kiểm kê hiện tại nằm trong tests/contracts/test_backend_compatibility.py. Không suy hai GET này đã nghiệm thu toàn bộ operations/001.
+
+## 6. Bộ thủ công backend/003
+
+Hai GET bổ sung manual-v1 dùng schema Manual*, bearer USER/STAFF đúng realm hoặc alias /web dùng cookie cùng nguồn. Không nhận org_id/role; kiểm quyền mỗi lần đọc, no-store, lỗi Error. [OpenAPI máy đọc](../../003-knowledge-release/contracts/manual-knowledge.openapi.json) · [Tích hợp](../../003-knowledge-release/integration.md). Các đường knowledge/publish/revoke/rollback đầy đủ chưa bật; CLI thủ công là đường quản trị riêng, có xác thực TOTP. Không đổi component/response ENG03 v4.4.

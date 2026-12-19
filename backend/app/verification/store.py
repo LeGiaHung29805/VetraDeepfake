@@ -14,10 +14,13 @@ from .vocabulary import CODES, VALUES
 def record(c, r, s, v, version, action, trigger, reasons):
     if not set(reasons) <= CODES | {"CONFLICT"}:
         raise Problem(422, "INVALID_CODES")
+    from ..knowledge_releases.service import match
+
+    matched = match(c, r, reasons, action)
     execute(
         c,
         """INSERT INTO decision_snapshots(request_id,revision,parent_revision,session_id,session_version,
-        action,policy_version,trigger,reason_codes) SELECT request_id,:v,:prior,:s,:version,:a,policy_version,:t,:reasons
+        action,policy_version,trigger,reason_codes,hit,card_id,card_version) SELECT request_id,:v,:prior,:s,:version,:a,policy_version,:t,:reasons,:hit,:card,:cv
         FROM ku_pins WHERE request_id=:r""",
         r=r,
         v=v,
@@ -27,6 +30,9 @@ def record(c, r, s, v, version, action, trigger, reasons):
         a=action,
         t=trigger,
         reasons=list(reasons),
+        hit="MATCH" if matched else None,
+        card=matched[0] if matched else None,
+        cv=matched[1] if matched else None,
     )
     execute(
         c,

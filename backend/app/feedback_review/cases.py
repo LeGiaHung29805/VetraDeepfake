@@ -7,6 +7,7 @@ adapter must prove that live assets can actually be served before enabling them.
 from ..access import consent
 from ..access.review_sources import SOURCES, confirmed_rows
 from ..access.scope import owner, staff
+from ..knowledge_releases.service import question as question_text
 from ..storage.db import execute, one, rows
 from ..storage.transactions import Intent, Problem, emit, now
 from ..verification.vocabulary import QUESTIONS
@@ -19,7 +20,9 @@ def confirmed(c, r, revision):
     return [
         {
             "question_id": f.question_id,
-            "question": f.prompt
+            "question": (question_text(c, r, f.fact_code) or f.fact_code)
+            if f.question_bank_version.startswith("manual-v1:")
+            else f.prompt
             or (
                 QUESTIONS.get(f.fact_code, f.fact_code)
                 if f.question_bank_version == "default-v1"

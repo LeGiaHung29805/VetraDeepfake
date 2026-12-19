@@ -138,3 +138,13 @@ Nâng cả database phát triển và kiểm thử tới head bằng lệnh Alem
 5. Thử rút chat khi đang nhận, mở sửa, hủy, chốt lại hoặc đổi phiên. Nội dung cũ phải đóng. Giao diện kiểm lại mỗi 15 giây và khi quay lại trang; từng API kiểm quyền ngay. Sweep xử lý các yêu cầu hết hạn và phân công đã mất vai trò.
 
 [Hợp đồng, idempotency và giới hạn](../specs/backend/007-human-review/integration.md). Kiểm bằng schema tạm với `VETRA_BROWSER_TEST=1` và pytest backend/tests cùng tests/contracts. Kịch bản chuyên viên riêng: `pytest -q backend/tests/test_browser.py::test_human_review_website`. Ảnh 360/768/1440 px ở artifacts/review-007/. Không chạy hai tiến trình pytest nâng schema song song.
+
+## Bộ hướng dẫn thủ công 003
+
+Schema mới nhất m09: thêm manual_release_manifests và manual_release_heads, không tự nạp nội dung hoặc đổi bản hiện hành. Nâng cả vetra/vetra_test sau sao lưu; không chạy Alembic đồng thời với schema thử. Database có 63 bảng public, gồm alembic_version.
+
+[Tích hợp và lệnh CLI](../specs/backend/003-knowledge-release/integration.md) · [JSON Schema manifest](../specs/backend/003-knowledge-release/contracts/manual-manifest.schema.json) · [Bằng chứng](../reports/backend-003.md). Từ terminal quản trị riêng, chạy python -m backend.knowledge check <file>, rồi install <file> --initial hoặc --expected-current <UUID>. Các thao tác ghi hỏi publisher/password/TOTP qua lời nhắc. Manifest cần người soạn editor và người duyệt reviewer khác nhau, cùng tổ chức, có quyền hiện hành, cùng hồ sơ duyệt thủ công ngoài ứng dụng. Công cụ check không xác nhận phê duyệt hoặc quyền DB.
+
+Import lặp trả release cũ, không tự quay pointer về bản đó. Dùng activate với expected-current nếu muốn quay lui. revoke CARD K05 hoặc SOURCE S01 chỉ tác động namespace tổ chức publisher và áp dụng trên cả hồ sơ cũ. Không hủy dữ kiện tự khai độc lập hoặc thay P1. Bộ chỉ dùng fixture, không mở quét nguồn hay nhận media thật.
+
+Người dùng xem Nguồn hướng dẫn ở kết quả; operator xem Vận hành → Bộ hướng dẫn. Nếu database phát triển chưa có bộ được nhập, giao diện hiển thị bộ cơ bản/danh sách rỗng. Không tạo tài khoản nhân viên hoặc bộ được duyệt giả để lấp danh sách. Bằng chứng giao diện R1/R2 nằm trong schema thử đã dọn.

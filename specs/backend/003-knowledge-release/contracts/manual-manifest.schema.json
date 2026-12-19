@@ -1,0 +1,270 @@
+{
+  "$defs": {
+    "ManualCard": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]{1,60}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "reason_code": {
+          "title": "Reason Code",
+          "type": "string"
+        },
+        "action": {
+          "enum": [
+            "PAUSE",
+            "VERIFY",
+            "INSUFFICIENT",
+            "NO_MATCH"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "required_codes": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 11,
+          "minItems": 1,
+          "title": "Required Codes",
+          "type": "array"
+        },
+        "excluded_codes": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 11,
+          "title": "Excluded Codes",
+          "type": "array"
+        },
+        "aliases": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 11,
+          "title": "Aliases",
+          "type": "array"
+        },
+        "positive_codes": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 11,
+          "title": "Positive Codes",
+          "type": "array"
+        },
+        "negative_codes": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 11,
+          "title": "Negative Codes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "source_id",
+        "reason_code",
+        "action",
+        "text",
+        "required_codes",
+        "excluded_codes",
+        "aliases",
+        "positive_codes",
+        "negative_codes"
+      ],
+      "title": "ManualCard",
+      "type": "object"
+    },
+    "ManualQuestion": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "prompt": {
+          "maxLength": 350,
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "card_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Card Id"
+        }
+      },
+      "required": [
+        "code",
+        "prompt",
+        "source_id"
+      ],
+      "title": "ManualQuestion",
+      "type": "object"
+    },
+    "ManualSource": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]{1,60}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "host": {
+          "maxLength": 120,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9.-]+$",
+          "title": "Host",
+          "type": "string"
+        },
+        "rights_ref": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Rights Ref",
+          "type": "string"
+        },
+        "rights_scope": {
+          "enum": [
+            "INTERNAL",
+            "REDISTRIBUTE"
+          ],
+          "title": "Rights Scope",
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        },
+        "excerpt": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Excerpt",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "host",
+        "rights_ref",
+        "rights_scope",
+        "expires_at",
+        "excerpt"
+      ],
+      "title": "ManualSource",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "format_version": {
+      "const": "manual-v1",
+      "title": "Format Version",
+      "type": "string"
+    },
+    "label": {
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Label",
+      "type": "string"
+    },
+    "environment": {
+      "const": "fixture",
+      "title": "Environment",
+      "type": "string"
+    },
+    "locale": {
+      "const": "vi",
+      "title": "Locale",
+      "type": "string"
+    },
+    "editor_id": {
+      "format": "uuid",
+      "title": "Editor Id",
+      "type": "string"
+    },
+    "reviewer_id": {
+      "format": "uuid",
+      "title": "Reviewer Id",
+      "type": "string"
+    },
+    "expires_at": {
+      "format": "date-time",
+      "title": "Expires At",
+      "type": "string"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/ManualSource"
+      },
+      "maxItems": 50,
+      "minItems": 1,
+      "title": "Sources",
+      "type": "array"
+    },
+    "cards": {
+      "items": {
+        "$ref": "#/$defs/ManualCard"
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "title": "Cards",
+      "type": "array"
+    },
+    "questions": {
+      "items": {
+        "$ref": "#/$defs/ManualQuestion"
+      },
+      "maxItems": 11,
+      "minItems": 1,
+      "title": "Questions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "format_version",
+    "label",
+    "environment",
+    "locale",
+    "editor_id",
+    "reviewer_id",
+    "expires_at",
+    "sources",
+    "cards",
+    "questions"
+  ],
+  "title": "ManualManifest",
+  "type": "object"
+}

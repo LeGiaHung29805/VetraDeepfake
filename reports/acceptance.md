@@ -1,5 +1,11 @@
 # Nghiệm thu Vetra
 
+## 19/12/2026 · Backend/003 US3 T007–T008
+
+**TESTED_SYNTHETIC** · Nhánh feature/003-knowledge-release. [Báo cáo](backend-003.md) · [Tích hợp](../specs/backend/003-knowledge-release/integration.md). 128/128 hồi quy qua trong 371,46 giây; bốn ca bổ sung qua lại 9,76 giây và một ca rollback qua lại 4,46 giây, không cộng trùng. Năm luồng HTTPS, build/typecheck, npm test 360/768/1440, Ruff, Prettier và 42 checksum qua. Hai database m09/63 bảng, dump trước nâng ngoài Git, API mới đã bật.
+
+Bộ thủ công giữ pin R1/R2, P1=0,62, kiểm quyền/hạn, hash, ca dương/âm và hai người soạn–duyệt. Thu hồi K05 chặn thẻ/alias/câu phụ thuộc kể cả sau rollback, giữ FIRST tự khai độc lập. UI kết quả và danh sách vận hành đọc máy chủ, cập nhật sau thu hồi. T001–T006/US1–US2 vẫn hoãn, chỉ fixture. Chưa sửa agent/training, chưa commit/push/merge.
+
 ## 19/12/2026 · Backend/008 T001–T008 và frontend giám sát
 
 **TESTED_SYNTHETIC** · Nhánh feature/008-system-monitoring. [Báo cáo](backend-008.md) · [Tích hợp](../specs/backend/008-system-monitoring/integration.md). 110/110 ca hồi quy qua trong 350,32 giây, gồm bốn luồng HTTPS; hai ca sau bổ sung biên cửa sổ/hợp đồng qua lại trong 9,15 giây, không cộng trùng. Build/typecheck, npm test 360/768/1440, Ruff, Prettier và 42 checksum qua. Hai database lên m08/61 bảng, có dump trước nâng, bản HTTPS mới đã bật.

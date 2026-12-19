@@ -1,5 +1,9 @@
 # Công việc · Duyệt nguồn, xuất bản và thu hồi tri thức
 
+## Bằng chứng US3
+
+19/12/2026 · TESTED_SYNTHETIC, nhánh feature/003-knowledge-release. [Thiết kế và giới hạn](integration.md) · [Báo cáo](../../../reports/backend-003.md). T007–T008 qua A09/A12–14/DB06 và ca 01/03/10/14; 128/128 hồi quy, năm luồng HTTPS, năm ca bổ sung kiểm lại. m09 đã áp dụng hai DB, mỗi bên 63 bảng, có dump trước nâng. T001–T006 vẫn hoãn; chưa nghiệm thu scan/index ngoài/nguồn thật hoặc vòng duyệt trực tuyến.
+
 Làm US3 trước. T001–T006 hoãn đến khi có nhu cầu quản trị toàn bộ quy trình. Mỗi task ánh xạ tới một yêu cầu của [spec](spec.md). Chỉ đánh dấu hoàn tất khi đã có bằng chứng của bước này.
 
 - [ ] T001 [US1] FR-01 · SC-01 · Trong backend/ thực hiện đăng ký nguồn, scan, poll scan và proposals; lưu quyền dùng, hash và dấu vết trùng.
@@ -19,5 +23,5 @@ Làm US3 trước. T001–T006 hoãn đến khi có nhu cầu quản trị toàn
 
 ## US3 · Bộ thủ công
 
-- [ ] T007 [US3] FR-06 · Kiểm manifest thủ công, bản ghim, nguồn, người duyệt, hạn, thu hồi và phương án dự phòng tại backend/app/knowledge_releases/service.py. Nối bộ đọc theo phiên bản ở backend/app/verification/service.py.
-- [ ] T008 [US3] FR-06 · SC-06 · Chạy A09, A12–14 và DB06 trên bộ thủ công tại backend/tests/test_release_integrity.py. Ghi riêng kết quả và phần API chưa bật trong reports/acceptance.md.
+- [x] T007 [US3] FR-06 · Kiểm manifest thủ công, bản ghim, nguồn, người duyệt, hạn, thu hồi và phương án dự phòng tại backend/app/knowledge_releases/service.py. Nối bộ đọc theo phiên bản ở backend/app/verification/service.py.
+- [x] T008 [US3] FR-06 · SC-06 · Chạy A09, A12–14 và DB06 trên bộ thủ công tại backend/tests/test_release_integrity.py. Ghi riêng kết quả và phần API chưa bật trong reports/acceptance.md.

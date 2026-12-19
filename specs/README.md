@@ -3,7 +3,9 @@
 Mỗi mảng đánh số riêng từ 001. Ghi đủ mảng và mã khi dẫn task, ví dụ `frontend/001 T001`. Xem [pipeline](PIPELINE.md) và [runbook nghiên cứu](research-runbook.md).
 
 
+**Backend/003 US3** · [Bộ thủ công nối frontend](backend/003-knowledge-release/integration.md), reader theo phiên bản, quyền nguồn/thu hồi và schema m09. [Bằng chứng](../reports/backend-003.md); US1/US2 còn hoãn.
 **Backend/008** · [Giám sát đã nối frontend](backend/008-system-monitoring/integration.md), schema m08, số đo có mẫu số/nguồn thiếu và trace operator đã lược. [Bằng chứng](../reports/backend-008.md); tải 2/4 worker và suy luận thật vẫn chờ.
+
 Sau workspace/001 có thể làm song song frontend/001 bằng mẫu và training/001–004. Backend bắt đầu ở [nền 009](backend/009-backend-foundation/plan.md), làm danh tính 004 trước tiếp nhận 001. Xem [thứ tự tích hợp](backend/README.md) cho bằng chứng, xác minh, quản trị và vận hành.
 
 ## [Agent](agent/README.md)

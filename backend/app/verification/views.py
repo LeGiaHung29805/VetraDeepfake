@@ -113,6 +113,11 @@ def assessment(c, a, r, revision=None):
     ]
     if d.include_explanation:
         message = ADVICE[d.action]
+        from ..knowledge_releases.service import snapshot_card
+
+        card = snapshot_card(c, r, d.revision)
+        if card:
+            message += " " + card.text
         if "DUBBED" in d.reason_codes:
             message += (
                 " Lồng tiếng có thể gây lệch hình và tiếng. Chưa thể kết luận từ độ lệch này."

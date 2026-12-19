@@ -19,6 +19,7 @@ import {
 import './admin.css'
 import './operator.css'
 import { Monitoring } from './monitoring/Monitoring'
+import { ManualReleases } from './releases/ManualReleases'
 
 const initial: Search = { kind: 'cases', query: '' }
 
@@ -373,9 +374,20 @@ export default function Operator() {
             >
               Sức khỏe dịch vụ
             </button>
+            <button
+              aria-pressed={pane === 'knowledge'}
+              onClick={() => {
+                open(undefined)
+                setPane('knowledge')
+              }}
+            >
+              Bộ hướng dẫn
+            </button>
           </div>
           {pane === 'monitoring' ? (
             <Monitoring user={user} lost={clear} />
+          ) : pane === 'knowledge' ? (
+            <ManualReleases user={user} lost={clear} />
           ) : (
             <>
               <h1>Điều tra hồ sơ</h1>

@@ -1,5 +1,7 @@
 # Kế hoạch · Duyệt nguồn, xuất bản và thu hồi tri thức
 
+**[Tích hợp US3 đã triển khai](integration.md)** · [Bằng chứng](../../../reports/backend-003.md): 128/128 hồi quy, PostgreSQL m09, reader manual-v1, CLI và frontend HTTPS. Chỉ nguồn tổng hợp, T001–T006 còn hoãn; không triển khai agent/training.
+
 ## Đầu vào và ranh giới
 
 Dùng pin mặc định từ 009 và bộ ca kiểm thử của [backend/002](../002-verification-policy/tasks.md). Không cần agent hoặc dịch vụ bên thứ ba để kiểm duyệt nguồn thủ công. Đối chiếu 12 Knowledge Update, 03 Protocol, Workbench ca 14. Rollback về bản chứa thẻ đã thu hồi vẫn phải chặn thẻ; quét lặp chỉ tăng bộ đếm trùng.

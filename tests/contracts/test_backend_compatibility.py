@@ -100,6 +100,15 @@ def test_ct01_ct02_ct08():
         for method in methods:
             assert paths[path][method]["security"] == [{realm + "ReviewSession": []}]
     extras -= set(reviews)
+    manual = {
+        "/api/v1/admin/knowledge/manual/releases",
+        "/api/v1/deepfake/assessments/{request_id}/knowledge",
+    }
+    assert manual <= extras
+    for path in manual:
+        assert set(paths[path]) == {"get"}
+        assert paths[path]["get"]["security"] == [{"bearerAuth": []}]
+    extras -= manual
     assert len(extras) == 14
     assert {
         p.rsplit("/", 1)[1]

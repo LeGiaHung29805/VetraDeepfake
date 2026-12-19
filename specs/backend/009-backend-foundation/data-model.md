@@ -136,3 +136,14 @@ Kiểm chi phí đọc và ghi trên dữ liệu dựng có nhiều chủ, cùng
 | job_leases | first_started_at giữ lần claim đầu, started_at giữ claim gần nhất; nullable cho dòng trước nâng. |
 
 App/worker được SELECT/INSERT sự kiện/kênh/heartbeat, UPDATE chỉ deliveries và hai mốc heartbeat. Purge được SELECT/DELETE sự kiện và heartbeat; channels xóa theo hồ sơ. Không cấp UPDATE số đo hoặc quyền mới trên P1. FK sự kiện theo hồ sơ CASCADE. Event có request không sống lâu hơn hồ sơ, event từ chối thử giữ bảy ngày, heartbeat một ngày; purge bỏ bản hết hạn. Có thể thêm rollup/cursor hoặc adapter nguồn thật theo migration kế tiếp, không đổi định nghĩa mẫu số hoặc suy luận số thiếu.
+
+## Migration m09 · Bộ hướng dẫn thủ công
+
+[003 US3](../003-knowledge-release/integration.md) · [DDL](../../../backend/migrations/versions/m09_manual_knowledge.py). Thêm hai bảng, nâng tổng public lên 63, không sửa P1/bản chốt và không tự kích hoạt nội dung.
+
+| Bảng | Bất biến và lợi ích |
+|---|---|
+| manual_release_manifests | PK/FK release_id; org_id, format_version manual-v1, payload JSONB có schema/giới hạn 256 KiB, publisher_id, created_at/expires_at. UNIQUE(org_id,release_id), chỉ mục lịch sử theo tổ chức/thời gian. Lưu manifest thủ công đã chuẩn hóa; nguồn không có hội thoại hoặc dữ liệu hồ sơ. |
+| manual_release_heads | PK(org_id,environment,locale), FK ghép (org_id,release_id) → manifest, version. Ngăn pointer trỏ bộ của tổ chức khác; CAS và khóa giao dịch khi thay. |
+
+App chỉ SELECT hai bảng mới; CLI quản trị dùng role migrate sau xác thực publisher/TOTP và kiểm lại các vai trò độc lập. Nguồn/thẻ có namespace tổ chức, question/index version gắn hash manifest. Dùng lại ku_sources/documents/proposals, proposal_tests, knowledge_base/question_bank, ku_releases/release_items/revocations. Reader kiểm nguồn/thu hồi ở từng lần đọc; giữ pin hồ sơ và snapshot. Hạn ngừng phục vụ từng nguồn/bộ không kéo dài retention hồ sơ. Chỉ fixture; chính sách dọn nguồn có quyền thật cần chốt trước khi mở môi trường đó.

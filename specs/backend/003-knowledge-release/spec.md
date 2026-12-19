@@ -1,6 +1,8 @@
 # backend/003 · Duyệt nguồn, xuất bản và thu hồi tri thức
 
-**Trạng thái** PLANNED · P2. US3 là bước đầu, US1 và US2 là đích mở rộng. **Nguồn đối chiếu** 12 Knowledge Update, 03 Protocol, Workbench ca 14.
+**[Tích hợp US3 đã triển khai](integration.md)** · [Bằng chứng](../../../reports/backend-003.md): 128/128 hồi quy, PostgreSQL m09, reader manual-v1, CLI và frontend HTTPS. Chỉ nguồn tổng hợp, T001–T006 còn hoãn; không triển khai agent/training.
+
+**Trạng thái** US3 TESTED_SYNTHETIC · P2. T007–T008 đã nối frontend; US1 và US2 tiếp tục hoãn theo kế hoạch. **Nguồn đối chiếu** 12 Knowledge Update, 03 Protocol, Workbench ca 14.
 
 ## User story US1 · Ưu tiên P2
 

@@ -40,3 +40,7 @@
 | IN01–07 | PLANNED | [010](010-inference-integration/quickstart.md) chờ gói và tập đối chiếu. Tách kiểm kỹ thuật khỏi cho phép thí điểm |
 
 Ghi theo mã mốc, task, SC và mã ca, phiên bản, môi trường, thiết bị, nguồn hoặc hash được phép, vai, kỳ vọng, kết quả, trạng thái và bằng chứng đã lược vào reports/acceptance.md. Trace chỉ áp dụng khi có yêu cầu dịch vụ. Danh mục [DB/CT](009-backend-foundation/quickstart.md), [HTTP](009-backend-foundation/contracts/http.md) và [ENG03](../../tests/README.md) là các bộ riêng.
+
+### 003 US3 · Bộ thủ công
+
+[Báo cáo](../../reports/backend-003.md): A09/A12–14, DB06 và SC-06 qua nguồn tổng hợp, pin R1/R2, P1=0,62 không đổi, thu hồi thẻ/nguồn, quyền/tổ chức, ca dương/âm, lỗi hash/nguồn và hai publisher đua head. UI người dùng/vận hành qua HTTPS và kiểm mất nội dung sau thu hồi. Các ca scan/proposal/publish đầy đủ, index bên ngoài và dữ liệu thật còn NOT_RUN theo US1/US2.

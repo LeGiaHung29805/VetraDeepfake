@@ -1,19 +1,10 @@
-# Phát hành và thu hồi
+# Bộ hướng dẫn thủ công và thu hồi
 
-Mốc [backend/003-knowledge-release](../../../specs/backend/003-knowledge-release/spec.md) · phạm vi cần triển khai.
+Backend/003 US3/T007–T008 đã có [bộ đọc](service.py), [schema](models.py), [hai GET](routes.py) và CLI [backend.knowledge](../../knowledge.py). [Tích hợp](../../../specs/backend/003-knowledge-release/integration.md) · [Bằng chứng](../../../reports/backend-003.md).
 
-- **Đầu vào:** Các thẻ đã duyệt và release đang hoạt động.
-- **Xử lý:** Publish manifest nguyên tử. Ghim bản vào hồ sơ mới; áp danh sách thu hồi khi truy xuất cả hồ sơ cũ.
-- **Bàn giao:** Release, manifest_hash và dấu vết rollback.
-- **Nghiệm thu:** Quay về bản chứa thẻ đã rút vẫn chặn thẻ.
+- manual-v1/fixture, giới hạn kích thước, kiểm hai người soạn–duyệt khác nhau và quyền publisher. Thẻ có ca dương/loại trừ và version bất biến.
+- Kho manual_release_manifests/heads ở m09, namespace và pointer theo tổ chức; app chỉ SELECT. Import/activate/revoke qua terminal quản trị riêng có TOTP, không có bí mật trong đối số.
+- Pin khi nhận hồ sơ; đọc lại quyền nguồn, hash, hạn và thu hồi CARD/SOURCE/RELEASE trên từng lần phục vụ. Thu hồi chặn cả thẻ, alias và câu phụ thuộc, giữ dữ kiện tự khai độc lập và P1.
+- Reader không xác minh được trả mẫu cơ bản, không tự đổi pin hoặc gọi dịch vụ ngoài. Danh sách tối đa 100 và truncated.
 
-## Thao tác trong hợp đồng
-
-| Endpoint | Vai trò | HTTP thành công |
-|---|---|---|
-| `POST /api/v1/admin/knowledge/publish` | publisher | 200 |
-| `POST /api/v1/admin/knowledge/revoke` | publisher | 200 |
-| `POST /api/v1/admin/knowledge/rollback` | publisher | 200 |
-| `GET /api/v1/admin/knowledge/releases` | publisher | 200 |
-
-Tra schema, tham số và mã lỗi trong [OpenAPI v4.4](../../../contracts/ENG03_OpenAPI_v4.4.json).
+API publish/releases/revoke/rollback v4.4 đầy đủ và UI biên tập thuộc US1/US2 còn hoãn theo spec. Hai GET bổ sung và CLI bộ thủ công không thay thế nghiệm thu đó. Không sửa agent/training.

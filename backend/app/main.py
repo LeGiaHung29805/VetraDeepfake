@@ -15,6 +15,7 @@ from .access.http import token_type
 from .analysis import routes as analysis
 from .evidence import media
 from .feedback_review import routes as human_review
+from .knowledge_releases import routes as manual_knowledge
 from .monitoring import ops_routes
 from .monitoring import routes as investigation
 from .storage.db import engine
@@ -148,6 +149,7 @@ def create_app(database=None, *, test=False, lifespan=None, test_origin="https:/
     investigation.mount(api, db, test, ADMIN)
     human_review.mount(api, db, test, USER, ADMIN)
     ops_routes.mount(api, db, test, ADMIN)
+    manual_knowledge.mount(api, db, test, USER, ADMIN)
 
     @api.get(USER + "/assessments/{request_id}/consents")
     def get_scopes(request_id: UUID, request: Request):
