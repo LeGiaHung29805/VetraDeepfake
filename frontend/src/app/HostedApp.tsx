@@ -7,6 +7,8 @@ import { Scenarios, type Scenario } from '../features/scenarios/Scenarios'
 import { HostedAccount } from '../features/accounts/HostedAccount'
 import { useWorkspace } from '../shared/workspace'
 import { ServiceCase } from '../features/verification/ServiceCase'
+import { Vee } from '../features/verification/Vee'
+import { veeStates } from '../features/verification/veeStates'
 import { Status } from '../shared/Status'
 import './hosted.css'
 const Operator = lazy(() => import('../features/admin/Operator'))
@@ -128,6 +130,7 @@ export default function HostedApp() {
       </header>
       {error && (
         <div className="wrap service-error" role="alert">
+          {workspace.veeState && <Vee state={workspace.veeState} />}
           {error}
           <button className="link" disabled={busy} onClick={workspace.refresh}>
             Tải lại
@@ -155,7 +158,12 @@ export default function HostedApp() {
                 ? 'Chọn một tình huống để mở hồ sơ của bạn.'
                 : 'Đăng nhập để lưu và tiếp tục hồ sơ.'}
             </p>
-            {busy && <Status message="Đang mở hồ sơ…" />}
+            {busy && (
+              <div className="vee-service-status" role="status">
+                {workspace.veeState && <Vee state={workspace.veeState} />}
+                {workspace.veeState ? veeStates[workspace.veeState].title : 'Đang mở hồ sơ…'}
+              </div>
+            )}
           </div>
           <div aria-busy={busy} className={busy ? 'service-loading' : ''}>
             <Scenarios onOpen={open} tag={tag} setTag={setTag} />
@@ -172,6 +180,23 @@ export default function HostedApp() {
               Làm mới
             </button>
           </div>
+          {workspace.deletion && (
+            <div className="panel vee-service-status" role="status">
+              <Vee state={workspace.deletion.state} />
+              <span>
+                {workspace.deletion.status === 'VERIFIED'
+                  ? 'Đã xác nhận xóa dữ liệu.'
+                  : workspace.deletion.status === 'BLOCKED'
+                    ? 'Yêu cầu xóa cần được xử lý thêm.'
+                    : workspace.deletion.state === 'CANCELLED'
+                      ? 'Đã dừng phân tích. Đang xử lý yêu cầu xóa hồ sơ.'
+                      : 'Đã tiếp nhận yêu cầu xóa hồ sơ.'}
+              </span>
+              <button className="link" onClick={workspace.dismissDeletion}>
+                Đóng
+              </button>
+            </div>
+          )}
           <p>Tiếp tục xác minh hoặc xem lại hướng dẫn đã chốt. Hồ sơ thử được giữ tối đa 7 ngày.</p>
           {workspace.busy && !workspace.page.items.length ? (
             <Status message="Đang tải lịch sử…" />

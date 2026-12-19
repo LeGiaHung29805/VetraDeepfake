@@ -64,6 +64,7 @@ try {
   const rid = await open('01')
   await page.getByRole('heading', { name: 'Người gửi có thúc giục bạn làm ngay không?' }).waitFor()
   await page.locator('video:not([hidden])').waitFor()
+  await page.locator('.vee[data-state="ASK_CONTEXT"]').waitFor()
   await snap('01-vee-question')
   const writesBeforeFile = writes.length
   await page.getByText('Chọn video trên thiết bị', { exact: true }).click()
@@ -101,6 +102,8 @@ try {
   const completed = await finishing
   assert.equal(completed.request().postDataJSON().include_explanation, false)
   assert.equal(completed.status(), 200)
+  assert.equal((await completed.json()).vee_result_state, 'PAUSE')
+  await page.locator('.vee[data-state="PAUSE"]').waitFor()
   await page.getByRole('heading', { name: 'Tạm dừng', exact: true }).waitFor()
   await page.reload()
   await page.getByRole('heading', { name: 'Tạm dừng', exact: true }).waitFor()
@@ -201,6 +204,7 @@ try {
   await button('Xóa hồ sơ')
   await button('Xác nhận xóa')
   await page.getByRole('heading', { name: 'Hồ sơ của alice' }).waitFor()
+  await page.locator('.vee-service-status .vee').waitFor()
   await page.waitForFunction(() => document.querySelectorAll('.hosted-history-row').length === 5)
   assert.equal(await page.locator('.hosted-history-row').count(), 5)
   const identity = await (await context.request.get(origin + '/api/v1/deepfake/auth/me')).json()
@@ -231,6 +235,18 @@ try {
   console.log(
     'Vee HTTPS · shared auth, DB history, server question IDs, proposals, finalize, reopen, consent, feedback, all six samples OK',
   )
+} catch (error) {
+  // Report the live frame if a navigation or update does not settle.
+  const current = browser
+    .contexts()
+    .flatMap((context) => context.pages())
+    .at(-1)
+  if (current && !current.isClosed()) {
+    const heading = await current.getByRole('heading').allTextContents()
+    const alert = await current.getByRole('alert').allTextContents()
+    console.error('Current view', heading, alert)
+  }
+  throw error
 } finally {
   await browser.close()
 }

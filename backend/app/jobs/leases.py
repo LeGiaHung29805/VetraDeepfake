@@ -91,7 +91,7 @@ def heartbeat(c, job, *, at=None):
     )
 
 
-def complete(c, job, measurement, *, at=None):
+def complete(c, job, measurement, *, at=None, failure="INFERENCE_FAILED"):
     at = at or now()
     pin = check(c, job, at)
     r = job.request_id
@@ -126,7 +126,7 @@ def complete(c, job, measurement, *, at=None):
 
             telemetry.optional(c, channels)
     else:
-        state, reason = "FAILED", "INFERENCE_FAILED"
+        state, reason = "FAILED", failure
     execute(
         c,
         "UPDATE analysis_requests SET state=:state,reason_code=:reason,version=version+1 WHERE request_id=:r",

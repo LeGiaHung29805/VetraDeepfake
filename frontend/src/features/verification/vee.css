@@ -2,7 +2,7 @@
   justify-content: center;
   position: relative;
 }
-.companion .vee {
+.vee {
   width: clamp(134px, 12vw, 188px);
   aspect-ratio: 1;
   position: relative;
@@ -17,10 +17,10 @@
 .vee .portrait {
   width: 100%;
   height: 100%;
+  position: relative;
   display: block;
   border-radius: 50%;
   overflow: hidden;
-  background: radial-gradient(circle at 48% 32%, #fffbf1 15%, #ffdfaa 75%, #ffc16c);
 }
 .vee .shield {
   position: absolute;
@@ -39,11 +39,11 @@
   width: 62%;
   height: 62%;
 }
-.vee.low .shield,
-.vee.check .shield {
+.vee.neutral .shield {
   color: #006552;
 }
-.vee.high .shield {
+.vee.warning .shield,
+.vee.error .shield {
   color: #a4391b;
 }
 .companion .vee-toggle {
@@ -61,302 +61,159 @@
 .vee-toggle svg {
   width: 18px;
 }
-.vee .body {
-  transform-origin: 120px 179px;
+
+.vee .vee-art {
+  position: absolute;
+  max-width: none;
+  max-height: none;
+  width: 155%;
+  height: 155%;
+  left: -27.5%;
+  top: -4%;
+  margin: 0;
+  transform-origin: 50% 42%;
+  object-fit: contain;
+  border-radius: 0;
+  pointer-events: none;
 }
-.vee .ear {
-  transform-origin: 70px 88px;
+.vee .pose-ask,
+.vee .pose-compare,
+.vee .pose-explain,
+.vee .pose-inspect_visual,
+.vee .pose-uncertain {
+  top: 0;
 }
-.vee .eye,
-.vee .mouth,
-.vee .brow {
-  transform-box: fill-box;
-  transform-origin: center;
+.vee .pose-inspect_audio,
+.vee .pose-receive {
+  left: -32%;
 }
-.vee .scarf-tail {
-  transform-origin: 90px 190px;
+.vee .vee-fallback {
+  width: 50%;
+  height: 50%;
+  margin: 25%;
+  color: #8e4718;
 }
-.vee .breath {
-  transform-origin: 120px 242px;
+.vee .portrait {
+  background: radial-gradient(circle at 48% 35%, #fffaf1, #ffe2b9);
 }
-.vee .paw {
-  transform-origin: 193px 230px;
+.vee .vee-light {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 -5px 12px #9e4f171a;
+  pointer-events: none;
 }
-.vee.thinking .paw {
-  transform: translate(-13px, 10px);
+.vee .shield {
+  box-shadow: 0 2px 7px #6431122e;
+}
+.vee.progress .shield {
+  color: #086d59;
+}
+.vee[data-motion='head-tilt'] {
+  --gesture: vee-tilt;
+}
+.vee[data-motion='nod'],
+.vee[data-motion='invite'] {
+  --gesture: vee-nod;
+}
+.vee[data-motion='subtle-bob'],
+.vee[data-motion='point'] {
+  --gesture: vee-lift;
+}
+.vee[data-motion='look'] {
+  --gesture: vee-look;
+}
+.vee[data-motion='listen'] {
+  --gesture: vee-listen;
+}
+.vee[data-motion='steady-open-paw'] {
+  --gesture: vee-steady;
+}
+.vee[data-motion='blink'] {
+  --gesture: vee-lift;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .vee .body {
-    animation: inquire 4.2s infinite ease-in-out;
-  }
-  .vee .breath {
-    animation: breathe 3.6s infinite ease-in-out;
-  }
-  .vee .eye {
-    animation: vee-blink 4.7s infinite;
-  }
-  .vee .ear-0 {
-    animation: ear-twitch 5.4s infinite;
-  }
-  .vee .ear-1 {
-    animation: ear-twitch 6.7s -2s infinite;
-  }
-  .vee .scarf-tail {
-    animation: scarf 3s infinite ease-in-out alternate;
-  }
-  .vee .gaze {
-    animation: glance 5.2s infinite ease-in-out;
+  .vee .vee-art {
+    animation: var(--gesture, vee-breathe) 4.6s ease-in-out infinite;
   }
   .vee .shield {
-    animation: badge-float 3.2s infinite ease-in-out;
+    animation: vee-badge 3.6s ease-in-out infinite;
   }
-  .vee .brow {
-    animation: lift 4s infinite ease-in-out;
+  .vee.progress .shield svg {
+    animation: vee-spin 2s linear infinite;
   }
-  .vee.ready .body {
-    animation: welcome 1.8s infinite ease-in-out;
+  .vee[data-motion='still'] .vee-art {
+    animation: none;
   }
-  .vee.ready .paw,
-  .vee.check .paw {
-    animation: wave-paw 2.8s infinite ease-in-out;
-  }
-  .vee.writing .body {
-    animation: reading 3s infinite ease-in-out;
-  }
-  .vee.writing .gaze {
-    animation: read-line 2.5s infinite ease-in-out;
-  }
-  .vee.thinking .body {
-    animation: ponder 1.3s infinite ease-in-out alternate;
-  }
-  .vee.thinking .gaze {
-    animation: glance 1.3s infinite;
-  }
-  .vee.thinking .shield {
-    animation: scan-icon 1.2s infinite;
-  }
-  .vee.confirm .body {
-    animation: consider 3.7s infinite ease-in-out;
-  }
-  .vee.check .body {
-    animation: acknowledge 4.4s infinite ease-in-out;
-  }
-  .vee.ask .mouth {
-    animation: question 4.2s infinite;
-  }
-  .vee.high .body {
-    animation: nod 3.5s infinite ease-in-out;
-  }
-  .vee.high .paw {
-    animation: stop-paw 3s infinite ease-in-out;
-  }
-  .vee.medium .body {
-    animation: caution 4s infinite ease-in-out;
-  }
-  .vee.low .body {
-    animation: relax 4.6s infinite ease-in-out;
-  }
-  .vee.unknown .body {
-    animation: uncertain 4s infinite ease-in-out;
-  }
-  .companion[data-paused='true'] .vee * {
-    animation-play-state: paused;
+  [data-paused='true'] .vee * {
+    animation-play-state: paused !important;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .companion .vee-toggle {
-    display: none;
-  }
-}
-@keyframes vee-blink {
-  0%,
-  37%,
-  41%,
-  87%,
-  91%,
-  100% {
-    transform: scaleY(1);
-  }
-  39%,
-  89% {
-    transform: scaleY(0.07);
-  }
-}
-@keyframes ear-twitch {
-  0%,
-  25%,
-  36%,
-  100% {
-    transform: none;
-  }
-  29% {
-    transform: rotate(-10deg);
-  }
-  33% {
-    transform: rotate(4deg);
-  }
-}
-@keyframes breathe {
+@keyframes vee-breathe {
   50% {
-    transform: scale(1.025, 1.075);
+    transform: translateY(-1%) scale(1.015);
   }
 }
-@keyframes scarf {
-  to {
-    transform: rotate(9deg);
-  }
-}
-@keyframes glance {
-  0%,
-  45%,
-  100% {
-    transform: none;
-  }
-  16%,
-  32% {
-    transform: translate(-3px, 1px);
-  }
-  65%,
-  80% {
-    transform: translate(2px, -1px);
-  }
-}
-@keyframes read-line {
-  0%,
-  100% {
-    transform: translate(-3px, 3px);
-  }
-  74% {
-    transform: translate(3px, 3px);
-  }
-}
-@keyframes lift {
-  50% {
-    transform: translateY(-3px);
-  }
-}
-@keyframes question {
-  0%,
-  18%,
-  30%,
-  100% {
-    transform: scaleY(0.65);
-  }
-  24% {
-    transform: scaleY(1.3);
-  }
-}
-@keyframes welcome {
+@keyframes vee-nod {
+  20%,
   40% {
-    transform: rotate(-5deg) translateY(-3px);
-  }
-}
-@keyframes wave-paw {
-  15%,
-  45% {
-    transform: rotate(13deg);
+    transform: translateY(2%) rotate(2deg);
   }
   30%,
   60% {
-    transform: rotate(-6deg);
+    transform: translateY(-1%);
   }
 }
-@keyframes stop-paw {
-  50% {
-    transform: translateY(-7px) rotate(4deg);
+@keyframes vee-tilt {
+  35%,
+  60% {
+    transform: rotate(-5deg) translateY(-1%);
   }
 }
-@keyframes inquire {
-  0%,
-  100% {
-    transform: rotate(-2deg);
-  }
-  32%,
-  58% {
-    transform: rotate(6deg) translateY(2px);
+@keyframes vee-lift {
+  40% {
+    transform: translateY(-2%) rotate(2deg);
   }
 }
-@keyframes reading {
-  50% {
-    transform: translateY(6px) rotate(-3deg);
-  }
-}
-@keyframes ponder {
-  from {
-    transform: rotate(-5deg);
-  }
-  to {
-    transform: translateY(4px) rotate(5deg);
-  }
-}
-@keyframes scan-icon {
-  50% {
-    transform: translateY(-4px);
-  }
-}
-@keyframes consider {
-  45% {
-    transform: rotate(-6deg) translateY(-2px);
-  }
-}
-@keyframes acknowledge {
-  22%,
-  51% {
-    transform: translateY(4px);
-  }
-  35% {
-    transform: translateY(-2px);
-  }
-}
-@keyframes nod {
-  18% {
-    transform: translateY(6px);
-  }
-  38% {
-    transform: translateY(-2px);
+@keyframes vee-look {
+  30% {
+    transform: translateX(-2%) rotate(-3deg);
   }
   70% {
-    transform: rotate(-2deg);
+    transform: translateX(2%) rotate(2deg);
   }
 }
-@keyframes caution {
-  45% {
-    transform: rotate(-4deg) translateY(3px);
+@keyframes vee-listen {
+  40%,
+  65% {
+    transform: rotate(5deg) translateY(-1%);
   }
 }
-@keyframes relax {
+@keyframes vee-steady {
   50% {
-    transform: translateY(-4px) rotate(3deg);
+    transform: scale(1.025);
   }
 }
-@keyframes uncertain {
-  28% {
-    transform: rotate(6deg);
-  }
-  72% {
-    transform: rotate(-5deg);
+@keyframes vee-badge {
+  50% {
+    transform: translateY(-6%) scale(1.065);
   }
 }
-@media (max-width: 1100px) {
-  .companion .vee {
-    width: 119px;
+@keyframes vee-spin {
+  to {
+    transform: rotate(360deg);
   }
 }
 @media (max-width: 600px) {
-  .companion .vee {
-    width: clamp(92px, 27vw, 128px);
-  }
   .companion .vee-toggle {
-    position: absolute;
     right: 5px;
-    top: 4px;
     background: transparent;
     border: 0;
   }
 }
 
-@keyframes badge-float {
-  50% {
-    transform: translateY(-3px) rotate(4deg);
+@media (prefers-reduced-motion: reduce) {
+  .companion .vee-toggle {
+    display: none;
   }
 }

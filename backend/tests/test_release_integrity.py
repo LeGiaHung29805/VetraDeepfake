@@ -83,9 +83,15 @@ def test_a09_a12_pins_questions_matches_and_p1(env):
     y = Case(env, "14-voice.mp4", handle="bobby")
     assert y.first["question"].startswith("R2")
     assert x.web.get("/web/api/v1/deepfake" + x.path).json()["question"].startswith("R1")
+    assert x.web.get(x.job).json()["knowledge_update_available"] is True
+    assert "knowledge_update_available" not in y.web.get(y.job).json()
+    assert x.ctx()["vee_state"] == "ASK_CONTEXT"
     x.quick(0)
     x.quick(1)
     result = x.cmd(2, "finalize", share_codes=False, include_explanation=True)
+    report = x.web.get(x.job).json()
+    assert report["knowledge_update_available"] is True
+    assert report["vee_result_state"] == result["vee_result_state"] == result["decision"]["action"]
     assert result["technical"]["p1"] == 0.62
     assert "R1 · Gọi lại" in result["explanation"]["text_vi"]
     with env.app.begin() as c:
@@ -203,7 +209,9 @@ def test_revoked_card_closes_pending_derived_question(env):
     old_question = x.ctx()["current_question"]["question_id"]
     with env.migrate.begin() as c:
         service.revoke(c, people[2], "CARD", "K05", "SOURCE_WITHDRAWN")
-    assert "current_question" not in x.ctx()
+    ctx = x.ctx()
+    assert "current_question" not in ctx
+    assert ctx["vee_state"] == "EXPLAIN_EVIDENCE"
     assert x.web.get("/web/api/v1/deepfake" + x.path).json()["question"] is None
     x.cmd(1, "quick", question_id=old_question, value="YES", status=409)
     # A rejected stale answer may roll back the closure, but every read still hides it.

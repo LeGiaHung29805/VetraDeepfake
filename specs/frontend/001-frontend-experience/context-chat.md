@@ -4,7 +4,7 @@
 
 ## Căn cứ
 
-[Đối chiếu FIN‑19 trong ENG03, mục 2](../../../docs/design/DOI_CHIEU_ENG02_FIN19.md) tách xử lý ban đầu, chọn câu hỏi, ra quyết định và ghi vết. Dừng khi đủ căn cứ. Giữ điểm kỹ thuật của video độc lập. [Microsoft HAX G11](https://www.microsoft.com/en-us/haxtoolkit/guideline/make-clear-why-the-system-did-what-it-did/) hướng dẫn cho phép người dùng tìm hiểu lý do. Dùng thẻ Vì sao, Thay đổi và nguồn. Vee là linh miêu kiểm chứng của VETRA, vẽ lại bằng SVG theo bảng concept của người dùng. Slogan “Kiểm chứng trước khi tin.”
+[Đối chiếu FIN‑19 trong ENG03, mục 2](../../../docs/design/DOI_CHIEU_ENG02_FIN19.md) tách xử lý ban đầu, chọn câu hỏi, ra quyết định và ghi vết. Dừng khi đủ căn cứ. Giữ điểm kỹ thuật của video độc lập. [Microsoft HAX G11](https://www.microsoft.com/en-us/haxtoolkit/guideline/make-clear-why-the-system-did-what-it-did/) hướng dẫn cho phép người dùng tìm hiểu lý do. Dùng thẻ Vì sao, Thay đổi và nguồn. Vee là linh miêu kiểm chứng của VETRA, sử dụng bộ 12 ảnh WebP do người dùng cung cấp. Slogan “Kiểm chứng trước khi tin.”
 
 ## Bốn giai đoạn
 
@@ -30,19 +30,17 @@ Các mức này là quy ước của sáu kịch bản, chưa đo xác suất l�
 
 ## Nhận diện Vee trong chat
 
-Khung tròn hiển thị chân dung Vee ở mọi giai đoạn. Các lớp tai, mắt, lông mày, miệng, đầu, chân trước, ngực và khăn có chuyển động riêng. Kích thước tối đa 188 px trên máy tính. Vùng hội thoại cao tối đa 405 px hoặc 340 px ở màn hình nhỏ.
+Giữ Vee giữa khung tròn của bước 2–4. Vee dùng 12 ảnh WebP 512 × 512 và chuyển động CSS trên chân dung, huy hiệu. Không bật microphone. Nút tạm dừng giữ lựa chọn trong lần mở chat. Khi hệ điều hành yêu cầu giảm chuyển động, ảnh đứng yên và ẩn nút phát.
 
-| Trạng thái | Chuyển động chính |
+[Đối chiếu luồng dịch vụ](vee-live-states.md) và [bảng ánh xạ](../../../frontend/src/features/verification/veeStates.ts) ghi đủ 36 trạng thái trình bày từ VETRA Vee Design System v1.0. Chạy Vite và mở `/vee-preview.html` để duyệt tất cả hoặc chọn xem toàn thân. Trang thử nằm ngoài bản build ứng dụng.
+
+| Sự kiện | Cách hiển thị |
 |---|---|
-| Mở tình huống | Chào bằng chân trước |
-| Hỏi | Nghiêng đầu và hé miệng |
-| Người dùng nhập | Nhìn xuống và di chuyển mắt |
-| Xác nhận câu gõ | Nghiêng đầu chờ xác nhận |
-| Đối chiếu | Nhìn qua lại và đưa chân gần cằm |
-| Rà lại dữ kiện | Gật nhẹ và giơ chân |
-| Rủi ro cao | Giơ chân ra hiệu dừng |
-| Trung bình | Nghiêng đầu thận trọng |
-| Thấp | Thả lỏng và mỉm cười |
-| Thiếu căn cứ | Nghiêng đầu hai bên, kèm dấu hỏi |
+| Mở, hỏi, nhập, xác nhận | READY, ASK_CONTEXT, WAITING, VERIFY |
+| Nhận câu trả lời, xem căn cứ, tính khuyến cáo | CONTEXT_ACK, EXPLAIN_EVIDENCE, RECOMPUTE_ADVICE |
+| Chọn ảnh, tiếng, nội dung hoặc đồng bộ | Đổi tư thế trong 2,6 giây khi hỏi hoặc giải thích. Không suy ra tiến trình xử lý. |
+| Dịch vụ đang xếp hàng, chạy hoặc hủy | QUEUED, AWAITING_RESULT, CANCELLED |
+| Kết quả dịch vụ | Giữ PAUSE, VERIFY hoặc NO_MATCH theo quyết định. Nếu không rõ thì INCONCLUSIVE. NO_MATCH không bảo đảm an toàn. |
+| Mất căn cứ, phiên hết hạn | EVIDENCE_UNAVAILABLE hoặc STALE_RESPONSE khi chưa có quyết định. |
 
-Các vòng lặp độc lập, không bật microphone. Nút tạm dừng và phát lại giữ lựa chọn qua các trạng thái trong lần mở chat. Khi hệ điều hành bật giảm chuyển động, giữ chân dung tĩnh, không hiển thị nút phát. Nhãn trạng thái và nội dung hướng dẫn luôn đọc được bằng chữ.
+Chỉ dùng sự kiện có sẵn ở mỗi luồng. Các trạng thái còn lại dùng để xem thử cho đến khi có hợp đồng dịch vụ tương ứng. Kết quả và hướng dẫn vẫn ở dạng chữ độc lập với hình ảnh.

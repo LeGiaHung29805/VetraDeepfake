@@ -3,9 +3,10 @@ from ..decision_policy.rules import direct_auth
 from ..knowledge_releases.service import question as question_text
 from ..storage.db import one, rows
 from ..storage.transactions import Problem, now
+from ..verification.presentation import context_state
 
 
-def context(c, a, r, at=None):
+def context(c, a, r, at=None, *, include_vee=False):
     at = at or now()
     owner(c, a, r, write=False, at=at)
     s = one(
@@ -36,7 +37,8 @@ def context(c, a, r, at=None):
         "SELECT question_id,reason_code,ordinal,intent_code FROM asked_questions WHERE request_id=:r AND closed_version IS NULL",
         r=r,
     )
-    if question and not direct_auth(c, r) and question_text(c, r, question.intent_code):
+    direct = direct_auth(c, r)
+    if question and not direct and question_text(c, r, question.intent_code):
         out["current_question"] = {
             k: question[k] for k in ("question_id", "reason_code", "ordinal")
         }
@@ -62,6 +64,8 @@ def context(c, a, r, at=None):
                 "depends_on": list(map(str, f.parents)),
             }
         )
+    if include_vee:
+        out["vee_state"] = context_state(out, direct=direct)
     return out
 
 

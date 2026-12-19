@@ -1,18 +1,26 @@
-from typing import Annotated
+from typing import Annotated, Literal
 from uuid import UUID, uuid4
 
 from fastapi import Query, Request, Response
+from pydantic import BaseModel
 from starlette.concurrency import run_in_threadpool
 
 from ..access import auth
 from ..access.scope import owner
 from ..history.queries import history
 from ..monitoring import telemetry
-from ..storage.purge import remove
+from ..storage.purge import receipt, remove
 from ..storage.transactions import Problem
 from ..verification import views
+from ..verification.presentation import wire_response
 from . import service
 from .store import accept
+
+
+class DeletionStatus(BaseModel):
+    event_id: UUID
+    status: Literal["REQUESTED", "PURGING", "RETRY_WAIT", "BLOCKED", "VERIFIED"]
+    vee_state: Literal["CANCELLED", "DELETION_PENDING", "DELETION_DONE"]
 
 
 def mount(router, db, test, prefix, Token):
@@ -74,9 +82,11 @@ def mount(router, db, test, prefix, Token):
         return result
 
     @router.get("/jobs/{request_id}")
-    def read(request_id: UUID, token: Token):
+    def read(request_id: UUID, request: Request, token: Token):
         with db.begin() as c:
-            return views.assessment(c, auth.bearer(c, token, test), request_id)
+            return wire_response(
+                request, views.assessment(c, auth.bearer(c, token, test), request_id)
+            )
 
     @router.delete("/jobs/{request_id}", status_code=202)
     def delete(request_id: UUID, request: Request, token: Token):
@@ -84,7 +94,14 @@ def mount(router, db, test, prefix, Token):
             event = remove(
                 c, auth.bearer(c, token, test), request_id, request.headers["idempotency-key"]
             )
-            return {"event_id": event, "status": "ACCEPTED"}
+            return wire_response(
+                request, {"event_id": event, "status": "ACCEPTED", "vee_state": "DELETION_PENDING"}
+            )
+
+    @router.get("/deletions/{event_id}", response_model=DeletionStatus)
+    def deletion(event_id: UUID, token: Token):
+        with db.begin() as c:
+            return receipt(c, auth.bearer(c, token, test), event_id)
 
     @router.get("/assessments")
     def page(

@@ -121,6 +121,10 @@ def test_ct01_ct02_ct08():
         for method in methods:
             assert paths[path][method]["security"] == [{"bearerAuth": []}]
     extras -= set(workflow)
+    receipt_path = "/api/v1/deepfake/deletions/{event_id}"
+    assert set(paths[receipt_path]) == {"get"}
+    assert paths[receipt_path]["get"]["security"] == [{"bearerAuth": []}]
+    extras.remove(receipt_path)
     assert len(extras) == 14
     assert {
         p.rsplit("/", 1)[1]

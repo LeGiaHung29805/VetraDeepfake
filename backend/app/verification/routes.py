@@ -9,6 +9,7 @@ from ..feedback.service import submit
 from ..history.replay import context
 from ..storage.transactions import Problem
 from . import service, views
+from .presentation import wire_response
 
 Version = Annotated[int, Field(strict=True, ge=0, le=2**63 - 1)]
 
@@ -91,7 +92,7 @@ def mount(router, db, test, Token):
 
     def command(request, token, sid, body, op, **data):
         with db.begin() as c:
-            return service.command(
+            result = service.command(
                 c,
                 auth.bearer(c, token, test),
                 sid,
@@ -101,6 +102,7 @@ def mount(router, db, test, Token):
                 body.expected_version,
                 **data,
             )
+            return wire_response(request, result)
 
     @router.post("/verify/answer")
     def answer(
@@ -125,10 +127,15 @@ def mount(router, db, test, Token):
             return service.session(c, service.lookup(c, auth.bearer(c, token, test), session_id))
 
     @router.get("/verify/sessions/{session_id}/context")
-    def read_context(session_id: UUID, token: Token):
+    def read_context(session_id: UUID, request: Request, token: Token):
         with db.begin() as c:
             a = auth.bearer(c, token, test)
-            return context(c, a, service.lookup(c, a, session_id))
+            return context(
+                c,
+                a,
+                service.lookup(c, a, session_id),
+                include_vee=request.url.path.startswith("/web/"),
+            )
 
     @router.post("/verify/sessions/{session_id}/stop")
     def stop(session_id: UUID, body: Change, request: Request, token: Token):

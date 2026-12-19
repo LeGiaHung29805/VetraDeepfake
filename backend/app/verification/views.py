@@ -10,6 +10,7 @@ from ..decision_policy.rules import ADVICE
 from ..evidence.timeline import VERSION, segments_for
 from ..storage.db import one, rows
 from ..storage.transactions import Problem, mac, now
+from .presentation import result_state
 
 
 def preview(c, r):
@@ -63,6 +64,8 @@ def event_view(e, segments):
 
 def assessment(c, a, r, revision=None):
     out = technical(c, a, r)
+    if revision is not None:
+        out.pop("knowledge_update_available", None)
     d = one(
         c,
         """SELECT d.*,f.include_explanation,s.expires_at,s.state FROM decision_snapshots d
@@ -84,6 +87,8 @@ def assessment(c, a, r, revision=None):
         "reasons": d.reason_codes,
         "policy": d.policy_version,
     }
+    if d.include_explanation is not None:
+        out["vee_result_state"] = result_state(d.action)
     out["facts"] = [
         {
             "id": f.fact_id,

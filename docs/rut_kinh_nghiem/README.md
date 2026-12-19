@@ -1,5 +1,7 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+**Ghép Vee với backend và RAG** · Khi xử lý xung đột, giữ kiểm tra quyền nguồn câu hỏi, telemetry và bước xóa dữ liệu khi đọc phiên lỗi. Một ca schema bắt được trường Vee lọt vào ngữ cảnh chuẩn hóa nội bộ. Đưa trường trình bày ra riêng cho `/web` và chạy lại toàn bộ 141 bài kiểm thử. Kiểm bổ sung việc ghim R1 sau khi phát hành R2 và khi thẻ bị thu hồi.
+
 **Đóng gói nhánh phụ thuộc** · Tạo bốn commit theo thứ tự trên worktree riêng từ develop. Chỉ chuyển các tệp dự án trong phạm vi đã rà và giữ chỉ mục đặc tả Agent. Hai lượt kiểm PostgreSQL song song vướng ở bước chuẩn bị schema. Chạy tuần tự cho kết quả 135 ca backend và sáu luồng HTTPS đều đạt.
 
 ## 19/12/2026 · Checkout và nhả nhánh sau push

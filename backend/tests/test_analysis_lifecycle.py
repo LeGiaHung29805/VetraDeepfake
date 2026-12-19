@@ -1,4 +1,5 @@
 from pathlib import Path
+from subprocess import CalledProcessError
 from uuid import uuid4
 
 import pytest
@@ -90,7 +91,7 @@ def test_two_owners_and_late_completion(env):
     assert delete(b, ub).status_code == 404
     with env.worker.begin() as c:
         job = claim(c, "late")
-    assert a.get(url).json()["state"] == "RUNNING"
+    assert a.get(url).json()["vee_state"] == "EXTRACTING"
     receipt = delete(a, ua)
     assert receipt.status_code == 202 and receipt.json() == delete(a, ua).json()
     assert a.get(url).status_code == 404 and upload(a, ua).status_code == 404
@@ -98,6 +99,15 @@ def test_two_owners_and_late_completion(env):
         complete(c, job, None)
     assert run_once(env.worker)
     assert not run_once(env.worker)
+    from backend.app.storage.purge import purge
+
+    receipt_url = W + "/deletions/" + receipt.json()["event_id"]
+    assert receipt.json()["vee_state"] == "DELETION_PENDING"
+    assert a.get(receipt_url).json()["vee_state"] == "CANCELLED"
+    assert b.get(receipt_url).status_code == 404
+    assert purge(env.purge, job.request_id, lambda _: None)
+    assert a.get(receipt_url).json()["vee_state"] == "DELETION_DONE"
+    assert b.get(receipt_url).status_code == 404
     assert post(b, U + "/auth/logout", {}, ub["csrf_token"]).status_code == 204
     assert b.get(W + "/assessments").status_code == 401
 
@@ -111,6 +121,7 @@ def test_results(env, monkeypatch):
         assert run_once(env.worker)
         item = web.get("/web" + res.headers["location"]).json()
         assert item["state"] == "COMPLETED" and item["technical"]["status"] == status
+        assert item["vee_state"] == ("RESULT_AVAILABLE" if status == "OK" else "ABSTAIN")
         assert item["reason_code"] == "MEDIA_EXPIRED" and item["simulated"]
     page = web.get(W + "/assessments?limit=1").json()
     other = web.get(W + "/assessments", params={"limit": 1, "cursor": page["next_cursor"]}).json()
@@ -122,6 +133,17 @@ def test_results(env, monkeypatch):
     assert run_once(env.worker)
     item = web.get("/web" + res.headers["location"]).json()
     assert item["state"] == "FAILED" and item["reason_code"] == "INFERENCE_FAILED"
+    assert item["vee_state"] == "INCONCLUSIVE"
+
+    def decode_failure(_):
+        raise CalledProcessError(1, "ffmpeg")
+
+    monkeypatch.setattr("backend.app.jobs.runner.measure", decode_failure)
+    bad = upload(web, user, key="decode")
+    assert bad.status_code == 202
+    assert run_once(env.worker)
+    item = web.get("/web" + bad.headers["location"]).json()
+    assert item["reason_code"] == "DECODE_FAILED" and item["vee_state"] == "DECODE_ERROR"
 
 
 def test_exact_upload_limit_and_queue(env, tmp_path, monkeypatch):
