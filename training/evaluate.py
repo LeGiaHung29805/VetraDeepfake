@@ -15,6 +15,28 @@ def stat(y,p):
     return o|metrics(y,p)|{"ap":float(average_precision_score(y,p)),
         "roc_auc":float(roc_auc_score(y,p)),"eer_approx":float((f[i]+1-t[i])/2)}
 
+FPR_LIMIT = 0.02
+
+def select_threshold(y, p):
+    # Descending thresholds keep tied scores together. Prefer the highest
+    # threshold on equal recall and never select a no-alert solution.
+    fpr, recall, thresholds = roc_curve(y, p, drop_intermediate=False)
+    valid = np.flatnonzero((fpr <= FPR_LIMIT) & (recall > 0))
+    if not valid.size:
+        return None
+    return float(thresholds[valid[np.argmax(recall[valid])]])
+
+def alert_stats(y, p, threshold):
+    alert = p >= threshold
+    fp = int(np.sum(alert & (y == 0)))
+    tp = int(np.sum(alert & (y == 1)))
+    negatives = int(np.sum(y == 0))
+    positives = int(np.sum(y == 1))
+    fpr = fp / negatives
+    return dict(fp=fp, tn=negatives-fp, tp=tp, fn=positives-tp,
+                fpr=fpr, meets_fpr_limit=fpr <= FPR_LIMIT,
+                recall=tp/positives, fdr=fp/(tp+fp) if tp+fp else None)
+
 def compare(cache,report):
     ix=json.loads((cache/"index.json").read_text(encoding="utf8"))
     r=json.loads(report.read_text(encoding="utf8"))
@@ -30,11 +52,23 @@ def compare(cache,report):
     g=np.unique(groups)
     v,a=sigmoid(x[:,2]),sigmoid(x[:,3])
     probs={"M1C":v,"M2B":a,"mean":(v+a)/2,"soft_or":1-(1-v)*(1-a)}
+    operating = {}
+    val = data["validation"]
     for name in ("M3","M4"):
         m=r["models"][name]
-        probs[name]=sigmoid(logits(x,np.array(m["weights"]),name)[0]/m["temperature"])
+        weights = np.array(m["weights"])
+        vp = sigmoid(logits(val,weights,name)[0]/m["temperature"])
+        threshold = select_threshold(target(val), vp)
+        probs[name]=sigmoid(logits(x,weights,name)[0]/m["temperature"])
+        point = operating[name] = dict(threshold=threshold, fpr_limit=FPR_LIMIT)
+        if threshold is None:
+            point["reason"] = "No positive validation recall within FPR limit"
+            continue
+        point["validation"] = alert_stats(target(val), vp, threshold)
+        point["test"] = alert_stats(y, probs[name], threshold)
     res={"synthetic":bool(demo or r["synthetic"]),"input_sha256":r["input_sha256"],
          "threshold":0.5,"test_groups":len(g),"coverage":{},
+         "fusion_alerts":operating,
          "per_channel_raw":{"M1C_yV":stat(x[:,0],v),"M2B_yA":stat(x[:,1],a)},
          "paired_any_tampering":{k:stat(y,p) for k,p in probs.items()}}
     for u in (0,1):

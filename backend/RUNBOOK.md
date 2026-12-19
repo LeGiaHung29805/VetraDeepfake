@@ -1,0 +1,120 @@
+# Vetra Backend 009, 004, 001, 002, 005 và 006
+
+Bản phát triển cục bộ trên Windows, Python 3.12, PostgreSQL 15.14. [Thiết kế](../specs/backend/README.md) · [Mô hình](../specs/backend/009-backend-foundation/data-model.md) · [Bằng chứng](../reports/backend-009-004.md).
+
+## Khởi động từ gốc repo
+
+Dùng PowerShell 7 và uv. Không cần dừng PostgreSQL của hệ thống. Script khởi tạo cụm riêng chỉ trên 127.0.0.1 cổng 55439. Khởi động lại sau khi tắt máy bằng cùng lệnh start. Nếu dùng vị trí PostgreSQL khác, cấu hình VETRA_PG_BIN trỏ tới thư mục có initdb, pg_ctl và pg_dump.
+
+```powershell
+uv sync --directory backend --python 3.12 --locked
+$py = (Resolve-Path backend/.venv/Scripts/python.exe).Path
+& $py backend/local_db.py start
+& $py -m alembic -c backend/alembic.ini -x target=test upgrade head
+& $py -m alembic -c backend/alembic.ini upgrade head
+& $py -m alembic -c backend/alembic.ini current
+Get-Command ffprobe, ffmpeg
+npm --prefix frontend ci
+npm --prefix frontend run build
+& $py -m backend.serve
+```
+
+Chỉ chạy một tiến trình API trên cổng 8443. Nếu cổng đang được dùng, kiểm tra tiến trình trước. Bản chạy foreground dừng bằng Ctrl+C. Kiểm tra và dừng riêng cụm Vetra sau khi ngừng các tiến trình truy cập bằng `& $py backend/local_db.py status` và `& $py backend/local_db.py stop`. Không dùng lệnh xóa thư mục dữ liệu để hạ phiên bản.
+
+API HTTPS cục bộ trả hợp đồng tại [openapi.json](https://127.0.0.1:8443/openapi.json). Chứng chỉ tự ký riêng cho loopback, không tự thay đổi kho tin cậy của hệ điều hành. Kiểm bằng chứng chỉ cục bộ trong cửa sổ PowerShell khác.
+
+```powershell
+$cert = Join-Path $env:LOCALAPPDATA 'VetraDeepfake/postgres/localhost.crt'
+curl.exe --cacert $cert https://127.0.0.1:8443/openapi.json
+```
+
+## Kết nối và quyền
+
+- Hai database độc lập `vetra` và `vetra_test`. Mỗi database dùng hậu tố vai trò `_migrate`, `_app`, `_worker`, `_purge`. Migration sở hữu bảng. Ứng dụng không có quyền ghi P1. Worker chỉ có quyền thêm kết quả. Tiến trình dọn xóa qua bản ghi cha và các khóa ngoại.
+- Thư mục `%LOCALAPPDATA%\VetraDeepfake\postgres` giữ cụm, thông tin đăng nhập, khóa và chứng chỉ riêng của người dùng Windows. Không chia sẻ local.env, admin.pw, thư mục data hay khóa TLS. Kết nối từ công cụ SQL bằng host 127.0.0.1, port 55439, database vetra, tài khoản vetra_app và mật khẩu lấy cục bộ từ VETRA_APP_URL. Không đưa chuỗi kết nối vào ticket hay lệnh có lưu lịch sử.
+- Tên biến ghi tại [.env.example](../.env.example). Khi có cấu hình riêng, truyền qua môi trường của tiến trình. Script không tự nạp .env ở gốc. Dùng khóa Fernet khác nhau giữa môi trường chạy và thử. Bản cục bộ có chung hồ sơ Windows, triển khai thật phải phân phối riêng bí mật theo vai trò.
+- Không tạo sẵn tài khoản hoặc cấp quyền quản trị từ web. Khi cần tạo nhân viên thật trên cụm phát triển, quản trị viên chạy `& $py -m backend.staff operator` ở terminal riêng. Có thể thay operator bằng case_reviewer, editor, reviewer hoặc publisher. Công cụ hỏi mật khẩu và khóa TOTP đã đăng ký trong ứng dụng xác thực. Không truyền bí mật bằng đối số.
+
+## Điều tra hồ sơ 006
+
+Mở [Khu vực vận hành](https://127.0.0.1:8443/#van-hanh) từ trang máy chủ, dùng tài khoản nhân viên có vai trò `operator` và mã TOTP 6 chữ số. Nếu cụm phát triển chưa có tài khoản, quản trị viên đã thiết lập khóa trong ứng dụng xác thực có thể cấp tài khoản tại terminal riêng từ gốc dự án.
+
+```powershell
+& .\backend\.venv\Scripts\python.exe -m backend.staff operator
+```
+
+1. Tạo hồ sơ bằng trang kiểm tra mẫu, xác minh và chốt. Muốn kiểm tra nhiều lần chốt trên cùng hồ sơ, mở sửa, cập nhật một dữ kiện và chốt lần nữa.
+2. Đăng nhập vận hành, chọn **Người dùng**. Bấm vào mã để xem các hồ sơ còn hiệu lực của người đó. Mã rút gọn chỉ để đọc, thao tác dùng mã đầy đủ. Có thể tìm theo phần đầu mã, thời điểm mở, tình huống, trạng thái, hướng dẫn hoặc quá thời gian. Mốc đầu tính cả thời điểm chọn, mốc cuối loại trừ. Giờ nhập theo thiết bị.
+3. Chọn một hồ sơ, xem **Tổng quan**, **AI Trace**, sau đó dùng Escape để quay lại danh sách đã lọc. Điểm P1 có thể trống. Mục **Hướng dẫn** lấy từ chính sách hiện hành của hồ sơ. Video, âm thanh và hội thoại bị khóa với vai trò vận hành.
+4. Bấm **Tải tóm tắt JSON** để lấy chín trường được phép của bản hiện tại. Tệp đã tải nằm ngoài quyền thu hồi của dịch vụ. Mỗi lần tải hoặc mở lại đều kiểm tra quyền. Chuyển tab sẽ ẩn thông tin, khi quay lại trình duyệt kiểm tra lại phiên. Kiểm tra định kỳ mỗi 30 giây khi trang đang hiển thị.
+
+Danh sách hiển thị tối đa 20 mục theo mặc định và báo khi còn kết quả. Thu hẹp bộ lọc để tra tiếp. [API và giới hạn](../specs/backend/contracts-v2.md) · [Ca kiểm](tests/test_case_investigation.py) · [Kiểm thử Chromium](../frontend/tests/operator.mjs). Hiện chưa có cursor hay màn hình phân công chuyên viên.
+
+## Kiểm tra video mẫu và quyền
+
+Mở [ứng dụng cùng nguồn](https://127.0.0.1:8443/). Đăng ký bằng biệt danh thử và mật khẩu riêng từ 12 ký tự. Gửi mẫu “Nhờ chuyển tiền”, đợi kết quả, bật rồi tắt quyền xem video. Tải lại trang và chọn dòng lịch sử để kiểm biên nhận. Mẫu “Video thiếu tín hiệu” cho trạng thái COMPLETED với ABSTAIN và điểm rỗng. Đăng xuất, đăng nhập tài khoản khác để kiểm tra cách ly. Giao diện Vite chạy riêng giữ bản trải nghiệm trên thiết bị.
+
+- API gốc dùng bearerAuth. Lớp cùng nguồn thêm /web trước U cho các thao tác phân tích, xác minh và phản hồi, dùng cookie phiên, Origin và X-CSRF-Token khi ghi. Máy chủ tự cấp bearer nội bộ 60 giây và kiểm lại phiên trong giao dịch. Gửi Idempotency-Key cho từng ý định ghi. Tài khoản và quyền dùng trực tiếp U như bảng bên dưới.
+- GET U/health và U/ready cần user. POST U/analyze nhận multipart media và trả 202, Location cùng mã hồ sơ. GET hoặc DELETE U/jobs/{request_id} đọc hoặc yêu cầu xóa. GET U/assessments nhận limit từ 1 đến 100 và cursor có chữ ký. /openapi.json mô tả phần đã mở.
+- Chỉ sáu MP4 khớp [danh sách SHA-256](app/analysis/fixtures.json) được xử lý. Media tối đa 30 MiB, 30 giây, 9.437.184 điểm ảnh. Phần bao multipart được thêm tối đa 64 KiB vào giới hạn byte toàn yêu cầu. 403 FIXTURE_ONLY chặn clip ngoài danh sách. Không lưu tệp tải lên sau lần tiếp nhận. Worker giải mã bản mẫu cục bộ, trả điểm minh họa tương ứng kịch bản. Không có video riêng để phát lại. Chọn quyền không phục hồi dữ liệu.
+- Lệnh chạy cục bộ đăng ký gói mẫu bằng vai trò migrate nếu thiếu, giữ nguyên con trỏ đã có. Worker dùng vai trò worker và kiểm phiên bản đã ghim. Bộ dọn chạy mỗi phút và không xác nhận xóa đối tượng ngoài kho mẫu. Đường thật vẫn đóng. Khi thay frontend, build lại và khởi động lại backend để cập nhật HTML.
+
+## Xem bằng chứng tại máy 005
+
+1. Mở [ứng dụng HTTPS](https://127.0.0.1:8443/), gửi mẫu **Nhờ chuyển tiền** và chờ hồ sơ hoàn tất. Trong **Bằng chứng minh họa**, chọn `frontend/public/samples/01-voice.mp4` từ thư mục dự án. Chọn nhầm `02-voice.mp4` sẽ bị từ chối, kể cả khi đổi tên tệp.
+2. Sau khi khớp SHA-256 và thời lượng, nhấn **Xem đoạn**. Video bắt đầu ở giây 6 và dừng ở giây 12. Đổi sang **Giọng nói** để nghe lại. Âm lượng, lời và chữ minh họa không xác định danh tính. Mẫu 02 dùng giây 0–6. Mẫu 08 không có âm thanh hay đoạn để tua.
+3. Mở xác minh rồi chọn **Phản hồi về bản hiện tại** theo số bản trên màn hình. Mục **Đoạn minh họa** ghi nguồn, khoảng và gửi đúng ID trong manifest. Đổi hồ sơ, rút quyền video, ẩn tab hoặc đăng xuất sẽ đóng tệp. Mở lại cần chọn tệp lần nữa. Quá trình ghép chỉ đọc tại máy và kiểm lại quyền, không gửi video hay gia hạn.
+4. Hồ sơ cũ thiếu liên kết hợp lệ trả `NO_SEGMENT`. Muốn thử mốc mới, gửi một lượt mẫu mới. Không sửa các bản đã chốt.
+
+API cho chủ hồ sơ là `GET /api/v1/deepfake/assessments/{request_id}/evidence` với Bearer hoặc đường dẫn cùng nguồn có tiền tố `/web` với cookie và X-CSRF-Token. Phản hồi riêng tư `no-store` có phiên bản, R, hạn hồ sơ, digest nguồn, thời lượng, trạng thái kênh, lý do thiếu và các đoạn. Mã 401 khi phiên đã mất hiệu lực, 404 khi hồ sơ ngoài phạm vi, 409 khi chưa hoàn tất. [Manifest mẫu](app/analysis/fixtures.json) và [cách mở rộng](app/evidence/README.md). Chính sách hiện tại chỉ cho phép ghép tại máy. Máy chủ không phát byte, không cấp URL kho và không cho chuyên viên xem media.
+
+## Xác minh và chốt hướng dẫn 002
+
+**Thử ngoại lệ OTP (T007)** · Chọn **Yêu cầu mã OTP** và gửi video mẫu. Khi có kết quả, cảnh báo **Không chia sẻ mã OTP** xuất hiện trước khi bạn mở phiên. Bấm **Bắt đầu xác minh**. Kiểm tra hướng dẫn **Tạm dừng** và không có câu chủ động. Trong mục bổ sung, thử chọn **Yêu cầu mã xác thực** → **Không**, xem đề xuất và xác nhận. Hướng dẫn vẫn là **Tạm dừng**, kèm lý do lời xác nhận khác với quan sát. Chốt rồi mở sửa và tải lại để kiểm tra. Mẫu 01 bên dưới vẫn có câu hỏi tiếp theo khi chuyển sang Tạm dừng.
+
+1. Tại trang HTTPS chọn **Nhờ chuyển tiền**, gửi mẫu và bấm **Bắt đầu xác minh**. Câu đầu hỏi về thúc giục. Trả lời Có để chuyển sang Tạm dừng. Tải lại trang trong cùng tab để kiểm tra câu thứ hai và điểm 0,79.
+2. **Bỏ qua câu này** chỉ bỏ một câu. **Dừng hỏi** giữ các dữ kiện đã xác nhận. Chọn **Tự bổ sung** từ đầu để tạo phiên không hỏi. Tối đa ba câu chủ động trong cả phiên, kể cả khi mở sửa.
+3. **Chốt hướng dẫn**, **Mở sửa hướng dẫn** và rút dữ kiện bị thúc giục. Mở phần bổ sung để đổi giá trị, xem đề xuất rồi xác nhận hoặc bỏ. Thử chốt lần nữa và so sánh lịch sử. Ca **Phỏng vấn lồng tiếng** còn cho thử rút câu cha và kiểm tra câu phụ thuộc.
+4. Để thử góp mã, xác nhận Có cho một chủ đề đủ điều kiện như PAY. Đánh dấu đồng ý khi chốt, sau đó chọn **Rút quyền góp mã**. Không dùng quyền chat hoặc quyền cải thiện mô hình thay thế. Mở phần phản hồi để góp ý về bản đang xem.
+5. Chạy kiểm thử HTTPS như cuối tài liệu. Bộ kiểm thử tự dựng schema riêng và đóng máy chủ thử. Dữ kiện xác nhận của một hồ sơ không được dùng để điền hồ sơ mới.
+
+Nguồn ASR/OCR và mốc thời gian trong môi trường mẫu là dữ liệu minh họa. Backend dùng luật policy-4.4, bộ câu cố định default-v1, hướng dẫn mẫu và không gọi dịch vụ sinh văn bản. [Điểm mở rộng](../specs/backend/002-verification-policy/integration.md).
+
+## Hợp đồng 004 đang hoạt động
+
+U = `/api/v1/deepfake`, A = `/api/v1/admin`. Đăng nhập và quyền dùng lớp web cùng nguồn. Mọi POST/PUT cần Origin khớp VETRA_WEB_ORIGIN, mặc định của backend.serve là https://127.0.0.1:8443, và Idempotency-Key mới cho ý định mới. Đăng nhập xác thực lại, không phát lại cookie từ bộ nhớ đệm. Với PUT và logout, gửi cookie đúng miền và X-CSRF-Token nhận khi đăng nhập hoặc từ GET me.
+
+| Phương thức | Đường dẫn | Dữ liệu |
+|---|---|---|
+| POST | U/auth/register | handle dài 3–60 ký tự, display_name dài 1–100, password dài 12–256. Chỉ tạo user. |
+| POST | U/auth/login hoặc A/auth/login | handle, password và otp đối với nhân viên. Cookie Secure, HttpOnly, SameSite Strict. |
+| GET | U/auth/me hoặc A/auth/me | Hồ sơ, khả năng hiện hành, hạn và csrf_token. |
+| POST | U/auth/logout hoặc A/auth/logout | Hủy phiên ở server, trả 204. |
+| GET | U/assessments/{request_id}/consents | Phiên bản chung, 4 phạm vi mặc định tắt và tối đa 50 biên nhận gần nhất. |
+| PUT | U/assessments/{request_id}/consents/{scope} | enabled, expected_version, notice_version lấy từ GET. Scope thuộc media, chat, training, share_codes. Khi 409 hãy đọc lại trước khi xác nhận tiếp. |
+
+Phát lại cùng khóa trả biên nhận gốc. Muốn biết quyền hiện hành luôn đọc GET. Không dùng biên nhận làm vé truy cập. Phiên user có hạn 8 giờ, nhân viên 1 giờ. Tối đa 12 lần xác thực mỗi tên và 60 lần mỗi IP trong cửa sổ một phút. Các giá trị này là cấu hình thử. Quyền training chỉ là cờ đồng ý.
+
+## Migration và kiểm tra
+
+| Mốc | Phạm vi |
+|---|---|
+| m01 | Tổ chức, danh tính, gói mô hình, phát hành, ghim, hồ sơ, biên nhận và outbox |
+| m02 | Lease, kênh, tài sản, P1, căn cứ, trace và sổ xóa |
+| m03 | Lượt, đề xuất chuẩn hóa, dữ kiện phụ thuộc, quyết định, chốt, quyền và góp mã |
+| m04 | Nguồn, duyệt, thu hồi, review và chỗ dành cho ngân sách diễn giải |
+| m05 | Hạn chế quyền ghi, chặn quan hệ sai chủ, chặn sự kiện cũ và phụ thuộc vòng |
+| m06 | Kiểm hạn tài sản, trạng thái hồ sơ, nguồn đồng ý và chỉ mục |
+
+Dùng migration mới khi thay schema. Sao lưu và thử nâng cấp trên bản sao trước. Migration chỉ tiến, giữ đường đọc tương thích để quay lui. Phục hồi ngoại tuyến cần đối chiếu sổ xóa độc lập và quyết định thu hồi mới hơn bản sao trước khi mở truy cập. Không đưa bản sao chứa dữ liệu cá nhân vào test.
+
+```powershell
+& $py -m pytest -q backend/tests tests/contracts
+& $py -m ruff check backend tests/contracts
+# Có Playwright Chromium và frontend/dist. Nếu dùng Chromium có sẵn, đặt CHROMIUM_PATH tới file thực thi.
+$env:VETRA_BROWSER_TEST = '1'
+& $py -m pytest -q backend/tests/test_browser.py
+npm --prefix frontend test
+```
+
+Chạy từng tiến trình pytest lần lượt vì các migration cùng thao tác quyền trên schema public. Bộ tích hợp tạo và dọn schema ngẫu nhiên trong vetra_test. Dùng tài khoản dựng không có quyền ra mạng provider. Kiểm thử trình duyệt dùng HTTPS loopback cổng ngẫu nhiên. Chính sách fixture-v1 chỉ dùng mẫu. Xác minh 002 dùng dữ liệu mẫu. Chưa mở review của chuyên viên hoặc suy luận thật.

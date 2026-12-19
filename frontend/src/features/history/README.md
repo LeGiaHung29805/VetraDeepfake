@@ -1,6 +1,6 @@
 # Danh sách và tiếp tục hồ sơ
 
-Mốc [006-evidence-ui](../../../../specs/006-evidence-ui/spec.md) · phạm vi cần triển khai.
+Mốc [frontend/002-evidence-ui](../../../../specs/frontend/002-evidence-ui/spec.md) · phạm vi cần triển khai.
 
 - **Đầu vào:** Danh sách assessment theo trang.
 - **Xử lý:** Mở đúng request_id, nối lại phiên tương ứng và cập nhật danh sách sau khi xóa.

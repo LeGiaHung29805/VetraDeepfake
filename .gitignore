@@ -8,6 +8,10 @@ __pycache__/
 artifacts/
 runs/
 models/
+!specs/training/models/
+specs/training/models/**
+!specs/training/models/**/
+!specs/training/models/**/*.md
 !frontend/src/features/admin/models/
 training/data/
 data/private/

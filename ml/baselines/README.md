@@ -1,6 +1,6 @@
 # M0 kiểm tra thiên lệch nguồn
 
-Mốc [003-media-branches](../../specs/003-media-branches/spec.md) · phạm vi cần triển khai.
+Mốc [training/003-single-channel-training](../../specs/training/003-single-channel-training/spec.md) · phạm vi cần triển khai.
 
 - **Đầu vào:** Metadata và nhãn có can thiệp ở ít nhất một kênh.
 - **Xử lý:** Fit chuẩn hóa và logistic trên train. So kết quả validation theo nguồn, thời lượng và bitrate.

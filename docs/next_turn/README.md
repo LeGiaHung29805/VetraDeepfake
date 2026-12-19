@@ -1,0 +1,184 @@
+# Tiếp tục train VetraDeepfake
+
+**19/12/2026 · backend/003 T001–T006 · Chờ review** · Nhánh `feature/knowledge-management-workflow`, worktree C:/Users/Acer/.codex/worktrees/knowledge-management-workflow/VetraDeepfake. [Bàn giao hiện hành](C:/Users/Acer/.codex/worktrees/knowledge-management-workflow/VetraDeepfake/docs/next_turn/README.md) · [Thiết kế](C:/Users/Acer/.codex/worktrees/knowledge-management-workflow/VetraDeepfake/specs/backend/003-knowledge-release/workflow.md) · [Báo cáo](C:/Users/Acer/.codex/worktrees/knowledge-management-workflow/VetraDeepfake/reports/knowledge-management-workflow.md). Nguồn/scan/biên tập/riêng tư/test/duyệt/build/publish/revoke/rollback và frontend đã nối; 141/141 hồi quy và ba ca kiểm lại qua, build/npm test/Ruff/Prettier/42 checksum qua. Hai DB m10/68 bảng, backup ngoài Git; HTTPS8443 chạy worktree mới, listener34988/launcher13656 lúc kiểm. Chỉ connector tổng hợp; nguồn thật/cursor/tải lớn còn mở. Chưa cấp STAFF hoặc seed corpus dev. Giữ nguyên 101 tệp phụ thuộc và worktree cũ, không sửa mã ở cây E này hoặc agent/training; chỉ thêm ghi chú bàn giao/kinh nghiệm. Chưa commit/push/merge, main/develop giữ nguyên; chờ người dùng review.
+
+**19/12/2026 · backend/003 US3 · Chờ review** · Nhánh feature/003-knowledge-release từ develop 742ca0d, worktree C:/Users/Acer/.codex/worktrees/003-knowledge-release/VetraDeepfake. [Tích hợp](C:/Users/Acer/.codex/worktrees/003-knowledge-release/VetraDeepfake/specs/backend/003-knowledge-release/integration.md) · [Bằng chứng](C:/Users/Acer/.codex/worktrees/003-knowledge-release/VetraDeepfake/reports/backend-003.md). T007–T008 TESTED_SYNTHETIC, T001–T006 còn hoãn theo spec. 128/128 hồi quy qua, năm luồng HTTPS và năm ca bổ sung kiểm lại; build/typecheck/npm test/Ruff/Prettier/checksum qua. m09 đã áp dụng vetra/vetra_test, mỗi bên 63 bảng, dump trước nâng ngoài Git. R1/R2, quyền nguồn/thu hồi, rollback và cạnh tranh head được kiểm; UI chủ và Vận hành → Bộ hướng dẫn đã nối. API HTTPS 8443 chạy từ worktree 003, listener 28476/launcher 2748 lúc bàn giao; luôn kiểm tiến trình thật trước thao tác. Không tự nạp bộ hoặc tạo STAFF mặc định trên dev; dùng CLI backend.knowledge ở terminal riêng với publisher/TOTP khi có manifest duyệt. Các ảnh R1/R2 là schema thử đã dọn. Có 80 tệp phụ thuộc 007–008 chưa commit, manifest ở artifacts/backend-003-dependency.json; diff từ develop gồm cả phụ thuộc. Worktree 007/008 giữ nguyên. Không sửa agent/training, chưa commit/push/merge, main/develop giữ nguyên. Thư mục gốc chỉ thêm bàn giao/kinh nghiệm.
+
+**19/12/2026 · backend/008 · Chờ review** · Nhánh feature/008-system-monitoring, từ develop 742ca0d; worktree C:/Users/Acer/.codex/worktrees/008-system-monitoring/VetraDeepfake. [Tích hợp](C:/Users/Acer/.codex/worktrees/008-system-monitoring/VetraDeepfake/specs/backend/008-system-monitoring/integration.md) · [Bằng chứng](C:/Users/Acer/.codex/worktrees/008-system-monitoring/VetraDeepfake/reports/backend-008.md). 008 T001–T008 kiểm TESTED_SYNTHETIC: 110/110 hồi quy, bốn luồng HTTPS, hai ca bổ sung kiểm lại, build/typecheck/npm test/Ruff/Prettier/checksum qua. m08 đã áp dụng vetra và vetra_test, mỗi bên 61 bảng, dump ngoài Git trước nâng. API HTTPS 8443 đã chạy từ worktree 008; PID listener 32 lúc kiểm, launcher 24420; luôn kiểm listener thật trước thao tác. [Vận hành](https://127.0.0.1:8443/#van-hanh) → Sức khỏe dịch vụ cần operator/TOTP cấp riêng. Một worker CPU fixture n=6, chưa đo 2/4/GPU hoặc suy luận thật; 001 T009/010 IN07/operations đầy đủ còn mở. 46 tệp phụ thuộc 007 nhập nguyên snapshot chưa commit; manifest ở artifacts/backend-008-dependency.json. Worktree 007 giữ nguyên. Diff từ develop gồm cả 007, review phụ thuộc trước khi tích hợp. Không sửa agent/training, chưa commit/push/merge, main/develop giữ nguyên. Thư mục gốc E:/NCKH 2026-2027/VetraDeepfake chỉ bổ sung bàn giao/kinh nghiệm.
+
+**19/12/2026 · backend/007 và frontend/006 · Chờ review** · Nhánh feature/007-human-review từ develop 742ca0d, worktree C:/Users/Acer/.codex/worktrees/develop-integration/VetraDeepfake. [Phạm vi](C:/Users/Acer/.codex/worktrees/develop-integration/VetraDeepfake/specs/backend/007-human-review/integration.md) · [Bằng chứng](C:/Users/Acer/.codex/worktrees/develop-integration/VetraDeepfake/reports/backend-007.md). T001–T006 và frontend/006 T003 đã kiểm bằng nguồn tổng hợp: review theo bản chốt, nhận nguyên tử, phân quyền chat, hủy khi mở sửa/xóa/rút nguồn cuối và ý kiến/outbox một lần. Đã kiểm thành công 100 ca riêng, gồm các ca được kiểm lại sau sửa; build, npm test, Ruff, Prettier và 42 checksum gốc qua. Database phát triển và kiểm thử đã lên m07, sao lưu vetra ngoài Git. [Chuyên viên HTTPS](https://127.0.0.1:8443/#chuyen-vien) cần STAFF/case_reviewer/TOTP được cấp riêng. Chủ gửi trong Tùy chọn hồ sơ sau khi xác nhận dữ kiện và cấp quyền chat. Media từ xa chờ 005/EV01–04; RV05 dùng adapter dựng, không nghiệm thu byte. API đã khởi động lại. Không sửa agent/training. Chưa commit, push hoặc merge; develop và main giữ nguyên. Chờ review trước yêu cầu tích hợp tiếp theo. Thư mục gốc E:/NCKH 2026-2027/VetraDeepfake giữ nguyên mã đang sửa; chỉ bổ sung bàn giao/kinh nghiệm.
+
+**19/12/2026 · Git · Đã push Vee và merge vào develop** · Theo yêu cầu người dùng, nhánh 001-vee-integration đã được push tại 1e36535, gồm mã tích hợp Vee 8bd4b05 và quy tắc Git. Đã merge và push develop tại 0a8fc41. main giữ nguyên 165d326. Nhánh mới dùng feature/ cho tính năng hoặc bổ sung chức năng, fix/ cho sửa lỗi; Agent.md, CONTRIBUTING và skill cùng script đã đồng bộ. Năm kiểm thử Git, Ruff, build frontend và 42 tệp gốc đều qua. [CI của merge](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/50349390575). Worktree tích hợp hiện ở develop tại C:/Users/Acer/.codex/worktrees/develop-integration/VetraDeepfake. Thư mục gốc E:/NCKH 2026-2027/VetraDeepfake giữ nguyên nhánh và mã đang sửa, chỉ đồng bộ quy tắc Git và bàn giao. Chưa được phép merge main; cần người dùng review và đồng ý rõ ràng. Agent và training không thay đổi.
+
+**18/12/2026 · M1 T005–T006 · Chờ review** · Nhánh `003-m1-architecture` từ `165d326`. [Báo cáo RGB và SHAP](../../reports/m1-architecture-44.md) · [Lệnh kiểm lại](../../training/AP-RUNS.md). `vetra-ap-arch-e44`, `vetra-ap-arch-r44`, `vetra-ap-arch-x44` v1 COMPLETE, không cần gửi lại. Kết quả kiểm gồm E01 ở `artifacts/ap-runs/architecture44/verified.json`, 130 epoch và 30 kiểm thử CPU qua. SmallCNN dẫn đầu trên RGB ở seed 44, chưa chốt M1. Ưu tiên [T007](../../specs/training/models/M1/tasks.md) chạy LR 0,0001 cho A, hai LR cho B khi có trọng số phù hợp. X-B còn thiếu. Chọn kiến trúc trước E05–E08. Chưa dùng calibration hoặc test, chưa chuyển Fusion. Giữ thay đổi khác trong cây làm việc chung. Chưa commit hoặc merge.
+
+**18/12/2026 · M1A T010 · Đã đo nhóm tần số** · Nhánh `003-m1-frequency`, gốc `165d326`. [Báo cáo](../../reports/m1-frequency-44.md) và [lệnh tái lập](../../training/AP-RUNS.md). Ba job riêng tư `vetra-ap-fft44`, `vetra-ap-dct44`, `vetra-ap-haar44` v1 COMPLETE, không cần gửi lại. Đã kiểm năm phiên seed 44 và 357 epoch trong `artifacts/ap-runs/frequency44/verified.json`, 26 kiểm thử CPU qua. E03 dẫn đầu tạm thời với 125 TP và 51 FP. Sau vòng chọn kiến trúc mới tiếp tục [T008–T010](../../specs/training/models/M1/experiments/M1A/tasks.md) cho E05–E07, rồi chọn hai nhóm cho E08. Còn thử thuật toán và xác nhận ứng viên cuối với đối chứng trên seed 44, 45, 46. Chưa khóa M1 hoặc chấm test. Giữ nguyên thay đổi của các phiên khác. Chưa commit hay merge.
+
+**18/12/2026 · backend/006 và frontend/004 · Chờ review** · Nhánh `006-case-investigation`, gốc `165d326`. [T001–T003](../../specs/backend/006-case-investigation/tasks.md) gồm bốn API chỉ đọc, lọc, truy vết và xuất chín trường trong tổ chức. [88/88 ca qua](../../reports/acceptance.md), build, npm test, Ruff và Prettier qua. [Giao diện](https://127.0.0.1:8443/#van-hanh) yêu cầu operator và TOTP, chưa có tài khoản vận hành trên cụm phát triển. Xem [runbook](../../backend/RUNBOOK.md) và ảnh mẫu cục bộ trong `artifacts/review-006/`. Giữ m06. T004–T006 hoãn cùng cursor theo snapshot và kiểm xuất mở rộng. Không sửa agent và training. Cây làm việc còn thay đổi của nhiều lượt, chưa commit hoặc merge. Chờ người dùng review và đồng ý rõ ràng trước khi merge vào main.
+
+**18/12/2026 · training/003 T011–T012 · Dừng sớm** · Nhánh `003-early-stopping`, tiếp nối công việc `003-m1-experiments`, cùng gốc `165d326`. [Kết quả M1 seed 44](../../reports/m1-comparison.md) và [quy trình mới](../../training/AP-RUNS.md). Hai run riêng tư `vetra-ap-rgb44` và `vetra-ap-srm44` v1 COMPLETE. Không gửi lại. Đã kiểm 141 epoch, 23 kiểm thử CPU qua. E01 dừng 79, E04 dừng 62. Chưa chọn M1, chưa train M2 bằng lịch mới, chưa chuyển Fusion. E02, E03, E03-W đã đo ở đợt sau. Còn các biến thể optimizer/loss và cặp E-A/E-B ở hai LR. Chỉ dùng seed 44 đã chạy lại nếu cùng mã, dữ liệu và giao thức. Các phiên khác thay đổi nhánh trong cùng thư mục, kiểm tra Git trước khi sửa. Chưa commit.
+
+**18/12/2026 · backend/005 · Chờ review** · Nhánh `005-media-evidence`, gốc `165d326`. [T001–T004 và T007](../../specs/backend/005-media-evidence/tasks.md) đã kiểm trên mẫu. [83/83 ca](../../reports/acceptance.md) gồm HTTPS, PostgreSQL, kiểm phiên bản cũ, sáu mẫu, từ chối đổi hash và ID. Build, npm test, Ruff qua. [Chạy tại máy](https://127.0.0.1:8443/) theo [runbook](../../backend/RUNBOOK.md). Giữ m06, chưa thay schema. Dùng lượt mẫu mới để kiểm tua. T005–T006 chờ quyết định lưu media và T008 chờ 010 T008. Không sửa agent hoặc training. Cây làm việc chung còn thay đổi từ các lượt trước. Chưa commit hay merge, cần người dùng review và đồng ý rõ ràng trước khi merge vào main.
+
+**18/12/2026 · backend/002 T007 · Chờ review** · Nhánh `002-otp-exception`, gốc `165d326`. [64 ca qua](../../reports/acceptance.md) gồm PostgreSQL và Chromium. [Thử mẫu 03](https://127.0.0.1:8443/) theo [runbook](../../backend/RUNBOOK.md). Cảnh báo OTP xuất hiện trước khi mở phiên. AUTH trực tiếp có từ đầu giữ PAUSE và 0 câu. Khi có muộn, giữ số câu đã phát và đóng câu chờ. [T008](../../specs/backend/002-verification-policy/tasks.md) chờ 005 T004, 010 T009 và bộ trích được duyệt. Không sửa agent hay training. Chưa commit hoặc merge, chờ người dùng review và đồng ý trước khi merge vào main.
+
+**18/12/2026 · agent/001 · Bản nháp chờ duyệt** · Nhánh `001-agent-orchestration` từ `165d326`. [Ba quyết định phạm vi](../../specs/agent/README.md) · [Đặc tả Vee](../../specs/agent/001-agent-orchestration/spec.md) · [Ca kiểm](../../specs/agent/001-agent-orchestration/quickstart.md). Spec Kit đã nhận đủ tài liệu, kiểm liên kết và ánh xạ 11 yêu cầu, 7 tiêu chí, 16 ca dự kiến, 22 task còn mở. Chưa triển khai hoặc chạy AG01–16. Sau duyệt, bắt đầu [T001–T002](../../specs/agent/001-agent-orchestration/tasks.md) bằng cách kiểm lại ngoại lệ OTP của 002 T007 và khóa bộ thử. Nhiều phiên cùng đổi nhánh trong thư mục này. Kiểm nhánh và đặt SPECIFY_FEATURE_DIRECTORY theo đường dẫn agent trước khi tiếp tục. Chưa commit hay merge.
+
+**18/12/2026 · backend/002 · Chờ người dùng review** · Nhánh `002-verification-policy`, gốc `165d326`. [Hồ sơ máy chủ](https://127.0.0.1:8443/) · [Cách chạy](../../backend/RUNBOOK.md) · [Hợp đồng và điểm mở rộng](../../specs/backend/002-verification-policy/integration.md) · [Nghiệm thu](../../reports/acceptance.md). Đã nối phiên, lịch sử quyết định, phản hồi và quyền góp mã với frontend trên PostgreSQL m06. Chỉ dùng nguồn minh họa, không gọi mô hình sinh văn bản. 58/58 ca pytest qua, gồm kiểm trình duyệt HTTPS. npm run build, npm test và Ruff đều qua. Phần tích hợp nguồn thực chờ 005 và gói đã kiểm. Không sửa agent hoặc training. Quy tắc [vetra-feature-branch](../../.agents/skills/vetra-feature-branch/SKILL.md) yêu cầu người dùng review và đồng ý rõ ràng trước khi merge vào main. Chưa commit. Nhiều thay đổi từ các mốc trước còn nằm trong cùng thư mục. Soát phạm vi từng tệp trước khi chuẩn bị commit.
+
+**18/12/2026 · backend/001, 004 T003, frontend/005 T003** · Nhánh `001-analysis-api`, gốc `165d326`. [45 ca qua](../../reports/acceptance.md) gồm Chromium và PostgreSQL. [Ứng dụng](https://127.0.0.1:8443/) dùng HTTPS tự ký. Kiểm cổng và [hướng dẫn](../../backend/RUNBOOK.md) trước khi chạy lại. Đã ghi gói fixture, giữ migration m06. [001 T003](../../specs/backend/001-analysis-api/tasks.md) chờ gói suy luận đã kiểm. Chỉ nhận sáu video mẫu. Không mở upload riêng hoặc xử lý dữ liệu thật. Có [skill tạo nhánh](../../.agents/skills/vetra-feature-branch/SKILL.md) cho mỗi yêu cầu phát triển mới. Nhiều phiên đã đổi nhánh trong cùng thư mục, kiểm git status và nhánh trước khi ghi. Chưa commit.
+
+**18/12/2026 · training/003 · Gộp nhóm thử nghiệm theo kênh** · Nhánh `003-single-channel-training`, HEAD `165d326`. [Mục lục](../../specs/training/README.md) có năm mô hình M0–M4. Mở [M1](../../specs/training/models/M1/plan.md) hoặc [M2](../../specs/training/models/M2/plan.md), sau đó vào `experiments/<mã nhóm>` để tra chi tiết. Mã CLI, artifact và trạng thái cũ giữ nguyên. Tiếp theo [002 T003](../../specs/training/002-media-branches/tasks.md) kiểm điểm đóng băng, [M1 T001](../../specs/training/models/M1/tasks.md) và [M2 T001](../../specs/training/models/M2/tasks.md) kiểm tập so sánh. Biến thể bổ sung trong kế hoạch là đề xuất. Chưa chạy job hoặc chọn cấu hình mới.
+
+**18/12/2026 · training/002–004 · Chọn M1, M2 và train lại Fusion** · [Kiến trúc mục tiêu](../../specs/training/README.md) và [tiêu chí chọn](../../specs/training/model-selection.md) đã cập nhật. Giữ V1/V2 làm đối chứng. Chưa khóa cặp mới, chưa triển khai OOF hay chạy job. Tiếp theo kiểm cache và xuất điểm ở [002 T003](../../specs/training/002-media-branches/tasks.md), thực hiện [003 T005–T010](../../specs/training/003-single-channel-training/tasks.md), rồi [004 T004–T009](../../specs/training/004-fusion-evaluation/tasks.md). Các nhánh cùng HEAD `165d326`, đã trở về `003-single-channel-training`.
+
+**18/12/2026 · training/003 · M0 và kế hoạch M1** · Nhánh `003-single-channel-training`, HEAD `165d326`. Đã bổ sung [M0](../../specs/training/models/M0/spec.md) và [kiểm lại V1](../../reports/m0-metadata.md). [Ma trận M1](../../specs/training/m1-comparison.md) tách ba phương pháp khỏi tên kiến trúc. Tiếp theo [T005](../../specs/training/003-single-channel-training/tasks.md) kiểm nguồn trọng số Xception, EfficientNet-B0 và ResNet18 trước khi ghép cặp. M1C vẫn dùng nhánh `003-media-branches` khi triển khai. Screen02 là thử nghiệm SmallCNN riêng. Chưa chạy ma trận, không gửi job mới.
+
+**18/12/2026 · training/003 · M1A screen01** · Nhánh `003-single-channel-training`, HEAD `165d326`. [Kaggle v1](https://www.kaggle.com/code/legiahung2908/vetra-m1a-screen01) COMPLETE. [Báo cáo và lệnh](../../reports/m1a-screen01.md) · [Checklist](../../specs/training/models/M1/experiments/M1A/tasks.md). T003, T005, T006 xong. E01, E02 cùng 5 epoch và seed 44. Giữ V1. Không gửi lại screen01. Tiếp theo T007 với `python training/package_cached_train.py M1A screen02 --screen E03 E03-W E04` sau khi kiểm job, tài nguyên và cache. Lệnh chỉ đóng gói. So với E01 đã lưu trong `artifacts/m1a-experiments/screen01-v1/M1A`. Chưa dùng calibration hay test cho vòng sàng lọc.
+
+**18/12/2026 · training/003 · M1A** · Nhánh `003-single-channel-training`, HEAD `165d326`. [Kế hoạch đặc trưng và thuật toán](../../specs/training/models/M1/experiments/M1A/plan.md) giữ V1 làm đối chứng. Đã kiểm Spec Kit, 71 liên kết và số liệu validation. [Công việc tiếp theo](../../specs/training/models/M1/experiments/M1A/tasks.md) gồm T003 kiểm hash sai và T005–T006 khóa đối chứng, tách train và validation khỏi các tập giữ riêng. Chưa triển khai hay chạy các thử nghiệm mới.
+
+**18/12/2026 · M1A chạy riêng** · Giữ [split 44](../../reports/data-split.md) và cache 2 FPS khi so với V1. Đã [đếm nhãn hình sau lọc](../rut_kinh_nghiem/README.md) trên 13.810 clip. Khi thử cấu hình mới, chọn bằng validation và giữ nguyên test chính thức.
+
+**18/12/2026 · tài liệu training/002–004** · Nhánh `003-single-channel-training`, HEAD `165d326`. [Mục lục theo mô hình](../../specs/training/README.md) dẫn tới tám bộ đặc tả, kế hoạch và công việc trong `specs/training/models/`. Đã kiểm Spec Kit cho 12 thư mục và 379 liên kết cục bộ. Khi tiếp tục, chọn nhánh theo bảng bên dưới và đọc checklist của mô hình cùng task gốc. M2A V2 vẫn còn dở, M2A-VI chờ quyền và bộ đọc audio. Lần cập nhật này chỉ sửa tài liệu.
+
+**18/12/2026 · training/003 · so sánh nhánh hình trên validation** · [Kết quả M1A, M1B, M1C](../rut_kinh_nghiem/README.md). V1 vẫn dẫn đầu trong các cấu hình có số đo. Chưa có phép so sánh optimizer trên cùng M1A. Chưa gửi job mới.
+
+**18/12/2026 · training/003 T003–T004 · rà M1A** · Nhánh `003-single-channel-training`, HEAD `165d326`. V1 và V2 đều có checkpoint khớp SHA-256 và probe OK. [Đối chiếu hai ngưỡng V1](../rut_kinh_nghiem/README.md) từ điểm đã lưu. Giữ V1 làm đối chứng. Khi nghiệm thu T004, kiểm riêng bằng chứng từ chối checkpoint sai hash cho M1A. Không chạy lại train.
+
+**18/12/2026 · 009-backend-foundation · backend/009 + 004** · [Hướng dẫn](../../backend/RUNBOOK.md) · [Nghiệm thu](../../reports/backend-009-004.md). Đã triển khai PostgreSQL 15.14 riêng tại 127.0.0.1 cổng 55439, vetra và vetra_test cùng m06. Kiểm HTTPS 8443, 9 đường dẫn và 36 test qua. Kiểm cổng trước khi chạy lại. Chưa có tài khoản mẫu trong DB phát triển. Tiếp theo backend/001 với worker dựng, sau đó [004 T003](../../specs/backend/004-identity-consent/tasks.md) nối frontend/005. Chưa nhận media thật, chưa chốt TTL. Không thao tác agent hay training.
+
+**18/12/2026 · training/003 · M1**. Đã đo [M1A V1](https://www.kaggle.com/code/legiahung2908/vetra-m1a-v1-alerts) và [M1B](https://www.kaggle.com/code/legiahung2908/vetra-cached-m1b-imagenet01). Giữ M1A V1 làm đối chứng. Tái dùng artifacts/m1a-measured/m1a_scores.json và m1a_alerts.json, không cần chạy lại. Xem [nhật ký](../rut_kinh_nghiem/README.md).
+
+**18/12/2026 · Kaggle V1/V2 phiên bản 1 đã hết thời gian.** Đã tải output còn lại vào artifacts/vetra-result-1 và kiểm hash của manifest, scores.csv và các checkpoint có báo cáo. V1, Fusion V2 và M1A V2 đã xong. M2A V2 dừng sau epoch 4, có best.pt tạm nhưng thiếu train_report.json. Nếu tiếp tục chỉ chạy riêng M2A cân lớp theo [cache](cache-kaggle.md). Không gửi lại toàn bộ job. Xem [so sánh Fusion](../rut_kinh_nghiem/README.md).
+
+18/12/2026 · Backend · Nhánh `009-backend-foundation` từ main 165d326. Đã cập nhật [001–008 và nền 009](../../specs/backend/README.md), [mô hình PostgreSQL](../../specs/backend/009-backend-foundation/data-model.md) và [ngữ cảnh ba tầng](../../specs/backend/009-backend-foundation/contracts/context.md). Chạy check-prerequisites.ps1 -RequireSpec -RequireTasks -Json qua 9 mốc. Kiểm 25 quan hệ ENG03, 26 thao tác OpenAPI, 366 liên kết tại thời điểm kiểm và JSON Schema context với 3 mẫu đúng, 12 mẫu sai. Tiếp theo [009 T001–T005](../../specs/backend/009-backend-foundation/tasks.md) và phần danh tính 004, sau đó nhận việc 001 bằng mẫu. Chưa tạo CSDL, chạy 40 ca dịch vụ, triển khai agent hoặc thay đổi train. Cần chốt hạn lưu trước khi nhận tệp thật. Các thay đổi frontend và training có sẵn vẫn nằm trong working tree.
+
+18/12/2026 · Frontend 001 · Bước 3 và 4 dùng chung khung video và Vee với bước 2. Mức rủi ro và nút thao tác nằm ngoài phần cuộn. Đã kiểm bố cục ở 8 kích thước màn hình. Tiếp theo kiểm trên thiết bị thật.
+
+18/12/2026 · Frontend 001 · Vee căn giữa, tăng kích thước theo màn hình. Các bước hỏi và xác nhận dùng chung khung khi có hội thoại. Đã kiểm 8 kích thước và bộ test frontend. Tiếp theo kiểm bàn phím ảo trên thiết bị thật.
+
+18/12/2026 · Frontend 001 · Bước 2 giữ video, câu hỏi và ô nhập trong cùng màn hình. Lý do và tùy chọn mở qua hộp thoại. Build và npm test qua. Tiếp theo kiểm thử bàn phím ảo trên thiết bị thật.
+
+Frontend 001 · Bước 2 ghép video và quyền riêng tư bên trái, chat và giải thích bên phải. Sáu câu hỏi có lý do riêng. Đã kiểm Chromium với dữ liệu mẫu. Tiếp theo thử khả năng tìm lại bằng chứng khi đang trả lời trên điện thoại.
+
+Frontend 001 · Bước 2 ưu tiên chat 56%, câu hỏi 19–22 px, nhập nhiều dòng với Shift + Enter. Đã thử hội thoại mẫu trên Chromium. Tiếp theo thử với người dùng thật.
+
+Frontend 001 · Bước 2 đặt video và bằng chứng bên trái, chat Vee bên phải. Quyền riêng tư và giải thích ở hàng dưới. Từ 880 px trở xuống chuyển sang một cột. Đã kiểm 360–1440 px bằng dữ liệu mẫu.
+
+Frontend 001 · Đã bỏ ba dòng chữ cạnh Vee, giữ 10 trạng thái và nút dừng. Kiểm khung chat trống chữ, căn giữa ở 360, 768 và 1440 px. Tiếp theo thử với người dùng.
+
+**001-frontend-experience · [Vee tròn](../../specs/frontend/001-frontend-experience/context-chat.md)** · Chân dung SVG 10 trạng thái, chuyển động lặp, có tạm dừng và giảm chuyển động. Build và npm test qua. Tiếp theo thử cảm nhận với người dùng thật. Không thay đổi train.
+
+**001-frontend-experience · Vee** · [Giao diện hội thoại](../../specs/frontend/001-frontend-experience/context-chat.md). Đã thay Mầm bằng Vee, mở rộng chat và cập nhật slogan. Build và npm test qua. Tiếp theo thử mức hiểu bằng chứng với người dùng. Không can thiệp train.
+
+**Trước khi chạy lại training/002–004**, kiểm [cache Kaggle riêng tư](cache-kaggle.md) và [nhật ký](../rut_kinh_nghiem/README.md). Không push lại job đang chạy hoặc tạo lại phần đã hoàn tất.
+
+**001-frontend-experience · frontend/002–006** · [Giao diện](../../specs/frontend/README.md) · [Backend 004–008](../../specs/backend/contracts-v2.md) · [19 ca hợp đồng chưa chạy](../../specs/backend/contract-tests.md). Bản mẫu chỉ duy trì trong tab, có năm clip giọng dựng và một ca thiếu kênh. Từ #admin chọn Kiểm tra hồ sơ cho luồng chuyên viên. Tiếp theo triển khai backend/004 và kiểm quyền máy chủ trước khi mở media thật. Không thay đổi train.
+
+**17/12/2026 · 001-frontend-experience** · [Tài khoản và giám sát](../../specs/frontend/001-frontend-experience/accounts-monitoring.md). Đã thử 5 tài khoản mẫu, 18 hồ sơ, đăng ký, tách dữ liệu, giám sát và cảnh báo. [Nghiệm thu](../../reports/acceptance.md). Build và npm test qua. Tiếp theo kiểm phân quyền thật backend/003, telemetry operations/001, khảo sát SC03 và SC06. Không thao tác train.
+
+**17/12/2026 · 001-frontend-experience** · [Tổng quan, 13 vị trí quan sát, âm thanh và Mầm](../../specs/frontend/001-frontend-experience/admin-evidence.md). [Kết quả](../../reports/acceptance.md) và [HAX](../../reports/hax.md). Build và npm test qua. Tiếp theo kiểm thiết bị thật, trình đọc màn hình, thử hiểu lý do và xác thực quyền khi có backend. Không thay đổi job train.
+
+**17/12/2026 · 001-frontend-experience** · [Phân tích tám vùng mặt và bảy mục quản trị](../../specs/frontend/001-frontend-experience/admin-evidence.md). [Build và kiểm thử](../../reports/acceptance.md) qua. Admin trên dev trong bộ nhớ, ca 10/14 dùng chung trạng thái với User. Tiếp theo nối quyền backend/003, operations/001, kiểm trình đọc màn hình và chỉ dựng bản đồ mới khi có bằng chứng khớp video. Không đổi phiên train.
+
+**17/12/2026 · frontend/001 · Mầm** · 001-frontend-experience. [Thiết kế bốn bước](../../specs/frontend/001-frontend-experience/context-chat.md) và [kết quả](../../reports/acceptance.md). npm run build và npm test qua. US3–US4 sử dụng video dựng và luật minh họa. Tiếp theo kiểm khả năng hiểu và đối chiếu chính sách trước khi nối backend/002. Không thay đổi job train.
+
+**17/12/2026 · frontend/001 · User và Admin** · Nhánh 001-frontend-experience. Xem [18 ca HAX](../../reports/hax.md). Build và npm test qua sau khi tách #admin trên Vite dev. Mở trong cùng tab để thử R1 → R2 → thu hồi rồi chọn Về Vệt. Đã có bản mẫu một phần T016–T019, T023 và T026. Tiếp theo kiểm trình đọc màn hình và tích hợp quyền dịch vụ trước khi dùng dữ liệu thật. Không đổi phiên train.
+
+**17/12/2026 · Frontend** · Nhánh `001-frontend-experience` từ main `165d326`. Đã viết [frontend/001](../../specs/frontend/001-frontend-experience/spec.md) và [27 task](../../specs/frontend/001-frontend-experience/tasks.md). Spec Kit kiểm tra đủ spec và tasks. Đã dựng T001–T004, T006–T008, T012–T014. [Build và kiểm thử](../../reports/acceptance.md) qua trên bản cục bộ. Tiếp theo có thể làm T016–T019 với mẫu. Chờ dịch vụ cho T005, T009–T011 và phần còn lại T015. Khi tiếp tục train kiểm tra git status và nhánh 003-media-branches trước. Không thay đổi job.
+
+**Cấu trúc specs 17/12/2026** · [11 mốc theo 5 mảng](../../specs/README.md) đã qua kiểm tra Spec Kit. [Training](../../specs/training/README.md) tách trích xuất và train đơn kênh. Tên nhánh train giữ nguyên theo bảng dưới. Khi chuyển mốc, chọn đường dẫn mới theo [hướng dẫn](../../CONTRIBUTING.md).
+
+Trước khi train, đọc [mục tiêu V1–V3](metrics.md). Ghi phiên bản mục tiêu và hash manifest vào nhật ký run.
+
+**Bàn giao 17/12/2026 · [Kaggle V1/V2](https://www.kaggle.com/code/legiahung2908/vetra-lavdf-v1-v2).** Đọc kết quả mới nhất ở cuối trang và [nhật ký](../rut_kinh_nghiem/README.md) trước khi làm. Không push lại khi job còn chạy. Xem [split](../../reports/data-split.md). SEA-Spoof đã gửi email và form, chờ tác giả duyệt và xác nhận Kaggle riêng tư. Không gửi trùng.
+
+Job Kaggle phiên bản 1 dùng [run_v12.py](../../training/run_v12.py) đóng gói bởi [kaggle_v12.py](../../training/kaggle_v12.py). Kiểm tra hoặc thu hồi output bằng `python training/collect_v12.py 1` trong môi trường đã xác thực Kaggle, thêm `--wait` để đợi. Kiểm tra tiến trình hiện hữu trước. Không lưu key trong mã. CSV tại data/private/lavdf-dev44 là bản metadata, không kèm clip.
+
+## Cần bao nhiêu dataset?
+
+Theo [sổ dữ liệu](../../data/DATASETS.md), **1 bộ đủ cho vòng đầu, 2 bộ dùng để train nếu làm cả tiếng Việt, 2 bộ khác chỉ để test**. Balanced và bản đầy đủ là hai phiên bản LAV-DF. Chạy riêng và tạo manifest mới khi đổi phiên bản.
+
+| Thứ tự và nhánh Git | Căn cứ | Sản phẩm |
+|---|---|---|
+| 1. `002-data-protocol` | [training/001 T001–T003](../../specs/training/001-data-protocol/tasks.md) | Inventory, manifest và báo cáo split LAV-DF |
+| 2. `003-media-branches` | [training/002 T001–T003](../../specs/training/002-media-branches/tasks.md) | Cache, điểm M1C Xception và M2B AASIST-L đóng băng |
+| 3. `003-single-channel-training` | [training/003 T003–T010](../../specs/training/003-single-channel-training/tasks.md) | M0 kiểm tra lệch nguồn, chọn một M1 và một M2 trên validation |
+| 4. `004-fusion-evaluation` | [training/004 T001–T009](../../specs/training/004-fusion-evaluation/tasks.md) | Đối chứng V1/V2, tạo điểm ngoài fold, train lại M3 và M4 rồi kiểm định |
+| 5. `003-sea-spoof-vi` | Mở rộng training/003 | SEA-Spoof vi → biến thể M2A tiếng Việt |
+| 6. `004-mozaic` | Mở rộng training/004 | MOZAIC → đánh giá chéo bộ hình và tiếng |
+| 7. `004-radar-vi` | Mở rộng training/004 | RADAR 2026 VI → so sánh hai bản M2A |
+| Song song · `001-frontend-experience` | [frontend/001](../../specs/frontend/001-frontend-experience/plan.md) | Giao diện cục bộ, ca mẫu và tích hợp backend, frontend/002 và operations/001 |
+| Backend · `009-backend-foundation` | [backend/009 T001–T020](../../specs/backend/009-backend-foundation/tasks.md) | Nền dữ liệu, phiên, quyền, chống trùng và xóa. Làm danh tính 004 trước luồng nhận việc 001. |
+
+Các bước 5–7 theo kế hoạch dữ liệu. Bổ sung tiêu chí và task vào spec liên quan khi triển khai phần mở rộng. Bước 6 có thể chạy sau bước 4 độc lập với bước 5.
+
+
+## 1. Khóa split
+
+- Đọc [kiểm định](../../data/LAV-DF-KAGGLE-AUDIT.md). Đối chiếu 18.212 clip trước lọc gồm 10.626 train, 4.134 dev và 3.452 test. Lập [inventory](../../training/inventory.example.csv) trong data/private. Ghi quyền theo nguồn và lý do loại riêng. Lấy `modify_video → y_v`, `modify_audio → y_a` từ metadata.json. Dùng original hoặc file của clip gốc làm khóa nguồn. Gom cả các nguồn nối qua người chung vào cùng group_id.
+- Giữ test công bố, đổi dev thành validation, lấy calibration từ train theo nhóm với seed 44. Cần chuyển metadata thành [manifest](../../training/manifest.example.csv) giữ split này. Lệnh split.py trong [runbook](../../specs/research-runbook.md) chỉ dùng khi tự chia mới. Ghi sai khác với training/001/T002 và cập nhật spec khi áp dụng cách giữ split công bố.
+- Khi còn chỉnh cấu hình, dành thêm nhóm từ train làm test tạm, loại test công bố khỏi manifest thử. Khi đã chốt, thay test tạm bằng test chính thức, giữ nguyên ba tập kia và chạy lại các bước 2–4 trong thư mục mới. Ghi rõ phiên bản trong báo cáo.
+- Header `clip_id,path,group_id,split,y_v,y_a`. Path tương đối bên trong thư mục CSV. Kiểm file trùng byte và giao người, nguồn, nhóm giữa mọi cặp split. Thiếu mã người thì chưa nghiệm thu độc lập danh tính. Ghi hash, seed, số người, nguồn, nhóm, clip và bốn ô V0A0/V1A0/V0A1/V1A1 theo split vào reports/data-split.md. Chỉ cân lớp ở train.
+
+## 2. Kiểm môi trường và trích xuất
+
+PowerShell từ gốc repo trong môi trường Python có [dependencies](../../training/requirements.txt). Dùng thư mục run mới. Các khối sau dùng chung biến trong một phiên.
+
+```powershell
+$r = 'artifacts/lavdf-v1-dev-01'
+$m = 'data/private/manifest.csv'
+Get-FileHash $m -Algorithm SHA256
+ffmpeg -version
+ffprobe -version
+python -c "import torch,torchvision,cv2,sklearn; print(torch.__version__,torch.cuda.is_available())"
+python training/assets.py --dir artifacts/models
+python training/pipeline.py analyze --models artifacts/models --clip tests/fixtures/example/probe.mp4 --fps 2 --batch 1 --out "$r/probe"
+python training/pipeline.py extract --manifest $m --models artifacts/models --out "$r/cache" --fps 2 --batch 1
+```
+
+Kiểm digest trọng số, hash và thời lượng probe, số cửa sổ và mốc thời gian trong clip.json. Đối chiếu index.json và scores.csv với manifest. Đếm clip dùng được theo từng kênh và đủ đôi, lý do mất kênh và số lớp còn lại theo split. Dừng nếu thiếu lớp cho đích học.
+
+## 3. Train đơn kênh
+
+M0 dùng metadata với nhãn OR để phát hiện lệch nguồn. M1A/M1B học y_v, M2A học y_a. Chọn checkpoint theo AP validation. Chạy M1B cuối nếu đủ tài nguyên và có trọng số ImageNet.
+
+```powershell
+python training/train.py --cache "$r/cache" --model M0 --out "$r/M0"
+python training/train.py --cache "$r/cache" --model M1A --epochs 25 --patience 5 --batch 2 --accumulate 4 --seed 44 --out "$r/M1A"
+python training/train.py --cache "$r/cache" --model M2A --epochs 25 --patience 5 --batch 2 --accumulate 4 --seed 44 --out "$r/M2A"
+python training/train.py --cache "$r/cache" --model M1B --epochs 10 --tune 5 --patience 5 --batch 2 --accumulate 4 --seed 44 --out "$r/M1B"
+python training/predict.py --run "$r/M1A" --clip tests/fixtures/example/probe.mp4 --fps 2 --out "$r/m1a_probe.json"
+```
+
+M0 lưu tham số JSON. Với từng CNN, so SHA-256 best.pt với train_report.json, lặp predict với run tương ứng trên clip ngoài train. Kiểm từ chối hash sai trên bản sao. Probe chỉ kiểm nạp lại.
+
+## 4. Fit và kiểm định Fusion
+
+Với cặp mới, làm theo [kế hoạch 004](../../specs/training/004-fusion-evaluation/plan.md) sau khi 003 bàn giao `selection.json`. Cần tách bước fit khỏi đọc test và kiểm phiên bản hai nhánh khi suy luận.
+
+### Lệnh hiện có cho đối chứng V1/V2 trên tập phát triển
+
+Từ V1, kiểm tra [FPR ≤ 2%](metrics.md) trong fusion_alerts của paired_test.json. Ngưỡng 0,5 dưới đây chỉ dùng đối chứng.
+
+Một lần fit học cả M3/M4 từ điểm M1C/M2B với nhãn OR. M4 dùng thêm q_v, q_a. Chọn theo validation, học nhiệt độ trên calibration, khóa ngưỡng 0,5 trước test.
+
+```powershell
+python training/pipeline.py fit --cache "$r/cache" --out "$r/fusion"
+python training/evaluate.py --cache "$r/cache" --report "$r/fusion/fusion_report.json" --out "$r/paired_test.json"
+```
+
+Kiểm pipeline_id và hash manifest. Ghi reports/fusion-evaluation.md cho M1C, M2B, mean, soft_or, M3, M4 trên cùng clip. Báo coverage, lỗi bốn ô, macro-F1, Brier, AP, ROC-AUC, EER khi tính được. Bootstrap M4−M3 theo group_id. Bỏ khoảng 95% nếu synthetic hoặc dưới 10 nhóm test và ghi lý do.
+
+**Kaggle** dùng [notebook](../../training/ENG03_Kaggle_v4.4.ipynb) và hướng dẫn trong [DATASETS](../../data/DATASETS.md). Trỏ MANIFEST tới CSV đã kiểm, bật USE_PRETRAINED, RUN_TRAINING, RUN_FUSION, đặt NAMES=['M0','M1A','M2A'], FPS=2. Kiểm tra dung lượng và lưu đầu ra riêng trước khi hết phiên.
+
+## 5–7. Mở rộng và kiểm tra ngoài
+
+5. Xin quyền SEA-Spoof, lọc vi, giữ test riêng và chia theo người/nguồn. Cần viết bộ đọc audio rời, kiểm nhãn và dùng 16 kHz, Log-Mel 64 dải như M2A. Train run riêng, giữ nguyên bản gốc. Muốn fine-tune từ M2A cần bổ sung nạp checkpoint vào train.py.
+6. Khóa model, tiền xử lý và ngưỡng. Kiểm trùng người/nguồn MOZAIC với LAV-DF, ánh xạ hai nhãn, trích cùng cấu hình và chấm bốn ô bằng report đã khóa. Kiểm tra hỗ trợ đánh giá khác manifest trước khi chạy. Không fit lại trên MOZAIC.
+7. Bổ sung suy luận audio rời, kiểm trùng với nguồn train và chấm hai M2A trên cùng 13.438 câu eval RADAR VI theo sổ dữ liệu. Ghi số bị loại và lý do. Không chọn ngưỡng trên RADAR.
+
+## Cuối mỗi phiên
+
+Cập nhật dòng bàn giao đầu trang. Ghi ngày, nhánh/commit, task, dataset, hash manifest, seed, FPS, lệnh, đường dẫn report, kết quả kiểm, điểm bị chặn và bước tiếp theo. Ghi bài học vào [nhật ký](../rut_kinh_nghiem/README.md).

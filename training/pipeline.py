@@ -96,6 +96,7 @@ def main():
         p=sub.add_parser(cmd)
         p.add_argument("--out",type=Path,required=True)
         if cmd=="fit":
+            p.add_argument("--negative-weight",type=int,choices=[1,2],default=1)
             p.add_argument("--cache",type=Path,required=True)
             continue
         p.add_argument("--models",type=Path,default=Path("models"))
@@ -115,7 +116,7 @@ def main():
         idx=json.loads((args.cache/"index.json").read_text(encoding="utf8"))
         if idx["pipeline_id"].startswith("scratch-"):raise ValueError("Use extract, not prepare, for Fusion")
         if digest(src)!=idx["scores_sha256"]:raise ValueError("Cache mismatch")
-        report=fusion.run(src,False)
+        report=fusion.run(src,False,args.negative_weight)
         report.update(pipeline_id=idx["pipeline_id"],manifest_sha256=idx["manifest_sha256"],coverage=idx["counts"])
         args.out.mkdir(parents=True,exist_ok=False)
         dump(args.out/"fusion_report.json",report)

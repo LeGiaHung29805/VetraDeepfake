@@ -50,12 +50,20 @@ def make_model(name,pretrained=True):
     return SmallCNN(1 if name=="M2A" else 3)
 
 def train(args):
+    if getattr(args, "screen", None):
+        from m1a_screen import screen
+        return screen(args)
     random.seed(args.seed);np.random.seed(args.seed);torch.manual_seed(args.seed)
     torch.set_num_threads(min(4,os.cpu_count() or 1))
     device="cuda" if args.device=="auto" and torch.cuda.is_available() else ("cpu" if args.device=="auto" else args.device)
     name=args.model
-    index=json.loads((args.cache/"index.json").read_text(encoding="utf8"))
     chan="audio" if name=="M2A" else "video"
+    packed=None
+    if getattr(args,"stage",None):
+        from cache_reader import restore
+        index,packed=restore(args.cache,args.stage,"metadata" if name=="M0" else chan)
+    else:
+        index=json.loads((args.cache/"index.json").read_text(encoding="utf8"))
     data={k:[] for k in PARTS}
     groups={}
     for row in index["items"]:
@@ -65,6 +73,9 @@ def train(args):
         y=max(int(row["y_v"]),int(row["y_a"])) if name=="M0" else int(row["y_v" if chan=="video" else "y_a"])
         path=args.cache/row["clip_id"]/"features.npz"
         if not path.resolve().is_relative_to(args.cache.resolve()):raise ValueError("Bad clip ID")
+        if packed is not None:
+            path=row["clip_id"]
+            if path not in packed:raise ValueError("Incomplete cache "+path)
         data[part].append((path,y))
     def labels(k):return np.array([y for _,y in data[k]],dtype=float)
     for k in PARTS:
@@ -78,6 +89,9 @@ def train(args):
         def matrix(k):
             vals=[]
             for path,_ in data[k]:
+                if packed is not None:
+                    vals.append(packed[path])
+                    continue
                 with np.load(path,allow_pickle=False) as d:vals.append(d['metadata'])
             return np.log1p(vals)
         model=make_pipeline(StandardScaler(),LogisticRegression(max_iter=1000,random_state=args.seed))
@@ -87,11 +101,36 @@ def train(args):
         def predict(k):return model.decision_function(matrix(k))
     else:
         net=make_model(name).to(device)
+        fraction = labels("train").mean()
+        weight = float((1-fraction)/fraction) if getattr(args,"balance",False) else 1.
+        report["positive_weight"] = weight
+        pos_weight = torch.tensor(weight,device=device)
         def samples(path):
+            if packed is not None:return packed[path]
             with np.load(path,allow_pickle=False) as d:return d[chan+"_samples"]
         @torch.inference_mode()
         def predict(k):
             net.eval()
+            if packed is not None:
+                # One inference batch can include several clips. Reduce by clip only.
+                totals=np.zeros(len(data[k]))
+                lengths=[]
+                pending=[]
+                owners=[]
+                def flush():
+                    logits=net(preprocess(np.stack(pending),name).to(device)).flatten()
+                    np.add.at(totals,owners,logits.cpu().numpy())
+                    pending.clear()
+                    owners.clear()
+                for j,(path,_) in enumerate(data[k]):
+                    frames=samples(path)
+                    lengths.append(len(frames))
+                    for frame in frames:
+                        pending.append(frame)
+                        owners.append(j)
+                        if len(pending)>=max(16,args.batch):flush()
+                if pending:flush()
+                return totals/lengths
             out=[]
             for path,_ in data[k]:
                 x=samples(path)
@@ -129,7 +168,7 @@ def train(args):
                         x=preprocess(np.stack(xx),name).to(device)
                         with torch.autocast(device_type=device,enabled=amp):
                             y=net(x).flatten()
-                            value=F.binary_cross_entropy_with_logits(y,y.new_tensor(yy),reduction="sum")/len(idx)
+                            value=F.binary_cross_entropy_with_logits(y,y.new_tensor(yy),pos_weight=pos_weight,reduction="sum")/len(idx)
                         scaler.scale(value).backward()
                         total+=value.item()*len(idx)
                     scaler.step(opt);scaler.update()
@@ -145,8 +184,18 @@ def train(args):
         net.load_state_dict(torch.load(save,map_location=device,weights_only=True))
     z=predict("calibration")
     temp=float(min(np.geomspace(.1,10.,201),key=lambda t:loss(labels("calibration"),z/t)))
+    if getattr(args,"visual_alerts",False):
+        from evaluate import select_threshold,alert_stats
+        val_y=labels("validation")
+        val_prob=sigmoid(predict("validation")/temp)
+        threshold=select_threshold(val_y,val_prob)
+        report["visual_alerts"]=dict(target="y_v",threshold=threshold)
+        if threshold is not None:
+            report["visual_alerts"]["validation"]=alert_stats(val_y,val_prob,threshold)
     yt=labels('test')
     prob=sigmoid(predict("test")/temp)
+    if "visual_alerts" in report and threshold is not None:
+        report["visual_alerts"]["test"]=alert_stats(yt,prob,threshold)
     fp,tp,_=roc_curve(yt,prob)
     i=np.argmin(abs(fp+tp-1))
     from assets import digest
@@ -162,6 +211,7 @@ if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--model",choices=["M0","M1A","M1B","M2A"],required=True)
     p.add_argument("--cache",type=Path,required=True)
+    p.add_argument("--stage",type=Path,help="Stage packed Kaggle CPU cache here instead of reading per-clip NPZ")
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--device",choices=["cpu","cuda","auto"],default="auto")
     p.add_argument("--epochs",type=int,default=10)
@@ -171,6 +221,11 @@ if __name__=="__main__":
     p.add_argument("--patience",type=int,default=3)
     p.add_argument("--seed",type=int,default=44)
     p.add_argument("--synthetic",action="store_true")
+    p.add_argument("--balance",action="store_true",help="Weight positives by train negatives/positives for CNNs")
+    p.add_argument("--visual-alerts",action="store_true")
+    p.add_argument("--screen", nargs="+", choices=["E01","E02","E03","E03-W","E04"],
+                   help="M1A only, packed 2 FPS cache. Train and validation only.")
     args=p.parse_args()
+    if args.visual_alerts and args.model not in ("M1A","M1B"):p.error("Visual model required")
     if min(args.epochs,args.batch,args.accumulate,args.patience)<1 or args.tune<0:p.error("invalid training limits")
     train(args)

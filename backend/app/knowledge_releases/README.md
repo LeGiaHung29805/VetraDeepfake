@@ -1,6 +1,6 @@
 # Phát hành và thu hồi
 
-Mốc [008-knowledge-release](../../../specs/008-knowledge-release/spec.md) · phạm vi cần triển khai.
+Mốc [backend/003-knowledge-release](../../../specs/backend/003-knowledge-release/spec.md) · phạm vi cần triển khai.
 
 - **Đầu vào:** Các thẻ đã duyệt và release đang hoạt động.
 - **Xử lý:** Publish manifest nguyên tử. Ghim bản vào hồ sơ mới; áp danh sách thu hồi khi truy xuất cả hồ sơ cũ.

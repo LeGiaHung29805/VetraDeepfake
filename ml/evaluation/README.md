@@ -1,6 +1,6 @@
 # So sánh trên tập khóa
 
-Mốc [004-fusion-evaluation](../../specs/004-fusion-evaluation/spec.md) · phạm vi cần triển khai.
+Mốc [training/004-fusion-evaluation](../../specs/training/004-fusion-evaluation/spec.md) · phạm vi cần triển khai.
 
 - **Đầu vào:** Report đã khóa và test có group_id.
 - **Xử lý:** Chạy sáu phương án trên cùng các clip đủ kênh. Tính macro-F1, Brier, coverage từng ô nhãn và bootstrap theo nhóm.

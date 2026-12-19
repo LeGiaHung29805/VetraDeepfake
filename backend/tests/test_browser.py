@@ -1,0 +1,91 @@
+"""Optional Chromium integration against a disposable PostgreSQL schema and TLS origin."""
+
+import asyncio
+import json
+import os
+import socket
+import subprocess
+import time
+from contextlib import contextmanager
+from pathlib import Path
+from threading import Thread
+
+import pyotp
+import pytest
+import uvicorn
+
+from backend.serve import certificate, website
+
+from .fakes.operator import provision
+from .test_verification_history import Case
+
+pytestmark = pytest.mark.skipif(
+    os.getenv("VETRA_BROWSER_TEST") != "1", reason="requires frontend build + Playwright"
+)
+
+
+@contextmanager
+def serve_site(env, tmp_path):
+    frontend = Path(__file__).parents[2] / "frontend"
+    assert (frontend / "dist/index.html").exists()
+    cert, key = certificate(tmp_path)
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        origin = f"https://127.0.0.1:{sock.getsockname()[1]}"
+        config = uvicorn.Config(
+            website(env, test=True, origin=origin),
+            ssl_certfile=cert,
+            ssl_keyfile=key,
+            access_log=False,
+            log_level="warning",
+            timeout_keep_alive=1,
+            timeout_graceful_shutdown=8,
+        )
+        server = uvicorn.Server(config)
+
+        def serve():
+            # Keep the test TLS loop local to the server thread. Windows' default
+            # proactor can retain idle Chromium connections after a reset.
+            with asyncio.Runner(loop_factory=asyncio.SelectorEventLoop) as runner:
+                runner.run(server.serve(sockets=[sock]))
+
+        thread = Thread(target=serve, daemon=True)
+        thread.start()
+        try:
+            for _ in range(100):
+                if server.started:
+                    break
+                time.sleep(0.05)
+            assert server.started
+            yield frontend, origin
+        finally:
+            server.should_exit = True
+            thread.join(20)
+            assert not thread.is_alive()
+
+
+def test_website(env, tmp_path):
+    with serve_site(env, tmp_path) as (frontend, origin):
+        subprocess.run(
+            ["node", "tests/frontend.mjs", "--https", origin], check=True, cwd=frontend, timeout=180
+        )
+
+
+def test_operator_website(env, tmp_path):
+    x = Case(env)
+    x.quick(0)
+    x.cmd(1, "finalize", share_codes=False, include_explanation=True)
+    Case(env, "08.mp4", handle="bobby")
+    _, login, secret = provision(env)
+    with serve_site(env, tmp_path) as (frontend, origin):
+        # The browser may start on the boundary between two TOTP windows.
+        step = int(time.time() // 30)
+        totp = pyotp.TOTP(secret)
+        codes = {step + i: totp.at((step + i) * 30) for i in range(2)}
+        subprocess.run(
+            ["node", "tests/frontend.mjs", "--operator", origin],
+            check=True,
+            input=json.dumps([login, codes]).encode(),
+            cwd=frontend,
+            timeout=110,
+        )

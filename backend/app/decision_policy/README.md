@@ -1,6 +1,6 @@
 # Ra quyết định và OneCall
 
-Mốc [007-verification-policy](../../../specs/007-verification-policy/spec.md) · phạm vi cần triển khai.
+Mốc [backend/002-verification-policy](../../../specs/backend/002-verification-policy/spec.md) · [luật cho hồ sơ mẫu](rules.py). Diễn giải dùng mẫu, chưa bật OneCall.
 
 - **Đầu vào:** P1 đã lưu, polarity, facts được xác nhận và policy version.
 - **Xử lý:** Tính PAUSE/VERIFY/INSUFFICIENT/NO_MATCH; ưu tiên hướng dẫn đã duyệt. Kiểm ngân sách trước lượt diễn giải.

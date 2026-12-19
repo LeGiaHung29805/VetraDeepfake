@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="402" viewBox="0 0 940 402" role="img" aria-labelledby="title desc">
+<title id="title">AP validation của M1A theo epoch, seed 44</title>
+<desc id="desc">RGB đạt 62,10% ở epoch 69 rồi dừng ở 79. RGB cộng SRM đạt 59,70% ở epoch 52 rồi dừng ở 62.</desc>
+<rect width="940" height="402" fill="#ffffff" rx="12"/>
+<g font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#334155">
+<text x="22" y="32" font-size="19" font-weight="bold">M1A  ·  AP validation theo epoch</text>
+<text x="900" y="32" text-anchor="end">LAV-DF   /   3.946 clip   /   seed 44</text>
+<path stroke="#e2e8f0" d="M62 326.0H850"/><text x="50" y="331.0" text-anchor="end">30%</text>
+<path stroke="#e2e8f0" d="M62 255.49999999999997H850"/><text x="50" y="260.5" text-anchor="end">40%</text>
+<path stroke="#e2e8f0" d="M62 185.0H850"/><text x="50" y="190.0" text-anchor="end">50%</text>
+<path stroke="#e2e8f0" d="M62 114.5H850"/><text x="50" y="119.5" text-anchor="end">60%</text>
+<path stroke="#e2e8f0" d="M62 44.0H850"/><text x="50" y="49.0" text-anchor="end">70%</text>
+<text x="62.0" y="348" text-anchor="middle">1</text>
+<text x="150.64999999999998" y="348" text-anchor="middle">10</text>
+<text x="249.15" y="348" text-anchor="middle">20</text>
+<text x="347.65" y="348" text-anchor="middle">30</text>
+<text x="446.15" y="348" text-anchor="middle">40</text>
+<text x="544.65" y="348" text-anchor="middle">50</text>
+<text x="643.15" y="348" text-anchor="middle">60</text>
+<text x="741.65" y="348" text-anchor="middle">70</text>
+<text x="840.15" y="348" text-anchor="middle">80</text>
+<polyline fill="none" stroke="#0369a1" stroke-width="2.4" stroke-linejoin="round" points="62.0,301.7 71.8,300.8 81.7,300.1 91.5,304.4 101.4,296.3 111.2,292.0 121.1,288.2 130.9,243.5 140.8,232.5 150.6,240.0 160.5,224.3 170.3,216.7 180.2,237.0 190.0,176.8 199.9,155.9 209.8,154.3 219.6,176.6 229.4,168.2 239.3,150.6 249.2,172.2 259.0,159.1 268.9,149.3 278.7,137.6 288.5,117.9 298.4,141.5 308.2,134.5 318.1,125.1 327.9,126.1 337.8,157.4 347.6,112.5 357.5,123.2 367.3,114.1 377.2,136.9 387.1,133.0 396.9,119.3 406.8,114.5 416.6,109.7 426.4,133.5 436.3,113.7 446.1,108.3 456.0,115.8 465.8,107.8 475.7,109.0 485.6,109.2 495.4,108.0 505.2,107.0 515.1,117.1 525.0,110.3 534.8,105.3 544.6,104.2 554.5,104.6 564.3,102.4 574.2,107.9 584.0,110.8 593.9,113.9 603.8,102.5 613.6,105.8 623.4,111.9 633.3,102.5 643.1,105.5 653.0,105.9 662.9,100.8 672.7,100.5 682.5,101.9 692.4,102.5 702.2,105.5 712.1,104.7 721.9,101.3 731.8,99.7 741.6,107.8 751.5,110.4 761.4,108.3 771.2,101.7 781.0,109.7 790.9,112.7 800.8,105.8 810.6,102.6 820.4,107.3 830.3,106.9"/>
+<circle cx="337.8" cy="157.44424501233553" r="4" fill="white" stroke="#0369a1" stroke-width="2"/>
+<circle cx="396.9" cy="119.31528744440666" r="4" fill="white" stroke="#0369a1" stroke-width="2"/>
+<circle cx="495.4" cy="108.00565069611486" r="4" fill="white" stroke="#0369a1" stroke-width="2"/>
+<circle cx="613.6" cy="105.81209318276632" r="4" fill="white" stroke="#0369a1" stroke-width="2"/>
+<circle cx="712.1" cy="104.70439357026387" r="4" fill="white" stroke="#0369a1" stroke-width="2"/>
+<circle cx="781.05" cy="109.72637089028447" r="4" fill="white" stroke="#0369a1" stroke-width="2"/>
+<circle cx="731.8" cy="99.72047505985435" r="5" fill="#0369a1"/><text x="731.8" y="86.72047505985435" fill="#0369a1" text-anchor="middle" font-weight="bold">62,10% · 69</text>
+<text x="65" y="382" fill="#0369a1" font-weight="bold">━  RGB</text>
+<polyline fill="none" stroke="#b45309" stroke-width="2.4" stroke-linejoin="round" points="62.0,290.5 71.8,259.1 81.7,259.7 91.5,262.9 101.4,237.3 111.2,240.0 121.1,249.7 130.9,263.9 140.8,236.5 150.6,235.8 160.5,239.7 170.3,226.7 180.2,221.1 190.0,206.7 199.9,188.0 209.8,185.2 219.6,180.0 229.4,182.3 239.3,180.3 249.2,200.7 259.0,170.5 268.9,177.2 278.7,174.8 288.5,165.8 298.4,168.1 308.2,171.2 318.1,147.4 327.9,166.2 337.8,170.5 347.6,161.0 357.5,148.2 367.3,155.0 377.2,157.5 387.1,145.5 396.9,133.2 406.8,137.5 416.6,153.9 426.4,142.9 436.3,145.7 446.1,144.6 456.0,143.9 465.8,135.0 475.7,136.7 485.6,130.8 495.4,126.0 505.2,131.1 515.1,142.2 525.0,131.0 534.8,130.5 544.6,141.4 554.5,127.4 564.3,116.6 574.2,125.6 584.0,128.5 593.9,139.6 603.8,122.4 613.6,128.1 623.4,128.6 633.3,134.2 643.1,135.7 653.0,127.5 662.9,123.0"/>
+<circle cx="367.34999999999997" cy="154.99075953242257" r="4" fill="white" stroke="#b45309" stroke-width="2"/>
+<circle cx="446.15" cy="144.57542496244892" r="4" fill="white" stroke="#b45309" stroke-width="2"/>
+<circle cx="544.65" cy="141.40921343256326" r="4" fill="white" stroke="#b45309" stroke-width="2"/>
+<circle cx="613.6" cy="128.135252642894" r="4" fill="white" stroke="#b45309" stroke-width="2"/>
+<circle cx="564.3499999999999" cy="116.64137001517483" r="5" fill="#b45309"/><path stroke="#b45309" stroke-dasharray="3 3" d="M564.35 121V160"/><text x="564.3499999999999" y="177" fill="#b45309" text-anchor="middle" font-weight="bold">59,70% · 52</text>
+<text x="200" y="382" fill="#b45309" font-weight="bold">━  RGB + SRM</text>
+<text x="890" y="348" text-anchor="middle">Epoch</text><text x="365" y="382">●  AP cao nhất</text><text x="545" y="382">○  Giảm LR ở epoch kế tiếp</text></g></svg>

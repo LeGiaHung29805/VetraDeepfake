@@ -1,6 +1,6 @@
 # Điều phối phiên xác minh
 
-Mốc [007-verification-policy](../../../specs/007-verification-policy/spec.md) · phạm vi cần triển khai.
+Mốc [backend/002-verification-policy](../../../specs/backend/002-verification-policy/spec.md) · [tích hợp trên hồ sơ mẫu](../../../specs/backend/002-verification-policy/integration.md).
 
 - **Đầu vào:** Assessment ghim release_id và sự kiện từ người dùng.
 - **Xử lý:** Start, đề xuất, xác nhận, thu hồi, bỏ qua và finalize theo expected_version. Ghi client_event_id và kết quả trong giao dịch.

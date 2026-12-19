@@ -1,6 +1,6 @@
 # Biên tập và kiểm thử thẻ
 
-Mốc [008-knowledge-release](../../../specs/008-knowledge-release/spec.md) · phạm vi cần triển khai.
+Mốc [backend/003-knowledge-release](../../../specs/backend/003-knowledge-release/spec.md) · phạm vi cần triển khai.
 
 - **Đầu vào:** Draft, phiên bản và ca dương/âm.
 - **Xử lý:** Tạo proposal, chạy test, rà riêng tư rồi ghi quyết định reviewer kèm expected_version.

@@ -1,6 +1,6 @@
 # Trích XAI theo đoạn
 
-Mốc [006-evidence-ui](../../specs/006-evidence-ui/spec.md) · phạm vi cần triển khai.
+Mốc [frontend/002-evidence-ui](../../specs/frontend/002-evidence-ui/spec.md) · phạm vi cần triển khai.
 
 - **Đầu vào:** Frame/cửa sổ hợp lệ, model và lớp đích.
 - **Xử lý:** Tạo Grad-CAM cho hình, che đoạn 200 ms cho tiếng. Gắn mã clip, lớp đích và khoảng thời gian.

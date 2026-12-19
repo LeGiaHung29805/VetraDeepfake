@@ -66,13 +66,14 @@ def logits(x,w,kind):
     jac = np.column_stack([q*(g*(1-g)*(zv-za))[:,None],bias,sync])
     return z,jac
 
-def fit(train,val,kind):
+def fit(train,val,kind,negative_weight=1.):
     w = np.zeros(3 if kind=="M3" else 5)
     y = target(train)
+    weights = np.where(y==0,negative_weight,1.)
     best = (float("inf"),None,0)
     for step in range(1,801):
         z,j = logits(train,w,kind)
-        w -= .08 * (j.T @ (sigmoid(z)-y)/len(y) + .001*w)
+        w -= .08 * (j.T @ ((sigmoid(z)-y)*weights)/weights.sum() + .001*w)
         score = loss(target(val),logits(val,w,kind)[0])
         if score < best[0]:
             best = score,w.copy(),step
@@ -83,18 +84,18 @@ def metrics(y,p):
     f = [2*np.sum((pred==k)&(y==k))/(np.sum(pred==k)+np.sum(y==k)) for k in (0,1)]
     return {"macro_f1":float(np.mean(f)), "brier":float(np.mean((p-y)**2))}
 
-def run(path,demo):
+def run(path,demo,negative_weight=1.):
     rows, synthetic_ids = load(path)
     tr,va,ca,te = (rows[k] for k in PARTS)
     kinds = ["M3","M4"]
     if tr[:,6].sum() >= 2 and np.ptp(tr[tr[:,6]==1,7])>0:
         kinds.append("M4_sync")
-    models = {k:fit(tr,va,k) for k in kinds}
+    models = {k:fit(tr,va,k,negative_weight) for k in kinds}
     selected = min(models,key=lambda k:models[k][0])
     # The family is selected on validation, before calculating test metrics.
     result = {"schema":"eng03.fusion.4.4","synthetic":bool(demo or synthetic_ids),
               "input_sha256":hashlib.sha256(path.read_bytes()).hexdigest(),
-              "counts":{k:len(rows[k]) for k in PARTS},"selected":selected,
+              "counts":{k:len(rows[k]) for k in PARTS},"selected":selected,"negative_weight":negative_weight,
               "models":{},"threshold":.5,"scope":"paired_clips_only"}
     for kind,(val,w,step) in models.items():
         z = logits(ca,w,kind)[0]

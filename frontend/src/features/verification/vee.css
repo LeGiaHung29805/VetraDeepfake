@@ -1,0 +1,362 @@
+.companion {
+  justify-content: center;
+  position: relative;
+}
+.companion .vee {
+  width: clamp(134px, 12vw, 188px);
+  aspect-ratio: 1;
+  position: relative;
+  flex: none;
+  border-radius: 50%;
+  padding: 4px;
+  background: white;
+  box-shadow:
+    0 8px 24px #69360c20,
+    0 0 0 1px #dbb084;
+}
+.vee .portrait {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle at 48% 32%, #fffbf1 15%, #ffdfaa 75%, #ffc16c);
+}
+.vee .shield {
+  position: absolute;
+  bottom: 4%;
+  right: 1%;
+  width: 25%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background: white;
+  color: #99450b;
+  border-radius: 50%;
+  box-shadow: 0 3px 10px #78340927;
+}
+.vee .shield svg {
+  width: 62%;
+  height: 62%;
+}
+.vee.low .shield,
+.vee.check .shield {
+  color: #006552;
+}
+.vee.high .shield {
+  color: #a4391b;
+}
+.companion .vee-toggle {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  background: #fff9;
+  border: 1px solid #ecdcc9;
+  border-radius: 50%;
+  color: #704221;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+.vee-toggle svg {
+  width: 18px;
+}
+.vee .body {
+  transform-origin: 120px 179px;
+}
+.vee .ear {
+  transform-origin: 70px 88px;
+}
+.vee .eye,
+.vee .mouth,
+.vee .brow {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.vee .scarf-tail {
+  transform-origin: 90px 190px;
+}
+.vee .breath {
+  transform-origin: 120px 242px;
+}
+.vee .paw {
+  transform-origin: 193px 230px;
+}
+.vee.thinking .paw {
+  transform: translate(-13px, 10px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vee .body {
+    animation: inquire 4.2s infinite ease-in-out;
+  }
+  .vee .breath {
+    animation: breathe 3.6s infinite ease-in-out;
+  }
+  .vee .eye {
+    animation: vee-blink 4.7s infinite;
+  }
+  .vee .ear-0 {
+    animation: ear-twitch 5.4s infinite;
+  }
+  .vee .ear-1 {
+    animation: ear-twitch 6.7s -2s infinite;
+  }
+  .vee .scarf-tail {
+    animation: scarf 3s infinite ease-in-out alternate;
+  }
+  .vee .gaze {
+    animation: glance 5.2s infinite ease-in-out;
+  }
+  .vee .shield {
+    animation: badge-float 3.2s infinite ease-in-out;
+  }
+  .vee .brow {
+    animation: lift 4s infinite ease-in-out;
+  }
+  .vee.ready .body {
+    animation: welcome 1.8s infinite ease-in-out;
+  }
+  .vee.ready .paw,
+  .vee.check .paw {
+    animation: wave-paw 2.8s infinite ease-in-out;
+  }
+  .vee.writing .body {
+    animation: reading 3s infinite ease-in-out;
+  }
+  .vee.writing .gaze {
+    animation: read-line 2.5s infinite ease-in-out;
+  }
+  .vee.thinking .body {
+    animation: ponder 1.3s infinite ease-in-out alternate;
+  }
+  .vee.thinking .gaze {
+    animation: glance 1.3s infinite;
+  }
+  .vee.thinking .shield {
+    animation: scan-icon 1.2s infinite;
+  }
+  .vee.confirm .body {
+    animation: consider 3.7s infinite ease-in-out;
+  }
+  .vee.check .body {
+    animation: acknowledge 4.4s infinite ease-in-out;
+  }
+  .vee.ask .mouth {
+    animation: question 4.2s infinite;
+  }
+  .vee.high .body {
+    animation: nod 3.5s infinite ease-in-out;
+  }
+  .vee.high .paw {
+    animation: stop-paw 3s infinite ease-in-out;
+  }
+  .vee.medium .body {
+    animation: caution 4s infinite ease-in-out;
+  }
+  .vee.low .body {
+    animation: relax 4.6s infinite ease-in-out;
+  }
+  .vee.unknown .body {
+    animation: uncertain 4s infinite ease-in-out;
+  }
+  .companion[data-paused='true'] .vee * {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .companion .vee-toggle {
+    display: none;
+  }
+}
+@keyframes vee-blink {
+  0%,
+  37%,
+  41%,
+  87%,
+  91%,
+  100% {
+    transform: scaleY(1);
+  }
+  39%,
+  89% {
+    transform: scaleY(0.07);
+  }
+}
+@keyframes ear-twitch {
+  0%,
+  25%,
+  36%,
+  100% {
+    transform: none;
+  }
+  29% {
+    transform: rotate(-10deg);
+  }
+  33% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes breathe {
+  50% {
+    transform: scale(1.025, 1.075);
+  }
+}
+@keyframes scarf {
+  to {
+    transform: rotate(9deg);
+  }
+}
+@keyframes glance {
+  0%,
+  45%,
+  100% {
+    transform: none;
+  }
+  16%,
+  32% {
+    transform: translate(-3px, 1px);
+  }
+  65%,
+  80% {
+    transform: translate(2px, -1px);
+  }
+}
+@keyframes read-line {
+  0%,
+  100% {
+    transform: translate(-3px, 3px);
+  }
+  74% {
+    transform: translate(3px, 3px);
+  }
+}
+@keyframes lift {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+@keyframes question {
+  0%,
+  18%,
+  30%,
+  100% {
+    transform: scaleY(0.65);
+  }
+  24% {
+    transform: scaleY(1.3);
+  }
+}
+@keyframes welcome {
+  40% {
+    transform: rotate(-5deg) translateY(-3px);
+  }
+}
+@keyframes wave-paw {
+  15%,
+  45% {
+    transform: rotate(13deg);
+  }
+  30%,
+  60% {
+    transform: rotate(-6deg);
+  }
+}
+@keyframes stop-paw {
+  50% {
+    transform: translateY(-7px) rotate(4deg);
+  }
+}
+@keyframes inquire {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  32%,
+  58% {
+    transform: rotate(6deg) translateY(2px);
+  }
+}
+@keyframes reading {
+  50% {
+    transform: translateY(6px) rotate(-3deg);
+  }
+}
+@keyframes ponder {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: translateY(4px) rotate(5deg);
+  }
+}
+@keyframes scan-icon {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes consider {
+  45% {
+    transform: rotate(-6deg) translateY(-2px);
+  }
+}
+@keyframes acknowledge {
+  22%,
+  51% {
+    transform: translateY(4px);
+  }
+  35% {
+    transform: translateY(-2px);
+  }
+}
+@keyframes nod {
+  18% {
+    transform: translateY(6px);
+  }
+  38% {
+    transform: translateY(-2px);
+  }
+  70% {
+    transform: rotate(-2deg);
+  }
+}
+@keyframes caution {
+  45% {
+    transform: rotate(-4deg) translateY(3px);
+  }
+}
+@keyframes relax {
+  50% {
+    transform: translateY(-4px) rotate(3deg);
+  }
+}
+@keyframes uncertain {
+  28% {
+    transform: rotate(6deg);
+  }
+  72% {
+    transform: rotate(-5deg);
+  }
+}
+@media (max-width: 1100px) {
+  .companion .vee {
+    width: 119px;
+  }
+}
+@media (max-width: 600px) {
+  .companion .vee {
+    width: clamp(92px, 27vw, 128px);
+  }
+  .companion .vee-toggle {
+    position: absolute;
+    right: 5px;
+    top: 4px;
+    background: transparent;
+    border: 0;
+  }
+}
+
+@keyframes badge-float {
+  50% {
+    transform: translateY(-3px) rotate(4deg);
+  }
+}

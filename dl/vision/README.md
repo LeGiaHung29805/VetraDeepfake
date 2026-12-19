@@ -1,6 +1,6 @@
 # M1 phân tích khuôn mặt
 
-Mốc [003-media-branches](../../specs/003-media-branches/spec.md) · phạm vi cần triển khai.
+Mốc [training/002-media-branches](../../specs/training/002-media-branches/spec.md) và [training/003-single-channel-training](../../specs/training/003-single-channel-training/spec.md) · phạm vi cần triển khai.
 
 - **Đầu vào:** Frame có mặt, timestamp, y_v và split.
 - **Xử lý:** Huấn luyện M1A, đánh giá M1B khi đủ tài nguyên; chạy M1C đóng băng để lấy logit hướng giả và chất lượng.

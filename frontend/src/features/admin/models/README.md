@@ -1,6 +1,6 @@
 # Quản lý mô hình
 
-Mốc [009-operations-acceptance](../../../../../specs/009-operations-acceptance/spec.md) · phạm vi cần triển khai.
+Mốc [operations/001-operations-acceptance](../../../../../specs/operations/001-operations-acceptance/spec.md) · phạm vi cần triển khai.
 
 - **Đầu vào:** Báo cáo train/Fusion và gói được chọn.
 - **Xử lý:** Hiện nguồn dữ liệu, cờ synthetic, metric và phiên bản; gọi promote khi đủ quyền và điều kiện.

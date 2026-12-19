@@ -1,0 +1,91 @@
+{
+  "version": "fixture-content-v2",
+  "clips": {
+    "eb3694bc6a28f2b71e66e1f8709a1deaca8c4ca89e46822a4c0f34e1aeb2517b": {
+      "file": "01-voice.mp4",
+      "duration_ms": 18000,
+      "illustrative": true,
+      "channels": {
+        "video": "available",
+        "audio": "available",
+        "sync": "abstain"
+      },
+      "segment": {
+        "source": "ASR",
+        "start_ms": 6000,
+        "end_ms": 12000
+      }
+    },
+    "d622c982a48aad661add9ed6de2922f6cfc74cd1dc48dac5eb0b321bd32bd672": {
+      "file": "02-voice.mp4",
+      "duration_ms": 18000,
+      "illustrative": true,
+      "channels": {
+        "video": "available",
+        "audio": "available",
+        "sync": "abstain"
+      },
+      "segment": {
+        "source": "OCR",
+        "start_ms": 0,
+        "end_ms": 6000
+      }
+    },
+    "275b5f6d4805aca94f4d6f83dca891f6cf2e0cdef5a86ee78f0e84c191b451b3": {
+      "file": "03-voice.mp4",
+      "duration_ms": 18000,
+      "illustrative": true,
+      "channels": {
+        "video": "available",
+        "audio": "available",
+        "sync": "abstain"
+      },
+      "segment": {
+        "source": "ASR",
+        "start_ms": 6000,
+        "end_ms": 12000
+      }
+    },
+    "367857c7b782de92798e1cf3b763a2481d610e49118cedd1a35f5a12089fca65": {
+      "file": "08.mp4",
+      "duration_ms": 18000,
+      "illustrative": true,
+      "channels": {
+        "video": "available",
+        "audio": "missing",
+        "sync": "abstain"
+      },
+      "segment": null
+    },
+    "893a0eef2834e8837808017edd89fd51d98dda628e484315c8e49ed9871f107f": {
+      "file": "10-voice.mp4",
+      "duration_ms": 18000,
+      "illustrative": true,
+      "channels": {
+        "video": "available",
+        "audio": "available",
+        "sync": "abstain"
+      },
+      "segment": {
+        "source": "ASR",
+        "start_ms": 6000,
+        "end_ms": 12000
+      }
+    },
+    "a5d1d4ef662e083844e999505a31b2a5e0759eee88559e4642c98dbbe51f48df": {
+      "file": "14-voice.mp4",
+      "duration_ms": 18000,
+      "illustrative": true,
+      "channels": {
+        "video": "available",
+        "audio": "available",
+        "sync": "abstain"
+      },
+      "segment": {
+        "source": "OCR",
+        "start_ms": 6000,
+        "end_ms": 12000
+      }
+    }
+  }
+}

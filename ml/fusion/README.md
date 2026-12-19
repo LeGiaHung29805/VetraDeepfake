@@ -1,6 +1,6 @@
 # Hợp nhất và hiệu chuẩn
 
-Mốc [004-fusion-evaluation](../../specs/004-fusion-evaluation/spec.md) · phạm vi cần triển khai.
+Mốc [training/004-fusion-evaluation](../../specs/training/004-fusion-evaluation/spec.md) · phạm vi cần triển khai.
 
 - **Đầu vào:** scores.csv có hai logit và chất lượng, hash của pipeline.
 - **Xử lý:** Fit M3/M4 trên train, chọn cấu hình trên validation rồi fit nhiệt độ trên calibration. Khóa hệ số trước khi mở test.

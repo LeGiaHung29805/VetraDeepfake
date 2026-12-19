@@ -1,6 +1,6 @@
 # Quản lý nguồn
 
-Mốc [008-knowledge-release](../../../../../specs/008-knowledge-release/spec.md) · phạm vi cần triển khai.
+Mốc [backend/003-knowledge-release](../../../../../specs/backend/003-knowledge-release/spec.md) · phạm vi cần triển khai.
 
 - **Đầu vào:** Danh sách nguồn được phép và scan job.
 - **Xử lý:** Nhập nguồn, hiển thị quyền sử dụng, khởi chạy và theo dõi scan.

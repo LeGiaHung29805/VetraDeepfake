@@ -1,0 +1,123 @@
+"""Run native decoding on allowlisted examples. Scores are illustrative only."""
+
+import logging
+import subprocess
+import time
+from contextlib import asynccontextmanager
+from threading import Event, Thread
+from uuid import uuid4
+
+from sqlalchemy.exc import SQLAlchemyError
+
+from ..analysis.service import sample, verify
+from ..content_events.fixtures import evidence
+from ..storage.db import one
+from ..storage.purge import sweep
+from ..storage.transactions import Problem
+from .leases import claim, complete
+
+
+def measure(digest):
+    path = sample(digest)
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-nostdin",
+            "-v",
+            "error",
+            "-xerror",
+            "-protocol_whitelist",
+            "file",
+            "-threads",
+            "1",
+            "-i",
+            str(path),
+            "-f",
+            "null",
+            "-",
+        ],
+        timeout=10,
+        stderr=subprocess.DEVNULL,
+        check=True,
+    )
+    if path.name == "08.mp4":
+        return {
+            "mode": "NONE",
+            "status": "ABSTAIN",
+            "strategy": None,
+            "score": None,
+            "target": None,
+            "calibration": None,
+            "reason": "MISSING_CHANNEL",
+        }
+    return {
+        "mode": "B3",
+        "status": "OK",
+        "strategy": "M3",
+        "score": {"01": 0.79, "02": 0.96, "03": 0.08, "10": 0.67, "14": 0.62}[path.name[:2]],
+        "target": "OR",
+        "calibration": "c1",
+        "reason": None,
+    }
+
+
+def run_once(worker):
+    with worker.begin() as c:
+        job = claim(c, uuid4().hex, synthetic_only=True)
+        if not job:
+            return False
+    try:
+        with worker.begin() as c:
+            verify(c, job.bundle_id)
+            row = one(
+                c,
+                "SELECT source_sha256 FROM analysis_requests WHERE request_id=:r AND synthetic AND deleted_at IS NULL",
+                r=job.request_id,
+            )
+        if not row:
+            return True
+        result = measure(row.source_sha256)
+    except (Problem, OSError, subprocess.SubprocessError):
+        result = None
+    try:
+        with worker.begin() as c:
+            complete(c, job, result)
+            if result is not None:
+                evidence(c, job.request_id, row.source_sha256)
+    except Problem as e:
+        if e.code != "LEASE_LOST":
+            raise
+    return True
+
+
+def reject_unknown_object(_):
+    raise OSError("No object store configured")
+
+
+def lifespan_for(db):
+    stop = Event()
+
+    def loop():
+        due = 0
+        while not stop.is_set():
+            try:
+                if time.monotonic() >= due:
+                    due = time.monotonic() + 60
+                    sweep(db, reject_unknown_object)
+                if not run_once(db.worker):
+                    stop.wait(0.5)
+            except (SQLAlchemyError, Problem, OSError):
+                logging.getLogger(__name__).warning("Worker temporarily unavailable")
+                stop.wait(2)
+
+    @asynccontextmanager
+    async def lifespan(app):
+        thread = Thread(target=loop, daemon=True)
+        thread.start()
+        try:
+            yield
+        finally:
+            stop.set()
+            thread.join(15)
+
+    return lifespan
