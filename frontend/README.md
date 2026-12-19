@@ -1,5 +1,7 @@
 # Frontend VetraDeepfake
 
+**Vite nối API local** · Chạy `npm run dev:local`, mở [localhost:5173](https://localhost:5173/#tri-thuc); backend chạy riêng bằng `python -m backend.dev`. [Cấu hình HTTPS dùng chứng chỉ sẵn có](../backend/DEV-HTTPS.md). `npm run dev` tiếp tục dùng giao diện mẫu ngoại tuyến.
+
 **003 · Quản trị tri thức** · `#tri-thuc` dùng KnowledgeDesk/knowledgeApi, STAFF cookie/CSRF, poll 15 giây, phân quyền editor/reviewer/publisher/operator và version conflict. [Luồng và giới hạn](../specs/backend/003-knowledge-release/workflow.md) · [Bằng chứng](../reports/knowledge-management-workflow.md).
 
 **Hướng dẫn backend/003 US3** · Kết quả hiển thị nguồn bộ/thẻ đã ghim. Vận hành → Bộ hướng dẫn đọc danh sách máy chủ trong tổ chức; cập nhật khi nguồn bị thu hồi. [Phạm vi và giới hạn](../specs/backend/003-knowledge-release/integration.md). Không có thao tác publish trực tuyến ở bước này.
