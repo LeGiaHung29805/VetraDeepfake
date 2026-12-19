@@ -23,6 +23,8 @@ Vite HostedApp mở thông báo trước upload. Người xem có thể hủy; x
 
 Fixture mặc định: media tối đa 1 giờ từ tiếp nhận, phiên 24 giờ từ lúc mở và không vượt hạn hồ sơ, hồ sơ 7 ngày, dọn trong 1 giờ từ yêu cầu xóa, hạn bản sao cuối 7 ngày và biên nhận 8 ngày. Đây là chính sách thử, không phải phê duyệt nhận tệp cá nhân. Retry, mở lại và cấp quyền không gia hạn. VERIFIED chỉ chứng minh dọn trực tuyến; UI hiển thị riêng hạn bản sao lưu.
 
+Sau [review local](../../../reports/backend-009-local-review.md), Lịch sử có danh sách biên nhận 20 mục/trang, tải thêm bằng cursor API. Đóng bảng tiến độ không làm mất cách mở lại; giữ lựa chọn khi làm mới, kể cả ID nằm ngoài trang đầu. Mở biên nhận luôn đọc lại từ server; 404 loại mục hết hạn và thông báo rõ. Lựa chọn chỉ ở bộ nhớ, không lưu credential hay hồ sơ trong localStorage.
+
 ## T023 · Migration và phục hồi cô lập
 
 Migration cộng thêm m11, không sửa migrations m01–m10. Hai bảng mới `retention_policy_heads` và `recovery_state`; mở rộng policy, snapshot hồ sơ và metadata biên nhận. Bản cũ vẫn ghi được yêu cầu xóa qua mặc định tương thích. Backfill snapshot theo lô nhỏ, có thể dừng/chạy lại; thiếu chủ thì dừng để xử lý, không suy đoán quyền sở hữu. P1 và bản ghim không đổi.

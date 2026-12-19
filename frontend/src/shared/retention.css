@@ -23,3 +23,22 @@
 [aria-label='Tiến độ xóa'] p {
   overflow-wrap: anywhere;
 }
+.deletion-history summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.deletion-history ul {
+  padding: 0;
+  list-style: none;
+}
+.deletion-history li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line, #d6e5e1);
+}
+.deletion-history time {
+  font-size: 0.9rem;
+}

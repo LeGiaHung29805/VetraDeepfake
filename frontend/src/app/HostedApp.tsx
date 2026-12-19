@@ -10,7 +10,7 @@ import { ServiceCase } from '../features/verification/ServiceCase'
 import { Vee } from '../features/verification/Vee'
 import { veeStates } from '../features/verification/veeStates'
 import { Status } from '../shared/Status'
-import { RetentionDialog, DeletionStatus } from '../shared/retention'
+import { RetentionDialog, DeletionStatus, DeletionHistory } from '../shared/retention'
 import './hosted.css'
 const Operator = lazy(() => import('../features/admin/Operator'))
 const Reviewer = lazy(() => import('../features/human-review/Reviewer'))
@@ -209,6 +209,12 @@ export default function HostedApp() {
               </div>
             </div>
           )}
+          <DeletionHistory
+            page={workspace.deletions}
+            busy={busy}
+            open={(receipt) => void workspace.openReceipt(receipt)}
+            more={() => void workspace.moreReceipts()}
+          />
           <p>Tiếp tục xác minh hoặc xem lại hướng dẫn đã chốt. Hồ sơ thử được giữ tối đa 7 ngày.</p>
           {workspace.busy && !workspace.page.items.length ? (
             <Status message="Đang tải lịch sử…" />

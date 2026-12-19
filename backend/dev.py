@@ -1,6 +1,7 @@
 """API-only loopback development server using an existing localhost certificate."""
 
 import argparse
+import asyncio
 import os
 import ssl
 from datetime import UTC, datetime
@@ -118,6 +119,15 @@ def api_application(db, *, test=False, origin="https://localhost:5173"):
     return create_app(db.app, test=test, lifespan=lifespan_for(db), test_origin=origin)
 
 
+def run_development_server(server, *, sockets=None):
+    # Windows Proactor transports report spurious connection-reset callbacks when
+    # Chromium closes TLS keep-alive sockets. Use the same selector loop as our
+    # split HTTPS integration tests, without suppressing exceptions or TLS checks.
+    factory = asyncio.SelectorEventLoop if os.name == "nt" else None
+    with asyncio.Runner(loop_factory=factory) as runner:
+        runner.run(server.serve(sockets=sockets))
+
+
 def main(argv=None):
     config = options(argv)
     if config.check:
@@ -128,15 +138,19 @@ def main(argv=None):
     db = SimpleNamespace(app=engine(), worker=engine("worker"), purge=engine("purge"))
     with db.app.begin() as connection:
         execute(connection, "SELECT 1 FROM consent_heads LIMIT 1")
-    uvicorn.run(
-        api_application(db),
-        host="127.0.0.1",
-        port=urlsplit(config.api_origin).port or 443,
-        ssl_certfile=config.cert,
-        ssl_keyfile=config.key,
-        ssl_version=ssl.PROTOCOL_TLS_SERVER,
-        access_log=False,
-        proxy_headers=False,
+    run_development_server(
+        uvicorn.Server(
+            uvicorn.Config(
+                api_application(db),
+                host="127.0.0.1",
+                port=urlsplit(config.api_origin).port or 443,
+                ssl_certfile=config.cert,
+                ssl_keyfile=config.key,
+                ssl_version=ssl.PROTOCOL_TLS_SERVER,
+                access_log=False,
+                proxy_headers=False,
+            )
+        )
     )
 
 

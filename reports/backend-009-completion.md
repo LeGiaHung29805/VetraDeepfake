@@ -1,5 +1,7 @@
 # Backend/009 T021–T024 · Bản bàn giao
 
+**Sau review local** · [Bản sửa và dịch vụ đang chạy](backend-009-local-review.md): xem lại/phân trang biên nhận, giữ lựa chọn và vòng lặp dev Windows. Frontend 5180/API 8452 đã chạy; trạng thái preview bị chặn trong báo cáo gốc bên dưới là lịch sử.
+
 Nhánh `feature/backend-009-api-retention-recovery`, nền local HTTPS `44a368c`. **TESTED_SYNTHETIC · T021–T024 hoàn tất trong phạm vi dưới đây**, chờ người dùng review. Không sửa agent/training hoặc mở suy luận/upload cá nhân. [Thiết kế và cách hoạt động](../specs/backend/009-backend-foundation/integration.md).
 
 ## Kết quả và phạm vi

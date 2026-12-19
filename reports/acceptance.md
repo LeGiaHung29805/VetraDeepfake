@@ -1,5 +1,9 @@
 # Nghiệm thu Vetra
 
+## 19/12/2026 · Review local backend/009
+
+Nhánh fix/backend-009-local-retention-review từ f6c5757. [Báo cáo](backend-009-local-review.md): sửa biên nhận cũ bị ẩn, lựa chọn khi làm mới và callback Proactor của Windows dev. Bộ liên quan 14/14 đạt trong 162,21 giây; profile/split HTTPS sau sửa 15/15 đạt trong 104,31 giây, có ca trùng không cộng. Kiểm 23 biên nhận, phân trang 20, ID ngoài trang đầu, đóng/mở/làm mới, HTTP404 sau xóa, polling VERIFIED và hạn backup riêng. Live headless trên 5180/8452, build/npm test, Ruff/Prettier/42 checksum qua. Codex mở đúng URL; E2E dùng phiên headless riêng vì công cụ điều khiển tab Codex không kết nối. Không sửa agent/training hoặc migration; chờ người dùng review, không merge develop/main.
+
 ## 19/12/2026 · Backend/009 T021–T024 và frontend hạn lưu/xóa
 
 **TESTED_SYNTHETIC** · [Bằng chứng và cách chạy/review](backend-009-completion.md) · [Thiết kế](../specs/backend/009-backend-foundation/integration.md). Lượt cuối 176 passed, 1 lỗi setup DDL trong 718,85 giây; ca đó cùng ca phục hồi sổ ngoài dump kiểm lại riêng 2/2 đạt trong 10,34 giây. Tổng **177 ca riêng biệt đạt**, gồm **7 luồng HTTPS**, không cộng trùng lượt kiểm lại. CT01–09/HTTP01–03/DB08–09/DB12 đối chiếu trong báo cáo. Probe kiểm payload của **26/26 thao tác gốc**; 25 có thành công, models/promote giữ 503 BLOCKED_OPERATIONS_APPROVAL. Không đánh dấu operations/001 T003 hoặc phát hành model thành công.

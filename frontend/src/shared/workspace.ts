@@ -11,7 +11,7 @@ import {
 } from '../features/history/server'
 import { knownVeeState, serviceErrorState, type VeeState } from '../features/verification/veeStates'
 import { mediaPath, readManifest, type OwnerManifest } from '../features/evidence/manifest'
-import type { CaseRetention, DeletionReceipt, RetentionNotice } from './retention'
+import type { CaseRetention, DeletionReceipt, DeletionPage, RetentionNotice } from './retention'
 
 export type WorkspaceCase = Assessment & {
   grants: Grants
@@ -29,8 +29,10 @@ export function useWorkspace(requestId?: string) {
   const [error, setError] = useState('')
   const [veeState, setVeeState] = useState<VeeState>()
   const [deletion, setDeletion] = useState<EraseReceipt>()
+  const [deletions, setDeletions] = useState<DeletionPage>({ items: [] })
   const [admission, setAdmission] = useState<{ sample: string; notice: RetentionNotice }>()
-  const dismissed = useRef(new Set<string>())
+  // undefined selects the latest on first load; null keeps a dismissed panel closed.
+  const selectedDeletion = useRef<string | null | undefined>(undefined)
   const epoch = useRef(0)
   const active = useRef<AbortController | null>(null)
   const userRef = useRef<User | undefined>(undefined)
@@ -54,7 +56,8 @@ export function useWorkspace(requestId?: string) {
     setChecking(false)
     setDeletion(undefined)
     setAdmission(undefined)
-    dismissed.current.clear()
+    selectedDeletion.current = undefined
+    setDeletions({ items: [] })
     setVeeState(undefined)
     intents.current.clear()
   }
@@ -174,11 +177,13 @@ export function useWorkspace(requestId?: string) {
         intents.current.clear()
         setDeletion(undefined)
         setAdmission(undefined)
-        dismissed.current.clear()
+        selectedDeletion.current = undefined
+        setDeletions({ items: [] })
       }
       userRef.current = current
       setUser(current)
       const rid = requestRef.current
+      const chosen = selectedDeletion.current
       const [history, selected, deletions] = await Promise.all([
         call<Page>(
           W + '/assessments?limit=12',
@@ -190,7 +195,7 @@ export function useWorkspace(requestId?: string) {
           signal,
         ),
         rid ? loadCase(current, rid, signal) : undefined,
-        call<{ items: DeletionReceipt[] }>(
+        call<DeletionPage>(
           W + '/deletions?limit=20',
           'GET',
           undefined,
@@ -200,10 +205,33 @@ export function useWorkspace(requestId?: string) {
           signal,
         ),
       ])
+      let receipt =
+        chosen === null
+          ? undefined
+          : deletions.items.find((receipt) => !chosen || receipt.event_id === chosen)
+      if (chosen && !receipt) {
+        try {
+          receipt = await call<EraseReceipt>(
+            W + '/deletions/' + chosen,
+            'GET',
+            undefined,
+            current,
+            undefined,
+            undefined,
+            signal,
+          )
+        } catch (e) {
+          if (!(e instanceof ApiError && e.status === 404)) throw e
+        }
+      }
       if (valid()) {
         setPage(history)
         setItem(selected)
-        setDeletion(deletions.items.find((receipt) => !dismissed.current.has(receipt.event_id)))
+        setDeletions(deletions)
+        if (selectedDeletion.current === chosen) {
+          selectedDeletion.current = receipt?.event_id ?? (chosen ? null : chosen)
+          setDeletion(receipt)
+        }
       }
     })
   }, [])
@@ -284,8 +312,12 @@ export function useWorkspace(requestId?: string) {
           undefined,
           controller.signal,
         )
-        if (controller.signal.aborted) return
+        if (controller.signal.aborted || selectedDeletion.current !== receipt.event_id) return
         setDeletion(receipt)
+        setDeletions((page) => ({
+          ...page,
+          items: page.items.map((item) => (item.event_id === receipt.event_id ? receipt : item)),
+        }))
         if (['VERIFIED', 'BLOCKED'].includes(receipt.status)) return
       } catch (e) {
         if (controller.signal.aborted) return
@@ -428,6 +460,7 @@ export function useWorkspace(requestId?: string) {
         signal,
       )
       if (valid()) {
+        selectedDeletion.current = receipt.event_id
         setDeletion(receipt)
         setItem(undefined)
         setPage((p) => ({
@@ -437,6 +470,56 @@ export function useWorkspace(requestId?: string) {
         location.hash = 'lich-su'
         refresh()
       }
+    })
+  const openReceipt = (receipt: DeletionReceipt) =>
+    run(async (valid, signal) => {
+      const current = userRef.current
+      if (!current) return
+      try {
+        const latest = await call<EraseReceipt>(
+          W + '/deletions/' + receipt.event_id,
+          'GET',
+          undefined,
+          current,
+          undefined,
+          undefined,
+          signal,
+        )
+        if (valid()) {
+          selectedDeletion.current = latest.event_id
+          setDeletion(latest)
+          setDeletions((page) => ({
+            ...page,
+            items: page.items.map((item) => (item.event_id === latest.event_id ? latest : item)),
+          }))
+        }
+      } catch (e) {
+        if (!(e instanceof ApiError && e.status === 404)) throw e
+        if (valid()) {
+          selectedDeletion.current = null
+          setDeletion(undefined)
+          setDeletions((page) => ({
+            ...page,
+            items: page.items.filter((item) => item.event_id !== receipt.event_id),
+          }))
+          setError('Biên nhận đã hết hạn hoặc không còn khả dụng.')
+        }
+      }
+    })
+  const moreReceipts = () =>
+    run(async (valid, signal) => {
+      const current = userRef.current
+      if (!current || !deletions.next_cursor) return
+      const next = await call<DeletionPage>(
+        W + '/deletions?limit=20&cursor=' + encodeURIComponent(deletions.next_cursor),
+        'GET',
+        undefined,
+        current,
+        undefined,
+        undefined,
+        signal,
+      )
+      if (valid()) setDeletions((page) => ({ ...next, items: [...page.items, ...next.items] }))
     })
   const toggle = (scope: keyof Grants['scopes']) =>
     run(async (valid, signal) => {
@@ -489,9 +572,12 @@ export function useWorkspace(requestId?: string) {
       state: knownVeeState(deletion.vee_state) ?? ('DELETION_PENDING' as const),
     },
     dismissDeletion: () => {
-      if (deletion) dismissed.current.add(deletion.event_id)
+      selectedDeletion.current = null
       setDeletion(undefined)
     },
+    deletions,
+    openReceipt,
+    moreReceipts,
     admission,
     cancelAdmission: () => setAdmission(undefined),
     confirmSample,

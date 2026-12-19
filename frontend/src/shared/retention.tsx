@@ -39,6 +39,7 @@ export type DeletionReceipt = {
   overdue?: boolean
   error_code?: string | null
 }
+export type DeletionPage = { items: DeletionReceipt[]; next_cursor?: string | null }
 const date = (value: string) => new Date(value).toLocaleString('vi-VN')
 const hours = (value: number) => value / 3600
 export function RetentionSummary({ notice }: { notice: RetentionNotice }) {
@@ -162,5 +163,56 @@ export function DeletionStatus({
         Kiểm tra tiến độ xóa
       </button>
     </section>
+  )
+}
+
+export function DeletionHistory({
+  page,
+  busy,
+  open,
+  more,
+}: {
+  page: DeletionPage
+  busy: boolean
+  open: (receipt: DeletionReceipt) => void
+  more: () => void
+}) {
+  if (!page.items.length) return null
+  const labels: Record<DeletionReceipt['status'], string> = {
+    ACCEPTED: 'Đã tiếp nhận',
+    REQUESTED: 'Chờ dọn',
+    PURGING: 'Đang dọn',
+    RETRY_WAIT: 'Chờ thử lại',
+    BLOCKED: 'Cần xử lý thêm',
+    VERIFIED: 'Đã dọn trực tuyến',
+  }
+  return (
+    <details className="deletion-history panel block">
+      <summary>Biên nhận xóa hồ sơ</summary>
+      <p>Chọn biên nhận để xem tiến độ và hạn bản sao lưu của từng yêu cầu xóa.</p>
+      <ul>
+        {page.items.map((receipt) => (
+          <li key={receipt.event_id}>
+            <button
+              className="link"
+              disabled={busy}
+              aria-label={'Xem biên nhận ' + receipt.event_id}
+              onClick={() => open(receipt)}
+            >
+              Biên nhận {receipt.event_id.slice(0, 8)}
+            </button>
+            <span>{labels[receipt.status]}</span>
+            {receipt.requested_at && (
+              <time dateTime={receipt.requested_at}>{date(receipt.requested_at)}</time>
+            )}
+          </li>
+        ))}
+      </ul>
+      {page.next_cursor && (
+        <button className="secondary" disabled={busy} onClick={more}>
+          Xem thêm biên nhận
+        </button>
+      )}
+    </details>
   )
 }
