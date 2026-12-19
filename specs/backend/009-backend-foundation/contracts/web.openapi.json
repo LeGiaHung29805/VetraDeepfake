@@ -1062,6 +1062,24 @@
             }
           },
           {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 20,
+                  "maxLength": 2048
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          },
+          {
             "name": "scenario_code",
             "in": "query",
             "required": false,
@@ -1180,7 +1198,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Results_CaseRow_"
+                  "$ref": "#/components/schemas/CasePage"
                 }
               }
             }
@@ -1416,7 +1434,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Summary"
+                  "$ref": "#/components/schemas/CaseExportSummary"
                 }
               }
             }
@@ -7073,6 +7091,161 @@
         ],
         "title": "CaseDetail"
       },
+      "CaseExportSummary": {
+        "properties": {
+          "case_ref": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Case Ref"
+          },
+          "synthetic": {
+            "type": "boolean",
+            "title": "Synthetic"
+          },
+          "scenario_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scenario Code"
+          },
+          "model_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Model Id"
+          },
+          "release_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Release Id"
+          },
+          "p1": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P1"
+          },
+          "revision": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revision"
+          },
+          "decision": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "VERIFY",
+                  "PAUSE",
+                  "NO_MATCH",
+                  "INSUFFICIENT"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision"
+          },
+          "review_state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review State"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "case_ref",
+          "synthetic",
+          "scenario_code",
+          "model_id",
+          "release_id",
+          "p1",
+          "revision",
+          "decision",
+          "review_state"
+        ],
+        "title": "CaseExportSummary"
+      },
+      "CasePage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CaseRow"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "truncated": {
+            "type": "boolean",
+            "title": "Truncated"
+          },
+          "page_cursor": {
+            "type": "string",
+            "title": "Page Cursor"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "snapshot_expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Snapshot Expires At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "truncated",
+          "page_cursor",
+          "next_cursor",
+          "as_of",
+          "snapshot_expires_at"
+        ],
+        "title": "CasePage"
+      },
       "CaseRetention": {
         "properties": {
           "policy_id": {
@@ -9697,27 +9870,6 @@
         ],
         "title": "Resolve"
       },
-      "Results_CaseRow_": {
-        "properties": {
-          "items": {
-            "items": {
-              "$ref": "#/components/schemas/CaseRow"
-            },
-            "type": "array",
-            "title": "Items"
-          },
-          "truncated": {
-            "type": "boolean",
-            "title": "Truncated"
-          }
-        },
-        "type": "object",
-        "required": [
-          "items",
-          "truncated"
-        ],
-        "title": "Results[CaseRow]"
-      },
       "Results_Subject_": {
         "properties": {
           "items": {
@@ -10035,41 +10187,6 @@
           "finalized_count"
         ],
         "title": "Subject"
-      },
-      "Summary": {
-        "type": "object",
-        "properties": {
-          "request_id": {
-            "type": "string",
-            "minLength": 1
-          },
-          "created_at": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "state": {
-            "type": "string",
-            "minLength": 1
-          },
-          "session_id": {
-            "type": "string",
-            "minLength": 1
-          },
-          "release_id": {
-            "type": "string",
-            "minLength": 1
-          },
-          "mode": {
-            "type": "string",
-            "minLength": 1
-          }
-        },
-        "required": [
-          "request_id",
-          "created_at",
-          "state"
-        ],
-        "additionalProperties": false
       },
       "ValidationError": {
         "properties": {
@@ -12617,6 +12734,41 @@
           "kb_matches",
           "dups",
           "revoked"
+        ],
+        "additionalProperties": false
+      },
+      "Summary": {
+        "type": "object",
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "state": {
+            "type": "string",
+            "minLength": 1
+          },
+          "session_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "release_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mode": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request_id",
+          "created_at",
+          "state"
         ],
         "additionalProperties": false
       },

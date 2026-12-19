@@ -20,3 +20,7 @@ Giữ quyền nguồn, tách điểm kỹ thuật khỏi hướng dẫn, gắn p
 4. Thử thêm đổi chủ và thu hồi giữa hai yêu cầu. Ghi kết quả thật riêng với dữ liệu mẫu.
 
 [Đặc tả](spec.md) · [Công việc](tasks.md)
+
+## US2
+
+Operator.tsx giữ Search/cursor và các cursor trang trước trong tab. operatorApi.ts đọc CasePage mới. Đọc lại theo focus/định kỳ dùng page_cursor; nút Làm mới bỏ cursor để lấy tập mới. Bỏ phản hồi cũ bằng generation hiện có, xóa dữ liệu/chi tiết khi đọc bị từ chối, đổi chủ hoặc đổi tài khoản. Kiểm riêng `frontend/tests/operator-pagination.mjs` với backend/tests/test_case_pagination_browser.py và schema PostgreSQL cô lập; giữ hồi quy operator.mjs cũ. Không mở trình phát hoặc chat cho vai trò vận hành.

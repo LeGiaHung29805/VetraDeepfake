@@ -51,6 +51,23 @@
   grid-column: 1/-1;
   color: #075b4c;
 }
+.op-pagination {
+  margin: 16px 0;
+}
+.op-pagination p {
+  color: #536962;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.op-pagination .row {
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.op-pagination button {
+  min-height: 44px;
+  padding: 10px 8px;
+}
 .op-section > p,
 .op-detail p,
 .op-login p {

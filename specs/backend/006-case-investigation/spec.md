@@ -1,6 +1,6 @@
 # backend/006 · Danh sách người dùng và điều tra ca
 
-18/12/2026 · TESTED_SYNTHETIC · US1 trong một tổ chức. US2 mở rộng sau. · [Kế hoạch](plan.md) · [Công việc](tasks.md)
+20/12/2026 · TESTED_SYNTHETIC · US1–US2, m12 và frontend. [Bằng chứng](../../../reports/backend-006-pagination.md). · [Kế hoạch](plan.md) · [Công việc](tasks.md)
 
 ## User Scenarios & Testing
 

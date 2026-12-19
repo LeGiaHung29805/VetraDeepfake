@@ -1,7 +1,7 @@
 """Operator projections. Only server-assigned aliases cross the HTTP boundary."""
 
 import json
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import Generic, Literal, TypeVar
 from uuid import UUID
 
@@ -9,8 +9,11 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validato
 
 from ..access.scope import staff
 from ..analysis.service import FIXTURES
+from ..history.summary import CaseExportSummary as Summary
+from ..history.summary import columns
 from ..storage.db import one, rows
 from ..storage.transactions import Problem
+from . import pagination
 
 Action = Literal["VERIFY", "PAUSE", "NO_MATCH", "INSUFFICIENT"]
 State = Literal["QUEUED", "RUNNING", "COMPLETED", "CANCELLED", "FAILED"]
@@ -25,6 +28,7 @@ class Search(BaseModel):
 
 
 class CaseFilters(Search):
+    cursor: str | None = Field(default=None, min_length=20, max_length=2048)
     scenario_code: str | None = Field(default=None, pattern=r"^[A-Za-z0-9_-]{1,32}$")
     opened_from: AwareDatetime | None = None
     opened_before: AwareDatetime | None = None
@@ -36,6 +40,11 @@ class CaseFilters(Search):
     def valid_range(self):
         if self.opened_from and self.opened_before and self.opened_from >= self.opened_before:
             raise ValueError("empty interval")
+        if self.q:
+            self.q = self.q.lower()
+        for field in ("opened_from", "opened_before"):
+            if value := getattr(self, field):
+                setattr(self, field, value.astimezone(UTC))
         return self
 
 
@@ -65,6 +74,13 @@ class CaseRow(BaseModel):
     has_timeout: bool
 
 
+class CasePage(Results[CaseRow]):
+    page_cursor: str
+    next_cursor: str | None
+    as_of: datetime
+    snapshot_expires_at: datetime
+
+
 class Revision(BaseModel):
     revision: int
     created_at: datetime
@@ -86,19 +102,6 @@ class CaseDetail(CaseRow):
     policy_id: str
     answer_count: int
     revisions: list[Revision]
-
-
-class Summary(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    case_ref: UUID
-    synthetic: bool
-    scenario_code: str | None
-    model_id: UUID
-    release_id: UUID | None
-    p1: float | None
-    revision: int | None
-    decision: Action | None
-    review_state: str | None
 
 
 def limited(c, sql, limit, **params):
@@ -141,12 +144,13 @@ TIMEOUT = """(coalesce(a.reason_code='TIMEOUT',false) OR EXISTS(
     AND l.synthetic=a.synthetic AND l.event_type='TIMEOUT' AND l.expires_at>now()))"""
 BASE = f"""a.case_ref,u.subject_ref,{SCENARIO} scenario_code,a.created_at opened_at,a.state,
     d.action action_risk,p.bundle_id model_id,p.release_id,{TIMEOUT} has_timeout"""
-SCOPE = """ FROM analysis_requests a JOIN principals u ON u.principal_id=a.owner_id AND u.org_id=a.org_id
+JOINS = """ FROM analysis_requests a JOIN principals u ON u.principal_id=a.owner_id AND u.org_id=a.org_id
     JOIN ku_pins p USING(request_id)
     LEFT JOIN verification_sessions v USING(request_id)
-    LEFT JOIN decision_snapshots d ON d.request_id=a.request_id AND d.revision=v.current_revision
-    WHERE a.org_id=:org AND a.deleted_at IS NULL AND a.expires_at>now()
+    LEFT JOIN decision_snapshots d ON d.request_id=a.request_id AND d.revision=v.current_revision """
+VISIBLE = """ WHERE a.org_id=:org AND a.deleted_at IS NULL AND a.expires_at>now()
     AND u.realm='USER' AND u.status='ACTIVE'"""
+SCOPE = JOINS + VISIBLE
 FILTERS = {
     "subject_ref": "u.subject_ref=:subject_ref",
     "q": "(CAST(u.subject_ref AS text) LIKE lower(:q)||'%' OR CAST(a.case_ref AS text) LIKE lower(:q)||'%')",
@@ -163,13 +167,46 @@ def cases(c, actor, filters):
     staff(c, actor, "operator")
     values = filters.model_dump(exclude_none=True)
     predicates = "".join(" AND " + clause for key, clause in FILTERS.items() if key in values)
-    return limited(
+    params = {"org": actor.org, "scenarios": SCENARIOS, **values}
+    snapshot, before, roles, filtered = pagination.begin(
         c,
-        "SELECT " + BASE + SCOPE + predicates + " ORDER BY a.created_at DESC,a.request_id DESC",
-        org=actor.org,
-        scenarios=SCENARIOS,
-        **values,
+        actor,
+        filters,
+        "SELECT a.request_id,a.owner_id,a.created_at" + SCOPE + predicates,
+        params,
     )
+    # Membership and order stay fixed; current rights, ownership and filters do not.
+    boundary = " AND (m.opened_at,m.request_id)<(:last,:rid)" if before else ""
+    found = rows(
+        c,
+        "SELECT "
+        + BASE
+        + ",m.opened_at cursor_at,m.request_id cursor_id"
+        + JOINS
+        + """ JOIN investigation_snapshot_items m ON m.request_id=a.request_id
+            AND m.owner_id=a.owner_id AND m.snapshot_id=:sid """
+        + VISIBLE
+        + predicates
+        + boundary
+        + " ORDER BY m.opened_at DESC,m.request_id DESC LIMIT :take",
+        **params,
+        sid=snapshot.snapshot_id,
+        take=filters.limit + 1,
+        **({"last": before[0], "rid": before[1]} if before else {}),
+    )
+    items, more = found[: filters.limit], len(found) > filters.limit
+    return {
+        "items": [CaseRow.model_validate(row) for row in items],
+        "truncated": more,
+        "page_cursor": pagination.token(actor, snapshot, before, roles, filtered),
+        "next_cursor": pagination.token(
+            actor, snapshot, (items[-1].cursor_at, items[-1].cursor_id), roles, filtered
+        )
+        if more
+        else None,
+        "as_of": snapshot.created_at,
+        "snapshot_expires_at": snapshot.expires_at,
+    }
 
 
 def resolve(c, actor, ref, columns):
@@ -218,11 +255,6 @@ def summary(c, actor, ref):
         c,
         actor,
         ref,
-        f"""a.case_ref,a.synthetic,{SCENARIO} scenario_code,
-        p.bundle_id model_id,p.release_id,
-        (SELECT score FROM p1_assessments WHERE request_id=a.request_id) p1,
-        d.revision,d.action decision,
-        (SELECT state FROM case_reviews WHERE request_id=a.request_id AND revision=d.revision
-            ORDER BY created_at DESC,review_id DESC LIMIT 1) review_state""",
+        columns(SCENARIO),
     )
     return Summary.model_validate(row)

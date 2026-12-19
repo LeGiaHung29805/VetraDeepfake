@@ -36,7 +36,7 @@
 | 001 + 004 | [45 ca đợt 001](../../reports/acceptance.md), biên MP4, hàng đầy, job và quyền qua HTTPS | 001 T003, T008–T009. A03 trên đường thật, A20 tải 1/2/4 và mất DB |
 | 002 | [58 ca đợt 002](../../reports/acceptance.md), luật, phiên, sửa và chốt trên mẫu. A04 đã kiểm PAUSE | [T007 và CT03 đã kiểm trên mẫu](../../reports/acceptance.md). T008 chờ nguồn thật. A15 hoãn |
 | EV01–04 | [005](../../reports/acceptance.md) đã kiểm EV01 phần metadata, EV03, A06 và ghép cục bộ qua HTTPS | EV01 phần đọc byte, EV02, EV04 và hủy luồng chờ quyết định lưu media. Đo thật chờ 010 |
-| OP01–02 | [006 T001–T003](../../reports/acceptance.md) đã kiểm OP01, mã giả danh, điểm thiếu, cách ly, thu hồi và bản xuất giới hạn | OP02, CT05 và kiểm xuất mở rộng chờ 006 T004–T006 |
+| OP01–02 | [006 T001–T006](../../reports/backend-006-pagination.md): snapshot trùng mốc/backdate, keyset, cursor ràng buộc quyền/bộ lọc, xuất chín trường và frontend HTTPS | TESTED_SYNTHETIC; SC03–04/A21/CT05/CT09, giới hạn và vai trò kép. Chưa đo tải sản xuất |
 | RV01–05 | [007 đã kiểm bằng PostgreSQL và HTTPS](../../reports/backend-007.md): chủ, chuyên viên, cạnh tranh, outbox và bản chốt | Triển khai dùng chat đã xác nhận; RV05 dùng adapter media dựng. Byte EV02/EV04 vẫn theo 005 |
 | MO01–03 | [008 qua dịch vụ và Chromium](../../reports/backend-008.md): 3 ca/4 chốt/2 timeout/1 ca lỗi; nearest-rank, thiếu nguồn và tách synthetic | A20 2/4 worker, mất DB dưới tải, IN07 và operations/001 đầy đủ chưa chạy |
 | IN01–07 | PLANNED | [010](010-inference-integration/quickstart.md) chờ gói và tập đối chiếu. Tách kiểm kỹ thuật khỏi cho phép thí điểm |

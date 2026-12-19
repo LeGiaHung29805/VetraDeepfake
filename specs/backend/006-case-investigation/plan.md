@@ -32,3 +32,7 @@ Giữ quyền nguồn, tách điểm kỹ thuật khỏi hướng dẫn, gắn p
 ## Phạm vi P2
 
 T001–T003 phục vụ một tổ chức, danh sách giới hạn, chi tiết theo mã và tóm tắt theo danh sách trường cho phép. Dùng tổ chức thứ hai trong test để chứng minh cách ly. Không hiển thị kết quả bị cắt như danh sách đầy đủ. Chỉ công bố cursor khi T004–T006 chứng minh snapshot ổn định. Tóm tắt cho chủ ở 009 và bản xuất operator dùng chung bộ chọn trường, kiểm quyền riêng ở từng đường đọc.
+
+## Triển khai US2
+
+[Hợp đồng và giới hạn hiện hành](integration.md): migration m12 lưu tập thành viên có hạn, keyset theo mốc mở/ID, giới hạn 10.000 ca/tập, 32 tập còn hạn và tổng 120.000 thành viên snapshot mỗi operator. Dọn bằng sweep và FK cascade. Phản hồi có cursor đọc lại trang để focus/kiểm quyền không tạo snapshot mới. Quá giới hạn yêu cầu thu hẹp lọc, không cắt tập rồi báo đủ. Danh sách người dùng vẫn giới hạn và báo truncated. Bộ chọn tóm tắt dùng chung ở history/summary.py; mốc này không tạo thêm endpoint chủ. Frontend nối Operator/operatorApi, giữ bộ lọc/trang và xóa chi tiết cũ khi quyền/chủ thay đổi.
