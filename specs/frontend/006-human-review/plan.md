@@ -6,7 +6,7 @@ Chủ hồ sơ nhờ xem lại kết quả và nhận phản hồi độc lập 
 
 ## Technical Context
 
-[Giao diện mẫu](../../frontend/001-frontend-experience/spec.md) · Phụ thuộc backend/007. Điểm triển khai dự kiến tại frontend/src/features/admin/Investigation.tsx. React và TypeScript, trạng thái trong tab, kiểm Playwright trên ba chiều rộng.
+[Giao diện mẫu](../../frontend/001-frontend-experience/spec.md) · Phụ thuộc backend/007. Bản mẫu dùng frontend/src/features/admin/Investigation.tsx. Bản HTTPS dùng frontend/src/features/human-review/Reviewer.tsx và ReviewRequest.tsx, React/TypeScript, trạng thái lấy từ backend/007, kiểm Chromium trên ba chiều rộng.
 
 ## Constitution Check
 
@@ -20,3 +20,5 @@ Giữ quyền nguồn, tách điểm kỹ thuật khỏi hướng dẫn, gắn p
 4. Thử thêm đổi chủ và thu hồi giữa hai yêu cầu. Ghi kết quả thật riêng với dữ liệu mẫu.
 
 [Đặc tả](spec.md) · [Công việc](tasks.md)
+
+Bản dịch vụ chỉ có chat đã xác nhận và tài khoản STAFF/TOTP. [Thiết kế](../../backend/007-human-review/integration.md) · [Bằng chứng](../../../reports/backend-007.md).

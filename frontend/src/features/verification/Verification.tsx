@@ -57,6 +57,13 @@ type Report = {
   decision?: { revision: number; action: string; reasons: string[] }
   events?: Observation[]
   explanation?: { text_vi?: string }
+  knowledge?: {
+    label: string | null
+    release_id: string | null
+    status: 'AVAILABLE' | 'PARTIAL' | 'FALLBACK'
+    matched_card: { id: string; version: number; source_id: string; text: string } | null
+    match: 'MATCH' | 'NONE'
+  }
 }
 type Revision = {
   revision: number
@@ -116,6 +123,8 @@ export default function Verification({
   const [reason, rate] = useState('USEFUL')
   const [sent, receipt] = useState('')
   const generation = useRef(0)
+  const busyRef = useRef(busy)
+  busyRef.current = busy
   const requests = useRef(new AbortController())
   const retry = useRef<{ payload: string; key: ReturnType<typeof crypto.randomUUID> } | null>(null)
   const path = W + '/verify/sessions/' + sid
@@ -135,10 +144,11 @@ export default function Verification({
         setData(undefined)
         return
       }
-      const [ctx, report, revs] = await Promise.all([
+      const [ctx, report, revs, knowledge] = await Promise.all([
         get<Context>(path + '/context'),
         get<Report>(W + '/jobs/' + rid),
         get<HistoryPage>(historyPath),
+        get<NonNullable<Report['knowledge']>>(W + '/assessments/' + rid + '/knowledge'),
       ])
       if (id !== generation.current) return
       if (
@@ -147,7 +157,7 @@ export default function Verification({
         ctx.revision !== revs.items[0]?.revision
       )
         continue
-      setData({ s, c: ctx, report })
+      setData({ s, c: ctx, report: { ...report, knowledge } })
       setPast(revs)
       return
     }
@@ -161,6 +171,7 @@ export default function Verification({
       await task(id)
     } catch (e) {
       if (id !== generation.current) return
+      setData(undefined)
       if (e instanceof ApiError) {
         if ([401, 403, 404].includes(e.status)) {
           setData(undefined)
@@ -204,6 +215,27 @@ export default function Verification({
       requests.current.abort()
     }
   }, [sid, initial, user])
+  useEffect(() => {
+    if (!sid) return
+    const update = () => {
+      if (!document.hidden && !busyRef.current) {
+        requests.current = new AbortController()
+        void run(load)
+      }
+    }
+    const focus = () => {
+      setData(undefined)
+      update()
+    }
+    const timer = window.setInterval(update, 15000)
+    window.addEventListener('focus', focus)
+    document.addEventListener('visibilitychange', focus)
+    return () => {
+      clearInterval(timer)
+      window.removeEventListener('focus', focus)
+      document.removeEventListener('visibilitychange', focus)
+    }
+  }, [sid, user.id, user.csrf_token])
   useEffect(() => {
     allow(false)
   }, [grants.version, c?.version])

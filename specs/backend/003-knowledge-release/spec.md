@@ -1,6 +1,8 @@
 # backend/003 · Duyệt nguồn, xuất bản và thu hồi tri thức
 
-**Trạng thái** PLANNED · P2. US3 là bước đầu, US1 và US2 là đích mở rộng. **Nguồn đối chiếu** 12 Knowledge Update, 03 Protocol, Workbench ca 14.
+**19/12/2026 · US1–US2** · [Quy trình quản trị đã triển khai](workflow.md), nhánh `feature/knowledge-management-workflow`; nguồn → scan → biên tập/riêng tư/test/duyệt → build/publish → revoke/rollback, frontend HTTPS và m10. [Bằng chứng](../../../reports/knowledge-management-workflow.md). Nguồn tổng hợp, adapter thật chưa cấu hình; không triển khai agent/training.
+
+**Trạng thái** US1–US3 TESTED_SYNTHETIC · P2. T001–T008 đã triển khai và nối frontend trên nguồn tổng hợp; yêu cầu lần này mở US1/US2 từng hoãn ở đợt US3. **Nguồn đối chiếu** 12 Knowledge Update, 03 Protocol, Workbench ca 14.
 
 ## User story US1 · Ưu tiên P2
 

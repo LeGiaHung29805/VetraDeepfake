@@ -1,3 +1,4 @@
+from unittest.mock import patch
 from uuid import uuid4
 
 import pyotp
@@ -5,6 +6,7 @@ import pyotp
 from backend.app.access.consent import NOTICE
 from backend.app.analysis.store import accept
 from backend.app.storage.db import execute, one
+from backend.app.storage.transactions import now
 
 from .conftest import person
 from .fakes.operator import provision
@@ -24,11 +26,14 @@ FIELDS = {
 }
 
 
-def staff(env, role="operator"):
-    actor, login, secret = provision(env, role)
+def staff(env, role="operator", **options):
+    actor, login, secret = provision(env, role, **options)
     web = client(env)
-    res = post(web, A + "/auth/login", login | {"otp": pyotp.TOTP(secret).now()})
-    assert res.status_code == 200
+    at = now()
+    # Keep generation and verification in the same TOTP step, even at its boundary.
+    with patch("backend.app.access.auth.now", return_value=at):
+        res = post(web, A + "/auth/login", login | {"otp": pyotp.TOTP(secret).at(at)})
+    assert res.status_code == 200, res.text
     web.headers.update({"X-CSRF-Token": res.json()["csrf_token"]})
     return web, actor
 

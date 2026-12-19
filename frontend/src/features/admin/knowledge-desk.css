@@ -1,0 +1,167 @@
+.knowledge-desk {
+  padding-block: 1.5rem 4rem;
+}
+.knowledge-desk .op-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  padding-block: 0.5rem 1rem;
+  margin-bottom: 2rem;
+}
+.knowledge-desk .op-header > span {
+  margin-right: auto;
+}
+.knowledge-desk h1 {
+  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+  line-height: 1.25;
+  margin-block: 1rem;
+}
+.knowledge-desk h2 {
+  font-size: 1.25rem;
+  margin-block: 0 1rem;
+}
+.knowledge-desk button {
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  border: 1px solid #cadbd5;
+  border-radius: 0.65rem;
+  line-height: 1.5;
+}
+.knowledge-desk button:not(.primary):not([aria-pressed='true']) {
+  background: #fff;
+}
+.knowledge-desk button:disabled {
+  opacity: 0.55;
+}
+.knowledge-desk label {
+  display: grid;
+  gap: 0.4rem;
+}
+.knowledge-desk input:not([type='checkbox']),
+.knowledge-desk textarea,
+.knowledge-desk select {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #c4d6ce;
+  border-radius: 0.6rem;
+  background: #fff;
+  color: #173b32;
+  font: inherit;
+}
+.knowledge-desk .op-login {
+  display: grid;
+  gap: 1.2rem;
+  max-width: 500px;
+  margin: 2rem auto;
+  padding: clamp(1rem, 4vw, 2rem);
+}
+.knowledge-desk .op-login input {
+  width: 100%;
+}
+.knowledge-desk details > summary {
+  cursor: pointer;
+  padding-block: 0.5rem;
+  font-weight: 600;
+}
+.knowledge-tabs,
+.knowledge-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-block: 1rem;
+}
+.knowledge-tabs button[aria-pressed='true'] {
+  background: #087868;
+  color: #fff;
+}
+.knowledge-grid {
+  display: grid;
+  grid-template-columns: minmax(15rem, 1fr) minmax(0, 2fr);
+  gap: 1rem;
+}
+.knowledge-form {
+  display: grid;
+  gap: 1rem;
+}
+.knowledge-form label {
+  display: grid;
+  gap: 0.35rem;
+}
+.knowledge-form textarea {
+  min-height: 7rem;
+}
+.knowledge-form input,
+.knowledge-form textarea,
+.knowledge-form select {
+  width: 100%;
+  min-width: 0;
+}
+.knowledge-card {
+  display: grid;
+  gap: 0.4rem;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 0.7rem;
+}
+.knowledge-card[aria-pressed='true'] {
+  border-color: #087868;
+  background: #e8f5f1;
+}
+.knowledge-choice {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  margin-block: 0.8rem;
+}
+.knowledge-desk label.knowledge-choice {
+  display: flex;
+}
+.knowledge-choice input {
+  width: auto;
+}
+.knowledge-build {
+  padding: 1rem;
+  background: #e8f5f1;
+  border: 1px solid #9bc9bd;
+  border-radius: 1rem;
+  margin-top: 1rem;
+}
+.knowledge-release {
+  padding-block: 1rem;
+  border-bottom: 1px solid #dae6e3;
+}
+.knowledge-desk code,
+.knowledge-desk small,
+.knowledge-desk p {
+  overflow-wrap: anywhere;
+}
+.knowledge-desk code {
+  font-size: 0.85rem;
+}
+.knowledge-note {
+  color: #506c65;
+}
+.knowledge-desk article {
+  margin-block: 1rem;
+}
+.knowledge-desk .op-header {
+  flex-wrap: wrap;
+}
+@media (max-width: 700px) {
+  .knowledge-grid {
+    grid-template-columns: 1fr;
+  }
+  .knowledge-tabs button {
+    flex: 1 1 40%;
+  }
+  .knowledge-desk {
+    padding-inline: 1rem;
+  }
+  .knowledge-desk .panel {
+    padding: 1rem;
+  }
+  .knowledge-actions button {
+    flex: 1 1 45%;
+  }
+}

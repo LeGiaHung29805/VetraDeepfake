@@ -186,21 +186,26 @@ def login(c, realm, body, previous, test):
     return token, profile(p, roles, expiry) | {"csrf_token": csrf}
 
 
-def web_bearer(c, request, test):
-    token = request.cookies.get(COOKIE["USER"])
-    authenticate(c, request, "USER", test, write=request.method != "GET")
-    return Fernet(setting("KEY", test)).encrypt(b"user:" + mac(token, test)).decode()
+def web_bearer(c, request, test, realm="USER"):
+    token = request.cookies.get(COOKIE[realm])
+    authenticate(c, request, realm, test, write=request.method != "GET")
+    return (
+        Fernet(setting("KEY", test))
+        .encrypt(realm.lower().encode() + b":" + mac(token, test))
+        .decode()
+    )
 
 
-def bearer(c, credential, test):
+def bearer(c, credential, test, realm="USER"):
+    prefix = realm.lower().encode() + b":"
     try:
         payload = Fernet(setting("KEY", test)).decrypt(credential.encode(), ttl=60)
-        if len(payload) != 37 or not payload.startswith(b"user:"):
+        if len(payload) != len(prefix) + 32 or not payload.startswith(prefix):
             raise InvalidToken
     except InvalidToken:
         raise Problem(401, "INVALID_BEARER") from None
-    session = active(c, "USER", payload[5:])
-    return Actor(session.principal_id, session.org_id, "USER", capabilities(c, session), test)
+    session = active(c, realm, payload[len(prefix) :])
+    return Actor(session.principal_id, session.org_id, realm, capabilities(c, session), test)
 
 
 def authenticate(c, request, realm, test, write=False):

@@ -1,5 +1,11 @@
 # Backend VetraDeepfake
 
+**Backend/003 US1–US3** · [Quy trình quản trị đã nối frontend](../specs/backend/003-knowledge-release/workflow.md), schema m10, scan bền, duyệt độc lập, build/publish nguyên tử, pin R1/R2 và thu hồi xuyên phiên bản. CLI thủ công còn tương thích. [Bằng chứng](../reports/knowledge-management-workflow.md); chỉ nguồn tổng hợp.
+
+**Backend/008** · Đã có sự kiện đo, heartbeat, dashboard và trace operator trong tổ chức, schema m08. [Thiết kế và giới hạn](../specs/backend/008-system-monitoring/integration.md) · [Kiểm thử](../reports/backend-008.md). JSON v4.4 giữ nguyên; client mới opt-in ops-v2. Một worker CPU fixture, chưa nghiệm thu tải hoặc suy luận thật.
+
+**007 · 19/12/2026** · [Review theo bản chốt dùng chat đã xác nhận](../specs/backend/007-human-review/integration.md), khu vực chuyên viên có TOTP, nâng cấp chỉ mục m07. [Hướng dẫn](RUNBOOK.md).
+
 **006 · 18/12/2026** · [Điều tra hồ sơ theo tổ chức](app/monitoring/cases.py) · [Hướng dẫn thử với tài khoản vận hành](RUNBOOK.md).
 
 **002 · 18/12/2026** · [Xác minh, chốt hướng dẫn và phản hồi](../specs/backend/002-verification-policy/integration.md) · [Thử trên giao diện](RUNBOOK.md).

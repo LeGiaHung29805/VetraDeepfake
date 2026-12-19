@@ -1,5 +1,9 @@
 # Phân quyền, thời hạn lưu và quy trình xóa
 
+## Phần mở rộng tri thức m10
+
+Scan job hết hạn sau 7 ngày, build artifact sau 15 phút, audit/replay workflow sau 8 ngày; purge dọn bằng quyền riêng. Nội dung đã phát hành immutable, đọc luôn kiểm nguồn/hạn/thu hồi; rollback không xóa revocation. Dữ liệu topic chỉ tổng hợp đóng góp còn đồng ý, không tự trở thành thẻ. Nguồn thật cần chốt chính sách riêng trước bật connector. [Thiết kế và bảng quyền](../003-knowledge-release/workflow.md).
+
 [Quan hệ](data-model.md) · [Hợp đồng mở rộng](../contracts-v2.md) · [Ca kiểm](quickstart.md)
 
 ## Ai được xem gì
@@ -54,3 +58,7 @@ Chủ sản phẩm và người phụ trách dữ liệu ghi quyết định cho
 - Trước khi truyền byte đầu tiên, hiển thị phiên bản thông báo và chính sách, mốc tính hạn, phần được giữ sau khi dọn và cách xóa. Nếu thiếu hoặc thay đổi chính sách, dừng gửi và yêu cầu xem lại. Lúc tiếp nhận ghi phiên bản đã áp dụng và hạn tuyệt đối. Không dùng quyền training để thay thế.
 - DELETE trả 202 cùng Receipt. Đề xuất đọc tình trạng riêng bằng mã biên nhận và phiên đúng chủ, kể cả sau khi hồ sơ biến mất. Chỉ trả trạng thái, thời hạn dọn, mốc cập nhật và mã lỗi đã lược. Ngoài phạm vi hoặc hết hạn biên nhận trả 404. Không mở lại GET hồ sơ. Bổ sung hợp đồng máy đọc và ca kiểm trước bật.
 - REQUESTED, PURGING và RETRY_WAIT đều đang xử lý. BLOCKED hoặc quá deadline cần thông báo tồn đọng và cảnh báo vận hành. VERIFIED xác nhận dọn trực tuyến sau đối soát. Hiển thị riêng mốc hết hạn bản sao cuối. Thử lỗi kho, retry, phát lại DELETE và phục hồi bản sao từ trước khi xóa. Không báo đã dọn xong dựa trên 202.
+
+## Dữ liệu vận hành m08
+
+[008](../008-system-monitoring/integration.md) chỉ lưu tham chiếu giả danh và số đo có kiểu. Event có ca không vượt expires_at của ca; từ chối trước mã giữ bảy ngày trong chế độ thử; heartbeat giữ một ngày. Retry không kéo dài event cũ hoặc hồ sơ. Channel xóa CASCADE theo ca. Purge dọn event/heartbeat hết hạn, đọc trace kiểm lại ca còn hạn và chưa xóa trước trả. Không giữ tên tệp, transcript, dữ kiện, prompt hoặc lời nhập trong nguồn đo. Chưa thay quyết định retention cần có trước nhận tệp cá nhân.

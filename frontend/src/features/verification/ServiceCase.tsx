@@ -24,6 +24,7 @@ import { scenarios } from '../scenarios/Scenarios'
 import { ServicePlayer } from '../evidence/ServicePlayer'
 import { Vee, type Pose } from './Vee'
 import { scopes } from './Consent'
+import { ReviewRequest } from '../human-review/ReviewRequest'
 import { clock } from '../evidence/manifest'
 import { Status } from '../../shared/Status'
 import './review.css'
@@ -314,6 +315,28 @@ function ServiceReview({
                 tabIndex={0}
               >
                 <p>{data.report.explanation?.text_vi ?? advice[decision.action]}</p>
+                {data.report.knowledge && (
+                  <details className="knowledge-source" data-testid="knowledge-source">
+                    <summary>
+                      Nguồn hướng dẫn · {data.report.knowledge.label ?? 'Bộ cơ bản'}
+                    </summary>
+                    <p>
+                      {data.report.knowledge.status === 'AVAILABLE'
+                        ? 'Đang dùng bộ hướng dẫn đã duyệt, ghim theo hồ sơ.'
+                        : 'Một phần nguồn chưa dùng được. Hướng dẫn cơ bản vẫn được áp dụng.'}
+                    </p>
+                    {data.report.knowledge.matched_card ? (
+                      <p>
+                        Thẻ {data.report.knowledge.matched_card.id} · Bản{' '}
+                        {data.report.knowledge.matched_card.version}
+                        {' · '}Nguồn {data.report.knowledge.matched_card.source_id}
+                      </p>
+                    ) : (
+                      <p>Chưa có thẻ bổ sung khớp với bản hướng dẫn này.</p>
+                    )}
+                    <small>Đổi bộ hướng dẫn không thay đổi điểm kỹ thuật của video.</small>
+                  </details>
+                )}
                 <details open>
                   <summary>Vì sao?</summary>
                   <p>{names(decision.reasons) || 'Chưa có căn cứ phù hợp để kết luận thêm.'}</p>
@@ -680,6 +703,14 @@ function CaseOptions({
           </button>
           {view.sent && <p role="status">{view.sent}</p>}
         </details>
+      )}
+      {ctx && (
+        <ReviewRequest
+          rid={item.request_id}
+          user={workspace.user!}
+          version={ctx.version}
+          grantsVersion={item.grants.version}
+        />
       )}
     </>
   )

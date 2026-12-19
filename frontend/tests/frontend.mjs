@@ -3,6 +3,22 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { createServer } from 'vite'
 // The HTTPS suite uses a disposable backend schema supplied by test_browser.py.
+if (process.argv[2] === '--workflow') {
+  await import('./knowledge-workflow.mjs')
+  process.exit(process.exitCode ?? 0)
+}
+if (process.argv[2] === '--knowledge') {
+  await import('./knowledge.mjs')
+  process.exit(process.exitCode ?? 0)
+}
+if (process.argv[2] === '--monitoring') {
+  await import('./monitoring.mjs')
+  process.exit(process.exitCode ?? 0)
+}
+if (process.argv[2] === '--review') {
+  await import('./human-review.mjs')
+  process.exit(process.exitCode ?? 0)
+}
 if (process.argv[2] === '--operator') {
   await import('./operator.mjs')
   process.exit(process.exitCode ?? 0)
@@ -12,7 +28,13 @@ if (process.argv[2] === '--https') {
   process.exit(process.exitCode ?? 0)
 }
 const server = await createServer({
-  server: { port: 0, host: '127.0.0.1', strictPort: false },
+  server: {
+    port: 0,
+    host: '127.0.0.1',
+    strictPort: false,
+    // Support dependencies linked from another worktree without missing fonts.
+    fs: { allow: [process.cwd(), fs.realpathSync(new URL('../node_modules', import.meta.url))] },
+  },
   logLevel: 'error',
 })
 await server.listen()

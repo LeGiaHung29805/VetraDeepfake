@@ -1,4 +1,24 @@
-# Vetra Backend 009, 004, 001, 002, 005 và 006
+# Vetra Backend 001–009 · Môi trường mẫu
+
+## Quản trị tri thức 003 · m10
+
+Mở [Quản trị tri thức](https://127.0.0.1:8443/#tri-thuc), dùng tài khoản STAFF/TOTP được cấp riêng qua backend.staff: editor cho nguồn/scan/sửa, reviewer khác người soạn cho riêng tư/test/duyệt, publisher cho build/publish/revoke/rollback; operator xem. Không có tài khoản mặc định. Danh sách sẽ rỗng nếu chưa đăng ký nguồn. Không seed tự động trên dev. [Thiết kế, quyền và giới hạn](../specs/backend/003-knowledge-release/workflow.md) · [Bằng chứng](../reports/knowledge-management-workflow.md).
+
+Editor chọn connector `fixture-guidance-v1`, khai rights_ref/scope/hạn, quét rồi chờ COMPLETED. Reviewer xác nhận riêng tư, chạy ca dương FIRST,PRESS và ca loại trừ FIRST, sau đó duyệt. Publisher chọn thẻ đã duyệt → dựng → xem hash/xác nhận → phát hành. Sửa thẻ phải duyệt lại. Muốn quay lui chọn bản và xác nhận với head hiện hành. Revoke yêu cầu xác nhận, áp dụng cả alias/câu dẫn xuất và không bị rollback xóa. Khi xung đột 409 phải xem phiên bản mới trước gửi lại.
+
+Schema mới nhất là m10: thêm năm bảng workflow, tổng 68 bảng public. Sao lưu vetra bằng pg_dump --format=custom với mật khẩu từ cấu hình kín, lưu ngoài Git, kiểm pg_restore --list rồi nâng tuần tự hai database. Không chạy Alembic đồng thời với pytest DB. Migration forward-only; phục hồi qua dump đã kiểm. Không downgrade xóa bảng. Job 7 ngày, build 15 phút, event workflow 8 ngày được worker purge dọn; provenance/release không theo TTL này.
+
+Chạy từ đúng worktree feature/knowledge-management-workflow sau npm run build. Một tiến trình API/worker trên 8443; kiểm listener và command line trước khi dừng bản cũ. Adapter hiện không tải URL hoặc gọi dịch vụ ngoài; mở nguồn thật là bước riêng chưa cấu hình.
+
+## Giám sát 008
+
+Mốc giám sát m08: thêm ba bảng đo/heartbeat và hai mốc claim trong job_leases; migration cộng thêm, không sửa bản chốt/P1. Sao lưu trước nâng bằng tài khoản migrate, giữ dump ngoài Git; nâng cả vetra và vetra_test bằng các lệnh phía dưới. Không chạy nhiều tiến trình Alembic đồng thời với test tạo schema.
+
+[Vận hành](https://127.0.0.1:8443/#van-hanh) → **Sức khỏe dịch vụ**, cần operator đã cấp và TOTP. Không có tài khoản nhân viên mặc định. UI chọn ca mẫu; ca thật được lọc riêng. Các ca trước m08 thiếu ACCEPTED/received_at hiện partial, không backfill số đo giả. Chờ heartbeat tối đa một chu kỳ 10 giây; quá 30 giây không còn tươi. API và worker cục bộ cùng tiến trình.
+
+Kiểm `Accept: application/vnd.vetra.ops-v2+json` cho dữ liệu có n/missing/missing_sources. JSON mặc định giữ đúng schema v4.4. Không đưa cookie/bearer/TOTP vào log hoặc lệnh chia sẻ. [Hợp đồng và mẫu số](../specs/backend/008-system-monitoring/integration.md) · [Báo cáo](../reports/backend-008.md).
+
+Tái lập kiểm hồi quy từ gốc bằng `VETRA_BROWSER_TEST=1` và pytest backend/tests tests/contracts. Chạy riêng `backend/tests/test_monitoring_performance.py` để ghi artifacts/008-one-worker.json. Đây là một worker CPU fixture, chưa phải A20 đầy đủ hoặc đo model thật; 001 T009 và 010 IN07 còn mở.
 
 **Giao diện Vee mới** · [Mở bản HTTPS](https://127.0.0.1:8443/) với tài khoản và lịch sử chung. Video mẫu mở sau khi kiểm đúng manifest và SHA-256. [Mô tả tích hợp](../specs/frontend/001-frontend-experience/integration.md).
 
@@ -50,7 +70,7 @@ Mở [Khu vực vận hành](https://127.0.0.1:8443/#van-hanh) từ trang máy c
 3. Chọn một hồ sơ, xem **Tổng quan**, **AI Trace**, sau đó dùng Escape để quay lại danh sách đã lọc. Điểm P1 có thể trống. Mục **Hướng dẫn** lấy từ chính sách hiện hành của hồ sơ. Video, âm thanh và hội thoại bị khóa với vai trò vận hành.
 4. Bấm **Tải tóm tắt JSON** để lấy chín trường được phép của bản hiện tại. Tệp đã tải nằm ngoài quyền thu hồi của dịch vụ. Mỗi lần tải hoặc mở lại đều kiểm tra quyền. Chuyển tab sẽ ẩn thông tin, khi quay lại trình duyệt kiểm tra lại phiên. Kiểm tra định kỳ mỗi 30 giây khi trang đang hiển thị.
 
-Danh sách hiển thị tối đa 20 mục theo mặc định và báo khi còn kết quả. Thu hẹp bộ lọc để tra tiếp. [API và giới hạn](../specs/backend/contracts-v2.md) · [Ca kiểm](tests/test_case_investigation.py) · [Kiểm thử Chromium](../frontend/tests/operator.mjs). Hiện chưa có cursor hay màn hình phân công chuyên viên.
+Danh sách hiển thị tối đa 20 mục theo mặc định và báo khi còn kết quả. Thu hẹp bộ lọc để tra tiếp. [API và giới hạn](../specs/backend/contracts-v2.md) · [Ca kiểm](tests/test_case_investigation.py) · [Kiểm thử Chromium](../frontend/tests/operator.mjs). Hiện chưa có cursor cho điều tra. Màn hình chuyên viên 007 dùng hàng chờ riêng và tự nhận nguyên tử.
 
 ## Kiểm tra video mẫu và quyền
 
@@ -67,7 +87,7 @@ Mở một tình huống trên HTTPS. Trình phát tự đối chiếu bản m�
 
 Trong **Chọn video trên thiết bị**, có thể chọn lại bản khớp hồ sơ. Tệp khác bị từ chối kể cả khi đổi tên. Ghép tệp không gửi video hoặc gia hạn tài sản. Tắt, ẩn trang hoặc đổi hồ sơ sẽ giải phóng URL phát. Khi quay lại có thể mở lại video mẫu sau khi kiểm quyền. Hồ sơ cũ thiếu đoạn khớp vẫn giữ tóm tắt và không tự thêm mốc.
 
-API cho chủ hồ sơ là GET /api/v1/deepfake/assessments/{request_id}/evidence với Bearer hoặc đường dẫn cùng nguồn có tiền tố /web với cookie và X-CSRF-Token. Phản hồi private, no-store có phiên bản, R, hạn hồ sơ, digest nguồn, thời lượng, trạng thái kênh, lý do thiếu và các đoạn. Đọc byte từ xa và màn hình chuyên viên vẫn đóng theo phạm vi 005.
+API cho chủ hồ sơ là GET /api/v1/deepfake/assessments/{request_id}/evidence với Bearer hoặc đường dẫn cùng nguồn có tiền tố /web với cookie và X-CSRF-Token. Phản hồi private, no-store có phiên bản, R, hạn hồ sơ, digest nguồn, thời lượng, trạng thái kênh, lý do thiếu và các đoạn. Đọc byte từ xa vẫn đóng theo phạm vi 005. Màn hình chuyên viên 007 chỉ dùng chat đã xác nhận.
 
 ## Xác minh và chốt hướng dẫn 002
 
@@ -102,6 +122,7 @@ Phát lại cùng khóa trả biên nhận gốc. Muốn biết quyền hiện h
 | m04 | Nguồn, duyệt, thu hồi, review và chỗ dành cho ngân sách diễn giải |
 | m05 | Hạn chế quyền ghi, chặn quan hệ sai chủ, chặn sự kiện cũ và phụ thuộc vòng |
 | m06 | Kiểm hạn tài sản, trạng thái hồ sơ, nguồn đồng ý và chỉ mục |
+| m07 | Chỉ mục hàng chờ review và lịch sử theo hồ sơ; giữ dữ liệu và thời hạn cũ |
 
 Dùng migration mới khi thay schema. Sao lưu và thử nâng cấp trên bản sao trước. Migration chỉ tiến, giữ đường đọc tương thích để quay lui. Phục hồi ngoại tuyến cần đối chiếu sổ xóa độc lập và quyết định thu hồi mới hơn bản sao trước khi mở truy cập. Không đưa bản sao chứa dữ liệu cá nhân vào test.
 
@@ -115,3 +136,25 @@ npm --prefix frontend test
 ```
 
 Chạy từng tiến trình pytest lần lượt vì các migration cùng thao tác quyền trên schema public. Bộ tích hợp tạo và dọn schema ngẫu nhiên trong vetra_test. Dùng tài khoản dựng không có quyền ra mạng provider. Kiểm thử trình duyệt dùng HTTPS loopback cổng ngẫu nhiên. Chính sách fixture-v1 chỉ dùng mẫu. Xác minh 002 dùng dữ liệu mẫu. Chưa mở review của chuyên viên hoặc suy luận thật.
+
+## Chuyên viên hồ sơ 007
+
+Nâng cả database phát triển và kiểm thử tới head bằng lệnh Alembic ở đầu tài liệu trước khi khởi động lại API. m07 chỉ thêm chỉ mục. Build lại frontend và khởi động lại backend khi thay giao diện.
+
+1. Đăng nhập user, mở một hồ sơ, xác nhận ít nhất một dữ kiện và chốt hướng dẫn.
+2. Mở **Tùy chọn hồ sơ**, bật **Cho chuyên viên đọc câu hỏi và câu trả lời đã xác nhận**, rồi **Gửi yêu cầu chuyên viên**. Media/training đơn thuần không đủ điều kiện.
+3. Mở **Chuyên viên** tại #chuyen-vien trong phiên riêng, đăng nhập tài khoản STAFF được quản trị dữ liệu cấp sẵn case_reviewer và TOTP. Không có API tự cấp vai trò và không tạo tài khoản mặc định. Operator và reviewer tri thức không thay thế vai trò này.
+4. **Nhận yêu cầu**, đọc dữ kiện và chọn **Nhận định**, **Lý do**, rồi **Gửi ý kiến chuyên viên**. Chủ cập nhật yêu cầu để thấy ý kiến theo đúng bản. Không thay kết quả tự động.
+5. Thử rút chat khi đang nhận, mở sửa, hủy, chốt lại hoặc đổi phiên. Nội dung cũ phải đóng. Giao diện kiểm lại mỗi 15 giây và khi quay lại trang; từng API kiểm quyền ngay. Sweep xử lý các yêu cầu hết hạn và phân công đã mất vai trò.
+
+[Hợp đồng, idempotency và giới hạn](../specs/backend/007-human-review/integration.md). Kiểm bằng schema tạm với `VETRA_BROWSER_TEST=1` và pytest backend/tests cùng tests/contracts. Kịch bản chuyên viên riêng: `pytest -q backend/tests/test_browser.py::test_human_review_website`. Ảnh 360/768/1440 px ở artifacts/review-007/. Không chạy hai tiến trình pytest nâng schema song song.
+
+## Bộ hướng dẫn thủ công 003
+
+Mốc US3 m09 thêm manual_release_manifests và manual_release_heads, không tự nạp nội dung hoặc đổi bản hiện hành. m10 ở đầu tài liệu mở thêm quy trình trực tuyến, tổng hiện tại 68 bảng public. Nâng cả vetra/vetra_test sau sao lưu; không chạy Alembic đồng thời với schema thử.
+
+[Tích hợp và lệnh CLI](../specs/backend/003-knowledge-release/integration.md) · [JSON Schema manifest](../specs/backend/003-knowledge-release/contracts/manual-manifest.schema.json) · [Bằng chứng](../reports/backend-003.md). Từ terminal quản trị riêng, chạy python -m backend.knowledge check <file>, rồi install <file> --initial hoặc --expected-current <UUID>. Các thao tác ghi hỏi publisher/password/TOTP qua lời nhắc. Manifest cần người soạn editor và người duyệt reviewer khác nhau, cùng tổ chức, có quyền hiện hành, cùng hồ sơ duyệt thủ công ngoài ứng dụng. Công cụ check không xác nhận phê duyệt hoặc quyền DB.
+
+Import lặp trả release cũ, không tự quay pointer về bản đó. Dùng activate với expected-current nếu muốn quay lui. revoke CARD K05 hoặc SOURCE S01 chỉ tác động namespace tổ chức publisher và áp dụng trên cả hồ sơ cũ. Không hủy dữ kiện tự khai độc lập hoặc thay P1. Bộ chỉ dùng fixture, không mở quét nguồn hay nhận media thật.
+
+Người dùng xem Nguồn hướng dẫn ở kết quả; operator xem Vận hành → Bộ hướng dẫn. Nếu database phát triển chưa có bộ được nhập, giao diện hiển thị bộ cơ bản/danh sách rỗng. Không tạo tài khoản nhân viên hoặc bộ được duyệt giả để lấp danh sách. Bằng chứng giao diện R1/R2 nằm trong schema thử đã dọn.

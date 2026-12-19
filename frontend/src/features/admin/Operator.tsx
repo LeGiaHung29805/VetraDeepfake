@@ -18,6 +18,8 @@ import {
 } from './operatorApi'
 import './admin.css'
 import './operator.css'
+import { Monitoring } from './monitoring/Monitoring'
+import { ManualReleases } from './releases/ManualReleases'
 
 const initial: Search = { kind: 'cases', query: '' }
 
@@ -153,6 +155,7 @@ function Filters({
 
 export default function Operator() {
   const [user, login] = useState<Staff>()
+  const [pane, setPane] = useState('cases')
   const [search, filter] = useState(initial)
   const [data, show] = useState<Listing>()
   const [item, open] = useState<CaseDetail>()
@@ -297,6 +300,7 @@ export default function Operator() {
         <a className="link" href="#may-chu">
           Về trang kiểm tra
         </a>
+        <a href="#tri-thuc">Quản trị tri thức</a>
         {user && (
           <button
             className="secondary"
@@ -352,93 +356,137 @@ export default function Operator() {
         </form>
       ) : (
         <>
-          <h1>Điều tra hồ sơ</h1>
-          <p className="desk-intro">
-            {user.display_name} · Chỉ xem thông tin vận hành trong tổ chức.
-          </p>
-          <div className="op-bar">
-            <div className="filters">
-              {(['cases', 'users'] as const).map((k) => (
-                <button
-                  key={k}
-                  disabled={busy}
-                  aria-pressed={search.kind === k}
-                  onClick={() => apply({ kind: k, query: '' })}
-                >
-                  {k === 'cases' ? 'Hồ sơ' : 'Người dùng'}
-                </button>
-              ))}
-            </div>
-            <button className="link" disabled={busy} onClick={refresh}>
-              Làm mới
+          <div className="filters ops-nav" role="group" aria-label="Công cụ vận hành">
+            <button
+              aria-pressed={pane === 'cases'}
+              onClick={() => {
+                open(undefined)
+                setPane('cases')
+              }}
+            >
+              Danh sách hồ sơ
+            </button>
+            <button
+              aria-pressed={pane === 'monitoring'}
+              onClick={() => {
+                open(undefined)
+                setPane('monitoring')
+              }}
+            >
+              Sức khỏe dịch vụ
+            </button>
+            <button
+              aria-pressed={pane === 'knowledge'}
+              onClick={() => {
+                open(undefined)
+                setPane('knowledge')
+              }}
+            >
+              Bộ hướng dẫn
             </button>
           </div>
-          <section className="panel op-section" aria-busy={busy}>
-            <Filters key={search.kind + search.query} search={search} apply={apply} busy={busy} />
-            <p role="status">
-              {busy
-                ? 'Đang tải…'
-                : data?.results.truncated
-                  ? 'Chỉ hiển thị 20 kết quả đầu. Hãy thu hẹp bộ lọc.'
-                  : data?.results.items.length
-                    ? data.results.items.length + ' kết quả'
-                    : 'Không có kết quả.'}
-            </p>
-            {data?.kind === 'users' &&
-              data.results.items.map((s) => (
-                <button
-                  className="op-row"
-                  key={s.subject_ref}
-                  disabled={busy}
-                  onClick={() => apply({ kind: 'cases', query: 'subject_ref=' + s.subject_ref })}
-                >
-                  <strong>{s.alias}</strong>
-                  <span>Tạo {date(s.created_at)}</span>
-                  <span>
-                    {s.last_case_at ? 'Mở gần nhất ' + date(s.last_case_at) : 'Chưa mở hồ sơ'}
-                  </span>
-                  <span>
-                    {s.opened_count} hồ sơ · {s.finalized_count} lượt chốt
-                  </span>
-                  <ArrowRight />
+          {pane === 'monitoring' ? (
+            <Monitoring user={user} lost={clear} />
+          ) : pane === 'knowledge' ? (
+            <ManualReleases user={user} lost={clear} />
+          ) : (
+            <>
+              <h1>Điều tra hồ sơ</h1>
+              <p className="desk-intro">
+                {user.display_name} · Chỉ xem thông tin vận hành trong tổ chức.
+              </p>
+              <div className="op-bar">
+                <div className="filters">
+                  {(['cases', 'users'] as const).map((k) => (
+                    <button
+                      key={k}
+                      disabled={busy}
+                      aria-pressed={search.kind === k}
+                      onClick={() => apply({ kind: k, query: '' })}
+                    >
+                      {k === 'cases' ? 'Hồ sơ' : 'Người dùng'}
+                    </button>
+                  ))}
+                </div>
+                <button className="link" disabled={busy} onClick={refresh}>
+                  Làm mới
                 </button>
-              ))}
-            {data?.kind === 'cases' &&
-              data.results.items.map((c) => (
-                <button
-                  className="op-row"
-                  key={c.case_ref}
-                  disabled={busy}
-                  onClick={() => inspect(c.case_ref)}
-                >
-                  <strong>
-                    {c.case_ref.slice(0, 8)}
-                    <small>Người dùng · {c.subject_ref.slice(0, 8)}</small>
-                  </strong>
-                  <span>{date(c.opened_at)}</span>
-                  <span>
-                    {c.scenario_code ? 'Mẫu ' + c.scenario_code : 'Chưa rõ tình huống'} ·{' '}
-                    {states[c.state]}
-                    {c.has_timeout ? ' · Quá thời gian' : ''}
-                  </span>
-                  <span className={'op-risk ' + (c.action_risk ?? '')}>
-                    {c.action_risk ? actions[c.action_risk] : 'Chưa có hướng dẫn'}
-                  </span>
-                  <ArrowRight />
-                </button>
-              ))}
-          </section>
-          {item && (
-            <OperatorInvestigation
-              item={item}
-              busy={busy}
-              close={() => {
-                generation.current++
-                lock(false)
-                open(undefined)
-              }}
-              save={() => run((valid) => download(user, item.case_ref, valid))}
-            />
+              </div>
+              <section className="panel op-section" aria-busy={busy}>
+                <Filters
+                  key={search.kind + search.query}
+                  search={search}
+                  apply={apply}
+                  busy={busy}
+                />
+                <p role="status">
+                  {busy
+                    ? 'Đang tải…'
+                    : data?.results.truncated
+                      ? 'Chỉ hiển thị 20 kết quả đầu. Hãy thu hẹp bộ lọc.'
+                      : data?.results.items.length
+                        ? data.results.items.length + ' kết quả'
+                        : 'Không có kết quả.'}
+                </p>
+                {data?.kind === 'users' &&
+                  data.results.items.map((s) => (
+                    <button
+                      className="op-row"
+                      key={s.subject_ref}
+                      disabled={busy}
+                      onClick={() =>
+                        apply({ kind: 'cases', query: 'subject_ref=' + s.subject_ref })
+                      }
+                    >
+                      <strong>{s.alias}</strong>
+                      <span>Tạo {date(s.created_at)}</span>
+                      <span>
+                        {s.last_case_at ? 'Mở gần nhất ' + date(s.last_case_at) : 'Chưa mở hồ sơ'}
+                      </span>
+                      <span>
+                        {s.opened_count} hồ sơ · {s.finalized_count} lượt chốt
+                      </span>
+                      <ArrowRight />
+                    </button>
+                  ))}
+                {data?.kind === 'cases' &&
+                  data.results.items.map((c) => (
+                    <button
+                      className="op-row"
+                      key={c.case_ref}
+                      disabled={busy}
+                      onClick={() => inspect(c.case_ref)}
+                    >
+                      <strong>
+                        {c.case_ref.slice(0, 8)}
+                        <small>Người dùng · {c.subject_ref.slice(0, 8)}</small>
+                      </strong>
+                      <span>{date(c.opened_at)}</span>
+                      <span>
+                        {c.scenario_code ? 'Mẫu ' + c.scenario_code : 'Chưa rõ tình huống'} ·{' '}
+                        {states[c.state]}
+                        {c.has_timeout ? ' · Quá thời gian' : ''}
+                      </span>
+                      <span className={'op-risk ' + (c.action_risk ?? '')}>
+                        {c.action_risk ? actions[c.action_risk] : 'Chưa có hướng dẫn'}
+                      </span>
+                      <ArrowRight />
+                    </button>
+                  ))}
+              </section>
+              {item && (
+                <OperatorInvestigation
+                  item={item}
+                  busy={busy}
+                  close={() => {
+                    generation.current++
+                    lock(false)
+                    open(undefined)
+                  }}
+                  save={() => run((valid) => download(user, item.case_ref, valid))}
+                />
+              )}
+            </>
           )}
         </>
       )}

@@ -13,14 +13,16 @@ from .test_retention import asset
 def test_db07_revocation(env, clock):
     r = opened(env)
     obj = asset(env, r, clock)
-    turn(env, r, 0, "finalize")
+    proposal = turn(env, r, 0, "propose", answers={"PRESS": "YES"})
+    turn(env, r, 1, "confirm", proposal=proposal["id"])
+    turn(env, r, 2, "finalize")
     with env.migrate.begin() as c:
         operator = person(c, "operator")
         other = person(c, "case_reviewer")
         rid = execute(
             c,
             """INSERT INTO case_reviews(request_id,revision,state,reviewer_id)
-          VALUES(:r,1,'ASSIGNED',:u) returning review_id""",
+          VALUES(:r,2,'ASSIGNED',:u) returning review_id""",
             r=r,
             u=env.reviewer.id,
         ).scalar_one()
@@ -47,7 +49,7 @@ def test_db07_revocation(env, clock):
     with pytest.raises(Problem), env.app.begin() as c:
         review_access(c, env.reviewer, rid, "media", aid)
     with env.app.begin() as c:
-        assert review_access(c, env.reviewer, rid, "chat") == []
+        assert review_access(c, env.reviewer, rid, "chat")[0]["fact_code"] == "PRESS"
         consent.put(c, env.a, r, "chat", False, 3, consent.NOTICE, "c2")
         assert execute(c, "SELECT state FROM case_reviews").scalar_one() == "CANCELLED"
 
@@ -184,17 +186,19 @@ def test_claim_close_and_late_review(env, reopen):
     from backend.app.access.reviews import transition
 
     r = opened(env)
-    turn(env, r, 0, "finalize")
+    proposal = turn(env, r, 0, "propose", answers={"PRESS": "YES"})
+    turn(env, r, 1, "confirm", proposal=proposal["id"])
+    turn(env, r, 2, "finalize")
     with env.app.begin() as c:
         consent.put(c, env.a, r, "chat", True, 0, consent.NOTICE, "chat")
         rid = execute(
             c,
-            "INSERT INTO case_reviews(request_id,revision,state) VALUES(:r,1,'PENDING') RETURNING review_id",
+            "INSERT INTO case_reviews(request_id,revision,state) VALUES(:r,2,'PENDING') RETURNING review_id",
             r=r,
         ).scalar_one()
     with pytest.raises(IntegrityError), env.app.begin() as c:
         execute(
-            c, "INSERT INTO case_reviews(request_id,revision,state) VALUES(:r,1,'PENDING')", r=r
+            c, "INSERT INTO case_reviews(request_id,revision,state) VALUES(:r,2,'PENDING')", r=r
         )
     with env.migrate.begin() as c:
         second = person(c, "case_reviewer")
@@ -217,7 +221,7 @@ def test_claim_close_and_late_review(env, reopen):
     with pytest.raises(Problem):
         resolve(second if winner == env.reviewer else env.reviewer)
     if reopen:
-        turn(env, r, 1, "reopen", revision=1)
+        turn(env, r, 3, "reopen", revision=2)
         with pytest.raises(Problem):
             resolve(winner)
     else:

@@ -4,23 +4,12 @@ from ..access.scope import owner
 from ..content_events import fixtures
 from ..content_events.rules import proposal
 from ..decision_policy import rules
+from ..knowledge_releases import service as knowledge
 from ..storage.db import execute, one, rows
 from ..storage.transactions import Intent, Problem, emit, now
 from . import store
 
 # Fixed scripts for the approved synthetic examples. No generated questions.
-QUESTIONS = {
-    "PRESS": "Người gửi có thúc giục bạn làm ngay không?",
-    "MISMATCH": "Thông tin người nhận có khác với thông tin bạn biết không?",
-    "FIRST": "Đây có phải lần đầu bạn giao dịch với người nhận này không?",
-    "DUBBED": "Bạn có biết video này đã được lồng tiếng không?",
-    "REPOST": "Bản lồng tiếng này có được đăng lại từ nơi khác không?",
-    "DISCLOSE": "Bản đăng lại có ghi rõ nguồn và việc lồng tiếng không?",
-    "APP": "Bạn có được yêu cầu cài ứng dụng hoặc mở liên kết không?",
-    "PAY": "Bạn có được yêu cầu chuyển tiền hay đóng phí không?",
-    "AUTH": "Bạn có được yêu cầu cung cấp mã xác thực không?",
-    "UNVERIFIED_ORIGIN": "Bạn có nghi ngờ nguồn phát video không?",
-}
 SCRIPTS = {
     "01": ("PRESS", "MISMATCH", "FIRST"),
     "02": ("UNVERIFIED_ORIGIN",),
@@ -100,7 +89,7 @@ def session(c, r, version=None):
     if asked and not rules.direct_auth(c, r):
         for q in asked:
             if q.closed_version is None or q.closed_version > v:
-                out["question"] = QUESTIONS.get(q.intent_code)
+                out["question"] = knowledge.question(c, r, q.intent_code)
     p = one(
         c,
         """SELECT p.* FROM fact_proposals p
@@ -130,7 +119,10 @@ class FixturePolicy:
             not pin.synthetic
             or pin.environment != "fixture"
             or pin.policy_version != "policy-4.4"
-            or pin.question_bank_version != "default-v1"
+            or (
+                pin.question_bank_version != "default-v1"
+                and not pin.question_bank_version.startswith(("manual-v1:", "workflow-v1:"))
+            )
         ):
             raise Problem(409, "UNSUPPORTED_PIN")
         self.example = fixtures.scenario(pin.source_sha256)
@@ -153,6 +145,8 @@ class FixturePolicy:
             )
         }
         for code in self.script:
+            if knowledge.question(c, r, code) is None:
+                continue
             if code in known or any(q.intent_code == code for q in asked):
                 continue
             parent = DEPENDENCIES.get(code)
@@ -278,6 +272,20 @@ def command(c, a, sid, key, op, event, expected, **data):
     r = lookup(c, a, sid, write=True)
     policy = FixturePolicy(c, r)
     reconcile_direct_auth(c, r)
+    s = one(c, "SELECT version FROM verification_sessions WHERE request_id=:r", r=r)
+    for q in rows(
+        c,
+        "SELECT question_id,intent_code FROM asked_questions WHERE request_id=:r AND closed_version IS NULL",
+        r=r,
+    ):
+        if knowledge.question(c, r, q.intent_code) is None:
+            execute(
+                c,
+                "UPDATE asked_questions SET closed_version=:v,close_reason='KNOWLEDGE_UNAVAILABLE' WHERE request_id=:r AND question_id=:q AND closed_version IS NULL",
+                r=r,
+                v=s.version,
+                q=q.question_id,
+            )
     result = store.apply(c, a, r, event, expected, op, key=key, rules=policy, **data)
     if op == "finalize":
         from .views import assessment

@@ -10,6 +10,8 @@ import { ServiceCase } from '../features/verification/ServiceCase'
 import { Status } from '../shared/Status'
 import './hosted.css'
 const Operator = lazy(() => import('../features/admin/Operator'))
+const Reviewer = lazy(() => import('../features/human-review/Reviewer'))
+const KnowledgeDesk = lazy(() => import('../features/admin/KnowledgeDesk'))
 const labels: Record<string, string> = {
   QUEUED: 'Đang chờ',
   RUNNING: 'Đang phân tích',
@@ -56,6 +58,18 @@ export default function HostedApp() {
   function open(s: Scenario) {
     void workspace.openSample(s.id)
   }
+  if (route === 'tri-thuc')
+    return (
+      <Suspense fallback={<Status message="Đang kết nối…" />}>
+        <KnowledgeDesk />
+      </Suspense>
+    )
+  if (route === 'chuyen-vien')
+    return (
+      <Suspense fallback={<Status message="Đang kết nối…" />}>
+        <Reviewer />
+      </Suspense>
+    )
   if (route === 'van-hanh' || route === 'admin')
     return (
       <Suspense fallback={<Status message="Đang kết nối…" />}>
@@ -85,6 +99,12 @@ export default function HostedApp() {
           <div className="tools">
             <a className="link hosted-operator" href="#van-hanh">
               Khu vực vận hành
+            </a>
+            <a className="link hosted-operator" href="#chuyen-vien">
+              Chuyên viên
+            </a>
+            <a className="link hosted-operator" href="#tri-thuc">
+              Quản trị tri thức
             </a>
             <a
               className="account-login"

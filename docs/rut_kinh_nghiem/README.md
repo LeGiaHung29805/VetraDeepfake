@@ -1,5 +1,7 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+**Đóng gói nhánh phụ thuộc** · Tạo bốn commit theo thứ tự trên worktree riêng từ develop. Chỉ chuyển các tệp dự án trong phạm vi đã rà và giữ chỉ mục đặc tả Agent. Hai lượt kiểm PostgreSQL song song vướng ở bước chuẩn bị schema. Chạy tuần tự cho kết quả 135 ca backend và sáu luồng HTTPS đều đạt.
+
 ## 19/12/2026 · Checkout và nhả nhánh sau push
 
 Phân biệt giao với commit tính năng và giao với toàn bộ chênh lệch hai nhánh. Cây E ở nền 165d326 nên 12 tệp trùng phần specs trở thành 417 đường dẫn có thể chặn checkout. Sao lưu tệp, index/worktree binary diff và SHA-256 ra ngoài Git trước thao tác. Dùng worktree riêng để review. Sau push xác minh remote, chuyển detached HEAD tại commit bàn giao. Không tự stash cây đang được dùng.

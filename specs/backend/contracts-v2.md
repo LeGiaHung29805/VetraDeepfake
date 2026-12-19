@@ -1,8 +1,10 @@
 # Hợp đồng mở rộng đề xuất · 18/12/2026
 
+**003 · Hiện hành** · 12 thao tác Knowledge/feedback gốc đã bật, bổ sung workspace/build và PUT source/proposal. [OpenAPI kèm alias cookie](003-knowledge-release/contracts/knowledge-workflow.openapi.json) · [Quyền và vòng duyệt](003-knowledge-release/workflow.md). Giữ nguyên schema/request/response v4.4; 25/26 thao tác gốc đã mount, models/promote còn ngoài phạm vi.
+
 [Đối chiếu OpenAPI và phần bổ sung 009](009-backend-foundation/contracts/http.md) · [Mô hình dữ liệu](009-backend-foundation/data-model.md) · [Quyền và xóa](009-backend-foundation/lifecycle.md). Các tên assessment_id và request_id cùng chỉ một hồ sơ.
 
-Tài liệu thiết kế cho backend/004–008. Mốc 004 đã có [dịch vụ web cục bộ](../../backend/RUNBOOK.md) gồm 9 đường dẫn. 005 đã mở manifest cho chủ hồ sơ. 006 đã mở bốn thao tác đọc trong một tổ chức. Các API đọc byte, chuyên viên và 007–008 vẫn ở mức đề xuất. Bổ sung cho [26 thao tác nền](../frontend/001-frontend-experience/contracts/api.md), giữ nguyên đường dẫn v1 hiện có. Tiền tố U là /api/v1/deepfake, A là /api/v1/admin. Các đường dẫn trong bảng nối trực tiếp với tiền tố. Thời gian UTC theo RFC 3339. Mã hồ sơ và mã yêu cầu đầy đủ là định danh bất biến, độc lập với mã tình huống. Mã rút gọn trên màn hình chỉ để đọc.
+Tài liệu thiết kế cho backend/004–008. Mốc 004 đã có [dịch vụ web cục bộ](../../backend/RUNBOOK.md) gồm 9 đường dẫn. 005 đã mở manifest cho chủ hồ sơ. 006 đã mở bốn thao tác đọc trong một tổ chức. 007 đã mở review dùng chat đã xác nhận theo [phạm vi tích hợp](007-human-review/integration.md). Các API đọc byte và 008 vẫn ở mức đề xuất. Bổ sung cho [26 thao tác nền](../frontend/001-frontend-experience/contracts/api.md), giữ nguyên đường dẫn v1 hiện có. Tiền tố U là /api/v1/deepfake, A là /api/v1/admin. Các đường dẫn trong bảng nối trực tiếp với tiền tố. Thời gian UTC theo RFC 3339. Mã hồ sơ và mã yêu cầu đầy đủ là định danh bất biến, độc lập với mã tình huống. Mã rút gọn trên màn hình chỉ để đọc.
 
 ## Phân kỳ
 
@@ -39,7 +41,7 @@ Consent là bản đọc theo (assessment_id, scope). Giá trị enabled thuộc
 | GET A/reviews/{rid}/evidence và GET A/reviews/{rid}/assets/{asset_id} | Chuyên viên được giao và media | Cùng kiểu dữ liệu sau khi kiểm liên kết giữa yêu cầu, tài sản và hồ sơ |
 | GET A/reviews/{rid}/conversation | Chuyên viên được giao và chat | question_id, nhãn câu hỏi, lựa chọn đã xác nhận. Loại bản nháp, văn bản tự do, dữ kiện bị rút |
 
-Bản triển khai cục bộ trả schema [Manifest](../../backend/app/evidence/media.py) trong OpenAPI, tách khỏi Assessment v4.4. `assessment_id` là request_id đầy đủ, `expires_at` là hạn hồ sơ. `source_sha256` dùng để ghép tệp, không cấp quyền truy cập. Mỗi phần tử `evidence` có `id` dùng làm evidence_id khi phản hồi, nguồn, mốc ms, nhãn, phiên bản, cờ minh họa và `seekable`. Nếu không khớp đoạn, danh sách rỗng và `missing_reasons.content=NO_SEGMENT`. Các đường dẫn tài sản và chuyên viên trong bảng vẫn đóng.
+Bản triển khai cục bộ trả schema [Manifest](../../backend/app/evidence/media.py) trong OpenAPI, tách khỏi Assessment v4.4. `assessment_id` là request_id đầy đủ, `expires_at` là hạn hồ sơ. `source_sha256` dùng để ghép tệp, không cấp quyền truy cập. Mỗi phần tử `evidence` có `id` dùng làm evidence_id khi phản hồi, nguồn, mốc ms, nhãn, phiên bản, cờ minh họa và `seekable`. Nếu không khớp đoạn, danh sách rỗng và `missing_reasons.content=NO_SEGMENT`. Các đường dẫn tài sản và evidence chuyên viên vẫn đóng. Conversation chuyên viên đã mở ở 007 cho chat được cấp quyền theo đúng bản chốt.
 
 Ví dụ rút gọn của manifest mở rộng cho một clip dựng độc lập với sáu ca chuẩn. Không dùng làm payload Evidence v4.4 hay làm nguồn mốc thời gian của 002. Xem [quy ước 005](005-media-evidence/plan.md).
 
@@ -71,6 +73,8 @@ Hai danh sách trả `{items, truncated}`. Dùng subject_ref đầy đủ, q là
 
 ## 007 · Xử lý yêu cầu chuyên viên
 
+**Đã triển khai dùng chat đã xác nhận** · [Schema và giới hạn](007-human-review/integration.md). Bản này chưa phục vụ media từ xa. Mọi phản hồi dùng private, no-store và kiểm cookie/CSRF theo miền; claim, resolve và quyền đọc đều kiểm vai trò case_reviewer. Hàng chờ và lịch sử có giới hạn, trả truncated; không hỗ trợ cursor.
+
 | Phương thức | Vai trò | Hành vi |
 |---|---|---|
 | POST U/assessments/{id}/reviews | Chủ | revision, expected_version → 201 review_id, state=PENDING, version. So expected_version của phiên xác minh đã chốt, cần ít nhất một quyền xem có dữ liệu còn hạn |
@@ -91,3 +95,11 @@ Mở rộng GET A/monitoring/overview và GET A/monitoring/traces/{trace_id} c�
 - Số hồ sơ đếm theo request_id dù chưa chốt. Khi phân nhóm theo kết quả chốt chỉ lấy lần cuối mỗi hồ sơ, báo riêng nhóm chưa chốt. Tổng lượt chốt theo revision. Tách attempts, explain_calls, timeout_events, affected_cases, retries, duplicate_events. Khử trùng theo event_id trước khi tổng hợp.
 - P95 sắp tăng và lấy phần tử hạng ceil(0,95 × n), chỉ dùng mẫu có duration_ms hợp lệ. Không có quan sát thì trả null kèm mẫu số 0. Coverage từng kênh là số ca có kênh dùng được trên số ca đã quan sát kênh đó. Báo riêng số không quan sát được.
 - Khi mất heartbeat trả partial=true, giữ as_of cuối, không kết luận dịch vụ khỏe. Lỗi diễn giải dùng quy tắc dự phòng trong ngân sách một lượt. Không tự chuyển model. Diễn tập lỗi và quay lui trong môi trường thử, kiểm quyết định ghim của hồ sơ cũ.
+
+## Backend/008 đã tích hợp
+
+Hai GET monitoring giữ JSON v4.4 và thêm biểu diễn ops-v2 qua Accept, cùng đường dẫn; `/web` là gateway cookie STAFF. [Chi tiết](008-system-monitoring/integration.md) · [OpenAPI riêng](008-system-monitoring/contracts/monitoring.openapi.json) · [Bằng chứng](../../reports/backend-008.md). Tách lứa hồ sơ với từ chối trước tiếp nhận, lần chốt với ca, lỗi với ca ảnh hưởng và retry với duplicate; n/missing/partial là một phần hợp đồng. Không công bố bộ đếm dựng như nguồn thực. Candidate, promote/rollback và tải 2/4 worker chưa nghiệm thu.
+
+## Backend/003 US3 đã tích hợp
+
+[Tích hợp](003-knowledge-release/integration.md) · [OpenAPI](003-knowledge-release/contracts/manual-knowledge.openapi.json) · [Manifest schema](003-knowledge-release/contracts/manual-manifest.schema.json). Hai GET mới: U/assessments/{request_id}/knowledge cho chủ và A/knowledge/manual/releases cho STAFF operator/editor/reviewer/publisher; alias /web dùng cookie. Giữ P1 và pin, thu hồi áp dụng cả bộ cũ, alias không tạo fact/MATCH. Không suy bộ thủ công đã hoàn thành quy trình US1/US2 còn hoãn.

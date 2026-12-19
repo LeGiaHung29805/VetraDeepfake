@@ -2,6 +2,11 @@
 
 Mỗi mảng đánh số riêng từ 001. Ghi đủ mảng và mã khi dẫn task, ví dụ `frontend/001 T001`. Xem [pipeline](PIPELINE.md) và [runbook nghiên cứu](research-runbook.md).
 
+
+**Backend/003 US1–US3** · [Quy trình quản trị nối frontend](backend/003-knowledge-release/workflow.md), scan/biên tập/duyệt/phát hành/thu hồi, reader theo phiên bản và schema m10. [Bằng chứng](../reports/knowledge-management-workflow.md); chỉ nguồn tổng hợp, chưa có adapter nguồn thật.
+**Backend/008** · [Giám sát đã nối frontend](backend/008-system-monitoring/integration.md), schema m08, số đo có mẫu số/nguồn thiếu và trace operator đã lược. [Bằng chứng](../reports/backend-008.md); tải 2/4 worker và suy luận thật vẫn chờ.
+
+
 Sau workspace/001 có thể làm song song frontend/001 bằng mẫu và training/001–004. Backend bắt đầu ở [nền 009](backend/009-backend-foundation/plan.md), làm danh tính 004 trước tiếp nhận 001. Xem [thứ tự tích hợp](backend/README.md) cho bằng chứng, xác minh, quản trị và vận hành.
 
 ## [Agent](agent/README.md)
@@ -55,7 +60,7 @@ Sau workspace/001 có thể làm song song frontend/001 bằng mẫu và trainin
 | 004 | [Tài khoản và quyền theo mục đích](backend/004-identity-consent/spec.md) | [Plan](backend/004-identity-consent/plan.md) | [Tasks](backend/004-identity-consent/tasks.md) | Hợp đồng đề xuất |
 | 005 | [Bằng chứng hình, tiếng và lời thoại](backend/005-media-evidence/spec.md) | [Plan](backend/005-media-evidence/plan.md) | [Tasks](backend/005-media-evidence/tasks.md) | Hợp đồng đề xuất |
 | 006 | [Danh sách người dùng và điều tra ca](backend/006-case-investigation/spec.md) | [Plan](backend/006-case-investigation/plan.md) | [Tasks](backend/006-case-investigation/tasks.md) | Đã kiểm T001–T003 trên mẫu |
-| 007 | [Tiếp nhận và phản hồi chuyên viên](backend/007-human-review/spec.md) | [Plan](backend/007-human-review/plan.md) | [Tasks](backend/007-human-review/tasks.md) | Hợp đồng đề xuất |
+| 007 | [Tiếp nhận và phản hồi chuyên viên](backend/007-human-review/spec.md) | [Plan](backend/007-human-review/plan.md) | [Tasks](backend/007-human-review/tasks.md) | Đã kiểm review theo bản chốt dùng chat đã xác nhận |
 | 008 | [Sức khỏe dịch vụ và giám sát vận hành](backend/008-system-monitoring/spec.md) | [Plan](backend/008-system-monitoring/plan.md) | [Tasks](backend/008-system-monitoring/tasks.md) | Hợp đồng đề xuất |
 | 009 | [Nền dữ liệu và ngữ cảnh hồ sơ](backend/009-backend-foundation/spec.md) | [Plan](backend/009-backend-foundation/plan.md) | [Tasks](backend/009-backend-foundation/tasks.md) | Thiết kế dùng chung, triển khai trước tích hợp |
 

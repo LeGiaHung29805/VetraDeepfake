@@ -1,5 +1,6 @@
 from ..access.scope import owner
 from ..decision_policy.rules import direct_auth
+from ..knowledge_releases.service import question as question_text
 from ..storage.db import one, rows
 from ..storage.transactions import Problem, now
 
@@ -32,11 +33,13 @@ def context(c, a, r, at=None):
     }
     question = one(
         c,
-        "SELECT question_id,reason_code,ordinal FROM asked_questions WHERE request_id=:r AND closed_version IS NULL",
+        "SELECT question_id,reason_code,ordinal,intent_code FROM asked_questions WHERE request_id=:r AND closed_version IS NULL",
         r=r,
     )
-    if question and not direct_auth(c, r):
-        out["current_question"] = dict(question)
+    if question and not direct_auth(c, r) and question_text(c, r, question.intent_code):
+        out["current_question"] = {
+            k: question[k] for k in ("question_id", "reason_code", "ordinal")
+        }
     proposal = one(c, "SELECT * FROM fact_proposals WHERE request_id=:r AND state='PENDING'", r=r)
     if proposal:
         out["pending_proposal"] = {

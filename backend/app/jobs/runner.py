@@ -11,6 +11,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from ..analysis.service import sample, verify
 from ..content_events.fixtures import evidence
+from ..monitoring import telemetry
 from ..storage.db import one
 from ..storage.purge import sweep
 from ..storage.transactions import Problem
@@ -98,13 +99,21 @@ def lifespan_for(db):
     stop = Event()
 
     def loop():
+        from ..knowledge_sources.scanner import run_once as scan_once
+
         due = 0
+        heartbeat_due = 0
         while not stop.is_set():
             try:
+                if time.monotonic() >= heartbeat_due:
+                    telemetry.tick(db.app)
+                    heartbeat_due = time.monotonic() + 10
                 if time.monotonic() >= due:
                     due = time.monotonic() + 60
                     sweep(db, reject_unknown_object)
-                if not run_once(db.worker):
+                analysis_work = run_once(db.worker)
+                scan_work = scan_once(db.worker)
+                if not analysis_work and not scan_work:
                     stop.wait(0.5)
             except (SQLAlchemyError, Problem, OSError):
                 logging.getLogger(__name__).warning("Worker temporarily unavailable")

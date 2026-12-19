@@ -1,6 +1,6 @@
 # backend/007 · Tiếp nhận và phản hồi chuyên viên
 
-18/12/2026 · PLANNED · Hoãn tới khi có chuyên viên và nguồn xem còn hạn. · [Kế hoạch](plan.md) · [Công việc](tasks.md)
+19/12/2026 · TESTED_SYNTHETIC · Đã nối dịch vụ và frontend bằng chat đã xác nhận; chuyên viên dựng có TOTP. Media từ xa vẫn chờ 005. · [Kế hoạch](plan.md) · [Công việc](tasks.md)
 
 ## User Scenarios & Testing
 
@@ -40,3 +40,5 @@ Chuyên viên cần biết chính xác bản nào đang được giao và dừng
 | FR-04 | Chỉ người được giao mới được chốt nhận định có cấu trúc. Phản hồi tới đúng bản, thông báo một lần. | SC-04 · Đua resolve với reopen hoặc xóa cho một thứ tự hợp lệ duy nhất. Nếu resolve thắng, kết quả đóng nằm ở bản cũ. Nếu hủy thắng thì không có phản hồi muộn. |
 
 Đối chiếu RV01–05, DB07, CT04 trong [bộ gốc](../../../tests/README.md), [ma trận dịch vụ](../contract-tests.md) và [ca nền](../009-backend-foundation/quickstart.md). Xem [kế hoạch](plan.md) và [task](tasks.md).
+
+[Phạm vi tích hợp và điểm mở rộng](integration.md) · [Bằng chứng kiểm thử](../../../reports/backend-007.md).

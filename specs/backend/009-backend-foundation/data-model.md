@@ -1,5 +1,9 @@
 # Mô hình PostgreSQL cho một lần kiểm tra
 
+## Bổ sung m10 · Quy trình tri thức
+
+Thêm knowledge_source_registry (namespace/connector), knowledge_scan_jobs (lease/generation/checkpoint), knowledge_workflow_cards (draft/provenance/privacy/test), knowledge_release_builds (artifact/hash/head version) và knowledge_workflow_events (audit/replay nhỏ). Tái dùng toàn bộ ku_*/proposal_tests/knowledge_base/question_bank/manual_release_heads; không tạo kho kiến thức song song. Tổng 68 bảng public gồm alembic_version. Composite FK org/source, unique org/document và chỉ mục queue/history/expiry bảo vệ luồng nhiều tổ chức. [Thiết kế đầy đủ](../003-knowledge-release/workflow.md) · [Migration](../../../backend/migrations/versions/m10_knowledge_workflow.py).
+
 [Phạm vi](spec.md) · [Hợp đồng ngữ cảnh](contracts/context.md) · [Quyền và xóa](lifecycle.md) · [Thứ tự migration](plan.md)
 
 **Khóa chính của nghiệp vụ là `request_id`.** Một lần tiếp nhận tạo một hồ sơ. Trong hợp đồng 004–008, `assessment_id` là tên khác của chính khóa này. Kết quả kỹ thuật, phiên, hướng dẫn, chốt và rà soát là các bản ghi con khác nhau. Không có bảng “trí nhớ người dùng” dùng chung cho mọi video.
@@ -119,7 +123,31 @@ Xem [quy tắc khôi phục](contracts/context.md) về khác biệt giữa vers
 | Lịch sử chủ và danh sách vận hành | analysis_requests(org_id,owner_id,created_at DESC,request_id DESC) và (org_id,created_at DESC,request_id DESC) khi deleted_at rỗng. Lọc hạn tại truy vấn. |
 | Nhận việc, đòi lease, dọn quá hạn | analysis_requests(state,created_at), job_leases(lease_until), media_assets(purge_state,expires_at), deletion_jobs(state,next_attempt_at) |
 | Timeline và nạp lại phiên | evidence_items(R,start_ms,evidence_id), content_events(R,start_ms,event_id), verification_turns(S,version_after), fact_versions(R,fact_code) duy nhất khi effective_until rỗng |
-| Review, trace, quyền | case_reviews(reviewer_id,state,created_at), consent_receipts(R,version DESC), audit_and_orchestration_logs(trace_id,created_at) |
+| Review, trace, quyền | case_reviews(reviewer_id,state,created_at), hàng chờ (created_at,review_id) khi PENDING và lịch sử (R,created_at DESC,review_id DESC) từ m07; consent_receipts(R,version DESC), audit_and_orchestration_logs(trace_id,created_at) |
 | Gửi sự kiện, kiểm thu hồi | outbox_events(next_attempt_at,event_id) khi published_at rỗng, ku_revocations(target_kind,target_id,effective_at) |
 
 Kiểm chi phí đọc và ghi trên dữ liệu dựng có nhiều chủ, cùng mốc giờ và nhiều revision. Tránh tạo lại chỉ mục đã có từ PK/U. Chỉ phân vùng log hoặc tách kho đọc khi có số đo. Không đánh chỉ mục toàn văn lời riêng.
+
+## Migration m08 · Chỉ số vận hành
+
+[Thiết kế 008](../008-system-monitoring/integration.md) · [DDL](../../../backend/migrations/versions/m08_monitoring.py). Migration cộng thêm từ m07, không đổi P1, bản chốt hoặc dữ kiện.
+
+| Bảng/trường | Khóa, giới hạn và mở rộng |
+|---|---|
+| monitoring_events | PK event_id; org_id, request_id nullable, trace_id, kind có danh sách; môi trường/nguồn, thiết bị, số worker, model_id; mốc nhận/quan sát/hết hạn, ba độ trễ, đỉnh RAM/VRAM, payload_hash, deliveries. Chỉ REJECTED được thiếu request_id. Trigger so tổ chức/trace/synthetic/gói/hạn với hồ sơ và pin. UNIQUE ACCEPTED/request_id; chỉ mục tổ chức+nguồn+cửa sổ, ca, trace và hạn. Không có payload văn bản hoặc nội dung người dùng. |
+| monitoring_channels | PK(request_id, channel), usable; channel visual/audio/sync. Không có dòng nghĩa là chưa quan sát. FK hồ sơ ON DELETE CASCADE. |
+| service_heartbeats | PK(org, source, instance, synthetic, environment, device, worker_count); observed_at/expires_at và chỉ mục độ tươi. api/worker là danh sách cố định; instance UUID riêng tiến trình. |
+| job_leases | first_started_at giữ lần claim đầu, started_at giữ claim gần nhất; nullable cho dòng trước nâng. |
+
+App/worker được SELECT/INSERT sự kiện/kênh/heartbeat, UPDATE chỉ deliveries và hai mốc heartbeat. Purge được SELECT/DELETE sự kiện và heartbeat; channels xóa theo hồ sơ. Không cấp UPDATE số đo hoặc quyền mới trên P1. FK sự kiện theo hồ sơ CASCADE. Event có request không sống lâu hơn hồ sơ, event từ chối thử giữ bảy ngày, heartbeat một ngày; purge bỏ bản hết hạn. Có thể thêm rollup/cursor hoặc adapter nguồn thật theo migration kế tiếp, không đổi định nghĩa mẫu số hoặc suy luận số thiếu.
+
+## Migration m09 · Bộ hướng dẫn thủ công
+
+[003 US3](../003-knowledge-release/integration.md) · [DDL](../../../backend/migrations/versions/m09_manual_knowledge.py). Thêm hai bảng, nâng tổng public lên 63, không sửa P1/bản chốt và không tự kích hoạt nội dung.
+
+| Bảng | Bất biến và lợi ích |
+|---|---|
+| manual_release_manifests | PK/FK release_id; org_id, format_version manual-v1, payload JSONB có schema/giới hạn 256 KiB, publisher_id, created_at/expires_at. UNIQUE(org_id,release_id), chỉ mục lịch sử theo tổ chức/thời gian. Lưu manifest thủ công đã chuẩn hóa; nguồn không có hội thoại hoặc dữ liệu hồ sơ. |
+| manual_release_heads | PK(org_id,environment,locale), FK ghép (org_id,release_id) → manifest, version. Ngăn pointer trỏ bộ của tổ chức khác; CAS và khóa giao dịch khi thay. |
+
+App chỉ SELECT hai bảng mới; CLI quản trị dùng role migrate sau xác thực publisher/TOTP và kiểm lại các vai trò độc lập. Nguồn/thẻ có namespace tổ chức, question/index version gắn hash manifest. Dùng lại ku_sources/documents/proposals, proposal_tests, knowledge_base/question_bank, ku_releases/release_items/revocations. Reader kiểm nguồn/thu hồi ở từng lần đọc; giữ pin hồ sơ và snapshot. Hạn ngừng phục vụ từng nguồn/bộ không kéo dài retention hồ sơ. Chỉ fixture; chính sách dọn nguồn có quyền thật cần chốt trước khi mở môi trường đó.

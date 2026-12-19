@@ -1,5 +1,7 @@
 # Ranh giới HTTP và đề xuất tương thích
 
+**003 US1/US2 · m10** · Đã mount đủ 12 thao tác tri thức/feedback theo schema gốc; bốn extension phục vụ biên tập và build riêng. [OpenAPI máy đọc](../../003-knowledge-release/contracts/knowledge-workflow.openapi.json) có đường gốc bearer và alias cookie/CSRF. [Luật quyền, version và publish](../../003-knowledge-release/workflow.md).
+
 [OpenAPI ENG03 v4.4](../../../../contracts/ENG03_OpenAPI_v4.4.json) là chuẩn gốc. [Bảng 004–008](../../contracts-v2.md) và phần mở rộng bên dưới là đề xuất. Đã bật xác thực và quyền 004, phân tích 001 cùng [xác minh 002](../../002-verification-policy/integration.md) trên môi trường mẫu. Tên tệp contracts-v2.md là vòng thiết kế, không đổi tiền tố URL. U = `/api/v1/deepfake`, A = `/api/v1/admin`.
 
 ## 1. Giữ đường cơ sở
@@ -89,3 +91,11 @@ Với đề xuất, chỉ nhận text dài 1–350 ký tự theo Propose của v
 11 thao tác mở rộng có body JSON thành công đang công bố schema rỗng khi rà. Bổ sung mô hình phản hồi và kiểm bằng payload sai kiểu hoặc thiếu trường bắt buộc. Tài liệu lớp /web cần mô tả Origin, cookie và CSRF cho ghi. Không suy từ thiếu mô tả rằng server miễn kiểm quyền.
 
 GET summary cho chủ còn đề xuất. Giao diện đọc hạn và tình trạng dọn của T022 cũng chưa bật. Khi bổ sung, công bố phiên bản, kiểm schema và cập nhật số thao tác độc lập với mốc 23 đường dẫn ở trên.
+
+## 5. Monitoring backend/008
+
+Đã nối hai GET monitoring gốc và lớp cookie STAFF `/web`; không sửa Monitoring/Trace v4.4. Với Accept `application/vnd.vetra.ops-v2+json`, trả schema Ops* có mẫu số, null/lý do thiếu và trace tối thiểu. Có Vary: Accept, no-store, 406 khi không thể thương lượng. Operator/MFA và tổ chức kiểm mỗi lần đọc; không nhận org_id hoặc ROLE từ query. GET cùng nguồn không cần CSRF; Authorization bị chặn trên lớp `/web`. [Hợp đồng máy đọc](../../008-system-monitoring/contracts/monitoring.openapi.json), [quy tắc cửa sổ và tương thích](../../008-system-monitoring/integration.md). Phần kiểm kê cũ ở mục 4 là mốc lịch sử; kiểm kê hiện tại nằm trong tests/contracts/test_backend_compatibility.py. Không suy hai GET này đã nghiệm thu toàn bộ operations/001.
+
+## 6. Bộ thủ công backend/003
+
+Hai GET bổ sung manual-v1 dùng schema Manual*, bearer USER/STAFF đúng realm hoặc alias /web dùng cookie cùng nguồn. Không nhận org_id/role; kiểm quyền mỗi lần đọc, no-store, lỗi Error. [OpenAPI máy đọc](../../003-knowledge-release/contracts/manual-knowledge.openapi.json) · [Tích hợp](../../003-knowledge-release/integration.md). Các đường knowledge/publish/revoke/rollback đầy đủ chưa bật; CLI thủ công là đường quản trị riêng, có xác thực TOTP. Không đổi component/response ENG03 v4.4.

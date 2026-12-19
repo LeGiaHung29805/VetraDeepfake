@@ -89,3 +89,147 @@ def test_operator_website(env, tmp_path):
             cwd=frontend,
             timeout=110,
         )
+
+
+def test_human_review_website(env, tmp_path):
+    from .test_human_review import finalized, grant
+
+    x = finalized(env)
+    grant(x)
+    _, login, secret = provision(env, "case_reviewer")
+    with serve_site(env, tmp_path) as (frontend, origin):
+        step = int(time.time() // 30)
+        totp = pyotp.TOTP(secret)
+        codes = {step + i: totp.at((step + i) * 30) for i in range(6)}
+        subprocess.run(
+            ["node", "tests/frontend.mjs", "--review", origin],
+            check=True,
+            input=json.dumps({"rid": x.r, "login": login, "codes": codes}).encode(),
+            cwd=frontend,
+            timeout=170,
+        )
+
+
+def test_monitoring_website(env, tmp_path):
+    from uuid import uuid4
+
+    from backend.app.monitoring import telemetry
+    from backend.app.storage.db import execute, one
+    from backend.app.storage.transactions import now
+
+    from .test_human_review import finalized
+
+    cases = [finalized(env, handle=h) for h in ("alice", "bobby", "carol")]
+    x = cases[0]
+    x.cmd(2, "reopen", revision=2)
+    x.cmd(3, "finalize", share_codes=False, include_explanation=True)
+    marker = "PRIVATE-008-CANARY"
+    with env.migrate.begin() as c:
+        execute(c, "UPDATE principals SET display_name=:m WHERE realm='USER'", m=marker)
+        execute(c, "UPDATE analysis_requests SET client_case_ref=:m", m=marker)
+        row = one(
+            c, "SELECT org_id,trace_id,expires_at FROM analysis_requests WHERE request_id=:r", r=x.r
+        )
+    with env.app.begin() as c:
+        for index in range(2):
+            kw = {
+                "org": row.org_id,
+                "request_id": x.r,
+                "trace_id": row.trace_id,
+                "synthetic": True,
+                "kind": "TIMEOUT",
+                "event_id": uuid4(),
+                "observed_at": now(),
+                "expires_at": row.expires_at,
+            }
+            telemetry.record(c, **kw)
+            if index == 0:
+                telemetry.record(c, **kw)
+    _, login, secret = provision(env)
+    with serve_site(env, tmp_path) as (frontend, origin):
+        step = int(time.time() // 30)
+        totp = pyotp.TOTP(secret)
+        codes = {step + i: totp.at((step + i) * 30) for i in range(6)}
+        subprocess.run(
+            ["node", "tests/frontend.mjs", "--monitoring", origin],
+            check=True,
+            input=json.dumps(
+                {"login": login, "codes": codes, "model": str(env.bundle), "marker": marker}
+            ).encode(),
+            cwd=frontend,
+            timeout=170,
+        )
+
+
+def test_manual_knowledge_website(env, tmp_path):
+    from threading import Event
+
+    from sqlalchemy.exc import SQLAlchemyError
+
+    from backend.app.knowledge_releases import service
+    from backend.app.storage.transactions import Problem
+
+    from .test_release_integrity import install
+
+    release, _, people = install(env)
+    x = Case(env, "14-voice.mp4")
+    x.quick(0)
+    x.quick(1)
+    x.cmd(2, "finalize", share_codes=False, include_explanation=True)
+    install(env, "R2", expected=release, people=people)
+    _, login, secret = provision(env)
+    signal = tmp_path / "revoke.request"
+    stop = Event()
+    errors = []
+
+    def revoke():
+        try:
+            while not stop.wait(0.05):
+                if signal.exists():
+                    with env.migrate.begin() as c:
+                        service.revoke(c, people[2], "CARD", "K05", "SOURCE_WITHDRAWN")
+                    return
+        except (SQLAlchemyError, Problem, OSError) as e:
+            errors.append(e)
+
+    thread = Thread(target=revoke, daemon=True)
+    thread.start()
+    try:
+        with serve_site(env, tmp_path) as (frontend, origin):
+            step = int(time.time() // 30)
+            totp = pyotp.TOTP(secret)
+            codes = {step + i: totp.at((step + i) * 30) for i in range(8)}
+            subprocess.run(
+                ["node", "tests/frontend.mjs", "--knowledge", origin],
+                check=True,
+                input=json.dumps(
+                    {"rid": x.r, "login": login, "codes": codes, "signal": str(signal)}
+                ).encode(),
+                cwd=frontend,
+                timeout=170,
+            )
+    finally:
+        stop.set()
+        thread.join(10)
+    assert not thread.is_alive()
+    assert not errors
+
+
+def test_knowledge_workflow_website(env, tmp_path):
+    accounts = {}
+    for role in ("editor", "reviewer", "publisher"):
+        _, login, secret = provision(env, role)
+        step = int(time.time() // 30)
+        totp = pyotp.TOTP(secret)
+        accounts[role] = {
+            "login": login,
+            "codes": {step + i: totp.at((step + i) * 30) for i in range(12)},
+        }
+    with serve_site(env, tmp_path) as (frontend, origin):
+        subprocess.run(
+            ["node", "tests/frontend.mjs", "--workflow", origin],
+            check=True,
+            input=json.dumps({"accounts": accounts}).encode(),
+            cwd=frontend,
+            timeout=240,
+        )

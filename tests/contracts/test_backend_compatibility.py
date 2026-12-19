@@ -52,12 +52,28 @@ def test_ct01_ct02_ct08():
     Draft202012Validator.check_schema(proposed)
     paths = create_app(engine("app", True), test=True).openapi()["paths"]
     legacy_paths = set(paths).intersection(SPEC["paths"])
-    assert len(legacy_paths) == 10
-    assert sum(len(paths[p]) for p in legacy_paths) == 11
+    assert len(legacy_paths) == 23
+    assert sum(len(paths[p]) for p in legacy_paths) == 25
     for p in legacy_paths:
         assert paths[p].keys() == SPEC["paths"][p].keys()
         for method, op in paths[p].items():
-            assert op["responses"] == SPEC["paths"][p][method]["responses"]
+            if "/monitoring/" in p:
+                before = SPEC["paths"][p][method]["responses"]
+                assert op["responses"].keys() == before.keys()
+                for code, response in before.items():
+                    if code == "200":
+                        assert (
+                            op["responses"][code]["content"]["application/json"]
+                            == response["content"]["application/json"]
+                        )
+                        assert (
+                            "application/vnd.vetra.ops-v2+json"
+                            in op["responses"][code]["content"]
+                        )
+                    else:
+                        assert op["responses"][code] == response
+            else:
+                assert op["responses"] == SPEC["paths"][p][method]["responses"]
             assert op.get("requestBody") == SPEC["paths"][p][method].get("requestBody")
             assert op["security"] == [{"bearerAuth": []}]
     extras = set(paths) - legacy_paths
@@ -69,6 +85,42 @@ def test_ct01_ct02_ct08():
         assert set(paths[path]) == {"get"}
         assert paths[path]["get"]["security"] == [{"staffSession": []}]
     extras -= investigation
+    reviews = {
+        "/api/v1/deepfake/assessments/{id}/reviews": {"get", "post"},
+        "/api/v1/deepfake/assessments/{id}/reviews/{rid}": {"delete"},
+        "/api/v1/admin/reviews": {"get"},
+        "/api/v1/admin/reviews/{rid}/claim": {"post"},
+        "/api/v1/admin/reviews/{rid}/resolve": {"post"},
+        "/api/v1/admin/reviews/{rid}/conversation": {"get"},
+    }
+    assert set(reviews) <= extras
+    for path, methods in reviews.items():
+        assert set(paths[path]) == methods
+        realm = "staff" if "/admin/" in path else "user"
+        for method in methods:
+            assert paths[path][method]["security"] == [{realm + "ReviewSession": []}]
+    extras -= set(reviews)
+    manual = {
+        "/api/v1/admin/knowledge/manual/releases",
+        "/api/v1/deepfake/assessments/{request_id}/knowledge",
+    }
+    assert manual <= extras
+    for path in manual:
+        assert set(paths[path]) == {"get"}
+        assert paths[path]["get"]["security"] == [{"bearerAuth": []}]
+    extras -= manual
+    workflow = {
+        "/api/v1/admin/knowledge/workspace": {"get"},
+        "/api/v1/admin/knowledge/build": {"post"},
+        "/api/v1/admin/knowledge/sources/{source_id}": {"put"},
+        "/api/v1/admin/knowledge/proposals/{card_id}": {"put"},
+    }
+    assert set(workflow) <= extras
+    for path, methods in workflow.items():
+        assert set(paths[path]) == methods
+        for method in methods:
+            assert paths[path][method]["security"] == [{"bearerAuth": []}]
+    extras -= set(workflow)
     assert len(extras) == 14
     assert {
         p.rsplit("/", 1)[1]
