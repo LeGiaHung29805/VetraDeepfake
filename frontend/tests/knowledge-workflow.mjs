@@ -20,7 +20,7 @@ try {
     const p = await ctx.newPage()
     p.setDefaultTimeout(22000)
     p.on('pageerror', (e) => errors.push(e.message))
-    await p.goto(origin + '/#tri-thuc')
+    await p.goto(origin + '/staff/#tri-thuc')
     await p.getByLabel('Tên đăng nhập', { exact: true }).fill(accounts[role].login.handle)
     await p.getByLabel('Mật khẩu', { exact: true }).fill(accounts[role].login.password)
     await p

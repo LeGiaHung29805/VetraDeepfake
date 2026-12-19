@@ -35,7 +35,7 @@ try {
   const operators = await browser.newContext({ ignoreHTTPSErrors: true })
   const desk = await operators.newPage()
   desk.setDefaultTimeout(18000)
-  await desk.goto(origin + '/#van-hanh')
+  await desk.goto(origin + '/staff/#van-hanh')
   await desk.getByLabel('Tên đăng nhập', { exact: true }).fill(login.handle)
   await desk.getByLabel('Mật khẩu', { exact: true }).fill(login.password)
   await desk.getByLabel('Mã xác thực', { exact: true }).fill(codes[Math.floor(Date.now() / 30000)])

@@ -1,5 +1,7 @@
 # Tiếp tục train VetraDeepfake
 
+**User và STAFF · HAX** · Chuyển lối vào nội bộ sang `/staff/`. User có trợ giúp, cài đặt hỏi thêm và hoạt họa. [Bảng đối chiếu 18 HAX](../../reports/hax.md). Đã ghép nhánh HTTPS và hai nhánh M1 cùng commit. Khi hợp nhất M1, chỉ đưa mã, đặc tả và báo cáo training, giữ các thay đổi ứng dụng mới hơn. Build, npm test, 4 kiểm thử cấu hình Vite, 27 ca HTTPS/API/cấu hình và 12 ca CPU M1 đều đạt. User chạy tại https://localhost:5174/ qua API 8446. Chưa đánh giá với người dùng thật.
+
 **19/12/2026 · Vite/API HTTPS local riêng** · Nhánh `feature/backend-vite-https-dev` từ develop `5e65888`, worktree `C:/Users/Acer/.codex/worktrees/vite-https-dev/VetraDeepfake`. [Cách chạy](../../backend/DEV-HTTPS.md) · [Bằng chứng](../../reports/dev-vite-https.md). Vite `https://localhost:5173/#tri-thuc`, API `https://localhost:8445`, chỉ loopback; dùng lại chứng chỉ sẵn có, không cài CA. Kiểm ba tài khoản, bảo vệ phiên và luồng quản trị đầy đủ trên schema thử. Chờ người dùng review, không merge develop/main. Không sửa agent/training, dữ liệu tri thức hoặc runner production. Giữ tiến trình cũ 8443/8444.
 
 **Agent 001 · Vee 36 và trạng thái thực tế đã tích hợp** · Ghép `d6644d1` và `0f49193` lên nền backend/RAG `ece698b`. Cả 141 bài backend, hợp đồng và HTTPS đều đạt. Frontend build, npm test, Ruff, định dạng các tệp giải xung đột và 42 tệp tham chiếu đều qua. Phát hiện bản tri thức mới theo đầu phát hành của tổ chức, giữ phiên bản ghim và ẩn câu hỏi dùng thẻ đã thu hồi. Trạng thái Vee chỉ thêm ở giao diện web. Kiểm bằng dữ liệu thử nghiệm.

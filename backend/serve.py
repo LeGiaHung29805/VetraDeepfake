@@ -64,6 +64,8 @@ def website(db, *, test=False, origin="https://testserver"):
     if (dist / "index.html").is_file():
         index = (dist / "index.html").read_text(encoding="utf8")
 
+        @app.get("/staff/", include_in_schema=False)
+        @app.get("/staff", include_in_schema=False)
         @app.get("/", include_in_schema=False)
         @app.get("/index.html", include_in_schema=False)
         def home():

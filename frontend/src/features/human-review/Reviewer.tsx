@@ -228,7 +228,7 @@ export default function Reviewer() {
   return (
     <main className="wrap inner review-desk">
       <div className="row">
-        <a href="#kiem-tra">← Về trang chủ</a>
+        <a href="/#kiem-tra">← Về trang chủ</a>
         <a href="#van-hanh">Khu vực vận hành</a>
       </div>
       <h1>Chuyên viên hồ sơ</h1>

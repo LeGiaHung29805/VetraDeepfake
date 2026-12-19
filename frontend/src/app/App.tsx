@@ -21,6 +21,7 @@ import { Status } from '../shared/Status'
 import { AccountPage } from '../features/accounts/AccountPage'
 import { demoUsers, guest, sampleCases, type Account } from '../features/accounts/accounts'
 import type { Settings } from '../shared/context'
+const StaffPortal = lazy(() => import('./StaffPortal'))
 const HostedApp = lazy(() => import('./HostedApp'))
 const hosted = !!document.querySelector('meta[name="vetra-web"]')
 const Admin = import.meta.env.DEV ? lazy(() => import('../features/admin/Admin')) : null
@@ -38,12 +39,29 @@ type Modal = 'help' | 'options' | 'clear' | 'remove' | 'again'
 export function App() {
   return hosted ? (
     <Suspense fallback={<Status message="Đang kết nối…" />}>
-      <HostedApp />
+      <HostedEntry />
     </Suspense>
   ) : (
     <DemoApp />
   )
 }
+function HostedEntry() {
+  const [route, setRoute] = useState(() => location.hash.slice(1))
+  const staffPath = /^\/staff\/?$/.test(location.pathname)
+  const legacyStaffRoute =
+    !staffPath && ['admin', 'van-hanh', 'chuyen-vien', 'tri-thuc'].includes(route)
+  useEffect(() => {
+    const change = () => setRoute(location.hash.slice(1))
+    window.addEventListener('hashchange', change)
+    return () => window.removeEventListener('hashchange', change)
+  }, [])
+  useEffect(() => {
+    if (legacyStaffRoute) location.replace('/staff/#' + route)
+  }, [legacyStaffRoute, route])
+  if (legacyStaffRoute) return <Status message="Đang mở cổng nhân sự…" />
+  return staffPath ? <StaffPortal route={route} /> : <HostedApp />
+}
+
 function DemoApp() {
   const [page, setPage] = useState(route),
     [menu, setMenu] = useState(false),

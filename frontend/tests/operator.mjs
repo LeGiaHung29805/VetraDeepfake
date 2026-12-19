@@ -25,7 +25,7 @@ try {
       ),
     )
   await page.goto(origin)
-  await page.getByText('Khu vực vận hành').click()
+  await page.goto(origin + '/staff/#van-hanh')
   await page.getByLabel('Tên đăng nhập').fill(login.handle)
   await page.getByLabel('Mật khẩu').fill(login.password)
   await page.getByLabel('Mã xác thực').fill(codes[Math.floor(Date.now() / 30000)])

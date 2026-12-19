@@ -48,7 +48,7 @@ try {
     })
     page.on('websocket', (ws) => sockets.push(ws.url()))
     try {
-      await page.goto(origin + '/#tri-thuc')
+      await page.goto(origin + '/staff/#tri-thuc')
       assert.equal(await page.locator('meta[name="vetra-web"]').count(), 1)
       await page
         .getByRole('heading', { name: 'Đăng nhập quản trị tri thức', exact: true })

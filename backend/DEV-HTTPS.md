@@ -14,7 +14,7 @@ npm run dev:local
 
 | Thành phần | Địa chỉ |
 |---|---|
-| Vite + HMR | [Quản trị tri thức](https://localhost:5173/#tri-thuc) |
+| Vite + HMR | [User](https://localhost:5173/) và [cổng STAFF](https://localhost:5173/staff/) |
 | API + worker hiện có | `https://localhost:8445` |
 
 Cả hai chỉ bind `127.0.0.1`. Mở bằng **localhost**, vì chứng chỉ trên máy review chỉ có SAN `localhost`. Không dùng URL `127.0.0.1` với chứng chỉ đó. Cổng phải khác nhau và còn trống; Vite không tự nhảy cổng. API cần PostgreSQL/schema theo [runbook](RUNBOOK.md); không tự tạo database, migrate hoặc seed tài khoản/tri thức. Frontend có HMR qua `wss`; đổi mã Python thì khởi động lại API.
@@ -43,4 +43,4 @@ Vite proxy `/api` và `/web/api` sang HTTPS API, tin cậy chính chứng chỉ 
 - Bật `VETRA_DEV_BROWSER_TEST=1`, đặt `CHROMIUM_PATH` nếu cần, chạy `python -m pytest backend/tests/test_dev_browser.py -q`. Dùng chứng chỉ sẵn có, hai cổng tạm và schema riêng trong `vetra_test`, kiểm nguồn → quét → riêng tư → duyệt → phát hành → thu hồi → rollback.
 - Với hai dịch vụ review đã chạy: `python -m scripts.review_dev_login --accounts <file-json-tài-khoản-local>`. JSON riêng gồm `accounts` có `role`, `handle`, `password`, `totp_secret`. Chỉ dùng tài khoản thử được cấp. Bí mật truyền qua stdin, không ghi report; kết quả/ảnh ở `artifacts/dev-vite-https/`. Script không sửa nguồn, thẻ hoặc bản phát hành.
 
-Trong `#tri-thuc`, đăng nhập editor để đăng ký/quét/sửa, reviewer để kiểm riêng tư/test/duyệt, publisher để dựng/xác nhận/phát hành/thu hồi/quay lui. Đăng xuất trước khi đổi tài khoản. TOTP đã dùng không dùng lại trong cùng chu kỳ 30 giây. Không có mật khẩu mặc định trong Git. [Bằng chứng bàn giao](../reports/dev-vite-https.md).
+Trong `/staff/#tri-thuc`, đăng nhập editor để đăng ký/quét/sửa, reviewer để kiểm riêng tư/test/duyệt, publisher để dựng/xác nhận/phát hành/thu hồi/quay lui. Đăng xuất trước khi đổi tài khoản. TOTP đã dùng không dùng lại trong cùng chu kỳ 30 giây. Không có mật khẩu mặc định trong Git. [Bằng chứng bàn giao](../reports/dev-vite-https.md).

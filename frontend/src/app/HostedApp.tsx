@@ -1,5 +1,5 @@
-import { useEffect, useState, lazy, Suspense } from 'react'
-import { ArrowRight, AudioLines, Menu, X, UserRound, History } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { ArrowRight, AudioLines, CircleHelp, Menu, X, UserRound, History } from 'lucide-react'
 import { Logo, Wave } from './Art'
 import { FaceIntro, FaceLab } from '../features/evidence/FaceLab'
 import { Preview } from '../features/submission/Preview'
@@ -10,10 +10,8 @@ import { ServiceCase } from '../features/verification/ServiceCase'
 import { Vee } from '../features/verification/Vee'
 import { veeStates } from '../features/verification/veeStates'
 import { Status } from '../shared/Status'
+import { UserHelp, useVeePreferences } from './UserHelp'
 import './hosted.css'
-const Operator = lazy(() => import('../features/admin/Operator'))
-const Reviewer = lazy(() => import('../features/human-review/Reviewer'))
-const KnowledgeDesk = lazy(() => import('../features/admin/KnowledgeDesk'))
 const labels: Record<string, string> = {
   QUEUED: 'Đang chờ',
   RUNNING: 'Đang phân tích',
@@ -23,6 +21,8 @@ const labels: Record<string, string> = {
 }
 const getRoute = () => location.hash.slice(1) || 'kiem-tra'
 export default function HostedApp() {
+  const help = useRef<HTMLDialogElement>(null)
+  const [preferences, setPreferences] = useVeePreferences()
   const [route, setRoute] = useState(getRoute)
   const [menu, setMenu] = useState(false)
   const [tag, setTag] = useState('Tất cả')
@@ -53,6 +53,7 @@ export default function HostedApp() {
   useEffect(() => {
     const target = document.querySelector('main')
     if (target) {
+      target.id = 'user-content'
       target.tabIndex = -1
       target.focus({ preventScroll: true })
     }
@@ -60,26 +61,20 @@ export default function HostedApp() {
   function open(s: Scenario) {
     void workspace.openSample(s.id)
   }
-  if (route === 'tri-thuc')
-    return (
-      <Suspense fallback={<Status message="Đang kết nối…" />}>
-        <KnowledgeDesk />
-      </Suspense>
-    )
-  if (route === 'chuyen-vien')
-    return (
-      <Suspense fallback={<Status message="Đang kết nối…" />}>
-        <Reviewer />
-      </Suspense>
-    )
-  if (route === 'van-hanh' || route === 'admin')
-    return (
-      <Suspense fallback={<Status message="Đang kết nối…" />}>
-        <Operator />
-      </Suspense>
-    )
   return (
-    <>
+    <div className="hosted-user" data-vee-motion={preferences.motion}>
+      <a
+        className="skip-to-content"
+        href="#user-content"
+        onClick={(event) => {
+          event.preventDefault()
+          const main = document.getElementById('user-content')
+          main?.focus()
+          main?.scrollIntoView({ block: 'start' })
+        }}
+      >
+        Đến nội dung chính
+      </a>
       <header>
         <div className="wrap bar">
           <a className="brand" href="#kiem-tra" aria-label="Vệt · Trang chủ">
@@ -99,15 +94,15 @@ export default function HostedApp() {
             ))}
           </nav>
           <div className="tools">
-            <a className="link hosted-operator" href="#van-hanh">
-              Khu vực vận hành
-            </a>
-            <a className="link hosted-operator" href="#chuyen-vien">
-              Chuyên viên
-            </a>
-            <a className="link hosted-operator" href="#tri-thuc">
-              Quản trị tri thức
-            </a>
+            <button
+              className="link user-help"
+              type="button"
+              aria-label="Trợ giúp"
+              onClick={() => help.current?.showModal()}
+              aria-haspopup="dialog"
+            >
+              <CircleHelp aria-hidden="true" /> <span>Trợ giúp</span>
+            </button>
             <a
               className="account-login"
               href={user ? '#tai-khoan' : '#dang-nhap'}
@@ -146,7 +141,12 @@ export default function HostedApp() {
         (!user && (!!rid || ['lich-su', 'may-chu', 'tai-khoan'].includes(route))) ? (
         <HostedAccount key={route} register={route === 'dang-ky'} workspace={workspace} />
       ) : rid ? (
-        <ServiceCase key={user!.id + rid} workspace={workspace} rid={rid} />
+        <ServiceCase
+          key={user!.id + rid}
+          workspace={workspace}
+          rid={rid}
+          askByDefault={preferences.questions}
+        />
       ) : route === 'mau' ? (
         <main>
           <div className="wrap inner hosted-intro">
@@ -278,7 +278,8 @@ export default function HostedApp() {
                 </h1>
                 <p>
                   Cùng Vee xem lại lời nhắn, bổ sung ngữ cảnh và tìm hành động phù hợp. Bắt đầu với
-                  sáu tình huống mẫu.
+                  sáu tình huống mẫu. Kết quả giúp bạn chọn bước xác minh tiếp theo. Danh tính người
+                  gửi cần được xác minh riêng.
                 </p>
                 <a href="#mau" className="primary">
                   Cùng Vee kiểm chứng
@@ -305,6 +306,7 @@ export default function HostedApp() {
           <small>Kiểm chứng trước khi tin · Video mẫu dùng để thử quy trình.</small>
         </div>
       </footer>
-    </>
+      <UserHelp dialog={help} preferences={preferences} onChange={setPreferences} />
+    </div>
   )
 }

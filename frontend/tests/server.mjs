@@ -60,7 +60,26 @@ try {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
   await page.goto(origin)
   await page.getByRole('heading', { name: 'Kiểm chứng trước khi tin.' }).waitFor()
+  const staffLinks =
+    'a[href*="van-hanh"], a[href*="chuyen-vien"], a[href*="tri-thuc"], a[href^="/staff"]'
+  for (const width of [360, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 })
+    assert.equal(await page.locator(staffLinks).count(), 0)
+    await button('Trợ giúp')
+    const help = page.getByRole('dialog', { name: 'Trợ giúp và tùy chọn' })
+    await help.waitFor()
+    await page.keyboard.press('Escape')
+    await help.waitFor({ state: 'hidden' })
+    assert.equal(
+      await page
+        .getByRole('button', { name: 'Trợ giúp', exact: true })
+        .evaluate((el) => el === document.activeElement),
+      true,
+    )
+    await fits()
+  }
   await create('alice')
+  assert.equal(await page.locator(staffLinks).count(), 0)
   const rid = await open('01')
   await page.getByRole('heading', { name: 'Người gửi có thúc giục bạn làm ngay không?' }).waitFor()
   await page.locator('video:not([hidden])').waitFor()
@@ -231,6 +250,22 @@ try {
   await page.getByRole('heading', { name: 'Xác minh thêm', exact: true }).waitFor()
   await page.reload()
   await page.getByRole('heading', { name: 'Xác minh thêm', exact: true }).waitFor()
+  await button('Trợ giúp')
+  await page.getByLabel('Vee hỏi thêm trong hồ sơ mới').uncheck()
+  await page.getByLabel('Hiện hoạt họa Vee').uncheck()
+  await page.getByLabel('Ghi nhớ tùy chọn trên trình duyệt này').check()
+  await button('Đóng')
+  await open('01')
+  assert.equal(
+    writes.findLast((req) => req.url().endsWith('/verify/start')).headers()['verification-mode'],
+    'MANUAL_ONLY',
+  )
+  await page.getByRole('heading', { name: 'Kiểm tra lại ngữ cảnh' }).waitFor()
+  assert.equal(await page.locator('.current-question').count(), 0)
+  assert.equal(await page.locator('.vee-toggle').first().isVisible(), false)
+  await page.goto(origin + '/staff/#van-hanh')
+  await page.getByText('Đăng nhập vận hành', { exact: true }).waitFor()
+  assert.equal(await page.locator('.hosted-user').count(), 0)
   assert.deepEqual(errors, [])
   console.log(
     'Vee HTTPS · shared auth, DB history, server question IDs, proposals, finalize, reopen, consent, feedback, all six samples OK',

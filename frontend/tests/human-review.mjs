@@ -65,7 +65,7 @@ try {
   await click(owner, 'Đăng nhập')
   await click(owner, 'Tùy chọn hồ sơ')
   const first = await create()
-  await staff.goto(origin + '/#chuyen-vien')
+  await staff.goto(origin + '/staff/#chuyen-vien')
   await staff.getByLabel('Tên đăng nhập', { exact: true }).fill(login.handle)
   await staff.getByLabel('Mật khẩu', { exact: true }).fill(login.password)
   await staff.getByLabel('Mã xác thực', { exact: true }).fill(codes[Math.floor(Date.now() / 30000)])

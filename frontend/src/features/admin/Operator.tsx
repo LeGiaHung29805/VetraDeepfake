@@ -293,11 +293,11 @@ export default function Operator() {
   return (
     <main className="desk operator">
       <header className="op-bar">
-        <a className="console-logo" href="#may-chu">
+        <a className="console-logo" href="/#lich-su">
           <ShieldCheck />
           Vệt <small>Vận hành</small>
         </a>
-        <a className="link" href="#may-chu">
+        <a className="link" href="/#lich-su">
           Về trang kiểm tra
         </a>
         <a href="#tri-thuc">Quản trị tri thức</a>

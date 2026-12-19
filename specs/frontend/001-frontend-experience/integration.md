@@ -4,7 +4,7 @@
 
 ## Luồng đang chạy
 
-Mở HTTPS cùng nguồn tại https://127.0.0.1:8443/. App chọn HostedApp khi máy chủ gắn meta vetra-web. Tài khoản, lịch sử và hồ sơ dùng một workspace. Đường dang-nhap, dang-ky, tai-khoan, mau, lich-su và ho-so/{request_id} đều dùng cùng phiên cookie của 004. Bookmark may-chu mở lịch sử. Khu vực vận hành vẫn dùng phiên STAFF và TOTP.
+Mở HTTPS cùng nguồn tại https://127.0.0.1:8443/. App chọn HostedApp khi máy chủ gắn meta vetra-web. Tài khoản, lịch sử và hồ sơ dùng một workspace. Đường dang-nhap, dang-ky, tai-khoan, mau, lich-su và ho-so/{request_id} đều dùng cùng phiên cookie của 004. Bookmark may-chu mở lịch sử. Các lối vào vận hành, chuyên viên và quản trị tri thức nằm ở `/staff/`. Backend yêu cầu phiên STAFF, TOTP và vai trò phù hợp. User có trợ giúp, tùy chọn câu hỏi cho hồ sơ mới và tùy chọn hoạt họa.
 
 Bản Vite cục bộ giữ DemoApp phục vụ thử ngoại tuyến. Trên HTTPS không khởi tạo kho tài khoản hoặc hồ sơ của DemoApp. Video riêng ở mục xem trên máy vẫn chỉ phát cục bộ theo phạm vi đã duyệt.
 

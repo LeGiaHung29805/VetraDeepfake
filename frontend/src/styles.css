@@ -986,3 +986,9 @@ dialog h2 {
     min-width: 44px;
   }
 }
+
+.staff-entry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}

@@ -283,7 +283,7 @@ export default function KnowledgeDesk() {
   return (
     <main className="wrap knowledge-desk">
       <header className="op-header">
-        <a className="brand" href="#kiem-tra">
+        <a className="brand" href="/#kiem-tra">
           Vệt
         </a>
         <span>Quản trị tri thức</span>

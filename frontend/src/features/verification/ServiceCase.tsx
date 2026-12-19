@@ -44,7 +44,15 @@ const reasons: Record<string, string> = {
   DISCLOSE: 'Thông báo về nguồn và lồng tiếng giúp người xem hiểu giới hạn của đoạn clip.',
   UNVERIFIED_ORIGIN: 'Xác minh nguồn qua kênh chính thức giúp bạn đánh giá ngữ cảnh của video.',
 }
-export function ServiceCase({ workspace, rid }: { workspace: Workspace; rid: string }) {
+export function ServiceCase({
+  workspace,
+  rid,
+  askByDefault,
+}: {
+  workspace: Workspace
+  rid: string
+  askByDefault: boolean
+}) {
   const { item, user } = workspace
   const [paused, pause] = useState(false)
   const [remove, setRemove] = useState(false)
@@ -121,7 +129,9 @@ export function ServiceCase({ workspace, rid }: { workspace: Workspace; rid: str
       segment={item.manifest?.evidence[0]}
       refresh={workspace.refresh}
     >
-      {(view) => <ServiceReview workspace={workspace} item={item} view={view} />}
+      {(view) => (
+        <ServiceReview workspace={workspace} item={item} view={view} askByDefault={askByDefault} />
+      )}
     </Verification>
   )
 }
@@ -129,10 +139,12 @@ function ServiceReview({
   workspace,
   item,
   view,
+  askByDefault,
 }: {
   workspace: Workspace
   item: WorkspaceCase
   view: VerificationView
+  askByDefault: boolean
 }) {
   const { data, sid, disabled, busy, error, expired, send, skipQuestions } = view
   const ctx = data?.c
@@ -190,10 +202,12 @@ function ServiceReview({
   const eligible = ctx?.facts.some(
     (f) => f.value === 'YES' && ['AUTH', 'PAY', 'APP', 'RECOVER', 'DUBBED'].includes(f.code),
   )
+  const startSession = () =>
+    send('start', {}, askByDefault ? {} : { 'Verification-Mode': 'MANUAL_ONLY' })
   useEffect(() => {
     if (!sid && !initial.current) {
       initial.current = true
-      send('start')
+      startSession()
     }
   }, [sid])
   useEffect(() => {
@@ -332,7 +346,7 @@ function ServiceReview({
                     : 'Cùng xem lại video và bổ sung những điều bạn biết.'}
               </p>
               {!busy && (
-                <button className="primary" disabled={disabled} onClick={() => send('start')}>
+                <button className="primary" disabled={disabled} onClick={startSession}>
                   Bắt đầu xác minh
                 </button>
               )}

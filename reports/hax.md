@@ -1,5 +1,33 @@
 # Vệt · 18 tình huống HAX · 17/12/2026
 
+## Rà soát giao diện User trên HTTPS
+
+Đối chiếu [Microsoft HAX Design Library](https://www.microsoft.com/en-us/haxtoolkit/library/). Các màn hình nhân sự nằm ở `/staff/`. Giao diện User chỉ có lối vào kiểm chứng, lịch sử, tài khoản và trợ giúp. Quyền truy cập hồ sơ và thao tác nhân sự do backend kiểm tra.
+
+| HAX | Hành vi trên giao diện User | Bằng chứng hoặc giới hạn |
+|---|---|---|
+| G1 · Năng lực | Trang chủ ghi phạm vi sáu tình huống mẫu. Hộp trợ giúp giải thích video riêng chỉ xem trước. | Trang chủ, trợ giúp, luồng mở hồ sơ. |
+| G2 · Mức tin cậy | Hiện giới hạn xác minh danh tính và tín hiệu thiếu. Chỉ mở dữ liệu kỹ thuật chi tiết trong tùy chọn hồ sơ. | Ca thiếu âm thanh, hồ sơ mẫu. Chưa đo độ tin cậy trên video thật. |
+| G3 · Đúng lúc | Vee hỏi sau khi mở hồ sơ. Cảnh báo OTP có căn cứ có thể xuất hiện trước, còn khuyến cáo công bố ở bước chốt. | Ca OTP và ca chuyển tiền. |
+| G4 · Đúng ngữ cảnh | Bỏ điều hướng STAFF khỏi User. Nút mốc thời gian đặt cạnh video và hội thoại. | Kiểm tra guest/User, video và đoạn trích. |
+| G5 · Giao tiếp phù hợp | Câu hỏi ngắn, có “Chưa rõ” và tránh quy kết người nói từ hình ảnh hay giọng. | Đối chiếu câu hỏi và khuyến cáo tiếng Việt. Chưa khảo sát mức hiểu. |
+| G6 · Thiên kiến | Dựa vào hành vi và nguồn được ghi nhận. Tách nhận diện danh tính khỏi khuyến cáo. | Kiểm nội dung và nguồn. Chưa đo công bằng trên nhóm người. |
+| G7 · Gọi nhanh | Link tới tình huống mẫu, nút xem đoạn và Trợ giúp ở thanh điều hướng. Có lối tắt bàn phím tới nội dung chính. | Kiểm tra Chromium theo chiều rộng. |
+| G8 · Bỏ qua | Bỏ qua câu, dừng hỏi, đóng hộp trợ giúp bằng Escape. | Kiểm hội thoại và trả focus về nút Trợ giúp. |
+| G9 · Sửa sai | Đề xuất từ câu gõ cần xác nhận. Có thể rút dữ kiện và mở lại ngữ cảnh. | Kiểm đề xuất, rút, chốt lại. |
+| G10 · Khi không chắc | Chọn “Chưa rõ” hoặc tiếp tục với bằng chứng đang có. Gợi ý xin bản rõ hơn hoặc xác minh độc lập. | Ca thiếu tín hiệu và tình huống mơ hồ. |
+| G11 · Giải thích | Có lý do Vee hỏi, khuyến cáo, bằng chứng và thông tin nguồn phù hợp với hồ sơ. | Kiểm câu hỏi, lý do kết quả và ghim phiên bản. |
+| G12 · Nhớ tương tác gần | Tải lại hồ sơ giữ dữ kiện và quyết định của đúng chủ sở hữu. | Kiểm tải lại, lịch sử và đổi tài khoản. |
+| G13 · Tùy biến có kiểm soát | Người dùng chọn ghi nhớ cài đặt trình duyệt. Lựa chọn không dùng làm tín hiệu rủi ro. | Kiểm ghi nhớ, tắt hỏi và hoạt họa. Chưa có cá nhân hóa tự học. |
+| G14 · Cập nhật thận trọng | Hồ sơ giữ phiên bản tri thức đã ghim. Thu hồi nguồn loại hướng dẫn không còn hợp lệ. | Kiểm phát hành, quay lui và thu hồi R1/R2. |
+| G15 · Phản hồi chi tiết | Góp ý theo đoạn, câu hỏi hoặc lời khuyên. | Kiểm payload phản hồi theo đoạn. |
+| G16 · Hệ quả thao tác | Nêu phạm vi xóa, thu hồi quyền và lý do cần chốt lại sau khi sửa. | Kiểm xóa, rút quyền và sửa ngữ cảnh. |
+| G17 · Điều khiển chung | Tắt hỏi trong hồ sơ mới, tắt hoạt họa. Quyền xem video và hội thoại nằm trong từng hồ sơ. | Kiểm header MANUAL_ONLY, hoạt họa và quyền theo hồ sơ. |
+| G18 · Báo thay đổi | Báo khi tri thức có bản khác và hiển thị tiến độ biên nhận xóa. | Kiểm phiên bản ghim và trạng thái xóa. |
+
+Chạy lại bằng `npm test` và bộ Chromium HTTPS trong `backend/tests/test_browser.py`. Các kiểm tra giao diện dùng dữ liệu mẫu. Đánh giá với người dùng thật, trình đọc màn hình và công bằng thống kê vẫn mở.
+
+
 **Frontend 002–006 · Bản mẫu** · G1–G2 ghi rõ giọng tổng hợp, ca thiếu tiếng và giới hạn đo. G4/G11 ghép đoạn với lời thoại. G8–G9 hỗ trợ hủy và mở lại. G15 thêm báo lỗi theo kênh và thời điểm. G16–G18 tách quyền, ghi thay đổi và phản hồi theo revision. axe-core trên Chromium 1440 px giảm chuyển động không báo vi phạm tự động tại màn hình nghe lại và màn chuyên viên đã nhận ca. Chưa đánh giá với người dùng thật.
 
 **17/12/2026 · Tài khoản và giám sát** · [Tài khoản và giám sát](../specs/frontend/001-frontend-experience/accounts-monitoring.md). G1–G2 phân biệt tệp riêng và số liệu mô phỏng. G3–G11 giữ hồi quy trợ lý, giới hạn và sửa thông tin. G12–G13 tách hồ sơ và tùy chọn theo người xem. G14–G18 kiểm quyền góp mã mặc định tắt, phản hồi, xóa theo chủ, thay đổi và thu hồi. Kiểm lại 18 tình huống tự động trên 3 chiều rộng. axe-core 1440 px giảm chuyển động không báo vi phạm tự động trên cổng Admin, giám sát, chi tiết, sức khỏe, người dùng và đăng ký. Chưa xác nhận độ công bằng, mức hiểu hoặc trình đọc màn hình thực.

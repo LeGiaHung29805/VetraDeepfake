@@ -59,13 +59,7 @@
   pointer-events: none;
   opacity: 0.65;
 }
-.tools .hosted-operator {
-  font-size: 13px;
-}
 @media (max-width: 760px) {
-  .tools .hosted-operator {
-    display: none;
-  }
   .hosted-history h1 {
     font-size: 25px;
   }
@@ -88,4 +82,67 @@ main[tabindex='-1']:focus {
 .vee-service-status .vee,
 .service-error .vee {
   width: 56px;
+}
+
+.user-help {
+  min-height: 44px;
+  gap: 6px;
+}
+.user-help svg {
+  width: 18px;
+  height: 18px;
+}
+.skip-to-content {
+  position: fixed;
+  z-index: 10;
+  inset: 8px auto auto 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: white;
+  background: var(--green);
+  transform: translateY(calc(-100% - 16px));
+}
+.skip-to-content:focus {
+  transform: none;
+}
+.user-help-dialog {
+  margin: auto;
+  max-height: 90dvh;
+  overflow: auto;
+}
+.user-help-dialog fieldset {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.user-help-dialog label {
+  display: flex;
+  gap: 10px;
+  padding-block: 8px;
+  font-size: 15px;
+}
+.user-help-dialog input {
+  flex: none;
+  accent-color: var(--green);
+}
+[data-vee-motion='false'] .vee * {
+  animation: none !important;
+}
+[data-vee-motion='false'] .vee-toggle {
+  display: none;
+}
+
+.hosted-user {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+@media (max-width: 480px) {
+  .user-help span {
+    display: none;
+  }
+  .user-help {
+    min-width: 44px;
+    justify-content: center;
+  }
 }

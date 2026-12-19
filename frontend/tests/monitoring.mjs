@@ -20,7 +20,7 @@ try {
   })
   const button = (name) => page.getByRole('button', { name, exact: true }).click()
   const metric = (key) => page.locator('[data-metric="' + key + '"]')
-  await page.goto(origin + '/#van-hanh')
+  await page.goto(origin + '/staff/#van-hanh')
   await page.getByLabel('Tên đăng nhập', { exact: true }).fill(login.handle)
   await page.getByLabel('Mật khẩu', { exact: true }).fill(login.password)
   await page.getByLabel('Mã xác thực', { exact: true }).fill(codes[Math.floor(Date.now() / 30000)])
