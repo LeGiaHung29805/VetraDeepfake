@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mẫu tiếng Việt biên soạn",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "kind",
+    "scope",
+    "locale",
+    "items"
+  ],
+  "properties": {
+    "format": {
+      "const": "vee-review/0.1"
+    },
+    "kind": {
+      "const": "templates"
+    },
+    "scope": {
+      "const": "DRAFT_ONLY"
+    },
+    "locale": {
+      "const": "vi"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "action",
+          "text",
+          "requires",
+          "slots",
+          "fallback",
+          "sources"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+          },
+          "action": {
+            "enum": [
+              "PAUSE",
+              "VERIFY",
+              "INSUFFICIENT",
+              "NO_MATCH",
+              "*"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 280,
+            "pattern": "\\S"
+          },
+          "requires": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "AUTH",
+                "PAY",
+                "PRESS",
+                "CONFLICT",
+                "SYNC",
+                "DUBBED",
+                "MISSING_CHANNEL",
+                "PENDING",
+                "CONFIRMED",
+                "REJECTED",
+                "RETRACTED",
+                "PARSE_FAILED",
+                "SENSITIVE",
+                "STOPPED",
+                "CHANGED",
+                "REVOKED",
+                "TIMEOUT",
+                "STALE",
+                "FINALIZED"
+              ]
+            },
+            "minItems": 0,
+            "maxItems": 500,
+            "uniqueItems": true
+          },
+          "slots": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "fact",
+                "channel",
+                "before",
+                "after"
+              ]
+            },
+            "minItems": 0,
+            "maxItems": 500,
+            "uniqueItems": true
+          },
+          "fallback": {
+            "enum": [
+              null,
+              "OMIT",
+              "BASE_PAUSE",
+              "BASE_VERIFY",
+              "BASE_INSUFFICIENT",
+              "BASE_NO_MATCH"
+            ]
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9]*[0-9]{2}$"
+            },
+            "minItems": 1,
+            "maxItems": 8,
+            "uniqueItems": true
+          }
+        }
+      },
+      "minItems": 1,
+      "maxItems": 500,
+      "uniqueItems": true
+    }
+  }
+}

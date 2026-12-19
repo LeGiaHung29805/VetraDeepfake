@@ -1,0 +1,193 @@
+{
+  "format": "vee-review/0.1",
+  "kind": "cards",
+  "scope": "DRAFT_ONLY",
+  "locale": "vi",
+  "items": [
+    {
+      "id": "K01",
+      "version": 1,
+      "title": "Công bố dùng AI",
+      "requires": [
+        "DISCLOSE"
+      ],
+      "blocks": [
+        "CONFLICT"
+      ],
+      "question": null,
+      "sources": [
+        "PROV01"
+      ],
+      "guidance": "Đọc công bố của người đăng và đối chiếu bản gốc. Nhãn chỉ cho biết điều được công bố.",
+      "positive": "Có công bố AI",
+      "negative": "Chỉ có điểm hình cao",
+      "aliases": [],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "NO_MATCH"
+      ]
+    },
+    {
+      "id": "K02",
+      "version": 1,
+      "title": "Đối chiếu bản dịch",
+      "requires": [
+        "SYNC",
+        "DUBBED"
+      ],
+      "blocks": [
+        "CONFLICT",
+        "CHANNEL_MISSING"
+      ],
+      "question": "Q06",
+      "sources": [
+        "AV01",
+        "PROV01"
+      ],
+      "guidance": "Đối chiếu cùng đoạn ở bản ngôn ngữ gốc. Lồng tiếng có thể ảnh hưởng độ khớp, chưa xác định nguyên nhân.",
+      "positive": "Đo được lệch và đã xác nhận bản lồng tiếng",
+      "negative": "Mất tiếng hoặc người xem phủ nhận lồng tiếng",
+      "aliases": [],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "NO_MATCH",
+        "VERIFY",
+        "INSUFFICIENT"
+      ]
+    },
+    {
+      "id": "K03",
+      "version": 1,
+      "title": "Nhờ chuyển tiền gấp",
+      "requires": [
+        "PAY",
+        "PRESS"
+      ],
+      "blocks": [
+        "CONFLICT"
+      ],
+      "question": "Q03",
+      "sources": [
+        "US01",
+        "VN01"
+      ],
+      "guidance": "Tạm dừng. Gọi lại qua số bạn đã lưu để đối chiếu yêu cầu.",
+      "positive": "Đề nghị chuyển tiền và có thúc ép",
+      "negative": "Chỉ thông báo đã chuyển xong",
+      "aliases": [],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "PAUSE"
+      ]
+    },
+    {
+      "id": "K04",
+      "version": 1,
+      "title": "Truy nguồn bản đăng lại",
+      "requires": [
+        "REPOST"
+      ],
+      "blocks": [
+        "CONFLICT"
+      ],
+      "question": "Q07",
+      "sources": [
+        "PROV01"
+      ],
+      "guidance": "Tìm bản đăng ban đầu để đối chiếu phần đã thay đổi.",
+      "positive": "Có bản đăng lại",
+      "negative": "Nguồn bị rút hoặc chỉ đổi định dạng",
+      "aliases": [],
+      "state": "DRAFT",
+      "fixture_role": "WITHDRAWN_CONTROL",
+      "actions": [
+        "NO_MATCH"
+      ]
+    },
+    {
+      "id": "K05",
+      "version": 1,
+      "title": "Phí khôi phục tài khoản",
+      "requires": [
+        "RECOVER",
+        "FIRST"
+      ],
+      "blocks": [
+        "CONFLICT"
+      ],
+      "question": "Q02",
+      "sources": [
+        "VN01",
+        "HELP01"
+      ],
+      "guidance": "Tự mở kênh hỗ trợ chính thức của dịch vụ để kiểm tra điều kiện khôi phục.",
+      "positive": "Đã xác nhận phí phải nộp trước để lấy lại tài khoản",
+      "negative": "Chỉ có quảng cáo hỗ trợ hoặc lời cảnh báo đừng đặt cọc",
+      "aliases": [
+        "đặt phí giữ lượt",
+        "đóng khoản bảo chứng"
+      ],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "VERIFY",
+        "PAUSE"
+      ]
+    },
+    {
+      "id": "K06",
+      "version": 1,
+      "title": "Gửi bí mật xác thực",
+      "requires": [
+        "AUTH"
+      ],
+      "blocks": [
+        "CONFLICT"
+      ],
+      "question": null,
+      "sources": [
+        "AU01",
+        "HELP01",
+        "VN01"
+      ],
+      "guidance": "Không gửi mã hay mật khẩu cho người liên hệ. Kiểm tra bằng kênh quen thuộc.",
+      "positive": "Lời yêu cầu OTP trực tiếp",
+      "negative": "Câu cảnh báo hoặc mã ưu đãi",
+      "aliases": [],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "PAUSE"
+      ]
+    },
+    {
+      "id": "K07",
+      "version": 1,
+      "title": "Cài ứng dụng theo yêu cầu",
+      "requires": [
+        "APP"
+      ],
+      "blocks": [
+        "CONFLICT"
+      ],
+      "question": "Q03",
+      "sources": [
+        "VN02",
+        "AU01"
+      ],
+      "guidance": "Kiểm tra nguồn ứng dụng qua kênh chính thức trước khi thao tác.",
+      "positive": "Yêu cầu cài ứng dụng qua liên kết",
+      "negative": "Kể chuyện đã cập nhật ứng dụng",
+      "aliases": [],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "VERIFY",
+        "PAUSE"
+      ]
+    }
+  ]
+}

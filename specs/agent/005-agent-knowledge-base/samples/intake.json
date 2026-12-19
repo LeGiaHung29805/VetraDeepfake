@@ -1,0 +1,83 @@
+{
+  "format": "vee-review/0.1",
+  "kind": "intake",
+  "scope": "DRAFT_ONLY",
+  "locale": "vi",
+  "items": [
+    {
+      "id": "IN_01",
+      "stream": "DOCUMENT",
+      "consent": "NA",
+      "topic": "RECOVER",
+      "sources": [
+        "VN01",
+        "HELP01"
+      ],
+      "expected": "REFERENCE_ONLY",
+      "can_publish": false
+    },
+    {
+      "id": "IN_02",
+      "stream": "DOCUMENT",
+      "consent": "NA",
+      "topic": "APP",
+      "sources": [
+        "VN02",
+        "AU01"
+      ],
+      "expected": "REFERENCE_ONLY",
+      "can_publish": false
+    },
+    {
+      "id": "IN_03",
+      "stream": "DOCUMENT",
+      "consent": "NA",
+      "topic": "DUBBED",
+      "sources": [
+        "AV01",
+        "PROV01"
+      ],
+      "expected": "REFERENCE_ONLY",
+      "can_publish": false
+    },
+    {
+      "id": "IN_04",
+      "stream": "FEEDBACK",
+      "consent": "GRANTED",
+      "topic": "FIRST",
+      "sources": [],
+      "expected": "NEEDS_SOURCE",
+      "can_publish": false
+    },
+    {
+      "id": "IN_05",
+      "stream": "FEEDBACK",
+      "consent": "GRANTED",
+      "topic": "PRESS",
+      "sources": [
+        "US01",
+        "VN01"
+      ],
+      "expected": "REVIEW_TOPIC",
+      "can_publish": false
+    },
+    {
+      "id": "IN_06",
+      "stream": "FEEDBACK",
+      "consent": "DENIED",
+      "topic": null,
+      "sources": [],
+      "expected": "DROP",
+      "can_publish": false
+    },
+    {
+      "id": "IN_07",
+      "stream": "FEEDBACK",
+      "consent": "WITHDRAWN",
+      "topic": null,
+      "sources": [],
+      "expected": "ERASE",
+      "can_publish": false
+    }
+  ]
+}

@@ -9,6 +9,14 @@ Sau workspace/001 có thể làm song song frontend/001 bằng mẫu và trainin
 | Mốc | Đặc tả | Kế hoạch | Công việc | Đầu ra |
 |---|---|---|---|---|
 | 001 | [Vee hỗ trợ xác minh video](agent/001-agent-orchestration/spec.md) | [Plan](agent/001-agent-orchestration/plan.md) | [Tasks](agent/001-agent-orchestration/tasks.md) | Bản chờ duyệt, [16 ca nghiệm thu dự kiến](agent/001-agent-orchestration/quickstart.md) |
+| 002 | [Từ điển sự kiện và tiếng Việt](agent/002-agent-data-foundation/spec.md) | [Plan](agent/002-agent-data-foundation/plan.md) | [Tasks](agent/002-agent-data-foundation/tasks.md) | Chờ duyệt · [Bộ định nghĩa và ví dụ có phiên bản](agent/002-agent-data-foundation/data-model.md) |
+| 003 | [Luật khuyến nghị và điều kiện dừng](agent/003-agent-rule-base/spec.md) | [Plan](agent/003-agent-rule-base/plan.md) | [Tasks](agent/003-agent-rule-base/tasks.md) | Chờ duyệt · [Bảng luật và ca đối chiếu](agent/003-agent-rule-base/data-model.md) |
+| 004 | [Ngân hàng câu hỏi xác minh](agent/004-agent-question-bank/spec.md) | [Plan](agent/004-agent-question-bank/plan.md) | [Tasks](agent/004-agent-question-bank/tasks.md) | Chờ duyệt · [Ý định, biến thể và ràng buộc câu](agent/004-agent-question-bank/data-model.md) |
+| 005 | [Nguồn và thẻ tri thức](agent/005-agent-knowledge-base/spec.md) | [Plan](agent/005-agent-knowledge-base/plan.md) | [Tasks](agent/005-agent-knowledge-base/tasks.md) | Chờ duyệt · [Danh mục nguồn và thẻ dự thảo](agent/005-agent-knowledge-base/data-model.md) |
+| 006 | [Mẫu hội thoại và giải thích](agent/006-agent-response-templates/spec.md) | [Plan](agent/006-agent-response-templates/plan.md) | [Tasks](agent/006-agent-response-templates/tasks.md) | Chờ duyệt · [Mẫu tiếng Việt và danh mục biến](agent/006-agent-response-templates/data-model.md) |
+| 007 | [Đánh giá độc lập và cải tiến](agent/007-agent-evaluation/spec.md) | [Plan](agent/007-agent-evaluation/plan.md) | [Tasks](agent/007-agent-evaluation/tasks.md) | Chờ duyệt · [Kịch bản phát triển và mẫu báo cáo](agent/007-agent-evaluation/data-model.md) |
+
+[Bảng chỉ số Agent](agent/metrics.md) · [Nguồn tham khảo](agent/sources.md)
 
 ## [Frontend](frontend/README.md)
 

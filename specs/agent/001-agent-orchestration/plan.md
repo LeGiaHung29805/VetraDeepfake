@@ -1,6 +1,6 @@
 # Kế hoạch Agent 001 · Điều phối Vee
 
-Nhánh `001-agent-orchestration` · 18/12/2026 · [Đặc tả](spec.md) · [Công việc](tasks.md)
+Nhánh `feature/002-agent-specs` · 19/12/2026 · [Đặc tả](spec.md) · [Công việc](tasks.md)
 
 ## Summary
 
@@ -40,11 +40,17 @@ Tích hợp một bộ chọn câu theo luật vào phiên xác minh hiện có.
 
 ## Trình tự và điều kiện chuyển bước
 
-1. **Đối chiếu nền**. Xác nhận [002 T007](../../backend/002-verification-policy/tasks.md) trước nghiệm thu US1. Bộ thử riêng khóa nghĩa FIRST và nguồn SYNC. Không sửa bộ cũ tại chỗ.
+1. **Đối chiếu nền**. Kiểm lại bằng chứng dựng của [backend/002 T007](../../backend/002-verification-policy/tasks.md) trước nghiệm thu US1. Bộ thử riêng khóa nghĩa FIRST và nguồn SYNC. Không sửa bộ cũ tại chỗ.
 2. **US1 rồi US2**. Thử chọn câu độc lập trước, sau đó nối giao dịch, Vee, khôi phục và xóa. Bản tối thiểu dừng tại đây sau hồi quy. Mọi lượt sinh bằng 0.
 3. **US3**. Thử bộ dựng trước. Tích hợp nguồn phát hành sau [003 T007–T008](../../backend/003-knowledge-release/tasks.md). Nguồn media thật cần [005 T004](../../backend/005-media-evidence/tasks.md), [010 T009](../../backend/010-inference-integration/tasks.md), 002 T008 và bộ trích đã duyệt. Tách điều kiện nguồn tri thức và nguồn media.
 4. **US4 tùy chọn**. Chỉ mô phỏng sau khi kiểm được MISS thật sự của bộ thử. Đóng kết nối ngoài. Bật thử nghiệm trong bộ kiểm riêng, kiểm xung đột, mất quyền và khôi phục. Không mở dịch vụ thật bằng cấu hình này.
 5. **Bàn giao**. So V0–V3 theo phần đã có, báo phần thiếu cho [operations/001](../../operations/001-operations-acceptance/spec.md). Nếu vi phạm bất biến, dừng phiên bản mới, tắt khả năng liên quan, giữ mẫu hợp lệ và bộ đọc bản cũ. Không đặt lại ngân sách, phát lại nội dung đã thu hồi hay đổi ghim để khắc phục.
+
+## Hợp đồng giữa các mốc
+
+- Khóa nghĩa và tập thử với Agent 002 và 007 trước. Dùng bảng 003 đối chiếu policy của backend/002. Nối 004 và 006 trên hồ sơ dựng, sau đó mới kiểm thêm 005. Tên mốc backend và Agent là hai dãy riêng.
+- Bộ ghim ứng viên `vi-2` gồm từ điển, phiên bản trích, policy tương thích, điều kiện dừng, ngân hàng câu, thẻ, chỉ mục, nhãn và mẫu. Không thay thế riêng một thành phần trong phiên đang mở. Khi tắt bộ chọn vẫn giữ hướng dẫn cơ bản và quyền tự sửa.
+- [Bảng M001](../metrics.md#m001) chấm theo toàn chuỗi. [Phiên 7 bước](samples/session.json) đối chiếu với [schema riêng](contracts/session.schema.json). Trong [AG01–AG16](quickstart.md), chỉ ghi nhận ca đã chạy và có bằng chứng khi tích hợp.
 
 ## Complexity Tracking
 

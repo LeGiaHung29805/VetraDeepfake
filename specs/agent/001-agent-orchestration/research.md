@@ -1,6 +1,6 @@
 # Căn cứ và những điểm cần thống nhất
 
-[Đặc tả](spec.md) · [Bản thiết kế ENG03 v4.4](../../../docs/README.md) · Đối chiếu ngày 18/12/2026. Các lựa chọn dưới đây là đề xuất để duyệt.
+[Đặc tả](spec.md) · [Bản thiết kế ENG03 v4.4](../../../docs/README.md) · Đối chiếu ngày 19/12/2026. Các lựa chọn dưới đây là đề xuất để duyệt.
 
 ## Phạm vi theo tài liệu gốc
 
@@ -13,9 +13,9 @@
 
 ## Chênh lệch giữa bản mẫu và mục tiêu
 
-1. [Luật hiện có](../../../backend/app/decision_policy/rules.py) quyết định hành động. Ở thời điểm đối chiếu, [kịch bản cố định](../../../backend/app/verification/service.py) còn cho hỏi PRESS ở 03. Kiểm kết quả mới nhất của [002 T007](../../backend/002-verification-policy/tasks.md) trước khi tích hợp. Bản Agent kiểm mọi trường hợp PAUSE, kể cả chuyển trạng thái khi còn câu chờ. Kết quả [58 ca trước đây](../../../reports/acceptance.md) chưa chứng minh điều này.
-2. [Bộ nhận dạng](../../../backend/app/content_events/rules.py) và [giao diện](../../../frontend/src/features/verification/Verification.tsx) hiểu FIRST là giao dịch lần đầu. ENG03 `03/12 dùng FIRST cho trả trước. Giữ nhãn cũ với bộ cũ, ghim **đồng bộ** từ điển, câu, nghĩa mã, policy tương thích và cách hiển thị mới. Cấm tự chuyển đổi lịch sử. Bản Agent chỉ chọn câu trả trước trên bộ mới. Câu “người nhận mới” là phản ví dụ bắt buộc.
-3. [Nguồn dựng](../../../backend/app/content_events/fixtures.py) ca 14 đã có “Đặt phí để khôi phục tài khoản”, dễ sinh PAY. Dùng riêng cặp RECOVER và cụm “đặt phí giữ lượt” để kiểm R1/R2. Đo FIRST và nguồn, kể cả khi hành động không đổi. Ca 10 chỉ có “Đoạn phỏng vấn”, cần mẫu SYNC được đánh dấu dựng và đối chứng thiếu phép đo. Mốc 0–1 giây của 002 chưa đủ để nghiệm thu tua đoạn thật theo [005](../../backend/005-media-evidence/plan.md).
+1. [Luật hiện có](../../../backend/app/decision_policy/rules.py) quyết định hành động. [Backend/002 T007](../../backend/002-verification-policy/tasks.md) đã kiểm trên mẫu ở [biên bản 64 ca](../../../reports/acceptance.md). AUTH quan sát trực tiếp ngay đầu có 0 câu. Nếu đến muộn thì giữ số đã phát và đóng câu. Quy tắc mới đề nghị dừng ở mọi PAUSE. [Kiểm thử A07 hiện tại](../../../backend/tests/test_verification_history.py) vẫn kỳ vọng câu thứ hai sau xác nhận PRESS với PAY. Giữ kiểm thử lịch sử theo bộ cũ, thêm ca theo bộ mới dừng tại một câu. Chưa có kết quả chạy mới.
+2. [Bộ nhận dạng](../../../backend/app/content_events/rules.py) và [giao diện](../../../frontend/src/features/verification/Verification.tsx) hiểu FIRST là giao dịch lần đầu. ENG03 phần 03 và 12 dùng FIRST cho trả trước. Giữ nhãn cũ với bộ cũ, ghim **đồng bộ** từ điển, câu, nghĩa mã, policy tương thích và cách hiển thị mới. Cấm tự chuyển đổi lịch sử. Bản Agent chỉ chọn câu trả trước trên bộ mới. Câu “người nhận mới” là phản ví dụ bắt buộc.
+3. [Nguồn dựng](../../../backend/app/content_events/fixtures.py) ca 14 đã có “Đặt phí để khôi phục tài khoản”, dễ sinh PAY. Dùng riêng cặp RECOVER và cụm “đặt phí giữ lượt” để kiểm R1/R2. Biệt danh trong bộ thủ công chỉ tạo HINT khi đủ điều kiện. Đo riêng gợi ý, xác nhận FIRST và MATCH K05, kể cả khi hành động không đổi. Xem [Agent 005](../005-agent-knowledge-base/data-model.md) và [nguồn](../sources.md). Ca 10 chỉ có “Đoạn phỏng vấn”, cần mẫu SYNC được đánh dấu dựng và đối chứng thiếu phép đo. Mốc 0–1 giây của 002 chưa đủ để nghiệm thu tua đoạn thật theo [005](../../backend/005-media-evidence/plan.md).
 4. [Giao diện Vee](../../frontend/001-frontend-experience/context-chat.md) mô tả ba câu mỗi lượt và chốt mới mở kết quả. Áp giới hạn ba câu toàn phiên theo [009](../../backend/009-backend-foundation/contracts/context.md). Cảnh báo PAUSE tách khỏi thao tác mở báo cáo. Theo hợp đồng triển khai, skip bỏ một câu, stop dừng chủ động.
 5. [Frontend](../../../frontend/src/features/verification/Verification.tsx) gửi `include_explanation=true` để lấy mẫu. Giữ nghĩa này. Bản thử V3 dùng cờ cho phép riêng trong bộ thử, không suy quyền từ cờ hiện tại. [Migration m04](../../../backend/migrations/versions/m04_release_review.py) đã có khóa ngân sách. Kiểm quyền ghi, trạng thái và xóa trước khi dùng. Không tạo sổ thứ hai.
 

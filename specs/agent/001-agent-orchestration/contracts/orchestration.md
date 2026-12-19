@@ -15,7 +15,7 @@ Backend 002 áp [policy](../../../../backend/app/decision_policy/rules.py) trư�
 | Không có nội dung dùng được | INSUFFICIENT · Nêu dữ kiện thiếu |
 | Còn lại | NO_MATCH · Chưa thấy dấu hiệu khớp quy tắc, không bảo đảm an toàn |
 
-DUBBED chỉ bổ sung giới hạn. SYNC phải đến từ phép đo có nguồn. Không xác nhận SYNC bằng lời tự khai. FIRST ở bộ mới nghĩa là yêu cầu trả trước theo [quy ước phiên bản](../research.md).
+Áp định nghĩa NO_CONTENT tại [Agent 003](../../003-agent-rule-base/data-model.md). DUBBED chỉ bổ sung giới hạn. SYNC phải đến từ phép đo có nguồn. Không xác nhận SYNC bằng lời tự khai. FIRST ở bộ mới nghĩa là yêu cầu trả trước theo [quy ước phiên bản](../research.md).
 
 ## 2. Gate 2
 
@@ -32,7 +32,7 @@ DUBBED chỉ bổ sung giới hạn. SYNC phải đến từ phép đo có ngu�
 
 Đề xuất chờ tạm ngăn chọn câu mới. Phiên đã chốt chỉ đọc bản chốt. Khi chốt, đóng câu còn mở mà không cấp thêm, giữ dấu SKIP nếu có. Mở sửa không tự phát câu. Không xem việc hết ba câu là người dùng tắt trợ lý.
 
-**Chọn câu**. Lọc theo bản phát hành, quyền, tiếng Việt, thời hạn, thu hồi, điều kiện cha, dữ kiện còn thiếu và ý đã hỏi. Loại ý có quan sát trực tiếp đủ căn cứ hoặc câu trả lời hiệu lực, kể cả UNKNOWN. Thứ tự dưới đây là đề xuất để thử trên bộ dựng. Nếu cùng mức, ưu tiên điều kiện còn thiếu của thẻ liên quan, sau đó thứ tự trong ngân hàng ghim rồi ID. Không chọn theo tên ca, hash hay ngưỡng P1.
+**Chọn câu**. Lọc theo bản phát hành, quyền, tiếng Việt, thời hạn, thu hồi, điều kiện cha, dữ kiện còn thiếu và ý đã hỏi. Loại ý có quan sát trực tiếp đủ căn cứ, phủ định rõ cùng phạm vi hoặc câu trả lời hiệu lực, kể cả UNKNOWN. Thứ tự dưới đây là đề xuất để thử trên bộ dựng. Nếu cùng mức, ưu tiên điều kiện còn thiếu của thẻ liên quan, sau đó thứ tự trong ngân hàng ghim rồi ID. Không chọn theo tên ca, hash hay ngưỡng P1.
 
 | Thứ tự | Khi đủ căn cứ mở câu | Ý cần hỏi và lý do |
 |---|---|---|
@@ -42,6 +42,10 @@ DUBBED chỉ bổ sung giới hạn. SYNC phải đến từ phép đo có ngu�
 | 4 | PAY và có người nhận | MISMATCH · Chỉ hỏi có khác người liên hệ không, không thu tên |
 | 5 | Có nguồn đáng kiểm tra và chưa có kết quả đối chiếu | UNVERIFIED_ORIGIN · Làm rõ tài khoản lạ hoặc mất quyền |
 | 6 | Có SYNC hợp lệ, hoặc điều kiện nguồn của thẻ đã duyệt cho phép hỏi về bản dịch | DUBBED · Làm rõ giới hạn giải thích độ lệch. Chỉ hỏi tiếp về bản đăng lại khi có điều kiện riêng |
+| 7 | SOURCE_CHECK và DUBBED=YES | REPOST · Hỏi về nguồn đăng lại |
+| 8 | SOURCE_CHECK và REPOST=YES | DISCLOSE · Hỏi về công bố đi kèm |
+
+Dùng [Q01–Q08](../../004-agent-question-bank/data-model.md) ở bộ ghim mới. Giữ ánh xạ mã câu trong bộ cũ. Câu hạng 7–8 chỉ có thể xuất hiện trong ba lượt nếu điều kiện tương ứng đã đủ.
 
 Ví dụ ca 01 có PAY, người nhận và chưa có tự khai. Phát PRESS với lý do PAY. Trả lời Có làm policy chuyển PAUSE và đóng mọi câu chờ. Trả lời Chưa rõ giữ VERIFY, chuyển sang MISMATCH nếu còn hợp lệ. Bỏ qua câu không sinh dữ kiện. Không điền đủ ba câu cho đủ số.
 
@@ -55,11 +59,11 @@ Ví dụ ca 01 có PAY, người nhận và chưa có tự khai. Phát PRESS v�
 
 ## 4. Tra cứu và một lượt diễn giải
 
-Chỉ tra bộ KB, câu hỏi và chỉ mục ghim đồng bộ. Kiểm quyền, ngôn ngữ, thời hạn, thu hồi, điều kiện bắt buộc, cực tính và loại trừ trước khi dùng. Kiểm lại lúc chốt, trả kết quả và đọc lịch sử.
+Alias gợi ý thiếu dữ kiện, không cấp YES hoặc DIRECT. Không thêm trường vào Explanation. Chỉ tra bộ KB, câu hỏi và chỉ mục ghim đồng bộ. Kiểm quyền, ngôn ngữ, thời hạn, thu hồi, điều kiện bắt buộc, cực tính và loại trừ trước khi dùng. Kiểm lại lúc chốt, trả kết quả và đọc lịch sử.
 
 | Kết quả | Phản hồi nếu yêu cầu giải thích | Lượt mới |
 |---|---|---|
-| MATCH đủ căn cứ | `provider=kb`, mẫu đã duyệt, card_id và nguồn cho phép | 0 |
+| MATCH đủ căn cứ | `provider=kb`, mẫu đã duyệt và card_id. Đọc nguồn theo [hợp đồng 005](../../005-agent-knowledge-base/data-model.md) khi được hỗ trợ | 0 |
 | HINT thiếu dữ kiện | Mẫu cơ bản, chỉ gợi ý câu hợp lệ trước chốt | 0 |
 | REVOKED hoặc không kiểm được nguồn | Chặn thẻ, alias và dẫn xuất. Trả mẫu độc lập nếu còn quyền. Bỏ hit khi lỗi tra cứu | 0 |
 | MISS sau tra cứu thành công | Mẫu cơ bản, chỉ xét ngoại lệ bên dưới | 0 hoặc 1 |

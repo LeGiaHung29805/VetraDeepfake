@@ -1,0 +1,197 @@
+{
+  "format": "vee-review/0.1",
+  "kind": "questions",
+  "scope": "DRAFT_ONLY",
+  "locale": "vi",
+  "items": [
+    {
+      "id": "Q01",
+      "rank": 1,
+      "intent": "AUTH",
+      "any": [
+        "AUTH_UNCLEAR"
+      ],
+      "all": [],
+      "parent_yes": null,
+      "prompt": "Có ai yêu cầu bạn gửi mã xác thực hoặc mật khẩu không?",
+      "alternate": "Bạn có được yêu cầu tiết lộ mã đăng nhập không?",
+      "reason": "Việc chia sẻ mã có thể làm lộ quyền truy cập. Chỉ chọn Có, Không hoặc Chưa rõ. Đừng nhập mã hay mật khẩu.",
+      "answers": {
+        "YES": "YES",
+        "NO": "NO",
+        "UNKNOWN": "UNKNOWN",
+        "SKIP": null
+      },
+      "sources": [
+        "AU01",
+        "HELP01"
+      ]
+    },
+    {
+      "id": "Q02",
+      "rank": 2,
+      "intent": "FIRST",
+      "any": [
+        "RECOVER"
+      ],
+      "all": [],
+      "parent_yes": null,
+      "prompt": "Họ có yêu cầu trả phí trước khi khôi phục tài khoản không?",
+      "alternate": "Bạn có phải nộp khoản nào trước khi được hỗ trợ lấy lại tài khoản không?",
+      "reason": "Điều kiện trả trước ảnh hưởng đến cách xác minh dịch vụ.",
+      "answers": {
+        "YES": "YES",
+        "NO": "NO",
+        "UNKNOWN": "UNKNOWN",
+        "SKIP": null
+      },
+      "sources": [
+        "VN01",
+        "HELP01"
+      ]
+    },
+    {
+      "id": "Q03",
+      "rank": 3,
+      "intent": "PRESS",
+      "any": [
+        "PAY",
+        "APP",
+        "FIRST"
+      ],
+      "all": [],
+      "parent_yes": null,
+      "prompt": "Người gửi có thúc giục bạn làm ngay không?",
+      "alternate": "Bạn có bị gây áp lực phải làm ngay, không kịp kiểm tra không?",
+      "reason": "Áp lực thời gian có thể làm thay đổi khuyến nghị.",
+      "answers": {
+        "YES": "YES",
+        "NO": "NO",
+        "UNKNOWN": "UNKNOWN",
+        "SKIP": null
+      },
+      "sources": [
+        "US01",
+        "AU01"
+      ]
+    },
+    {
+      "id": "Q04",
+      "rank": 4,
+      "intent": "MISMATCH",
+      "any": [
+        "PAY"
+      ],
+      "all": [
+        "RECIPIENT_PRESENT"
+      ],
+      "parent_yes": null,
+      "prompt": "Tên người nhận có khác với người liên hệ không?",
+      "alternate": "Người nhận tiền và người đang liên hệ có tên khác nhau không?",
+      "reason": "Tên khác nhau là lý do để đối chiếu trước khi trả tiền. Bạn không cần nhập tên.",
+      "answers": {
+        "YES": "YES",
+        "NO": "NO",
+        "UNKNOWN": "UNKNOWN",
+        "SKIP": null
+      },
+      "sources": [
+        "AU01",
+        "US01"
+      ]
+    },
+    {
+      "id": "Q05",
+      "rank": 5,
+      "intent": "UNVERIFIED_ORIGIN",
+      "any": [
+        "ORIGIN_UNCLEAR"
+      ],
+      "all": [],
+      "parent_yes": null,
+      "prompt": "Có dấu hiệu cụ thể nào khiến bạn nghi ngờ nguồn liên hệ này không?",
+      "alternate": "Bạn có nhận thấy dấu hiệu bất thường ở tài khoản liên hệ không?",
+      "reason": "Thông tin về nguồn liên hệ giúp chọn cách đối chiếu.",
+      "answers": {
+        "YES": "YES",
+        "NO": "NO",
+        "UNKNOWN": "UNKNOWN",
+        "SKIP": null
+      },
+      "sources": [
+        "US01",
+        "AU01"
+      ]
+    },
+    {
+      "id": "Q06",
+      "rank": 6,
+      "intent": "DUBBED",
+      "any": [
+        "SYNC",
+        "DUB_CONTEXT"
+      ],
+      "all": [],
+      "parent_yes": null,
+      "prompt": "Bạn có biết đây là bản lồng tiếng hay bản dịch có thay giọng không?",
+      "alternate": "Bản bạn xem đã được lồng tiếng chưa?",
+      "reason": "Bản dịch có thể ảnh hưởng đến cách hiểu độ khớp giữa tiếng và hình.",
+      "answers": {
+        "YES": "YES",
+        "NO": "NO",
+        "UNKNOWN": "UNKNOWN",
+        "SKIP": null
+      },
+      "sources": [
+        "AV01",
+        "PROV01"
+      ]
+    },
+    {
+      "id": "Q07",
+      "rank": 7,
+      "intent": "REPOST",
+      "any": [
+        "SOURCE_CHECK"
+      ],
+      "all": [],
+      "parent_yes": "DUBBED",
+      "prompt": "Bản lồng tiếng này có được đăng lại từ nơi khác không?",
+      "alternate": "Đây có phải bản chia sẻ lại từ một kênh khác không?",
+      "reason": "Biết nguồn đăng lại giúp tìm bản đối chiếu.",
+      "answers": {
+        "YES": "YES",
+        "NO": "NO",
+        "UNKNOWN": "UNKNOWN",
+        "SKIP": null
+      },
+      "sources": [
+        "PROV01",
+        "HAX02"
+      ]
+    },
+    {
+      "id": "Q08",
+      "rank": 8,
+      "intent": "DISCLOSE",
+      "any": [
+        "SOURCE_CHECK"
+      ],
+      "all": [],
+      "parent_yes": "REPOST",
+      "prompt": "Bản đăng lại có ghi rõ việc lồng tiếng hay dùng AI không?",
+      "alternate": "Người đăng lại có công bố việc thay giọng hoặc dùng AI không?",
+      "reason": "Thông tin công bố giúp phân biệt tự khai và điều quan sát được.",
+      "answers": {
+        "YES": "YES",
+        "NO": "NO",
+        "UNKNOWN": "UNKNOWN",
+        "SKIP": null
+      },
+      "sources": [
+        "PROV01",
+        "HAX02"
+      ]
+    }
+  ]
+}

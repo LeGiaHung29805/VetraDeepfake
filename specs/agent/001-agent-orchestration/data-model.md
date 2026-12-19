@@ -22,3 +22,11 @@ Bản chiếu nội bộ đề xuất, dùng lại [mô hình 009](../../backend
 - Gửi lại cùng sự kiện và ý định trả biên nhận cũ sau khi lọc quyền. Hai ý định khác nhau cùng phiên bản chỉ một lần ghi thành công. Mọi lần hiển thị kiểm lại thu hồi, kể cả câu chờ.
 - Phiên cá nhân chỉ dùng trong R. Hàng chờ chỉ nhận mã được phép sau chốt và đồng ý riêng của 004. Chỉ tri thức đã phát hành qua 003 được tái sử dụng. Không sao chép đề xuất, chat hoặc đoạn vào hàng chờ.
 - Áp dụng [hạn và xóa](../../backend/009-backend-foundation/lifecycle.md) cho vết, căn cứ và lượt. Khi phục hồi, đối chiếu sổ xóa và ngân sách trước khi cho phép xử lý. Không xác minh được lượt cũ thì cấm thử lại.
+
+## Bản chiếu kiểm AG05
+
+[Phiên dựng](samples/session.json) và [schema](contracts/session.schema.json) theo [quy ước chung](../README.md#du-lieu). Mỗi dòng là ảnh chụp ngay sau một lệnh thành công. Không dựng cơ sở dữ liệu mới hoặc bổ sung trường vào phiên công khai.
+
+`session.id`, `session.op`, `session.version`, `session.revision`, `session.action`, `session.mode`, `session.question`, `session.pending`, `session.yes`, `session.finalized`, `session.asked_count`, `session.observed`, `session.explain_used`, `session.technical_ref`, `session.sources`.
+
+`version` đi 0–6, `revision` đi 1, 1, 2, 2, 3, 4, 4. `technical_ref` là bí danh của cùng kết quả dựng P1=0,79. `observed` giữ PAY. `yes` chỉ gồm PRESS sau xác nhận đến trước khi rút. `pending` không làm đổi quyết định. `asked_count` giữ 1 khi PAUSE đóng Q03. `finalized` chỉ đúng ở hai bước chốt. `explain_used` đếm đặt chỗ, bằng 0 cho chuỗi này. `sources` là tài liệu tham khảo tình huống, độc lập với nguồn bằng chứng khi chạy thật.
