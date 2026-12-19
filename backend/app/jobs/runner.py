@@ -108,6 +108,12 @@ def lifespan_for(db):
         heartbeat_due = 0
         while not stop.is_set():
             try:
+                with db.app.connect() as connection:
+                    if not one(
+                        connection, "SELECT 1 FROM recovery_state WHERE singleton AND state='READY'"
+                    ):
+                        stop.wait(0.5)
+                        continue
                 if time.monotonic() >= heartbeat_due:
                     telemetry.tick(db.app)
                     heartbeat_due = time.monotonic() + 10

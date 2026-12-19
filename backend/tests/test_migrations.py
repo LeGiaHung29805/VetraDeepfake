@@ -7,7 +7,6 @@ import pytest
 from sqlalchemy.exc import IntegrityError
 
 from backend.app.analysis.store import accept
-from backend.app.history.queries import history
 from backend.app.storage.db import execute, url
 from backend.app.storage.purge import purge, remove, restore_barrier
 from backend.app.storage.transactions import Problem
@@ -98,11 +97,12 @@ def test_db08_restore_from_dump(env):
         for statement in inserts:
             c.exec_driver_sql(statement, execution_options={"no_parameters": True})
         execute(c, "DELETE FROM deletion_jobs")
-    with pytest.raises(Problem, match="LEDGER_REQUIRED"):
+    with pytest.raises(Problem, match="LEDGER"):
         restore_barrier(env, None, lambda _: None)
-    restore_barrier(env, ledger, lambda _: None)
+    with pytest.raises(Problem, match="LEDGER"):
+        restore_barrier(env, ledger, lambda _: None)
     with env.app.begin() as c:
-        assert not history(c, env.a)["items"]
+        assert execute(c, "SELECT state FROM recovery_state").scalar_one() == "LOCKED"
 
 
 def test_role_boundaries(env, monkeypatch):

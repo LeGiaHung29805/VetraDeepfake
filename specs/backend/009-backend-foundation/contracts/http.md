@@ -1,5 +1,7 @@
 # Ranh giới HTTP và đề xuất tương thích
 
+**Nền m11 · T021–T024** · [Hợp đồng API](backend.openapi.json) và [hợp đồng web](web.openapi.json), công bố tại `/openapi.json` và `/web/openapi.json`. Không sửa hiện vật ENG03 v4.4. Phản hồi mở rộng có schema đóng, lỗi validation dùng Error và không phản chiếu input; native cookie và alias web khai báo Origin/CSRF khi ghi. Monitoring thêm khai báo 406 cho thương lượng không được hỗ trợ, phản hồi JSON mặc định giữ nguyên. [Tích hợp hạn/biên nhận và phạm vi models/promote đang chặn](../integration.md).
+
 **003 US1/US2 · m10** · Đã mount đủ 12 thao tác tri thức/feedback theo schema gốc; bốn extension phục vụ biên tập và build riêng. [OpenAPI máy đọc](../../003-knowledge-release/contracts/knowledge-workflow.openapi.json) có đường gốc bearer và alias cookie/CSRF. [Luật quyền, version và publish](../../003-knowledge-release/workflow.md).
 
 [OpenAPI ENG03 v4.4](../../../../contracts/ENG03_OpenAPI_v4.4.json) là chuẩn gốc. [Bảng 004–008](../../contracts-v2.md) và phần mở rộng bên dưới là đề xuất. Đã bật xác thực và quyền 004, phân tích 001 cùng [xác minh 002](../../002-verification-policy/integration.md) trên môi trường mẫu. Tên tệp contracts-v2.md là vòng thiết kế, không đổi tiền tố URL. U = `/api/v1/deepfake`, A = `/api/v1/admin`.
@@ -81,9 +83,9 @@ Với đề xuất, chỉ nhận text dài 1–350 ký tự theo Propose của v
 
 **Chống lặp** · Canonical hóa JSON theo schema và thứ tự khóa ổn định. Tính MAC bao gồm tham số nghiệp vụ và header ảnh hưởng quyền. Với multipart dùng digest byte thực và trường đã chuẩn hóa, bỏ boundary truyền tải. Cùng khóa và cùng ý định trả cùng mã, trạng thái nghiệp vụ gốc sau lọc quyền. Cùng khóa khác ý định trả 409. Cùng tệp với khóa mới là lần kiểm tra mới. Khi đã xóa chỉ cho phát lại biên nhận DELETE cùng chủ, cùng khóa còn hạn qua sổ xóa. Mọi lần đọc nội dung trả 404. Xem [ca kiểm](../quickstart.md).
 
-## 4. Phạm vi đã bật và phần còn thiếu
+## 4. Phạm vi nền m06 và tiêu chí mở rộng
 
-[Biên bản](../../../../reports/acceptance.md) ghi 23 đường dẫn cục bộ. Đếm theo cặp phương thức và đường dẫn, bỏ qua lớp web /web không công bố. V4.4 có 26 thao tác trên 24 đường dẫn. Bản cục bộ đã gắn 11 thao tác gốc của 001–002, cộng 9 thao tác xác thực và quyền 004 cùng 4 thao tác mở rộng 002. Các mục dưới đây là tiêu chí kiểm mới, chưa phải kết quả.
+Mốc m06 trước đây có 23 đường dẫn, gồm 11 thao tác gốc của 001–002. Sau T021–T024, hợp đồng API có 58 đường dẫn, hợp đồng web có 57; V4.4 vẫn giữ 26 thao tác trên 24 đường dẫn. Đã gọi qua HTTP đủ 26 thao tác; 25 có nhánh thành công và models/promote chỉ có nhánh bị chặn 503. [Biên bản hiện tại](../../../../reports/backend-009-completion.md) ghi riêng bằng chứng và giới hạn; các dòng HTTP01–03 dưới đây là tiêu chí dùng để kiểm.
 
 | Ca | Cần kiểm trước khi đóng 009 T021 |
 |---|---|

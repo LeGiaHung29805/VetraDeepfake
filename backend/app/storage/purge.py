@@ -1,11 +1,16 @@
 """Privacy operations. Object adapters must delete idempotently using opaque UUIDs."""
 
-from datetime import timedelta
+import base64
+import hmac
+import json
+from datetime import datetime, timedelta
+from uuid import UUID
 
 from ..access import consent
 from ..access.scope import owner
 from ..feedback_review import cases as human_review
 from .db import execute, one, rows
+from .retention import policy
 from .transactions import Problem, emit, lock, mac, now
 
 
@@ -20,7 +25,7 @@ def remove(c, a, r, key, *, at=None):
         if (
             previous.actor_key_mac != actor
             or previous.delete_key_mac != secret
-            or previous.requested_at + timedelta(days=7) <= at
+            or previous.receipt_expires_at <= at
         ):
             raise Problem(404, "NOT_FOUND")
         return previous.receipt_id
@@ -33,13 +38,13 @@ def receipt(c, a, event, *, at=None):
         raise Problem(403, "USER_REQUIRED")
     row = one(
         c,
-        """SELECT j.state, r.state AS job_state FROM deletion_jobs j
+        """SELECT j.*, r.state AS job_state FROM deletion_jobs j
            LEFT JOIN deletion_inventory i USING(deletion_id)
            LEFT JOIN analysis_requests r USING(request_id)
-           WHERE j.receipt_id=:event AND j.actor_key_mac=:actor AND j.requested_at>:cutoff""",
+           WHERE j.receipt_id=:event AND j.actor_key_mac=:actor AND j.receipt_expires_at>:at""",
         event=event,
         actor=mac(a.id, a.test),
-        cutoff=(at or now()) - timedelta(days=7),
+        at=at or now(),
     )
     if not row:
         raise Problem(404, "NOT_FOUND")
@@ -48,7 +53,64 @@ def receipt(c, a, event, *, at=None):
         state = "DELETION_DONE"
     elif row.state == "REQUESTED" and row.job_state == "CANCELLED":
         state = "CANCELLED"
-    return {"event_id": event, "status": row.state, "vee_state": state}
+    at = at or now()
+    overdue = row.state != "VERIFIED" and row.deadline <= at
+    return {
+        "event_id": event,
+        "status": row.state,
+        "vee_state": state,
+        "requested_at": row.requested_at,
+        "deadline": row.deadline,
+        "updated_at": row.updated_at,
+        "receipt_expires_at": row.receipt_expires_at,
+        "backup_expires_at": row.backup_expires_at,
+        "attempts": row.attempts,
+        "overdue": overdue,
+        "next_attempt_at": row.next_attempt_at
+        if row.state in ("REQUESTED", "PURGING", "RETRY_WAIT")
+        else None,
+        "online_verified_at": row.completed_at,
+        "error_code": row.error_code or ("DEADLINE_EXCEEDED" if overdue else None),
+    }
+
+
+def receipts(c, a, *, limit=20, cursor=None):
+    if a.realm != "USER" or "user" not in a.roles:
+        raise Problem(403, "USER_REQUIRED")
+    if not 1 <= limit <= 100:
+        raise Problem(422, "LIMIT")
+    at, before = now(), None
+    scope = ["deletions", a.org, a.id, limit]
+    if cursor:
+        try:
+            payload, signature = json.loads(base64.urlsafe_b64decode(cursor))
+            if not hmac.compare_digest(mac([scope, payload], a.test).hex(), signature):
+                raise ValueError
+            at = datetime.fromisoformat(payload[0])
+            before = (datetime.fromisoformat(payload[1]), UUID(payload[2]))
+            if at.tzinfo is None or not 0 <= (now() - at).total_seconds() <= 600:
+                raise ValueError
+        except (ValueError, TypeError, IndexError):
+            raise Problem(400, "CURSOR") from None
+    records = rows(
+        c,
+        """SELECT receipt_id,requested_at FROM deletion_jobs
+        WHERE actor_key_mac=:a AND receipt_expires_at>clock_timestamp() AND requested_at<=:at"""
+        + (" AND (requested_at,receipt_id)<(:last,:id)" if before else "")
+        + " ORDER BY requested_at DESC,receipt_id DESC LIMIT :n",
+        a=mac(a.id, a.test),
+        at=at,
+        n=limit + 1,
+        **({"last": before[0], "id": before[1]} if before else {}),
+    )
+    result = {"items": [receipt(c, a, row.receipt_id) for row in records[:limit]]}
+    if len(records) > limit:
+        last = records[limit - 1]
+        payload = [at.isoformat(), last.requested_at.isoformat(), str(last.receipt_id)]
+        result["next_cursor"] = base64.urlsafe_b64encode(
+            json.dumps([payload, mac([scope, payload], a.test).hex()]).encode()
+        ).decode()
+    return result
 
 
 def tombstone(c, case, ref, actor, secret, at):
@@ -74,17 +136,42 @@ def tombstone(c, case, ref, actor, secret, at):
         key=case.idempotency_key,
         expiry=at + timedelta(days=7),
     )
+    terms = policy(c, case.retention_policy_id)
     proof = one(
         c,
-        """INSERT INTO deletion_jobs(request_ref,actor_key_mac,delete_key_mac,requested_at,deadline,next_attempt_at)
-       VALUES(:ref,:actor,:key,:at,:deadline,:at) RETURNING deletion_id,receipt_id""",
+        "SELECT deletion_id,receipt_id FROM deletion_jobs WHERE request_ref=:ref",
         ref=ref,
-        actor=actor,
-        key=secret,
-        at=at,
-        deadline=at + timedelta(hours=1),
     )
-    execute(c, "INSERT INTO deletion_inventory VALUES(:job,:r)", job=proof.deletion_id, r=r)
+    if proof:
+        # An isolated restore reuses the independent receipt; 202/old VERIFIED is
+        # not proof that restored objects have been reconciled.
+        execute(
+            c,
+            """UPDATE deletion_jobs SET state='REQUESTED',attempts=0,
+            next_attempt_at=:at,updated_at=:at,completed_at=NULL,error_code=NULL WHERE deletion_id=:id""",
+            at=at,
+            id=proof.deletion_id,
+        )
+    else:
+        proof = one(
+            c,
+            """INSERT INTO deletion_jobs(request_ref,actor_key_mac,delete_key_mac,requested_at,deadline,next_attempt_at,
+        updated_at,receipt_expires_at,backup_expires_at)
+       VALUES(:ref,:actor,:key,:at,:deadline,:at,:at,:receipt_expiry,:backup_expiry) RETURNING deletion_id,receipt_id""",
+            ref=ref,
+            actor=actor,
+            key=secret,
+            at=at,
+            deadline=at + terms.deletion_ttl,
+            receipt_expiry=at + terms.receipt_ttl,
+            backup_expiry=at + terms.backup_ttl,
+        )
+    execute(
+        c,
+        "INSERT INTO deletion_inventory VALUES(:job,:r) ON CONFLICT DO NOTHING",
+        job=proof.deletion_id,
+        r=r,
+    )
     emit(c, r, "ERASE", proof.deletion_id)
     return proof.receipt_id
 
@@ -105,10 +192,11 @@ def purge(database, r, delete_object, *, at=None):
         attempt = job.attempts + 1
         execute(
             c,
-            """UPDATE deletion_jobs SET state='PURGING',attempts=:n,next_attempt_at=:retry WHERE deletion_id=:id""",
+            """UPDATE deletion_jobs SET state='PURGING',attempts=:n,next_attempt_at=:retry,updated_at=:at WHERE deletion_id=:id""",
             n=attempt,
             retry=at + timedelta(minutes=5),
             id=job.deletion_id,
+            at=at,
         )
         objects = rows(
             c,
@@ -117,17 +205,25 @@ def purge(database, r, delete_object, *, at=None):
         )
     try:
         for item in objects:
-            delete_object(item.object_ref)
+            if hasattr(delete_object, "delete_for_request"):
+                delete_object.delete_for_request(r, item.object_ref)
+            else:
+                delete_object(item.object_ref)
+        if hasattr(delete_object, "purge_request"):
+            delete_object.purge_request(r)
+            if delete_object.remaining(r):
+                raise OSError("OBJECTS_REMAIN")
     except OSError:
         with database.begin() as c:
             execute(
                 c,
-                """UPDATE deletion_jobs SET state=:state,error_code='OBJECT_UNAVAILABLE',next_attempt_at=:retry
+                """UPDATE deletion_jobs SET state=:state,error_code='OBJECT_UNAVAILABLE',next_attempt_at=:retry,updated_at=:at
             WHERE deletion_id=:id AND attempts=:n AND state='PURGING'""",
                 id=job.deletion_id,
                 n=attempt,
                 state="BLOCKED" if attempt >= 5 else "RETRY_WAIT",
                 retry=at + timedelta(seconds=2**attempt),
+                at=at,
             )
         return False
     with database.begin() as c:
@@ -146,7 +242,7 @@ def purge(database, r, delete_object, *, at=None):
         execute(c, "DELETE FROM deletion_inventory WHERE deletion_id=:id", id=job.deletion_id)
         execute(
             c,
-            "UPDATE deletion_jobs SET state='VERIFIED',completed_at=:at,error_code=NULL WHERE deletion_id=:id",
+            "UPDATE deletion_jobs SET state='VERIFIED',completed_at=:at,updated_at=:at,error_code=NULL WHERE deletion_id=:id",
             id=job.deletion_id,
             at=at,
         )
@@ -193,7 +289,13 @@ def sweep(db, delete_object, at=None, *, test=None):
             c, "DELETE FROM idempotency_records WHERE request_id IS NULL AND expires_at<=:at", at=at
         )
     for record in expired:
-        delete_object(record.object_ref)
+        try:
+            if hasattr(delete_object, "delete_for_request"):
+                delete_object.delete_for_request(record.request_id, record.object_ref)
+            else:
+                delete_object(record.object_ref)
+        except OSError:
+            continue
         with db.purge.begin() as c:
             execute(
                 c,
@@ -228,23 +330,48 @@ def sweep(db, delete_object, at=None, *, test=None):
         jobs = rows(c, "SELECT request_id FROM deletion_inventory")
     for j in jobs:
         purge(db.purge, j.request_id, delete_object, at=at)
-
-
-def restore_barrier(db, erased_refs, delete_object, *, test=None):
-    """Run offline with a trusted deletion ledger newer than the backup."""
-    if test is None:
-        test = db.app.url.database == "vetra_test"
-    if erased_refs is None:
-        raise Problem(503, "LEDGER_REQUIRED")
-    with db.app.begin() as c:
-        for case in rows(
+    blocked_orphans = False
+    if hasattr(delete_object, "deleted_request_ids"):
+        for request_id in delete_object.deleted_request_ids():
+            try:
+                delete_object.purge_request(request_id)
+                if delete_object.remaining(request_id):
+                    raise OSError("OBJECTS_REMAIN")
+            except OSError:
+                blocked_orphans = True
+                with db.purge.begin() as c:
+                    execute(
+                        c,
+                        """UPDATE deletion_jobs SET state='BLOCKED',error_code='OBJECTS_REMAIN',updated_at=:at
+                        WHERE request_ref=:ref""",
+                        at=at,
+                        ref=mac(request_id, test),
+                    )
+            else:
+                with db.purge.begin() as c:
+                    execute(
+                        c,
+                        """UPDATE deletion_jobs SET state='VERIFIED',error_code=NULL,completed_at=:at,updated_at=:at
+                        WHERE request_ref=:ref AND error_code='OBJECTS_REMAIN'
+                        AND NOT EXISTS(SELECT 1 FROM deletion_inventory i WHERE i.deletion_id=deletion_jobs.deletion_id)""",
+                        at=at,
+                        ref=mac(request_id, test),
+                    )
+    with db.purge.begin() as c:
+        execute(
             c,
-            "SELECT * FROM analysis_requests WHERE deleted_at IS NULL ORDER BY request_id FOR UPDATE",
-        ):
-            ref = mac(case.request_id, test)
-            if ref in erased_refs:
-                tombstone(c, case, ref, mac(case.owner_id, test), mac("restore", test), now())
-    sweep(db, delete_object, test=test)
-    with db.app.begin() as c:
-        if one(c, "SELECT 1 FROM deletion_inventory LIMIT 1"):
-            raise Problem(503, "PURGE_PENDING")
+            """DELETE FROM deletion_jobs WHERE state='VERIFIED'
+            AND receipt_expires_at<=:at AND backup_expires_at<=:at
+            AND NOT EXISTS(SELECT 1 FROM deletion_inventory i WHERE i.deletion_id=deletion_jobs.deletion_id)""",
+            at=at,
+        )
+        marker_ttl = execute(c, "SELECT max(receipt_ttl) FROM retention_policies").scalar_one()
+    if hasattr(delete_object, "prune_markers") and not blocked_orphans:
+        delete_object.prune_markers(at - marker_ttl)
+
+
+def restore_barrier(db, ledger, delete_object, *, test=None, backup_at=None):
+    """Compatibility entry point; an unsigned set can no longer reopen a restore."""
+    from .recovery import reconcile
+
+    return reconcile(db, ledger, backup_at=backup_at or now(), objects=delete_object)

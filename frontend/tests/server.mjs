@@ -46,6 +46,11 @@ try {
     await page.goto(origin + '/#mau')
     const accepted = page.waitForResponse((r) => r.url().endsWith('/analyze') && r.status() === 202)
     await page.locator('#case-' + id).click()
+    const notice = page.getByRole('dialog', { name: 'Thời hạn lưu trước khi gửi' })
+    await notice.waitFor()
+    assert.equal(await page.locator('.service-case').count(), 0)
+    await notice.getByText('Chỉ áp dụng cho video mẫu.', { exact: false }).waitFor()
+    await button('Đã xem hạn lưu, gửi mẫu')
     const rid = (await (await accepted).json()).request_id
     await page.locator('.service-case h1').waitFor()
     await page.locator('.service-chat .bubble.check,.service-chat .bubble.ask').first().waitFor()
@@ -204,11 +209,15 @@ try {
   await button('Xóa hồ sơ')
   await button('Xác nhận xóa')
   await page.getByRole('heading', { name: 'Hồ sơ của alice' }).waitFor()
+  await page.getByRole('status', { name: 'Tiến độ xóa' }).waitFor()
+  await page.reload()
+  await page.getByRole('status', { name: 'Tiến độ xóa' }).waitFor()
   await page.locator('.vee-service-status .vee').waitFor()
   await page.waitForFunction(() => document.querySelectorAll('.hosted-history-row').length === 5)
   assert.equal(await page.locator('.hosted-history-row').count(), 5)
   const identity = await (await context.request.get(origin + '/api/v1/deepfake/auth/me')).json()
   const data = fs.readFileSync('public/samples/01-voice.mp4')
+  const notice = await (await context.request.get(origin + '/web/api/v1/deepfake/retention')).json()
   for (let i = 0; i < 8; i++) {
     const accepted = await context.request.post(origin + '/web/api/v1/deepfake/analyze', {
       multipart: { media: { name: 'sample.mp4', mimeType: 'video/mp4', buffer: data } },
@@ -216,6 +225,8 @@ try {
         Origin: origin,
         'X-CSRF-Token': identity.csrf_token,
         'Idempotency-Key': 'pagination-' + i,
+        'Retention-Policy': notice.policy_version,
+        'Retention-Notice': notice.notice_version,
       },
     })
     assert.equal(accepted.status(), 202)

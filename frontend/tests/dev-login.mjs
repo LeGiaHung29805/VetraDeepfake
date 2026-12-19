@@ -7,6 +7,7 @@ import https from 'node:https'
 import os from 'node:os'
 import { chromium } from 'playwright'
 import { loopbackOrigin } from '../dev/local-https.mjs'
+import { fillOtp } from './otp.mjs'
 
 const origin = loopbackOrigin(process.argv[2]).origin
 const { accounts } = JSON.parse(fs.readFileSync(0, 'utf8'))
@@ -56,9 +57,7 @@ try {
       const account = accounts[role]
       await page.getByLabel('Tên đăng nhập', { exact: true }).fill(account.login.handle)
       await page.getByLabel('Mật khẩu', { exact: true }).fill(account.login.password)
-      await page
-        .getByLabel('Mã xác thực', { exact: true })
-        .fill(account.codes[Math.floor(Date.now() / 30000)])
+      await fillOtp(page, account.codes)
       await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click()
       await page.getByRole('heading', { name: 'Quản trị tri thức', exact: true }).waitFor()
       await page.locator('[aria-busy="false"]').waitFor()

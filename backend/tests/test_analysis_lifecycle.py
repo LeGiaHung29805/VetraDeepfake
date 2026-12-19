@@ -17,6 +17,7 @@ W = "/web" + U
 
 
 def upload(web, user, name="01-voice.mp4", key="test", data=None, content=None):
+    notice = web.get(W + "/retention").json()
     return web.post(
         W + "/analyze",
         files={
@@ -31,6 +32,8 @@ def upload(web, user, name="01-voice.mp4", key="test", data=None, content=None):
             "Idempotency-Key": key,
             "X-CSRF-Token": user["csrf_token"],
             "Origin": "https://testserver",
+            "Retention-Policy": notice["policy_version"],
+            "Retention-Notice": notice["notice_version"],
         },
     )
 

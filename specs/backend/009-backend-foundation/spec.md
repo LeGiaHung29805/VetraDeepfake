@@ -2,7 +2,7 @@
 
 18/12/2026 · [Trạng thái triển khai](../../../reports/backend-009-004.md) · Đã kiểm cục bộ trên dữ liệu dựng. [Cách chạy](../../../backend/RUNBOOK.md).
 
-**Nhánh** `009-backend-foundation` · **Ngày** 18/12/2026 · **Trạng thái** TESTED_SYNTHETIC cho nền m06. Phần mở rộng và dữ liệu thật còn chờ. [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Cách nghiệm thu](quickstart.md)
+**Nhánh hiện tại** `feature/backend-009-api-retention-recovery` · **Trạng thái** TESTED_SYNTHETIC cho nền m11 và phần T021–T024, xem [phạm vi tích hợp](integration.md) và [bằng chứng](../../../reports/backend-009-completion.md). Dữ liệu thật, phục hồi production và phát hành model vẫn theo điều kiện của mốc sở hữu. [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Cách nghiệm thu](quickstart.md)
 
 Người gửi cần mở lại đúng lần kiểm tra, biết lý do hướng dẫn thay đổi và xóa được dữ liệu của mình. Nhóm phát triển cần bổ sung hội thoại, chuyên viên và tri thức sau này mà vẫn đọc được hồ sơ cũ. Mốc nền này đi trước các mốc tích hợp. Chỉ đặc tả chỗ lưu và quy tắc trao đổi với agent tương lai. Việc xây agent, sinh câu hỏi, gọi mô hình ngôn ngữ và huấn luyện nằm ngoài phạm vi.
 

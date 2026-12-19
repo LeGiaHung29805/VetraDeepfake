@@ -1,0 +1,25 @@
+.service-confirm[aria-label='Thời hạn lưu trước khi gửi'] {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 24px;
+}
+.retention-notice {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.retention-notice h2 {
+  font-size: 1.4rem;
+}
+.retention-notice ul {
+  padding-inline-start: 22px;
+}
+.retention-notice li + li {
+  margin-top: 8px;
+}
+.retention-details {
+  margin: 12px 0;
+}
+[aria-label='Tiến độ xóa'] p {
+  overflow-wrap: anywhere;
+}

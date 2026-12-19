@@ -1,15 +1,15 @@
-import json
 import os
-from pathlib import Path
 from typing import Literal
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, FastAPI, Request, Response
-from fastapi.exceptions import RequestValidationError
+from fastapi.exceptions import RequestValidationError, ResponseValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.exc import SQLAlchemyError
+from starlette.exceptions import HTTPException
 
+from . import http_contracts, http_models
 from .access import auth, consent
 from .access.http import token_type
 from .analysis import routes as analysis
@@ -17,9 +17,10 @@ from .evidence import media
 from .feedback_review import routes as human_review
 from .knowledge_releases import routes as manual_knowledge
 from .knowledge_review import routes as knowledge_workflow
+from .model_registry import routes as model_registry
 from .monitoring import ops_routes
 from .monitoring import routes as investigation
-from .storage.db import engine
+from .storage.db import engine, one
 from .storage.transactions import Problem, now
 from .verification import routes as verification
 
@@ -40,6 +41,7 @@ def error(e):
         401: "Thông tin xác thực không hợp lệ.",
         403: "Không có quyền thực hiện.",
         404: "Không tìm thấy hồ sơ.",
+        405: "Thao tác không được hỗ trợ.",
         406: "Định dạng phản hồi không được hỗ trợ.",
         409: "Dữ liệu đã thay đổi hoặc bị trùng.",
         413: "Video vượt quá 30 MiB.",
@@ -77,6 +79,14 @@ def create_app(database=None, *, test=False, lifespan=None, test_origin="https:/
     @api.middleware("http")
     async def protect(req: Request, call_next):
         req.state.received_at = now()
+        if req.url.path.startswith(("/api/", "/web/api/")) and not req.url.path.endswith("/health"):
+            try:
+                with db.connect() as connection:
+                    gate = one(connection, "SELECT state FROM recovery_state WHERE singleton")
+                if not gate or gate.state != "READY":
+                    return error(Problem(503, "RECOVERY_PENDING"))
+            except SQLAlchemyError:
+                return error(Problem(503, "STORAGE"))
         if req.method in ("PUT", "POST", "DELETE"):
             direct = (
                 req.url.path
@@ -88,6 +98,7 @@ def create_app(database=None, *, test=False, lifespan=None, test_origin="https:/
                     (USER + "/jobs/", USER + "/verify/", ADMIN + "/knowledge/")
                 )
                 or req.url.path == ADMIN + "/feedback/review"
+                or req.url.path == ADMIN + "/models/promote"
             )
             if req.headers.get("origin") != origin and (not direct or "origin" in req.headers):
                 return error(Problem(403, "ORIGIN"))
@@ -105,6 +116,18 @@ def create_app(database=None, *, test=False, lifespan=None, test_origin="https:/
     async def invalid(req, exc):
         return error(Problem(422, "INVALID_BODY"))
 
+    @api.exception_handler(ResponseValidationError)
+    async def invalid_response(req, exc):
+        return error(Problem(503, "RESPONSE_UNAVAILABLE"))
+
+    @api.exception_handler(HTTPException)
+    async def http_error(req, exc):
+        return error(
+            Problem(
+                exc.status_code, "NOT_FOUND" if exc.status_code == 404 else "METHOD_NOT_ALLOWED"
+            )
+        )
+
     @api.exception_handler(SQLAlchemyError)
     async def unavailable(req, exc):
         return error(Problem(503, "STORAGE"))
@@ -113,7 +136,7 @@ def create_app(database=None, *, test=False, lifespan=None, test_origin="https:/
         if not auth.limit(db, test, realm, req.client.host if req.client else "unknown", name):
             raise Problem(429, "RATE_LIMIT")
 
-    @api.post(USER + "/auth/register", status_code=201)
+    @api.post(USER + "/auth/register", status_code=201, response_model=http_models.Registration)
     def register(body: auth.Registration, request: Request):
         throttle(request, "REGISTER", body.handle)
         with db.begin() as c:
@@ -123,7 +146,7 @@ def create_app(database=None, *, test=False, lifespan=None, test_origin="https:/
         router = APIRouter(prefix=prefix + "/auth")
         cookie = auth.COOKIE[realm]
 
-        @router.post("/login")
+        @router.post("/login", response_model=http_models.Profile)
         def login(body: auth.Login, request: Request, response: Response):
             throttle(request, realm, body.handle)
             with db.begin() as c:
@@ -136,7 +159,7 @@ def create_app(database=None, *, test=False, lifespan=None, test_origin="https:/
             response.set_cookie(cookie, token, secure=True, httponly=True, samesite="strict")
             return profile
 
-        @router.get("/me")
+        @router.get("/me", response_model=http_models.Profile)
         def me(request: Request):
             with db.begin() as c:
                 return auth.authenticate(c, request, realm, test)[1]
@@ -159,14 +182,18 @@ def create_app(database=None, *, test=False, lifespan=None, test_origin="https:/
     ops_routes.mount(api, db, test, ADMIN)
     manual_knowledge.mount(api, db, test, USER, ADMIN)
     knowledge_workflow.mount(api, db, test, ADMIN)
+    model_registry.mount(api, db, test, ADMIN)
 
-    @api.get(USER + "/assessments/{request_id}/consents")
+    @api.get(USER + "/assessments/{request_id}/consents", response_model=http_models.Consents)
     def get_scopes(request_id: UUID, request: Request):
         with db.begin() as c:
             actor, _ = auth.authenticate(c, request, "USER", test)
             return consent.read(c, actor, request_id)
 
-    @api.put(USER + "/assessments/{request_id}/consents/{scope}")
+    @api.put(
+        USER + "/assessments/{request_id}/consents/{scope}",
+        response_model=http_models.ConsentChange,
+    )
     def update_scope(
         request_id: UUID,
         scope: Literal["chat", "media", "training", "share_codes"],
@@ -192,46 +219,11 @@ def create_app(database=None, *, test=False, lifespan=None, test_origin="https:/
     media.mount(user_api, db, test, token)
     verification.mount(user_api, db, test, token)
     api.include_router(user_api)
-    api.include_router(user_api, prefix="/web", include_in_schema=False)
-    # Publish the frozen wire schemas for implemented paths alongside optional
-    # query/header extensions. Context and commands remain separate operations.
-    baseline = json.loads(
-        (Path(__file__).resolve().parents[2] / "contracts/ENG03_OpenAPI_v4.4.json").read_text(
-            encoding="utf8"
-        )
-    )
-    schema = api.openapi()
-    for name, values in baseline["components"].items():
-        schema["components"].setdefault(name, {}).update(values)
-    for path, operations in schema["paths"].items():
-        for method, op in operations.items():
-            if path in baseline["paths"]:
-                extensions = [p for p in op.get("parameters", []) if p["in"] in ("query", "header")]
-                source = baseline["paths"][path][method]
-                operations[method] = {
-                    **source,
-                    "security": baseline["security"],
-                    "parameters": source["parameters"] + extensions,
-                }
-    from .monitoring.models import OPS_MEDIA
+    http_contracts.include_web(api, user_api)
 
-    for suffix, name in [("overview", "OpsOverview"), ("traces/{trace_id}", "OpsTrace")]:
-        schema["paths"][ADMIN + "/monitoring/" + suffix]["get"]["responses"]["200"]["content"][
-            OPS_MEDIA
-        ] = {"schema": {"$ref": "#/components/schemas/" + name}}
-    # Mounting the compiled site invalidates FastAPI's automatic schema cache.
-    for path, operations in schema["paths"].items():
-        if path.startswith(ADMIN + "/knowledge/") and path not in baseline["paths"]:
-            for method, operation in operations.items():
-                if method in ("post", "put"):
-                    operation.setdefault("parameters", []).append(
-                        {
-                            "name": "Idempotency-Key",
-                            "in": "header",
-                            "required": True,
-                            "schema": {"type": "string", "minLength": 1, "maxLength": 200},
-                        }
-                    )
-    # The two HTML routes are private to the host and do not extend ENG03.
-    api.openapi = lambda: schema
+    @api.get("/web/openapi.json", include_in_schema=False)
+    def web_schema():
+        return api.state.web_openapi
+
+    http_contracts.publish(api)
     return api

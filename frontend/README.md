@@ -1,5 +1,7 @@
 # Frontend VetraDeepfake
 
+**009 · Hạn lưu và xóa** · HostedApp và ServerCases lấy thông báo trước khi gửi mẫu, xác nhận policy hiện hành, hiển thị hạn hồ sơ/phiên/video và theo dõi biên nhận sau xóa. Biên nhận đọc lại từ backend sau tải trang; hiển thị riêng dọn trực tuyến và hạn bản sao lưu. [Luồng và giới hạn](../specs/backend/009-backend-foundation/integration.md) · [Kiểm thử](../reports/backend-009-completion.md).
+
 **Vite nối API local** · Chạy `npm run dev:local`, mở [localhost:5173](https://localhost:5173/#tri-thuc); backend chạy riêng bằng `python -m backend.dev`. [Cấu hình HTTPS dùng chứng chỉ sẵn có](../backend/DEV-HTTPS.md). `npm run dev` tiếp tục dùng giao diện mẫu ngoại tuyến.
 
 **003 · Quản trị tri thức** · `#tri-thuc` dùng KnowledgeDesk/knowledgeApi, STAFF cookie/CSRF, poll 15 giây, phân quyền editor/reviewer/publisher/operator và version conflict. [Luồng và giới hạn](../specs/backend/003-knowledge-release/workflow.md) · [Bằng chứng](../reports/knowledge-management-workflow.md).

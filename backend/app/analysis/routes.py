@@ -1,15 +1,16 @@
-from typing import Annotated, Literal
+from typing import Annotated
 from uuid import UUID, uuid4
 
 from fastapi import Query, Request, Response
-from pydantic import BaseModel
 from starlette.concurrency import run_in_threadpool
 
 from ..access import auth
 from ..access.scope import owner
 from ..history.queries import history
+from ..http_models import CaseRetention, Deletions, DeletionStatus, RetentionNotice
 from ..monitoring import telemetry
-from ..storage.purge import receipt, remove
+from ..storage import retention
+from ..storage.purge import receipt, receipts, remove
 from ..storage.transactions import Problem
 from ..verification import views
 from ..verification.presentation import wire_response
@@ -17,13 +18,27 @@ from . import service
 from .store import accept
 
 
-class DeletionStatus(BaseModel):
-    event_id: UUID
-    status: Literal["REQUESTED", "PURGING", "RETRY_WAIT", "BLOCKED", "VERIFIED"]
-    vee_state: Literal["CANCELLED", "DELETION_PENDING", "DELETION_DONE"]
-
-
 def mount(router, db, test, prefix, Token):
+    @router.get("/retention", response_model=RetentionNotice)
+    def retention_notice(token: Token):
+        with db.begin() as c:
+            auth.bearer(c, token, test)
+            return retention.notice(c)
+
+    @router.get("/assessments/{request_id}/retention", response_model=CaseRetention)
+    def retained(request_id: UUID, token: Token):
+        with db.begin() as c:
+            return retention.case_retention(c, auth.bearer(c, token, test), request_id)
+
+    @router.get("/deletions", response_model=Deletions)
+    def deletion_list(
+        token: Token,
+        limit: Annotated[int, Query(ge=1, le=100)] = 20,
+        cursor: Annotated[str | None, Query(max_length=1024)] = None,
+    ):
+        with db.begin() as c:
+            return receipts(c, auth.bearer(c, token, test), limit=limit, cursor=cursor)
+
     @router.get("/health")
     def health(token: Token):
         with db.begin() as c:
@@ -37,7 +52,7 @@ def mount(router, db, test, prefix, Token):
             service.ready(c)
         return {"status": "OK"}
 
-    def submit(token, key, sha, ref, explain, *, received_at=None):
+    def submit(token, key, sha, ref, explain, *, received_at=None, retention_terms=None):
         with db.begin() as c:
             a = auth.bearer(c, token, test)
             r = accept(
@@ -49,6 +64,7 @@ def mount(router, db, test, prefix, Token):
                 explain=explain,
                 verify_bundle=service.verify,
                 received_at=received_at,
+                retention_terms=retention_terms,
             )
             return {
                 "request_id": r,
@@ -59,6 +75,12 @@ def mount(router, db, test, prefix, Token):
     @router.post("/analyze", status_code=202)
     async def analyze(request: Request, response: Response, token: Token):
         await run_in_threadpool(health, token)
+
+        def check_notice():
+            with db.begin() as c:
+                return retention.require_notice(c, request, auth.bearer(c, token, test))
+
+        terms = await run_in_threadpool(check_notice)
         try:
             fields = await service.parse(request)
             result = await run_in_threadpool(
@@ -67,6 +89,7 @@ def mount(router, db, test, prefix, Token):
                 request.headers["idempotency-key"],
                 *fields,
                 received_at=request.state.received_at,
+                retention_terms=terms,
             )
         except Problem as problem:
             problem.trace_id = uuid4()

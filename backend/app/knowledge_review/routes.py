@@ -4,6 +4,7 @@ from fastapi import APIRouter, Request
 
 from ..access import auth
 from ..access.http import token_type
+from ..http_contracts import include_web
 from ..storage.transactions import Intent, Problem
 from . import models as m
 from . import workflow as w
@@ -205,4 +206,4 @@ def mount(api, db, test, admin):
             return w.listing(c, auth.bearer(c, token, test, "STAFF"))
 
     api.include_router(router)
-    api.include_router(router, prefix="/web", include_in_schema=False)
+    include_web(api, router)

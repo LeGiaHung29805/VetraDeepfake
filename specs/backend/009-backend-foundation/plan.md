@@ -4,6 +4,8 @@
 
 ## Summary
 
+T021–T024 bổ sung [hợp đồng API/web, thông báo hạn lưu, receipt và phục hồi cô lập](integration.md). Migration m11 cộng hai bảng điều khiển policy/recovery, snapshot bất biến và metadata xóa; backfill theo lô có thể tiếp tục. Giữ nguyên ENG03 v4.4 và các migrations cũ. Chỉ nghiệm thu trên dữ liệu tổng hợp; không triển khai agent, training hoặc phát hành model.
+
 Bắt đầu bằng một luồng xuyên suốt với hai tài khoản thử, một clip dựng, lưu kết quả một lần, đọc lịch sử và xóa. Đưa quyền sở hữu vào trước upload. Chuẩn bị hợp đồng phiên và thử bằng chuỗi sự kiện cố định. Không phụ thuộc vào agent, nhà cung cấp diễn giải hoặc đợt huấn luyện đang chạy.
 
 ## Technical Context

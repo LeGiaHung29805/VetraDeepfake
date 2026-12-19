@@ -157,10 +157,16 @@ def test_attempts_rejections_filters_and_revocation(env):
     x = finalized(env)
     web, actor = staff(env)
     beats(env, actor.org)
+    notice = x.web.get("/web/api/v1/deepfake/retention").json()
     result = x.web.post(
         "/web/api/v1/deepfake/analyze",
         files={"media": ("bad.txt", b"bad", "text/plain")},
-        headers=x.headers | {"Idempotency-Key": uuid4().hex},
+        headers=x.headers
+        | {
+            "Idempotency-Key": uuid4().hex,
+            "Retention-Policy": notice["policy_version"],
+            "Retention-Notice": notice["notice_version"],
+        },
     )
     assert result.status_code == 415
     rejected = read(web, "/traces/" + result.json()["trace_id"])

@@ -30,6 +30,7 @@ import { clock } from '../evidence/manifest'
 import { Status } from '../../shared/Status'
 import './review.css'
 import './service-case.css'
+import { RetentionDetails } from '../../shared/retention'
 
 const reasons: Record<string, string> = {
   PRESS:
@@ -92,6 +93,7 @@ export function ServiceCase({ workspace, rid }: { workspace: Workspace; rid: str
                   : 'Bạn có thể chọn một tình huống khác.'}
           </p>
           <p>Mã hồ sơ · {rid.slice(0, 8)}</p>
+          <RetentionDetails value={item.retention} />
           <button className="danger" disabled={workspace.busy} onClick={() => setRemove(true)}>
             Hủy và xóa hồ sơ
           </button>
@@ -233,6 +235,7 @@ function ServiceReview({
         <h1>{scenario?.title ?? 'Cùng Vee xác minh'}</h1>
         <span className="badge">Mô phỏng</span>
       </div>
+      <RetentionDetails value={item.retention} />
       <ol className="steps">
         {['Mở video', 'Bổ sung', 'Xác nhận', 'Kết quả'].map((label, i) => (
           <li

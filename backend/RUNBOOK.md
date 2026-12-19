@@ -1,5 +1,7 @@
 # Vetra Backend 001–009 · Môi trường mẫu
 
+**009 T021–T024 · m11** · [Hợp đồng, hạn lưu và phục hồi](../specs/backend/009-backend-foundation/integration.md) · [Biên bản kiểm](../reports/backend-009-completion.md). m11 thêm `retention_policy_heads`, `recovery_state`, snapshot hạn và trạng thái biên nhận; tổng 70 bảng public gồm alembic_version. Sao lưu và kiểm TOC trước nâng, chạy backfill theo lô sau nâng. Hạn thử không phải phê duyệt nhận tệp cá nhân.
+
 **Vite/API chạy riêng** · [Profile HTTPS local](DEV-HTTPS.md): Vite `https://localhost:5173`, API `https://localhost:8445`, dùng chứng chỉ sẵn có, không cài CA. Runner ghép bản build phía dưới tiếp tục dùng `backend.serve`.
 
 ## Quản trị tri thức 003 · m10
@@ -8,7 +10,7 @@ Mở [Quản trị tri thức](https://127.0.0.1:8443/#tri-thuc), dùng tài kho
 
 Editor chọn connector `fixture-guidance-v1`, khai rights_ref/scope/hạn, quét rồi chờ COMPLETED. Reviewer xác nhận riêng tư, chạy ca dương FIRST,PRESS và ca loại trừ FIRST, sau đó duyệt. Publisher chọn thẻ đã duyệt → dựng → xem hash/xác nhận → phát hành. Sửa thẻ phải duyệt lại. Muốn quay lui chọn bản và xác nhận với head hiện hành. Revoke yêu cầu xác nhận, áp dụng cả alias/câu dẫn xuất và không bị rollback xóa. Khi xung đột 409 phải xem phiên bản mới trước gửi lại.
 
-Schema mới nhất là m10: thêm năm bảng workflow, tổng 68 bảng public. Sao lưu vetra bằng pg_dump --format=custom với mật khẩu từ cấu hình kín, lưu ngoài Git, kiểm pg_restore --list rồi nâng tuần tự hai database. Không chạy Alembic đồng thời với pytest DB. Migration forward-only; phục hồi qua dump đã kiểm. Không downgrade xóa bảng. Job 7 ngày, build 15 phút, event workflow 8 ngày được worker purge dọn; provenance/release không theo TTL này.
+Phần tri thức m10 thêm năm bảng workflow; nền m11 hiện có tổng 70 bảng public. Sao lưu vetra bằng pg_dump --format=custom với mật khẩu từ cấu hình kín, lưu ngoài Git, kiểm pg_restore --list rồi nâng tuần tự hai database. Không chạy Alembic đồng thời với pytest DB. Migration forward-only; phục hồi qua dump đã kiểm vào môi trường cô lập và áp sổ độc lập trước mở lưu lượng. Không downgrade xóa bảng. Job 7 ngày, build 15 phút, event workflow 8 ngày được worker purge dọn; provenance/release không theo TTL này.
 
 Chạy từ đúng worktree feature/knowledge-management-workflow sau npm run build. Một tiến trình API/worker trên 8443; kiểm listener và command line trước khi dừng bản cũ. Adapter hiện không tải URL hoặc gọi dịch vụ ngoài; mở nguồn thật là bước riêng chưa cấu hình.
 

@@ -1,9 +1,11 @@
 """Transactional admission and pinning for the fixture environment."""
 
+import json
 from datetime import timedelta
 from uuid import uuid4
 
 from ..access.scope import owner
+from ..storage import retention
 from ..storage.db import execute, one
 from ..storage.transactions import Intent, Problem, emit, lock, mac, now
 
@@ -20,12 +22,29 @@ def accept(
     at=None,
     capacity=16,
     received_at=None,
+    retention_terms=None,
 ):
     at = at or now()
     if a.realm != "USER" or "user" not in a.roles:
         raise Problem(403, "USER_REQUIRED")
     intent = Intent(
-        c, a, "POST", "analyze", key, [sha.hex(), client_ref] + ([True] if explain else [])
+        c,
+        a,
+        "POST",
+        "analyze",
+        key,
+        [sha.hex(), client_ref]
+        + ([True] if explain else [])
+        + (
+            [
+                {
+                    "retention_policy": retention_terms["policy_version"],
+                    "retention_notice": retention_terms["notice_version"],
+                }
+            ]
+            if retention_terms
+            else []
+        ),
     )
     if one(
         c,
@@ -49,13 +68,21 @@ def accept(
         >= capacity
     ):
         raise Problem(429, "QUEUE_FULL")
+    retention_policy = retention.policy(c)
+    if (
+        retention_terms
+        and retention_terms["policy_version"]
+        != retention.describe(retention_policy)["policy_version"]
+    ):
+        raise Problem(409, "RETENTION_POLICY_CHANGED")
     pin = one(
         c,
         """SELECT b.bundle_id,k.release_id,k.question_bank_version,k.index_version,p.case_ttl
     FROM model_pointers m JOIN model_bundles b USING(bundle_id)
     CROSS JOIN retention_policies p LEFT JOIN ku_current_release u ON u.environment='fixture' AND u.locale='vi'
     LEFT JOIN ku_releases k ON k.release_id=u.release_id
-    WHERE m.environment='fixture' AND b.synthetic AND p.retention_policy_id='fixture-v1' AND p.synthetic_only""",
+    WHERE m.environment='fixture' AND b.synthetic AND p.retention_policy_id=:policy AND p.synthetic_only""",
+        policy=retention_policy.retention_policy_id,
     )
     if not pin:
         raise Problem(503, "MISSING_BUNDLE")
@@ -70,8 +97,8 @@ def accept(
     execute(
         c,
         """INSERT INTO analysis_requests(request_id,org_id,owner_id,idempotency_key,digest,source_sha256,
-    created_at,deadline,expires_at,synthetic,retention_policy_id)
-    VALUES(:r,:org,:uid,:key,:digest,:sha,:at,:deadline,:expiry,true,'fixture-v1')""",
+    created_at,deadline,expires_at,synthetic,retention_policy_id,retention_snapshot)
+    VALUES(:r,:org,:uid,:key,:digest,:sha,:at,:deadline,:expiry,true,:policy,CAST(:snapshot AS jsonb))""",
         r=r,
         org=a.org,
         uid=a.id,
@@ -81,6 +108,8 @@ def accept(
         at=at,
         deadline=at + timedelta(minutes=10),
         expiry=at + pin["case_ttl"],
+        policy=retention_policy.retention_policy_id,
+        snapshot=json.dumps(retention.snapshot(retention_policy, at, at + pin["case_ttl"])),
     )
     execute(
         c,
