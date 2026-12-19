@@ -79,6 +79,7 @@ def test_public_topics(env):
 
 
 def test_db06_separate_pins_and_revocations(env):
+    from backend.app.analysis.service import assessment
     from backend.app.storage.projections import cards
 
     def release(c, idx):
@@ -133,6 +134,8 @@ def test_db06_separate_pins_and_revocations(env):
     with env.app.begin() as c:
         assert not cards(c, env.a, before)
         assert cards(c, env.a, after)[0].card_id == "K05"
+        assert assessment(c, env.a, before)["knowledge_update_available"]
+        assert "knowledge_update_available" not in assessment(c, env.a, after)
     with env.migrate.begin() as c:
         execute(
             c,

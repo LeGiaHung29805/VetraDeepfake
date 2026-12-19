@@ -10,6 +10,7 @@ import {
   type Grants,
 } from '../history/server'
 import { interval, type Evidence } from '../evidence/manifest'
+import { serviceErrorState, type VeeState } from './veeStates'
 import './verification.css'
 
 export const codes: Record<string, string> = {
@@ -50,10 +51,13 @@ type Context = {
   facts: Fact[]
   current_question?: { question_id: string; ordinal: number; reason_code: string }
   pending_proposal?: { proposal_id: string; items: Fact[] }
+  vee_state?: string
   consent_version: number
 }
 type Session = { session_id: string; version: number; state: string; question?: string }
 type Report = {
+  vee_result_state?: string
+  knowledge_update_available?: boolean
   decision?: { revision: number; action: string; reasons: string[] }
   events?: Observation[]
   explanation?: { text_vi?: string }
@@ -71,6 +75,7 @@ export type VerificationView = {
   data?: { s: Session; c: Context; report: Report }
   past: HistoryPage
   error: string
+  veeState?: VeeState
   disabled: boolean
   busy: boolean
   expired: boolean
@@ -107,6 +112,12 @@ export default function Verification({
   const [data, setData] = useState<{ s: Session; c: Context; report: Report }>()
   const [past, setPast] = useState<HistoryPage>({ items: [] })
   const [error, setError] = useState('')
+  const [veeState, setVeeState] = useState<VeeState>()
+  useEffect(() => {
+    if (veeState !== 'CONTEXT_ACK') return
+    const timer = window.setTimeout(() => setVeeState(undefined), 1400)
+    return () => window.clearTimeout(timer)
+  }, [veeState, data?.c.version])
   const [busy, setBusy] = useState(false)
   const [expired, expire] = useState(false)
   const [code, choose] = useState('PRESS')
@@ -153,14 +164,16 @@ export default function Verification({
     }
     throw new ApiError(409, 'Phiên vừa thay đổi. Hãy tải lại.')
   }
-  async function run(task: (id: number) => Promise<void>) {
+  async function run(task: (id: number) => Promise<void>, phase: VeeState = 'WAITING') {
     const id = ++generation.current
     setBusy(true)
     setError('')
+    setVeeState(phase)
     try {
       await task(id)
     } catch (e) {
       if (id !== generation.current) return
+      setVeeState(e instanceof ApiError ? serviceErrorState(e.status, e.code) : serviceErrorState())
       if (e instanceof ApiError) {
         if ([401, 403, 404].includes(e.status)) {
           setData(undefined)
@@ -190,7 +203,7 @@ export default function Verification({
             if (id === generation.current) setData(undefined)
           }
         } else setError(e.message)
-      } else setError('Mất kết nối. Thử lại để kiểm tra kết quả.')
+      } else setError('Chưa nhận được phản hồi. Thử lại để kiểm tra kết quả.')
     } finally {
       if (id === generation.current) setBusy(false)
     }
@@ -216,47 +229,52 @@ export default function Verification({
     fields: Record<string, unknown> = {},
     headers: Record<string, string> = {},
   ) {
-    void run(async (id) => {
-      const route =
-        op === 'start'
-          ? W + '/verify/start'
-          : op === 'feedback'
-            ? W + '/feedback'
-            : op === 'finalize'
-              ? W + '/verify/finalize'
-              : ['stop', 'reopen'].includes(op)
-                ? path + '/' + op
-                : W + '/verify/answer'
-      const payload = JSON.stringify([op, fields, c?.version, headers])
-      const key = retry.current?.payload === payload ? retry.current.key : crypto.randomUUID()
-      retry.current = { payload, key }
-      const body: Record<string, unknown> = { ...fields }
-      if (op === 'start' || op === 'feedback') body.request_id = rid
-      else {
-        body.expected_version = c?.version
-        body.client_event_id = key
-        if (!['stop', 'reopen'].includes(op)) body.session_id = sid
-        if (route.endsWith('/answer')) body.op = op
-      }
-      const res = await call<Session & { event_id?: string }>(
-        route,
-        'POST',
-        body,
-        user,
-        key,
-        headers,
-      )
-      if (id !== generation.current) return
-      retry.current = null
-      if (op === 'start') {
-        history.replaceState({ rid, sid: res.session_id, owner: user.id }, '')
-        setSid(res.session_id)
-      } else if (op === 'feedback') receipt('Đã ghi nhận phản hồi · ' + res.event_id?.slice(0, 8))
-      else {
-        await load(id)
-        if (op === 'finalize' || op === 'reopen') refresh()
-      }
-    })
+    void run(
+      async (id) => {
+        const route =
+          op === 'start'
+            ? W + '/verify/start'
+            : op === 'feedback'
+              ? W + '/feedback'
+              : op === 'finalize'
+                ? W + '/verify/finalize'
+                : ['stop', 'reopen'].includes(op)
+                  ? path + '/' + op
+                  : W + '/verify/answer'
+        const payload = JSON.stringify([op, fields, c?.version, headers])
+        const key = retry.current?.payload === payload ? retry.current.key : crypto.randomUUID()
+        retry.current = { payload, key }
+        const body: Record<string, unknown> = { ...fields }
+        if (op === 'start' || op === 'feedback') body.request_id = rid
+        else {
+          body.expected_version = c?.version
+          body.client_event_id = key
+          if (!['stop', 'reopen'].includes(op)) body.session_id = sid
+          if (route.endsWith('/answer')) body.op = op
+        }
+        const res = await call<Session & { event_id?: string }>(
+          route,
+          'POST',
+          body,
+          user,
+          key,
+          headers,
+        )
+        if (id !== generation.current) return
+        retry.current = null
+        if (op === 'start') {
+          history.replaceState({ rid, sid: res.session_id, owner: user.id }, '')
+          setSid(res.session_id)
+        } else if (op === 'feedback') receipt('Đã ghi nhận phản hồi · ' + res.event_id?.slice(0, 8))
+        else {
+          await load(id)
+          if (id === generation.current && ['quick', 'confirm'].includes(op))
+            setVeeState('CONTEXT_ACK')
+          if (op === 'finalize' || op === 'reopen') refresh()
+        }
+      },
+      op === 'finalize' || op === 'reopen' ? 'RECOMPUTE_ADVICE' : 'WAITING',
+    )
   }
   const pending = c?.pending_proposal
   const events = data?.report.events ?? []
@@ -286,6 +304,7 @@ export default function Verification({
       data,
       past,
       error,
+      veeState: busy || error || veeState === 'CONTEXT_ACK' ? veeState : undefined,
       disabled,
       busy,
       expired,

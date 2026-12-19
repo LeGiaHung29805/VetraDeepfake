@@ -93,8 +93,10 @@ class Case:
 def test_a07_a18(env):
     x = Case(env)
     assert x.first["action"] == "VERIFY" and x.first["p1"] == 0.79
+    assert x.ctx()["vee_state"] == "ASK_CONTEXT"
     p = x.cmd(0, "propose", text="Họ giục chuyển ngay")
     assert p["revision"] == 1 and not x.ctx()["facts"]
+    assert x.ctx()["vee_state"] == "VERIFY"
     confirm = {"proposal_id": p["proposal_id"], "event": "c"}
     result = x.cmd(1, "confirm", **confirm)
     assert result["action"] == "PAUSE"
@@ -102,10 +104,12 @@ def test_a07_a18(env):
     options = {"share_codes": False, "include_explanation": True}
     first = x.cmd(2, "finalize", event="f", **options)
     assert first["decision"]["revision"] == 2 and first["explanation"]["llm_calls"] == 0
+    assert first["vee_result_state"] == "PAUSE"
     x.cmd(3, "reopen", revision=2, event="open")
     x.cmd(4, "retract", fact_id=x.ctx()["facts"][0]["fact_id"])
     last = x.cmd(5, "finalize", **options)
     assert last["decision"]["action"] == "VERIFY"
+    assert last["vee_result_state"] == "VERIFY"
     assert first == x.cmd(2, "finalize", event="f", **options)
     assert result == x.cmd(1, "confirm", **confirm)
     x.cmd(1, "reject", status=409, **confirm)

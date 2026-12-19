@@ -77,3 +77,15 @@
 main[tabindex='-1']:focus {
   outline: none;
 }
+
+.vee-service-status {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 8px 12px;
+}
+.vee-service-status .vee,
+.service-error .vee {
+  width: 56px;
+}

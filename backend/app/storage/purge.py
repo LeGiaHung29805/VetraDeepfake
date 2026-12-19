@@ -27,6 +27,29 @@ def remove(c, a, r, key, *, at=None):
     return tombstone(c, case, ref, actor, secret, at)
 
 
+def receipt(c, a, event, *, at=None):
+    if a.realm != "USER" or "user" not in a.roles:
+        raise Problem(403, "USER_REQUIRED")
+    row = one(
+        c,
+        """SELECT j.state, r.state AS job_state FROM deletion_jobs j
+           LEFT JOIN deletion_inventory i USING(deletion_id)
+           LEFT JOIN analysis_requests r USING(request_id)
+           WHERE j.receipt_id=:event AND j.actor_key_mac=:actor AND j.requested_at>:cutoff""",
+        event=event,
+        actor=mac(a.id, a.test),
+        cutoff=(at or now()) - timedelta(days=7),
+    )
+    if not row:
+        raise Problem(404, "NOT_FOUND")
+    state = "DELETION_PENDING"
+    if row.state == "VERIFIED":
+        state = "DELETION_DONE"
+    elif row.state == "REQUESTED" and row.job_state == "CANCELLED":
+        state = "CANCELLED"
+    return {"event_id": event, "status": row.state, "vee_state": state}
+
+
 def tombstone(c, case, ref, actor, secret, at):
     r = case.request_id
     execute(

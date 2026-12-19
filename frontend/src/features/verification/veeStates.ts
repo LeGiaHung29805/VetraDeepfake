@@ -198,3 +198,17 @@ export function resultState(action: string | undefined): VeeState {
       return 'INCONCLUSIVE'
   }
 }
+
+export function knownVeeState(value: unknown): VeeState | undefined {
+  return typeof value === 'string' && Object.hasOwn(veeStates, value)
+    ? (value as VeeState)
+    : undefined
+}
+
+export function serviceErrorState(status?: number, code?: string, uploading = false): VeeState {
+  if (status === undefined) return 'NETWORK_OFFLINE'
+  if (code === 'INVALID_MEDIA' || code === 'DECODE_FAILED') return 'DECODE_ERROR'
+  if (status === 429 || status >= 500) return 'SERVICE_BUSY'
+  if (status === 409) return 'STALE_RESPONSE'
+  return uploading ? 'UPLOAD_ERROR' : 'INCONCLUSIVE'
+}

@@ -32,7 +32,7 @@ Các mức này là quy ước của sáu kịch bản, chưa đo xác suất l�
 
 Giữ Vee giữa khung tròn của bước 2–4. Vee dùng 12 ảnh WebP 512 × 512 và chuyển động CSS trên chân dung, huy hiệu. Không bật microphone. Nút tạm dừng giữ lựa chọn trong lần mở chat. Khi hệ điều hành yêu cầu giảm chuyển động, ảnh đứng yên và ẩn nút phát.
 
-[Bảng ánh xạ](../../../frontend/src/features/verification/veeStates.ts) có 36 trạng thái trình bày từ VETRA Vee Design System v1.0. Chạy Vite và mở `/vee-preview.html` để duyệt tất cả hoặc chọn xem toàn thân. Trang thử nằm ngoài bản build ứng dụng.
+[Đối chiếu luồng dịch vụ](vee-live-states.md) và [bảng ánh xạ](../../../frontend/src/features/verification/veeStates.ts) ghi đủ 36 trạng thái trình bày từ VETRA Vee Design System v1.0. Chạy Vite và mở `/vee-preview.html` để duyệt tất cả hoặc chọn xem toàn thân. Trang thử nằm ngoài bản build ứng dụng.
 
 | Sự kiện | Cách hiển thị |
 |---|---|

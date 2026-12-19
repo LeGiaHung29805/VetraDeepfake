@@ -15,6 +15,7 @@ from starlette.formparsers import MultiPartException, MultiPartParser
 from ..access.scope import owner
 from ..storage.db import execute, one
 from ..storage.transactions import Problem
+from ..verification.presentation import job_state
 
 MAX_BYTES = 30 * 1024 * 1024
 MAX_BODY = MAX_BYTES + 65536
@@ -227,11 +228,15 @@ def assessment(c, a, r):
     t = one(
         c,
         """SELECT t.*,b.model_version,b.transform_version,p.release_id,
+       EXISTS(SELECT 1 FROM ku_current_release u WHERE u.environment=p.environment
+              AND u.locale=p.locale AND u.release_id IS DISTINCT FROM p.release_id) AS knowledge_update_available,
        EXISTS(SELECT 1 FROM media_assets WHERE request_id=:r AND purge_state='LIVE' AND expires_at>now()) AS available
        FROM ku_pins p JOIN model_bundles b USING(bundle_id) LEFT JOIN p1_assessments t USING(request_id)
        WHERE p.request_id=:r""",
         r=r,
     )
+    if t.knowledge_update_available:
+        item["knowledge_update_available"] = True
     if t.release_id:
         item["release_id"] = t.release_id
     if row.reason_code:
@@ -253,4 +258,5 @@ def assessment(c, a, r):
         item["technical"] = technical
         if not t.available:
             item["reason_code"] = "MEDIA_EXPIRED"
+    item["vee_state"] = job_state(row.state, row.reason_code, t.mode, t.status)
     return item

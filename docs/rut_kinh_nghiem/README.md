@@ -1,5 +1,8 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+**Frontend 001 · Vee trong luồng dịch vụ** · Kiểm riêng phản hồi bearer và web vì schema ENG03 là schema đóng. Đọc xác nhận xóa từ biên nhận gắn với người dùng, kể cả khi hồ sơ đã mất khỏi lịch sử. Chỉ hiển thị đã xóa khi backend ghi VERIFIED. Worker bộ mẫu chưa phát sự kiện riêng cho phân tích từng kênh và hợp nhất.
+
+
 **Frontend 001 · Vee 36** · Đã đối chiếu SHA-256 theo manifest gói thiết kế. Kiểm ảnh 512 × 512 và khung tròn ở kích thước thật để tránh cắt tai. Giữ quyết định độc lập với tư thế khi chuyển tab bằng chứng. Kiểm thử mới kiểm ảnh giải mã, vị trí và chuyển động thay cho tọa độ mắt trong SVG cũ. Trang xem toàn thân nằm ngoài bản build ứng dụng.
 
 ## 19/12/2026 · Checkout và nhả nhánh sau push

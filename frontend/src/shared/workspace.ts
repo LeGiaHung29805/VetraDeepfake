@@ -9,9 +9,12 @@ import {
   type Assessment,
   type Grants,
 } from '../features/history/server'
+import { knownVeeState, serviceErrorState, type VeeState } from '../features/verification/veeStates'
 import { mediaPath, readManifest, type OwnerManifest } from '../features/evidence/manifest'
 
 export type WorkspaceCase = Assessment & { grants: Grants; manifest?: OwnerManifest }
+type EraseReceipt = { event_id: string; status: string; vee_state?: string }
+
 export function useWorkspace(requestId?: string) {
   const [user, setUser] = useState<User>()
   const [page, setPage] = useState<Page>({ items: [] })
@@ -19,6 +22,8 @@ export function useWorkspace(requestId?: string) {
   const [busy, setBusy] = useState(false)
   const [checking, setChecking] = useState(true)
   const [error, setError] = useState('')
+  const [veeState, setVeeState] = useState<VeeState>()
+  const [deletion, setDeletion] = useState<EraseReceipt>()
   const epoch = useRef(0)
   const active = useRef<AbortController | null>(null)
   const userRef = useRef<User | undefined>(undefined)
@@ -40,9 +45,14 @@ export function useWorkspace(requestId?: string) {
     setPage({ items: [] })
     setBusy(false)
     setChecking(false)
+    setDeletion(undefined)
+    setVeeState(undefined)
     intents.current.clear()
   }
-  async function run(task: (valid: () => boolean, signal: AbortSignal) => Promise<void>) {
+  async function run(
+    task: (valid: () => boolean, signal: AbortSignal) => Promise<void>,
+    uploading = false,
+  ) {
     active.current?.abort()
     const controller = new AbortController()
     active.current = controller
@@ -50,6 +60,7 @@ export function useWorkspace(requestId?: string) {
     const valid = () => version === epoch.current && !controller.signal.aborted
     setBusy(true)
     setError('')
+    setVeeState(undefined)
     try {
       await task(valid, controller.signal)
     } catch (e) {
@@ -60,8 +71,12 @@ export function useWorkspace(requestId?: string) {
           setItem(undefined)
           setPage({ items: [] })
         }
+        setVeeState(serviceErrorState(e.status, e.code, uploading))
         setError(e.message)
-      } else setError('Chưa kết nối được. Hãy thử lại để kiểm tra trạng thái.')
+      } else {
+        setVeeState(serviceErrorState())
+        setError('Chưa nhận được phản hồi. Hãy thử lại để kiểm tra trạng thái.')
+      }
     } finally {
       if (valid()) {
         setBusy(false)
@@ -138,6 +153,7 @@ export function useWorkspace(requestId?: string) {
         setItem(undefined)
         setPage({ items: [] })
         intents.current.clear()
+        setDeletion(undefined)
       }
       userRef.current = current
       setUser(current)
@@ -221,6 +237,42 @@ export function useWorkspace(requestId?: string) {
     }
   }, [item?.state, item?.request_id, user?.id])
 
+  useEffect(() => {
+    if (!user || !deletion || ['VERIFIED', 'BLOCKED'].includes(deletion.status)) return
+    const controller = new AbortController()
+    let timer: ReturnType<typeof setTimeout>
+    let delay = 1500
+    const poll = async () => {
+      try {
+        const receipt = await call<EraseReceipt>(
+          W + '/deletions/' + deletion.event_id,
+          'GET',
+          undefined,
+          user,
+          undefined,
+          undefined,
+          controller.signal,
+        )
+        if (controller.signal.aborted) return
+        setDeletion(receipt)
+        if (['VERIFIED', 'BLOCKED'].includes(receipt.status)) return
+      } catch (e) {
+        if (controller.signal.aborted) return
+        if (e instanceof ApiError && [401, 403, 404].includes(e.status)) {
+          setDeletion(undefined)
+          return
+        }
+      }
+      delay = Math.min(delay * 2, 30000)
+      timer = setTimeout(() => void poll(), delay)
+    }
+    timer = setTimeout(() => void poll(), delay)
+    return () => {
+      clearTimeout(timer)
+      controller.abort()
+    }
+  }, [user?.id, deletion?.event_id])
+
   async function authenticate(
     body: { handle: string; password: string; display_name?: string },
     register: boolean,
@@ -276,11 +328,13 @@ export function useWorkspace(requestId?: string) {
         location.hash = 'dang-nhap'
         return
       }
+      setVeeState('RECEIVE')
       const response = await fetch(mediaPath(sample), { signal })
-      if (!response.ok) throw new Error()
+      if (!response.ok) throw new ApiError(response.status, 'Chưa tải được video mẫu.')
       const form = new FormData()
       form.set('media', await response.blob(), 'sample.mp4')
       if (!valid()) return
+      setVeeState('VALIDATING')
       const accepted = await call<{ request_id: string }>(
         W + '/analyze',
         'POST',
@@ -295,12 +349,13 @@ export function useWorkspace(requestId?: string) {
         setItem(undefined)
         location.hash = 'ho-so/' + accepted.request_id
       }
-    })
+    }, true)
   const erase = () =>
     run(async (valid, signal) => {
       const current = userRef.current
       if (!current || !item) return
-      await call(
+      setVeeState('DELETION_PENDING')
+      const receipt = await call<EraseReceipt>(
         W + '/jobs/' + item.request_id,
         'DELETE',
         undefined,
@@ -310,6 +365,7 @@ export function useWorkspace(requestId?: string) {
         signal,
       )
       if (valid()) {
+        setDeletion(receipt)
         setItem(undefined)
         setPage((p) => ({
           ...p,
@@ -363,6 +419,12 @@ export function useWorkspace(requestId?: string) {
     busy,
     checking,
     error,
+    veeState,
+    deletion: deletion && {
+      status: deletion.status,
+      state: knownVeeState(deletion.vee_state) ?? ('DELETION_PENDING' as const),
+    },
+    dismissDeletion: () => setDeletion(undefined),
     refresh,
     authenticate,
     logout,

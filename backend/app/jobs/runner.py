@@ -66,6 +66,7 @@ def run_once(worker):
         job = claim(c, uuid4().hex, synthetic_only=True)
         if not job:
             return False
+    failure = "INFERENCE_FAILED"
     try:
         with worker.begin() as c:
             verify(c, job.bundle_id)
@@ -77,11 +78,13 @@ def run_once(worker):
         if not row:
             return True
         result = measure(row.source_sha256)
+    except subprocess.CalledProcessError:
+        result, failure = None, "DECODE_FAILED"
     except (Problem, OSError, subprocess.SubprocessError):
         result = None
     try:
         with worker.begin() as c:
-            complete(c, job, result)
+            complete(c, job, result, failure=failure)
             if result is not None:
                 evidence(c, job.request_id, row.source_sha256)
     except Problem as e:

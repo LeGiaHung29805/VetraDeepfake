@@ -2,6 +2,7 @@ from ..access.scope import owner
 from ..decision_policy.rules import direct_auth
 from ..storage.db import one, rows
 from ..storage.transactions import Problem, now
+from ..verification.presentation import context_state
 
 
 def context(c, a, r, at=None):
@@ -35,7 +36,8 @@ def context(c, a, r, at=None):
         "SELECT question_id,reason_code,ordinal FROM asked_questions WHERE request_id=:r AND closed_version IS NULL",
         r=r,
     )
-    if question and not direct_auth(c, r):
+    direct = direct_auth(c, r)
+    if question and not direct:
         out["current_question"] = dict(question)
     proposal = one(c, "SELECT * FROM fact_proposals WHERE request_id=:r AND state='PENDING'", r=r)
     if proposal:
@@ -59,6 +61,7 @@ def context(c, a, r, at=None):
                 "depends_on": list(map(str, f.parents)),
             }
         )
+    out["vee_state"] = context_state(out, direct=direct)
     return out
 
 

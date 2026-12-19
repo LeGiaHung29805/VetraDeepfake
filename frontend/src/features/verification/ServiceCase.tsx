@@ -23,7 +23,7 @@ import { hasDirectAuth } from '../history/server'
 import { scenarios } from '../scenarios/Scenarios'
 import { ServicePlayer } from '../evidence/ServicePlayer'
 import { Vee, useEvidenceFocus } from './Vee'
-import { resultState, type VeeState } from './veeStates'
+import { knownVeeState, resultState, veeStates, type VeeState } from './veeStates'
 import { scopes } from './Consent'
 import { clock } from '../evidence/manifest'
 import { Status } from '../../shared/Status'
@@ -56,7 +56,8 @@ export function ServiceCase({ workspace, rid }: { workspace: Workspace; rid: str
         <Status message={workspace.busy ? 'Đang mở hồ sơ…' : 'Chưa mở được hồ sơ này.'} />
       </main>
     )
-  if (item.state !== 'COMPLETED')
+  if (item.state !== 'COMPLETED') {
+    const state = knownVeeState(item.vee_state) ?? 'WAITING'
     return (
       <main className="wrap inner">
         <a className="link" href="#lich-su">
@@ -64,17 +65,7 @@ export function ServiceCase({ workspace, rid }: { workspace: Workspace; rid: str
         </a>
         <div className="panel block">
           <div className="companion" data-paused={paused}>
-            <Vee
-              state={
-                item.state === 'QUEUED'
-                  ? 'QUEUED'
-                  : item.state === 'CANCELLED'
-                    ? 'CANCELLED'
-                    : item.state === 'RUNNING'
-                      ? 'AWAITING_RESULT'
-                      : 'INCONCLUSIVE'
-              }
-            />
+            <Vee state={state} />
             <button
               className="vee-toggle"
               aria-label={paused ? 'Phát hoạt họa Vee' : 'Tạm dừng hoạt họa Vee'}
@@ -91,11 +82,13 @@ export function ServiceCase({ workspace, rid }: { workspace: Workspace; rid: str
                 : 'Vee đang chuẩn bị video'}
           </h1>
           <p>
-            {item.state === 'QUEUED'
-              ? 'Video đang chờ đến lượt phân tích.'
-              : item.state === 'RUNNING'
-                ? 'Đang đối chiếu video và chuẩn bị căn cứ.'
-                : 'Bạn có thể chọn một tình huống khác.'}
+            {state === 'DECODE_ERROR'
+              ? 'Không giải mã được video này.'
+              : item.state === 'QUEUED'
+                ? 'Video đang chờ đến lượt phân tích.'
+                : item.state === 'RUNNING'
+                  ? 'Đang đối chiếu video và chuẩn bị căn cứ.'
+                  : 'Bạn có thể chọn một tình huống khác.'}
           </p>
           <p>Mã hồ sơ · {rid.slice(0, 8)}</p>
           <button className="danger" disabled={workspace.busy} onClick={() => setRemove(true)}>
@@ -115,6 +108,7 @@ export function ServiceCase({ workspace, rid }: { workspace: Workspace; rid: str
         </div>
       </main>
     )
+  }
   return (
     <Verification
       user={user!}
@@ -166,27 +160,31 @@ function ServiceReview({
         : decision?.action === 'NO_MATCH'
           ? 'low'
           : 'unknown'
-  const veeState: VeeState = done
-    ? resultState(decision?.action)
-    : expired
-      ? 'STALE_RESPONSE'
-      : error
-        ? 'INCONCLUSIVE'
-        : busy
-          ? ctx
-            ? 'RECOMPUTE_ADVICE'
-            : 'WAITING'
-          : pending
-            ? 'VERIFY'
-            : step === 1
-              ? draft.trim()
-                ? 'WAITING'
-                : 'ASK_CONTEXT'
-              : step === 2
-                ? 'EXPLAIN_EVIDENCE'
+  const contextState = knownVeeState(ctx?.vee_state)
+  const technicalState = knownVeeState(item.vee_state)
+  const decisionState =
+    knownVeeState(data?.report.vee_result_state) ?? resultState(decision?.action)
+  const veeState: VeeState = expired
+    ? 'STALE_RESPONSE'
+    : done
+      ? decisionState
+      : skipQuestions
+        ? 'PAUSE'
+        : view.veeState
+          ? view.veeState
+          : !ctx
+            ? technicalState === 'RESULT_AVAILABLE' && !manifest
+              ? 'EVIDENCE_UNAVAILABLE'
+              : (technicalState ?? 'READY')
+            : pending
+              ? 'VERIFY'
+              : step === 1
+                ? draft.trim()
+                  ? 'WAITING'
+                  : 'ASK_CONTEXT'
                 : !manifest
                   ? 'EVIDENCE_UNAVAILABLE'
-                  : 'READY'
+                  : (contextState ?? 'EXPLAIN_EVIDENCE')
   const { focus, setFocus } = useEvidenceFocus(veeState)
   const eligible = ctx?.facts.some(
     (f) => f.value === 'YES' && ['AUTH', 'PAY', 'APP', 'RECOVER', 'DUBBED'].includes(f.code),
@@ -326,7 +324,11 @@ function ServiceReview({
               <p className="bubble">
                 {busy
                   ? 'Vee đang mở phiên xác minh…'
-                  : 'Cùng xem lại video và bổ sung những điều bạn biết.'}
+                  : technicalState === 'ABSTAIN' ||
+                      technicalState === 'PARTIAL_VISUAL' ||
+                      technicalState === 'PARTIAL_AUDIO'
+                    ? veeStates[technicalState].title + '. Bạn vẫn có thể bổ sung ngữ cảnh.'
+                    : 'Cùng xem lại video và bổ sung những điều bạn biết.'}
               </p>
               {!busy && (
                 <button className="primary" disabled={disabled} onClick={() => send('start')}>
@@ -349,6 +351,16 @@ function ServiceReview({
                 aria-label="Giải thích và khuyến cáo"
                 tabIndex={0}
               >
+                {data.report.knowledge_update_available && (
+                  <p data-vee-notice="KN_UPDATED">
+                    {veeStates.KN_UPDATED.title}. Hồ sơ này dùng bản tri thức đã ghi khi tiếp nhận.
+                  </p>
+                )}
+                {(technicalState === 'ABSTAIN' ||
+                  technicalState === 'PARTIAL_VISUAL' ||
+                  technicalState === 'PARTIAL_AUDIO') && (
+                  <small>{veeStates[technicalState].title}.</small>
+                )}
                 <p>{data.report.explanation?.text_vi ?? advice[decision.action]}</p>
                 <details open>
                   <summary>Vì sao?</summary>

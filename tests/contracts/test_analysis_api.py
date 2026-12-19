@@ -52,6 +52,7 @@ def test_analysis_contract(env):
     path = res.headers["location"]
     assert path == U + "/jobs/" + res.json()["request_id"]
     check(api.get(path), 200, "Assessment")
+    assert web.get("/web" + path).json()["vee_state"] == "QUEUED"
     assert run_once(env.worker)
     check(api.get(path), 200, "Assessment")
     check(api.get(U + "/assessments"), 200, "Page")
@@ -71,6 +72,7 @@ def test_analysis_contract(env):
     )
     ctx = api.get(base + "/context").json()
     Draft202012Validator(schema, format_checker=FormatChecker()).validate(ctx)
+    assert web.get("/web" + base + "/context").json()["vee_state"] == "ASK_CONTEXT"
     command = {
         "session_id": sid,
         "expected_version": 0,
@@ -105,6 +107,7 @@ def test_analysis_contract(env):
         },
     )
     check(final, 200, "Assessment")
+    assert web.get("/web" + path).json()["vee_result_state"] == "PAUSE"
     check(api.get(path), 200, "Assessment")
     check(api.get(U + "/assessments"), 200, "Page")
     check(

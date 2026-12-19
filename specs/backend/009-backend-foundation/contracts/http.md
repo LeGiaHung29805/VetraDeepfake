@@ -33,6 +33,9 @@ Không sửa các schema có `additionalProperties:false` trong hiện vật g�
 
 ## 3. Hợp đồng bổ sung cho chủ hồ sơ
 
+Các phản hồi của ứng dụng dưới tiền tố `/web` có thêm dữ liệu hiển thị Vee. API bearer giữ hợp đồng ENG03 và schema context hiện hành. Xem [bảng ánh xạ](../../../frontend/001-frontend-experience/vee-live-states.md).
+
+
 Các mã {id} đều là request_id đầy đủ, {sid} là session_id. Không truyền owner_id. GET không tạo phiên. Trường có dấu ? được bỏ qua nếu không có. Không nhận trường ngoài danh sách.
 
 | Đề xuất | Dữ liệu vào | Kết quả |

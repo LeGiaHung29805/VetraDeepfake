@@ -3,6 +3,7 @@ from uuid import uuid4
 
 import pytest
 
+from backend.app.analysis.service import assessment
 from backend.app.analysis.store import accept
 from backend.app.history.replay import context, snapshot
 from backend.app.jobs.leases import claim, complete
@@ -146,6 +147,8 @@ def test_unscored(env, mode):
     r = opened(env, mode)
     with env.app.begin() as c:
         assert snapshot(c, env.a, r, 1)["score"] is None
+        expected = {"B1": "PARTIAL_VISUAL", "B2": "PARTIAL_AUDIO", "NONE": "ABSTAIN"}
+        assert assessment(c, env.a, r)["vee_state"] == expected[mode]
 
 
 def test_failed_and_pending(env):
