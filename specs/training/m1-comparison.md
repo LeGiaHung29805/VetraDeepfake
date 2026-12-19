@@ -2,7 +2,7 @@
 
 [Mục lục training](README.md) · [Kế hoạch chung M1](models/M1/plan.md) · [M1A · Từ đầu](models/M1/experiments/M1A/plan.md) · [M1B · Chuyển giao](models/M1/experiments/M1B/plan.md) · [M1C · Đóng băng](models/M1/experiments/M1C/plan.md)
 
-**Trạng thái 18/12/2026 · Đã lập kế hoạch, chưa có hàng nào hoàn tất cả ba hướng.** [Vòng đầu so các kiến trúc RGB](models/M1/architecture.md) chạy cột A trước. Điều kiện hoàn tất hàng A/B/C chỉ áp dụng khi kết luận về nguồn trọng số.
+**Trạng thái 18/12/2026** · [Đã chạy cột A trên RGB](../../reports/m1-architecture-44.md) với LR 0,001, seed 44 cho ba hàng. Chưa có hàng nào hoàn tất cả ba hướng. Áp dụng [kế hoạch kiến trúc](models/M1/architecture.md) trước khi thử thêm đặc trưng.
 
 **Đầu ra cho Fusion** · Dùng phép so theo hàng để nghiên cứu ảnh hưởng của trọng số. Sau đó đưa các cấu hình đủ bằng chứng, kể cả SmallCNN, vào [vòng chọn một M1](model-selection.md). Giữ Xception V1/V2 làm mốc. Chỉ phiên bản Fusion mới dùng cấu hình thắng.
 

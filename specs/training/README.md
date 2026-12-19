@@ -13,7 +13,7 @@ M1 và M2 mỗi bên có một đặc tả, một kế hoạch và một checkli
 | Mô hình | Nhiệm vụ | Kế hoạch | Công việc | Trạng thái 18/12/2026 |
 |---|---|---|---|---|
 | [M0](models/M0/spec.md) | Kiểm tra lệch nguồn bằng metadata | [Kế hoạch](models/M0/plan.md) | [Tasks](models/M0/tasks.md) | [V1 đã kiểm lại](../../reports/m0-metadata.md), AP test tạm 66,14% |
-| [M1](models/M1/spec.md) | Chọn cấu hình phát hiện sửa hình | [Kế hoạch](models/M1/plan.md) | [Tasks](models/M1/tasks.md) | [E03 dẫn đầu 5 cấu hình ở seed 44](../../reports/m1-frequency-44.md), chưa chốt M1 |
+| [M1](models/M1/spec.md) | Chọn cấu hình phát hiện sửa hình | [Kế hoạch](models/M1/plan.md) | [Tasks](models/M1/tasks.md) | [SmallCNN dẫn đầu vòng RGB, seed 44](../../reports/m1-architecture-44.md), chưa chốt M1 |
 | [M2](models/M2/spec.md) | Chọn cấu hình phát hiện sửa tiếng | [Kế hoạch](models/M2/plan.md) | [Tasks](models/M2/tasks.md) | Cần đối chiếu M2A và M2B trên cùng clip, M2A-VI mở rộng riêng |
 | [M3](models/M3/spec.md) | Kết hợp tuyến tính điểm hình và tiếng | [Kế hoạch](models/M3/plan.md) | [Tasks](models/M3/tasks.md) | Được chọn ở V1 và V2 |
 | [M4](models/M4/spec.md) | Kết hợp theo chất lượng hai kênh | [Kế hoạch](models/M4/plan.md) | [Tasks](models/M4/tasks.md) | Chưa vượt M3 về NLL validation ở V1 và V2 |

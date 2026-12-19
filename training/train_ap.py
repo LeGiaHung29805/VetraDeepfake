@@ -30,8 +30,8 @@ TRIALS = FEATURES + PAIRS + ("X-A","M2A","M2A-balanced") + tuple(RECIPES)
 def configuration(trial, seed, lr=None):
     if trial not in TRIALS or seed not in (44,45,46):
         raise ValueError("Unknown trial or seed")
-    if lr is not None and (trial not in PAIRS or lr not in (.001,.0001)):
-        raise ValueError("LR override only allowed for paired runs")
+    if lr is not None and (trial not in PAIRS + ("X-A",) or lr not in (.001,.0001)):
+        raise ValueError("LR override only allowed for RGB architecture trials")
     opt, rate, loss = RECIPES.get(trial, ("A01",lr or .001,"B02" if trial=="M2A-balanced" else "B01"))
     audio = trial.startswith("M2A")
     return dict(trial=trial,seed=seed,optimizer=opt,lr=rate,loss=loss,batch=2,accumulate=4,

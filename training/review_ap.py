@@ -22,6 +22,7 @@ from train_ap import FEATURES, PAIRS, configuration, identity, inputs, network
 # Restrict compatibility to the exact reviewed pair of trainer revisions.
 FEATURE_TRAINER = "47d533c64c15e4c90dcda0c5faab50e31d4e412c16be54ea2aa652244d914c36"
 ARCH_TRAINER = "2da639469942e93bc4d8cf1713dab56d518a8c3a565a9e1febbc22b948ae79a0"
+LR_TRAINER = "1ef9a39cc2ac4eed5468333a9668b605ddf03a35680c235f58bf2057d3af80db"
 
 
 def audio_index(cache):
@@ -41,12 +42,16 @@ def verify(root, data, probe):
     require(r.get("protocol")==VERSION and r.get("synthetic") is False, "Not an AP selection run")
     cfg = r["config"]
     trial,seed = cfg["trial"],cfg["seed"]
-    expected = configuration(trial,seed,cfg["lr"] if trial in PAIRS else None)
+    expected = configuration(trial,seed,cfg["lr"] if trial in PAIRS + ("X-A",) else None)
     require(cfg==expected, "Unexpected configuration")
     for key,value in identity(data,cfg,False,"cpu").items():
-        if (key=="source_sha256" and trial in FEATURES and seed==44
-                and value["train_ap"]==ARCH_TRAINER and r[key].get("train_ap")==FEATURE_TRAINER):
-            value=dict(value,train_ap=FEATURE_TRAINER)
+        if key=="source_sha256" and seed==44 and value["train_ap"]==LR_TRAINER:
+            prior=r[key].get("train_ap")
+            if trial in FEATURES and prior==FEATURE_TRAINER:
+                value=dict(value,train_ap=FEATURE_TRAINER)
+            # Only the LR argument guard changed for this round.
+            if trial in ("E-A","R-A","X-A") and cfg["lr"]==.001 and prior==ARCH_TRAINER:
+                value=dict(value,train_ap=ARCH_TRAINER)
         if key not in ("device","gpu","torch"):
             require(value==r[key],"Protocol mismatch: "+key)
     require(r["counts"]=={k:len(v) for k,v in data.items()},"Coverage mismatch")
@@ -96,6 +101,15 @@ def verify(root, data, probe):
     return result,z
 
 
+def comparable_source(record):
+    """After verify(), treat the two X-A CLI guard variants as equivalent for E/R."""
+    hashes = record["source_sha256"]
+    if (record["config"]["trial"] in PAIRS and
+            hashes.get("train_ap") == ARCH_TRAINER):
+        return dict(hashes, train_ap=LR_TRAINER)
+    return hashes
+
+
 def shared_rate(results, arch):
     from m1_pair import RATES,choose_lr
     scores = defaultdict(dict)
@@ -136,7 +150,8 @@ def compare(roots,cache,probe):
             base = key.replace("-B_","-A_")
         if key==base or base not in results or not (record["eligible"] and results[base]["eligible"]):
             continue
-        for field in ("source_sha256","data_sha256","schedule_sha256","torch","head_sha256"):
+        require(comparable_source(record)==comparable_source(results[base]),"Unmatched sources")
+        for field in ("data_sha256","schedule_sha256","torch","head_sha256"):
             require(record[field]==results[base][field],"Unmatched "+field)
         diffs[key+" minus "+base] = paired_recall(ref,logits[key],logits[base])
     return dict(protocol=VERSION,split="validation",target=target,clips=len(ref),

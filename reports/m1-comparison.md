@@ -4,7 +4,13 @@
 
 **Phân biệt giao thức** · Theo [quy tắc dừng sớm](../specs/training/early-stopping.md), chỉ các lượt mới có đầy đủ bằng chứng dừng theo AP mới được xét chọn. Các bảng 1 và 5 epoch bên dưới chỉ kiểm kỹ thuật. Mọi kết quả V1/V2, imagenet01 và các lượt 25 epoch theo lịch cũ được lưu riêng làm lịch sử.
 
-## Kết quả chính · Dừng theo AP, seed 44
+## Kiến trúc RGB · Seed 44, LR 0,001
+
+[So sánh bốn kiến trúc và SHAP](m1-architecture-44.md) · [Kết quả](m1-architecture-44.csv) · [130 epoch](m1-architecture-44-epochs.csv)
+
+Cùng khởi tạo ngẫu nhiên, SmallCNN đạt Recall 5,51%, ResNet18 2,34%, EfficientNet-B0 2,11% và Xception 2,04% tại FPR ≤ 2%. Đây là vòng đầu. Cần so thêm LR và nguồn trọng số trước khi chọn kiến trúc để mở rộng đặc trưng.
+
+## Thử đặc trưng riêng trên SmallCNN · Seed 44
 
 [So sánh đủ năm cấu hình](m1-frequency-44.md) · [Chỉ số và checkpoint](m1-frequency-44.csv) · [357 epoch](m1-frequency-44-epochs.csv)
 
@@ -40,7 +46,7 @@ Cả hai dùng Tesla T4 và PyTorch 2.11.0+cu130, dừng với `early_stop`. Đ�
 | E01 best.pt | `6a943ed42fd4809ae8869bd13cf3e6e2c889686b85bcf951fa8ef6493c651275` |
 | E04 best.pt | `070f9ba16baaaa9629588956539022c61aebd0bffef303996861c877fd47aa3f` |
 
-**Tiếp theo** · Chuẩn bị mốc mặt và chuỗi có thời gian cho E05–E07, thử optimizer và loss. Hoàn thành phép so cùng kiến trúc M1A/M1B với hai LR khởi đầu và kiểm nguồn M1C. Xác nhận các ứng viên cuối và đối chứng với seed 44, 45, 46 trước khi chuyển sang Fusion.
+**Tiếp theo** · Ưu tiên hoàn thành phép so LR và nguồn trọng số trên RGB, kiểm nguồn của M1C. Sau khi chọn kiến trúc đi tiếp, đo đặc trưng và tổ hợp, rồi thử optimizer và loss. Xác nhận ứng viên cuối với seed 44, 45, 46 trước khi chuyển sang Fusion.
 
 ## Cách kiểm riêng hai lượt RGB và SRM
 

@@ -2,6 +2,8 @@
 
 [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Dừng sớm](../../early-stopping.md) · [So trọng số](../../m1-comparison.md)
 
+**Đã đo ngày 18/12/2026** · [Bốn cấu hình RGB và SHAP của ba lượt mới](../../../../reports/m1-architecture-44.md). SmallCNN dẫn đầu seed 44 ở LR 0,001. Còn vòng kiểm LR và nguồn trọng số.
+
 ## Vòng 1 · RGB và khởi tạo ngẫu nhiên
 
 Khóa trước khi chạy ngày 18/12/2026. Mỗi mạng học toàn bộ tham số trên cache LAV-DF 2 FPS v1, 7.397 clip train và 3.946 clip validation có hình, nhãn `y_v`. Dùng cùng lịch mẫu seed 44, một khung mỗi clip train mỗi epoch. Khi chấm, lấy trung bình logit trên toàn bộ khung hợp lệ. Giữ nguyên calibration và test.

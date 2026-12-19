@@ -43,7 +43,7 @@ T004 là công việc tổng hợp đã có trong kế hoạch M1A. Thực hiệ
 
 ## US3 · Huấn luyện từ đầu trên các kiến trúc chung · FR-06 / SC-06
 
-- [ ] T018 [US3] Đối chiếu [ma trận M1](../../../../m1-comparison.md). Tạo X-A, E-A, R-A cho những hàng đủ điều kiện. Kiểm khởi tạo ngẫu nhiên và so hash head với M1B cùng seed.
+- [ ] T018 [US3] Đối chiếu [ma trận M1](../../../../m1-comparison.md). Tạo X-A, E-A, R-A cho những hàng đủ điều kiện. Kiểm khởi tạo ngẫu nhiên và so hash head với M1B cùng seed. [Đã chạy ba mạng từ đầu ở LR 0,001](../../../../../../reports/m1-architecture-44.md). Chưa đủ cặp với B.
 - [ ] T019 [US3] Xác minh ảnh, cách chuẩn hóa và thứ tự mẫu giống B. Chạy sàng lọc hai LR rồi xác nhận với seed 44, 45, 46 theo ngân sách chung.
 - [ ] T020 [US3] Xuất điểm validation từng clip, ghi chênh lệch với B và C trên từng hàng, khóa bản seed 44 trước khi chấm các tập giữ riêng.
 

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 990 430" role="img" aria-labelledby="t d">
+<title id="t">Độ lớn trung bình của SHAP theo bốn vùng ảnh RGB</title>
+<desc id="d">Mỗi ô giữ đúng vị trí trên ảnh. Vùng có giá trị cao nhất là trên trái với ResNet18, trên phải với EfficientNet-B0 và dưới phải với Xception.</desc>
+<rect width="990" height="430" fill="#f4f7fa" rx="18"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#102d42">
+<text x="30" y="44" font-size="25" font-weight="700">M1  /  Vùng ảnh nào làm điểm dự đoán thay đổi nhiều nhất?</text>
+<text x="30" y="76" font-size="17">Trung bình |SHAP| theo logit   ·   16 clip validation   ·   nền xám 128   ·   seed 44</text>
+<text x="177" y="125" font-size="20" font-weight="600" text-anchor="middle">ResNet18</text>
+<g transform="translate(36 144)">
+<rect width="138" height="92" rx="6" fill="#075872" fill-opacity="0.823"/>
+<g text-anchor="middle" fill="white">
+<text x="69" y="39" font-size="22" font-weight="700">0,2634</text>
+<text x="69" y="67" font-size="16">34,3%</text></g></g>
+<g transform="translate(180 144)">
+<rect width="138" height="92" rx="6" fill="#075872" fill-opacity="0.734"/>
+<g text-anchor="middle" fill="white">
+<text x="69" y="39" font-size="22" font-weight="700">0,2347</text>
+<text x="69" y="67" font-size="16">30,6%</text></g></g>
+<g transform="translate(36 242)">
+<rect width="138" height="92" rx="6" fill="#075872" fill-opacity="0.411"/>
+<g text-anchor="middle" fill="#082737">
+<text x="69" y="39" font-size="22" font-weight="700">0,1316</text>
+<text x="69" y="67" font-size="16">17,1%</text></g></g>
+<g transform="translate(180 242)">
+<rect width="138" height="92" rx="6" fill="#075872" fill-opacity="0.432"/>
+<g text-anchor="middle" fill="#082737">
+<text x="69" y="39" font-size="22" font-weight="700">0,1381</text>
+<text x="69" y="67" font-size="16">18,0%</text></g></g>
+<text x="493" y="125" font-size="20" font-weight="600" text-anchor="middle">EfficientNet-B0</text>
+<g transform="translate(352 144)">
+<rect width="138" height="92" rx="6" fill="#075872" fill-opacity="0.500"/>
+<g text-anchor="middle" fill="#082737">
+<text x="69" y="39" font-size="22" font-weight="700">0,0556</text>
+<text x="69" y="67" font-size="16">20,8%</text></g></g>
+<g transform="translate(496 144)">
+<rect width="138" height="92" rx="6" fill="#075872" fill-opacity="0.774"/>
+<g text-anchor="middle" fill="white">
+<text x="69" y="39" font-size="22" font-weight="700">0,0861</text>
+<text x="69" y="67" font-size="16">32,2%</text></g></g>
+<g transform="translate(352 242)">
+<rect width="138" height="92" rx="6" fill="#075872" fill-opacity="0.716"/>
+<g text-anchor="middle" fill="white">
+<text x="69" y="39" font-size="22" font-weight="700">0,0796</text>
+<text x="69" y="67" font-size="16">29,8%</text></g></g>
+<g transform="translate(496 242)">
+<rect width="138" height="92" rx="6" fill="#075872" fill-opacity="0.411"/>
+<g text-anchor="middle" fill="#082737">
+<text x="69" y="39" font-size="22" font-weight="700">0,0457</text>
+<text x="69" y="67" font-size="16">17,1%</text></g></g>
+<text x="809" y="125" font-size="20" font-weight="600" text-anchor="middle">Xception</text>
+<g transform="translate(668 144)">
+<rect width="138" height="92" rx="6" fill="#075872" fill-opacity="0.233"/>
+<g text-anchor="middle" fill="#082737">
+<text x="69" y="39" font-size="22" font-weight="700">0,0036</text>
+<text x="69" y="67" font-size="16">9,7%</text></g></g>
+<g transform="translate(812 144)">
+<rect width="138" height="92" rx="6" fill="#075872" fill-opacity="0.873"/>
+<g text-anchor="middle" fill="white">
+<text x="69" y="39" font-size="22" font-weight="700">0,0136</text>
+<text x="69" y="67" font-size="16">36,4%</text></g></g>
+<g transform="translate(668 242)">
+<rect width="138" height="92" rx="6" fill="#075872" fill-opacity="0.278"/>
+<g text-anchor="middle" fill="#082737">
+<text x="69" y="39" font-size="22" font-weight="700">0,0043</text>
+<text x="69" y="67" font-size="16">11,6%</text></g></g>
+<g transform="translate(812 242)">
+<rect width="138" height="92" rx="6" fill="#075872" fill-opacity="1.000"/>
+<g text-anchor="middle" fill="white">
+<text x="69" y="39" font-size="22" font-weight="700">0,0158</text>
+<text x="69" y="67" font-size="16">42,3%</text></g></g>
+<text x="30" y="375" font-size="16">Vị trí ô tương ứng với vị trí trong khung hình. Màu đậm hơn biểu thị tỷ trọng lớn hơn trong từng mạng.</text>
+<text x="30" y="401" font-size="16">Tỷ trọng là độ lớn trung bình của vùng chia cho tổng độ lớn của bốn vùng. Không dùng để đo độ chính xác.</text>
+</g></svg>
