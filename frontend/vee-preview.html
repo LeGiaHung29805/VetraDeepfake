@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Vee · Bộ trạng thái</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f6f8f6;
+        color: #143e34;
+        font: 16px/1.5 system-ui;
+      }
+      main {
+        max-width: 1120px;
+        margin: auto;
+        padding: 24px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 22px;
+      }
+      h1,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 26px;
+      }
+      p {
+        color: #50675f;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+        border: 1px solid #d4e3dc;
+        color: inherit;
+        border-radius: 16px;
+        background: white;
+        padding: 14px;
+      }
+      button[aria-pressed='true'] {
+        border-color: #08735e;
+        box-shadow: 0 0 0 2px #08735e;
+      }
+      section {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+        gap: 12px;
+      }
+      section button {
+        display: grid;
+        justify-items: center;
+        gap: 7px;
+        font-size: 15px;
+      }
+      section .vee {
+        width: 144px;
+      }
+      small {
+        font-size: 11px;
+        color: #60756e;
+        letter-spacing: 0.05em;
+      }
+      @media (max-width: 530px) {
+        main {
+          padding: 12px;
+        }
+        section {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 8px;
+        }
+        section button {
+          padding: 10px 4px;
+          font-size: 13px;
+        }
+        section .vee {
+          width: min(32vw, 130px);
+        }
+        small {
+          font-size: 10px;
+          overflow-wrap: anywhere;
+          max-width: 100%;
+        }
+      }
+      dialog {
+        border: 0;
+        border-radius: 22px;
+        text-align: center;
+        color: inherit;
+        width: min(92vw, 470px);
+      }
+      dialog::backdrop {
+        background: #10312cc4;
+      }
+      dialog h2 {
+        margin: 8px 0;
+      }
+      dialog img {
+        display: block;
+        width: 100%;
+        height: min(50vh, 370px);
+        object-fit: contain;
+        background: #fff6e9;
+        border-radius: 16px;
+        margin: 12px 0;
+      }
+      dialog button {
+        background: #075e4c;
+        color: white;
+        width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/tests/vee-preview.tsx"></script>
+  </body>
+</html>

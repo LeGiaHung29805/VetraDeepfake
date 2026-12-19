@@ -21,7 +21,8 @@ import {
 } from '../../shared/context'
 import { assess, interpret, next, questions, summary, type Choice } from './flow'
 import { Pause, PlayCircle } from 'lucide-react'
-import { Vee } from './Vee'
+import { Vee, useEvidenceFocus, type EvidenceFocus } from './Vee'
+import type { VeeState } from './veeStates'
 import { FeedbackForm } from './FeedbackForm'
 import { Update } from './Update'
 import { Consent } from './Consent'
@@ -33,11 +34,13 @@ function Player({
   item,
   player,
   active,
+  onInspect,
 }: {
   item: Session
   player: React.RefObject<HTMLVideoElement | null>
   feedback: (target: string) => void
   active: boolean
+  onInspect: (focus: EvidenceFocus) => void
 }) {
   const s = item.scenario
   const [error, setError] = useState(false)
@@ -95,7 +98,7 @@ function Player({
         ) : (
           <p>Đoạn mẫu không có lời nói đủ rõ.</p>
         )}
-        <CaseEvidence player={player} item={item} feedback={feedback} />
+        <CaseEvidence onInspect={onInspect} player={player} item={item} feedback={feedback} />
       </div>
     </section>
   )
@@ -243,26 +246,32 @@ export function Review({ goBack, item, update, advice, settings, remember, remov
         .join('\n')
     : ''
   const [paused, setPaused] = useState(false)
-  const state =
-    busy === 'open'
-      ? 'ready'
-      : busy
-        ? 'thinking'
-        : result?.tone === 'high'
-          ? 'high'
-          : result?.tone === 'medium'
-            ? 'medium'
-            : result?.tone === 'low'
-              ? 'low'
-              : result
-                ? 'unknown'
-                : pending
-                  ? 'confirm'
-                  : asking
-                    ? draft.trim()
-                      ? 'writing'
-                      : 'ask'
-                    : 'check'
+  const state: VeeState = result
+    ? result.tone === 'high'
+      ? 'PAUSE'
+      : result.tone === 'medium'
+        ? 'VERIFY'
+        : result.tone === 'low'
+          ? 'NO_MATCH'
+          : 'INCONCLUSIVE'
+    : busy === 'open'
+      ? 'READY'
+      : busy === 'finish'
+        ? 'RECOMPUTE_ADVICE'
+        : busy
+          ? 'CONTEXT_ACK'
+          : pending
+            ? 'VERIFY'
+            : hint
+              ? 'INCONCLUSIVE'
+              : asking
+                ? draft.trim()
+                  ? 'WAITING'
+                  : 'ASK_CONTEXT'
+                : s.id === '08'
+                  ? 'EVIDENCE_UNAVAILABLE'
+                  : 'EXPLAIN_EVIDENCE'
+  const { focus, setFocus } = useEvidenceFocus(state)
   const both = answers.length > 1
   const resultBox = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -346,6 +355,7 @@ export function Review({ goBack, item, update, advice, settings, remember, remov
             item={item}
             player={player}
             active={active}
+            onInspect={setFocus}
             feedback={(target) =>
               update({
                 feedback: [...item.feedback, { target, reason: 'Đoạn chưa đúng' }],
@@ -353,9 +363,9 @@ export function Review({ goBack, item, update, advice, settings, remember, remov
             }
           />
         </div>
-        <section className={'panel chat ' + state} aria-label="Trò chuyện với Vee">
+        <section className={'panel chat ' + (result?.tone ?? '')} aria-label="Trò chuyện với Vee">
           <div className="companion" data-paused={paused}>
-            <Vee state={state} />
+            <Vee state={state} focus={focus} />
             <button
               className="vee-toggle"
               aria-label={paused ? 'Phát hoạt họa Vee' : 'Tạm dừng hoạt họa Vee'}

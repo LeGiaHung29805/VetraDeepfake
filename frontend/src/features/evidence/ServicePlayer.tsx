@@ -1,3 +1,4 @@
+import type { EvidenceFocus } from '../verification/Vee'
 import { useEffect, useRef, useState, type RefObject } from 'react'
 import { Play, FolderOpen } from 'lucide-react'
 import { EvidenceChannels } from './CaseEvidence'
@@ -7,11 +8,13 @@ export function ServicePlayer({
   manifest,
   user,
   player,
+  onInspect,
   onLostAccess,
 }: {
   manifest: OwnerManifest
   user: User
   player: RefObject<HTMLVideoElement | null>
+  onInspect?: (focus: EvidenceFocus) => void
   onLostAccess: () => void
 }) {
   const [ready, setReady] = useState(false)
@@ -155,6 +158,7 @@ export function ServicePlayer({
           )}
         </div>
         <EvidenceChannels
+          onInspect={onInspect}
           sample={manifest.sample}
           span={span}
           player={player}

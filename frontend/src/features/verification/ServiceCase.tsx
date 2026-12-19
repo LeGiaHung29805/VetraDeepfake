@@ -22,7 +22,8 @@ import Verification, {
 import { hasDirectAuth } from '../history/server'
 import { scenarios } from '../scenarios/Scenarios'
 import { ServicePlayer } from '../evidence/ServicePlayer'
-import { Vee, type Pose } from './Vee'
+import { Vee, useEvidenceFocus } from './Vee'
+import { resultState, type VeeState } from './veeStates'
 import { scopes } from './Consent'
 import { clock } from '../evidence/manifest'
 import { Status } from '../../shared/Status'
@@ -44,6 +45,7 @@ const reasons: Record<string, string> = {
 }
 export function ServiceCase({ workspace, rid }: { workspace: Workspace; rid: string }) {
   const { item, user } = workspace
+  const [paused, pause] = useState(false)
   const [remove, setRemove] = useState(false)
   if (!item)
     return (
@@ -61,6 +63,26 @@ export function ServiceCase({ workspace, rid }: { workspace: Workspace; rid: str
           ← Về lịch sử
         </a>
         <div className="panel block">
+          <div className="companion" data-paused={paused}>
+            <Vee
+              state={
+                item.state === 'QUEUED'
+                  ? 'QUEUED'
+                  : item.state === 'CANCELLED'
+                    ? 'CANCELLED'
+                    : item.state === 'RUNNING'
+                      ? 'AWAITING_RESULT'
+                      : 'INCONCLUSIVE'
+              }
+            />
+            <button
+              className="vee-toggle"
+              aria-label={paused ? 'Phát hoạt họa Vee' : 'Tạm dừng hoạt họa Vee'}
+              onClick={() => pause(!paused)}
+            >
+              {paused ? <Play /> : <Pause />}
+            </button>
+          </div>
           <h1>
             {item.state === 'FAILED'
               ? 'Chưa xử lý được video'
@@ -136,23 +158,36 @@ function ServiceReview({
   const manifest = item.manifest
   const segment = manifest?.evidence[0]
   const scenario = scenarios.find((s) => s.id === manifest?.sample)
-  const pose: Pose = busy
-    ? 'thinking'
-    : done
-      ? decision?.action === 'PAUSE'
-        ? 'high'
-        : decision?.action === 'VERIFY'
-          ? 'medium'
-          : decision?.action === 'NO_MATCH'
-            ? 'ready'
-            : 'unknown'
-      : pending
-        ? 'confirm'
-        : step === 1
-          ? 'ask'
-          : step === 2
-            ? 'check'
-            : 'ready'
+  const tone =
+    decision?.action === 'PAUSE'
+      ? 'high'
+      : decision?.action === 'VERIFY'
+        ? 'medium'
+        : decision?.action === 'NO_MATCH'
+          ? 'low'
+          : 'unknown'
+  const veeState: VeeState = done
+    ? resultState(decision?.action)
+    : expired
+      ? 'STALE_RESPONSE'
+      : error
+        ? 'INCONCLUSIVE'
+        : busy
+          ? ctx
+            ? 'RECOMPUTE_ADVICE'
+            : 'WAITING'
+          : pending
+            ? 'VERIFY'
+            : step === 1
+              ? draft.trim()
+                ? 'WAITING'
+                : 'ASK_CONTEXT'
+              : step === 2
+                ? 'EXPLAIN_EVIDENCE'
+                : !manifest
+                  ? 'EVIDENCE_UNAVAILABLE'
+                  : 'READY'
+  const { focus, setFocus } = useEvidenceFocus(veeState)
   const eligible = ctx?.facts.some(
     (f) => f.value === 'YES' && ['AUTH', 'PAY', 'APP', 'RECOVER', 'DUBBED'].includes(f.code),
   )
@@ -231,6 +266,7 @@ function ServiceReview({
               manifest={manifest}
               user={workspace.user!}
               player={player}
+              onInspect={setFocus}
               onLostAccess={workspace.refresh}
             />
           ) : (
@@ -241,11 +277,11 @@ function ServiceReview({
           )}
         </div>
         <section
-          className={'panel chat service-chat ' + (done ? pose : '')}
+          className={'panel chat service-chat ' + (done ? tone : '')}
           aria-label="Trò chuyện với Vee"
         >
           <div className="companion" data-paused={paused}>
-            <Vee state={pose} />
+            <Vee state={veeState} focus={focus} />
             <button
               className="vee-toggle"
               aria-label={paused ? 'Phát hoạt họa Vee' : 'Tạm dừng hoạt họa Vee'}

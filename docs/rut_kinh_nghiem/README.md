@@ -1,5 +1,7 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+**Frontend 001 · Vee 36** · Đã đối chiếu SHA-256 theo manifest gói thiết kế. Kiểm ảnh 512 × 512 và khung tròn ở kích thước thật để tránh cắt tai. Giữ quyết định độc lập với tư thế khi chuyển tab bằng chứng. Kiểm thử mới kiểm ảnh giải mã, vị trí và chuyển động thay cho tọa độ mắt trong SVG cũ. Trang xem toàn thân nằm ngoài bản build ứng dụng.
+
 ## 19/12/2026 · Checkout và nhả nhánh sau push
 
 Phân biệt giao với commit tính năng và giao với toàn bộ chênh lệch hai nhánh. Cây E ở nền 165d326 nên 12 tệp trùng phần specs trở thành 417 đường dẫn có thể chặn checkout. Sao lưu tệp, index/worktree binary diff và SHA-256 ra ngoài Git trước thao tác. Dùng worktree riêng để review. Sau push xác minh remote, chuyển detached HEAD tại commit bàn giao. Không tự stash cây đang được dùng.

@@ -1,3 +1,4 @@
+import type { EvidenceFocus } from '../verification/Vee'
 import { useState, useEffect, useRef, type RefObject } from 'react'
 import { AudioLines, Eye, MessageSquareText, ScanLine, Play } from 'lucide-react'
 import type { Session } from '../../shared/context'
@@ -24,11 +25,13 @@ const lanes = [
 export function CaseEvidence({
   item,
   player,
+  onInspect,
   initial = 2,
   feedback,
 }: {
   item: Session
   player: RefObject<HTMLVideoElement | null>
+  onInspect?: (focus: EvidenceFocus) => void
   initial?: number
   feedback?: (target: string) => void
 }) {
@@ -40,6 +43,7 @@ export function CaseEvidence({
       description={s.question}
       span={fixture(s.id)?.segment}
       player={player}
+      onInspect={onInspect}
       initial={initial}
       feedback={feedback}
       reported={(target) => item.feedback.some((f) => f.target === target)}
@@ -54,6 +58,7 @@ export function EvidenceChannels({
   description,
   span,
   player,
+  onInspect,
   initial = 2,
   feedback,
   reported,
@@ -64,6 +69,7 @@ export function EvidenceChannels({
   description: string
   span?: Span | null
   player: RefObject<HTMLVideoElement | null>
+  onInspect?: (focus: EvidenceFocus) => void
   initial?: number
   feedback?: (target: string) => void
   reported?: (target: string) => boolean
@@ -126,7 +132,14 @@ export function EvidenceChannels({
     <section className="case-evidence" aria-label="Bằng chứng theo đoạn">
       <div className="lanes">
         {lanes.map(([label, Icon], i) => (
-          <button key={label} aria-pressed={lane === i} onClick={() => choose(i)}>
+          <button
+            key={label}
+            aria-pressed={lane === i}
+            onClick={() => {
+              choose(i)
+              onInspect?.((['visual', 'audio', 'content', 'sync'] as const)[i])
+            }}
+          >
             <Icon />
             {label}
           </button>

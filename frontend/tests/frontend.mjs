@@ -26,6 +26,21 @@ try {
     console.error(err)
     process.exitCode = 1
   })
+  await page.goto(server.resolvedUrls.local[0] + 'vee-preview.html')
+  await page.locator('.vee-art').first().waitFor()
+  const states = await page.locator('.vee').evaluateAll(async (nodes) =>
+    Promise.all(
+      nodes.map(async (node) => {
+        const img = node.querySelector('img')
+        await img.decode()
+        return [node.dataset.state, img.src, img.naturalWidth, img.naturalHeight]
+      }),
+    ),
+  )
+  assert.equal(new Set(states.map((s) => s[0])).size, 36)
+  assert.equal(new Set(states.map((s) => s[1])).size, 12)
+  assert(states.every((s) => s[2] === 512 && s[3] === 512))
+  console.log('Vee 36 states / 12 poses OK')
   await page.goto(server.resolvedUrls.local[0], { waitUntil: 'networkidle' })
   const click = (t) => page.getByText(t, { exact: true }).first().click(),
     check = (t) => page.getByText(t, { exact: false }).first().waitFor()
@@ -88,7 +103,7 @@ try {
     await click('Nhờ chuyển tiền')
     await check('giục bạn chuyển tiền ngay')
     assert.equal((await page.locator('.companion').innerText()).trim(), '')
-    await page.locator('.vee.ask').waitFor()
+    await page.locator('.vee[data-state="ASK_CONTEXT"]').waitFor()
     if (width === 1440) await page.setViewportSize({ width: 881, height: 850 })
     const question = await page.locator('.current-question').boundingBox()
     const feed = await page.locator('.conversation').boundingBox()
@@ -114,16 +129,24 @@ try {
     assert(vee.width >= (width < 768 ? 74 : 110))
     const quote = await page.locator('.quote-link').boundingBox()
     assert(quote.x + quote.width <= vee.x)
-    const eyes = await page
-      .locator('.vee .eye')
-      .evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().x))
-    assert(eyes[1] > eyes[0] + 10)
+    await page.locator('.vee-art').evaluate((img) => img.decode())
+    assert.equal(await page.locator('.vee-art').evaluate((img) => img.naturalWidth), 512)
     assert.equal(
       await page.locator('.vee').evaluate((el) => el.getAnimations({ subtree: true }).length),
       0,
     )
     await fits()
     await snap('review', width)
+    for (const [label, pose] of [
+      ['Hình ảnh', 'inspect_visual'],
+      ['Giọng nói', 'inspect_audio'],
+      ['Đồng bộ', 'compare'],
+      ['Nội dung', 'explain'],
+    ]) {
+      await page.locator('.lanes').getByRole('button', { name: label, exact: true }).click()
+      await page.locator('.vee .pose-' + pose).waitFor()
+      assert.equal(await page.locator('.vee').getAttribute('data-state'), 'ASK_CONTEXT')
+    }
     const noRisk = () => absent('Rủi ro khi làm theo')
     await noRisk()
     await page.getByRole('button', { name: /Đối chiếu lời nhắn/ }).press('Enter')
@@ -322,7 +345,7 @@ try {
   }
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await click('Nhờ chuyển tiền')
-  await page.locator('.vee.ask').waitFor()
+  await page.locator('.vee[data-state="ASK_CONTEXT"]').waitFor()
   const loops = () =>
     page
       .locator('.vee')
@@ -334,31 +357,31 @@ try {
               (a) => a.effect.getTiming().iterations === Infinity && a.playState === 'running',
             ).length,
       )
-  assert((await loops()) >= 5)
+  assert((await loops()) >= 2)
   await page.getByLabel('Tạm dừng hoạt họa Vee').click()
   assert.equal(await loops(), 0)
   await page.getByLabel('Phát hoạt họa Vee').click()
   await page.getByLabel('Trả lời Vee').fill('Có')
-  await page.locator('.vee.writing').waitFor()
-  assert((await loops()) >= 5)
+  await page.locator('.vee[data-state="WAITING"]').waitFor()
+  assert((await loops()) >= 2)
   await page.getByLabel('Trả lời Vee').fill('')
   await check('giục bạn chuyển tiền ngay')
   await page.getByRole('button', { name: 'Có', exact: true }).click()
   const animation = (selector) =>
     page.locator(selector).evaluate((el) => getComputedStyle(el).animationName)
-  assert.equal(await animation('.vee.thinking .body'), 'ponder')
+  assert.equal(await animation('.vee[data-state="CONTEXT_ACK"] .vee-art'), 'vee-nod')
   await click('Xem kết quả')
   await absent('Rủi ro khi làm theo')
   await check('Rủi ro khi làm theo')
-  assert.equal(await animation('.vee.high .shield'), 'badge-float')
-  assert.equal(await animation('.vee.high .body'), 'nod')
+  assert.equal(await animation('.vee[data-state="PAUSE"] .shield'), 'vee-badge')
+  assert.equal(await animation('.vee[data-state="PAUSE"] .vee-art'), 'vee-steady')
   await click('Quay lại')
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await click('Phim tạo bằng AI')
   await page.getByRole('button', { name: 'Có', exact: true }).click()
   await click('Xem kết quả')
   await check('Thấp')
-  assert.equal(await animation('.vee.low .shield'), 'none')
+  assert.equal(await animation('.vee[data-state="NO_MATCH"] .shield'), 'none')
   await click('Quay lại')
   for (const title of ['Phỏng vấn lồng tiếng', 'Lấy lại tài khoản']) {
     await click('Xem tất cả')
