@@ -1,5 +1,7 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+**Kiểm bản sau khi hợp nhất vào develop** · Fast-forward trong worktree riêng để giữ thư mục làm việc đang dùng. Chạy bản HTTPS từ chính cây mã đã hợp nhất. Giữ kiểm luồng ghi trên schema PostgreSQL thử nghiệm và kiểm bản đang mở bằng các thao tác chỉ đọc. Đối chiếu ảnh bước 2–4 mới tạo với kích thước viewport, thay vì dùng lại ảnh từ nhánh review.
+
 **Vee · Thao tác chính trong khung nhìn** · Sau khi mở tùy chọn bằng chứng, `flex: 1` ở vỏ User đẩy nút **Xem kết quả** khỏi màn hình 1280 × 720. Giữ kích thước khung theo viewport và cho phần nội dung phụ cuộn trong vùng riêng. Dùng Playwright đo tọa độ câu hỏi, video và nút ở từng kích thước, vì kiểm từ khóa có thể vẫn qua khi thành phần nằm dưới màn hình. Ca OTP có thể vào thẳng bước xác nhận. Kịch bản mở hồ sơ cần chờ cả bước hỏi và bước xác nhận.
 
 **Tách User và STAFF** · Điều hướng nội bộ đặt ở cổng nhân sự, quyền STAFF/TOTP giữ ở backend. Dùng liên kết cũ để chuyển tới cổng mới. Bài kiểm thử xác nhận khách và User không có link nội bộ, Escape khôi phục focus, hồ sơ mới nhận đúng MANUAL_ONLY khi tắt hỏi. Chạy build xong rồi mới kiểm Chromium trên bản dist.
