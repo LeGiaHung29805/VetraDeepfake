@@ -1,0 +1,224 @@
+{
+  "acceptance": "PARTIAL_SYNTHETIC_REAL_BLOCKED",
+  "runs": [
+    {
+      "status": "MEASURED_SYNTHETIC",
+      "real_inference": "BLOCKED_010_T005_AND_APPROVED_BUNDLE",
+      "workers": 1,
+      "device": "cpu",
+      "os": "Windows",
+      "source": "allowlisted-fixture-native-decode",
+      "pipeline_id": "fixture",
+      "bundle_manifest_sha256": "df0b136d9bcdd562e9dc1f58bc7b7ca1ae8ba466709ff0d8c5db5fc2b14309f8",
+      "fixtures_manifest_sha256": "5d7d386df5b7648a4dc2e92812071032780623881d952ab67695331e255d2ad1",
+      "workload": {
+        "samples": 12,
+        "repetitions": 2,
+        "arrival_interval_ms": 50.0,
+        "queue_capacity": 16,
+        "cold_readiness_excluded": true
+      },
+      "budget": {
+        "p95_total_ms": 60000,
+        "declared_before_run": true,
+        "scope": "local fixture pipeline; not a production SLO"
+      },
+      "http": {
+        "accepted": 12,
+        "rejected_429": 0,
+        "unavailable_503": 0
+      },
+      "resource_scope": "API and worker share one process; process high-water RSS only. ffmpeg child RSS and GPU not measured.",
+      "counts": {
+        "cases": 12,
+        "finalizations": 0,
+        "finalized_cases": 0,
+        "unfinalized_cases": 12,
+        "accepted": 12,
+        "rejected": 0,
+        "attempts": 12,
+        "retries": 0,
+        "duplicate_commands": 0,
+        "duplicate_deliveries": 0,
+        "error_events": 0,
+        "affected_cases": 0,
+        "timeout_events": 0,
+        "timeout_cases": 0,
+        "completed": 12,
+        "completion_events": 12,
+        "explain_calls": 0,
+        "kb_matches": 0,
+        "revoked": 0
+      },
+      "latency": {
+        "wait": {
+          "n": 12,
+          "missing": 0,
+          "p50_ms": 10223.0,
+          "p95_ms": 18355.0,
+          "reason": null
+        },
+        "process": {
+          "n": 12,
+          "missing": 0,
+          "p50_ms": 1312.0,
+          "p95_ms": 1766.0,
+          "reason": null
+        },
+        "total": {
+          "n": 12,
+          "missing": 0,
+          "p50_ms": 11609.0,
+          "p95_ms": 19673.0,
+          "reason": null
+        }
+      }
+    },
+    {
+      "status": "MEASURED_SYNTHETIC",
+      "real_inference": "BLOCKED_010_T005_AND_APPROVED_BUNDLE",
+      "workers": 2,
+      "device": "cpu",
+      "os": "Windows",
+      "source": "allowlisted-fixture-native-decode",
+      "pipeline_id": "fixture",
+      "bundle_manifest_sha256": "df0b136d9bcdd562e9dc1f58bc7b7ca1ae8ba466709ff0d8c5db5fc2b14309f8",
+      "fixtures_manifest_sha256": "5d7d386df5b7648a4dc2e92812071032780623881d952ab67695331e255d2ad1",
+      "workload": {
+        "samples": 12,
+        "repetitions": 2,
+        "arrival_interval_ms": 50.0,
+        "queue_capacity": 16,
+        "cold_readiness_excluded": true
+      },
+      "budget": {
+        "p95_total_ms": 60000,
+        "declared_before_run": true,
+        "scope": "local fixture pipeline; not a production SLO"
+      },
+      "http": {
+        "accepted": 12,
+        "rejected_429": 0,
+        "unavailable_503": 0
+      },
+      "resource_scope": "API and worker share one process; process high-water RSS only. ffmpeg child RSS and GPU not measured.",
+      "counts": {
+        "cases": 12,
+        "finalizations": 0,
+        "finalized_cases": 0,
+        "unfinalized_cases": 12,
+        "accepted": 12,
+        "rejected": 0,
+        "attempts": 12,
+        "retries": 0,
+        "duplicate_commands": 0,
+        "duplicate_deliveries": 0,
+        "error_events": 0,
+        "affected_cases": 0,
+        "timeout_events": 0,
+        "timeout_cases": 0,
+        "completed": 12,
+        "completion_events": 12,
+        "explain_calls": 0,
+        "kb_matches": 0,
+        "revoked": 0
+      },
+      "latency": {
+        "wait": {
+          "n": 12,
+          "missing": 0,
+          "p50_ms": 5112.0,
+          "p95_ms": 9972.0,
+          "reason": null
+        },
+        "process": {
+          "n": 12,
+          "missing": 0,
+          "p50_ms": 1262.0,
+          "p95_ms": 2070.0,
+          "reason": null
+        },
+        "total": {
+          "n": 12,
+          "missing": 0,
+          "p50_ms": 6374.0,
+          "p95_ms": 12043.0,
+          "reason": null
+        }
+      }
+    },
+    {
+      "status": "MEASURED_SYNTHETIC",
+      "real_inference": "BLOCKED_010_T005_AND_APPROVED_BUNDLE",
+      "workers": 4,
+      "device": "cpu",
+      "os": "Windows",
+      "source": "allowlisted-fixture-native-decode",
+      "pipeline_id": "fixture",
+      "bundle_manifest_sha256": "df0b136d9bcdd562e9dc1f58bc7b7ca1ae8ba466709ff0d8c5db5fc2b14309f8",
+      "fixtures_manifest_sha256": "5d7d386df5b7648a4dc2e92812071032780623881d952ab67695331e255d2ad1",
+      "workload": {
+        "samples": 12,
+        "repetitions": 2,
+        "arrival_interval_ms": 50.0,
+        "queue_capacity": 16,
+        "cold_readiness_excluded": true
+      },
+      "budget": {
+        "p95_total_ms": 60000,
+        "declared_before_run": true,
+        "scope": "local fixture pipeline; not a production SLO"
+      },
+      "http": {
+        "accepted": 12,
+        "rejected_429": 0,
+        "unavailable_503": 0
+      },
+      "resource_scope": "API and worker share one process; process high-water RSS only. ffmpeg child RSS and GPU not measured.",
+      "counts": {
+        "cases": 12,
+        "finalizations": 0,
+        "finalized_cases": 0,
+        "unfinalized_cases": 12,
+        "accepted": 12,
+        "rejected": 0,
+        "attempts": 12,
+        "retries": 0,
+        "duplicate_commands": 0,
+        "duplicate_deliveries": 0,
+        "error_events": 0,
+        "affected_cases": 0,
+        "timeout_events": 0,
+        "timeout_cases": 0,
+        "completed": 12,
+        "completion_events": 12,
+        "explain_calls": 0,
+        "kb_matches": 0,
+        "revoked": 0
+      },
+      "latency": {
+        "wait": {
+          "n": 12,
+          "missing": 0,
+          "p50_ms": 4227.0,
+          "p95_ms": 6614.0,
+          "reason": null
+        },
+        "process": {
+          "n": 12,
+          "missing": 0,
+          "p50_ms": 1686.0,
+          "p95_ms": 2053.0,
+          "reason": null
+        },
+        "total": {
+          "n": 12,
+          "missing": 0,
+          "p50_ms": 5759.0,
+          "p95_ms": 8015.0,
+          "reason": null
+        }
+      }
+    }
+  ]
+}

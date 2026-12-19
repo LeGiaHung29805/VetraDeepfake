@@ -81,6 +81,8 @@ export default function HostedApp() {
         <RetentionDialog
           notice={workspace.admission.notice}
           busy={busy}
+          error={error}
+          retryIn={workspace.retryIn}
           confirm={() => void workspace.confirmSample()}
           close={workspace.cancelAdmission}
         />
@@ -133,7 +135,7 @@ export default function HostedApp() {
           </div>
         </div>
       </header>
-      {error && (
+      {error && !workspace.admission && (
         <div className="wrap service-error" role="alert">
           {workspace.veeState && <Vee state={workspace.veeState} />}
           {error}
@@ -216,7 +218,9 @@ export default function HostedApp() {
             open={(receipt) => void workspace.openReceipt(receipt)}
             more={() => void workspace.moreReceipts()}
           />
-          <p>Tiếp tục xác minh hoặc xem lại hướng dẫn đã chốt. Hồ sơ thử được giữ tối đa 7 ngày.</p>
+          <p>
+            Tiếp tục xác minh hoặc xem lại hướng dẫn đã chốt. Hồ sơ thử được giữ tối đa 7 ngày.
+          </p>
           {workspace.busy && !workspace.page.items.length ? (
             <Status message="Đang tải lịch sử…" />
           ) : !workspace.page.items.length ? (
@@ -296,9 +300,9 @@ export default function HostedApp() {
                   <em>trước khi tin.</em>
                 </h1>
                 <p>
-                  Cùng Vee xem lại lời nhắn, bổ sung ngữ cảnh và tìm hành động phù hợp. Bắt đầu với
-                  sáu tình huống mẫu. Kết quả giúp bạn chọn bước xác minh tiếp theo. Danh tính người
-                  gửi cần được xác minh riêng.
+                  Cùng Vee xem lại lời nhắn, bổ sung ngữ cảnh và tìm hành động phù hợp. Bắt đầu
+                  với sáu tình huống mẫu. Kết quả giúp bạn chọn bước xác minh tiếp theo. Danh
+                  tính người gửi cần được xác minh riêng.
                 </p>
                 <a href="#mau" className="primary">
                   Cùng Vee kiểm chứng

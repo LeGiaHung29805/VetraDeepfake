@@ -62,7 +62,12 @@ def measure(digest):
     }
 
 
-def run_once(worker):
+def run_once(worker, *, worker_count=1):
+    with telemetry.worker_scope(worker_count):
+        return _run_once(worker)
+
+
+def _run_once(worker):
     with worker.begin() as c:
         job = claim(c, uuid4().hex, synthetic_only=True)
         if not job:
@@ -98,10 +103,13 @@ def reject_unknown_object(_):
     raise OSError("No object store configured")
 
 
-def lifespan_for(db):
+def lifespan_for(db, *, runtime=None):
+    from ..analysis.runtime import Runtime
+
+    runtime = runtime or Runtime.from_env()
     stop = Event()
 
-    def loop():
+    def loop(index, instance):
         from ..knowledge_sources.scanner import run_once as scan_once
 
         due = 0
@@ -115,13 +123,20 @@ def lifespan_for(db):
                         stop.wait(0.5)
                         continue
                 if time.monotonic() >= heartbeat_due:
-                    telemetry.tick(db.app)
+                    telemetry.tick(
+                        db.app,
+                        workers=runtime.workers,
+                        worker_instance=instance,
+                        include_api=index == 0,
+                    )
                     heartbeat_due = time.monotonic() + 10
-                if time.monotonic() >= due:
+                if index == 0 and time.monotonic() >= due:
                     due = time.monotonic() + 60
                     sweep(db, reject_unknown_object)
-                analysis_work = run_once(db.worker)
-                scan_work = scan_once(db.worker)
+                analysis_work = runtime.mode == "fixture" and run_once(
+                    db.worker, worker_count=runtime.workers
+                )
+                scan_work = index == 0 and scan_once(db.worker)
                 if not analysis_work and not scan_work:
                     stop.wait(0.5)
             except (SQLAlchemyError, Problem, OSError):
@@ -130,12 +145,17 @@ def lifespan_for(db):
 
     @asynccontextmanager
     async def lifespan(app):
-        thread = Thread(target=loop, daemon=True)
-        thread.start()
+        threads = [
+            Thread(target=loop, args=(index, uuid4()), daemon=True)
+            for index in range(runtime.workers)
+        ]
+        for thread in threads:
+            thread.start()
         try:
             yield
         finally:
             stop.set()
-            thread.join(15)
+            for thread in threads:
+                thread.join(15)
 
     return lifespan

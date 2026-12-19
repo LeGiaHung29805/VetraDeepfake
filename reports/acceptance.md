@@ -1,5 +1,12 @@
 # Nghiệm thu Vetra
 
+## 20/12/2026 · Backend/001 T008–T009 · PARTIAL_SYNTHETIC
+
+[Báo cáo](backend-001-readiness-load.md) · [Số đo](backend-001-load.json). Đã nối ready với tiếp nhận, probe/giải mã MP4/MOV/WebM tổng hợp và I/O thư mục riêng, cấu hình queue/1–2–4 worker, heartbeat/telemetry và frontend xử lý429/503/Retry-After, giữ intent/hồ sơ khi thử lại/poll. Không thêm migration/bảng; không thay agent/training. Load12 mẫu/cấu hình: cả ba12/12 hoàn tất,0 lỗi/timeout/missing; P95 total19,673/12,043/8,015giây, ngân sách mẫu60giây khai báo trước. Queue cạnh tranh và đóng kết nối DB thật của schema thử kiểm429/503/rollback/phục hồi riêng. Không dùng thời lượng pytest làm P95.
+
+Các lượt6/6 load,20/20 hồi quy,3/3 pool/decoder,14/14 monitoring/kho/contracts đều đạt (có trùng, không cộng). Sau sửa metadata HTTP,1/1 ca rejection4 worker và12/12 monitoring/contracts kiểm lại đạt. API frontend4/4, build/TypeScript, Ruff/định dạng/42 checksum đạt. Kiểm HTTP qua Vite5192→FastAPI8464 có đăng nhập/ready/429/503/retry cùng mã/ABSTAIN; chứng chỉ cũ được kiểm chain/hostname, không cài CA. Review UI trực tiếp BLOCKED vì công cụ không có kết nối browser, không mở Chrome cá nhân. T008–T009 giữ mở nghiệm thu thật: còn010 T005/IN07, bundle được duyệt và kho media theo hồ sơ; workspace probe không thay kho riêng thật, không tuyên bố toàn bộ A20 đạt.
+
+
 ## 20/12/2026 · Merge 006 vào develop
 
 [Biên bản](merge-backend-006-develop.md): merge fix/backend-006-local-search-review1a3da93 lên develop35e4bdd, không xung đột và mã giữ nguyên bản đã review. Kiểm lại8/8 contracts, typecheck/build và42 checksum đạt; chỉ thêm báo cáo/bàn giao, không đổi agent/training, database hoặc dịch vụ. Chỉ cập nhật develop; main165d326 giữ nguyên. Bằng chứng chức năng tiếp tục theo review local006 bên dưới, không tính chạy lại toàn bộ hồi quy trong lượt merge này.

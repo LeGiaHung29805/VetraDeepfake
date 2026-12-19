@@ -9,7 +9,11 @@ import {
   type Assessment,
   type Grants,
 } from '../features/history/server'
-import { knownVeeState, serviceErrorState, type VeeState } from '../features/verification/veeStates'
+import {
+  knownVeeState,
+  serviceErrorState,
+  type VeeState,
+} from '../features/verification/veeStates'
 import { mediaPath, readManifest, type OwnerManifest } from '../features/evidence/manifest'
 import type { CaseRetention, DeletionReceipt, DeletionPage, RetentionNotice } from './retention'
 
@@ -27,6 +31,14 @@ export function useWorkspace(requestId?: string) {
   const [busy, setBusy] = useState(false)
   const [checking, setChecking] = useState(true)
   const [error, setError] = useState('')
+  const [retryUntil, setRetryUntil] = useState(0)
+  const [retryIn, setRetryIn] = useState(0)
+  useEffect(() => {
+    const update = () => setRetryIn(Math.max(0, Math.ceil((retryUntil - Date.now()) / 1000)))
+    update()
+    const timer = window.setInterval(update, 500)
+    return () => clearInterval(timer)
+  }, [retryUntil])
   const [veeState, setVeeState] = useState<VeeState>()
   const [deletion, setDeletion] = useState<EraseReceipt>()
   const [deletions, setDeletions] = useState<DeletionPage>({ items: [] })
@@ -56,6 +68,7 @@ export function useWorkspace(requestId?: string) {
     setChecking(false)
     setDeletion(undefined)
     setAdmission(undefined)
+    setRetryUntil(0)
     selectedDeletion.current = undefined
     setDeletions({ items: [] })
     setVeeState(undefined)
@@ -84,7 +97,13 @@ export function useWorkspace(requestId?: string) {
           setPage({ items: [] })
         }
         setVeeState(serviceErrorState(e.status, e.code, uploading))
-        setError(e.message)
+        setError(
+          e.code === 'QUEUE_FULL'
+            ? 'Hàng đợi đang đầy. Bạn có thể thử gửi lại mẫu này sau.'
+            : e.message,
+        )
+        if (uploading && [429, 503].includes(e.status))
+          setRetryUntil(Date.now() + (e.retryAfterS ?? 5) * 1000)
       } else {
         setVeeState(serviceErrorState())
         setError('Chưa nhận được phản hồi. Hãy thử lại để kiểm tra trạng thái.')
@@ -108,7 +127,15 @@ export function useWorkspace(requestId?: string) {
         undefined,
         signal,
       ),
-      call<Page>(W + '/assessments?limit=100', 'GET', undefined, u, undefined, undefined, signal),
+      call<Page>(
+        W + '/assessments?limit=100',
+        'GET',
+        undefined,
+        u,
+        undefined,
+        undefined,
+        signal,
+      ),
       call<CaseRetention>(
         W + '/assessments/' + rid + '/retention',
         'GET',
@@ -144,7 +171,11 @@ export function useWorkspace(requestId?: string) {
       try {
         current.manifest = await readManifest(u, rid)
       } catch (e) {
-        if (e instanceof ApiError && [401, 403, 404].includes(e.status) && e.code !== 'NO_MANIFEST')
+        if (
+          e instanceof ApiError &&
+          [401, 403, 404].includes(e.status) &&
+          e.code !== 'NO_MANIFEST'
+        )
           throw e
       }
     }
@@ -277,15 +308,25 @@ export function useWorkspace(requestId?: string) {
         const current = await loadCase(user, item.request_id, controller.signal)
         if (!alive) return
         setItem(current)
+        setError('')
         if (['QUEUED', 'RUNNING'].includes(current.state)) {
           delay = Math.min(delay * 1.5, 4000)
           timer = setTimeout(() => void poll(), delay)
         }
-      } catch {
-        if (alive) {
+      } catch (e) {
+        if (!alive) return
+        if (e instanceof ApiError && [401, 403, 404].includes(e.status)) {
           setItem(undefined)
           refresh()
+          return
         }
+        // Preserve the accepted request through temporary outages; never resubmit it.
+        setError('Tạm chưa cập nhật được hồ sơ. Hệ thống sẽ kiểm tra lại mã hồ sơ hiện tại.')
+        delay =
+          e instanceof ApiError && e.retryAfterS
+            ? e.retryAfterS * 1000
+            : Math.min(delay * 2, 30000)
+        timer = setTimeout(() => void poll(), delay)
       }
     }
     timer = setTimeout(() => void poll(), delay)
@@ -316,7 +357,9 @@ export function useWorkspace(requestId?: string) {
         setDeletion(receipt)
         setDeletions((page) => ({
           ...page,
-          items: page.items.map((item) => (item.event_id === receipt.event_id ? receipt : item)),
+          items: page.items.map((item) =>
+            item.event_id === receipt.event_id ? receipt : item,
+          ),
         }))
         if (['VERIFIED', 'BLOCKED'].includes(receipt.status)) return
       } catch (e) {
@@ -391,6 +434,7 @@ export function useWorkspace(requestId?: string) {
         location.hash = 'dang-nhap'
         return
       }
+      await call(W + '/ready', 'GET', undefined, current, undefined, undefined, signal)
       const notice = await call<RetentionNotice>(
         W + '/retention',
         'GET',
@@ -406,6 +450,7 @@ export function useWorkspace(requestId?: string) {
     run(async (valid, signal) => {
       const current = userRef.current
       if (!current || !admission) return
+      if (Date.now() < retryUntil) return
       const { sample, notice } = admission
       const latest = await call<RetentionNotice>(
         W + '/retention',
@@ -435,10 +480,14 @@ export function useWorkspace(requestId?: string) {
         form,
         current,
         key('sample:' + sample),
-        { 'Retention-Policy': notice.policy_version, 'Retention-Notice': notice.notice_version },
+        {
+          'Retention-Policy': notice.policy_version,
+          'Retention-Notice': notice.notice_version,
+        },
         signal,
       )
       if (valid()) {
+        setRetryUntil(0)
         intents.current.delete('sample:' + sample)
         setItem(undefined)
         setAdmission(undefined)
@@ -490,7 +539,9 @@ export function useWorkspace(requestId?: string) {
           setDeletion(latest)
           setDeletions((page) => ({
             ...page,
-            items: page.items.map((item) => (item.event_id === latest.event_id ? latest : item)),
+            items: page.items.map((item) =>
+              item.event_id === latest.event_id ? latest : item,
+            ),
           }))
         }
       } catch (e) {
@@ -579,7 +630,12 @@ export function useWorkspace(requestId?: string) {
     openReceipt,
     moreReceipts,
     admission,
-    cancelAdmission: () => setAdmission(undefined),
+    retryIn,
+    cancelAdmission: () => {
+      setAdmission(undefined)
+      setError('')
+      setRetryUntil(0)
+    },
     confirmSample,
     refresh,
     authenticate,

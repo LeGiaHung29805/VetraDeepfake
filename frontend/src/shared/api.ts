@@ -1,6 +1,7 @@
 export type User = { id: string; display_name: string; csrf_token: string }
 export class ApiError extends Error {
   code?: string
+  retryAfterS?: number
   constructor(
     public status: number,
     message: string,
@@ -35,14 +36,30 @@ export async function call<T>(
       : AbortSignal.timeout(20000),
   })
   if (response.status === 204) return undefined as T
-  const data = await response.json()
+  let data: Record<string, any>
+  try {
+    data = await response.json()
+  } catch {
+    if (response.ok)
+      throw new ApiError(503, 'Phản hồi chưa hợp lệ. Hãy thử lại để kiểm tra yêu cầu.')
+    data = {}
+  }
+  if (!data || typeof data !== 'object') data = {}
   if (!response.ok) {
+    const rawRetry = data.retry_after_s ?? response.headers.get('Retry-After')
+    const seconds = Number(rawRetry)
+    const retryAfterS =
+      rawRetry != null && Number.isFinite(seconds) && seconds > 0
+        ? Math.min(Math.ceil(seconds), 3600)
+        : undefined
     const error = new ApiError(
       response.status,
-      (data.message_vi || 'Không thể xử lý yêu cầu.') +
-        (data.retry_after_s ? ' Thử lại sau ' + data.retry_after_s + ' giây.' : ''),
+      (data.message_vi ||
+        (response.status === 503 ? 'Dịch vụ tạm chưa sẵn sàng.' : 'Không thể xử lý yêu cầu.')) +
+        (retryAfterS ? ' Thử lại sau ' + retryAfterS + ' giây.' : ''),
     )
     error.code = data.code
+    error.retryAfterS = retryAfterS
     throw error
   }
   return data as T

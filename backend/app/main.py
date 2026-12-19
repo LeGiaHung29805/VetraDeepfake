@@ -18,7 +18,7 @@ from .feedback_review import routes as human_review
 from .knowledge_releases import routes as manual_knowledge
 from .knowledge_review import routes as knowledge_workflow
 from .model_registry import routes as model_registry
-from .monitoring import ops_routes
+from .monitoring import ops_routes, telemetry
 from .monitoring import routes as investigation
 from .storage.db import engine, one
 from .storage.transactions import Problem, now
@@ -67,7 +67,17 @@ def error(e):
     )
 
 
-def create_app(database=None, *, test=False, lifespan=None, test_origin="https://testserver"):
+def create_app(
+    database=None,
+    *,
+    test=False,
+    lifespan=None,
+    test_origin="https://testserver",
+    analysis_runtime=None,
+):
+    from .analysis.runtime import Runtime
+
+    runtime = analysis_runtime or Runtime.from_env()
     db = database or engine("app", test)
     if db.url.database != ("vetra_test" if test else "vetra") or db.url.username != (
         "vetra_test_app" if test else "vetra_app"
@@ -107,6 +117,12 @@ def create_app(database=None, *, test=False, lifespan=None, test_origin="https:/
         response = await call_next(req)
         response.headers["Cache-Control"] = "private, no-store"
         return response
+
+    @api.middleware("http")
+    async def observation_scope(req: Request, call_next):
+        # Propagates to sync route threads, including rejections and later commands.
+        with telemetry.worker_scope(runtime.workers):
+            return await call_next(req)
 
     @api.exception_handler(Problem)
     async def domain_error(req, exc):
@@ -215,7 +231,7 @@ def create_app(database=None, *, test=False, lifespan=None, test_origin="https:/
 
     user_api = APIRouter(prefix=USER)
     token = token_type(db, test)
-    analysis.mount(user_api, db, test, USER, token)
+    analysis.mount(user_api, db, test, USER, token, runtime)
     media.mount(user_api, db, test, token)
     verification.mount(user_api, db, test, token)
     api.include_router(user_api)
