@@ -1,5 +1,7 @@
 # Frontend VetraDeepfake
 
+**007 trên HTTPS** · Tùy chọn hồ sơ → cấp quyền chat → Gửi yêu cầu chuyên viên. Khu vực #chuyen-vien dùng phiên STAFF có TOTP và case_reviewer; xem ý kiến theo bản chốt và thu hồi qua API. [Phạm vi](../specs/backend/007-human-review/integration.md). Luồng Vite mô phỏng bên dưới vẫn độc lập.
+
 **Vee trực tuyến · 19/12/2026** · Mở [HTTPS cục bộ](https://127.0.0.1:8443/) để dùng khung Vee mới với tài khoản và lịch sử trong database. [Phạm vi tích hợp](../specs/frontend/001-frontend-experience/integration.md) · [Kiểm thử](../reports/vee-integration.md). Chạy npm run dev vẫn mở bản thử cục bộ dùng dữ liệu trong tab.
 
 **Xác minh 002** · Đăng nhập, chọn mẫu để tự mở phiên cùng Vee. Trả lời, xác nhận dữ kiện rồi chọn **Xem kết quả**. Trong kết quả có **Sửa ngữ cảnh** và **Tùy chọn hồ sơ**. [Các bước thử](../backend/RUNBOOK.md) · [Giao diện](src/features/verification/Verification.tsx).

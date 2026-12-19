@@ -4,6 +4,7 @@ from datetime import timedelta
 
 from ..access import consent
 from ..access.scope import owner
+from ..feedback_review import cases as human_review
 from .db import execute, one, rows
 from .transactions import Problem, emit, lock, mac, now
 
@@ -180,16 +181,14 @@ def sweep(db, delete_object, at=None, *, test=None):
             )
         for case in rows(
             c,
-            """SELECT r.request_id FROM analysis_requests r JOIN verification_sessions v USING(request_id)
-              WHERE r.deleted_at IS NULL AND EXISTS (SELECT FROM case_reviews cr WHERE cr.request_id=r.request_id
-              AND cr.state IN ('PENDING','ASSIGNED')) AND (v.expires_at<=:at OR NOT EXISTS
-              (SELECT FROM consent_scopes cs WHERE cs.request_id=r.request_id AND cs.enabled AND
-                (scope='chat' OR (scope='media' AND EXISTS(SELECT FROM media_assets ma
-                  WHERE ma.request_id=r.request_id AND ma.expires_at>:at AND purge_state='LIVE')))))
-              ORDER BY r.request_id FOR UPDATE OF r SKIP LOCKED""",
-            at=at,
+            """SELECT r.request_id FROM analysis_requests r WHERE r.deleted_at IS NULL
+            AND EXISTS(SELECT FROM case_reviews cr WHERE cr.request_id=r.request_id
+            AND cr.state IN ('PENDING','ASSIGNED')) ORDER BY r.request_id
+            FOR UPDATE OF r SKIP LOCKED""",
         ):
-            consent.cancel(c, case.request_id, "EXPIRED")
+            human_review.reconcile(
+                c, case.request_id, human_review.locked_session(c, case.request_id)
+            )
         jobs = rows(c, "SELECT request_id FROM deletion_inventory")
     for j in jobs:
         purge(db.purge, j.request_id, delete_object, at=at)

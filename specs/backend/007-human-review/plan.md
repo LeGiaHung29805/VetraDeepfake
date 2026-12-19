@@ -32,3 +32,7 @@ Giữ quyền nguồn, tách điểm kỹ thuật khỏi hướng dẫn, gắn p
 ## Điều kiện mở P3
 
 Cần người nhận ca, quy trình đánh giá và kiểm quyền theo từng bản chốt. Khi chỉ còn chat đã xác nhận, cho xem đúng phần đó. Cờ đồng ý mà thiếu dữ liệu còn hạn không được tính là nguồn xem. Chỉ mở media khi EV01–04 đạt. Không tự kéo dài lưu video. Hủy khi mất nguồn cuối, thu hồi vai trò hoặc hết hạn phiên. Có thể kiểm bằng phân công dựng 009 trước khi có giao diện quản trị.
+
+## Bản triển khai 19/12/2026
+
+[Thiết kế tích hợp](integration.md) mô tả các DTO HumanReview riêng với schema Review ENG03, bảy thao tác, nguồn chat theo bản ghim, cùng state machine và chỉ mục m07. [Bằng chứng](../../../reports/backend-007.md) tách kiểm nguồn media dựng khỏi các API byte 005 chưa mở.

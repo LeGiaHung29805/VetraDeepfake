@@ -89,3 +89,22 @@ def test_operator_website(env, tmp_path):
             cwd=frontend,
             timeout=110,
         )
+
+
+def test_human_review_website(env, tmp_path):
+    from .test_human_review import finalized, grant
+
+    x = finalized(env)
+    grant(x)
+    _, login, secret = provision(env, "case_reviewer")
+    with serve_site(env, tmp_path) as (frontend, origin):
+        step = int(time.time() // 30)
+        totp = pyotp.TOTP(secret)
+        codes = {step + i: totp.at((step + i) * 30) for i in range(6)}
+        subprocess.run(
+            ["node", "tests/frontend.mjs", "--review", origin],
+            check=True,
+            input=json.dumps({"rid": x.r, "login": login, "codes": codes}).encode(),
+            cwd=frontend,
+            timeout=170,
+        )

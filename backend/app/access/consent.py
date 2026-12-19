@@ -2,6 +2,7 @@ from uuid import uuid4
 
 from ..storage.db import execute, one, rows
 from ..storage.transactions import Intent, Problem, emit
+from .review_sources import SOURCES
 from .scope import owner, staff
 
 SCOPES = ("media", "chat", "training", "share_codes")
@@ -103,18 +104,12 @@ def change(c, a, r, scope, enabled, expected, notice, *, intent_id=None):
         b=enabled,
         id=receipt,
     )
-    if (
-        not enabled
-        and scope in ("media", "chat")
-        and not one(
-            c,
-            """SELECT 1 FROM consent_scopes WHERE request_id=:r
-       AND enabled AND (scope='chat' OR (scope='media' AND EXISTS(
-       SELECT 1 FROM media_assets WHERE request_id=:r AND expires_at>now() AND purge_state='LIVE'))) LIMIT 1""",
-            r=r,
+    if not enabled and scope in ("media", "chat"):
+        session = one(
+            c, "SELECT current_revision FROM verification_sessions WHERE request_id=:r", r=r
         )
-    ):
-        cancel(c, r, "CONSENT_REVOKED")
+        if not session or not any(SOURCES.available(c, r, session.current_revision).values()):
+            cancel(c, r, "CONSENT_REVOKED")
     if scope == "share_codes" and not enabled:
         withdraw(c, r)
     emit(c, r, "CONSENT_CHANGED", receipt)

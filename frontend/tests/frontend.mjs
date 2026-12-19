@@ -3,6 +3,10 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { createServer } from 'vite'
 // The HTTPS suite uses a disposable backend schema supplied by test_browser.py.
+if (process.argv[2] === '--review') {
+  await import('./human-review.mjs')
+  process.exit(process.exitCode ?? 0)
+}
 if (process.argv[2] === '--operator') {
   await import('./operator.mjs')
   process.exit(process.exitCode ?? 0)

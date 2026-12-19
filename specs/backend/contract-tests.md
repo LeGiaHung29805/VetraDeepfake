@@ -35,7 +35,8 @@
 | 002 | [58 ca đợt 002](../../reports/acceptance.md), luật, phiên, sửa và chốt trên mẫu. A04 đã kiểm PAUSE | [T007 và CT03 đã kiểm trên mẫu](../../reports/acceptance.md). T008 chờ nguồn thật. A15 hoãn |
 | EV01–04 | [005](../../reports/acceptance.md) đã kiểm EV01 phần metadata, EV03, A06 và ghép cục bộ qua HTTPS | EV01 phần đọc byte, EV02, EV04 và hủy luồng chờ quyết định lưu media. Đo thật chờ 010 |
 | OP01–02 | [006 T001–T003](../../reports/acceptance.md) đã kiểm OP01, mã giả danh, điểm thiếu, cách ly, thu hồi và bản xuất giới hạn | OP02, CT05 và kiểm xuất mở rộng chờ 006 T004–T006 |
-| RV01–05, MO01–03 | Một số truy vấn, phân công và bộ đếm dựng ở nền 009 | 007 và 008 kiểm qua dịch vụ tương ứng. CT08 và giám sát đầy đủ cùng operations/001 |
+| RV01–05 | [007 đã kiểm bằng PostgreSQL và HTTPS](../../reports/backend-007.md): chủ, chuyên viên, cạnh tranh, outbox và bản chốt | Triển khai dùng chat đã xác nhận; RV05 dùng adapter media dựng. Byte EV02/EV04 vẫn theo 005 |
+| MO01–03 | Một số bộ đếm dựng ở nền 009 | 008 kiểm qua dịch vụ. CT08 và giám sát đầy đủ cùng operations/001 |
 | IN01–07 | PLANNED | [010](010-inference-integration/quickstart.md) chờ gói và tập đối chiếu. Tách kiểm kỹ thuật khỏi cho phép thí điểm |
 
 Ghi theo mã mốc, task, SC và mã ca, phiên bản, môi trường, thiết bị, nguồn hoặc hash được phép, vai, kỳ vọng, kết quả, trạng thái và bằng chứng đã lược vào reports/acceptance.md. Trace chỉ áp dụng khi có yêu cầu dịch vụ. Danh mục [DB/CT](009-backend-foundation/quickstart.md), [HTTP](009-backend-foundation/contracts/http.md) và [ENG03](../../tests/README.md) là các bộ riêng.

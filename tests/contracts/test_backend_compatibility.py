@@ -69,6 +69,21 @@ def test_ct01_ct02_ct08():
         assert set(paths[path]) == {"get"}
         assert paths[path]["get"]["security"] == [{"staffSession": []}]
     extras -= investigation
+    reviews = {
+        "/api/v1/deepfake/assessments/{id}/reviews": {"get", "post"},
+        "/api/v1/deepfake/assessments/{id}/reviews/{rid}": {"delete"},
+        "/api/v1/admin/reviews": {"get"},
+        "/api/v1/admin/reviews/{rid}/claim": {"post"},
+        "/api/v1/admin/reviews/{rid}/resolve": {"post"},
+        "/api/v1/admin/reviews/{rid}/conversation": {"get"},
+    }
+    assert set(reviews) <= extras
+    for path, methods in reviews.items():
+        assert set(paths[path]) == methods
+        realm = "staff" if "/admin/" in path else "user"
+        for method in methods:
+            assert paths[path][method]["security"] == [{realm + "ReviewSession": []}]
+    extras -= set(reviews)
     assert len(extras) == 14
     assert {
         p.rsplit("/", 1)[1]

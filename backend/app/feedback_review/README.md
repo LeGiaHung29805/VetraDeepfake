@@ -1,16 +1,7 @@
-# Rà phản hồi
+# Review hồ sơ và rà phản hồi
 
-Mốc [backend/003-knowledge-release](../../../specs/backend/003-knowledge-release/spec.md) · phạm vi cần triển khai.
+[Backend/007](../../../specs/backend/007-human-review/integration.md) triển khai tại cases.py, models.py và routes.py. Chủ gửi/hủy theo revision, case_reviewer nhận nguyên tử và gửi outcome/reason. Chỉ người được giao đọc chat đã xác nhận; review đóng hoặc mất quyền không đọc lại được. Mọi lệnh dùng cùng khóa R → S → consent → review và Intent. Đọc byte media chưa mở.
 
-- **Đầu vào:** Phản hồi đã nhận và quyền reviewer.
-- **Xử lý:** Ghi kết quả rà, lý do và liên kết phản hồi nguồn.
-- **Bàn giao:** Biên nhận thao tác review.
-- **Nghiệm thu:** Người gửi feedback không có quyền reviewer bị từ chối khi duyệt.
+Tách quyền case_reviewer khỏi reviewer của [backend/003](../../../specs/backend/003-knowledge-release/spec.md). POST /api/v1/admin/feedback/review là thao tác rà feedback thuộc 003, vẫn chưa triển khai; không dùng nó để xử lý review hồ sơ.
 
-## Thao tác trong hợp đồng
-
-| Endpoint | Vai trò | HTTP thành công |
-|---|---|---|
-| `POST /api/v1/admin/feedback/review` | reviewer | 200 |
-
-Tra schema, tham số và mã lỗi trong [OpenAPI v4.4](../../../contracts/ENG03_OpenAPI_v4.4.json).
+[Hợp đồng](../../../specs/backend/contracts-v2.md) · [Kiểm thử](../../tests/test_human_review.py) · [Cạnh tranh và migration](../../tests/test_review_races.py).

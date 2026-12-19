@@ -55,7 +55,7 @@ Sau workspace/001 có thể làm song song frontend/001 bằng mẫu và trainin
 | 004 | [Tài khoản và quyền theo mục đích](backend/004-identity-consent/spec.md) | [Plan](backend/004-identity-consent/plan.md) | [Tasks](backend/004-identity-consent/tasks.md) | Hợp đồng đề xuất |
 | 005 | [Bằng chứng hình, tiếng và lời thoại](backend/005-media-evidence/spec.md) | [Plan](backend/005-media-evidence/plan.md) | [Tasks](backend/005-media-evidence/tasks.md) | Hợp đồng đề xuất |
 | 006 | [Danh sách người dùng và điều tra ca](backend/006-case-investigation/spec.md) | [Plan](backend/006-case-investigation/plan.md) | [Tasks](backend/006-case-investigation/tasks.md) | Đã kiểm T001–T003 trên mẫu |
-| 007 | [Tiếp nhận và phản hồi chuyên viên](backend/007-human-review/spec.md) | [Plan](backend/007-human-review/plan.md) | [Tasks](backend/007-human-review/tasks.md) | Hợp đồng đề xuất |
+| 007 | [Tiếp nhận và phản hồi chuyên viên](backend/007-human-review/spec.md) | [Plan](backend/007-human-review/plan.md) | [Tasks](backend/007-human-review/tasks.md) | Đã kiểm review theo bản chốt dùng chat đã xác nhận |
 | 008 | [Sức khỏe dịch vụ và giám sát vận hành](backend/008-system-monitoring/spec.md) | [Plan](backend/008-system-monitoring/plan.md) | [Tasks](backend/008-system-monitoring/tasks.md) | Hợp đồng đề xuất |
 | 009 | [Nền dữ liệu và ngữ cảnh hồ sơ](backend/009-backend-foundation/spec.md) | [Plan](backend/009-backend-foundation/plan.md) | [Tasks](backend/009-backend-foundation/tasks.md) | Thiết kế dùng chung, triển khai trước tích hợp |
 

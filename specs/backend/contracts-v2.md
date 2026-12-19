@@ -2,7 +2,7 @@
 
 [Đối chiếu OpenAPI và phần bổ sung 009](009-backend-foundation/contracts/http.md) · [Mô hình dữ liệu](009-backend-foundation/data-model.md) · [Quyền và xóa](009-backend-foundation/lifecycle.md). Các tên assessment_id và request_id cùng chỉ một hồ sơ.
 
-Tài liệu thiết kế cho backend/004–008. Mốc 004 đã có [dịch vụ web cục bộ](../../backend/RUNBOOK.md) gồm 9 đường dẫn. 005 đã mở manifest cho chủ hồ sơ. 006 đã mở bốn thao tác đọc trong một tổ chức. Các API đọc byte, chuyên viên và 007–008 vẫn ở mức đề xuất. Bổ sung cho [26 thao tác nền](../frontend/001-frontend-experience/contracts/api.md), giữ nguyên đường dẫn v1 hiện có. Tiền tố U là /api/v1/deepfake, A là /api/v1/admin. Các đường dẫn trong bảng nối trực tiếp với tiền tố. Thời gian UTC theo RFC 3339. Mã hồ sơ và mã yêu cầu đầy đủ là định danh bất biến, độc lập với mã tình huống. Mã rút gọn trên màn hình chỉ để đọc.
+Tài liệu thiết kế cho backend/004–008. Mốc 004 đã có [dịch vụ web cục bộ](../../backend/RUNBOOK.md) gồm 9 đường dẫn. 005 đã mở manifest cho chủ hồ sơ. 006 đã mở bốn thao tác đọc trong một tổ chức. 007 đã mở review dùng chat đã xác nhận theo [phạm vi tích hợp](007-human-review/integration.md). Các API đọc byte và 008 vẫn ở mức đề xuất. Bổ sung cho [26 thao tác nền](../frontend/001-frontend-experience/contracts/api.md), giữ nguyên đường dẫn v1 hiện có. Tiền tố U là /api/v1/deepfake, A là /api/v1/admin. Các đường dẫn trong bảng nối trực tiếp với tiền tố. Thời gian UTC theo RFC 3339. Mã hồ sơ và mã yêu cầu đầy đủ là định danh bất biến, độc lập với mã tình huống. Mã rút gọn trên màn hình chỉ để đọc.
 
 ## Phân kỳ
 
@@ -39,7 +39,7 @@ Consent là bản đọc theo (assessment_id, scope). Giá trị enabled thuộc
 | GET A/reviews/{rid}/evidence và GET A/reviews/{rid}/assets/{asset_id} | Chuyên viên được giao và media | Cùng kiểu dữ liệu sau khi kiểm liên kết giữa yêu cầu, tài sản và hồ sơ |
 | GET A/reviews/{rid}/conversation | Chuyên viên được giao và chat | question_id, nhãn câu hỏi, lựa chọn đã xác nhận. Loại bản nháp, văn bản tự do, dữ kiện bị rút |
 
-Bản triển khai cục bộ trả schema [Manifest](../../backend/app/evidence/media.py) trong OpenAPI, tách khỏi Assessment v4.4. `assessment_id` là request_id đầy đủ, `expires_at` là hạn hồ sơ. `source_sha256` dùng để ghép tệp, không cấp quyền truy cập. Mỗi phần tử `evidence` có `id` dùng làm evidence_id khi phản hồi, nguồn, mốc ms, nhãn, phiên bản, cờ minh họa và `seekable`. Nếu không khớp đoạn, danh sách rỗng và `missing_reasons.content=NO_SEGMENT`. Các đường dẫn tài sản và chuyên viên trong bảng vẫn đóng.
+Bản triển khai cục bộ trả schema [Manifest](../../backend/app/evidence/media.py) trong OpenAPI, tách khỏi Assessment v4.4. `assessment_id` là request_id đầy đủ, `expires_at` là hạn hồ sơ. `source_sha256` dùng để ghép tệp, không cấp quyền truy cập. Mỗi phần tử `evidence` có `id` dùng làm evidence_id khi phản hồi, nguồn, mốc ms, nhãn, phiên bản, cờ minh họa và `seekable`. Nếu không khớp đoạn, danh sách rỗng và `missing_reasons.content=NO_SEGMENT`. Các đường dẫn tài sản và evidence chuyên viên vẫn đóng. Conversation chuyên viên đã mở ở 007 cho chat được cấp quyền theo đúng bản chốt.
 
 Ví dụ rút gọn của manifest mở rộng cho một clip dựng độc lập với sáu ca chuẩn. Không dùng làm payload Evidence v4.4 hay làm nguồn mốc thời gian của 002. Xem [quy ước 005](005-media-evidence/plan.md).
 
@@ -70,6 +70,8 @@ Hai danh sách trả `{items, truncated}`. Dùng subject_ref đầy đủ, q là
 **Hoãn T004–T006** · Cursor mờ gắn bộ lọc, phạm vi quyền, mốc as_of và cặp (opened_at, id) giảm dần. Không dùng hash tệp để gộp hai lượt kiểm tra. Dùng snapshot tập ID ngắn hạn khi cursor cần cố định tập kết quả kể cả ca đến muộn cùng thời điểm. Luôn loại ca đã mất quyền hoặc bị xóa. Quyền operator không mở media hoặc chat dù đã có đồng ý. Từ chối truy vấn khác phạm vi tổ chức. Không trả nguyên đối tượng ORM.
 
 ## 007 · Xử lý yêu cầu chuyên viên
+
+**Đã triển khai dùng chat đã xác nhận** · [Schema và giới hạn](007-human-review/integration.md). Bản này chưa phục vụ media từ xa. Mọi phản hồi dùng private, no-store và kiểm cookie/CSRF theo miền; claim, resolve và quyền đọc đều kiểm vai trò case_reviewer. Hàng chờ và lịch sử có giới hạn, trả truncated; không hỗ trợ cursor.
 
 | Phương thức | Vai trò | Hành vi |
 |---|---|---|

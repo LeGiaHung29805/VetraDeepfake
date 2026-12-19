@@ -1,6 +1,6 @@
 # frontend/006 · Chuyên viên kiểm tra kết quả
 
-17/12/2026 · Đã dựng bản mẫu, chờ tích hợp · [Kế hoạch](plan.md) · [Công việc](tasks.md)
+19/12/2026 · TESTED_SYNTHETIC · Đã nối backend/007 qua HTTPS cho chat đã xác nhận · [Kế hoạch](plan.md) · [Công việc](tasks.md)
 
 ## User Scenarios & Testing
 
@@ -27,3 +27,5 @@ Hồ sơ có mã riêng, liên kết chủ và phiên bản phân tích. Mỗi l
 ## Assumptions
 
 Phụ thuộc backend/007. Thử bằng dữ liệu tổng hợp trước. Không dùng sự đồng ý cải thiện mô hình thay cho quyền xem xét thủ công.
+
+[Phạm vi tích hợp dịch vụ](../../backend/007-human-review/integration.md) · [Bằng chứng](../../../reports/backend-007.md).

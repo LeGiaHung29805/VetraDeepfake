@@ -1,5 +1,12 @@
 # Nghiệm thu Vetra
 
+## 19/12/2026 · Backend/007 T001–T006 và frontend/006 T003
+
+**TESTED_SYNTHETIC** · Nhánh feature/007-human-review từ develop 742ca0d. [Thiết kế/phạm vi](../specs/backend/007-human-review/integration.md) · [Báo cáo và các nhóm kiểm](backend-007.md). Đã kiểm 100 ca riêng biệt: 84 qua ở hồi quy 99 ca, 14 ca SQL qua ở lượt kiểm lại, ca kiểm kê còn lại và một ca schema mới qua trong bộ 4 hợp đồng. Không cộng trùng lượt chạy. Chromium dùng hai phiên, TOTP, tạo/nhận/hủy, thu hồi, outcome/reason, tải lại, bản chốt mới và chặn ý kiến cũ; xem ảnh 360/768/1440 px. Build, npm test, Ruff, Prettier và checksum gốc qua. Hai database đã lên m07, API HTTPS đã khởi động lại.
+
+Chỉ nguồn chat đã xác nhận được mở cho chuyên viên trong bản này. RV05 dùng adapter media dựng để kiểm quyền và trạng thái; chưa nghiệm thu truyền byte EV02/EV04 hoặc video thật. Không tạo nhân viên mặc định, không sửa agent/training. Chưa commit, push hoặc merge.
+
+
 ## 19/12/2026 · Frontend/001 · Vee ghép dịch vụ
 
 **TESTED_SYNTHETIC** · Nhánh 001-vee-integration từ develop 150726a. [Phạm vi](../specs/frontend/001-frontend-experience/integration.md) · [Kết quả và giới hạn](vee-integration.md). Hai bài Chromium HTTPS với PostgreSQL vetra_test qua trong 123,79 giây, gồm sáu mẫu, cùng phiên tài khoản, câu hỏi có ID, chốt và mở sửa, SHA-256, quyền và phản hồi SEGMENT. Lịch sử 13 hồ sơ kiểm qua hai trang 12+1. Kiểm tắt diễn giải, tải bản rút gọn, xóa và đổi chủ, đăng xuất từ tab khác. Khung Vee được xem ở 360/768/1440 px. npm test, build, Ruff, Prettier và diff --check qua.

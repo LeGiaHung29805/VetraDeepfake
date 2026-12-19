@@ -8,21 +8,7 @@ from ..access import consent
 from ..access.scope import owner
 from ..storage.db import execute, one, rows
 from ..storage.transactions import Intent, Problem, emit, mac, now
-
-CODES = {
-    "AUTH",
-    "PAY",
-    "PRESS",
-    "MISMATCH",
-    "APP",
-    "FIRST",
-    "RECOVER",
-    "DUBBED",
-    "REPOST",
-    "UNVERIFIED_ORIGIN",
-    "DISCLOSE",
-}
-VALUES = {"YES", "NO", "UNKNOWN"}
+from .vocabulary import CODES, VALUES
 
 
 def record(c, r, s, v, version, action, trigger, reasons):

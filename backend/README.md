@@ -1,5 +1,7 @@
 # Backend VetraDeepfake
 
+**007 · 19/12/2026** · [Review theo bản chốt dùng chat đã xác nhận](../specs/backend/007-human-review/integration.md), khu vực chuyên viên có TOTP, nâng cấp chỉ mục m07. [Hướng dẫn](RUNBOOK.md).
+
 **006 · 18/12/2026** · [Điều tra hồ sơ theo tổ chức](app/monitoring/cases.py) · [Hướng dẫn thử với tài khoản vận hành](RUNBOOK.md).
 
 **002 · 18/12/2026** · [Xác minh, chốt hướng dẫn và phản hồi](../specs/backend/002-verification-policy/integration.md) · [Thử trên giao diện](RUNBOOK.md).

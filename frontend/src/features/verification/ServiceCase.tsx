@@ -24,6 +24,7 @@ import { scenarios } from '../scenarios/Scenarios'
 import { ServicePlayer } from '../evidence/ServicePlayer'
 import { Vee, type Pose } from './Vee'
 import { scopes } from './Consent'
+import { ReviewRequest } from '../human-review/ReviewRequest'
 import { clock } from '../evidence/manifest'
 import { Status } from '../../shared/Status'
 import './review.css'
@@ -680,6 +681,14 @@ function CaseOptions({
           </button>
           {view.sent && <p role="status">{view.sent}</p>}
         </details>
+      )}
+      {ctx && (
+        <ReviewRequest
+          rid={item.request_id}
+          user={workspace.user!}
+          version={ctx.version}
+          grantsVersion={item.grants.version}
+        />
       )}
     </>
   )

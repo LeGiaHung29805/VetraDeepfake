@@ -119,7 +119,7 @@ Xem [quy tắc khôi phục](contracts/context.md) về khác biệt giữa vers
 | Lịch sử chủ và danh sách vận hành | analysis_requests(org_id,owner_id,created_at DESC,request_id DESC) và (org_id,created_at DESC,request_id DESC) khi deleted_at rỗng. Lọc hạn tại truy vấn. |
 | Nhận việc, đòi lease, dọn quá hạn | analysis_requests(state,created_at), job_leases(lease_until), media_assets(purge_state,expires_at), deletion_jobs(state,next_attempt_at) |
 | Timeline và nạp lại phiên | evidence_items(R,start_ms,evidence_id), content_events(R,start_ms,event_id), verification_turns(S,version_after), fact_versions(R,fact_code) duy nhất khi effective_until rỗng |
-| Review, trace, quyền | case_reviews(reviewer_id,state,created_at), consent_receipts(R,version DESC), audit_and_orchestration_logs(trace_id,created_at) |
+| Review, trace, quyền | case_reviews(reviewer_id,state,created_at), hàng chờ (created_at,review_id) khi PENDING và lịch sử (R,created_at DESC,review_id DESC) từ m07; consent_receipts(R,version DESC), audit_and_orchestration_logs(trace_id,created_at) |
 | Gửi sự kiện, kiểm thu hồi | outbox_events(next_attempt_at,event_id) khi published_at rỗng, ku_revocations(target_kind,target_id,effective_at) |
 
 Kiểm chi phí đọc và ghi trên dữ liệu dựng có nhiều chủ, cùng mốc giờ và nhiều revision. Tránh tạo lại chỉ mục đã có từ PK/U. Chỉ phân vùng log hoặc tách kho đọc khi có số đo. Không đánh chỉ mục toàn văn lời riêng.

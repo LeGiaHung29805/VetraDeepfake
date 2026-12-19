@@ -14,7 +14,7 @@ Mục tiêu vòng đầu là tái lập kết quả hình và tiếng trên vide
 | P1 | 002 | Đã kiểm ngoại lệ OTP trên mẫu ở [002 T007](002-verification-policy/integration.md). Nối căn cứ thật sau 005 và 010. Giữ luật cố định | Agent, chọn câu tự động, diễn giải qua mạng |
 | P1 | 008 | Thu sự kiện từ đầu, đo tài nguyên, lỗi, độ trễ và độ phủ | Dashboard đầy đủ và nghiệm thu vận hành |
 | P2 | 003 + 006 | Bộ tri thức thủ công có phiên bản, danh sách và báo cáo đã lược trong một tổ chức | Quét nguồn, dây chuyền phát hành và phân trang quy mô lớn |
-| P3 | 007 | Chỉ triển khai khi có chuyên viên, phân công và phạm vi xem còn hiệu lực | Toàn bộ quy trình nhận và xử lý ca |
+| P3 | 007 | Đã triển khai review theo bản chốt dùng chat đã xác nhận, [tích hợp và điều kiện](007-human-review/integration.md) | Media chuyên viên từ xa sau EV01–04 |
 
 **Việc có thể làm ngay** · 009 T021–T022 và đo cơ bản 008. Có thể soạn ca đối chiếu 010 trong lúc chờ gói. Dùng một dịch vụ chia module, một PostgreSQL và worker theo nhu cầu. Không bắt buộc hoàn thành P2/P3 để báo cáo kết quả nghiên cứu.
 
