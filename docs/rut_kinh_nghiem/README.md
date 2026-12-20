@@ -1,5 +1,8 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+**001 · Xác nhận UI sau khi nối lại browser** · Lỗi browser unavailable đã hết sau restart; tab cũ giữ trang lỗi/data URL và import/HMR cũ, tạo tab mới cùng browser sau bật dịch vụ để review, không chọn lại browser hoặc sửa policy. Giữ202 sau commit rồi ngắt đúng API fixture mới tái hiện được tình huống server đã nhận nhưng UI chưa biết. Không diễn đạt là chắc chắn thất bại/hủy: chỉ tại POST bọc thành chưa rõ tiếp nhận, giữ key và backoff, nút Đóng thông báo không giả vờ hủy. Mã STORAGE/response5xx có thể không xác nhận được commit dù có code; chỉ giữ các gate đã biết trước tiếp nhận. UI đã kiểm hai lần retry đúng mã, đóng/mở lại,0 hồ sơ thừa,1 P1, polling tự phục hồi;Cần phân biệt bằng chứng từ DOM, phản hồi HTTP và dữ liệu DB. [Báo cáo](../../reports/backend-001-codex-live-review.md).
+
+
 **Merge001 · Preview dừng khác lỗi mã** · Xác minh listener5192/8464 trước quy lỗi UI; khôi phục trên đúng schema thử cũ, không tự migrate public hoặc khởi tạo lại dữ liệu. App role không đọc alembic_version là đúng phân quyền; kiểm version bằng migrate role riêng, không cấp thêm quyền app. Merge no-ff sạch phải đối chiếu mã với nguồn và kiểm contracts/lifecycle trên cây merge;26/26,API frontend4/4/build/42 checksum đạt. HTTP mất body202 rồi retry cùng key giữ mã không thay chứng cứ UI: getTab iab vẫn browser unavailable sau restart, giữ BLOCKED và không mở Chrome cá nhân. [Biên bản](../../reports/merge-backend-001-develop.md).
 
 

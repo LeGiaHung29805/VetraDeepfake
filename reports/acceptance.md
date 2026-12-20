@@ -1,5 +1,10 @@
 # Nghiệm thu Vetra
 
+## 20/12/2026 · Backend001 · TESTED_UI trong Codex
+
+[Review trực tiếp](backend-001-codex-live-review.md) đã hoàn thành sau khi kết nối browser hoạt động lại: gửi mẫu/hạn lưu/QUEUED/kết quả,429/countdown/giữ lỗi qua30giây,503→retry, Escape busy/idle, ngắt API thật sau commit202 và retry cùng request_id, đóng rồi mở lại vẫn cùng hồ sơ, polling giữ ca/tự phục hồi. Hai lần mất202 không tạo hồ sơ thừa, P1 đúng một bản;08 ABSTAIN và14 hoàn tất. Sửa diễn đạt tiếp nhận chưa rõ và nút Đóng thông báo, backoff proxy500; không đổi backend/DB/agent/training. Frontend8/8/build/typecheck, contracts8/8 trong11,61s, Prettier/42 checksum đạt. Tab live trong Codex, không Chrome cá nhân/CA mới, fixture/schema riêng; chưa merge nhánh fix vào develop/main. T008–T009 inference/kho thật vẫn BLOCKED010/bundle, không suy từ UI mẫu.
+
+
 ## 20/12/2026 · Merge001 vào develop
 
 [Báo cáo merge](merge-backend-001-develop.md): ghép a67a1a2 (gồm27f516a) lên develop529fe4c, không xung đột, mã sản phẩm bằng nguồn. Trên cây merge26/26 backend/contracts đạt63,41s, frontend API4/4/build/typecheck/Ruff/42 checksum đạt. Khởi động lại preview5192/API8464 và dùng đúng schema thử cũ, không migrate public/đổi CA; HTTP ready/429/503/Retry-After/pollABSTAIN và mất body202→retry cùng mã đạt. UI Codex trực tiếp vẫn BLOCKED do getTab trả browser unavailable; không mở Chrome cá nhân. Chỉ cập nhật develop theo yêu cầu, main165d326 giữ nguyên, không thay agent/training. T008–T009 nghiệm thu thật giữ BLOCKED010/bundle/kho media.

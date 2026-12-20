@@ -1,5 +1,7 @@
 # Backend/001 · Rà luồng gửi mẫu và thử lại
 
+**Cập nhật20/12/2026:** đã kết nối và review trực tiếp các luồng trong Codex; xem [báo cáo mới](backend-001-codex-live-review.md). Các ghi nhận BLOCKED dưới đây là trạng thái lượt trước.
+
 20/12/2026 · Nhánh `fix/backend-001-sample-retry-review` từ `feature/backend-001-readiness-load-control`/`27f516a`. Không merge develop/main; không thay agent/training/backend/database hoặc chứng chỉ.
 
 ## Kết quả và giới hạn

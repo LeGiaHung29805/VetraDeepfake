@@ -72,3 +72,75 @@ test('successful non-JSON response never becomes a false acceptance', async (t) 
     (error) => error instanceof ApiError && error.status === 503,
   )
 })
+
+// Match the adapter to the exact API error class used by the transport tests.
+const apiModuleUrl = 'data:text/javascript;base64,' + Buffer.from(compiled).toString('base64')
+const submissionSource = await readFile(
+  new URL('../src/shared/submissionErrors.ts', import.meta.url),
+  'utf8',
+)
+const submissionCompiled = ts
+  .transpileModule(submissionSource, {
+    compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext },
+  })
+  .outputText.replaceAll("'./api'", JSON.stringify(apiModuleUrl))
+  .replaceAll('"./api"', JSON.stringify(apiModuleUrl))
+const { submissionError } = await import(
+  'data:text/javascript;base64,' + Buffer.from(submissionCompiled).toString('base64')
+)
+
+test('lost POST confirmation explains uncertainty and retries the same intent', async (t) => {
+  const keys = []
+  t.mock.method(globalThis, 'fetch', async (_url, options) => {
+    keys.push(options.headers.get('Idempotency-Key'))
+    return keys.length === 1
+      ? new Response('', { status: 500 })
+      : new Response(JSON.stringify({ request_id: 'already-accepted' }), { status: 202 })
+  })
+  let interrupted
+  try {
+    await call('/analyze', 'POST', {}, undefined, 'lost-intent')
+  } catch (error) {
+    interrupted = submissionError(error)
+  }
+  assert.equal(interrupted.code, 'ACCEPTANCE_UNCONFIRMED')
+  assert.match(interrupted.message, /Chưa rõ.*đã được nhận/)
+  assert.equal(interrupted.retryAfterS, 5)
+  assert.deepEqual(await call('/analyze', 'POST', {}, undefined, 'lost-intent'), {
+    request_id: 'already-accepted',
+  })
+  assert.deepEqual(keys, ['lost-intent', 'lost-intent'])
+})
+
+test('known pre-admission errors preserve their reason and retry interval', () => {
+  for (const [status, code, retry] of [
+    [429, 'QUEUE_FULL', 3],
+    [503, 'MISSING_BUNDLE', 12],
+    [503, 'POLICY_UNAVAILABLE', 7],
+    [503, 'PRIVATE_STORAGE_UNAVAILABLE', 2],
+    [409, 'CONFLICT', undefined],
+    [401, 'AUTH', undefined],
+  ]) {
+    const error = new ApiError(status, 'Known failure')
+    error.code = code
+    error.retryAfterS = retry
+    assert.equal(submissionError(error), error)
+  }
+})
+
+test('network timeout after POST remains an unknown acceptance', () => {
+  const timeout = new DOMException('Timed out', 'TimeoutError')
+  const error = submissionError(timeout)
+  assert.equal(error.code, 'ACCEPTANCE_UNCONFIRMED')
+  assert.equal(error.cause, timeout)
+})
+
+test('a coded storage failure can still leave acceptance unconfirmed', () => {
+  const original = new ApiError(503, 'Storage unavailable')
+  original.code = 'STORAGE'
+  original.retryAfterS = 60
+  const error = submissionError(original)
+  assert.equal(error.code, 'ACCEPTANCE_UNCONFIRMED')
+  assert.equal(error.retryAfterS, 60)
+  assert.equal(error.cause, original)
+})

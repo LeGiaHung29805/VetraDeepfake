@@ -1,5 +1,12 @@
 # Tiếp tục train VetraDeepfake
 
+## 20/12/2026 · Đã review001 trực tiếp trong Codex
+
+Nhánh `fix/backend-001-codex-live-review` từ develop574729c, [báo cáo](../../reports/backend-001-codex-live-review.md). Browser iab đã nối được sau restart. Bật lại Postgres/API/Vite cũ trên schema thử, tạo tab mới cùng browser để thoát trang preview lỗi cũ; không Chrome cá nhân/CA/migration public. Đã thao tác UI gửi01, giữ02 để03 bị429/countdown, lỗi giữ qua30giây,503→retry, Escape busy/idle, hai lần dừng API sau commit202 và retry đúng mã, đóng/mở lại modal vẫn cùng mã, polling giữ ca và tự phục hồi.0 hồ sơ thừa do retry,1 P1;08 ABSTAIN/14 COMPLETED. Adapter frontend mới chỉ tại POST phân biệt chưa rõ tiếp nhận, giữ key/Retry-After hoặc chờ5giây; nút lỗi đổi Đóng thông báo để không hiểu nhầm đã hủy job. Không đổi backend/DB/agent/training.
+
+Frontend8/8, build/typecheck/Prettier/42 checksum/checkdiff và contracts8/8 trong11,61s đạt. Dữ liệu tổng hợp/chỉ viewport mặc định; không tuyên bố inference thật hoặc key bền sau reload. T008–T009 còn BLOCKED010/bundle/kho media thật. Tab Codex live giữ ở hồ sơ14 đã phục hồi. API PID25020/exec30256, Vite exec83928, helper artifacts/001-review/serve_resume.py và toàn bộ metadata ngoài Git, controls fault tắt/drain bật/hold0. Push nhánh rồi detached để nhả nhánh, chờ review, chưa merge develop/main. Giữ cây E: có training đang dở.
+
+
 ## 20/12/2026 · Merge001 vào develop
 
 Theo yêu cầu merge fix/backend-001-sample-retry-review/a67a1a2 (gồm feature001/27f516a) lên develop529fe4c. Merge sạch, mã sản phẩm bằng nguồn; chỉ thêm bốn tệp biên bản/bàn giao. [Báo cáo](../../reports/merge-backend-001-develop.md). Kiểm cây merge26/26 backend/contracts trong63,41s, API frontend4/4, build/typecheck, Ruff/42 checksum/git diff checks đạt. Ba lần đo tải1/2/4 nguồn không chạy lại. Không thay agent/training/migration/DB public/cây E: đang có thay đổi dở. Chỉ push develop, xác minh remote và detached worktree backend-001-develop-merge để nhả nhánh; main165d326 giữ nguyên.
