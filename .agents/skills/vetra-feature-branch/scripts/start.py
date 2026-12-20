@@ -1,8 +1,21 @@
-"""Create a fresh feature/ or fix/ local branch, never update an existing ref."""
+"""Create a local work branch without updating existing refs."""
 
 import argparse
 import re
 import subprocess
+
+
+BRANCH_TYPES = (
+    "feature",
+    "fix",
+    "hotfix",
+    "refactor",
+    "experiment",
+    "docs",
+    "test",
+    "chore",
+    "release",
+)
 
 
 def git(*args):
@@ -14,8 +27,12 @@ def main():
     parser.add_argument("name")
     parser.add_argument("--base", default="main")
     args = parser.parse_args()
-    if not re.fullmatch(r"(?:feature|fix)/[a-z0-9]+(?:[._-][a-z0-9]+)*", args.name):
-        parser.error("Expected feature/<name> or fix/<name>")
+    branch_type, _, name = args.name.partition("/")
+    if branch_type not in BRANCH_TYPES or not re.fullmatch(r"[a-z0-9]+(?:[._-][a-z0-9]+)*", name):
+        allowed = ", ".join(f"{kind}/" for kind in BRANCH_TYPES)
+        parser.error(f"Expected <type>/<name> with a lowercase name and one of: {allowed}")
+    if branch_type == "hotfix" and args.base != "main":
+        parser.error("Expected main as the base for a hotfix/ branch")
     if subprocess.run(
         ["git", "check-ref-format", "--branch", args.name], check=False, capture_output=True
     ).returncode:

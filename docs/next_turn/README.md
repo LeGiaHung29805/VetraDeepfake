@@ -1,5 +1,7 @@
 # Tiếp tục train VetraDeepfake
 
+**Quy ước tên nhánh Git** · Nhánh `docs/git-branch-conventions` từ develop `574729c`. [Agent.md](../../Agent.md#quy-ước-đặt-tên-nhánh) ghi chín tiền tố. CONTRIBUTING và skill dẫn tới bảng này. Script chấp nhận đủ chín loại và tạo `hotfix/` từ `main`. Bảy bài kiểm tạo nhánh trên repository tạm và 42 tệp tham chiếu đều đạt. Áp dụng quy ước khi tạo nhánh mới và giữ tên các nhánh đã có.
+
 ## 20/12/2026 · Merge001 vào develop
 
 Theo yêu cầu merge fix/backend-001-sample-retry-review/a67a1a2 (gồm feature001/27f516a) lên develop529fe4c. Merge sạch, mã sản phẩm bằng nguồn; chỉ thêm bốn tệp biên bản/bàn giao. [Báo cáo](../../reports/merge-backend-001-develop.md). Kiểm cây merge26/26 backend/contracts trong63,41s, API frontend4/4, build/typecheck, Ruff/42 checksum/git diff checks đạt. Ba lần đo tải1/2/4 nguồn không chạy lại. Không thay agent/training/migration/DB public/cây E: đang có thay đổi dở. Chỉ push develop, xác minh remote và detached worktree backend-001-develop-merge để nhả nhánh; main165d326 giữ nguyên.

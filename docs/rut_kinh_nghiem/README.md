@@ -1,5 +1,7 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+**Đổi quy ước đặt tên nhánh** · Sửa bảng Agent.md cùng script, kiểm thử và mô tả skill vì bộ kiểm tên cũ chỉ nhận `feature/` và `fix/`. Tạo nhánh cập nhật bằng Git trực tiếp trong worktree riêng do script cũ chưa nhận `docs/`. Kiểm cả chín tiền tố, nhánh gốc của `hotfix/`, tên trùng và việc bảo toàn nhánh hiện hữu trong repository tạm.
+
 **Merge001 · Preview dừng khác lỗi mã** · Xác minh listener5192/8464 trước quy lỗi UI; khôi phục trên đúng schema thử cũ, không tự migrate public hoặc khởi tạo lại dữ liệu. App role không đọc alembic_version là đúng phân quyền; kiểm version bằng migrate role riêng, không cấp thêm quyền app. Merge no-ff sạch phải đối chiếu mã với nguồn và kiểm contracts/lifecycle trên cây merge;26/26,API frontend4/4/build/42 checksum đạt. HTTP mất body202 rồi retry cùng key giữ mã không thay chứng cứ UI: getTab iab vẫn browser unavailable sau restart, giữ BLOCKED và không mở Chrome cá nhân. [Biên bản](../../reports/merge-backend-001-develop.md).
 
 
