@@ -80,8 +80,11 @@ def sample(digest):
     raise Problem(503, "FIXTURE_UNAVAILABLE")
 
 
-def ready(c):
-    verify(c)
+def ready(c, bundle_id=None, *, runtime=None):
+    from .runtime import Runtime
+
+    (runtime or Runtime.from_env()).check()
+    verify(c, bundle_id)
     from ..storage.retention import policy
 
     policy(c)

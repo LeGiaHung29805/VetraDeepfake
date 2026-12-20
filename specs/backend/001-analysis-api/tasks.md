@@ -1,6 +1,6 @@
 # Công việc · Nhận video và quản lý vòng đời tác vụ
 
-18/12/2026 · [Bằng chứng](../../../reports/acceptance.md) · [Chạy thử](../../../backend/RUNBOOK.md). Worker đã giải mã video mẫu, ghim gói và ghi kết quả mô phỏng. T003, T008 và T009 còn mở. T003 cần [010 T012](../010-inference-integration/tasks.md) trên gói đã kiểm từ training/004. Các dấu hoàn tất chỉ áp dụng cho đường mẫu.
+20/12/2026 · [Bằng chứng](../../../reports/acceptance.md) · [Chạy thử](../../../backend/RUNBOOK.md). Worker đã giải mã video mẫu, ghim gói và ghi kết quả mô phỏng. T003 còn mở; T008–T009 đã có triển khai/đo đường mẫu, giữ mở nghiệm thu US3 thật do thiếu010 T005 và gói được duyệt. Xem [báo cáo001](../../../reports/backend-001-readiness-load.md). T003 cần [010 T012](../010-inference-integration/tasks.md) trên gói đã kiểm từ training/004. Các dấu hoàn tất chỉ áp dụng cho đường mẫu.
 
 T001–T002 mở đường kiểm bằng mẫu cho T004–T007. T003 phụ thuộc [010](../010-inference-integration/tasks.md). Xem [spec](spec.md). Chỉ đánh dấu hoàn tất khi đã có bằng chứng của bước này.
 
@@ -24,4 +24,8 @@ T001–T002 mở đường kiểm bằng mẫu cho T004–T007. T003 phụ thu�
 ## US3 · Tích hợp và đo
 
 - [ ] T008 [US3] FR-07 · SC-07 · Kiểm môi trường, probe các container và kho riêng tại backend/app/analysis/service.py và backend/tests/test_analysis_lifecycle.py. Đối chiếu 009 T022 và 010 T005 trước T003.
+  - Đã kiểm: Runtime, fail-closed real, policy/gói, probe/giải mã MP4/MOV/WebM, I/O workspace riêng,503 trước request_id và frontend. Workspace probe chưa thay kho media thật.
+  - BLOCKED:010 T005 và gói thật được duyệt; chưa nghiệm thu phân quyền kho media thật theo hồ sơ.
 - [ ] T009 [US3] FR-08 · SC-08 · Hoàn tất A20 với 008 T007 tại backend/tests/test_analysis_load.py. Báo riêng giới hạn tải, 429, mất DB và P95 trong reports/acceptance.md. T007 chỉ kiểm hàng đầy của phần A20.
+  - Đã kiểm: load12 mẫu cùng tải1/2/4 worker,008 tổng hợp P95/n/missing, queue cạnh tranh429 và mất kết nối DB503/rollback/phục hồi; frontend giữ intent và polling. [Kết quả](../../../reports/backend-001-readiness-load.md).
+  - BLOCKED: A20 inference thật/010 IN07, corpus/budget vận hành. Không đóng toàn bộ task bằng kết quả mẫu.

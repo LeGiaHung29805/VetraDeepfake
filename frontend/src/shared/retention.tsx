@@ -57,12 +57,12 @@ export function RetentionSummary({ notice }: { notice: RetentionNotice }) {
         </li>
         <li>Phiên xác minh: tối đa {hours(notice.session_ttl_s)} giờ từ khi mở phiên.</li>
         <li>
-          Hồ sơ và tóm tắt: tối đa {hours(notice.case_ttl_s) / 24} ngày từ khi tiếp nhận. Thử lại
-          không kéo dài hạn.
+          Hồ sơ và tóm tắt: tối đa {hours(notice.case_ttl_s) / 24} ngày từ khi tiếp nhận. Thử
+          lại không kéo dài hạn.
         </li>
         <li>
-          Xóa khóa truy cập ngay; thời hạn dọn trực tuyến {hours(notice.deletion_ttl_s)} giờ. Bản
-          sao lưu hết hạn chậm nhất sau {hours(notice.backup_ttl_s) / 24} ngày.
+          Xóa khóa truy cập ngay; thời hạn dọn trực tuyến {hours(notice.deletion_ttl_s)} giờ.
+          Bản sao lưu hết hạn chậm nhất sau {hours(notice.backup_ttl_s) / 24} ngày.
         </li>
       </ul>
       <p>
@@ -75,11 +75,15 @@ export function RetentionSummary({ notice }: { notice: RetentionNotice }) {
 export function RetentionDialog({
   notice,
   busy,
+  error,
+  retryIn = 0,
   confirm,
   close,
 }: {
   notice: RetentionNotice
   busy: boolean
+  error?: string
+  retryIn?: number
   confirm: () => void
   close: () => void
 }) {
@@ -93,11 +97,17 @@ export function RetentionDialog({
       className="service-confirm"
       ref={dialog}
       aria-label="Thời hạn lưu trước khi gửi"
-      onCancel={close}
+      onCancel={(event) => {
+        // Escape must follow the same in-flight rule as the disabled cancel button.
+        event.preventDefault()
+        if (!busy) close()
+      }}
     >
       <RetentionSummary notice={notice} />
-      <button className="primary" disabled={busy} onClick={confirm}>
-        Đã xem hạn lưu, gửi mẫu
+      {error && <p role="alert">{error}</p>}
+      {retryIn > 0 && <p role="status">Có thể thử lại sau {retryIn} giây.</p>}
+      <button className="primary" disabled={busy || retryIn > 0} onClick={confirm}>
+        {busy ? 'Đang gửi…' : error ? 'Thử gửi lại mẫu' : 'Đã xem hạn lưu, gửi mẫu'}
       </button>
       <button className="secondary" disabled={busy} onClick={close}>
         Hủy gửi
@@ -151,14 +161,18 @@ export function DeletionStatus({
       <p>Mã biên nhận: {value.event_id}</p>
       {value.deadline && <p>Hạn dọn trực tuyến: {date(value.deadline)}.</p>}
       {value.overdue && <p role="alert">Đã quá hạn dọn. Dữ liệu tiếp tục bị khóa truy cập.</p>}
-      {value.online_verified_at && <p>Đối soát trực tuyến lúc {date(value.online_verified_at)}.</p>}
+      {value.online_verified_at && (
+        <p>Đối soát trực tuyến lúc {date(value.online_verified_at)}.</p>
+      )}
       {value.backup_expires_at && (
         <p>
-          Hạn bản sao lưu cuối: {date(value.backup_expires_at)}. Xác nhận dọn trực tuyến chưa đồng
-          nghĩa bản sao lưu đã hết hạn.
+          Hạn bản sao lưu cuối: {date(value.backup_expires_at)}. Xác nhận dọn trực tuyến chưa
+          đồng nghĩa bản sao lưu đã hết hạn.
         </p>
       )}
-      {value.receipt_expires_at && <p>Tra cứu biên nhận đến {date(value.receipt_expires_at)}.</p>}
+      {value.receipt_expires_at && (
+        <p>Tra cứu biên nhận đến {date(value.receipt_expires_at)}.</p>
+      )}
       <button className="link" onClick={refresh}>
         Kiểm tra tiến độ xóa
       </button>

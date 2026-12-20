@@ -45,3 +45,9 @@ Dịch vụ /analyze, /jobs, /assessments, /health và /ready có contract test.
 001 sở hữu tiếp nhận và biên HTTP, [010](../010-inference-integration/contracts/inference.md) sở hữu nạp gói, chấm và kiểm đầu ra. Ghim ở giao dịch nhận, đối chiếu lại lúc ghi P1. Dùng kho riêng và [chính sách 009](../009-backend-foundation/lifecycle.md) trước khi truyền dữ liệu cho worker. Chặn clip riêng ở chế độ mẫu. T003 chỉ đóng sau IN01–06 cho đường phân tích thật, gồm kiểm bất biến ở tầng lưu trữ. Kiểm UI của 002 riêng.
 
 A20 do [008](../008-system-monitoring/plan.md) tổng hợp. Dùng cùng tập, thiết bị, gói và tải gửi khi thay số worker, công bố ngân sách trước đo. Không suy P95 từ unit test hoặc truy vấn trên bảng rỗng. Thử cả mất DB lúc ready và lúc nhận mới.
+
+## Triển khai kiểm US3 ·20/12/2026
+
+[Runtime và bằng chứng](../../../reports/backend-001-readiness-load.md) đã nối readiness với tiếp nhận, giữ intent trước kiểm phụ thuộc, giới hạn queue và số worker cấu hình. Chế độ real chặn503, không cấp điểm mẫu. Workspace chỉ kiểm I/O và container tổng hợp, không mở media riêng. Không thêm bảng để thay thế thiết kế pin/quyền/retention của009/010.010 sẽ cung cấp gate bundle và kho theo hồ sơ; cần giữ ranh giới này khi mở đường thật.
+
+Load harness `backend/tests/test_analysis_load.py` dùng cùng workload và008 tổng hợp, đo1/2/4 luồng CPU. Giữ heartbeat riêng cho từng worker; metadata HTTP/worker dùng cùng cấu hình. Chạy lại với inference thật sau010, ghi ngân sách trước đo và tách lỗi/rejection khỏi latency mẫu hoàn tất. T008–T009 giữ phần nghiệm thu thật BLOCKED.

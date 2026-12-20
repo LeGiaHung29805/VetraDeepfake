@@ -21,6 +21,7 @@ def accept(
     verify_bundle=None,
     at=None,
     capacity=16,
+    retry_after_s=60,
     received_at=None,
     retention_terms=None,
 ):
@@ -60,6 +61,9 @@ def accept(
 
         optional(c, lambda: case_event(c, r, "DUPLICATE"))
         return r
+    # Dependency checks precede capacity checks, but retries return the original intent.
+    if verify_bundle:
+        verify_bundle(c, None)
     lock(c, "admission:fixture")
     if (
         execute(
@@ -67,7 +71,7 @@ def accept(
         ).scalar_one()
         >= capacity
     ):
-        raise Problem(429, "QUEUE_FULL")
+        raise Problem(429, "QUEUE_FULL", retry_after_s=retry_after_s)
     retention_policy = retention.policy(c)
     if (
         retention_terms

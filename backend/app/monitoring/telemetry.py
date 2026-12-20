@@ -2,6 +2,8 @@
 
 import hashlib
 import json
+from contextlib import contextmanager
+from contextvars import ContextVar
 from datetime import UTC, timedelta
 from uuid import uuid4
 
@@ -12,6 +14,16 @@ from ..storage.transactions import Problem, now
 from .metrics import process_peak_rss
 
 INSTANCE = uuid4()
+WORKERS = ContextVar("analysis_workers", default=1)
+
+
+@contextmanager
+def worker_scope(count):
+    token = WORKERS.set(count)
+    try:
+        yield
+    finally:
+        WORKERS.reset(token)
 
 
 def optional(c, operation):
@@ -35,7 +47,7 @@ def record(
     model_id=None,
     environment=None,
     device="cpu",
-    workers=1,
+    workers=None,
     expires_at=None,
     wait_ms=None,
     process_ms=None,
@@ -57,7 +69,7 @@ def record(
         "syn": synthetic,
         "env": environment or ("fixture" if synthetic else "production"),
         "device": device,
-        "workers": workers,
+        "workers": WORKERS.get() if workers is None else workers,
         "model": model_id,
         "at": at,
         "expiry": expires_at.astimezone(UTC) if expires_at else at + timedelta(days=7),
@@ -170,11 +182,17 @@ def beat(c, org, source, *, synthetic=True, device="cpu", workers=1, instance=No
     )
 
 
-def tick(database):
+def tick(database, *, workers=1, worker_instance=None, include_api=True):
     with database.begin() as c:
         for org in rows(c, "SELECT org_id FROM organizations"):
-            for source in ("api", "worker"):
-                optional(c, lambda source=source, org=org: beat(c, org.org_id, source))
+            if include_api:
+                optional(c, lambda org=org: beat(c, org.org_id, "api", workers=workers))
+            optional(
+                c,
+                lambda org=org: beat(
+                    c, org.org_id, "worker", workers=workers, instance=worker_instance
+                ),
+            )
 
 
 def rejection(database, actor, trace_id=None):

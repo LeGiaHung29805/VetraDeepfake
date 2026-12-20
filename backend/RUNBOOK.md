@@ -164,3 +164,11 @@ Mốc US3 m09 thêm manual_release_manifests và manual_release_heads, không t�
 Import lặp trả release cũ, không tự quay pointer về bản đó. Dùng activate với expected-current nếu muốn quay lui. revoke CARD K05 hoặc SOURCE S01 chỉ tác động namespace tổ chức publisher và áp dụng trên cả hồ sơ cũ. Không hủy dữ kiện tự khai độc lập hoặc thay P1. Bộ chỉ dùng fixture, không mở quét nguồn hay nhận media thật.
 
 Người dùng xem Nguồn hướng dẫn ở kết quả; operator xem Vận hành → Bộ hướng dẫn. Nếu database phát triển chưa có bộ được nhập, giao diện hiển thị bộ cơ bản/danh sách rỗng. Không tạo tài khoản nhân viên hoặc bộ được duyệt giả để lấp danh sách. Bằng chứng giao diện R1/R2 nằm trong schema thử đã dọn.
+
+## 001 · Readiness và giới hạn tải mẫu
+
+[Chi tiết/bằng chứng](../reports/backend-001-readiness-load.md). Cấu hình backend bằng `VETRA_ANALYSIS_MODE=fixture`, `VETRA_ANALYSIS_WORKERS=1|2|4` (mặc định1), `VETRA_ANALYSIS_QUEUE_CAPACITY=16` (1..1024), `VETRA_ANALYSIS_RETRY_AFTER_S=60` (1..3600). Đặt cùng giới hạn trên mọi API dùng chung queue; đây là số luồng giải mã trong một tiến trình, không phải replica. Khởi động lại backend để áp dụng. Bỏ override để trở lại mặc định.
+
+`VETRA_ANALYSIS_PROBE_ROOT` mặc định dưới LOCALAPPDATA/VetraDeepfake/fixture-probes, ngoài frontend. Chỉ chứa tệp tổng hợp tạm thời, dọn ngay; không cấu hình thành kho upload hoặc static. Ready kiểm I/O mỗi lần, probe container cache sau thành công theo binary. Lỗi trả503 PRIVATE_STORAGE_UNAVAILABLE/DECODER_UNAVAILABLE/CONTAINER_PROBE_FAILED/MISSING_BUNDLE; không in đường dẫn riêng trong HTTP. Hàng đợi đầy429 có Retry-After. Lỗi DB503. Retry cùng intent giữ mã/hạn, không tạo job mới; frontend đếm thời gian trong hộp gửi mẫu và giữ mã khi polling mất kết nối.
+
+`VETRA_ANALYSIS_MODE=real` cố ý trả503 REAL_INFERENCE_BLOCKED, không chạy worker mẫu; chỉ mở sau010 và bundle được duyệt. Giữ T008–T009 nghiệm thu thật BLOCKED. Chạy kiểm lần lượt: `python -m pytest backend/tests/test_analysis_lifecycle.py backend/tests/test_analysis_load.py -q -p no:cacheprovider`; kiểm frontend bằng `npm --prefix frontend run test:api-errors` và `npm --prefix frontend run build`. Không chạy migration pytest song song. Không cài thêm dependency, browser hoặc CA để chạy các bài này.
