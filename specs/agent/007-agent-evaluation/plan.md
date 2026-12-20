@@ -1,6 +1,6 @@
-# Kế hoạch Agent 007 · Đánh giá độc lập và cải tiến
+# Kế hoạch module 007 · Đánh giá độc lập và cải tiến
 
-19/12/2026 · `feature/002-agent-specs` · Dự thảo trước triển khai
+20/12/2026 · `feature/agent-single-vee` · Dự thảo trước triển khai
 
 [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Công việc](tasks.md) · [Đo lường](../metrics.md#m007)
 
@@ -30,6 +30,14 @@ Nhóm nghiên cứu cần biết thay đổi nào giúp người xem chọn đú
 2. US2 · So cặp trên từng hồ sơ, kiểm khuyết dữ liệu và sai khác theo nhóm. 100% cặp có trạng thái và mẫu số. V2/V3 không có khác biệt P1 hoặc hành động trên cùng căn cứ.
 3. US3 · Rà điều kiện dừng, thống kê và xác nhận tái lập trước bàn giao. 7/7 chỉ số chính có trạng thái hợp lệ. Chặn mọi bản thử có rò bí mật, mất truy vết hoặc số giả.
 4. Đối chiếu M007, rà lỗi và ký nhận phạm vi. Nếu vi phạm điều kiện, cách ly phiên bản, giữ bằng chứng đã lược và kiểm lại bản trước còn quyền. Không đổi ghim lịch sử hoặc tự bỏ ca lỗi.
+
+## US4 · Đánh giá tác dụng của Vee
+
+007 là quy trình kiểm định ngoại tuyến. Người đánh giá khóa nhãn và phép so trước thử, không can thiệp vào câu trả lời đang phục vụ người xem.
+
+Giữ tách biệt tác dụng của hỏi, tri thức và diễn đạt. Đăng ký một chỉ số chính cho từng giả thuyết trước khi mở tập kín. Khóa phương pháp trước khi chỉnh các module khác. Đo sau T005–T009 khi đủ dữ liệu.
+
+Đối chiếu [mã nền và giới hạn](../integration.md#m007) trước khi nối. Kiểm [ca X01–X12](../acceptance.md) theo SC-05 trước khi bàn giao.
 
 ## Complexity Tracking
 

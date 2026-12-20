@@ -1,4 +1,4 @@
-# Kiểm thử Agent 005 · Nguồn và thẻ tri thức
+# Kiểm thử module 005 · Nguồn và thẻ tri thức
 
 [Đặc tả](spec.md) · [Kế hoạch](plan.md) · [Dữ liệu](data-model.md) · [Công việc](tasks.md) · [Đo lường](../metrics.md#m005)
 
@@ -24,7 +24,7 @@ K02 chỉ gợi ý khi có phép đo hợp lệ, đủ hai kênh và còn thiế
 
 Ghim A ở R1, phát hành K05 trong R2, tạo B. Rút K05 và quay lui. B không dùng lại thẻ hoặc gợi ý dẫn xuất.
 
-**Thao tác đối chứng** · ACCOUNT_1 cho cùng YES ở R1 và R2. Cả hai VERIFY, chỉ R2 đủ K05. Rút thẻ rồi đọc lại, vẫn giữ FIRST đã xác nhận.
+**Thao tác đối chứng** · ACCOUNT_1 cho cùng YES ở R1 và R2. Cả hai VERIFY, chỉ R2 đủ K05. Rút thẻ rồi đọc lại, vẫn giữ ADVANCE_FEE_REQUIRED đã xác nhận.
 
 **SC-03** · Đúng toàn bộ ma trận R1/R2 và thu hồi. 0 gợi ý bị rút còn xuất hiện, 0 lỗi tra được ghi là MISS.
 
@@ -33,3 +33,9 @@ Ghim A ở R1, phát hành K05 trong R2, tạo B. Rút K05 và quay lui. B khôn
 Hai nguồn mâu thuẫn thì cách ly nội dung tranh chấp, ghi nguyên nhân và yêu cầu biên tập viên rà lại. Không lấy số lượt lặp làm bằng chứng. Không thẻ ngoài quyền, sai phiên bản hay đã rút xuất hiện. Mỗi thẻ đủ điều kiện phải trỏ được về đúng bản nguồn.
 
 Sau khi có bản triển khai, chạy lại cùng đầu vào với mẫu cố định và tra từ khóa trên cùng bộ ca đủ quyền. Ghi mã ca, dự kiến, quan sát, bản ghim, phạm vi quyền, lý do sai lệch, số đạt/tổng và bằng chứng đã lược. Dùng M005 để chấm SC-04. Ghi BLOCKED khi chưa có điều kiện chạy, không thay số đo bằng kết quả kiểm tệp.
+
+## US4 · Thẻ có nguồn và quyền hiện hành
+
+Mở hồ sơ R2 đang khớp K05, rút thẻ, quay lui và đọc lại ở hai tab. So với trường hợp nguồn còn quyền nhưng sai phiên bản quyết định.
+
+[Đối chứng X06, X08, X09, X10](../acceptance.md) · FR-07, FR-08 · SC-05. 0 thẻ sai bản hoặc đã rút được phục vụ. 100% trường hợp không kiểm chứng được nguồn đi đường dự phòng phù hợp quyền. Ghi riêng kết quả khi dùng mẫu, khi tích hợp và khi chưa đủ điều kiện.

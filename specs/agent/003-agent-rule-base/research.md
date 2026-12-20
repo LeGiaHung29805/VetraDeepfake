@@ -1,4 +1,4 @@
-# Agent 003 · Căn cứ và quyết định
+# Vee · Module 003 · Căn cứ và quyết định
 
 [Đặc tả](spec.md) · [Kế hoạch](plan.md) · [Dữ liệu](data-model.md) · [Công việc](tasks.md) · [Đo lường](../metrics.md#m003)
 
@@ -20,8 +20,12 @@ Cố định luật có thể giải trình. Đặt sự linh hoạt ở nhận 
 
 ## Bằng chứng cần có trước khi thay mốc gốc
 
-- US1 · OTP_1 khớp R01. OTP_2 không khớp R01. REVIEW_1 giữ R01 và CONFLICT. Thử thêm PAY+MISMATCH, APP+PRESS và FIRST+PRESS.
+- US1 · OTP_1 khớp R01. OTP_2 không khớp R01. REVIEW_1 giữ R01 và CONFLICT. Thử thêm PAY+MISMATCH, APP+PRESS và ADVANCE_FEE_REQUIRED+PRESS.
 - US2 · TRANSFER_1 mở R06 rồi R02. Rút PRESS còn R06. MEDIA_5 mở R13, MEDIA_1 mở R14.
 - US3 · Với PAY đơn lẻ, A và C trả VERIFY, B trả PAUSE. Thêm PRESS thì A và B trả PAUSE, C trả VERIFY. Giữ riêng số câu đã phát.
 
 Ghi riêng sai lệch trên phản ví dụ và lát cắt thiếu mẫu. Mọi hàng của bảng quyết định chuẩn và phản ví dụ bắt buộc đều khớp. Không đổi hành động theo P1 hoặc câu chữ của mẫu. Chủ trì rà lại khi thay dữ liệu, quyền hoặc định nghĩa là chủ chính sách và qa độc lập.
+
+## Quyết định sau phản biện · 0.2
+
+Giữ 14 hàng làm mốc so sánh. Tách lỗi liên kết và lỗi quyết định. Bổ sung mã phạm vi thay vì điều chỉnh số lượng cảnh báo bằng ngưỡng P1. [Đối chiếu hiện trạng](../integration.md#m003). [Phạm vi tiếp thu](../decisions.md).

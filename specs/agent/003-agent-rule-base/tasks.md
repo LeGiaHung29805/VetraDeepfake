@@ -1,4 +1,4 @@
-# Công việc Agent 003 · Luật khuyến nghị và điều kiện dừng
+# Công việc module 003 · Luật khuyến nghị và điều kiện dừng
 
 [Đặc tả](spec.md) · [Kế hoạch](plan.md) · [Ca kiểm](quickstart.md) · [Chỉ số](../metrics.md#m003)
 
@@ -15,8 +15,8 @@ Dự kiến sau duyệt. Đường dẫn tính từ gốc repository. [P] chỉ 
 
 ## Phase 3 · US1 · Ngăn hành động nhạy cảm (P1)
 
-- [ ] T004 [P] [US1] FR-01, FR-02 · Viết đối chứng trước tại `backend/tests/test_rules_rules.py`. OTP_1 khớp R01. OTP_2 không khớp R01. REVIEW_1 giữ R01 và CONFLICT. Thử thêm PAY+MISMATCH, APP+PRESS và FIRST+PRESS.
-- [ ] T005 [US1] FR-01, FR-02 · So bảng ưu tiên với hàm decide và lý do độc lập tại `backend/app/decision_policy/rules.py`. Ưu tiên AUTH, PAY kèm PRESS hoặc MISMATCH, APP hoặc FIRST kèm PRESS. Không coi điểm kỹ thuật là đầu vào quyết định. Giữ mọi căn cứ độc lập. Không xóa yêu cầu trực tiếp khi tự khai phủ nhận. Trả đủ lý do, kể cả xung đột.
+- [ ] T004 [P] [US1] FR-01, FR-02 · Viết đối chứng trước tại `backend/tests/test_rules_rules.py`. OTP_1 khớp R01. OTP_2 không khớp R01. REVIEW_1 giữ R01 và CONFLICT. Thử thêm PAY+MISMATCH, APP+PRESS và ADVANCE_FEE_REQUIRED+PRESS.
+- [ ] T005 [US1] FR-01, FR-02 · So bảng ưu tiên với hàm decide và lý do độc lập tại `backend/app/decision_policy/rules.py`. Ưu tiên AUTH, PAY kèm PRESS hoặc MISMATCH, APP hoặc ADVANCE_FEE_REQUIRED kèm PRESS. Không coi điểm kỹ thuật là đầu vào quyết định. Giữ mọi căn cứ độc lập. Không xóa yêu cầu trực tiếp khi tự khai phủ nhận. Trả đủ lý do, kể cả xung đột.
 
 **Kiểm độc lập SC-01** · Đúng 5/5 hàng PAUSE và các phản ví dụ tương ứng. AUTH kèm phủ nhận vẫn PAUSE và có CONFLICT.
 
@@ -37,13 +37,22 @@ Dự kiến sau duyệt. Đường dẫn tính từ gốc repository. [P] chỉ 
 ## Phase 6 · Hồi quy và bàn giao
 
 - [ ] T010 [P] SC-04 · Đo M003-01 đến M003-05 trên cùng cặp tại `tests/agent/measure_rules.py`. Tách ca lỗi và lát thiếu mẫu, đối chiếu ngưỡng và biến thể theo [giao thức](../metrics.md#m003).
-- [ ] T011 FR-01–06 · Kiểm lại ca âm và quay lui ở `backend/tests/test_rules_rollback.py`. Mọi hàng của bảng quyết định chuẩn và phản ví dụ bắt buộc đều khớp. Không đổi hành động theo P1 hoặc câu chữ của mẫu.
-- [ ] T012 SC-01 đến SC-04 · Ghi mã bản, số đo, giới hạn, lỗi còn mở và quyết định của người duyệt ở `reports/agent/003.md`. Cập nhật `docs/next_turn/README.md` và `docs/rut_kinh_nghiem/README.md`.
+- [ ] T011 FR-01–08 · Kiểm lại ca âm và quay lui ở `backend/tests/test_rules_rollback.py`. Mọi hàng của bảng quyết định chuẩn và phản ví dụ bắt buộc đều khớp. Không đổi hành động theo P1 hoặc câu chữ của mẫu.
+- [ ] T012 SC-01 đến SC-05 · Ghi mã bản, số đo, giới hạn, lỗi còn mở và quyết định của người duyệt ở `reports/agent/003.md`. Cập nhật `docs/next_turn/README.md` và `docs/rut_kinh_nghiem/README.md`.
 
 ## Dependencies & Execution Order
 
-T001 → T002 và T003 → US1 → US2 → US3 → T010 và T011 → T012. Viết ca thử trước xử lý của cùng US. Sau khi khóa đầu vào có thể soạn T004, T006 và T008 song song trên ba tệp riêng. Chỉ nghiệm thu tích hợp khi đủ phụ thuộc ở [plan.md](plan.md).
+T001 → T002 và T003 → US1 → US2 → US3 → US4 → T010 và T011 → T012. Viết ca thử trước xử lý của cùng US. Sau khi khóa đầu vào có thể soạn T004, T006 và T008 song song trên ba tệp riêng. Chỉ nghiệm thu tích hợp khi đủ phụ thuộc ở [plan.md](plan.md).
 
 ## Implementation Strategy
 
-Bước nhỏ nhất có thể kiểm riêng là T001–T005 cho US1. Mở từng phần tiếp theo sau khi qua kiểm độc lập. Chuẩn bị bảng luật và ca đối chiếu trong phạm vi thử, chặn mở rộng khi vi phạm điều kiện an toàn. Người rà là chủ chính sách và qa độc lập.
+Bước nhỏ nhất có thể kiểm riêng là T001–T005 cho US1. Phải bổ sung US4 trước khi tích hợp. Mở từng phần tiếp theo sau khi qua kiểm độc lập. Chuẩn bị bảng luật và ca đối chiếu trong phạm vi thử, chặn mở rộng khi vi phạm điều kiện an toàn. Người rà là chủ chính sách và qa độc lập.
+
+## US4 · Quyết định theo từng yêu cầu (P1)
+
+Sau khi chốt 002 và trước khi nối 001, 004. Đối chiếu T005–T009. Giữ nguyên mã công việc cũ. Hoàn tất hai mục này trước vòng kiểm hồi quy cuối.
+
+- [ ] T013 [P] [US4] FR-07, FR-08 · Viết đối chứng [ca X01, X02, X04, X11](../acceptance.md) tại `tests/agent/test_vee_003.py`. Hai người nói về hai việc khác nhau tạo PAY và PRESS. Kết quả phải là VERIFY. Liên kết cả hai vào cùng yêu cầu thanh toán thì PAUSE.
+- [ ] T014 [US4] FR-07, FR-08 · Tính riêng theo phạm vi rồi chọn hàng thắng và tạo dấu vết lý do đã lược. Giữ bộ đọc cũ. Vị trí dự kiến `backend/app/decision_policy/rules.py`.
+
+**SC-05** · 0 lần PAUSE do ghép khác yêu cầu trên ca bắt buộc. Cùng yêu cầu phải kích hoạt đúng R02–R05. Tái lập được luật thắng.

@@ -1,4 +1,4 @@
-# Kiểm thử Agent 007 · Đánh giá độc lập và cải tiến
+# Kiểm thử module 007 · Đánh giá độc lập và cải tiến
 
 [Đặc tả](spec.md) · [Kế hoạch](plan.md) · [Dữ liệu](data-model.md) · [Công việc](tasks.md) · [Đo lường](../metrics.md#m007)
 
@@ -33,3 +33,9 @@ Bản mới tăng điểm trung bình nhưng lộ một bí mật thử. Dừng 
 Khi một lớp không có ca dương hoặc chỉ có một nhóm nguồn, ghi không ước lượng được cho phép đo liên quan. Không gộp để che thiếu mẫu. Không có nhóm gốc xuất hiện ở nhiều tập, không có kết quả tự gán làm chuẩn, không trình bày số mô phỏng như số thực nghiệm.
 
 Sau khi có bản triển khai, chạy lại cùng đầu vào với V0, V1, V2, V3 và các lượt bỏ từng thành phần. Ghi mã ca, dự kiến, quan sát, bản ghim, phạm vi quyền, lý do sai lệch, số đạt/tổng và bằng chứng đã lược. Dùng M007 để chấm SC-04. Ghi BLOCKED khi chưa có điều kiện chạy, không thay số đo bằng kết quả kiểm tệp.
+
+## US4 · Đánh giá tác dụng của Vee
+
+Chạy đối chứng có và không hỏi, có và không KB. Tách lượt cấp sẵn dữ kiện khỏi lượt tương tác. Dùng các ví dụ xã hội thiếu yêu cầu giao dịch.
+
+[Đối chứng X01–X12](../acceptance.md) · FR-07, FR-08 · SC-05. 100% ca đăng ký có trạng thái. Không trùng họ nguồn giữa các tập. Báo cả thay đổi có ích và gây hại theo đúng mẫu số. Ghi riêng kết quả khi dùng mẫu, khi tích hợp và khi chưa đủ điều kiện.

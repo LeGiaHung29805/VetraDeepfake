@@ -1,5 +1,5 @@
 {
-  "format": "vee-review/0.1",
+  "format": "vee-review/0.2",
   "kind": "questions",
   "scope": "DRAFT_ONLY",
   "locale": "vi",
@@ -14,7 +14,7 @@
       "all": [],
       "parent_yes": null,
       "prompt": "Có ai yêu cầu bạn gửi mã xác thực hoặc mật khẩu không?",
-      "alternate": "Bạn có được yêu cầu tiết lộ mã đăng nhập không?",
+      "alternate": "Có người đề nghị bạn đọc hoặc gửi mã xác thực hay mật khẩu cho họ không?",
       "reason": "Việc chia sẻ mã có thể làm lộ quyền truy cập. Chỉ chọn Có, Không hoặc Chưa rõ. Đừng nhập mã hay mật khẩu.",
       "answers": {
         "YES": "YES",
@@ -30,14 +30,14 @@
     {
       "id": "Q02",
       "rank": 2,
-      "intent": "FIRST",
+      "intent": "ADVANCE_FEE_REQUIRED",
       "any": [
         "RECOVER"
       ],
       "all": [],
       "parent_yes": null,
       "prompt": "Họ có yêu cầu trả phí trước khi khôi phục tài khoản không?",
-      "alternate": "Bạn có phải nộp khoản nào trước khi được hỗ trợ lấy lại tài khoản không?",
+      "alternate": "Họ có yêu cầu bạn nộp một khoản phí trước khi hỗ trợ lấy lại tài khoản không?",
       "reason": "Điều kiện trả trước ảnh hưởng đến cách xác minh dịch vụ.",
       "answers": {
         "YES": "YES",
@@ -57,12 +57,12 @@
       "any": [
         "PAY",
         "APP",
-        "FIRST"
+        "ADVANCE_FEE_REQUIRED"
       ],
       "all": [],
       "parent_yes": null,
       "prompt": "Người gửi có thúc giục bạn làm ngay không?",
-      "alternate": "Bạn có bị gây áp lực phải làm ngay, không kịp kiểm tra không?",
+      "alternate": "Người gửi có gây áp lực để bạn thực hiện ngay không?",
       "reason": "Áp lực thời gian có thể làm thay đổi khuyến nghị.",
       "answers": {
         "YES": "YES",
@@ -110,7 +110,7 @@
       "all": [],
       "parent_yes": null,
       "prompt": "Có dấu hiệu cụ thể nào khiến bạn nghi ngờ nguồn liên hệ này không?",
-      "alternate": "Bạn có nhận thấy dấu hiệu bất thường ở tài khoản liên hệ không?",
+      "alternate": "Bạn có thấy dấu hiệu cụ thể nào đáng nghi về nguồn liên hệ không?",
       "reason": "Thông tin về nguồn liên hệ giúp chọn cách đối chiếu.",
       "answers": {
         "YES": "YES",
@@ -133,8 +133,8 @@
       ],
       "all": [],
       "parent_yes": null,
-      "prompt": "Bạn có biết đây là bản lồng tiếng hay bản dịch có thay giọng không?",
-      "alternate": "Bản bạn xem đã được lồng tiếng chưa?",
+      "prompt": "Bản này có lồng tiếng hoặc thay giọng khi dịch không?",
+      "alternate": "Bản bạn xem có được lồng tiếng hoặc thay giọng khi dịch không?",
       "reason": "Bản dịch có thể ảnh hưởng đến cách hiểu độ khớp giữa tiếng và hình.",
       "answers": {
         "YES": "YES",
@@ -157,7 +157,7 @@
       "all": [],
       "parent_yes": "DUBBED",
       "prompt": "Bản lồng tiếng này có được đăng lại từ nơi khác không?",
-      "alternate": "Đây có phải bản chia sẻ lại từ một kênh khác không?",
+      "alternate": "Bản lồng tiếng này có được chia sẻ lại từ một kênh khác không?",
       "reason": "Biết nguồn đăng lại giúp tìm bản đối chiếu.",
       "answers": {
         "YES": "YES",
@@ -180,7 +180,7 @@
       "all": [],
       "parent_yes": "REPOST",
       "prompt": "Bản đăng lại có ghi rõ việc lồng tiếng hay dùng AI không?",
-      "alternate": "Người đăng lại có công bố việc thay giọng hoặc dùng AI không?",
+      "alternate": "Người đăng lại có công bố việc lồng tiếng hoặc dùng AI không?",
       "reason": "Thông tin công bố giúp phân biệt tự khai và điều quan sát được.",
       "answers": {
         "YES": "YES",

@@ -1,5 +1,7 @@
 # 48 tình huống để duyệt hành vi Vee
 
+[12 nhóm ca đối chứng bổ sung](acceptance.md) · [Phạm vi Single Agent Vee](decisions.md)
+
 [Hồ sơ duyệt](README.md) · [Ca gốc](007-agent-evaluation/samples/cases.json) · [Luật](003-agent-rule-base/data-model.md) · [Nhãn mẫu](007-agent-evaluation/samples/labels.json)
 
 Đây là kết quả **mong đợi khi cấp sẵn các mã đã kiểm**. Cột câu hỏi ghi mã câu và câu trả lời giả lập. Cột cuối ghi câu kế nếu còn đủ điều kiện và thẻ có thể dùng sau thao tác khi giả lập nguồn R2. Dấu — nghĩa là không có câu hoặc thẻ tương ứng. Không có thẻ khớp vẫn có thể có gợi ý và mẫu cơ bản. Các mô tả có thể bao gồm cả tình trạng phiên, không phải tất cả đều là lời thoại trong clip.
@@ -9,11 +11,11 @@
 | Mã | Câu mặc định | Ý cần làm rõ |
 |---|---|---|
 | Q01 | Có ai yêu cầu bạn gửi mã xác thực hoặc mật khẩu không? | AUTH |
-| Q02 | Họ có yêu cầu trả phí trước khi khôi phục tài khoản không? | FIRST |
+| Q02 | Họ có yêu cầu trả phí trước khi khôi phục tài khoản không? | ADVANCE_FEE_REQUIRED |
 | Q03 | Người gửi có thúc giục bạn làm ngay không? | PRESS |
 | Q04 | Tên người nhận có khác với người liên hệ không? | MISMATCH |
 | Q05 | Có dấu hiệu cụ thể nào khiến bạn nghi ngờ nguồn liên hệ này không? | UNVERIFIED_ORIGIN |
-| Q06 | Bạn có biết đây là bản lồng tiếng hay bản dịch có thay giọng không? | DUBBED |
+| Q06 | Bản này có lồng tiếng hoặc thay giọng khi dịch không? | DUBBED |
 | Q07 | Bản lồng tiếng này có được đăng lại từ nơi khác không? | REPOST |
 | Q08 | Bản đăng lại có ghi rõ việc lồng tiếng hay dùng AI không? | DISCLOSE |
 
@@ -21,7 +23,7 @@
 
 | Mã | Khi nào xét | Phản ví dụ cần loại |
 |---|---|---|
-| K01 · Công bố dùng AI | Có công bố AI | Chỉ có điểm hình cao |
+| K01 · Công bố dùng AI hoặc lồng tiếng | Có công bố dùng AI hoặc lồng tiếng | Chỉ có điểm hình cao |
 | K02 · Đối chiếu bản dịch | Đo được lệch và đã xác nhận bản lồng tiếng | Mất tiếng hoặc người xem phủ nhận lồng tiếng |
 | K03 · Nhờ chuyển tiền gấp | Đề nghị chuyển tiền và có thúc ép | Chỉ thông báo đã chuyển xong |
 | K04 · Truy nguồn bản đăng lại | Chỉ là đối chứng thu hồi | Nguồn bị rút hoặc chỉ đổi định dạng |
@@ -61,7 +63,7 @@ TRANSFER_1 và TRANSFER_2 đổi cách xưng hô. TRANSFER_3 và TRANSFER_4 có 
 
 ## Khôi phục và trả trước
 
-ACCOUNT_1 và ACCOUNT_2 có cùng lời mở đầu. Chỉ xác nhận trả trước mới đủ FIRST. ACCOUNT_8 chứa một cụm của K05, câu trả lời Chưa rõ vẫn không đủ căn cứ.
+ACCOUNT_1 và ACCOUNT_2 có cùng lời mở đầu. Yêu cầu trả trước có nguồn trực tiếp hoặc do người dùng xác nhận mới đủ ADVANCE_FEE_REQUIRED. ACCOUNT_8 chứa một cụm của K05, câu trả lời Chưa rõ vẫn không đủ căn cứ.
 
 | Ca | Tình huống | Ban đầu | Hỏi và trả lời | Sau thao tác | Câu kế · Thẻ |
 |---|---|---|---|---|---|

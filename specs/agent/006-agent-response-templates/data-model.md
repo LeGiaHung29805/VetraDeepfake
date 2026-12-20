@@ -1,4 +1,4 @@
-# Agent 006 · Dữ liệu và ràng buộc
+# Vee · Module 006 · Dữ liệu và ràng buộc
 
 [Đặc tả](spec.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Đo lường](../metrics.md#m006)
 
@@ -27,3 +27,21 @@
 Áp [quy ước chung](../README.md#du-lieu). Tên trước dấu chấm chỉ tập mẫu, sau dấu chấm là trường mỗi dòng. Kiểu, giá trị được phép, giới hạn và điều kiện bắt buộc nằm trong schema tương ứng.
 
 - `templates.id`, `templates.action`, `templates.text`, `templates.requires`, `templates.slots`, `templates.fallback`, `templates.sources`.
+
+## Hợp đồng hiển thị hai trục
+
+Đây là quy ước ghép dữ liệu trong giao diện, giữ API v4.4. Không dùng trạng thái màn hình thay cho hành động gốc. Khi PAUSE có hiệu lực, hiển thị cảnh báo trước cả hai phần và không chờ dịch vụ diễn giải.
+
+| Người xem cần hiểu | Nguồn và cách hiển thị | Khi thiếu |
+|---|---|---|
+| Tín hiệu kỹ thuật | Nhánh đã dùng, P1 có điều kiện, giới hạn, tham chiếu đoạn có thật từ detector và đúng R. Chỉ cho xem bản đồ nếu có bằng chứng do mô hình tạo. | Ghi kênh thiếu, lý do ABSTAIN hoặc chưa hiệu chuẩn. Ẩn số chưa có. Không dùng P1 để xác nhận danh tính hay xác suất lừa đảo. |
+| Hành động và lý do | Hành động theo V và các căn cứ cùng yêu cầu. Phân biệt lời trong clip, chữ trên hình và thông tin người xem đã xác nhận. | Mã nhận diện không có đoạn thì không cho tua. Nêu mâu thuẫn và cho sửa tự khai. |
+| Việc có thể làm tiếp | Thuộc trục hành động. Ưu tiên mẫu cơ bản, thêm hướng dẫn từ thẻ hợp lệ có nguồn, nói rõ điều chưa xác minh. | Thẻ bị rút hoặc lệch phiên bản thì gỡ phần đó. Hết quyền xem thì gỡ cả kết quả. |
+
+Mỗi khẳng định cụ thể phải truy được về đúng loại căn cứ trước khi xuất. Không dùng mã sự kiện làm E-ID hay dùng công bố để xác thực nguồn. Nếu một câu trộn hai nguồn, tách câu hoặc bỏ phần không có căn cứ. V3 chỉ mô phỏng diễn đạt phần được duyệt theo 001.
+
+### Ví dụ duyệt giao diện
+
+- **Phim có công bố AI** · “Hệ thống ghi nhận tín hiệu can thiệp ở phần hình. Bản đăng có công bố sử dụng AI. Chưa thấy yêu cầu khớp quy tắc cảnh báo. Hãy đối chiếu thông báo với bản gốc nếu cần kiểm nguồn.”
+- **Phát ngôn được gán cho người nổi tiếng** · “Chưa xác minh được người phát ngôn hoặc bối cảnh. Bạn có thể tìm bản đầy đủ từ đơn vị đăng ban đầu.” Chỉ dùng khi có ngữ cảnh tương ứng. Không cần xác định danh tính thật để đề nghị đối chiếu.
+- **Mã khuyến mại nghe rõ** · “Đoạn này chưa có yêu cầu thuộc nhóm hệ thống đánh giá.” Dùng khi nội dung đã đọc được và không có mã nghiệp vụ. Nếu mất tiếng thì nêu giới hạn do thiếu tiếng.

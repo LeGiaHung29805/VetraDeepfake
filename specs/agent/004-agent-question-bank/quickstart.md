@@ -1,8 +1,10 @@
-# Kiểm thử Agent 004 · Ngân hàng câu hỏi xác minh
+# Kiểm thử module 004 · Ngân hàng câu hỏi xác minh
 
 [Đặc tả](spec.md) · [Kế hoạch](plan.md) · [Dữ liệu](data-model.md) · [Công việc](tasks.md) · [Đo lường](../metrics.md#m004)
 
 **Chưa chạy sản phẩm.** Để duyệt tài liệu, mở [questions · 8 dòng](samples/questions.json) · [Schema](contracts/questions.schema.json). Đọc song song [ca xuyên lớp](../007-agent-evaluation/samples/cases.json) và [luồng 001](../001-agent-orchestration/quickstart.md). Dữ liệu dựng dùng bộ đề xuất vi-2. Không gửi mạng.
+
+[Bổ sung 0.2 · issuances · 5 dòng](samples/issuances.json) · [Schema](contracts/issuances.schema.json)
 
 ## US1 · Hỏi đúng lúc
 
@@ -33,3 +35,9 @@ Rút DUBBED đã xác nhận thì đóng các câu chỉ dựa vào DUBBED. Gi�
 Khi còn đề xuất chờ, không mở ý khác. Nếu chốt ngay với câu đang chờ, đóng câu như bỏ qua. Hết lượt không tự ghi người dùng đã dừng. Không có câu thứ tư, câu lặp ý hoặc câu mới khi đã PAUSE. Tất cả câu có lý do, ba lựa chọn trả lời và thao tác bỏ qua.
 
 Sau khi có bản triển khai, chạy lại cùng đầu vào với SCRIPTS mặc định trên sáu ca dựng. Ghi mã ca, dự kiến, quan sát, bản ghim, phạm vi quyền, lý do sai lệch, số đạt/tổng và bằng chứng đã lược. Dùng M004 để chấm SC-04. Ghi BLOCKED khi chưa có điều kiện chạy, không thay số đo bằng kết quả kiểm tệp.
+
+## US4 · Câu đã phát và câu được trả lời
+
+Mở Q03 ở hai tab. Trả lời Chưa rõ ở tab A để mở Q04. Gửi Có cho Q03 từ tab B. Không được gán Có cho Q04.
+
+[Đối chứng X04, X08, X11](../acceptance.md) · FR-07, FR-08 · SC-05. 0 câu trả lời gắn nhầm lần phát, 0 lần GET làm tăng lượt, 16/16 cách viết giữ nghĩa Có sau biên tập. Ghi riêng kết quả khi dùng mẫu, khi tích hợp và khi chưa đủ điều kiện.

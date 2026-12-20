@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 20/12/2026 · Phạm vi bằng chứng của Vee
+
+PAY và PRESS trong cùng video có thể nói về hai việc. [X04](../../specs/agent/acceptance.md) giữ cùng tập mã và đổi liên kết để phát hiện lỗi ghép. Lưu liên kết trước khi rút gọn Context, dùng lại cho luật, câu và thẻ. Khi đối chiếu phản biện phải kiểm mã nền. API đọc tri thức đã có nhưng NONE chưa chứng minh MISS. [Biên bản](../../specs/agent/review.md) tách kiểm mẫu khỏi kết quả trên video và người dùng.
+
 **Merge001 · Preview dừng khác lỗi mã** · Xác minh listener5192/8464 trước quy lỗi UI; khôi phục trên đúng schema thử cũ, không tự migrate public hoặc khởi tạo lại dữ liệu. App role không đọc alembic_version là đúng phân quyền; kiểm version bằng migrate role riêng, không cấp thêm quyền app. Merge no-ff sạch phải đối chiếu mã với nguồn và kiểm contracts/lifecycle trên cây merge;26/26,API frontend4/4/build/42 checksum đạt. HTTP mất body202 rồi retry cùng key giữ mã không thay chứng cứ UI: getTab iab vẫn browser unavailable sau restart, giữ BLOCKED và không mở Chrome cá nhân. [Biên bản](../../reports/merge-backend-001-develop.md).
 
 

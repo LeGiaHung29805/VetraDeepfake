@@ -9,7 +9,9 @@ Mỗi mảng đánh số riêng từ 001. Ghi đủ mảng và mã khi dẫn tas
 
 Sau workspace/001 có thể làm song song frontend/001 bằng mẫu và training/001–004. Backend bắt đầu ở [nền 009](backend/009-backend-foundation/plan.md), làm danh tính 004 trước tiếp nhận 001. Xem [thứ tự tích hợp](backend/README.md) cho bằng chứng, xác minh, quản trị và vận hành.
 
-## [Agent](agent/README.md)
+## [Single Agent Vee · 7 module](agent/README.md)
+
+[Quyết định chờ duyệt](agent/decisions.md) · [Ca kiểm xuyên module](agent/acceptance.md) · [Đối chiếu với backend](agent/integration.md)
 
 | Mốc | Đặc tả | Kế hoạch | Công việc | Đầu ra |
 |---|---|---|---|---|

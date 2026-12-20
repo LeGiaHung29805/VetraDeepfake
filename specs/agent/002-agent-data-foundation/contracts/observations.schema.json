@@ -1,0 +1,396 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bản chiếu quan sát từ nội dung có nguồn · dự thảo vi-2",
+  "type": "object",
+  "required": [
+    "format",
+    "kind",
+    "scope",
+    "locale",
+    "items"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "vee-review/0.2"
+    },
+    "kind": {
+      "const": "observations"
+    },
+    "scope": {
+      "const": "DRAFT_ONLY"
+    },
+    "locale": {
+      "const": "vi"
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 500,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "request_id",
+          "bundle",
+          "event_code",
+          "polarity",
+          "speech_act",
+          "actor_ref",
+          "target_ref",
+          "scope_ref",
+          "source_channel",
+          "source_ref",
+          "source_revision",
+          "clause_ref",
+          "segment_ref",
+          "start_ms",
+          "end_ms",
+          "extraction_method",
+          "evidence_status",
+          "quality_flag",
+          "observed_at"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+          },
+          "request_id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+          },
+          "bundle": {
+            "const": "vi-2"
+          },
+          "event_code": {
+            "enum": [
+              "AUTH",
+              "PAY",
+              "PRESS",
+              "APP",
+              "ADVANCE_FEE_REQUIRED",
+              "RECOVER",
+              "REPOST",
+              "DISCLOSE"
+            ]
+          },
+          "polarity": {
+            "enum": [
+              "DIRECT",
+              "NEGATED",
+              "QUOTED",
+              "UNCERTAIN"
+            ]
+          },
+          "speech_act": {
+            "enum": [
+              "REQUEST",
+              "STATEMENT",
+              "WARNING",
+              "REPORT",
+              "UNKNOWN"
+            ]
+          },
+          "actor_ref": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+              },
+              {
+                "const": null
+              }
+            ]
+          },
+          "target_ref": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+              },
+              {
+                "const": null
+              }
+            ]
+          },
+          "scope_ref": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+              },
+              {
+                "const": null
+              }
+            ]
+          },
+          "source_channel": {
+            "enum": [
+              "ASR",
+              "OCR",
+              "MANUAL"
+            ]
+          },
+          "source_ref": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+          },
+          "source_revision": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+          },
+          "clause_ref": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+          },
+          "segment_ref": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+              },
+              {
+                "const": null
+              }
+            ]
+          },
+          "start_ms": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "const": null
+              }
+            ]
+          },
+          "end_ms": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "const": null
+              }
+            ]
+          },
+          "extraction_method": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+          },
+          "evidence_status": {
+            "enum": [
+              "VERIFIED",
+              "NO_SEGMENT",
+              "UNCERTAIN",
+              "CONFLICT"
+            ]
+          },
+          "quality_flag": {
+            "enum": [
+              "CLEAR",
+              "NEGATION_RISK",
+              "ROLE_UNKNOWN",
+              "SOURCE_DISAGREEMENT",
+              "MISSING_SPAN"
+            ]
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "polarity": {
+                  "const": "DIRECT"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "evidence_status": {
+                  "const": "VERIFIED"
+                },
+                "scope_ref": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+                },
+                "actor_ref": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+                },
+                "quality_flag": {
+                  "const": "CLEAR"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "polarity": {
+                  "const": "DIRECT"
+                },
+                "event_code": {
+                  "enum": [
+                    "AUTH",
+                    "PAY",
+                    "APP",
+                    "PRESS",
+                    "ADVANCE_FEE_REQUIRED"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "target_ref": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+                },
+                "speech_act": {
+                  "const": "REQUEST"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "evidence_status": {
+                  "const": "NO_SEGMENT"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "segment_ref": {
+                  "const": null
+                },
+                "start_ms": {
+                  "const": null
+                },
+                "end_ms": {
+                  "const": null
+                },
+                "polarity": {
+                  "const": "UNCERTAIN"
+                },
+                "quality_flag": {
+                  "const": "MISSING_SPAN"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "evidence_status": {
+                  "enum": [
+                    "VERIFIED",
+                    "UNCERTAIN",
+                    "CONFLICT"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "segment_ref": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+                },
+                "start_ms": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "end_ms": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "evidence_status": {
+                  "enum": [
+                    "UNCERTAIN",
+                    "CONFLICT"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "polarity": {
+                  "const": "UNCERTAIN"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "quality_flag": {
+                  "enum": [
+                    "ROLE_UNKNOWN",
+                    "NEGATION_RISK",
+                    "SOURCE_DISAGREEMENT"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "polarity": {
+                  "const": "UNCERTAIN"
+                },
+                "evidence_status": {
+                  "enum": [
+                    "UNCERTAIN",
+                    "CONFLICT"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "speech_act": {
+                  "enum": [
+                    "WARNING",
+                    "REPORT",
+                    "UNKNOWN"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "polarity": {
+                  "enum": [
+                    "QUOTED",
+                    "NEGATED",
+                    "UNCERTAIN"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

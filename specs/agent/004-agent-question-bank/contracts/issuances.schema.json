@@ -1,0 +1,442 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sổ phát câu dựng · vi-2",
+  "type": "object",
+  "required": [
+    "format",
+    "kind",
+    "scope",
+    "locale",
+    "items"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "vee-review/0.2"
+    },
+    "kind": {
+      "const": "issuances"
+    },
+    "scope": {
+      "const": "DRAFT_ONLY"
+    },
+    "locale": {
+      "const": "vi"
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 500,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "request_id",
+          "session_id",
+          "bundle",
+          "question_id",
+          "intent",
+          "scope_ref",
+          "question_text_snapshot",
+          "reason_code",
+          "ordinal",
+          "issued_version",
+          "decision_revision",
+          "closed_version",
+          "close_reason",
+          "answer"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+          },
+          "request_id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+          },
+          "session_id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+          },
+          "bundle": {
+            "const": "vi-2"
+          },
+          "question_id": {
+            "enum": [
+              "Q01",
+              "Q02",
+              "Q03",
+              "Q04",
+              "Q05",
+              "Q06",
+              "Q07",
+              "Q08"
+            ]
+          },
+          "intent": {
+            "enum": [
+              "AUTH",
+              "ADVANCE_FEE_REQUIRED",
+              "PRESS",
+              "MISMATCH",
+              "UNVERIFIED_ORIGIN",
+              "DUBBED",
+              "REPOST",
+              "DISCLOSE"
+            ]
+          },
+          "scope_ref": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+          },
+          "question_text_snapshot": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "reason_code": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+          },
+          "ordinal": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          },
+          "issued_version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "decision_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "closed_version": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "const": null
+              }
+            ]
+          },
+          "close_reason": {
+            "enum": [
+              null,
+              "ANSWERED",
+              "SKIPPED",
+              "STOPPED",
+              "PAUSE",
+              "FINALIZED",
+              "INVALIDATED"
+            ]
+          },
+          "answer": {
+            "enum": [
+              null,
+              "YES",
+              "NO",
+              "UNKNOWN"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "close_reason": {
+                  "const": null
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "closed_version": {
+                  "const": null
+                },
+                "answer": {
+                  "const": null
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "close_reason": {
+                  "const": "ANSWERED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "answer": {
+                  "enum": [
+                    "YES",
+                    "NO",
+                    "UNKNOWN"
+                  ]
+                },
+                "closed_version": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "close_reason": {
+                  "enum": [
+                    "SKIPPED",
+                    "STOPPED",
+                    "PAUSE",
+                    "FINALIZED",
+                    "INVALIDATED"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "answer": {
+                  "const": null
+                },
+                "closed_version": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "question_id": {
+                  "const": "Q01"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "intent": {
+                  "const": "AUTH"
+                },
+                "question_text_snapshot": {
+                  "enum": [
+                    "Có ai yêu cầu bạn gửi mã xác thực hoặc mật khẩu không?",
+                    "Có người đề nghị bạn đọc hoặc gửi mã xác thực hay mật khẩu cho họ không?"
+                  ]
+                },
+                "reason_code": {
+                  "enum": [
+                    "AUTH_UNCLEAR"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "question_id": {
+                  "const": "Q02"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "intent": {
+                  "const": "ADVANCE_FEE_REQUIRED"
+                },
+                "question_text_snapshot": {
+                  "enum": [
+                    "Họ có yêu cầu trả phí trước khi khôi phục tài khoản không?",
+                    "Họ có yêu cầu bạn nộp một khoản phí trước khi hỗ trợ lấy lại tài khoản không?"
+                  ]
+                },
+                "reason_code": {
+                  "enum": [
+                    "RECOVER"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "question_id": {
+                  "const": "Q03"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "intent": {
+                  "const": "PRESS"
+                },
+                "question_text_snapshot": {
+                  "enum": [
+                    "Người gửi có thúc giục bạn làm ngay không?",
+                    "Người gửi có gây áp lực để bạn thực hiện ngay không?"
+                  ]
+                },
+                "reason_code": {
+                  "enum": [
+                    "PAY",
+                    "APP",
+                    "ADVANCE_FEE_REQUIRED"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "question_id": {
+                  "const": "Q04"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "intent": {
+                  "const": "MISMATCH"
+                },
+                "question_text_snapshot": {
+                  "enum": [
+                    "Tên người nhận có khác với người liên hệ không?",
+                    "Người nhận tiền và người đang liên hệ có tên khác nhau không?"
+                  ]
+                },
+                "reason_code": {
+                  "enum": [
+                    "PAY",
+                    "RECIPIENT_PRESENT"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "question_id": {
+                  "const": "Q05"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "intent": {
+                  "const": "UNVERIFIED_ORIGIN"
+                },
+                "question_text_snapshot": {
+                  "enum": [
+                    "Có dấu hiệu cụ thể nào khiến bạn nghi ngờ nguồn liên hệ này không?",
+                    "Bạn có thấy dấu hiệu cụ thể nào đáng nghi về nguồn liên hệ không?"
+                  ]
+                },
+                "reason_code": {
+                  "enum": [
+                    "ORIGIN_UNCLEAR"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "question_id": {
+                  "const": "Q06"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "intent": {
+                  "const": "DUBBED"
+                },
+                "question_text_snapshot": {
+                  "enum": [
+                    "Bản này có lồng tiếng hoặc thay giọng khi dịch không?",
+                    "Bản bạn xem có được lồng tiếng hoặc thay giọng khi dịch không?"
+                  ]
+                },
+                "reason_code": {
+                  "enum": [
+                    "SYNC",
+                    "DUB_CONTEXT"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "question_id": {
+                  "const": "Q07"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "intent": {
+                  "const": "REPOST"
+                },
+                "question_text_snapshot": {
+                  "enum": [
+                    "Bản lồng tiếng này có được đăng lại từ nơi khác không?",
+                    "Bản lồng tiếng này có được chia sẻ lại từ một kênh khác không?"
+                  ]
+                },
+                "reason_code": {
+                  "enum": [
+                    "SOURCE_CHECK"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "question_id": {
+                  "const": "Q08"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "intent": {
+                  "const": "DISCLOSE"
+                },
+                "question_text_snapshot": {
+                  "enum": [
+                    "Bản đăng lại có ghi rõ việc lồng tiếng hay dùng AI không?",
+                    "Người đăng lại có công bố việc lồng tiếng hoặc dùng AI không?"
+                  ]
+                },
+                "reason_code": {
+                  "enum": [
+                    "SOURCE_CHECK"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

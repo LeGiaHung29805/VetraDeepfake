@@ -1,10 +1,16 @@
-# Agent 005 · Nguồn và thẻ tri thức
+# Vee · Module 005 · Nguồn và thẻ tri thức
 
-**Dự thảo 0.1 · Chờ duyệt** · 19/12/2026 · `feature/002-agent-specs`
+**Dự thảo 0.2 · Chờ duyệt** · 20/12/2026 · `feature/agent-single-vee`
 
 [Danh mục](../README.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Đo lường](../metrics.md#m005) · [Mẫu](samples/cards.json)
 
 Người xem cần biết một hướng dẫn dựa vào đâu và khi nào nó không còn áp dụng. Nhóm biên tập cần thay đổi nội dung mà không can thiệp kết quả kỹ thuật.
+
+## Trách nhiệm trong Single Agent Vee
+
+005 mô tả quyền đọc của Vee. Quy trình biên tập và phát hành thuộc backend/003. Một thẻ có thể làm rõ lời khuyên nhưng không sửa quan sát hoặc hành động.
+
+[Quyết định cần duyệt](../decisions.md) · [Đối chiếu mã hiện tại](../integration.md#m005)
 
 ## User Scenarios & Testing
 
@@ -26,6 +32,12 @@ Người vận hành cần ngừng hướng dẫn lỗi ở cả hồ sơ cũ v�
 
 **Kiểm độc lập** · Ghim A ở R1, phát hành K05 trong R2, tạo B. Rút K05 và quay lui. B không dùng lại thẻ hoặc gợi ý dẫn xuất.
 
+### US4 · Thẻ có nguồn và quyền hiện hành (P1)
+
+Tôi cần phân biệt lời khuyên đã xem trước đây với hướng dẫn còn hiệu lực sau khi rút nguồn.
+
+**Kiểm độc lập** · Mở hồ sơ R2 đang khớp K05, rút thẻ, quay lui và đọc lại ở hai tab. So với trường hợp nguồn còn quyền nhưng sai phiên bản quyết định.
+
 ### Edge Cases
 
 Hai nguồn mâu thuẫn thì cách ly nội dung tranh chấp, ghi nguyên nhân và yêu cầu biên tập viên rà lại. Không lấy số lượt lặp làm bằng chứng.
@@ -42,6 +54,8 @@ Hai nguồn mâu thuẫn thì cách ly nội dung tranh chấp, ghi nguyên nhâ
 | FR-04 | Phân biệt khớp, gợi ý, không khớp, thu hồi và lỗi dịch vụ. Chỉ dẫn nguồn đúng thẻ. Không tạo khẳng định khi vắng căn cứ. | US2 · SC-02 |
 | FR-05 | Ghim đồng bộ thẻ, bộ câu và chỉ mục. Thu hồi chặn cả câu và bí danh phụ thuộc nhưng giữ xác nhận có nguồn độc lập. | US3 · SC-03 |
 | FR-06 | Khi lỗi tra cứu, dùng mẫu độc lập còn quyền. Không dùng lỗi làm điều kiện mở lượt sinh. | US3 · SC-03 |
+| FR-07 | Chỉ ghép thẻ khi cùng hồ sơ, bản hướng dẫn, bản phát hành và đủ quyền hiện hành. Nếu không chứng minh được liên kết, hiển thị mẫu độc lập còn quyền. | US4 · SC-05 |
+| FR-08 | Bảo tồn mã kiểm toán khi được phép. Chặn nội dung đã rút và các dẫn xuất phụ thuộc trong lịch sử, bộ nhớ đệm và phản hồi đến muộn. | US4 · SC-05 |
 
 ### Key Entities
 
@@ -55,6 +69,7 @@ Sổ nguồn, phiên bản tài liệu, quyền, thẻ, điều kiện cần và
 - **SC-02** · Đúng cả hai đối chứng trên mỗi thẻ. K02 chỉ khớp khi có đủ phép đo và xác nhận, K04 luôn bị loại khi rút.
 - **SC-03** · Đúng toàn bộ ma trận R1/R2 và thu hồi. 0 gợi ý bị rút còn xuất hiện, 0 lỗi tra được ghi là MISS.
 - **SC-04** · Không thẻ ngoài quyền, sai phiên bản hay đã rút xuất hiện. Mỗi thẻ đủ điều kiện phải trỏ được về đúng bản nguồn. Đối chiếu với mẫu cố định và tra từ khóa trên cùng bộ ca đủ quyền theo [chỉ số 005](../metrics.md#m005). Thiếu bằng chứng phải ghi chưa đo.
+- **SC-05** · 0 thẻ sai bản hoặc đã rút được phục vụ. 100% trường hợp không kiểm chứng được nguồn đi đường dự phòng phù hợp quyền. [Ca X06, X08, X09, X10](../acceptance.md).
 
 [Quy ước dữ liệu](data-model.md) · [Ca kiểm chi tiết](quickstart.md) · [Căn cứ](research.md) · [Rà soát](checklists/requirements.md)
 

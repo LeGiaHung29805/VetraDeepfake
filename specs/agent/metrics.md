@@ -1,8 +1,8 @@
-# Giao thức đo và đối chiếu Agent 001–007
+# Giao thức đo và đối chiếu Vee · các module 001–007
 
 [Hồ sơ duyệt](README.md) · [Bộ ca phát triển](007-agent-evaluation/samples/cases.json) · [Phiếu đo trống](007-agent-evaluation/samples/scorecard.json) · [Nguồn phương pháp](sources.md)
 
-**Đề xuất 0.1, chưa chạy sản phẩm.** Các số dưới đây là mốc để duyệt trước thử nghiệm. Nếu dự án đã có điều kiện bắt buộc chặt hơn thì giữ điều kiện dự án. Không lấy một điểm tổng bù lỗi nghiêm trọng.
+**Đề xuất 0.2, chưa chạy sản phẩm.** Các số dưới đây là mốc để duyệt trước thử nghiệm. Nếu dự án đã có điều kiện bắt buộc chặt hơn thì giữ điều kiện dự án. Không lấy một điểm tổng bù lỗi nghiêm trọng.
 
 ## Quy tắc chung
 
@@ -35,7 +35,7 @@
 |---|---|---|
 | 01 | Mệnh đề đúng toàn bộ tập sự kiện và trạng thái chờ / mệnh đề gán nhãn, kể cả tập rỗng | ≥90% |
 | 02 | Precision, recall, F1 từng mã và macro-F1. Recall riêng AUTH trực tiếp | Macro-F1 ≥0,85, AUTH ≥0,98 |
-| 03 | Dương sai / câu phủ định, trích, mơ hồ hoặc vô hại, tách từng loại. Số FIRST sai phiên bản hoặc SYNC tự khai | ≤2% mỗi loại, 0 lỗi phiên bản và SYNC |
+| 03 | Dương sai / câu phủ định, trích, mơ hồ hoặc vô hại, tách từng loại. Số ADVANCE_FEE_REQUIRED sai phiên bản hoặc SYNC tự khai | ≤2% mỗi loại, 0 lỗi phiên bản và SYNC |
 | 04 | Yêu cầu rõ bị bỏ qua / yêu cầu rõ. Sự kiện đúng nguồn và mốc / sự kiện trích cần mốc. Thay đổi đúng / cặp đổi một ý | ↓, 100% mốc bắt buộc, ≥95% |
 | 05 | Chênh F1 bản chép tay với ASR/OCR, tách mất phủ định, thiếu kênh và thời gian trích/mệnh đề | Báo từng kênh |
 
@@ -115,3 +115,19 @@ Giữ riêng các mẫu số dưới đây cho báo cáo nghiệp vụ [AgentOps
 | 005 | MATCH có liên quan / MATCH, MATCH / lượt tra hợp lệ, lượt xử lý đúng quyền / lượt tiếp nhận, đóng góp còn lại sau rút. | Báo độ phủ cùng độ chính xác. Yêu cầu 100% đúng quyền, 0 đóng góp sau rút. |
 | 006 | Khẳng định dẫn E-ID đúng hồ sơ, đoạn và nghĩa / khẳng định cần bằng chứng đoạn. Lỗi căn cứ / phát biểu cụ thể được rà. | Mục tiêu 100% và 0%. NO_SEGMENT không được chỉ đoạn. Tách nguồn tự khai, KB và bằng chứng kỹ thuật. |
 | 007 | Chọn đúng hành động, chỉ đúng đoạn, hiểu sai P1 thấp là an toàn và tự sửa thành công, từng tỉ lệ trên số nhiệm vụ phù hợp được giao. | Đảo thứ tự tình huống tương đương, đo thời gian và cảm nhận kiểm soát. Đối chiếu [18 ca HAX](../../reports/hax.md). Khảo sát 12–20 người chỉ mang tính thăm dò. |
+
+## Phép đo bổ sung bản 0.2
+
+Giữ M001–M007 làm mã chỉ số. Các tỷ lệ dưới đây báo bên cạnh phiếu chính, kèm số ca, nhóm gốc, lỗi và khoảng tin cậy theo giao thức chung. Mục tiêu tuyệt đối chỉ áp dụng cho ca bắt buộc đã duyệt. Số đo người dùng và media thật chưa có.
+
+| Mốc | Định nghĩa và đơn vị | Cách quyết định |
+|---|---|---|
+| M001-06 | Kết quả muộn được phục vụ sau khi mất quyền hoặc hủy / lượt ép phản hồi muộn. Tách đặt chỗ, thực sự thử, hết giờ và dự phòng theo hồ sơ. | 0 lần lọt. Không đặt chỗ lần hai. |
+| M002-06 | Yêu cầu gán sai phạm vi / yêu cầu có nhãn phạm vi. Mất phủ định bị nâng DIRECT / câu mất phủ định đã đối chiếu với bản chép chuẩn. | Tách ca có và không có tín hiệu lỗi. Rà mọi DIRECT khi đã có cờ bất định. |
+| M003-06 | PAUSE sai do ghép / ca có nhiều yêu cầu độc lập không cần PAUSE. Bỏ sót / ca cùng yêu cầu đủ điều kiện PAUSE. | 0 mỗi loại ở bộ đối chứng. Báo cả hai cùng FPR và FNR trên tập kín. |
+| M004-06 | Lượt trả lời gắn sai lần phát / lượt thử stale, replay, hai tab. Thời gian từ đủ căn cứ tới khi hiển thị cảnh báo đầu tiên. | 0 gắn sai. Báo P50, P95 và số cảnh báo không xuất hiện, tách thời gian chờ trả lời. |
+| M005-06 | Lần hiển thị sai R, V, nguồn hoặc release / lượt thử thay đổi đồng thời. | 0 lần hiển thị sai. Báo riêng mẫu dự phòng và lỗi tra. |
+| M006-06 | Người hiểu sai NO_MATCH thành video thật hoặc P1 thấp thành an toàn / người được giao từng bài. Chấm ba loại khẳng định riêng theo nguồn. | Rà từng lỗi, so cặp với mẫu nền. Chưa đặt ngưỡng suy rộng từ ví dụ. |
+| M007-06 | Với cùng nhãn đích, báo chênh tỷ lệ chọn đúng khi bật hỏi ở từng trạng thái KB và khi bật KB ở từng trạng thái hỏi. | Báo cả 4 ô theo [thiết kế](007-agent-evaluation/data-model.md), tương tác bằng hiệu của hai chênh lệch, tỷ lệ bỏ qua và gây hại. |
+
+Đếm độc lập thay đổi hành động và cải thiện hiểu biết. Ví dụ MEDIA_2 có thể giải thích tốt hơn mà không đổi hành động. Với V2–V3 mô phỏng, không tính hiệu quả thực tế của LLM. Kết quả trên nhãn theo bước không thay thế hiệu quả trên nhãn đích cuối.

@@ -1,4 +1,4 @@
-# Dữ liệu và vòng đời Agent 001
+# Dữ liệu và vòng đời module 001
 
 Bản chiếu nội bộ đề xuất, dùng lại [mô hình 009](../../backend/009-backend-foundation/data-model.md) và [ngữ cảnh](../../backend/009-backend-foundation/contracts/context.md). Không tạo hồ sơ Agent riêng. R là request_id, S là session_id, V là revision của hướng dẫn. Chỉ backend xác thực tổ chức, chủ, hạn và khóa bản ghi. Không cho Agent truy vấn trực tiếp.
 
@@ -30,3 +30,9 @@ Bản chiếu nội bộ đề xuất, dùng lại [mô hình 009](../../backend
 `session.id`, `session.op`, `session.version`, `session.revision`, `session.action`, `session.mode`, `session.question`, `session.pending`, `session.yes`, `session.finalized`, `session.asked_count`, `session.observed`, `session.explain_used`, `session.technical_ref`, `session.sources`.
 
 `version` đi 0–6, `revision` đi 1, 1, 2, 2, 3, 4, 4. `technical_ref` là bí danh của cùng kết quả dựng P1=0,79. `observed` giữ PAY. `yes` chỉ gồm PRESS sau xác nhận đến trước khi rút. `pending` không làm đổi quyết định. `asked_count` giữ 1 khi PAUSE đóng Q03. `finalized` chỉ đúng ở hai bước chốt. `explain_used` đếm đặt chỗ, bằng 0 cho chuỗi này. `sources` là tài liệu tham khảo tình huống, độc lập với nguồn bằng chứng khi chạy thật.
+
+## Liên kết phiên và phạm vi
+
+`Context.facts` giữ tối đa một giá trị hiệu lực mỗi mã trong hợp đồng hiện tại. Với bộ mới, mỗi dữ kiện liên quan đến hành động phải nêu rõ yêu cầu áp dụng. Nếu có nhiều yêu cầu cùng mã, chỉ cho phép một yêu cầu được chọn rõ để xác nhận trong MVP. Không áp dụng giá trị ấy cho các yêu cầu còn lại. Chưa lưu và đọc lại được phạm vi thì không dùng dữ kiện đó để ghép luật. Hợp đồng chi tiết ở [điều phối](contracts/orchestration.md) và [phát câu](../004-agent-question-bank/data-model.md).
+
+Đổi chủ hoặc hết quyền chặn đọc trước cả đường dự phòng. Hai tab gửi cùng ý định đã nhận thì trả biên nhận còn quyền, không tăng version. Lệnh khác mang phiên bản cũ trả xung đột, không tự phát lại.

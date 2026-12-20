@@ -1,6 +1,6 @@
-# Kế hoạch Agent 006 · Mẫu hội thoại và giải thích
+# Kế hoạch module 006 · Mẫu hội thoại và giải thích
 
-19/12/2026 · `feature/002-agent-specs` · Dự thảo trước triển khai
+20/12/2026 · `feature/agent-single-vee` · Dự thảo trước triển khai
 
 [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Công việc](tasks.md) · [Đo lường](../metrics.md#m006)
 
@@ -30,6 +30,14 @@ Người xem nhận được hướng dẫn ngắn, có căn cứ bằng tiếng
 2. US2 · Khóa tập biến theo mẫu, kiểm không lộ chat và nhầm xuất xứ. 22/22 mẫu kiểm đúng điều kiện, tập biến và đường dự phòng. 0 biến lấy thẳng từ chat.
 3. US3 · Thử fallback không vòng và bàn phím trên giao diện Vee. Đúng toàn bộ ca mất quyền, rút nguồn, tải lại và thông báo thay đổi. Luồng chính hoàn thành bằng bàn phím.
 4. Đối chiếu M006, rà lỗi và ký nhận phạm vi. Nếu vi phạm điều kiện, cách ly phiên bản, giữ bằng chứng đã lược và kiểm lại bản trước còn quyền. Không đổi ghim lịch sử hoặc tự bỏ ca lỗi.
+
+## US4 · Hai kết quả và ba phần giải thích
+
+006 là các mẫu hiển thị của Vee. Người xem cần phân biệt dấu hiệu kỹ thuật, căn cứ của luật và bước xác minh tiếp theo.
+
+Đo khả năng người xem phân biệt căn cứ qua bài đọc và thao tác. Không dùng độ trôi chảy thay thế độ đúng của giải thích. Sau khi khóa đầu ra 001 và 003. Tạo mẫu nền trước khi kiểm tích hợp KB ở T009.
+
+Đối chiếu [mã nền và giới hạn](../integration.md#m006) trước khi nối. Kiểm [ca X01, X02, X05, X12](../acceptance.md) theo SC-05 trước khi bàn giao.
 
 ## Complexity Tracking
 

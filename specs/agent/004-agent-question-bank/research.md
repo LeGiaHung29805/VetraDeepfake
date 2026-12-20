@@ -1,4 +1,4 @@
-# Agent 004 · Căn cứ và quyết định
+# Vee · Module 004 · Căn cứ và quyết định
 
 [Đặc tả](spec.md) · [Kế hoạch](plan.md) · [Dữ liệu](data-model.md) · [Công việc](tasks.md) · [Đo lường](../metrics.md#m004)
 
@@ -25,3 +25,7 @@ Dùng thứ tự công khai và ý định có phiên bản. Câu tự sinh ho�
 - US3 · Dựng SYNC + SOURCE_CHECK. YES ở Q06, Q07 mở Q08. Rút DUBBED đóng nhánh, DISCLOSE quan sát độc lập vẫn còn.
 
 Ghi riêng sai lệch trên phản ví dụ và lát cắt thiếu mẫu. Không có câu thứ tư, câu lặp ý hoặc câu mới khi đã PAUSE. Tất cả câu có lý do, ba lựa chọn trả lời và thao tác bỏ qua. Chủ trì rà lại khi thay dữ liệu, quyền hoặc định nghĩa là thiết kế hội thoại và qa.
+
+## Quyết định sau phản biện · 0.2
+
+Ưu tiên thứ tự cố định để tái lập. So chọn PRESS với MISMATCH khi cả hai hợp lệ, không dùng nhãn tương lai để chọn câu. [Đối chiếu hiện trạng](../integration.md#m004). [Phạm vi tiếp thu](../decisions.md).

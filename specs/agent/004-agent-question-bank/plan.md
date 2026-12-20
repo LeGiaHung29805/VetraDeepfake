@@ -1,6 +1,6 @@
-# Kế hoạch Agent 004 · Ngân hàng câu hỏi xác minh
+# Kế hoạch module 004 · Ngân hàng câu hỏi xác minh
 
-19/12/2026 · `feature/002-agent-specs` · Dự thảo trước triển khai
+20/12/2026 · `feature/agent-single-vee` · Dự thảo trước triển khai
 
 [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Công việc](tasks.md) · [Đo lường](../metrics.md#m004)
 
@@ -12,6 +12,8 @@ Vee chỉ hỏi điều còn thiếu có khả năng đổi khuyến nghị ho�
 
 - Phạm vi đầu tiên là hồ sơ dựng tiếng Việt. Ngân hàng dựng dùng được cho kiểm bộ chọn. Chỉ dùng ngân hàng đã duyệt và ghim khi tích hợp thật.
 - Tài liệu dùng JSON Schema 2020-12 và JSON UTF-8. [questions · 8 dòng](samples/questions.json) · [Schema](contracts/questions.schema.json). Tách mẫu đánh giá và bản dùng thật. Không tự nạp các tệp này vào hệ thống.
+
+[Bổ sung 0.2 · issuances · 5 dòng](samples/issuances.json) · [Schema](contracts/issuances.schema.json)
 - Dự kiến dùng Python 3.11–3.13, pytest và lớp backend hiện có. Giữ giao dịch và quyền của 009. Không thêm dịch vụ hoặc kho dữ liệu độc lập. Giao diện React/TypeScript dùng dữ liệu máy chủ, kiểm trình duyệt và bàn phím.
 - Phụ thuộc khi nối thật gồm 002, 003, 001 Gate 2. Định nghĩa đầu vào qua [mô hình](data-model.md), dùng dữ kiện dựng để kiểm riêng trước khi nối. Đo so với SCRIPTS mặc định trên sáu ca dựng. [Căn cứ lựa chọn](research.md).
 
@@ -30,6 +32,14 @@ Vee chỉ hỏi điều còn thiếu có khả năng đổi khuyến nghị ho�
 2. US2 · Đối chiếu lựa chọn nhanh, skip, stop và giới hạn toàn phiên. 0 câu thứ tư, 0 ý lặp, 0 lựa chọn Chưa rõ hoặc bỏ qua bị ghi thành Không.
 3. US3 · Kiểm phụ thuộc, đóng câu khi thu hồi và tranh chấp hai tab. 100% chuỗi rút cha đóng đúng nhánh. 0 dữ kiện độc lập bị mất trong ca sửa và thử đồng thời.
 4. Đối chiếu M004, rà lỗi và ký nhận phạm vi. Nếu vi phạm điều kiện, cách ly phiên bản, giữ bằng chứng đã lược và kiểm lại bản trước còn quyền. Không đổi ghim lịch sử hoặc tự bỏ ca lỗi.
+
+## US4 · Câu đã phát và câu được trả lời
+
+004 là ngân hàng tĩnh và quy tắc chọn câu của Vee. Backend xác định câu nào đang mở và ghi lần phát. Các biến thể phải cùng nghĩa khi người dùng chọn Có.
+
+Ưu tiên thứ tự cố định để tái lập. So chọn PRESS với MISMATCH khi cả hai hợp lệ, không dùng nhãn tương lai để chọn câu. Dùng phạm vi 002, hành động 003, phiên 001 và T005–T009.
+
+Đối chiếu [mã nền và giới hạn](../integration.md#m004) trước khi nối. Kiểm [ca X04, X08, X11](../acceptance.md) theo SC-05 trước khi bàn giao.
 
 ## Complexity Tracking
 

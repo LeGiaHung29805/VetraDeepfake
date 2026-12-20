@@ -1,5 +1,5 @@
 {
-  "format": "vee-review/0.1",
+  "format": "vee-review/0.2",
   "kind": "intake",
   "scope": "DRAFT_ONLY",
   "locale": "vi",
@@ -44,7 +44,7 @@
       "id": "IN_04",
       "stream": "FEEDBACK",
       "consent": "GRANTED",
-      "topic": "FIRST",
+      "topic": "ADVANCE_FEE_REQUIRED",
       "sources": [],
       "expected": "NEEDS_SOURCE",
       "can_publish": false

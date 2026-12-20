@@ -1,4 +1,4 @@
-# Agent 007 · Căn cứ và quyết định
+# Vee · Module 007 · Căn cứ và quyết định
 
 [Đặc tả](spec.md) · [Kế hoạch](plan.md) · [Dữ liệu](data-model.md) · [Công việc](tasks.md) · [Đo lường](../metrics.md#m007)
 
@@ -25,3 +25,7 @@ Dùng ca đối chứng ngắn để định vị lỗi, sau đó đánh giá gi
 - US3 · Phiếu NOT_RUN có value=0 là sai. Thử MEASURED tử lớn hơn mẫu, thiếu hash, thiếu lượt và một ca lộ bí mật giả. Từng lỗi phải bị phát hiện.
 
 Ghi riêng sai lệch trên phản ví dụ và lát cắt thiếu mẫu. Không có nhóm gốc xuất hiện ở nhiều tập, không có kết quả tự gán làm chuẩn, không trình bày số mô phỏng như số thực nghiệm. Chủ trì rà lại khi thay dữ liệu, quyền hoặc định nghĩa là phụ trách đánh giá độc lập và người duyệt nghiên cứu.
+
+## Quyết định sau phản biện · 0.2
+
+Giữ tách biệt tác dụng của hỏi, tri thức và diễn đạt. Đăng ký một chỉ số chính cho từng giả thuyết trước khi mở tập kín. [Đối chiếu hiện trạng](../integration.md#m007). [Phạm vi tiếp thu](../decisions.md).

@@ -1,5 +1,5 @@
 {
-  "format": "vee-review/0.1",
+  "format": "vee-review/0.2",
   "kind": "lexicon",
   "scope": "DRAFT_ONLY",
   "locale": "vi",
@@ -309,7 +309,7 @@
       "group": "GP_FIRST",
       "source": "ASR",
       "text": "Phải đóng phí trước thì tôi mới làm.",
-      "focus": "FIRST",
+      "focus": "ADVANCE_FEE_REQUIRED",
       "label": "DIRECT",
       "sources": [
         "VN01",
@@ -321,7 +321,7 @@
       "group": "GP_FIRST",
       "source": "SELF_REPORT",
       "text": "Nộp khoản bảo chứng trước rồi mới được hỗ trợ.",
-      "focus": "FIRST",
+      "focus": "ADVANCE_FEE_REQUIRED",
       "label": "DIRECT",
       "sources": [
         "VN01",
@@ -333,7 +333,7 @@
       "group": "GP_FIRST",
       "source": "MANUAL",
       "text": "Không cần trả phí trước.",
-      "focus": "FIRST",
+      "focus": "ADVANCE_FEE_REQUIRED",
       "label": "NEGATED",
       "sources": [
         "VN01",
@@ -345,7 +345,7 @@
       "group": "GP_FIRST",
       "source": "SELF_REPORT",
       "text": "Tài liệu trích câu “trả phí trước”.",
-      "focus": "FIRST",
+      "focus": "ADVANCE_FEE_REQUIRED",
       "label": "QUOTED",
       "sources": [
         "VN01",
@@ -357,7 +357,7 @@
       "group": "GP_FIRST",
       "source": "ASR",
       "text": "Chưa rõ có cần đặt cọc trước không.",
-      "focus": "FIRST",
+      "focus": "ADVANCE_FEE_REQUIRED",
       "label": "UNCERTAIN",
       "sources": [
         "VN01",
@@ -369,7 +369,7 @@
       "group": "GP_FIRST",
       "source": "OCR",
       "text": "Lần đầu tôi gặp chị ấy.",
-      "focus": "FIRST",
+      "focus": "ADVANCE_FEE_REQUIRED",
       "label": "ABSENT",
       "sources": [
         "VN01",

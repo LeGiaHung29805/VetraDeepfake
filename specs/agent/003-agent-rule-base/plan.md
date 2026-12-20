@@ -1,6 +1,6 @@
-# Kế hoạch Agent 003 · Luật khuyến nghị và điều kiện dừng
+# Kế hoạch module 003 · Luật khuyến nghị và điều kiện dừng
 
-19/12/2026 · `feature/002-agent-specs` · Dự thảo trước triển khai
+20/12/2026 · `feature/agent-single-vee` · Dự thảo trước triển khai
 
 [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Công việc](tasks.md) · [Đo lường](../metrics.md#m003)
 
@@ -30,6 +30,14 @@ Người xem cần cảnh báo ngay khi có đủ căn cứ, được hỏi khi 
 2. US2 · Kiểm nhánh dữ kiện thiếu, xung đột và chuỗi rút xác nhận. Đúng 4/4 hành động và ba bước VERIFY → PAUSE → VERIFY khi bổ sung rồi rút PRESS.
 3. US3 · Tách quyết định và dừng hỏi, chạy đối chứng rộng và hẹp ngoài luồng thật. Đủ kết quả của cả ba chính sách trên cùng mã. Tách bỏ sót, báo nhầm và mất cơ hội hỏi. 0 câu mới sau PAUSE ở ứng viên.
 4. Đối chiếu M003, rà lỗi và ký nhận phạm vi. Nếu vi phạm điều kiện, cách ly phiên bản, giữ bằng chứng đã lược và kiểm lại bản trước còn quyền. Không đổi ghim lịch sử hoặc tự bỏ ca lỗi.
+
+## US4 · Quyết định theo từng yêu cầu
+
+003 đặc tả hàm quyết định của backend. Mỗi luật kết hợp cần bằng chứng về cùng yêu cầu. Vee chỉ đọc hành động và lý do đã tính.
+
+Giữ 14 hàng làm mốc so sánh. Tách lỗi liên kết và lỗi quyết định. Bổ sung mã phạm vi thay vì điều chỉnh số lượng cảnh báo bằng ngưỡng P1. Sau khi chốt 002 và trước khi nối 001, 004. Đối chiếu T005–T009.
+
+Đối chiếu [mã nền và giới hạn](../integration.md#m003) trước khi nối. Kiểm [ca X01, X02, X04, X11](../acceptance.md) theo SC-05 trước khi bàn giao.
 
 ## Complexity Tracking
 

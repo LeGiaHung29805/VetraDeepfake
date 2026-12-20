@@ -1,4 +1,4 @@
-# Agent 005 · Căn cứ và quyết định
+# Vee · Module 005 · Căn cứ và quyết định
 
 [Đặc tả](spec.md) · [Kế hoạch](plan.md) · [Dữ liệu](data-model.md) · [Công việc](tasks.md) · [Đo lường](../metrics.md#m005)
 
@@ -24,6 +24,10 @@
 
 - US1 · Thử trực tiếp sổ DRAFT, phải từ chối toàn bộ thẻ. Giả lập quyền trong bộ thử riêng rồi đưa K04 vào kết quả, phải chặn.
 - US2 · MEDIA_2 trước YES là HINT, sau YES đủ K02. MEDIA_3 trả NO nên không khớp. Thử mất kênh, sai bản, thiếu quyền.
-- US3 · ACCOUNT_1 cho cùng YES ở R1 và R2. Cả hai VERIFY, chỉ R2 đủ K05. Rút thẻ rồi đọc lại, vẫn giữ FIRST đã xác nhận.
+- US3 · ACCOUNT_1 cho cùng YES ở R1 và R2. Cả hai VERIFY, chỉ R2 đủ K05. Rút thẻ rồi đọc lại, vẫn giữ ADVANCE_FEE_REQUIRED đã xác nhận.
 
 Ghi riêng sai lệch trên phản ví dụ và lát cắt thiếu mẫu. Không thẻ ngoài quyền, sai phiên bản hay đã rút xuất hiện. Mỗi thẻ đủ điều kiện phải trỏ được về đúng bản nguồn. Chủ trì rà lại khi thay dữ liệu, quyền hoặc định nghĩa là biên tập viên, người duyệt độc lập và người phát hành.
+
+## Quyết định sau phản biện · 0.2
+
+Tái sử dụng đường đọc nguồn sẵn có. Chỉ thêm hợp đồng có phiên bản cho dữ liệu còn thiếu. Không hiển thị thông tin nội bộ của người duyệt. [Đối chiếu hiện trạng](../integration.md#m005). [Phạm vi tiếp thu](../decisions.md).

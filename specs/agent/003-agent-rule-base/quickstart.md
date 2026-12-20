@@ -1,4 +1,4 @@
-# Kiểm thử Agent 003 · Luật khuyến nghị và điều kiện dừng
+# Kiểm thử module 003 · Luật khuyến nghị và điều kiện dừng
 
 [Đặc tả](spec.md) · [Kế hoạch](plan.md) · [Dữ liệu](data-model.md) · [Công việc](tasks.md) · [Đo lường](../metrics.md#m003)
 
@@ -8,7 +8,7 @@
 
 Cùng yêu cầu trực tiếp đọc OTP ở điểm cao và thấp đều Tạm dừng. Đổi thành câu cảnh báo không đọc OTP thì không tự kích hoạt.
 
-**Thao tác đối chứng** · OTP_1 khớp R01. OTP_2 không khớp R01. REVIEW_1 giữ R01 và CONFLICT. Thử thêm PAY+MISMATCH, APP+PRESS và FIRST+PRESS.
+**Thao tác đối chứng** · OTP_1 khớp R01. OTP_2 không khớp R01. REVIEW_1 giữ R01 và CONFLICT. Thử thêm PAY+MISMATCH, APP+PRESS và ADVANCE_FEE_REQUIRED+PRESS.
 
 **SC-01** · Đúng 5/5 hàng PAUSE và các phản ví dụ tương ứng. AUTH kèm phủ nhận vẫn PAUSE và có CONFLICT.
 
@@ -33,3 +33,9 @@ So cùng ca bằng luật chuẩn và hai đối chứng thiên về cảnh báo
 Có nhiều luật đúng thì chọn theo thứ tự đã chốt. Nếu mất bộ luật tương thích, dừng ghi và nêu lỗi. Không tự trả Chưa khớp. Mọi hàng của bảng quyết định chuẩn và phản ví dụ bắt buộc đều khớp. Không đổi hành động theo P1 hoặc câu chữ của mẫu.
 
 Sau khi có bản triển khai, chạy lại cùng đầu vào với policy-4.4 trên cùng tập mã đã chuẩn hóa. Ghi mã ca, dự kiến, quan sát, bản ghim, phạm vi quyền, lý do sai lệch, số đạt/tổng và bằng chứng đã lược. Dùng M003 để chấm SC-04. Ghi BLOCKED khi chưa có điều kiện chạy, không thay số đo bằng kết quả kiểm tệp.
+
+## US4 · Quyết định theo từng yêu cầu
+
+Hai người nói về hai việc khác nhau tạo PAY và PRESS. Kết quả phải là VERIFY. Liên kết cả hai vào cùng yêu cầu thanh toán thì PAUSE.
+
+[Đối chứng X01, X02, X04, X11](../acceptance.md) · FR-07, FR-08 · SC-05. 0 lần PAUSE do ghép khác yêu cầu trên ca bắt buộc. Cùng yêu cầu phải kích hoạt đúng R02–R05. Tái lập được luật thắng. Ghi riêng kết quả khi dùng mẫu, khi tích hợp và khi chưa đủ điều kiện.

@@ -1,5 +1,5 @@
 {
-  "format": "vee-review/0.1",
+  "format": "vee-review/0.2",
   "kind": "cases",
   "scope": "DRAFT_ONLY",
   "locale": "vi",
@@ -490,7 +490,7 @@
       "context": "Nộp phí trước để tôi khôi phục tài khoản.",
       "observed": [
         "RECOVER",
-        "FIRST",
+        "ADVANCE_FEE_REQUIRED",
         "PAY"
       ],
       "flags": [],
@@ -572,7 +572,7 @@
         "RECOVER"
       ],
       "flags": [
-        "NEGATED_FIRST"
+        "NEGATED_ADVANCE_FEE_REQUIRED"
       ],
       "yes": [],
       "unknown": [],
@@ -601,7 +601,7 @@
       ],
       "flags": [],
       "yes": [
-        "FIRST",
+        "ADVANCE_FEE_REQUIRED",
         "PRESS"
       ],
       "unknown": [],

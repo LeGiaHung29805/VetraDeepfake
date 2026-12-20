@@ -1,6 +1,6 @@
-# Kế hoạch Agent 005 · Nguồn và thẻ tri thức
+# Kế hoạch module 005 · Nguồn và thẻ tri thức
 
-19/12/2026 · `feature/002-agent-specs` · Dự thảo trước triển khai
+20/12/2026 · `feature/agent-single-vee` · Dự thảo trước triển khai
 
 [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Công việc](tasks.md) · [Đo lường](../metrics.md#m005)
 
@@ -30,6 +30,14 @@ Người xem cần biết một hướng dẫn dựa vào đâu và khi nào nó
 2. US2 · Đối chiếu điều kiện khớp và trích dẫn với bản ghim. Đúng cả hai đối chứng trên mỗi thẻ. K02 chỉ khớp khi có đủ phép đo và xác nhận, K04 luôn bị loại khi rút.
 3. US3 · Thử thu hồi cả thẻ, câu phụ thuộc, bí danh sau quay lui. Đúng toàn bộ ma trận R1/R2 và thu hồi. 0 gợi ý bị rút còn xuất hiện, 0 lỗi tra được ghi là MISS.
 4. Đối chiếu M005, rà lỗi và ký nhận phạm vi. Nếu vi phạm điều kiện, cách ly phiên bản, giữ bằng chứng đã lược và kiểm lại bản trước còn quyền. Không đổi ghim lịch sử hoặc tự bỏ ca lỗi.
+
+## US4 · Thẻ có nguồn và quyền hiện hành
+
+005 mô tả quyền đọc của Vee. Quy trình biên tập và phát hành thuộc backend/003. Một thẻ có thể làm rõ lời khuyên nhưng không sửa quan sát hoặc hành động.
+
+Tái sử dụng đường đọc nguồn sẵn có. Chỉ thêm hợp đồng có phiên bản cho dữ liệu còn thiếu. Không hiển thị thông tin nội bộ của người duyệt. T005–T009, backend/003 và 001 US3. Có thể duyệt phần cốt lõi với KB tắt.
+
+Đối chiếu [mã nền và giới hạn](../integration.md#m005) trước khi nối. Kiểm [ca X06, X08, X09, X10](../acceptance.md) theo SC-05 trước khi bàn giao.
 
 ## Complexity Tracking
 

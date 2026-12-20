@@ -1,10 +1,16 @@
-# Agent 007 · Đánh giá độc lập và cải tiến
+# Vee · Module 007 · Đánh giá độc lập và cải tiến
 
-**Dự thảo 0.1 · Chờ duyệt** · 19/12/2026 · `feature/002-agent-specs`
+**Dự thảo 0.2 · Chờ duyệt** · 20/12/2026 · `feature/agent-single-vee`
 
 [Danh mục](../README.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Đo lường](../metrics.md#m007) · [Mẫu](samples/cases.json)
 
 Nhóm nghiên cứu cần biết thay đổi nào giúp người xem chọn đúng hành động, khi nào hệ thống can thiệp quá mức và kết quả còn bất định ở nhóm nào.
+
+## Trách nhiệm trong Single Agent Vee
+
+007 là quy trình kiểm định ngoại tuyến. Người đánh giá khóa nhãn và phép so trước thử, không can thiệp vào câu trả lời đang phục vụ người xem.
+
+[Quyết định cần duyệt](../decisions.md) · [Đối chiếu mã hiện tại](../integration.md#m007)
 
 ## User Scenarios & Testing
 
@@ -26,6 +32,12 @@ Người phụ trách cần bằng chứng để quyết định nhận phiên b
 
 **Kiểm độc lập** · Bản mới tăng điểm trung bình nhưng lộ một bí mật thử. Dừng phát hành, ghi lỗi và kiểm lại phiên bản sửa trên tập hợp lệ.
 
+### US4 · Đánh giá tác dụng của Vee (P1)
+
+Tôi cần biết cải tiến đến từ việc hỏi, thông tin bổ sung hay tri thức và liệu người xem có hiểu sai hơn không.
+
+**Kiểm độc lập** · Chạy đối chứng có và không hỏi, có và không KB. Tách lượt cấp sẵn dữ kiện khỏi lượt tương tác. Dùng các ví dụ xã hội thiếu yêu cầu giao dịch.
+
 ### Edge Cases
 
 Khi một lớp không có ca dương hoặc chỉ có một nhóm nguồn, ghi không ước lượng được cho phép đo liên quan. Không gộp để che thiếu mẫu.
@@ -42,6 +54,8 @@ Khi một lớp không có ca dương hoặc chỉ có một nhóm nguồn, ghi 
 | FR-04 | Đo độ lệch theo kênh, cách diễn đạt, vai và nhóm tình huống khi có quyền và đủ mẫu. Không suy nhóm nhân khẩu từ giọng hay mặt. | US2 · SC-02 |
 | FR-05 | Bất biến an toàn ưu tiên hơn chỉ số trung bình. Không dùng tập kiểm định để chỉnh luật. | US3 · SC-03 |
 | FR-06 | Lưu kết quả từng nhóm, lý do chấp nhận hoặc giữ bản cũ, người duyệt và cách tái lập. Tách kiểm phần mềm, mô phỏng và thử người dùng. | US3 · SC-03 |
+| FR-07 | Đo riêng đầu vào đã gán mã, bản chép chuẩn và media có quyền. Báo số nhóm, sai lệch và ca bị chặn trên từng tầng. | US4 · SC-05 |
+| FR-08 | Khóa giao thức so cặp, tiêu chí an toàn và cách chấm hiểu đúng trước khi mở tập kín. Kết quả mô phỏng chỉ xác nhận đường điều khiển. | US4 · SC-05 |
 
 ### Key Entities
 
@@ -55,6 +69,7 @@ Nhóm nguồn, nhãn tham chiếu, cặp đối chứng, lượt hội thoại, 
 - **SC-02** · 100% cặp có trạng thái và mẫu số. V2/V3 không có khác biệt P1 hoặc hành động trên cùng căn cứ.
 - **SC-03** · 7/7 chỉ số chính có trạng thái hợp lệ. Chặn mọi bản thử có rò bí mật, mất truy vết hoặc số giả.
 - **SC-04** · Không có nhóm gốc xuất hiện ở nhiều tập, không có kết quả tự gán làm chuẩn, không trình bày số mô phỏng như số thực nghiệm. Đối chiếu với V0, V1, V2, V3 và các lượt bỏ từng thành phần theo [chỉ số 007](../metrics.md#m007). Thiếu bằng chứng phải ghi chưa đo.
+- **SC-05** · 100% ca đăng ký có trạng thái. Không trùng họ nguồn giữa các tập. Báo cả thay đổi có ích và gây hại theo đúng mẫu số. [Ca X01–X12](../acceptance.md).
 
 [Quy ước dữ liệu](data-model.md) · [Ca kiểm chi tiết](quickstart.md) · [Căn cứ](research.md) · [Rà soát](checklists/requirements.md)
 

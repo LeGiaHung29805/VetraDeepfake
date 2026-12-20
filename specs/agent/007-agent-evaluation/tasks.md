@@ -1,4 +1,4 @@
-# Công việc Agent 007 · Đánh giá độc lập và cải tiến
+# Công việc module 007 · Đánh giá độc lập và cải tiến
 
 [Đặc tả](spec.md) · [Kế hoạch](plan.md) · [Ca kiểm](quickstart.md) · [Chỉ số](../metrics.md#m007)
 
@@ -37,13 +37,22 @@ Dự kiến sau duyệt. Đường dẫn tính từ gốc repository. [P] chỉ 
 ## Phase 6 · Hồi quy và bàn giao
 
 - [ ] T010 [P] SC-04 · Đo M007-01 đến M007-05 trên cùng cặp tại `tests/agent/measure_cases.py`. Tách ca lỗi và lát thiếu mẫu, đối chiếu ngưỡng và biến thể theo [giao thức](../metrics.md#m007).
-- [ ] T011 FR-01–06 · Kiểm lại ca âm và quay lui ở `tests/agent/test_cases_rollback.py`. Không có nhóm gốc xuất hiện ở nhiều tập, không có kết quả tự gán làm chuẩn, không trình bày số mô phỏng như số thực nghiệm.
-- [ ] T012 SC-01 đến SC-04 · Ghi mã bản, số đo, giới hạn, lỗi còn mở và quyết định của người duyệt ở `reports/agent/007.md`. Cập nhật `docs/next_turn/README.md` và `docs/rut_kinh_nghiem/README.md`.
+- [ ] T011 FR-01–08 · Kiểm lại ca âm và quay lui ở `tests/agent/test_cases_rollback.py`. Không có nhóm gốc xuất hiện ở nhiều tập, không có kết quả tự gán làm chuẩn, không trình bày số mô phỏng như số thực nghiệm.
+- [ ] T012 SC-01 đến SC-05 · Ghi mã bản, số đo, giới hạn, lỗi còn mở và quyết định của người duyệt ở `reports/agent/007.md`. Cập nhật `docs/next_turn/README.md` và `docs/rut_kinh_nghiem/README.md`.
 
 ## Dependencies & Execution Order
 
-T001 → T002 và T003 → US1 → US2 → US3 → T010 và T011 → T012. Viết ca thử trước xử lý của cùng US. Sau khi khóa đầu vào có thể soạn T004, T006 và T008 song song trên ba tệp riêng. Chỉ nghiệm thu tích hợp khi đủ phụ thuộc ở [plan.md](plan.md).
+T001 → T002 và T003 → US1 → US2 → US3 → US4 → T010 và T011 → T012. Viết ca thử trước xử lý của cùng US. Sau khi khóa đầu vào có thể soạn T004, T006 và T008 song song trên ba tệp riêng. Chỉ nghiệm thu tích hợp khi đủ phụ thuộc ở [plan.md](plan.md).
 
 ## Implementation Strategy
 
-Bước nhỏ nhất có thể kiểm riêng là T001–T005 cho US1. Mở từng phần tiếp theo sau khi qua kiểm độc lập. Chuẩn bị kịch bản phát triển và mẫu báo cáo trong phạm vi thử, chặn mở rộng khi vi phạm điều kiện an toàn. Người rà là phụ trách đánh giá độc lập và người duyệt nghiên cứu.
+Bước nhỏ nhất có thể kiểm riêng là T001–T005 cho US1. Phải bổ sung US4 trước khi tích hợp. Mở từng phần tiếp theo sau khi qua kiểm độc lập. Chuẩn bị kịch bản phát triển và mẫu báo cáo trong phạm vi thử, chặn mở rộng khi vi phạm điều kiện an toàn. Người rà là phụ trách đánh giá độc lập và người duyệt nghiên cứu.
+
+## US4 · Đánh giá tác dụng của Vee (P1)
+
+Khóa phương pháp trước khi chỉnh các module khác. Đo sau T005–T009 khi đủ dữ liệu. Giữ nguyên mã công việc cũ. Hoàn tất hai mục này trước vòng kiểm hồi quy cuối.
+
+- [ ] T013 [P] [US4] FR-07, FR-08 · Viết đối chứng [ca X01–X12](../acceptance.md) tại `tests/agent/test_vee_007.py`. Chạy đối chứng có và không hỏi, có và không KB. Tách lượt cấp sẵn dữ kiện khỏi lượt tương tác. Dùng các ví dụ xã hội thiếu yêu cầu giao dịch.
+- [ ] T014 [US4] FR-07, FR-08 · Kiểm chia nhóm, tạo ma trận đối chứng và lưu bằng chứng đã lược theo tầng đánh giá. Vị trí dự kiến `tests/agent/paired_runs.py`.
+
+**SC-05** · 100% ca đăng ký có trạng thái. Không trùng họ nguồn giữa các tập. Báo cả thay đổi có ích và gây hại theo đúng mẫu số.

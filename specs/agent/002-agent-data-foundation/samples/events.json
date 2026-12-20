@@ -1,5 +1,5 @@
 {
-  "format": "vee-review/0.1",
+  "format": "vee-review/0.2",
   "kind": "events",
   "scope": "DRAFT_ONLY",
   "locale": "vi",
@@ -47,7 +47,7 @@
       ]
     },
     {
-      "id": "FIRST",
+      "id": "ADVANCE_FEE_REQUIRED",
       "name": "Yêu cầu nộp phí trước khi nhận dịch vụ",
       "boundary": "Trả trước là điều kiện. Loại lần đầu, người nhận mới, báo giá và câu phủ định.",
       "origin": "OBSERVED_OR_CONFIRMED",

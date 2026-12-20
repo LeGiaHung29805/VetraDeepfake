@@ -1,5 +1,5 @@
 {
-  "format": "vee-review/0.1",
+  "format": "vee-review/0.2",
   "kind": "rules",
   "scope": "DRAFT_ONLY",
   "locale": "vi",
@@ -63,7 +63,7 @@
       "id": "R05",
       "rank": 5,
       "all": [
-        "FIRST",
+        "ADVANCE_FEE_REQUIRED",
         "PRESS"
       ],
       "action": "PAUSE",
@@ -90,7 +90,7 @@
       "id": "R07",
       "rank": 7,
       "all": [
-        "FIRST"
+        "ADVANCE_FEE_REQUIRED"
       ],
       "action": "VERIFY",
       "why": "Kiểm lại điều kiện trả trước.",

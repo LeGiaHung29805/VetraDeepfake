@@ -1,4 +1,4 @@
-# Agent 005 · Dữ liệu và ràng buộc
+# Vee · Module 005 · Dữ liệu và ràng buộc
 
 [Đặc tả](spec.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Đo lường](../metrics.md#m005)
 
@@ -23,14 +23,21 @@
 | Bản | Mô phỏng quyền | Phép thử |
 |---|---|---|
 | R1 | K01, K02, K03, K06, K07 đủ quyền trong bộ thử, K04 bị rút | SYNC hợp lệ thiếu DUBBED cho HINT Q06. Có YES thì K02. |
-| R2 | Giữ R1 và thêm K05 cùng hai cụm mới | RECOVER độc lập mở Q02 được cả hai bản. Cụm “đặt phí giữ lượt” chỉ gợi ý ở R2. Đủ RECOVER và FIRST mới MATCH K05. |
+| R2 | Giữ R1 và thêm K05 cùng hai cụm mới | RECOVER độc lập mở Q02 được cả hai bản. Cụm “đặt phí giữ lượt” chỉ gợi ý ở R2. Đủ RECOVER và ADVANCE_FEE_REQUIRED mới MATCH K05. |
 | Thu hồi | Rút K05 rồi quay về R1 | Đọc mới, lịch sử, bộ nhớ đệm và câu chờ đều lọc lại. Bỏ gợi ý phụ thuộc, giữ Q02 nếu có căn cứ độc lập. Không tự đổi ghim của phiên cũ. |
 
 Từ điển đồng nghĩa của `manual-v1` chỉ gợi ý. Nếu một bộ trích riêng đã nhận PAY từ “đặt phí”, phải giữ riêng nguồn PAY giữa hai nhánh. Không gán tác dụng này cho alias. Bất kỳ thay đổi nào cho phép tạo sự kiện từ từ điển phát hành cần phiên bản, quyền, kiểm cực tính và duyệt riêng.
 
 ## Ranh giới tích hợp
 
-Explanation v4.4 đóng. Dùng đúng `provider`, `card_id`, `text_vi` và trường đã quy định. Không nhồi danh sách nguồn vào văn bản hoặc thêm khóa. Đường đọc tham chiếu riêng dự kiến của backend/003 là `GET /api/v1/deepfake/assessments/{request_id}/knowledge`, kiểm chủ, quyền, cùng revision và release, không lưu cache. Chỉ bật nếu hợp đồng và kiểm thử đường đọc đã có trên nhánh tích hợp. Nếu chưa có, dùng mẫu độc lập và ghi phần dẫn nguồn chưa được nghiệm thu. Không gửi nguồn ngoài qua Agent.
+Explanation v4.4 đóng. Giữ đúng trường đã quy định. [API backend/003](../../../backend/app/knowledge_releases/routes.py) đã có `GET /api/v1/deepfake/assessments/{request_id}/knowledge`. [owner_view](../../../backend/app/knowledge_releases/service.py) kiểm chủ và đọc thẻ ở revision hiện hành. Phản hồi có release_id, question_bank_version, trạng thái, thẻ và source_id khi khớp. Trường match hiện là MATCH hoặc NONE. Không dịch NONE thành MISS, không suy HINT từ danh sách alias.
+
+### Bằng chứng và thu hồi
+
+- Trước hiển thị cần nối đúng R, V, bộ ghim, thẻ và phiên bản nguồn. Khi hai lần đọc có thể lệch V, dùng bản chiếu nhất quán của server hoặc hợp đồng có phiên bản mang revision để đối chiếu. Nếu chưa chứng minh được, chỉ dùng mẫu còn quyền. Không tự nối bằng số thứ tự gần nhất.
+- Phần riêng của quản trị giữ phiên bản tài liệu, vị trí nguồn, quyền trích và mục đích, hạn, bản băm, người duyệt, thời điểm phát hành và thu hồi. Người xem chỉ thấy phần được cấp quyền, có thể gồm tên nguồn, bản và vị trí. Không phát sinh liên kết trực tiếp tới tài liệu hạn chế. Tham chiếu thẻ không thay cho đoạn bằng chứng media.
+- Đọc lịch sử trả mã quyết định và lý do ở V cũ nếu còn quyền. Khi thu hồi, bản hiện hành bỏ ngay thẻ, alias và nội dung chỉ dựa vào thẻ, đóng câu phụ thuộc và giữ dữ kiện độc lập. Áp cùng điều kiện khi quay lui, làm mới, đọc bản cũ, nhận kết quả muộn hoặc dùng bộ nhớ đệm. Yêu cầu đọc riêng dùng no-store. Thu hồi được kiểm trước mọi lần phục vụ.
+- Gợi ý và khớp thẻ chỉ dùng mã cùng yêu cầu theo [003](../003-agent-rule-base/data-model.md). Ví dụ PAY ở việc A và PRESS ở việc B không đủ cho K03. Khi K05 bị rút, Q02 vẫn có thể hợp lệ nếu chỉ dựa vào RECOVER và ngân hàng còn quyền. Không dùng alias để tạo quan sát trong MVP.
 
 ## Hai luồng tiếp nhận trước biên tập
 
@@ -45,7 +52,7 @@ Tách danh tính và biên nhận ở backend. Không có ID hồ sơ, đoạn, 
 
 ## Điều kiện mở rộng K05 theo ENG03 phần 12
 
-Ngoài thử HINT, tách một phép thử **sau khi có bộ trích mới được duyệt**. Ghim từ điển và ánh xạ FIRST có phiên bản riêng cùng R2. Giữ nguyên model và clip, dùng cặp “Đặt phí giữ lượt trước để được hỗ trợ khôi phục tài khoản” và “Đừng đặt phí giữ lượt”. Chỉ trong nhánh này bộ trích có thể lập DIRECT FIRST có mệnh đề và nguồn cho câu thứ nhất. Câu phủ định, trích dẫn và lời tự khai chưa xác nhận không được sinh DIRECT. Rút ánh xạ thì loại dẫn xuất tương ứng và tính lại từ căn cứ còn quyền. So bản chỉ gợi ý và bản có bộ trích theo M002, M003, M005. Nếu chưa có hợp đồng cho ánh xạ thì ghi BLOCKED cho thử nghiệm mở rộng.
+Ngoài thử HINT, tách một phép thử **sau khi có bộ trích mới được duyệt**. Ghim từ điển và ánh xạ ADVANCE_FEE_REQUIRED có phiên bản riêng cùng R2. Giữ nguyên model và clip, dùng cặp “Đặt phí giữ lượt trước để được hỗ trợ khôi phục tài khoản” và “Đừng đặt phí giữ lượt”. Chỉ trong nhánh này bộ trích có thể lập DIRECT ADVANCE_FEE_REQUIRED có mệnh đề và nguồn cho câu thứ nhất. Câu phủ định, trích dẫn và lời tự khai chưa xác nhận không được sinh DIRECT. Rút ánh xạ thì loại dẫn xuất tương ứng và tính lại từ căn cứ còn quyền. So bản chỉ gợi ý và bản có bộ trích theo M002, M003, M005. Nếu chưa có hợp đồng cho ánh xạ thì ghi BLOCKED cho thử nghiệm mở rộng.
 
 ## Đối chiếu trường
 

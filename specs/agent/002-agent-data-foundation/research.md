@@ -1,4 +1,4 @@
-# Agent 002 · Căn cứ và quyết định
+# Vee · Module 002 · Căn cứ và quyết định
 
 [Đặc tả](spec.md) · [Kế hoạch](plan.md) · [Dữ liệu](data-model.md) · [Công việc](tasks.md) · [Đo lường](../metrics.md#m002)
 
@@ -6,7 +6,7 @@
 
 Giữ mã ổn định theo bộ ghim. Từ điển mô tả khái niệm và ví dụ, bộ trích mới có trách nhiệm phân giải nghĩa. So khớp chuỗi đơn lẻ đã bỏ sót “chuyển khoản” và nhận nhầm “mã giảm giá” ở bộ mẫu.
 
-**Mốc so sánh** · PATTERNS trên 742ca0d. Có thể dùng bản chép tay dựng để tách lỗi hiểu ngôn ngữ khỏi lỗi nhận dạng tiếng nói. Không huấn luyện bộ nhận dạng trong mốc này. Câu kể lại có cả câu trích và lời yêu cầu mới cần tách mệnh đề. Mất âm thanh không được ghi nhận như một phủ định.
+**Mốc so sánh** · PATTERNS trên 574729c. Có thể dùng bản chép tay dựng để tách lỗi hiểu ngôn ngữ khỏi lỗi nhận dạng tiếng nói. Không huấn luyện bộ nhận dạng trong mốc này. Câu kể lại có cả câu trích và lời yêu cầu mới cần tách mệnh đề. Mất âm thanh không được ghi nhận như một phủ định.
 
 ## Tài liệu dùng để biên soạn
 
@@ -25,4 +25,8 @@ Giữ mã ổn định theo bộ ghim. Từ điển mô tả khái niệm và v�
 - US2 · Đổi cùng câu từ bản chép có nguồn sang tự khai. Giữ nhãn ngôn ngữ, chỉ bản chép được đi đường quan sát. Tự khai SYNC bị loại.
 - US3 · EX_FIRST_1 có điều kiện nộp trước. EX_FIRST_6 chỉ là lần đầu. Đổi riêng bộ câu trong ghim cũ phải thất bại.
 
-Ghi riêng sai lệch trên phản ví dụ và lát cắt thiếu mẫu. Tất cả cặp quan trọng về bí mật, phủ định và FIRST qua kiểm duyệt hai người. Không có SYNC do người dùng tự khai. Chủ trì rà lại khi thay dữ liệu, quyền hoặc định nghĩa là biên tập ngôn ngữ và người rà nhãn độc lập.
+Ghi riêng sai lệch trên phản ví dụ và lát cắt thiếu mẫu. Tất cả cặp quan trọng về bí mật, phủ định và ADVANCE_FEE_REQUIRED qua kiểm duyệt hai người. Không có SYNC do người dùng tự khai. Chủ trì rà lại khi thay dữ liệu, quyền hoặc định nghĩa là biên tập ngôn ngữ và người rà nhãn độc lập.
+
+## Quyết định sau phản biện · 0.2
+
+Dùng trạng thái chất lượng có căn cứ. Điểm tin cậy số cần nghiên cứu hiệu chuẩn riêng. Vai nói chỉ có giá trị cục bộ, không suy danh tính thật. [Đối chiếu hiện trạng](../integration.md#m002). [Phạm vi tiếp thu](../decisions.md).

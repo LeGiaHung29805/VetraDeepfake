@@ -1,5 +1,5 @@
 {
-  "format": "vee-review/0.1",
+  "format": "vee-review/0.2",
   "kind": "cards",
   "scope": "DRAFT_ONLY",
   "locale": "vi",
@@ -7,7 +7,7 @@
     {
       "id": "K01",
       "version": 1,
-      "title": "Công bố dùng AI",
+      "title": "Công bố dùng AI hoặc lồng tiếng",
       "requires": [
         "DISCLOSE"
       ],
@@ -19,7 +19,7 @@
         "PROV01"
       ],
       "guidance": "Đọc công bố của người đăng và đối chiếu bản gốc. Nhãn chỉ cho biết điều được công bố.",
-      "positive": "Có công bố AI",
+      "positive": "Có công bố dùng AI hoặc lồng tiếng",
       "negative": "Chỉ có điểm hình cao",
       "aliases": [],
       "state": "DRAFT",
@@ -113,7 +113,7 @@
       "title": "Phí khôi phục tài khoản",
       "requires": [
         "RECOVER",
-        "FIRST"
+        "ADVANCE_FEE_REQUIRED"
       ],
       "blocks": [
         "CONFLICT"

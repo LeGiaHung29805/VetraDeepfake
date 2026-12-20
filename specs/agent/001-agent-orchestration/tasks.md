@@ -1,4 +1,4 @@
-# Công việc Agent 001 · Vee
+# Công việc module 001 · Vee
 
 [Bản chờ duyệt](spec.md) · [Kế hoạch](plan.md) · [Hợp đồng](contracts/orchestration.md) · [Ca AG](quickstart.md)
 
@@ -31,7 +31,7 @@ Mục tiêu là sửa được hướng dẫn mà không thay P1. Kiểm AG05–
 - [ ] T010 [P] [US2] FR-04–08 · Viết thử phiên có câu chờ, hai tab, gửi lại, rút cha, đổi chủ, nội dung chèn lệnh và bí mật giả tại backend/tests/test_agent_turns.py.
 - [ ] T011 [P] [US2] FR-05, FR-07 · Chuẩn hóa tiếng Việt, lọc dữ liệu nhạy cảm, xử lý phủ định, trích dẫn và không hiểu tại backend/app/content_events/proposals.py theo [data-model.md](data-model.md) `Context.pending`. Cấm gọi mô hình sinh.
 - [ ] T012 [US2] FR-04–08 · Nối Gate 2 sau cập nhật, đóng câu mất điều kiện và chặn hỏi khi PAUSE tại backend/app/verification/store.py theo [data-model.md](data-model.md) `Context.facts`, `Decision.revision`. Kiểm cả confirm khác ý câu đang chờ, retry và reopen.
-- [ ] T013 [US2] FR-05–08 · Cho xem đề xuất, sửa, dừng, bổ sung và đối chiếu bản cũ tại frontend/src/features/verification/Verification.tsx. Kiểm tải lại, lý do thay đổi, hiển thị FIRST đúng bộ và quyền tách biệt trong frontend/tests/server.mjs.
+- [ ] T013 [US2] FR-05–08 · Cho xem đề xuất, sửa, dừng, bổ sung và đối chiếu bản cũ tại frontend/src/features/verification/Verification.tsx. Kiểm tải lại, lý do thay đổi, hiển thị ADVANCE_FEE_REQUIRED đúng bộ và quyền tách biệt trong frontend/tests/server.mjs.
 
 ## 5. US3 · Tra đúng bản tri thức (P2)
 
@@ -53,10 +53,19 @@ Mục tiêu là chứng minh giới hạn ngân sách. Kiểm AG12–14 với b�
 
 - [ ] T020 [P] FR-11 · Kiểm replay AG15 tại backend/tests/test_agent_replay.py. Dùng [M001](../metrics.md#m001) và [007](../007-agent-evaluation/data-model.md). Tính V0–V3 theo phần đã triển khai, số tuyệt đối, mẫu số và lỗi trên cùng nhóm tại reports/agent-evaluation.md.
 - [ ] T021 [P] FR-02, FR-08, FR-11 · Thử AG16, mất bộ chọn, thiết bị và bàn phím theo frontend/tests/server.mjs. Ghi thao tác đã quan sát tách khỏi thử hiểu với người tham gia tại reports/hax.md.
-- [ ] T022 FR-01–11 · Chạy lại các ca thuộc đợt bàn giao. Ghi phiên bản, nguồn, quyền, ca chưa chạy, điều kiện dừng và kết quả quay lui tại reports/acceptance.md. Cập nhật docs/next_turn/README.md và docs/rut_kinh_nghiem/README.md.
+- [ ] T022 FR-01–13 · Chạy lại các ca thuộc đợt bàn giao. Ghi phiên bản, nguồn, quyền, ca chưa chạy, điều kiện dừng và kết quả quay lui tại reports/acceptance.md. Cập nhật docs/next_turn/README.md và docs/rut_kinh_nghiem/README.md.
 
 ## Phụ thuộc và chiến lược
 
-T001 và T002 → T003, T004 và T005 → US1 → US2 → hồi quy T020–T022 cho bản tối thiểu. T001 có thể kiểm song song T002. Sau khi có hợp đồng đầu vào, viết ca thử song song với bộ xử lý theo từng cặp T006/T007, T010/T011, T014/T015, T017/T018. Nối giao dịch sau khi các thành phần độc lập đã kiểm.
+T001 và T002 → T003, T004 và T005 → US1 → US2 → US5 → hồi quy T020–T022 cho bản tối thiểu. T001 có thể kiểm song song T002. Sau khi có hợp đồng đầu vào, viết ca thử song song với bộ xử lý theo từng cặp T006/T007, T010/T011, T014/T015, T017/T018. Nối giao dịch sau khi các thành phần độc lập đã kiểm.
 
-US3 dùng lại US1–US2, chỉ nối bộ thật sau 003 T007–T008. US4 dùng kết quả tra cứu US3 đã kiểm. Lặp T020–T022 khi thêm mỗi phần. Chưa thực hiện US3 hoặc US4 thì ghi rõ phạm vi còn thiếu, không đánh dấu hoàn tất toàn bộ. Điều kiện nguồn thật theo [kế hoạch](plan.md).
+US3 dùng lại US1–US2 và US5. Kiểm lại bằng chứng 003 T007–T008 trước khi nối bộ thật. US4 dùng kết quả tra cứu US3 đã kiểm. Lặp T020–T022 khi thêm mỗi phần. Chưa thực hiện US3 hoặc US4 thì ghi rõ phạm vi còn thiếu, không đánh dấu hoàn tất toàn bộ. Điều kiện nguồn thật theo [kế hoạch](plan.md).
+
+## US5 · Điều phối một phiên Vee (P1)
+
+Phụ thuộc T003, T007–T008 và module 004. Kiểm cùng AG01, AG05, AG08 và AG14 trước T022. Giữ nguyên mã công việc cũ. Hoàn tất hai mục này trước vòng kiểm hồi quy cuối.
+
+- [ ] T023 [P] [US5] FR-12, FR-13 · Viết đối chứng [ca X01, X02, X08, X09](../acceptance.md) tại `tests/agent/test_vee_001.py`. Một video đang xử lý có yêu cầu mã xác thực. Hiện cảnh báo có nguồn ngay. Thử hoàn tất, hủy và lỗi trên ba bản riêng.
+- [ ] T024 [US5] FR-12, FR-13 · Kiểm các chuyển trạng thái, đóng câu ở mọi PAUSE của bộ mới và từ chối kết quả muộn. Vị trí dự kiến `backend/app/verification/service.py`.
+
+**SC-08** · 0 phiên được tạo do kết quả muộn sau hủy hoặc lỗi cứng. Mọi nhánh còn quyền giữ cảnh báo đủ căn cứ qua tải lại.

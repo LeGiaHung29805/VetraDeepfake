@@ -1,5 +1,11 @@
 # Tiếp tục train VetraDeepfake
 
+## 20/12/2026 · Single Agent Vee 001–007 chờ duyệt
+
+Nhánh `feature/agent-single-vee` từ `develop` tại `574729c`. Đọc [hồ sơ 0.2](../../specs/agent/README.md), [12 quyết định](../../specs/agent/decisions.md), [đối chiếu tích hợp](../../specs/agent/integration.md) và [ca X01–X12](../../specs/agent/acceptance.md). Một Vee, backend giữ policy, chỉ ghép chứng cứ cùng yêu cầu. Bộ vi-2 đề xuất ADVANCE_FEE_REQUIRED và giữ nguyên nghĩa FIRST ở phiên cũ. Sau duyệt ưu tiên 001 US1, US2, US5 cùng 002–004, mẫu nền 006 và giao thức 007. KB có điều kiện, V3 tắt.
+
+[Kiểm tài liệu](../../specs/agent/review.md) gồm 7 module, 14 schema, 237 dòng mẫu, 28 biến thể sai, 512 tổ hợp và 48 ca dựng. 108 công việc còn mở. Chưa triển khai, chưa kiểm video thật, chưa phát hành nguồn, không merge. Giữ nguyên cây làm việc ổ E của người dùng.
+
 ## 20/12/2026 · Merge001 vào develop
 
 Theo yêu cầu merge fix/backend-001-sample-retry-review/a67a1a2 (gồm feature001/27f516a) lên develop529fe4c. Merge sạch, mã sản phẩm bằng nguồn; chỉ thêm bốn tệp biên bản/bàn giao. [Báo cáo](../../reports/merge-backend-001-develop.md). Kiểm cây merge26/26 backend/contracts trong63,41s, API frontend4/4, build/typecheck, Ruff/42 checksum/git diff checks đạt. Ba lần đo tải1/2/4 nguồn không chạy lại. Không thay agent/training/migration/DB public/cây E: đang có thay đổi dở. Chỉ push develop, xác minh remote và detached worktree backend-001-develop-merge để nhả nhánh; main165d326 giữ nguyên.

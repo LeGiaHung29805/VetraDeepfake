@@ -1,4 +1,4 @@
-# Công việc Agent 004 · Ngân hàng câu hỏi xác minh
+# Công việc module 004 · Ngân hàng câu hỏi xác minh
 
 [Đặc tả](spec.md) · [Kế hoạch](plan.md) · [Ca kiểm](quickstart.md) · [Chỉ số](../metrics.md#m004)
 
@@ -37,13 +37,22 @@ Dự kiến sau duyệt. Đường dẫn tính từ gốc repository. [P] chỉ 
 ## Phase 6 · Hồi quy và bàn giao
 
 - [ ] T010 [P] SC-04 · Đo M004-01 đến M004-05 trên cùng cặp tại `tests/agent/measure_questions.py`. Tách ca lỗi và lát thiếu mẫu, đối chiếu ngưỡng và biến thể theo [giao thức](../metrics.md#m004).
-- [ ] T011 FR-01–06 · Kiểm lại ca âm và quay lui ở `backend/tests/test_questions_rollback.py`. Không có câu thứ tư, câu lặp ý hoặc câu mới khi đã PAUSE. Tất cả câu có lý do, ba lựa chọn trả lời và thao tác bỏ qua.
-- [ ] T012 SC-01 đến SC-04 · Ghi mã bản, số đo, giới hạn, lỗi còn mở và quyết định của người duyệt ở `reports/agent/004.md`. Cập nhật `docs/next_turn/README.md` và `docs/rut_kinh_nghiem/README.md`.
+- [ ] T011 FR-01–08 · Kiểm lại ca âm và quay lui ở `backend/tests/test_questions_rollback.py`. Không có câu thứ tư, câu lặp ý hoặc câu mới khi đã PAUSE. Tất cả câu có lý do, ba lựa chọn trả lời và thao tác bỏ qua.
+- [ ] T012 SC-01 đến SC-05 · Ghi mã bản, số đo, giới hạn, lỗi còn mở và quyết định của người duyệt ở `reports/agent/004.md`. Cập nhật `docs/next_turn/README.md` và `docs/rut_kinh_nghiem/README.md`.
 
 ## Dependencies & Execution Order
 
-T001 → T002 và T003 → US1 → US2 → US3 → T010 và T011 → T012. Viết ca thử trước xử lý của cùng US. Sau khi khóa đầu vào có thể soạn T004, T006 và T008 song song trên ba tệp riêng. Chỉ nghiệm thu tích hợp khi đủ phụ thuộc ở [plan.md](plan.md).
+T001 → T002 và T003 → US1 → US2 → US3 → US4 → T010 và T011 → T012. Viết ca thử trước xử lý của cùng US. Sau khi khóa đầu vào có thể soạn T004, T006 và T008 song song trên ba tệp riêng. Chỉ nghiệm thu tích hợp khi đủ phụ thuộc ở [plan.md](plan.md).
 
 ## Implementation Strategy
 
-Bước nhỏ nhất có thể kiểm riêng là T001–T005 cho US1. Mở từng phần tiếp theo sau khi qua kiểm độc lập. Chuẩn bị ý định, biến thể và ràng buộc câu trong phạm vi thử, chặn mở rộng khi vi phạm điều kiện an toàn. Người rà là thiết kế hội thoại và qa.
+Bước nhỏ nhất có thể kiểm riêng là T001–T005 cho US1. Phải bổ sung US4 trước khi tích hợp. Mở từng phần tiếp theo sau khi qua kiểm độc lập. Chuẩn bị ý định, biến thể và ràng buộc câu trong phạm vi thử, chặn mở rộng khi vi phạm điều kiện an toàn. Người rà là thiết kế hội thoại và qa.
+
+## US4 · Câu đã phát và câu được trả lời (P1)
+
+Dùng phạm vi 002, hành động 003, phiên 001 và T005–T009. Giữ nguyên mã công việc cũ. Hoàn tất hai mục này trước vòng kiểm hồi quy cuối.
+
+- [ ] T013 [P] [US4] FR-07, FR-08 · Viết đối chứng [ca X04, X08, X11](../acceptance.md) tại `tests/agent/test_vee_004.py`. Mở Q03 ở hai tab. Trả lời Chưa rõ ở tab A để mở Q04. Gửi Có cho Q03 từ tab B. Không được gán Có cho Q04.
+- [ ] T014 [US4] FR-07, FR-08 · Đối chiếu lần phát bất biến với lệnh trả lời, nguồn hiện hành và phiên bản. Kiểm ghi đồng thời. Vị trí dự kiến `backend/app/verification/store.py`. Áp [data-model.md](data-model.md) `issuances.id`, `issuances.request_id`, `issuances.session_id`, `issuances.bundle`, `issuances.question_id`, `issuances.intent`, `issuances.scope_ref`, `issuances.question_text_snapshot`, `issuances.reason_code`, `issuances.ordinal`, `issuances.issued_version`, `issuances.decision_revision`, `issuances.closed_version`, `issuances.close_reason`, `issuances.answer`.
+
+**SC-05** · 0 câu trả lời gắn nhầm lần phát, 0 lần GET làm tăng lượt, 16/16 cách viết giữ nghĩa Có sau biên tập.

@@ -1,4 +1,4 @@
-# Công việc Agent 006 · Mẫu hội thoại và giải thích
+# Công việc module 006 · Mẫu hội thoại và giải thích
 
 [Đặc tả](spec.md) · [Kế hoạch](plan.md) · [Ca kiểm](quickstart.md) · [Chỉ số](../metrics.md#m006)
 
@@ -37,13 +37,22 @@ Dự kiến sau duyệt. Đường dẫn tính từ gốc repository. [P] chỉ 
 ## Phase 6 · Hồi quy và bàn giao
 
 - [ ] T010 [P] SC-04 · Đo M006-01 đến M006-05 trên cùng cặp tại `tests/agent/measure_templates.py`. Tách ca lỗi và lát thiếu mẫu, đối chiếu ngưỡng và biến thể theo [giao thức](../metrics.md#m006).
-- [ ] T011 FR-01–06 · Kiểm lại ca âm và quay lui ở `backend/tests/test_templates_rollback.py`. Không đổi hành động, không có phát biểu sai nguồn hoặc biến chứa thông tin riêng. Bốn hành động đều có đường dự phòng.
-- [ ] T012 SC-01 đến SC-04 · Ghi mã bản, số đo, giới hạn, lỗi còn mở và quyết định của người duyệt ở `reports/agent/006.md`. Cập nhật `docs/next_turn/README.md` và `docs/rut_kinh_nghiem/README.md`.
+- [ ] T011 FR-01–08 · Kiểm lại ca âm và quay lui ở `backend/tests/test_templates_rollback.py`. Không đổi hành động, không có phát biểu sai nguồn hoặc biến chứa thông tin riêng. Bốn hành động đều có đường dự phòng.
+- [ ] T012 SC-01 đến SC-05 · Ghi mã bản, số đo, giới hạn, lỗi còn mở và quyết định của người duyệt ở `reports/agent/006.md`. Cập nhật `docs/next_turn/README.md` và `docs/rut_kinh_nghiem/README.md`.
 
 ## Dependencies & Execution Order
 
-T001 → T002 và T003 → US1 → US2 → US3 → T010 và T011 → T012. Viết ca thử trước xử lý của cùng US. Sau khi khóa đầu vào có thể soạn T004, T006 và T008 song song trên ba tệp riêng. Chỉ nghiệm thu tích hợp khi đủ phụ thuộc ở [plan.md](plan.md).
+T001 → T002 và T003 → US1 → US2 → US3 → US4 → T010 và T011 → T012. Viết ca thử trước xử lý của cùng US. Sau khi khóa đầu vào có thể soạn T004, T006 và T008 song song trên ba tệp riêng. Chỉ nghiệm thu tích hợp khi đủ phụ thuộc ở [plan.md](plan.md).
 
 ## Implementation Strategy
 
-Bước nhỏ nhất có thể kiểm riêng là T001–T005 cho US1. Mở từng phần tiếp theo sau khi qua kiểm độc lập. Chuẩn bị mẫu tiếng việt và danh mục biến trong phạm vi thử, chặn mở rộng khi vi phạm điều kiện an toàn. Người rà là biên tập trải nghiệm và kiểm thử tiếp cận.
+Bước nhỏ nhất có thể kiểm riêng là T001–T005 cho US1. Phải bổ sung US4 trước khi tích hợp. Mở từng phần tiếp theo sau khi qua kiểm độc lập. Chuẩn bị mẫu tiếng việt và danh mục biến trong phạm vi thử, chặn mở rộng khi vi phạm điều kiện an toàn. Người rà là biên tập trải nghiệm và kiểm thử tiếp cận.
+
+## US4 · Hai kết quả và ba phần giải thích (P1)
+
+Sau khi khóa đầu ra 001 và 003. Tạo mẫu nền trước khi kiểm tích hợp KB ở T009. Giữ nguyên mã công việc cũ. Hoàn tất hai mục này trước vòng kiểm hồi quy cuối.
+
+- [ ] T013 [P] [US4] FR-07, FR-08 · Viết đối chứng [ca X01, X02, X05, X12](../acceptance.md) tại `tests/agent/test_vee_006.py`. Đọc hai cặp điểm cao và thấp, thử thiếu âm thanh và phát ngôn bị gán cho một người nổi tiếng. Yêu cầu người xem chỉ đúng nguồn của từng khẳng định.
+- [ ] T014 [US4] FR-07, FR-08 · Dựng riêng hai kết quả và ba phần giải thích, kiểm thứ tự đọc, mất quyền và thiếu đoạn. Vị trí dự kiến `frontend/src/features/verification/Verification.tsx`.
+
+**SC-05** · 100% ca đối chứng tách hai kết quả, 0 kết luận an toàn hoặc xác thực danh tính dựa vào điểm, công bố, tên hay watermark.

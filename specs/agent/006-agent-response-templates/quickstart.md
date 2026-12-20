@@ -1,4 +1,4 @@
-# Kiểm thử Agent 006 · Mẫu hội thoại và giải thích
+# Kiểm thử module 006 · Mẫu hội thoại và giải thích
 
 [Đặc tả](spec.md) · [Kế hoạch](plan.md) · [Dữ liệu](data-model.md) · [Công việc](tasks.md) · [Đo lường](../metrics.md#m006)
 
@@ -33,3 +33,9 @@ Gỡ nguồn trong lúc xem kết quả. Mất nội dung rút, giữ mẫu cơ 
 Không thể dựng mẫu cùng hành động thì trả mã hành động hợp lệ và giới hạn hiển thị. Không bù bằng thông điệp của hành động khác. Không đổi hành động, không có phát biểu sai nguồn hoặc biến chứa thông tin riêng. Bốn hành động đều có đường dự phòng.
 
 Sau khi có bản triển khai, chạy lại cùng đầu vào với bốn câu ADVICE cố định của backend/002. Ghi mã ca, dự kiến, quan sát, bản ghim, phạm vi quyền, lý do sai lệch, số đạt/tổng và bằng chứng đã lược. Dùng M006 để chấm SC-04. Ghi BLOCKED khi chưa có điều kiện chạy, không thay số đo bằng kết quả kiểm tệp.
+
+## US4 · Hai kết quả và ba phần giải thích
+
+Đọc hai cặp điểm cao và thấp, thử thiếu âm thanh và phát ngôn bị gán cho một người nổi tiếng. Yêu cầu người xem chỉ đúng nguồn của từng khẳng định.
+
+[Đối chứng X01, X02, X05, X12](../acceptance.md) · FR-07, FR-08 · SC-05. 100% ca đối chứng tách hai kết quả, 0 kết luận an toàn hoặc xác thực danh tính dựa vào điểm, công bố, tên hay watermark. Ghi riêng kết quả khi dùng mẫu, khi tích hợp và khi chưa đủ điều kiện.

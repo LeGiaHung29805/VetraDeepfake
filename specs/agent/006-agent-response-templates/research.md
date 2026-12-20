@@ -1,4 +1,4 @@
-# Agent 006 · Căn cứ và quyết định
+# Vee · Module 006 · Căn cứ và quyết định
 
 [Đặc tả](spec.md) · [Kế hoạch](plan.md) · [Dữ liệu](data-model.md) · [Công việc](tasks.md) · [Đo lường](../metrics.md#m006)
 
@@ -26,3 +26,7 @@ Giữ câu cơ bản luôn có sẵn ngay cả khi tắt diễn giải. Không �
 - US3 · Ép TIMEOUT, REVOKED và STALE riêng. Tải lại bằng bàn phím, xác nhận thông báo chỉ đọc một lần. Mất quyền hoàn toàn phải chặn đọc.
 
 Ghi riêng sai lệch trên phản ví dụ và lát cắt thiếu mẫu. Không đổi hành động, không có phát biểu sai nguồn hoặc biến chứa thông tin riêng. Bốn hành động đều có đường dự phòng. Chủ trì rà lại khi thay dữ liệu, quyền hoặc định nghĩa là biên tập trải nghiệm và kiểm thử tiếp cận.
+
+## Quyết định sau phản biện · 0.2
+
+Đo khả năng người xem phân biệt căn cứ qua bài đọc và thao tác. Không dùng độ trôi chảy thay thế độ đúng của giải thích. [Đối chiếu hiện trạng](../integration.md#m006). [Phạm vi tiếp thu](../decisions.md).

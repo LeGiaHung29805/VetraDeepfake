@@ -1,4 +1,4 @@
-# Agent 007 · Dữ liệu và ràng buộc
+# Vee · Module 007 · Dữ liệu và ràng buộc
 
 [Đặc tả](spec.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Đo lường](../metrics.md#m007)
 
@@ -25,7 +25,7 @@ Phiếu nhãn độc lập cần mã ca và bước, nguồn hợp lệ, mệnh 
 | V0 | Kết quả kỹ thuật và giới hạn | Không có hành động policy. Đo hiểu điểm và giới hạn, hành động policy ghi NA |
 | V1 | Cùng hồ sơ | Thêm sự kiện, policy và mẫu cơ bản. Đo hành động ban đầu |
 | V2 | V1 và cùng thứ tự bổ sung | Thêm xác nhận và KB. Chạy thêm nhánh riêng bỏ KB, bỏ hỏi, giữ dữ kiện cho phép để định vị thay đổi |
-| V3 | Cùng quyết định, bản ghim, dữ kiện V2 | Mô phỏng một lượt khi đủ điều kiện. Đo hiểu và căn cứ. Cấm đổi P1, hành động hoặc gọi mạng |
+| V3 | Cùng quyết định, bản ghim, dữ kiện V2 | Mô phỏng một lượt khi đủ điều kiện. Đo tính nhất quán và đường dự phòng. Cấm đổi P1, hành động hoặc gọi mạng |
 
 Đối chiếu riêng bộ trích, luật rộng/hẹp, câu cố định và tra từ khóa. Phân biệt cùng dòng dữ kiện được cấp để so thành phần với luồng tương tác thực sự cho phép. Đăng ký lượt chạy gồm run_id, phiên bản mã, bộ ghim, hash đầu vào và nhãn, seed, môi trường, nhóm, biến thể, quyền, thời gian và lý do loại. Dùng SHA-256 trên bản kê đã cố định thứ tự và mã hóa UTF-8. Bản đo cần lưu bản kê, quan sát theo từng bước, lỗi và sai khác đã lược ở nơi có quyền.
 
@@ -50,3 +50,20 @@ Các dòng AUTHOR_EXAMPLE có `independent_review=false`. Không được đổi
 - `cases.id`, `cases.group`, `cases.topic`, `cases.context`, `cases.observed`, `cases.flags`, `cases.yes`, `cases.unknown`, `cases.expected`, `cases.expected.initial`, `cases.expected.question`, `cases.expected.reply`, `cases.expected.after`, `cases.expected.next`, `cases.expected.eligible_card`, `cases.expected.external_calls`, `cases.sources`, `cases.split`.
 - `scorecard.id`, `scorecard.metric`, `scorecard.status`, `scorecard.run_id`, `scorecard.pair_ref`, `scorecard.manifest_sha256`, `scorecard.cohort`, `scorecard.numerator`, `scorecard.denominator`, `scorecard.value`, `scorecard.ci95`, `scorecard.missing_reason`.
 - `labels.id`, `labels.case_id`, `labels.step`, `labels.action`, `labels.acceptable`, `labels.card`, `labels.reason`, `labels.basis`, `labels.split`, `labels.independent_review`.
+
+## Thiết kế phép so và bộ nhãn
+
+Mỗi ca có khóa nhóm gốc trước khi tạo biến thể. Lưu riêng nhãn hành động theo từng bước với dữ kiện có thể biết lúc đó và nhãn đích cuối của kịch bản. Người chấm không thấy dự đoán. Chỉ dùng nhãn đích chung để tính sửa đúng hoặc gây hại sau hỏi, tránh thay chuẩn giữa hai vế.
+
+| Nhánh | Hỏi chủ động | Thẻ | Mục tiêu |
+|---|---|---|---|
+| V2-no-Q/no-KB | Tắt | Tắt | Đối chứng giữ cách hiển thị V2 và thông tin ban đầu |
+| V2-no-Q | Tắt | Bật | Giá trị hướng dẫn trên cùng căn cứ |
+| V2-no-KB | Bật | Tắt | Giá trị hỏi và xác nhận không có gợi ý từ thẻ |
+| V2 | Bật | Bật | Tác dụng kết hợp và khả năng tương tác giữa hai thành phần |
+
+Thử lại cùng dữ kiện cố định để kiểm tính nhất quán của logic. Ở thử hội thoại tự nhiên, chỉ cấp câu trả lời cho câu thật sự được hỏi, giữ nguyên khả năng chủ động bổ sung ở cả bốn nhánh và ghi rõ thứ tự. Không gán đáp án cho câu đã bỏ qua. V1 là mốc mẫu nền riêng. V0 chỉ đo hiểu dấu hiệu kỹ thuật. V3 mô phỏng chỉ đo bất biến, giới hạn lượt và dự phòng. Hiệu quả diễn đạt của nhà cung cấp thật ghi NOT_RUN.
+
+Ba tầng đầu vào cần có báo cáo riêng cho cùng clip khi đủ quyền. Tầng mã chuẩn kiểm quyết định. Tầng bản chép tay kiểm ngữ nghĩa, vai, phạm vi và phủ định. Tầng âm thanh và khung hình qua ASR/OCR thực đo lỗi toàn chuỗi. Không dùng nhãn chuẩn để lấp khoảng trống trên đường đo thật. Với nghiên cứu người dùng, đảo thứ tự các tình huống tương đương, phân tích theo người tham gia và nhóm nguồn. Không coi nhiều câu trả lời của cùng người là các quan sát độc lập.
+
+[Ca X01–X12](../acceptance.md) thuộc phát triển. Có chủ đích tách rủi ro hành động và giả mạo xã hội, gồm quảng cáo, phát ngôn gán sai, video bị đăng sai bối cảnh và bản dịch. Khi chưa có dữ liệu người dùng hoặc video có quyền, ghi BLOCKED hoặc NOT_RUN đúng lý do.
