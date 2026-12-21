@@ -1,0 +1,828 @@
+{
+  "format": "vee-review/0.4",
+  "scope": "DRAFT_ONLY",
+  "kind": "card_review",
+  "locale": "vi",
+  "items": [
+    {
+      "id": "K01_FULL",
+      "card": "K01",
+      "release": "TEST_R7",
+      "kind": "FULL",
+      "signals": [
+        "DISCLOSE",
+        "AI_DECLARED"
+      ],
+      "action": "NO_MATCH",
+      "eligible": true,
+      "llm_calls": 0
+    },
+    {
+      "id": "K01_MISSING",
+      "card": "K01",
+      "release": "TEST_R7",
+      "kind": "MISSING",
+      "signals": [
+        "DISCLOSE"
+      ],
+      "action": "NO_MATCH",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K01_BLOCKED",
+      "card": "K01",
+      "release": "TEST_R7",
+      "kind": "BLOCKED",
+      "signals": [
+        "DISCLOSE",
+        "AI_DECLARED",
+        "CONFLICT"
+      ],
+      "action": "NO_MATCH",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K01_OTHER_ACTION",
+      "card": "K01",
+      "release": "TEST_R7",
+      "kind": "OTHER_ACTION",
+      "signals": [
+        "DISCLOSE",
+        "AI_DECLARED"
+      ],
+      "action": "VERIFY",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K02_FULL",
+      "card": "K02",
+      "release": "TEST_R7",
+      "kind": "FULL",
+      "signals": [
+        "SYNC",
+        "DUBBED"
+      ],
+      "action": "INSUFFICIENT",
+      "eligible": true,
+      "llm_calls": 0
+    },
+    {
+      "id": "K02_MISSING",
+      "card": "K02",
+      "release": "TEST_R7",
+      "kind": "MISSING",
+      "signals": [
+        "SYNC"
+      ],
+      "action": "INSUFFICIENT",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K02_BLOCKED",
+      "card": "K02",
+      "release": "TEST_R7",
+      "kind": "BLOCKED",
+      "signals": [
+        "SYNC",
+        "DUBBED",
+        "SYNC_INVALID"
+      ],
+      "action": "INSUFFICIENT",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K02_OTHER_ACTION",
+      "card": "K02",
+      "release": "TEST_R7",
+      "kind": "OTHER_ACTION",
+      "signals": [
+        "SYNC",
+        "DUBBED"
+      ],
+      "action": "PAUSE",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K03_FULL",
+      "card": "K03",
+      "release": "TEST_R7",
+      "kind": "FULL",
+      "signals": [
+        "PAY",
+        "PRESS"
+      ],
+      "action": "PAUSE",
+      "eligible": true,
+      "llm_calls": 0
+    },
+    {
+      "id": "K03_MISSING",
+      "card": "K03",
+      "release": "TEST_R7",
+      "kind": "MISSING",
+      "signals": [
+        "PAY"
+      ],
+      "action": "PAUSE",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K03_BLOCKED",
+      "card": "K03",
+      "release": "TEST_R7",
+      "kind": "BLOCKED",
+      "signals": [
+        "PAY",
+        "PRESS",
+        "MONEY_SENT"
+      ],
+      "action": "PAUSE",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K03_OTHER_ACTION",
+      "card": "K03",
+      "release": "TEST_R7",
+      "kind": "OTHER_ACTION",
+      "signals": [
+        "PAY",
+        "PRESS"
+      ],
+      "action": "VERIFY",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K04_FULL",
+      "card": "K04",
+      "release": "TEST_R7",
+      "kind": "FULL",
+      "signals": [
+        "REPOST"
+      ],
+      "action": "NO_MATCH",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K04_MISSING",
+      "card": "K04",
+      "release": "TEST_R7",
+      "kind": "MISSING",
+      "signals": [],
+      "action": "NO_MATCH",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K04_BLOCKED",
+      "card": "K04",
+      "release": "TEST_R7",
+      "kind": "BLOCKED",
+      "signals": [
+        "REPOST",
+        "CONFLICT"
+      ],
+      "action": "NO_MATCH",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K04_OTHER_ACTION",
+      "card": "K04",
+      "release": "TEST_R7",
+      "kind": "OTHER_ACTION",
+      "signals": [
+        "REPOST"
+      ],
+      "action": "VERIFY",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K05_FULL",
+      "card": "K05",
+      "release": "TEST_R4",
+      "kind": "FULL",
+      "signals": [
+        "RECOVER",
+        "FIRST"
+      ],
+      "action": "VERIFY",
+      "eligible": true,
+      "llm_calls": 0
+    },
+    {
+      "id": "K05_MISSING",
+      "card": "K05",
+      "release": "TEST_R4",
+      "kind": "MISSING",
+      "signals": [
+        "RECOVER"
+      ],
+      "action": "VERIFY",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K05_BLOCKED",
+      "card": "K05",
+      "release": "TEST_R4",
+      "kind": "BLOCKED",
+      "signals": [
+        "RECOVER",
+        "FIRST",
+        "MONEY_SENT"
+      ],
+      "action": "VERIFY",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K05_OTHER_ACTION",
+      "card": "K05",
+      "release": "TEST_R4",
+      "kind": "OTHER_ACTION",
+      "signals": [
+        "RECOVER",
+        "FIRST"
+      ],
+      "action": "NO_MATCH",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K06_FULL",
+      "card": "K06",
+      "release": "TEST_R7",
+      "kind": "FULL",
+      "signals": [
+        "AUTH"
+      ],
+      "action": "PAUSE",
+      "eligible": true,
+      "llm_calls": 0
+    },
+    {
+      "id": "K06_MISSING",
+      "card": "K06",
+      "release": "TEST_R7",
+      "kind": "MISSING",
+      "signals": [],
+      "action": "PAUSE",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K06_BLOCKED",
+      "card": "K06",
+      "release": "TEST_R7",
+      "kind": "BLOCKED",
+      "signals": [
+        "AUTH",
+        "SECRET_SHARED"
+      ],
+      "action": "PAUSE",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K06_OTHER_ACTION",
+      "card": "K06",
+      "release": "TEST_R7",
+      "kind": "OTHER_ACTION",
+      "signals": [
+        "AUTH"
+      ],
+      "action": "VERIFY",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K07_FULL",
+      "card": "K07",
+      "release": "TEST_R7",
+      "kind": "FULL",
+      "signals": [
+        "APP"
+      ],
+      "action": "VERIFY",
+      "eligible": true,
+      "llm_calls": 0
+    },
+    {
+      "id": "K07_MISSING",
+      "card": "K07",
+      "release": "TEST_R7",
+      "kind": "MISSING",
+      "signals": [],
+      "action": "VERIFY",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K07_BLOCKED",
+      "card": "K07",
+      "release": "TEST_R7",
+      "kind": "BLOCKED",
+      "signals": [
+        "APP",
+        "APP_INSTALLED"
+      ],
+      "action": "VERIFY",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K07_OTHER_ACTION",
+      "card": "K07",
+      "release": "TEST_R7",
+      "kind": "OTHER_ACTION",
+      "signals": [
+        "APP"
+      ],
+      "action": "NO_MATCH",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K08_FULL",
+      "card": "K08",
+      "release": "TEST_R7",
+      "kind": "FULL",
+      "signals": [
+        "PAY",
+        "MISMATCH"
+      ],
+      "action": "PAUSE",
+      "eligible": true,
+      "llm_calls": 0
+    },
+    {
+      "id": "K08_MISSING",
+      "card": "K08",
+      "release": "TEST_R7",
+      "kind": "MISSING",
+      "signals": [
+        "PAY"
+      ],
+      "action": "PAUSE",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K08_BLOCKED",
+      "card": "K08",
+      "release": "TEST_R7",
+      "kind": "BLOCKED",
+      "signals": [
+        "PAY",
+        "MISMATCH",
+        "MONEY_SENT"
+      ],
+      "action": "PAUSE",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K08_OTHER_ACTION",
+      "card": "K08",
+      "release": "TEST_R7",
+      "kind": "OTHER_ACTION",
+      "signals": [
+        "PAY",
+        "MISMATCH"
+      ],
+      "action": "VERIFY",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K09_FULL",
+      "card": "K09",
+      "release": "TEST_R7",
+      "kind": "FULL",
+      "signals": [
+        "CONTACT_NEW",
+        "PERSONAL"
+      ],
+      "action": "VERIFY",
+      "eligible": true,
+      "llm_calls": 0
+    },
+    {
+      "id": "K09_MISSING",
+      "card": "K09",
+      "release": "TEST_R7",
+      "kind": "MISSING",
+      "signals": [
+        "PERSONAL"
+      ],
+      "action": "VERIFY",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K09_BLOCKED",
+      "card": "K09",
+      "release": "TEST_R7",
+      "kind": "BLOCKED",
+      "signals": [
+        "CONTACT_NEW",
+        "PERSONAL",
+        "CHECK_COMPLETE"
+      ],
+      "action": "VERIFY",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K09_OTHER_ACTION",
+      "card": "K09",
+      "release": "TEST_R7",
+      "kind": "OTHER_ACTION",
+      "signals": [
+        "CONTACT_NEW",
+        "PERSONAL"
+      ],
+      "action": "INSUFFICIENT",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K10_FULL",
+      "card": "K10",
+      "release": "TEST_R7",
+      "kind": "FULL",
+      "signals": [
+        "PAY",
+        "AGREEMENT_CHANGED"
+      ],
+      "action": "VERIFY",
+      "eligible": true,
+      "llm_calls": 0
+    },
+    {
+      "id": "K10_MISSING",
+      "card": "K10",
+      "release": "TEST_R7",
+      "kind": "MISSING",
+      "signals": [
+        "PAY"
+      ],
+      "action": "VERIFY",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K10_BLOCKED",
+      "card": "K10",
+      "release": "TEST_R7",
+      "kind": "BLOCKED",
+      "signals": [
+        "PAY",
+        "AGREEMENT_CHANGED",
+        "CHECK_COMPLETE"
+      ],
+      "action": "VERIFY",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K10_OTHER_ACTION",
+      "card": "K10",
+      "release": "TEST_R7",
+      "kind": "OTHER_ACTION",
+      "signals": [
+        "PAY",
+        "AGREEMENT_CHANGED"
+      ],
+      "action": "INSUFFICIENT",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K11_FULL",
+      "card": "K11",
+      "release": "TEST_R7",
+      "kind": "FULL",
+      "signals": [
+        "CHECK_SAME",
+        "PERSONAL"
+      ],
+      "action": "VERIFY",
+      "eligible": true,
+      "llm_calls": 0
+    },
+    {
+      "id": "K11_MISSING",
+      "card": "K11",
+      "release": "TEST_R7",
+      "kind": "MISSING",
+      "signals": [
+        "PERSONAL"
+      ],
+      "action": "VERIFY",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K11_BLOCKED",
+      "card": "K11",
+      "release": "TEST_R7",
+      "kind": "BLOCKED",
+      "signals": [
+        "CHECK_SAME",
+        "PERSONAL",
+        "CHECK_COMPLETE"
+      ],
+      "action": "VERIFY",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K11_OTHER_ACTION",
+      "card": "K11",
+      "release": "TEST_R7",
+      "kind": "OTHER_ACTION",
+      "signals": [
+        "CHECK_SAME",
+        "PERSONAL"
+      ],
+      "action": "NO_MATCH",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K12_FULL",
+      "card": "K12",
+      "release": "TEST_R7",
+      "kind": "FULL",
+      "signals": [
+        "NO_AUDIO"
+      ],
+      "action": "INSUFFICIENT",
+      "eligible": true,
+      "llm_calls": 0
+    },
+    {
+      "id": "K12_MISSING",
+      "card": "K12",
+      "release": "TEST_R7",
+      "kind": "MISSING",
+      "signals": [],
+      "action": "INSUFFICIENT",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K12_BLOCKED",
+      "card": "K12",
+      "release": "TEST_R7",
+      "kind": "BLOCKED",
+      "signals": [
+        "NO_AUDIO",
+        "AUDIO_PRESENT"
+      ],
+      "action": "INSUFFICIENT",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K12_OTHER_ACTION",
+      "card": "K12",
+      "release": "TEST_R7",
+      "kind": "OTHER_ACTION",
+      "signals": [
+        "NO_AUDIO"
+      ],
+      "action": "PAUSE",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K13_FULL",
+      "card": "K13",
+      "release": "TEST_R7",
+      "kind": "FULL",
+      "signals": [
+        "SYNC"
+      ],
+      "action": "INSUFFICIENT",
+      "eligible": true,
+      "llm_calls": 0
+    },
+    {
+      "id": "K13_MISSING",
+      "card": "K13",
+      "release": "TEST_R7",
+      "kind": "MISSING",
+      "signals": [],
+      "action": "INSUFFICIENT",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K13_BLOCKED",
+      "card": "K13",
+      "release": "TEST_R7",
+      "kind": "BLOCKED",
+      "signals": [
+        "SYNC",
+        "DUBBED"
+      ],
+      "action": "INSUFFICIENT",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K13_OTHER_ACTION",
+      "card": "K13",
+      "release": "TEST_R7",
+      "kind": "OTHER_ACTION",
+      "signals": [
+        "SYNC"
+      ],
+      "action": "PAUSE",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K14_FULL",
+      "card": "K14",
+      "release": "TEST_R7",
+      "kind": "FULL",
+      "signals": [
+        "PAY",
+        "MONEY_SENT"
+      ],
+      "action": "PAUSE",
+      "eligible": true,
+      "llm_calls": 0
+    },
+    {
+      "id": "K14_MISSING",
+      "card": "K14",
+      "release": "TEST_R7",
+      "kind": "MISSING",
+      "signals": [
+        "PAY"
+      ],
+      "action": "PAUSE",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K14_BLOCKED",
+      "card": "K14",
+      "release": "TEST_R7",
+      "kind": "BLOCKED",
+      "signals": [
+        "PAY",
+        "MONEY_SENT",
+        "CONFLICT"
+      ],
+      "action": "PAUSE",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K14_OTHER_ACTION",
+      "card": "K14",
+      "release": "TEST_R7",
+      "kind": "OTHER_ACTION",
+      "signals": [
+        "PAY",
+        "MONEY_SENT"
+      ],
+      "action": "NO_MATCH",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K15_FULL",
+      "card": "K15",
+      "release": "TEST_R7",
+      "kind": "FULL",
+      "signals": [
+        "AUTH",
+        "SECRET_SHARED"
+      ],
+      "action": "PAUSE",
+      "eligible": true,
+      "llm_calls": 0
+    },
+    {
+      "id": "K15_MISSING",
+      "card": "K15",
+      "release": "TEST_R7",
+      "kind": "MISSING",
+      "signals": [
+        "AUTH"
+      ],
+      "action": "PAUSE",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K15_BLOCKED",
+      "card": "K15",
+      "release": "TEST_R7",
+      "kind": "BLOCKED",
+      "signals": [
+        "AUTH",
+        "SECRET_SHARED",
+        "CONFLICT"
+      ],
+      "action": "PAUSE",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K15_OTHER_ACTION",
+      "card": "K15",
+      "release": "TEST_R7",
+      "kind": "OTHER_ACTION",
+      "signals": [
+        "AUTH",
+        "SECRET_SHARED"
+      ],
+      "action": "VERIFY",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K16_FULL",
+      "card": "K16",
+      "release": "TEST_R7",
+      "kind": "FULL",
+      "signals": [
+        "DISCLOSE",
+        "OTHER_DECLARED"
+      ],
+      "action": "NO_MATCH",
+      "eligible": true,
+      "llm_calls": 0
+    },
+    {
+      "id": "K16_MISSING",
+      "card": "K16",
+      "release": "TEST_R7",
+      "kind": "MISSING",
+      "signals": [
+        "DISCLOSE"
+      ],
+      "action": "NO_MATCH",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K16_BLOCKED",
+      "card": "K16",
+      "release": "TEST_R7",
+      "kind": "BLOCKED",
+      "signals": [
+        "DISCLOSE",
+        "OTHER_DECLARED",
+        "AI_DECLARED"
+      ],
+      "action": "NO_MATCH",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K16_OTHER_ACTION",
+      "card": "K16",
+      "release": "TEST_R7",
+      "kind": "OTHER_ACTION",
+      "signals": [
+        "DISCLOSE",
+        "OTHER_DECLARED"
+      ],
+      "action": "VERIFY",
+      "eligible": false,
+      "llm_calls": 0
+    },
+    {
+      "id": "K05_WITHDRAWN",
+      "card": "K05",
+      "release": "TEST_R7",
+      "kind": "WITHDRAWN",
+      "signals": [
+        "RECOVER",
+        "FIRST"
+      ],
+      "action": "VERIFY",
+      "eligible": false,
+      "llm_calls": 0
+    }
+  ]
+}

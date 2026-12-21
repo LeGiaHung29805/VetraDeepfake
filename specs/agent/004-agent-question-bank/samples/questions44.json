@@ -1,0 +1,91 @@
+{
+  "format": "vee-review/0.4",
+  "scope": "DRAFT_ONLY",
+  "kind": "questions44",
+  "locale": "vi",
+  "items": [
+    {
+      "id": "Q04",
+      "profile": "ENG03_44",
+      "rank": 6,
+      "prompt": "Tên người nhận tiền có khác tên người đang liên hệ với bạn không?",
+      "scope": "RECIPIENT_NAME",
+      "all": [
+        "PERSONAL",
+        "PAY",
+        "RECIPIENT_PRESENT"
+      ],
+      "blocks": [],
+      "options": [
+        "YES",
+        "NO",
+        "UNKNOWN"
+      ],
+      "yes": "MISMATCH",
+      "external_calls": 0,
+      "sources": [
+        "AU01",
+        "US01"
+      ]
+    },
+    {
+      "id": "Q14",
+      "profile": "ENG03_44",
+      "rank": 4,
+      "prompt": "Họ có yêu cầu bạn cài ứng dụng không?",
+      "scope": "INSTALL_REQUEST",
+      "all": [
+        "PERSONAL",
+        "DEVICE_GAP"
+      ],
+      "blocks": [
+        "APP",
+        "APP_INSTALLED",
+        "GENERAL",
+        "QUOTED_ONLY"
+      ],
+      "options": [
+        "YES",
+        "NO",
+        "UNKNOWN"
+      ],
+      "yes": "APP",
+      "external_calls": 0,
+      "sources": [
+        "POL03",
+        "NEWS04",
+        "PLAY01"
+      ]
+    },
+    {
+      "id": "Q15",
+      "profile": "ENG03_44",
+      "rank": 7,
+      "prompt": "Họ có yêu cầu bạn chia sẻ màn hình không?",
+      "scope": "SCREEN_REQUEST",
+      "all": [
+        "PERSONAL",
+        "SUPPORT_UNVERIFIED",
+        "ACCESS_GAP"
+      ],
+      "blocks": [
+        "REMOTE_KNOWN",
+        "ACCESS_DONE",
+        "GENERAL",
+        "CHECK_COMPLETE",
+        "QUOTED_ONLY"
+      ],
+      "options": [
+        "YES",
+        "NO",
+        "UNKNOWN"
+      ],
+      "yes": "APP",
+      "external_calls": 0,
+      "sources": [
+        "NEWS19",
+        "US06"
+      ]
+    }
+  ]
+}

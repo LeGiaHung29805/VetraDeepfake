@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vee V4 · claims",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "vee-review/0.4"
+    },
+    "scope": {
+      "const": "DRAFT_ONLY"
+    },
+    "kind": {
+      "const": "claims"
+    },
+    "locale": {
+      "const": "vi"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "card": {
+            "enum": [
+              "K01",
+              "K02",
+              "K03",
+              "K04",
+              "K05",
+              "K06",
+              "K07",
+              "K08",
+              "K09",
+              "K10",
+              "K11",
+              "K12",
+              "K13",
+              "K14",
+              "K15",
+              "K16",
+              "K17",
+              "K18",
+              "K19",
+              "K20",
+              "K21",
+              "K22"
+            ]
+          },
+          "version": {
+            "enum": [
+              1,
+              6
+            ]
+          },
+          "tag": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "limit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "checked_on": {
+            "type": "string",
+            "format": "date"
+          },
+          "references": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "enum": [
+                    "VN01",
+                    "NLP01",
+                    "AV01",
+                    "HAX01",
+                    "HAX02",
+                    "GOV01",
+                    "A11Y01",
+                    "HELP01",
+                    "PROV01",
+                    "AU01",
+                    "VN02",
+                    "US01",
+                    "NLP02",
+                    "A11Y02",
+                    "US02",
+                    "HELP02",
+                    "RFC01",
+                    "NEWS01",
+                    "NEWS02",
+                    "NEWS03",
+                    "NEWS04",
+                    "NEWS05",
+                    "NEWS06",
+                    "BANK01",
+                    "BANK02",
+                    "POL01",
+                    "POL02",
+                    "US03",
+                    "NEWS07",
+                    "NEWS08",
+                    "NEWS09",
+                    "NEWS10",
+                    "NEWS11",
+                    "NEWS12",
+                    "NEWS13",
+                    "NEWS14",
+                    "NEWS15",
+                    "NEWS16",
+                    "NEWS17",
+                    "NEWS18",
+                    "YT01",
+                    "YT02",
+                    "POL03",
+                    "US04",
+                    "AU02",
+                    "SEARCH01",
+                    "AUDIO01",
+                    "YT03",
+                    "VN03",
+                    "PLAY01",
+                    "US05",
+                    "NEWS19",
+                    "US06"
+                  ]
+                },
+                "publication_date": {
+                  "oneOf": [
+                    {
+                      "type": "string",
+                      "format": "date"
+                    },
+                    {
+                      "const": null
+                    }
+                  ]
+                },
+                "kind": {
+                  "enum": [
+                    "PRESS",
+                    "PRIMARY"
+                  ]
+                },
+                "family": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_]*$"
+                }
+              },
+              "required": [
+                "source",
+                "publication_date",
+                "kind",
+                "family"
+              ],
+              "additionalProperties": false
+            },
+            "uniqueItems": true,
+            "minItems": 2,
+            "maxItems": 5
+          },
+          "state": {
+            "const": "EDITORIAL_CHECK_ONLY"
+          },
+          "independent_review": {
+            "const": false
+          },
+          "publish": {
+            "const": false
+          },
+          "revision_note": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "card",
+          "version",
+          "tag",
+          "scope",
+          "limit",
+          "checked_on",
+          "references",
+          "state",
+          "independent_review",
+          "publish",
+          "revision_note"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true,
+      "minItems": 22,
+      "maxItems": 22
+    }
+  },
+  "required": [
+    "format",
+    "scope",
+    "kind",
+    "locale",
+    "items"
+  ],
+  "additionalProperties": false
+}

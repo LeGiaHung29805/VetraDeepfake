@@ -1,5 +1,33 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 21/12/2026 · Agent 001–007 · Đối chiếu ENG03 v4.4
+
+Khi sửa điều phối hãy so FR-18, tài liệu 03, 08, 10, 11 và 12 trước khi sửa mẫu. Tách NO_MATCH của luật với MISS của kho. MATCH, HINT, thu hồi và lỗi tra đều không cấp lượt mới. Ghi riêng số chỗ đã đặt, số lần gửi và kết quả dùng được. Chạy [ba ca phát lại](../../specs/agent/007-agent-evaluation/samples/kb_replay.json) với cùng đầu vào và request_id độc lập. Giữ thử nghiệm ngôn ngữ tách khỏi tiêu chí nghiệm thu phần nền.
+
+## 21/12/2026 · Agent 002 · Quản trị dữ liệu KLTN
+
+Dành người và họ kịch bản theo tập ngay lúc tuyển để tránh trùng qua liên hệ bắc cầu. Không tính 110 câu và 52 ca EE1 vào mục tiêu dữ liệu mới. 500 video khác 500 nhóm độc lập. Nếu thu tối thiểu 60 người × 8 đoạn thì chưa đủ riêng phần video kiểm. Đã ghi cách bù thiếu và xử lý trường hợp phát hiện rò rỉ sau mở tập.
+
+## 21/12/2026 · Agent 002 · EE1
+
+EE1 chuyển các câu EX_* sang classification.json và giữ lexicon.json cho nhóm LX_*. Khi đối chiếu phát hiện trùng câu về chưa cần chuyển tiền, mã giảm giá và lần đầu. Giữ câu gốc trong ca hồi quy, đổi ba ví dụ phát triển và kiểm trùng sau chuẩn hóa. Không đưa ID, tên nhóm, nhãn hay lời chuẩn vào bộ mã hóa. Tách 3 mã SELF_ONLY và SYNC khỏi nhận dạng tự động trên lời thoại. Kiểm tĩnh chỉ xác nhận cấu trúc và kỳ vọng dựng sẵn.
+
+## 21/12/2026 · Question Bank QB-C.2
+
+Tách lỗi hỏi sai câu khỏi lỗi cần giữ im lặng. Với RECOVER, loại Q17 về phí lấy lại tiền nhưng vẫn xét Q02 về thời điểm trả phí lấy lại tài khoản. Thử khả năng thay đổi thẻ chính trước Q16, Q17, Q19. Cờ được gắn sẵn trong mẫu nên không dùng kết quả kiểm tĩnh để tuyên bố độ chính xác thực tế.
+
+## 21/12/2026 · Rà soát K01–K16
+
+Nhãn AI hoặc lồng tiếng có thể do nền tảng tự thêm. Đã đồng bộ Q08, K01 và K16. VN02 và BANK01 không tải lại được, giữ ngày kiểm trước có căn cứ. VN02 đối chiếu lại lịch sử vòng K19 ngày 20/12. Bộ kiểm kiểm ngày nguồn và ngày lập hồ sơ riêng, không dùng ngày thử lỗi để thay ngày đọc thành công.
+
+## 20/12/2026 · Đối chiếu bốn kho Vee
+
+Bảng quyết định có 7 mã rủi ro và cờ CONFLICT. RECOVER riêng không kích hoạt VERIFY. Đã sửa ràng buộc số mã và kiểm 257 đầu vào. Khi báo chí dẫn lại ngân hàng, nhóm cùng bên phát ngôn để tránh tính hai lần. K20 chỉ có một nhóm. Cần tái kiểm trước phát hành.
+
+## 20/12/2026 · Vee V4 · Kiểm nghĩa giữa các kho
+
+Ca EXT_12 có APP_INSTALLED nên cần chặn K07 vốn hướng dẫn trước khi cài. Giữ APP_REVIEW và đối chiếu lời dẫn với hành động. Ở Q08, công bố lồng tiếng chỉ là DISCLOSE. Không gán DUBBED hoặc hỏi Q06. Đã kiểm lại bằng python specs/agent/validate_review.py. JSON Schema kiểm cấu trúc, chưa kiểm được chất lượng lời văn hay khóa phân tán.
+
 ## 19/12/2026 · Rà chéo Agent 001–007 trên feature/002-agent-specs
 
 Khi bàn giao nhánh, kiểm tra worktree đang giữ nhánh và trạng thái thư mục đích. Lần này đã đối chiếu SHA-256 của cả 82 tệp trước và sau khi tách HEAD. Chỉ phần đã commit mới đi theo nhánh khi checkout ở nơi khác. Cây E có thay đổi trùng đường dẫn nên giữ nguyên toàn bộ.

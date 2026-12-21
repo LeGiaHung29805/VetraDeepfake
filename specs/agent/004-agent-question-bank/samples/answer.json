@@ -1,0 +1,342 @@
+{
+  "format": "vee-review/0.4",
+  "scope": "DRAFT_ONLY",
+  "kind": "answer",
+  "locale": "vi",
+  "items": [
+    {
+      "question": "Q01",
+      "revision": 1,
+      "issue": "I_Q01",
+      "client_event": "REQ_Q01",
+      "bundle": "QB-C.2",
+      "op": "CHOOSE",
+      "answers": [
+        "READ"
+      ]
+    },
+    {
+      "question": "Q02",
+      "revision": 1,
+      "issue": "I_Q02",
+      "client_event": "REQ_Q02",
+      "bundle": "QB-C.2",
+      "op": "CHOOSE",
+      "answers": [
+        "UPFRONT"
+      ]
+    },
+    {
+      "question": "Q03",
+      "revision": 1,
+      "issue": "I_Q03",
+      "client_event": "REQ_Q03",
+      "bundle": "QB-C.2",
+      "op": "CHOOSE",
+      "answers": [
+        "THREAT"
+      ]
+    },
+    {
+      "question": "Q04",
+      "revision": 1,
+      "issue": "I_Q04",
+      "client_event": "REQ_Q04",
+      "bundle": "QB-C.2",
+      "op": "CHOOSE",
+      "answers": [
+        "MATCH"
+      ]
+    },
+    {
+      "question": "Q05",
+      "revision": 1,
+      "issue": "I_Q05",
+      "client_event": "REQ_Q05",
+      "bundle": "QB-C.2",
+      "op": "CHOOSE",
+      "answers": [
+        "KNOWN"
+      ]
+    },
+    {
+      "question": "Q07",
+      "revision": 1,
+      "issue": "I_Q07",
+      "client_event": "REQ_Q07",
+      "bundle": "QB-C.2",
+      "op": "CHOOSE",
+      "answers": [
+        "POST"
+      ]
+    },
+    {
+      "question": "Q08",
+      "revision": 1,
+      "issue": "I_Q08",
+      "client_event": "REQ_Q08",
+      "bundle": "QB-C.2",
+      "op": "CHOOSE",
+      "answers": [
+        "AI_IMAGE",
+        "AI_VOICE"
+      ]
+    },
+    {
+      "question": "Q09",
+      "revision": 1,
+      "issue": "I_Q09",
+      "client_event": "REQ_Q09",
+      "bundle": "QB-C.2",
+      "op": "CHOOSE",
+      "answers": [
+        "PLANNED"
+      ]
+    },
+    {
+      "question": "Q10",
+      "revision": 1,
+      "issue": "I_Q10",
+      "client_event": "REQ_Q10",
+      "bundle": "QB-C.2",
+      "op": "CHOOSE",
+      "answers": [
+        "CONFIRMED"
+      ]
+    },
+    {
+      "question": "Q11",
+      "revision": 1,
+      "issue": "I_Q11",
+      "client_event": "REQ_Q11",
+      "bundle": "QB-C.2",
+      "op": "CHOOSE",
+      "answers": [
+        "NOT_STARTED"
+      ]
+    },
+    {
+      "question": "Q01",
+      "revision": 1,
+      "issue": "I_SKIP",
+      "client_event": "REQ_SKIP",
+      "bundle": "QB-C.2",
+      "op": "SKIP",
+      "answers": []
+    },
+    {
+      "question": "Q12",
+      "revision": 1,
+      "issue": "I_Q12",
+      "client_event": "REQ_Q12",
+      "bundle": "QB-C.2",
+      "op": "CHOOSE",
+      "answers": [
+        "FOR_ME"
+      ]
+    },
+    {
+      "question": "Q13",
+      "revision": 1,
+      "issue": "I_Q13",
+      "client_event": "REQ_Q13",
+      "bundle": "QB-C.2",
+      "op": "CHOOSE",
+      "answers": [
+        "TRANSFER"
+      ]
+    },
+    {
+      "question": "Q14",
+      "revision": 1,
+      "issue": "I_Q14",
+      "client_event": "REQ_Q14",
+      "bundle": "QB-C.2",
+      "op": "CHOOSE",
+      "answers": [
+        "BOTH"
+      ]
+    },
+    {
+      "question": "Q15",
+      "revision": 1,
+      "issue": "I_Q15",
+      "client_event": "REQ_Q15",
+      "bundle": "QB-C.2",
+      "op": "CHOOSE",
+      "answers": [
+        "CONTROL"
+      ]
+    },
+    {
+      "question": "Q16",
+      "revision": 1,
+      "issue": "I_Q16",
+      "client_event": "REQ_Q16",
+      "bundle": "QB-C.2",
+      "op": "CHOOSE",
+      "answers": [
+        "FAMILY"
+      ]
+    },
+    {
+      "question": "Q17",
+      "revision": 1,
+      "issue": "I_Q17",
+      "client_event": "REQ_Q17",
+      "bundle": "QB-C.2",
+      "op": "CHOOSE",
+      "answers": [
+        "CLAIM_BACK"
+      ]
+    },
+    {
+      "question": "Q18",
+      "revision": 1,
+      "issue": "I_Q18",
+      "client_event": "REQ_Q18",
+      "bundle": "QB-C.2",
+      "op": "CHOOSE",
+      "answers": [
+        "WORDS"
+      ]
+    },
+    {
+      "question": "Q19",
+      "revision": 1,
+      "issue": "I_Q19",
+      "client_event": "REQ_Q19",
+      "bundle": "QB-C.2",
+      "op": "CHOOSE",
+      "answers": [
+        "STORE"
+      ]
+    },
+    {
+      "question": "Q04",
+      "revision": 1,
+      "issue": "I44_Q04_YES",
+      "client_event": "REQ44_Q04_YES",
+      "bundle": "ENG03_44",
+      "op": "CHOOSE",
+      "answers": [
+        "YES"
+      ]
+    },
+    {
+      "question": "Q04",
+      "revision": 1,
+      "issue": "I44_Q04_NO",
+      "client_event": "REQ44_Q04_NO",
+      "bundle": "ENG03_44",
+      "op": "CHOOSE",
+      "answers": [
+        "NO"
+      ]
+    },
+    {
+      "question": "Q04",
+      "revision": 1,
+      "issue": "I44_Q04_UNKNOWN",
+      "client_event": "REQ44_Q04_UNKNOWN",
+      "bundle": "ENG03_44",
+      "op": "CHOOSE",
+      "answers": [
+        "UNKNOWN"
+      ]
+    },
+    {
+      "question": "Q04",
+      "revision": 1,
+      "issue": "I44_Q04_SKIP",
+      "client_event": "REQ44_Q04_SKIP",
+      "bundle": "ENG03_44",
+      "op": "SKIP",
+      "answers": []
+    },
+    {
+      "question": "Q14",
+      "revision": 1,
+      "issue": "I44_Q14_YES",
+      "client_event": "REQ44_Q14_YES",
+      "bundle": "ENG03_44",
+      "op": "CHOOSE",
+      "answers": [
+        "YES"
+      ]
+    },
+    {
+      "question": "Q14",
+      "revision": 1,
+      "issue": "I44_Q14_NO",
+      "client_event": "REQ44_Q14_NO",
+      "bundle": "ENG03_44",
+      "op": "CHOOSE",
+      "answers": [
+        "NO"
+      ]
+    },
+    {
+      "question": "Q14",
+      "revision": 1,
+      "issue": "I44_Q14_UNKNOWN",
+      "client_event": "REQ44_Q14_UNKNOWN",
+      "bundle": "ENG03_44",
+      "op": "CHOOSE",
+      "answers": [
+        "UNKNOWN"
+      ]
+    },
+    {
+      "question": "Q14",
+      "revision": 1,
+      "issue": "I44_Q14_SKIP",
+      "client_event": "REQ44_Q14_SKIP",
+      "bundle": "ENG03_44",
+      "op": "SKIP",
+      "answers": []
+    },
+    {
+      "question": "Q15",
+      "revision": 1,
+      "issue": "I44_Q15_YES",
+      "client_event": "REQ44_Q15_YES",
+      "bundle": "ENG03_44",
+      "op": "CHOOSE",
+      "answers": [
+        "YES"
+      ]
+    },
+    {
+      "question": "Q15",
+      "revision": 1,
+      "issue": "I44_Q15_NO",
+      "client_event": "REQ44_Q15_NO",
+      "bundle": "ENG03_44",
+      "op": "CHOOSE",
+      "answers": [
+        "NO"
+      ]
+    },
+    {
+      "question": "Q15",
+      "revision": 1,
+      "issue": "I44_Q15_UNKNOWN",
+      "client_event": "REQ44_Q15_UNKNOWN",
+      "bundle": "ENG03_44",
+      "op": "CHOOSE",
+      "answers": [
+        "UNKNOWN"
+      ]
+    },
+    {
+      "question": "Q15",
+      "revision": 1,
+      "issue": "I44_Q15_SKIP",
+      "client_event": "REQ44_Q15_SKIP",
+      "bundle": "ENG03_44",
+      "op": "SKIP",
+      "answers": []
+    }
+  ]
+}

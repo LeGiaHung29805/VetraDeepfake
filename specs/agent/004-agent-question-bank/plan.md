@@ -1,36 +1,18 @@
-# Kế hoạch Agent 004 · Ngân hàng câu hỏi xác minh
+# 004 · Kế hoạch kiểm chứng
 
-19/12/2026 · `feature/002-agent-specs` · Dự thảo trước triển khai
+[Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M004](../metrics.md#m004) · [Đọc 18 câu](catalog.md)
 
-[Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Công việc](tasks.md) · [Đo lường](../metrics.md#m004)
+1. Duyệt từng câu và điều kiện trong catalog. Chốt đầu vào questions, answer và quyền truy cập với người phụ trách.
+2. Thử mọi lựa chọn, bàn phím, đọc màn hình, bỏ qua, sửa và đóng câu cũ. Lưu đầu vào tổng hợp, kết quả thực tế, kỳ vọng và nguyên nhân sai khác.
+3. Đo câu bị hỏi thừa và cơ hội bị mất trên cùng đầu vào QB-B và QB-C. Đánh giá trên bản cố định, báo riêng lỗi mới và nhóm chưa đủ bằng chứng.
 
-## Summary
+## Trước khi mở thử nghiệm
 
-Vee chỉ hỏi điều còn thiếu có khả năng đổi khuyến nghị hoặc làm rõ một giới hạn cụ thể. Người xem luôn có thể xem lý do, bỏ qua và dừng. Đầu ra cần duyệt là ý định, biến thể và ràng buộc câu. Dùng thứ tự công khai và ý định có phiên bản. Câu tự sinh hoặc tối ưu số lượt trả lời có thể làm tăng câu dẫn dắt. Đo phù hợp và thay đổi có ích trước khi thử xếp hạng học được.
+Chọn mã sai câu, chọn nhiều trái phép, tự mở sau PAUSE và thử lặp câu bằng diễn đạt khác. Nếu xuất hiện vi phạm quyền, đổi điểm kỹ thuật hoặc không qua [M004](../metrics.md#m004), chặn bản mới và phục hồi bộ tương thích đã duyệt. Luôn áp dụng sổ thu hồi mới nhất. Chưa có bộ được duyệt thì chỉ chạy ngoại tuyến.
 
-## Technical Context
 
-- Phạm vi đầu tiên là hồ sơ dựng tiếng Việt. Ngân hàng dựng dùng được cho kiểm bộ chọn. Chỉ dùng ngân hàng đã duyệt và ghim khi tích hợp thật.
-- Tài liệu dùng JSON Schema 2020-12 và JSON UTF-8. [questions · 8 dòng](samples/questions.json) · [Schema](contracts/questions.schema.json). Tách mẫu đánh giá và bản dùng thật. Không tự nạp các tệp này vào hệ thống.
-- Dự kiến dùng Python 3.11–3.13, pytest và lớp backend hiện có. Giữ giao dịch và quyền của 009. Không thêm dịch vụ hoặc kho dữ liệu độc lập. Giao diện React/TypeScript dùng dữ liệu máy chủ, kiểm trình duyệt và bàn phím.
-- Phụ thuộc khi nối thật gồm 002, 003, 001 Gate 2. Định nghĩa đầu vào qua [mô hình](data-model.md), dùng dữ kiện dựng để kiểm riêng trước khi nối. Đo so với SCRIPTS mặc định trên sáu ca dựng. [Căn cứ lựa chọn](research.md).
+## Thử QB-C.2
 
-## Constitution Check
+Đóng băng tập kiểm và giữ QB-C.1 làm đối chứng. Đánh giá độc lập tín hiệu có sẵn, bước chọn câu, ghi đáp án và giải thích. Chạy [49 đường đi](../007-agent-evaluation/samples/question_paths.json) trước, sau đó thử đọc hiểu với người xem tiếng Việt. Chỉ cân nhắc mở từng câu sau khi duyệt câu chữ, nguồn, điều kiện và số liệu thực nghiệm.
 
-Đối chiếu [hiến chương](../../../.specify/memory/constitution.md) trước thiết kế và tại bước duyệt. Dùng nguồn có quyền, tách chủ hồ sơ, giữ P1 độc lập, ghim phiên bản, giữ hợp đồng công khai và nghiệm thu theo từng phần. Không có câu thứ tư, câu lặp ý hoặc câu mới khi đã PAUSE. Tất cả câu có lý do, ba lựa chọn trả lời và thao tác bỏ qua. Chưa có bằng chứng chạy thực tế. Không xin ngoại lệ.
-
-## Project Structure
-
-- Tài liệu tại `specs/agent/004-agent-question-bank/`. `contracts/` quy định hình dạng, `samples/` chứa ví dụ. [Quickstart](quickstart.md) chỉ cách kiểm từng nhánh.
-- Vị trí sau duyệt dự kiến ở `backend/app/verification/`. Kiểm thử ở `backend/tests/`. Báo cáo đã lược tại `reports/agent/004.md`. Người phụ trách dự kiến là thiết kế hội thoại và qa.
-
-## Trình tự và phục hồi
-
-1. US1 · Kiểm mã đã biết và thứ tự với cặp câu đồng nghĩa. 8/8 ý chỉ mở khi đủ điều kiện. 16/16 cách viết gắn đúng ý. Q03 trước Q04 nếu cùng thỏa.
-2. US2 · Đối chiếu lựa chọn nhanh, skip, stop và giới hạn toàn phiên. 0 câu thứ tư, 0 ý lặp, 0 lựa chọn Chưa rõ hoặc bỏ qua bị ghi thành Không.
-3. US3 · Kiểm phụ thuộc, đóng câu khi thu hồi và tranh chấp hai tab. 100% chuỗi rút cha đóng đúng nhánh. 0 dữ kiện độc lập bị mất trong ca sửa và thử đồng thời.
-4. Đối chiếu M004, rà lỗi và ký nhận phạm vi. Nếu vi phạm điều kiện, cách ly phiên bản, giữ bằng chứng đã lược và kiểm lại bản trước còn quyền. Không đổi ghim lịch sử hoặc tự bỏ ca lỗi.
-
-## Complexity Tracking
-
-Khi còn đề xuất chờ, không mở ý khác. Nếu chốt ngay với câu đang chờ, đóng câu như bỏ qua. Hết lượt không tự ghi người dùng đã dừng. Giữ ranh giới trên ở bản đầu. Mọi thay đổi trường công khai, quyền, chính sách hoặc nguồn thật cần đối chiếu hợp đồng và ca kiểm quay lui trước khi tích hợp.
+**Đối chiếu ENG03 v4.4.** Dùng questions44 thay trọn ba dòng của bộ thử, tách cách đọc theo phiên bản. Kiểm im lặng khi đã đủ căn cứ, cả khi có HINT. Không gọi LLM khi hỏi.

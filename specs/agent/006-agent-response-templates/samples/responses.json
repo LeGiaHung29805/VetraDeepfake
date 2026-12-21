@@ -1,0 +1,146 @@
+{
+  "format": "vee-review/0.4",
+  "scope": "DRAFT_ONLY",
+  "kind": "responses",
+  "locale": "vi",
+  "items": [
+    {
+      "id": "OUT_0",
+      "request": "PAY_A",
+      "revision": 1,
+      "case_id": "REVIEW_4",
+      "action": "PAUSE",
+      "template": "MISMATCH_NOW",
+      "card": "K08",
+      "used": 0,
+      "view": "LOCAL",
+      "text": "Tạm dừng chuyển tiền. Bạn cho biết bên nhận khác với dự kiến. Hãy xác minh người nhận và mục đích thanh toán qua kênh bạn tự tìm được trước khi chuyển.",
+      "boundary": "Không bảo người dùng gửi thông tin tài khoản.",
+      "lookup": "MATCH",
+      "citations": [
+        "NEWS03",
+        "POL03",
+        "AU02"
+      ]
+    },
+    {
+      "id": "OUT_1",
+      "request": "PAY_B",
+      "revision": 1,
+      "case_id": "EXT_1",
+      "action": "VERIFY",
+      "template": "PAY_CHECK",
+      "card": "K10",
+      "used": 0,
+      "view": "LOCAL",
+      "text": "Có yêu cầu thanh toán cần được đối chiếu. Bạn cho biết thông tin thanh toán vừa thay đổi. Hãy đối chiếu phần thay đổi với thỏa thuận ban đầu qua thông tin liên hệ bạn có từ trước, ngoài chuỗi tin báo thay đổi.",
+      "boundary": "Không khẳng định gian lận.",
+      "lookup": "MATCH",
+      "citations": [
+        "NEWS13",
+        "AU02"
+      ]
+    },
+    {
+      "id": "OUT_2",
+      "request": "R1",
+      "revision": 1,
+      "case_id": "EXT_8",
+      "action": "VERIFY",
+      "template": "PAY_CHECK",
+      "card": null,
+      "used": 1,
+      "view": "ENRICHED",
+      "text": "Có yêu cầu thanh toán cần được đối chiếu. Video có lời nhờ thanh toán. Bạn cho biết đã nhận được xác nhận qua kênh quen thuộc.",
+      "boundary": "Chỉ mô phỏng khi có yêu cầu và đủ quyền. Không thay hành động.",
+      "lookup": "MISS",
+      "citations": []
+    },
+    {
+      "id": "OUT_3",
+      "request": "R1",
+      "revision": 2,
+      "case_id": null,
+      "action": "VERIFY",
+      "template": "PAY_CHECK",
+      "card": null,
+      "used": 1,
+      "view": "TEMPLATE",
+      "text": "Có yêu cầu thanh toán cần được đối chiếu.",
+      "boundary": "Đã rút xác nhận về kênh liên hệ. Bỏ lời sinh cũ, giữ lượt đã dùng.",
+      "lookup": "MISS",
+      "citations": []
+    },
+    {
+      "id": "OUT_4",
+      "request": "PAY_C",
+      "revision": 1,
+      "case_id": "EXT_4",
+      "action": "PAUSE",
+      "template": "PAID_STOP",
+      "card": "K14",
+      "used": 0,
+      "view": "LOCAL",
+      "text": "Tạm dừng các bước tiếp theo của giao dịch. Bạn cho biết mình đã chuyển tiền. Nếu nghi ngờ giao dịch, hãy liên hệ ngay với ngân hàng hoặc đơn vị chuyển tiền qua kênh chính thức để báo sự việc và hỏi cách xử lý.",
+      "boundary": "Không hứa thu hồi được tiền.",
+      "lookup": "MATCH",
+      "citations": [
+        "NEWS17",
+        "VN03",
+        "US02"
+      ]
+    },
+    {
+      "id": "OUT_5",
+      "request": "APP_A",
+      "revision": 1,
+      "case_id": "EXT_12",
+      "action": "VERIFY",
+      "template": "APP_REVIEW",
+      "card": null,
+      "used": 0,
+      "view": "TEMPLATE",
+      "text": "Kiểm tra lại nguồn ứng dụng bạn cho biết đã cài.",
+      "boundary": "Không nhắc kiểm tra trước khi cài.",
+      "lookup": "MISS",
+      "citations": []
+    },
+    {
+      "id": "OUT_6",
+      "request": "MEDIA_A",
+      "revision": 1,
+      "case_id": "MEDIA_2",
+      "action": "INSUFFICIENT",
+      "template": "BASE_INSUFFICIENT",
+      "card": "K13",
+      "used": 0,
+      "view": "LOCAL",
+      "text": "Chưa đủ thông tin để kết luận. Vee đo được độ lệch giữa hình và tiếng. Riêng dấu hiệu này chưa cho biết nguyên nhân hoặc chứng minh video bị làm giả.",
+      "boundary": "Không hỏi Q06 hay khẳng định lồng tiếng.",
+      "lookup": "MATCH",
+      "citations": [
+        "NEWS15",
+        "YT03",
+        "AV01"
+      ]
+    },
+    {
+      "id": "OUT_7",
+      "request": "MEDIA_B",
+      "revision": 1,
+      "case_id": "MEDIA_4",
+      "action": "INSUFFICIENT",
+      "template": "BASE_INSUFFICIENT",
+      "card": "K12",
+      "used": 0,
+      "view": "LOCAL",
+      "text": "Chưa đủ thông tin để kết luận. Bản này không có đường tiếng nên Vee chưa thể đánh giá giọng nói. Nếu có bản kèm tiếng, bạn có thể dùng bản đó để kiểm tra.",
+      "boundary": "Không khẳng định có phép đo SYNC.",
+      "lookup": "MATCH",
+      "citations": [
+        "NEWS14",
+        "AUDIO01"
+      ]
+    }
+  ]
+}

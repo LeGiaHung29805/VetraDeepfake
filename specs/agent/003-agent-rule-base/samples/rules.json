@@ -1,7 +1,7 @@
 {
-  "format": "vee-review/0.1",
-  "kind": "rules",
+  "format": "vee-review/0.4",
   "scope": "DRAFT_ONLY",
+  "kind": "rules",
   "locale": "vi",
   "items": [
     {
@@ -39,7 +39,7 @@
         "MISMATCH"
       ],
       "action": "PAUSE",
-      "why": "Có yêu cầu trả tiền và người xem xác nhận sai bên nhận.",
+      "why": "Người dùng xác nhận tên người nhận khác tên người đang liên hệ trong yêu cầu thanh toán.",
       "sources": [
         "AU01",
         "US01"
@@ -53,7 +53,7 @@
         "PRESS"
       ],
       "action": "PAUSE",
-      "why": "Cài ứng dụng hoặc mở liên kết trong tình huống bị ép.",
+      "why": "Yêu cầu cài ứng dụng hoặc chia sẻ màn hình kèm áp lực.",
       "sources": [
         "VN02",
         "AU01"
@@ -132,7 +132,7 @@
         "MISMATCH"
       ],
       "action": "VERIFY",
-      "why": "Đối chiếu sự khác biệt đã xác nhận.",
+      "why": "Người xem xác nhận khác tên, cần đối chiếu thêm.",
       "sources": [
         "AU01",
         "US01"

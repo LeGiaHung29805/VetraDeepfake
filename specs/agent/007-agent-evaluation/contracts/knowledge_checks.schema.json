@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vee V4 · knowledge_checks",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "vee-review/0.4"
+    },
+    "scope": {
+      "const": "DRAFT_ONLY"
+    },
+    "kind": {
+      "const": "knowledge_checks"
+    },
+    "locale": {
+      "const": "vi"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "card": {
+            "enum": [
+              "K17",
+              "K18",
+              "K19",
+              "K20",
+              "K21",
+              "K22"
+            ]
+          },
+          "release": {
+            "const": "TEST_R6"
+          },
+          "kind": {
+            "enum": [
+              "POSITIVE",
+              "MISSING",
+              "BLOCKED",
+              "QUOTED"
+            ]
+          },
+          "fact": {
+            "enum": [
+              "PAY",
+              "APP"
+            ]
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]*$"
+            },
+            "uniqueItems": true,
+            "minItems": 0,
+            "maxItems": 1000
+          },
+          "eligible": {
+            "type": "boolean"
+          },
+          "rule": {
+            "enum": [
+              "R06",
+              "R08"
+            ]
+          },
+          "action": {
+            "const": "VERIFY"
+          },
+          "llm_calls": {
+            "const": 0
+          }
+        },
+        "required": [
+          "id",
+          "card",
+          "release",
+          "kind",
+          "fact",
+          "tags",
+          "eligible",
+          "rule",
+          "action",
+          "llm_calls"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true,
+      "minItems": 1,
+      "maxItems": 2000
+    }
+  },
+  "required": [
+    "format",
+    "scope",
+    "kind",
+    "locale",
+    "items"
+  ],
+  "additionalProperties": false
+}

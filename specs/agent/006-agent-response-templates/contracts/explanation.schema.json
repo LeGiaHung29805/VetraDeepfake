@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ENG03 v4.4 · explanation",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "vee-review/0.4"
+    },
+    "scope": {
+      "const": "DRAFT_ONLY"
+    },
+    "kind": {
+      "const": "explanation"
+    },
+    "locale": {
+      "const": "vi"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "simulation": {
+            "const": true
+          },
+          "action": {
+            "const": "VERIFY"
+          },
+          "base": {
+            "enum": [
+              "BASE_PAUSE",
+              "BASE_VERIFY",
+              "BASE_INSUFFICIENT",
+              "BASE_NO_MATCH",
+              "AUTH_NOW",
+              "PAY_NOW",
+              "PAY_CHECK",
+              "SOURCE_CHECK",
+              "PAID_STOP",
+              "PAID_VERIFY",
+              "SHARED_STOP",
+              "APP_DONE",
+              "APP_REVIEW",
+              "DENIAL",
+              "MISMATCH_NOW"
+            ]
+          },
+          "allowed": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ref": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_]*$"
+                },
+                "kind": {
+                  "enum": [
+                    "OBSERVED",
+                    "CONFIRMED"
+                  ]
+                },
+                "meaning": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_]*$"
+                },
+                "phrase": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "ref",
+                "kind",
+                "meaning",
+                "phrase"
+              ],
+              "additionalProperties": false
+            },
+            "uniqueItems": true,
+            "minItems": 2,
+            "maxItems": 6,
+            "contains": {
+              "properties": {
+                "kind": {
+                  "const": "CONFIRMED"
+                }
+              }
+            }
+          },
+          "output": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "refs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Z][A-Z0-9_]*$"
+                  },
+                  "uniqueItems": true,
+                  "minItems": 1,
+                  "maxItems": 3
+                }
+              },
+              "required": [
+                "text",
+                "refs"
+              ],
+              "additionalProperties": false
+            },
+            "uniqueItems": true,
+            "minItems": 1,
+            "maxItems": 3
+          },
+          "external_calls": {
+            "const": 0
+          },
+          "lookup": {
+            "const": "MISS"
+          }
+        },
+        "required": [
+          "id",
+          "simulation",
+          "action",
+          "base",
+          "allowed",
+          "output",
+          "external_calls",
+          "lookup"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true,
+      "minItems": 1,
+      "maxItems": 2000
+    }
+  },
+  "required": [
+    "format",
+    "scope",
+    "kind",
+    "locale",
+    "items"
+  ],
+  "additionalProperties": false
+}

@@ -1,5 +1,33 @@
 # Tiếp tục train VetraDeepfake
 
+## 21/12/2026 · Agent 001–007 · Đối chiếu ENG03 v4.4
+
+Đọc [phiếu duyệt](../../specs/agent/review.md), [cổng EXPLAIN](../../specs/agent/001-agent-orchestration/contracts/orchestration.md) và [phần nền 002](../../specs/agent/002-agent-data-foundation/spec.md) trên feature/agent-vee-v4-review. Chờ người dùng duyệt. Ưu tiên ML0, một Vee và V2 cục bộ. V3 chỉ xét EXPLAIN ở VERIFY + MISS đủ điều kiện sau xác nhận. Bản ENG03_44 thay Q04, Q14, Q15. Giữ QB-C.2 để phát lại, hoãn EE1, T002-1 đến T002-18, sáu tài liệu quản trị dữ liệu lớn và crawl tự động đến sau nghiệm thu nền. Các ghi chú cũ bên dưới ghi lại lịch sử. Chạy python -B specs/agent/validate_review.py đã qua 34 cặp schema/mẫu và kiểm tĩnh 49 mã chỉ số. Chưa triển khai, đo hiệu năng, gọi LLM hoặc thay backend.
+
+## 21/12/2026 · Agent 002 · Quản trị dữ liệu KLTN
+
+Trên feature/agent-vee-v4-review, đọc [Agent 002](../../specs/agent/002-agent-data-foundation/spec.md) và [phiếu duyệt](../../specs/agent/002-agent-data-foundation/checklists/requirements.md). Trong governance/ có sáu tài liệu chờ duyệt. Chỉ tiêu 12 mã, 1.200 biến thể, 170 mẫu, 5.500 câu phát triển và bốn bộ kiểm riêng. Đã kiểm các tổng, bảng, liên kết và chạy python -B specs/agent/validate_review.py. Chưa thu dữ liệu thật, chưa mở tập kiểm. Xem T002-13 đến T002-18 và G0 trước khi triển khai.
+
+## 21/12/2026 · Agent 002 · EE1
+
+Đọc [Agent 002](../../specs/agent/002-agent-data-foundation/spec.md) và [danh mục EE1](../../specs/agent/002-agent-data-foundation/catalog.md) trong V4 trên feature/agent-vee-v4-review. 5 kho có 12 mã, 52 nhóm từ, 22 mẫu, 110 câu phát triển và 52 ca duyệt. Chạy python -B specs/agent/validate_review.py kiểm 31 cặp schema và mẫu, 49 chỉ số. M002-01 đến M002-20 chưa đo thực nghiệm. Chưa thay backend. Chờ duyệt và làm T002-1 đến T002-12 theo kế hoạch. Cần dữ liệu có quyền, kiểm nhóm độc lập và đo ASR, OCR, SYNC trước khi tuyên bố chất lượng.
+
+## 21/12/2026 · Question Bank QB-C.2
+
+V4 trên feature/agent-vee-v4-review. [Danh mục](../../specs/agent/004-agent-question-bank/catalog.md) có 18 câu và 94 lựa chọn. Đã đối chiếu 36 câu FIN-19, thêm Q12–Q19 và 5 gợi ý chờ duyệt. 28 cặp schema và mẫu, 49 đường đi mới, 60 ca cũ, 89 ca thẻ qua kiểm tĩnh. Chưa triển khai. Tiếp theo cần duyệt Q15 và Q18, thử đọc hiểu, đo cờ trên video thật và so QB-C.1 với QB-C.2 theo M004.
+
+## 21/12/2026 · Rà soát K01–K16
+
+V4 trên feature/agent-vee-v4-review. Đối chiếu K01–K16 với 33 tài liệu, trong đó 15 bài báo. Xem [sổ kiểm](../../specs/agent/005-agent-knowledge-base/verification.md). R7 giữ thu hồi K04 và K05. 26 cặp mẫu, 60 ca hội thoại, 89 ca thẻ qua kiểm tĩnh. Chưa cấp quyền, chưa đánh giá người dùng thật. Cần duyệt độc lập, kiểm lại URL và phạm vi trước phát hành.
+
+## 20/12/2026 · Đối chiếu bốn kho Vee
+
+Đã đối chiếu bốn kho với [10 tài liệu công khai](../../specs/agent/standards.md). [K17–K22](../../specs/agent/005-agent-knowledge-base/verification.md) được kiểm ở vòng biên soạn. Có 28 nguồn, 22 thẻ dự thảo, 25 cặp schema/mẫu, 60 ca nền và mở rộng, 24 ca thẻ mới. Chạy python specs/agent/validate_review.py và git diff --check đạt. Chờ người duyệt độc lập, kiểm quyền, hiệu lực và thử với người dùng. Không triển khai.
+
+## 20/12/2026 · Vee V4 · Bản chờ duyệt
+
+Nhánh feature/agent-vee-v4-review từ feature/agent-002-specs tại 5d769d0 trong worktree riêng. Xem [hồ sơ 001–007](../../specs/agent/README.md), [phiếu duyệt](../../specs/agent/review.md) và [kiểm tra](../../specs/agent/validation.md). Đã đối chiếu tĩnh 22 cặp mẫu và schema, 60 ca, 10 câu và 31 chỉ số. Chưa thay backend, mở tính năng, cấp quyền nguồn, chạy crawl, gọi LLM ngoài hoặc chấm thử trên người thật. Sau duyệt mới xử lý hợp đồng QB-C, quyền và kiểm thử V4-local trước V4. Không trộn thay đổi huấn luyện từ cây chung.
+
 **19/12/2026 · Agent 001–007 · Dự thảo chờ duyệt** · Nhánh `feature/002-agent-specs` từ `742ca0d`, worktree `C:/Users/Acer/.codex/worktrees/002-agent-specs/VetraDeepfake`. [Hồ sơ duyệt](../../specs/agent/README.md) · [48 tình huống](../../specs/agent/examples.md) · [Chỉ số](../../specs/agent/metrics.md) · [Biên bản và lệnh kiểm](../../specs/agent/review.md). Đã đồng bộ 001 và soạn 002–007. Spec Kit `check-prerequisites.ps1 -RequireSpec -RequireTasks -IncludeTasks -Json` nhận 7/7 mốc. Python và jsonschema kiểm 12 cặp schema và mẫu, 220 dòng, 24 biến thể sai, 512 tổ hợp logic và 48 ca mã dựng. 94 task vẫn mở. Chưa triển khai, chưa đo sản phẩm, chưa có nhãn độc lập, chưa phát hành nguồn. Người dùng đã cho phép commit cục bộ tài liệu. Worktree Codex chuyển sang detached HEAD để nhả nhánh cho người dùng checkout. Không push hoặc merge. Tiếp theo chờ duyệt nghĩa FIRST, dừng mọi PAUSE ở bộ mới, quyền K05 và giao thức đo. Khi được yêu cầu triển khai, khóa 002 và 007 trước, ưu tiên 001 US1–US2, 003, 004 và mẫu nền 006. Không động vào training hoặc mã sản phẩm trong lượt này.
 
 **19/12/2026 · Git · Đã push Vee và merge vào develop** · Theo yêu cầu người dùng, nhánh 001-vee-integration đã được push tại 1e36535, gồm mã tích hợp Vee 8bd4b05 và quy tắc Git. Đã merge và push develop tại 0a8fc41. main giữ nguyên 165d326. Nhánh mới dùng feature/ cho tính năng hoặc bổ sung chức năng, fix/ cho sửa lỗi; Agent.md, CONTRIBUTING và skill cùng script đã đồng bộ. Năm kiểm thử Git, Ruff, build frontend và 42 tệp gốc đều qua. [CI của merge](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/50349390575). Worktree tích hợp hiện ở develop tại C:/Users/Acer/.codex/worktrees/develop-integration/VetraDeepfake. Thư mục gốc E:/NCKH 2026-2027/VetraDeepfake giữ nguyên nhánh và mã đang sửa, chỉ đồng bộ quy tắc Git và bàn giao. Chưa được phép merge main; cần người dùng review và đồng ý rõ ràng. Agent và training không thay đổi.

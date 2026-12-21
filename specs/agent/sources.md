@@ -34,3 +34,15 @@ Ngày đối chiếu 19/12/2026. Mã trong `sources` của mẫu trỏ đến t�
 - Giữ nguyên ý khi thay tên giả, vai người thân, cách xưng hô, vùng từ vựng hoặc tổ chức. Thay lần lượt cực tính, chủ thể và điều kiện để kiểm thay đổi đúng chỗ. Có cặp AI công khai, lồng tiếng, hỗ trợ hợp lệ, trích lời cảnh báo và thiếu tín hiệu. Chưa đánh giá đại diện vùng miền, người dùng thật hay sai số ASR đời thực.
 - Chỉ lưu mô tả tự biên soạn và URL tham chiếu. Mặc định `REFERENCE_ONLY`, chưa duyệt và cấm chuyển cho nhà cung cấp. Trước khi dùng thật cần người kiểm độc lập rà quyền, ngôn ngữ, hiệu lực, lịch sử cập nhật và phạm vi trích dẫn. Kiểm lại trước mỗi bản phát hành hoặc ngay khi có báo lỗi/thu hồi. Không tự tải URL trong phiên.
 - Chỉ số chi tiết và cách xử lý mẫu ít ở [giao thức đo](metrics.md). Số nguồn lớn không thay thế kiểm định độc lập.
+
+## Nguồn bổ sung cho bộ mẫu
+
+- US02 · [FTC, xử lý sau giao dịch](https://consumer.ftc.gov/articles/what-do-if-you-were-scammed) hỗ trợ ví dụ K14. Không đưa quy định hoàn tiền của Mỹ vào hướng dẫn tại Việt Nam.
+- HELP02 · [Google, kiểm tra hoạt động tài khoản](https://support.google.com/accounts/answer/6294825?hl=vi) là ví dụ cho K15. Cần đối chiếu theo từng dịch vụ trước khi phát hành.
+- RFC01 · [RFC 9309](https://www.rfc-editor.org/rfc/rfc9309.html) cho quy trình robots. Phải kiểm quyền dùng và chuyển nội dung riêng.
+
+Các nguồn được dùng để biên soạn ví dụ. Chưa có thẻ được cấp quyền chuyển cho bộ sinh bên ngoài.
+
+## Đối chiếu kho dữ liệu
+
+[10 tài liệu về chuẩn và phương pháp](standards.md) · [Từng bài báo, nguồn chính thức, ngày và phạm vi áp dụng](005-agent-knowledge-base/verification.md)

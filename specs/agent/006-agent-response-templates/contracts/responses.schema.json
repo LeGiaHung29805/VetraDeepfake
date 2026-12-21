@@ -1,0 +1,246 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ENG03 v4.4 · responses",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "vee-review/0.4"
+    },
+    "scope": {
+      "const": "DRAFT_ONLY"
+    },
+    "kind": {
+      "const": "responses"
+    },
+    "locale": {
+      "const": "vi"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "request": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 999
+          },
+          "case_id": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              {
+                "const": null
+              }
+            ]
+          },
+          "action": {
+            "enum": [
+              "PAUSE",
+              "VERIFY",
+              "INSUFFICIENT",
+              "NO_MATCH"
+            ]
+          },
+          "template": {
+            "enum": [
+              "BASE_PAUSE",
+              "BASE_VERIFY",
+              "BASE_INSUFFICIENT",
+              "BASE_NO_MATCH",
+              "AUTH_NOW",
+              "PAY_NOW",
+              "PAY_CHECK",
+              "SOURCE_CHECK",
+              "LIMIT_SYNC",
+              "ABSENT",
+              "PROPOSE",
+              "ACCEPT",
+              "DECLINE",
+              "RETRACT",
+              "UNCLEAR",
+              "SECRET",
+              "STOP",
+              "CHANGE",
+              "WITHDRAWN",
+              "TIMEOUT",
+              "RELOAD",
+              "FINAL",
+              "PAID_STOP",
+              "PAID_VERIFY",
+              "SHARED_STOP",
+              "APP_DONE",
+              "APP_REVIEW",
+              "DENIAL",
+              "MISMATCH_NOW"
+            ]
+          },
+          "card": {
+            "oneOf": [
+              {
+                "enum": [
+                  "K01",
+                  "K02",
+                  "K03",
+                  "K04",
+                  "K05",
+                  "K06",
+                  "K07",
+                  "K08",
+                  "K09",
+                  "K10",
+                  "K11",
+                  "K12",
+                  "K13",
+                  "K14",
+                  "K15",
+                  "K16",
+                  "K17",
+                  "K18",
+                  "K19",
+                  "K20",
+                  "K21",
+                  "K22"
+                ]
+              },
+              {
+                "const": null
+              }
+            ]
+          },
+          "used": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "view": {
+            "enum": [
+              "LOCAL",
+              "TEMPLATE",
+              "ENRICHED"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "boundary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "lookup": {
+            "enum": [
+              "MISS",
+              "MATCH",
+              "HINT",
+              "REVOKED",
+              "QUARANTINE",
+              "ERROR"
+            ]
+          },
+          "citations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]*$"
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "request",
+          "revision",
+          "case_id",
+          "action",
+          "template",
+          "card",
+          "used",
+          "view",
+          "text",
+          "boundary",
+          "lookup",
+          "citations"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "lookup": {
+                  "const": "MATCH"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "card": {
+                  "type": "string"
+                },
+                "view": {
+                  "const": "LOCAL"
+                },
+                "citations": {
+                  "minItems": 1
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "card": {
+                  "const": null
+                },
+                "citations": {
+                  "maxItems": 0
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "view": {
+                  "const": "ENRICHED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "lookup": {
+                  "const": "MISS"
+                },
+                "action": {
+                  "const": "VERIFY"
+                },
+                "used": {
+                  "const": 1
+                }
+              }
+            }
+          }
+        ]
+      },
+      "uniqueItems": true,
+      "minItems": 1,
+      "maxItems": 2000
+    }
+  },
+  "required": [
+    "format",
+    "scope",
+    "kind",
+    "locale",
+    "items"
+  ],
+  "additionalProperties": false
+}

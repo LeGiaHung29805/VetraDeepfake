@@ -1,0 +1,81 @@
+{
+  "format": "vee-review/0.4",
+  "scope": "DRAFT_ONLY",
+  "kind": "decision",
+  "locale": "vi",
+  "items": [
+    {
+      "id": "G0",
+      "scope": "SEPARATE",
+      "input": [
+        "PAY"
+      ],
+      "excluded": [
+        "PRESS"
+      ],
+      "rule": "R06",
+      "action": "VERIFY",
+      "score_delta": 0
+    },
+    {
+      "id": "G1",
+      "scope": "SAME",
+      "input": [
+        "PAY",
+        "PRESS"
+      ],
+      "excluded": [],
+      "rule": "R02",
+      "action": "PAUSE",
+      "score_delta": 0
+    },
+    {
+      "id": "G2",
+      "scope": "SEPARATE",
+      "input": [
+        "PAY"
+      ],
+      "excluded": [
+        "MISMATCH"
+      ],
+      "rule": "R06",
+      "action": "VERIFY",
+      "score_delta": 0
+    },
+    {
+      "id": "G3",
+      "scope": "SAME",
+      "input": [
+        "PAY",
+        "MISMATCH"
+      ],
+      "excluded": [],
+      "rule": "R03",
+      "action": "PAUSE",
+      "score_delta": 0
+    },
+    {
+      "id": "G4",
+      "scope": "SAME",
+      "input": [
+        "AUTH",
+        "CONFLICT"
+      ],
+      "excluded": [],
+      "rule": "R01",
+      "action": "PAUSE",
+      "score_delta": 0
+    },
+    {
+      "id": "G5",
+      "scope": "SAME",
+      "input": [
+        "NO_CONTENT"
+      ],
+      "excluded": [],
+      "rule": "R13",
+      "action": "INSUFFICIENT",
+      "score_delta": 0
+    }
+  ]
+}

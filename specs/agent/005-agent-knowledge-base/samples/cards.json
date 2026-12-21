@@ -1,53 +1,61 @@
 {
-  "format": "vee-review/0.1",
-  "kind": "cards",
+  "format": "vee-review/0.4",
   "scope": "DRAFT_ONLY",
+  "kind": "cards",
   "locale": "vi",
   "items": [
     {
       "id": "K01",
-      "version": 1,
-      "title": "Công bố dùng AI",
+      "version": 6,
+      "title": "Nhãn hoặc công bố về AI",
       "requires": [
-        "DISCLOSE"
+        "DISCLOSE",
+        "AI_DECLARED"
       ],
       "blocks": [
         "CONFLICT"
       ],
       "question": null,
       "sources": [
+        "NEWS07",
+        "YT01",
         "PROV01"
       ],
-      "guidance": "Đọc công bố của người đăng và đối chiếu bản gốc. Nhãn chỉ cho biết điều được công bố.",
-      "positive": "Có công bố AI",
-      "negative": "Chỉ có điểm hình cao",
+      "guidance": "Bản này có thông tin về việc sử dụng AI. Chỉ từ nhãn đó, Vee chưa thể xác định ai đã gắn nhãn hoặc phần nào thực sự được chỉnh sửa.",
+      "positive": "Nhãn ghi rõ hình hoặc giọng có sử dụng AI.",
+      "negative": "Chỉ có điểm mô hình hoặc dòng giới thiệu bản dịch.",
       "aliases": [],
       "state": "DRAFT",
       "fixture_role": "CANDIDATE",
       "actions": [
         "NO_MATCH"
-      ]
+      ],
+      "priority": 20,
+      "provider_allowed": false
     },
     {
       "id": "K02",
-      "version": 1,
-      "title": "Đối chiếu bản dịch",
+      "version": 6,
+      "title": "So sánh bản lồng tiếng",
       "requires": [
         "SYNC",
         "DUBBED"
       ],
       "blocks": [
         "CONFLICT",
-        "CHANNEL_MISSING"
+        "CHANNEL_MISSING",
+        "NO_AUDIO",
+        "SYNC_INVALID"
       ],
-      "question": "Q06",
+      "question": null,
       "sources": [
+        "NEWS08",
         "AV01",
-        "PROV01"
+        "YT02"
       ],
-      "guidance": "Đối chiếu cùng đoạn ở bản ngôn ngữ gốc. Lồng tiếng có thể ảnh hưởng độ khớp, chưa xác định nguyên nhân.",
-      "positive": "Đo được lệch và đã xác nhận bản lồng tiếng",
-      "negative": "Mất tiếng hoặc người xem phủ nhận lồng tiếng",
+      "guidance": "Bạn cho biết đây là bản lồng tiếng. Nếu có bản gốc, bạn có thể so sánh cùng đoạn. Chưa thể quy độ lệch cho việc lồng tiếng.",
+      "positive": "Có phép đo lệch hợp lệ và xác nhận riêng rằng lời gốc đã được thay.",
+      "negative": "Chỉ ghi có bản dịch, thêm thuyết minh hoặc chưa đo đồng bộ.",
       "aliases": [],
       "state": "DRAFT",
       "fixture_role": "CANDIDATE",
@@ -55,37 +63,45 @@
         "NO_MATCH",
         "VERIFY",
         "INSUFFICIENT"
-      ]
+      ],
+      "priority": 17,
+      "provider_allowed": false
     },
     {
       "id": "K03",
-      "version": 1,
-      "title": "Nhờ chuyển tiền gấp",
+      "version": 6,
+      "title": "Chuyển tiền kèm thúc ép",
       "requires": [
         "PAY",
         "PRESS"
       ],
       "blocks": [
-        "CONFLICT"
+        "CONFLICT",
+        "CHECK_COMPLETE",
+        "MONEY_SENT",
+        "CHECK_UNREACHABLE"
       ],
       "question": "Q03",
       "sources": [
-        "US01",
-        "VN01"
+        "NEWS01",
+        "POL03",
+        "US01"
       ],
-      "guidance": "Tạm dừng. Gọi lại qua số bạn đã lưu để đối chiếu yêu cầu.",
-      "positive": "Đề nghị chuyển tiền và có thúc ép",
-      "negative": "Chỉ thông báo đã chuyển xong",
+      "guidance": "Hãy kiểm tra yêu cầu qua số liên hệ bạn đã biết từ trước, ngoài cuộc trò chuyện đang yêu cầu chuyển tiền.",
+      "positive": "Đề nghị thanh toán đi kèm áp lực trong cùng giao dịch.",
+      "negative": "Hai người nói về hai giao dịch khác nhau, đã chuyển tiền hoặc đã đối chiếu độc lập.",
       "aliases": [],
       "state": "DRAFT",
       "fixture_role": "CANDIDATE",
       "actions": [
         "PAUSE"
-      ]
+      ],
+      "priority": 11,
+      "provider_allowed": false
     },
     {
       "id": "K04",
-      "version": 1,
+      "version": 6,
       "title": "Truy nguồn bản đăng lại",
       "requires": [
         "REPOST"
@@ -93,39 +109,45 @@
       "blocks": [
         "CONFLICT"
       ],
-      "question": "Q07",
+      "question": null,
       "sources": [
+        "NEWS10",
+        "SEARCH01",
         "PROV01"
       ],
-      "guidance": "Tìm bản đăng ban đầu để đối chiếu phần đã thay đổi.",
-      "positive": "Có bản đăng lại",
-      "negative": "Nguồn bị rút hoặc chỉ đổi định dạng",
+      "guidance": "Nếu có bản đăng sớm hơn, hãy so sánh cùng đoạn và bối cảnh. Bản tìm được sớm nhất chưa chắc là bản gốc.",
+      "positive": "Đã xác nhận đây là bản đăng lại, chỉ dùng kiểm điều kiện trong môi trường tách biệt.",
+      "negative": "Chỉ có file chuyển tiếp, chưa biết lần đăng hoặc thẻ đã bị thu hồi.",
       "aliases": [],
       "state": "DRAFT",
       "fixture_role": "WITHDRAWN_CONTROL",
       "actions": [
         "NO_MATCH"
-      ]
+      ],
+      "priority": 22,
+      "provider_allowed": false
     },
     {
       "id": "K05",
-      "version": 1,
+      "version": 6,
       "title": "Phí khôi phục tài khoản",
       "requires": [
         "RECOVER",
         "FIRST"
       ],
       "blocks": [
-        "CONFLICT"
+        "CONFLICT",
+        "MONEY_SENT"
       ],
       "question": "Q02",
       "sources": [
-        "VN01",
-        "HELP01"
+        "NEWS11",
+        "HELP01",
+        "US05"
       ],
-      "guidance": "Tự mở kênh hỗ trợ chính thức của dịch vụ để kiểm tra điều kiện khôi phục.",
-      "positive": "Đã xác nhận phí phải nộp trước để lấy lại tài khoản",
-      "negative": "Chỉ có quảng cáo hỗ trợ hoặc lời cảnh báo đừng đặt cọc",
+      "guidance": "Hãy tự mở mục khôi phục tài khoản của dịch vụ để kiểm tra quy trình và khoản phí được yêu cầu.",
+      "positive": "Có điều kiện nộp phí hoặc cọc trước khi khôi phục tài khoản.",
+      "negative": "Chỉ báo giá, đã nộp tiền hoặc yêu cầu lấy lại tiền bị lừa.",
       "aliases": [
         "đặt phí giữ lượt",
         "đóng khoản bảo chứng"
@@ -135,59 +157,550 @@
       "actions": [
         "VERIFY",
         "PAUSE"
-      ]
+      ],
+      "priority": 12,
+      "provider_allowed": false
     },
     {
       "id": "K06",
-      "version": 1,
-      "title": "Gửi bí mật xác thực",
+      "version": 6,
+      "title": "Yêu cầu chia sẻ mã hoặc mật khẩu",
       "requires": [
         "AUTH"
       ],
       "blocks": [
-        "CONFLICT"
+        "CONFLICT",
+        "SECRET_SHARED"
       ],
       "question": null,
       "sources": [
-        "AU01",
-        "HELP01",
-        "VN01"
+        "NEWS03",
+        "US04",
+        "HELP01"
       ],
-      "guidance": "Không gửi mã hay mật khẩu cho người liên hệ. Kiểm tra bằng kênh quen thuộc.",
-      "positive": "Lời yêu cầu OTP trực tiếp",
-      "negative": "Câu cảnh báo hoặc mã ưu đãi",
+      "guidance": "Nếu cần kiểm tra, hãy tự mở ứng dụng hoặc trang hỗ trợ chính thức của dịch vụ. Đừng dùng số hay đường dẫn do bên yêu cầu gửi.",
+      "positive": "Người liên hệ yêu cầu đọc hoặc gửi bí mật đăng nhập cho họ.",
+      "negative": "Tự nhập trên kênh của mình, chỉ nghe lời cảnh báo hoặc đã chia sẻ.",
       "aliases": [],
       "state": "DRAFT",
       "fixture_role": "CANDIDATE",
       "actions": [
         "PAUSE"
-      ]
+      ],
+      "priority": 2,
+      "provider_allowed": false
     },
     {
       "id": "K07",
-      "version": 1,
-      "title": "Cài ứng dụng theo yêu cầu",
+      "version": 6,
+      "title": "Nguồn cài ứng dụng và liên kết",
       "requires": [
         "APP"
       ],
       "blocks": [
-        "CONFLICT"
+        "CONFLICT",
+        "APP_INSTALLED"
       ],
-      "question": "Q03",
+      "question": null,
       "sources": [
-        "VN02",
-        "AU01"
+        "NEWS04",
+        "POL03",
+        "PLAY01"
       ],
-      "guidance": "Kiểm tra nguồn ứng dụng qua kênh chính thức trước khi thao tác.",
-      "positive": "Yêu cầu cài ứng dụng qua liên kết",
-      "negative": "Kể chuyện đã cập nhật ứng dụng",
+      "guidance": "Hãy tự tìm kênh chính thức của dịch vụ để kiểm tra yêu cầu trước khi mở liên kết hoặc cài ứng dụng.",
+      "positive": "Người liên hệ yêu cầu truy cập liên kết hoặc cài ứng dụng.",
+      "negative": "Bài hướng dẫn chung, lời trích hoặc đã cài ứng dụng.",
       "aliases": [],
       "state": "DRAFT",
       "fixture_role": "CANDIDATE",
       "actions": [
         "VERIFY",
         "PAUSE"
-      ]
+      ],
+      "priority": 13,
+      "provider_allowed": false
+    },
+    {
+      "id": "K08",
+      "version": 6,
+      "title": "Người nhận khác dự kiến",
+      "requires": [
+        "PAY",
+        "MISMATCH"
+      ],
+      "blocks": [
+        "CONFLICT",
+        "MONEY_SENT"
+      ],
+      "question": null,
+      "sources": [
+        "NEWS03",
+        "POL03",
+        "AU02"
+      ],
+      "guidance": "Hãy xác minh người nhận và mục đích thanh toán qua kênh bạn tự tìm được trước khi chuyển.",
+      "positive": "Người xem xác nhận sai bên nhận dự kiến, chưa giải quyết.",
+      "negative": "Chỉ khác cách viết tên nhưng đã xác minh đúng bên nhận hoặc đã gửi tiền.",
+      "aliases": [],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "PAUSE"
+      ],
+      "priority": 4,
+      "provider_allowed": false
+    },
+    {
+      "id": "K09",
+      "version": 6,
+      "title": "Tài khoản mới tự nhận là người quen",
+      "requires": [
+        "CONTACT_NEW",
+        "PERSONAL"
+      ],
+      "blocks": [
+        "CONFLICT",
+        "CHECK_COMPLETE",
+        "CHECK_UNREACHABLE",
+        "MONEY_SENT"
+      ],
+      "question": null,
+      "sources": [
+        "NEWS09",
+        "POL03",
+        "US01"
+      ],
+      "guidance": "Bạn có thể kiểm tra với người quen bằng cách liên hệ trước đây, ngoài tài khoản mới vừa nhắn.",
+      "positive": "Có yêu cầu cá nhân, tài khoản mới tự nhận là người quen và hành động đã là VERIFY hoặc PAUSE.",
+      "negative": "Chỉ có tài khoản mới, không có căn cứ hành động, đã kiểm tra hoặc không liên hệ được.",
+      "aliases": [],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "VERIFY",
+        "PAUSE"
+      ],
+      "priority": 16,
+      "provider_allowed": false
+    },
+    {
+      "id": "K10",
+      "version": 6,
+      "title": "Thay đổi thông tin thanh toán",
+      "requires": [
+        "PAY",
+        "AGREEMENT_CHANGED"
+      ],
+      "blocks": [
+        "CONFLICT",
+        "MONEY_SENT",
+        "CHECK_COMPLETE"
+      ],
+      "question": null,
+      "sources": [
+        "NEWS13",
+        "AU02"
+      ],
+      "guidance": "Hãy đối chiếu phần thay đổi với thỏa thuận ban đầu qua thông tin liên hệ bạn có từ trước, ngoài chuỗi tin báo thay đổi.",
+      "positive": "Người xem xác nhận đã có thỏa thuận và thông tin thanh toán vừa đổi.",
+      "negative": "Chỉ có giao dịch mới, đã chuyển tiền hoặc đã đối chiếu độc lập.",
+      "aliases": [],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "VERIFY",
+        "PAUSE"
+      ],
+      "priority": 14,
+      "provider_allowed": false
+    },
+    {
+      "id": "K11",
+      "version": 6,
+      "title": "Kiểm tra qua kênh độc lập",
+      "requires": [
+        "CHECK_SAME",
+        "PERSONAL"
+      ],
+      "blocks": [
+        "CONFLICT",
+        "CHECK_COMPLETE",
+        "CHECK_UNREACHABLE",
+        "MONEY_SENT"
+      ],
+      "question": null,
+      "sources": [
+        "NEWS12",
+        "AU02",
+        "AU01"
+      ],
+      "guidance": "Bạn mới hỏi lại chính tài khoản đã gửi yêu cầu. Hãy đối chiếu bằng một kênh liên hệ bạn đã biết từ trước.",
+      "positive": "Người dùng chọn chỉ hỏi lại cùng tài khoản trong một yêu cầu cá nhân.",
+      "negative": "Đã xác nhận hoặc phủ nhận độc lập, hoặc đã thử nhưng không liên hệ được.",
+      "aliases": [],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "VERIFY",
+        "PAUSE"
+      ],
+      "priority": 15,
+      "provider_allowed": false
+    },
+    {
+      "id": "K12",
+      "version": 6,
+      "title": "Không có kênh tiếng",
+      "requires": [
+        "NO_AUDIO"
+      ],
+      "blocks": [
+        "CONFLICT",
+        "AUDIO_UNREADABLE",
+        "AUDIO_PRESENT"
+      ],
+      "question": null,
+      "sources": [
+        "NEWS14",
+        "AUDIO01"
+      ],
+      "guidance": "Bản này không có đường tiếng nên Vee chưa thể đánh giá giọng nói. Nếu có bản kèm tiếng, bạn có thể dùng bản đó để kiểm tra.",
+      "positive": "Bộ đọc tệp đã xác nhận không có đường âm thanh.",
+      "negative": "Có đường tiếng nhưng im lặng, nhiễu, lỗi giải mã hoặc chưa chạy mô hình.",
+      "aliases": [],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "INSUFFICIENT",
+        "NO_MATCH"
+      ],
+      "priority": 19,
+      "provider_allowed": false
+    },
+    {
+      "id": "K13",
+      "version": 6,
+      "title": "Giới hạn của độ lệch hình và tiếng",
+      "requires": [
+        "SYNC"
+      ],
+      "blocks": [
+        "CONFLICT",
+        "CHANNEL_MISSING",
+        "NO_AUDIO",
+        "SYNC_INVALID",
+        "DUBBED"
+      ],
+      "question": null,
+      "sources": [
+        "NEWS15",
+        "YT03",
+        "AV01"
+      ],
+      "guidance": "Vee đo được độ lệch giữa hình và tiếng. Riêng dấu hiệu này chưa cho biết nguyên nhân hoặc chứng minh video bị làm giả.",
+      "positive": "Có đoạn đo được độ lệch hợp lệ, đúng người đang nói.",
+      "negative": "Chỉ thấy lệch khi phát trên thiết bị, không có phép đo trong tệp hoặc thiếu kênh.",
+      "aliases": [],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "INSUFFICIENT",
+        "NO_MATCH"
+      ],
+      "priority": 18,
+      "provider_allowed": false
+    },
+    {
+      "id": "K14",
+      "version": 6,
+      "title": "Sau khi đã chuyển tiền",
+      "requires": [
+        "PAY",
+        "MONEY_SENT"
+      ],
+      "blocks": [
+        "CONFLICT"
+      ],
+      "question": null,
+      "sources": [
+        "NEWS17",
+        "VN03",
+        "US02"
+      ],
+      "guidance": "Nếu nghi ngờ giao dịch, hãy liên hệ ngay với ngân hàng hoặc đơn vị chuyển tiền qua kênh chính thức để báo sự việc và hỏi cách xử lý.",
+      "positive": "Người dùng xác nhận đã chuyển một phần hoặc toàn bộ trong giao dịch đang xét.",
+      "negative": "Mới nhận yêu cầu hoặc đang chuẩn bị, giao dịch cũ không liên quan.",
+      "aliases": [],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "PAUSE",
+        "VERIFY"
+      ],
+      "priority": 3,
+      "provider_allowed": false
+    },
+    {
+      "id": "K15",
+      "version": 6,
+      "title": "Sau khi đã chia sẻ thông tin đăng nhập",
+      "requires": [
+        "AUTH",
+        "SECRET_SHARED"
+      ],
+      "blocks": [
+        "CONFLICT"
+      ],
+      "question": null,
+      "sources": [
+        "NEWS16",
+        "NEWS17",
+        "VN03",
+        "US02",
+        "HELP02"
+      ],
+      "guidance": "Hãy mở kênh bảo mật chính thức của dịch vụ ngay. Nếu đã lộ mật khẩu, hãy đổi mật khẩu đó. Nếu liên quan tài khoản ngân hàng, hãy liên hệ ngân hàng ngay qua kênh chính thức.",
+      "positive": "Đã xác nhận chia sẻ bí mật đăng nhập của yêu cầu hiện tại.",
+      "negative": "Chỉ nhận mã, tự nhập hoặc chưa chia sẻ cho bên liên hệ.",
+      "aliases": [],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "PAUSE"
+      ],
+      "priority": 1,
+      "provider_allowed": false
+    },
+    {
+      "id": "K16",
+      "version": 6,
+      "title": "Phạm vi nhãn bản dịch hoặc minh họa",
+      "requires": [
+        "DISCLOSE",
+        "OTHER_DECLARED"
+      ],
+      "blocks": [
+        "CONFLICT",
+        "AI_DECLARED"
+      ],
+      "question": null,
+      "sources": [
+        "NEWS18",
+        "YT02",
+        "PROV01"
+      ],
+      "guidance": "Phần mô tả cho biết cách video được giới thiệu. Chỉ từ mô tả này, Vee chưa thể xác minh video đã được tạo hoặc chỉnh sửa thế nào.",
+      "positive": "Mô tả ghi có dịch, thuyết minh hoặc dựng minh họa, không kèm nhãn AI cụ thể.",
+      "negative": "Không xem được mô tả hoặc đồng thời có thông tin AI được xác nhận.",
+      "aliases": [],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "NO_MATCH"
+      ],
+      "priority": 21,
+      "provider_allowed": false
+    },
+    {
+      "id": "K17",
+      "version": 1,
+      "title": "Không liên hệ được người thân",
+      "requires": [
+        "PAY",
+        "FAMILY_REQUEST",
+        "CHECK_UNREACHABLE"
+      ],
+      "blocks": [
+        "CONFLICT",
+        "MONEY_SENT",
+        "CHECK_COMPLETE"
+      ],
+      "question": null,
+      "sources": [
+        "NEWS01",
+        "US01"
+      ],
+      "guidance": "Nếu chưa liên lạc được trực tiếp, hãy thử nhờ một người thân khác xác nhận yêu cầu.",
+      "positive": "Người tự nhận là người thân nhờ chuyển tiền, người xem đã thử liên hệ nhưng không được.",
+      "negative": "Chưa thử gọi hoặc đã xác minh qua kênh độc lập.",
+      "aliases": [
+        "nhờ người nhà xác nhận"
+      ],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "VERIFY",
+        "PAUSE"
+      ],
+      "priority": 8,
+      "provider_allowed": false
+    },
+    {
+      "id": "K18",
+      "version": 1,
+      "title": "Đối chiếu thanh toán QR tại cửa hàng",
+      "requires": [
+        "PAY",
+        "STORE_QR"
+      ],
+      "blocks": [
+        "CONFLICT",
+        "MONEY_SENT",
+        "RECIPIENT_CHECKED"
+      ],
+      "question": null,
+      "sources": [
+        "NEWS03",
+        "BANK01",
+        "POL02"
+      ],
+      "guidance": "Đối chiếu tên bên nhận với cửa hàng và kiểm tra số tiền trên màn hình trước khi xác nhận.",
+      "positive": "Người xem chuẩn bị trả tiền tại cửa hàng bằng mã QR.",
+      "negative": "QR chỉ dẫn đến thực đơn hoặc đã đối chiếu đúng người nhận.",
+      "aliases": [
+        "thanh toán bằng mã QR"
+      ],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "VERIFY",
+        "PAUSE"
+      ],
+      "priority": 9,
+      "provider_allowed": false
+    },
+    {
+      "id": "K19",
+      "version": 1,
+      "title": "Đường dẫn cài VNeID được gửi riêng",
+      "requires": [
+        "APP",
+        "VNEID_LINK"
+      ],
+      "blocks": [
+        "CONFLICT",
+        "APP_INSTALLED"
+      ],
+      "question": null,
+      "sources": [
+        "NEWS04",
+        "VN02"
+      ],
+      "guidance": "Với VNeID, hãy tự tìm ứng dụng chính thức trên App Store hoặc Google Play. Tránh cài từ đường dẫn người gọi gửi.",
+      "positive": "Người gọi gửi đường dẫn yêu cầu cài VNeID.",
+      "negative": "Hướng dẫn chung hoặc đã cài đặt.",
+      "aliases": [
+        "cài định danh điện tử từ liên kết"
+      ],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "VERIFY",
+        "PAUSE"
+      ],
+      "priority": 6,
+      "provider_allowed": false
+    },
+    {
+      "id": "K20",
+      "version": 1,
+      "title": "Hỗ trợ sinh trắc học tự xưng Vietcombank",
+      "requires": [
+        "APP",
+        "VCB_BIO_LINK"
+      ],
+      "blocks": [
+        "CONFLICT",
+        "APP_INSTALLED"
+      ],
+      "question": null,
+      "sources": [
+        "NEWS05",
+        "BANK02"
+      ],
+      "guidance": "Đừng mở liên kết lạ để cập nhật sinh trắc học. Hãy tự kiểm tra yêu cầu qua ứng dụng chính thức hoặc điểm giao dịch của Vietcombank.",
+      "positive": "Người tự nhận là nhân viên Vietcombank gửi link lạ để hỗ trợ sinh trắc học.",
+      "negative": "Ngân hàng khác, không rõ tổ chức hoặc đã cài.",
+      "aliases": [
+        "hỗ trợ sinh trắc học Vietcombank"
+      ],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "VERIFY",
+        "PAUSE"
+      ],
+      "priority": 7,
+      "provider_allowed": false
+    },
+    {
+      "id": "K21",
+      "version": 1,
+      "title": "Đòi phí để lấy lại khoản tiền đã mất",
+      "requires": [
+        "PAY",
+        "REFUND_FEE"
+      ],
+      "blocks": [
+        "CONFLICT",
+        "MONEY_SENT"
+      ],
+      "question": null,
+      "sources": [
+        "NEWS06",
+        "POL01",
+        "US03"
+      ],
+      "guidance": "Nếu có người đề nghị thu hồi tiền đã mất và yêu cầu nộp phí trước, hãy kiểm tra qua kênh chính thức trước khi trả thêm tiền.",
+      "positive": "Sau khi mất tiền, một bên khác đề nghị giúp thu hồi với điều kiện chuyển phí.",
+      "negative": "Phí khôi phục tài khoản hoặc hoàn hàng bình thường.",
+      "aliases": [
+        "phí thu hồi tiền bị lừa"
+      ],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "VERIFY",
+        "PAUSE"
+      ],
+      "priority": 5,
+      "provider_allowed": false
+    },
+    {
+      "id": "K22",
+      "version": 1,
+      "title": "Tên giống người quen nhưng chưa xác minh",
+      "requires": [
+        "PAY",
+        "FAMILY_REQUEST",
+        "NAME_ONLY"
+      ],
+      "blocks": [
+        "CONFLICT",
+        "MONEY_SENT",
+        "CHECK_COMPLETE",
+        "RECIPIENT_CHECKED",
+        "CHECK_UNREACHABLE"
+      ],
+      "question": null,
+      "sources": [
+        "NEWS02",
+        "US01"
+      ],
+      "guidance": "Tên trùng với người quen vẫn chưa đủ để xác nhận yêu cầu. Hãy đối chiếu qua một kênh bạn đã biết từ trước.",
+      "positive": "Người thân nhờ vay và người xem mới chỉ so tên hiển thị.",
+      "negative": "Đã xác minh độc lập hoặc thực sự sai người nhận.",
+      "aliases": [
+        "tên tài khoản trùng tên người quen"
+      ],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "VERIFY",
+        "PAUSE"
+      ],
+      "priority": 10,
+      "provider_allowed": false
     }
   ]
 }

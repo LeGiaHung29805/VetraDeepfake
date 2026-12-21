@@ -1,7 +1,7 @@
 {
-  "format": "vee-review/0.1",
-  "kind": "session",
+  "format": "vee-review/0.4",
   "scope": "DRAFT_ONLY",
+  "kind": "session",
   "locale": "vi",
   "items": [
     {
@@ -24,7 +24,12 @@
       "sources": [
         "US01",
         "HAX01"
-      ]
+      ],
+      "request": "R0",
+      "bundle": "QB-C.2",
+      "release": "TEST_R4",
+      "reserved": 0,
+      "dispatches": 0
     },
     {
       "id": "STEP_1",
@@ -46,7 +51,12 @@
       "sources": [
         "US01",
         "HAX01"
-      ]
+      ],
+      "request": "R0",
+      "bundle": "QB-C.2",
+      "release": "TEST_R4",
+      "reserved": 0,
+      "dispatches": 0
     },
     {
       "id": "STEP_2",
@@ -70,7 +80,12 @@
       "sources": [
         "US01",
         "HAX01"
-      ]
+      ],
+      "request": "R0",
+      "bundle": "QB-C.2",
+      "release": "TEST_R4",
+      "reserved": 0,
+      "dispatches": 0
     },
     {
       "id": "STEP_3",
@@ -94,7 +109,12 @@
       "sources": [
         "US01",
         "HAX01"
-      ]
+      ],
+      "request": "R0",
+      "bundle": "QB-C.2",
+      "release": "TEST_R4",
+      "reserved": 0,
+      "dispatches": 0
     },
     {
       "id": "STEP_4",
@@ -118,7 +138,12 @@
       "sources": [
         "US01",
         "HAX01"
-      ]
+      ],
+      "request": "R0",
+      "bundle": "QB-C.2",
+      "release": "TEST_R4",
+      "reserved": 0,
+      "dispatches": 0
     },
     {
       "id": "STEP_5",
@@ -140,7 +165,12 @@
       "sources": [
         "US01",
         "HAX01"
-      ]
+      ],
+      "request": "R0",
+      "bundle": "QB-C.2",
+      "release": "TEST_R4",
+      "reserved": 0,
+      "dispatches": 0
     },
     {
       "id": "STEP_6",
@@ -162,7 +192,12 @@
       "sources": [
         "US01",
         "HAX01"
-      ]
+      ],
+      "request": "R0",
+      "bundle": "QB-C.2",
+      "release": "TEST_R4",
+      "reserved": 0,
+      "dispatches": 0
     }
   ]
 }

@@ -1,29 +1,41 @@
-# Agent 006 · Dữ liệu và ràng buộc
+# 006 · Dữ liệu và ràng buộc
 
-[Đặc tả](spec.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Đo lường](../metrics.md#m006)
+[Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M006](../metrics.md#m006) · [Đọc 29 mẫu](catalog.md)
 
-[templates · 22 dòng](samples/templates.json) · [Schema](contracts/templates.schema.json)
+Bản hiển thị là một khối hành động cùng phần giải thích tùy chọn. Mẫu dấu * chỉ bổ sung thông báo khi sự kiện giao diện thật sự xảy ra. Chỉ cho phép slot channel, fact, before, after từ từ điển kiểm soát. Loại biến thiếu, thừa hoặc chèn văn bản. fallback phải cùng action, không tạo vòng. Không dùng LIMIT_SYNC khi chỉ có thông tin công bố. Từ vựng trình bày và danh sách diễn đạt được duyệt cùng version.
 
-## Quy tắc hiển thị
+Tệp explanation là cặp đầu vào và đầu ra mô phỏng. Chỉ allowed và action được xem xét cho đầu vào, chỉ output là phần sinh. Bí danh do máy chủ ánh xạ lại theo hồ sơ. Mẫu SIM_ONE mô phỏng EXT_8. E1 là PAY và U1 là lời người xem xác nhận kết quả liên hệ ở Q10. Không có thẻ để dẫn, không gửi ngữ cảnh nguyên văn. OUT_1 là MATCH K10 ở hồ sơ khác. OUT_2 và OUT_3 dùng chung R1. used là tổng lượt đã chiếm, còn dispatches trong routes chỉ là lần gửi ở nhánh đó. gate trỏ đến eligibility của 001, lookup là kết quả lúc quyết định, outcome là sự kiện sau đó. Mọi trường phục vụ thử nghiệm nằm ngoài hợp đồng công khai hiện tại.
 
-`action` giới hạn mẫu theo quyết định đã có. Dấu * dành cho thông báo phụ. `requires` là phép AND trên mã có nguồn và sự kiện giao diện. `slots` phải trùng chính xác tên biến trong `text`. `fallback` trỏ mẫu cơ bản cùng hành động, OMIT nếu có thể bỏ thông báo phụ, null tại mẫu cơ bản. Từ chối vòng lặp và mã lạ.
+## Cặp mẫu và JSON Schema 2020-12
 
-| Nhóm | Mã | Điều kiện |
+| Tập | Số dòng | Hợp đồng |
+|---|---:|---|
+| [question_hints](samples/question_hints.json) | 5 | [question_hints.schema.json](contracts/question_hints.schema.json) |
+| [templates](samples/templates.json) | 29 | [templates.schema.json](contracts/templates.schema.json) |
+| [responses](samples/responses.json) | 8 | [responses.schema.json](contracts/responses.schema.json) |
+| [routes](samples/routes.json) | 21 | [routes.schema.json](contracts/routes.schema.json) |
+| [explanation](samples/explanation.json) | 1 | [explanation.schema.json](contracts/explanation.schema.json) |
+
+Gói vee-review/0.4 chỉ dùng duyệt nội bộ. Không đưa trực tiếp vào API. Kiểm thêm điều kiện liên tệp, tính duy nhất và nguồn tại [bộ kiểm tĩnh](../validate_review.py).
+
+## Thứ tự ghép theo tình trạng
+
+- Đọc trạng thái đã làm trước khi chọn hướng dẫn. Nếu có CHECK_COMPLETE, không nhắc lại việc liên hệ qua cùng kênh. Nếu CHECK_DENIED, nêu đây là lời người xem và ưu tiên đối chiếu bất đồng. Với CHECK_CONFIRMED, giữ khuyến nghị do luật quyết định và thu hẹp bước tiếp theo vào phần còn chưa kiểm.
+- Gắn từng mệnh đề vào một ý như hành động, căn cứ, bước đã làm, bước kế hoặc giới hạn. So theo ý và hành động cụ thể, không chỉ so chuỗi. Loại nhắc lại từ mẫu hoặc thẻ phụ. Bỏ câu phụ khi không còn ích lợi. Khi hai lý do mâu thuẫn, nêu nguồn mỗi bên, dừng diễn giải sinh và giữ nguồn độc lập để người xem có thể sửa.
+- Khi không có thẻ phù hợp vẫn có thể ghép lý do từ nhãn quan sát và tự khai đã xác nhận. Chỉ dùng mẫu nền khi các mệnh đề không còn được phép. Không gợi ý tự tải thêm dữ liệu riêng tư. Không biến mất quyền xem thành một phản hồi mặc định.
+
+## Gợi ý cục bộ sau Q15 và Q18
+
+Năm gợi ý này nằm dưới câu vừa trả lời, tách khỏi 29 mẫu kết quả. Chỉ hiển thị nếu tín hiệu còn hiệu lực trong cùng yêu cầu, nguồn và câu chữ được duyệt, người xem chưa thực hiện bước đó và nội dung chưa xuất hiện ở thẻ chính. Không thay thế hành động, không ghi P1, không truyền LLM. Nếu thiếu gợi ý cho một nhánh hữu ích, bỏ qua cả câu. Dừng hiển thị khi rút ngữ cảnh hoặc thu hồi nguồn. Các mẫu đều đang chờ duyệt.
+
+| Câu | Tín hiệu | Gợi ý |
 |---|---|---|
-| Nền | BASE_PAUSE, BASE_VERIFY, BASE_INSUFFICIENT, BASE_NO_MATCH | Luôn sẵn tiếng Việt cục bộ khi còn quyền |
-| Cụ thể | AUTH_NOW, PAY_NOW, PAY_CHECK, SOURCE_CHECK | Lần lượt theo AUTH, PAY+PRESS, PAY hoặc CONFLICT và hành động của mẫu |
-| Giới hạn | LIMIT_SYNC, ABSENT | Phép đo và xác nhận hợp lệ, hoặc thiếu kênh |
-| Thao tác | PROPOSE, ACCEPT, DECLINE, RETRACT, UNCLEAR, SECRET, STOP, CHANGE | Chỉ phản hồi lệnh thực tế hoặc lỗi nhập đã kiểm |
-| Vòng đời | WITHDRAWN, TIMEOUT, RELOAD, FINAL | Nguồn bị rút, hết giờ, lệch phiên, chốt thành công |
+| Q15 | REMOTE_CONTROL_REQUEST | Nếu chưa xác minh được bên hỗ trợ, đừng cho họ điều khiển thiết bị của bạn. |
+| Q15 | SCREEN_VIEW_REQUEST | Không chia sẻ màn hình với bên hỗ trợ chưa xác minh. Thông báo riêng tư có thể hiện trên màn hình. |
+| Q18 | COMPARE_WORDS | Hãy đối chiếu cùng một câu ở hai bản, kể cả lời nói ngay trước và sau câu đó. |
+| Q18 | COMPARE_CONTEXT | Hãy xem đoạn trước và sau phần trích ở bản dài hơn để kiểm tra ngữ cảnh. |
+| Q18 | COMPARE_CAPTION | Hãy tách lời trong video khỏi tiêu đề và chú thích của từng bài đăng. |
 
-1. Kiểm quyền trước khi dựng. Không hiển thị bản cũ nếu đã mất quyền. Chọn đúng một mẫu nền hoặc một mẫu cụ thể cùng hành động. PAUSE ưu tiên AUTH_NOW rồi PAY_NOW. VERIFY ưu tiên SOURCE_CHECK khi xung đột rồi PAY_CHECK. Luôn hiện cảnh báo trước mọi lời giải thích hoặc yêu cầu xác nhận.
-2. Chỉ thêm thông báo có căn cứ hiện hành. Mã SOURCE_CHECK ở đây là ID mẫu, độc lập với cờ xét Q07/Q08. `MISSING_CHANNEL` do lớp hiển thị ánh xạ từ kênh thiếu, tương ứng `CHANNEL_MISSING` của bộ ca. Không dùng LIMIT_SYNC khi thiếu phép đo, nguồn bị rút hoặc DUBBED không còn YES.
-3. `fact` lấy nhãn tiếng Việt từ từ điển ghim. `channel` thuộc hình ảnh, âm thanh hoặc cả hai. `before`, `after` là nhãn của hai quyết định thực sự khác nhau cùng hồ sơ. Cấm chuỗi chat, URL, tên, số, lời thoại và biểu thức. Kết xuất văn bản thuần. Bất kỳ biến thiếu, thừa, sai nguồn hoặc chưa lọc đều bỏ biến thể và dùng fallback. Thiếu mẫu nền thì dùng câu dự phòng đã kiểm của backend cùng hành động, ghi lỗi bản phát hành.
-4. Không tự tạo số đo, dẫn đoạn hoặc trích dẫn nguồn ngoài. Giữ riêng nội dung từ 005. Một thông báo trạng thái cho một thay đổi, không giành tiêu điểm và không lặp lúc tải lại. Bố trí điều khiển xác nhận, từ chối, dừng và sửa có nhãn rõ. Ghi nhận lỗi theo ID, không ghi văn bản.
-5. Kiểm mẫu qua giao diện hiện có trước khi mở thêm trường. Nếu không biểu diễn được thông báo, dùng trạng thái đã công bố hoặc chờ duyệt hợp đồng. V3 mô phỏng chỉ thay lời diễn đạt phần được phép theo [001](../001-agent-orchestration/contracts/orchestration.md).
+## Nguồn hiển thị và điều kiện theo phạm vi
 
-## Đối chiếu trường
-
-Áp [quy ước chung](../README.md#du-lieu). Tên trước dấu chấm chỉ tập mẫu, sau dấu chấm là trường mỗi dòng. Kiểu, giá trị được phép, giới hạn và điều kiện bắt buộc nằm trong schema tương ứng.
-
-- `templates.id`, `templates.action`, `templates.text`, `templates.requires`, `templates.slots`, `templates.fallback`, `templates.sources`.
+Với MATCH, citations chứa mã nguồn của thẻ để giao diện hiển thị tên và liên kết đã duyệt từ sổ nguồn. Với MISS, danh sách này rỗng. refs của EXPLAIN chỉ trỏ tới bằng chứng cục bộ của hồ sơ. Mẫu MISMATCH_NOW cũ đi với K08 khi thực sự có xác nhận khác bên nhận dự kiến. Nếu mới biết khác tên, dùng BASE_PAUSE và giải thích đúng sự kiện khác tên. APP chỉ do chia sẻ màn hình không dùng APP_DONE hoặc APP_REVIEW. Các gợi ý Q15 của QB-C.2 được giữ để đối chiếu, không tự phát theo đáp án của bản nền.

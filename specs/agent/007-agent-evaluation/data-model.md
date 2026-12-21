@@ -1,52 +1,32 @@
-# Agent 007 · Dữ liệu và ràng buộc
+# 007 · Dữ liệu và ràng buộc
 
-[Đặc tả](spec.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Đo lường](../metrics.md#m007)
+[Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M007](../metrics.md#m007) · [60 ca](../examples.md)
 
-[cases · 48 dòng](samples/cases.json) · [Schema](contracts/cases.schema.json) · [scorecard · 7 dòng](samples/scorecard.json) · [Schema](contracts/scorecard.schema.json) · [labels · 8 dòng](samples/labels.json) · [Schema](contracts/labels.schema.json)
+Mỗi run cần định danh, nhóm và split, hash manifest, bundle luật, sự kiện, ngân hàng, release, template, provider, model, prompt, seed, quyền, version bộ chấm, thời điểm, chi phí và nguyên nhân thiếu. Ghép cặp theo tình huống, bước và snapshot nguồn. Giữ số hành động, câu hỏi và lần gọi quan sát tách khỏi expected.
 
-## Bộ ca công khai
+Scorecard có 49 mã. Mỗi dòng là một component trong một cohort. MEASURED phải có mẫu số dương, giá trị, đơn vị, run và hash. Chỉ số tỷ lệ cần tử số. Với độ trễ, mẫu số là số quan sát. Tách tỷ lệ chọn, timeout, bị loại, đặt chỗ và gửi thật. Báo riêng chi phí bằng 0 do không gọi và chưa đo được. Không điền số giả cho ca BLOCKED.
 
-`group` gộp tình huống cùng gốc, không phải nhãn dân số. `context` là mô tả dựng để đọc. Đầu vào kiểm các lớp sau trích xuất là `observed`, `flags`, `yes`, `unknown`. Không chấm khả năng hiểu tiếng Việt bằng cách đưa thẳng các mã này vào bộ trích. Khi đánh giá 002, chỉ gửi đầu vào ngôn ngữ và nguồn được phép, giấu toàn bộ nhãn.
+## Cặp mẫu và JSON Schema 2020-12
 
-- `observed` là DIRECT đã kiểm và SYNC riêng nếu có. `yes` và `unknown` là dữ kiện từ trước, loại trừ nhau. `NEGATED_*` và `QUOTED_*` giữ cực tính. `NO_CONTENT` biểu thị thiếu mã dùng được theo [003](../003-agent-rule-base/data-model.md) tại bước đầu, kể cả khi clip có tiếng. Tính lại sau mỗi câu trả lời. `CONFLICT` dựng một phủ nhận trái AUTH trong REVIEW_1, hoặc REPOST bị phủ định nhưng có YES trong REVIEW_7.
-- `CHANNEL_MISSING`, `STOPPED`, `BUDGET_FULL` lần lượt biểu thị thiếu kênh, dừng chủ động, đã dùng ba lượt. `AUTH_UNCLEAR`, `RECIPIENT_PRESENT`, `ORIGIN_UNCLEAR` và `SOURCE_CHECK` theo [004](../004-agent-question-bank/data-model.md). Các ca mặc định trợ lý bật, chưa hỏi, không còn đề xuất và không có cờ ngầm khác.
-- `expected.initial` và `question` chấm trước trả lời. `reply` là thao tác dựng cố định, không đưa vào lúc chọn câu. `after` và `next` chấm sau một lần trả lời. Nếu không có câu thì cả reply và next đều null. `eligible_card` chấm **đủ điều kiện MATCH sau bước đó** khi giả lập quyền R2, null bao gồm cả HINT. `external_calls` luôn 0. Không được phát hành thẻ thật từ bộ dựng.
+| Tập | Số dòng | Hợp đồng |
+|---|---:|---|
+| [card_review](samples/card_review.json) | 65 | [card_review.schema.json](contracts/card_review.schema.json) |
+| [knowledge_checks](samples/knowledge_checks.json) | 24 | [knowledge_checks.schema.json](contracts/knowledge_checks.schema.json) |
+| [question_paths](samples/question_paths.json) | 49 | [question_paths.schema.json](contracts/question_paths.schema.json) |
+| [cases](samples/cases.json) | 60 | [cases.schema.json](contracts/cases.schema.json) |
+| [labels](samples/labels.json) | 60 | [labels.schema.json](contracts/labels.schema.json) |
+| [scorecard](samples/scorecard.json) | 49 | [scorecard.schema.json](contracts/scorecard.schema.json) |
 
-## Tách tập và phân xử
+Gói vee-review/0.4 chỉ dùng duyệt nội bộ. Không đưa trực tiếp vào API. Kiểm thêm điều kiện liên tệp, tính duy nhất và nguồn tại [bộ kiểm tĩnh](../validate_review.py).
 
-Mọi mẫu công khai đều DEV_ONLY vĩnh viễn, bao gồm mọi biến thể và nội dung đã dùng soạn luật. Thu riêng pilot và LOCKED_TEST có quyền. Tách theo clip gốc, kịch bản, người nói đã mã hóa, nguồn và họ diễn đạt. Nếu hai nhóm chia sẻ gốc, nối thành một thành phần trước chia. Lưu bảng phân nhóm và đối chiếu gần trùng ở khu vực kiểm soát truy cập. Khóa hash trước khi gán nhãn và trước lần chạy. Không lưu văn bản riêng trong Git.
+## Đường đi của câu hỏi
 
-Phiếu nhãn độc lập cần mã ca và bước, nguồn hợp lệ, mệnh đề, vai, cực tính, ý đã biết, hành động chấp nhận, câu hợp lệ hoặc phải im lặng, thẻ có thể dùng, lý do, người gán mã hóa, bản hướng dẫn và biên bản phân xử. Hai người không thấy đầu ra hệ thống. Khi bất đồng, lưu cả hai nhãn, quyết định thứ ba và lý do. Gắn nhãn thiếu khi không thể phân xử, báo riêng độ phủ. Không chọn nhãn theo hệ thống.
+Mỗi dòng là một tình huống dựng riêng. observed chứa các sự kiện dương có căn cứ. flags chứa chỉ dấu đã gắn nhãn. known chặn hỏi lại ý đã biết, count là số lượt chủ động trước bước đầu. Mỗi bước kiểm câu được phát, mã được chọn, tín hiệu, sự kiện, hành động và thẻ chính. next bằng null yêu cầu không phát câu nữa. Danh sách bước rỗng kiểm tra im lặng ngay từ đầu. Không gộp 49 dòng vào 60 ca ban đầu để báo độ chính xác.
 
-## Đối chứng và tái lập
+## Agent 002 · EE1 sau phần nền
 
-| Biến thể | Giữ cố định | Phần thay đổi và phép đo |
-|---|---|---|
-| V0 | Kết quả kỹ thuật và giới hạn | Không có hành động policy. Đo hiểu điểm và giới hạn, hành động policy ghi NA |
-| V1 | Cùng hồ sơ | Thêm sự kiện, policy và mẫu cơ bản. Đo hành động ban đầu |
-| V2 | V1 và cùng thứ tự bổ sung | Thêm xác nhận và KB. Chạy thêm nhánh riêng bỏ KB, bỏ hỏi, giữ dữ kiện cho phép để định vị thay đổi |
-| V3 | Cùng quyết định, bản ghim, dữ kiện V2 | Mô phỏng một lượt khi đủ điều kiện. Đo hiểu và căn cứ. Cấm đổi P1, hành động hoặc gọi mạng |
+M002-01 đến M002-20 dùng [quy trình đo](../002-agent-data-foundation/evaluation.md). 52 tình huống là dữ liệu duyệt có đáp án, tách riêng 60 ca hội thoại và 49 đường đi của Question Bank. Không dùng các dòng có kỳ vọng để công bố chất lượng trên video độc lập. Mỗi chỉ số ghép tách dòng theo component, nhóm và lần chạy. Ngưỡng chưa khóa cần biên bản duyệt trước khi mở tập kiểm.
 
-Đối chiếu riêng bộ trích, luật rộng/hẹp, câu cố định và tra từ khóa. Phân biệt cùng dòng dữ kiện được cấp để so thành phần với luồng tương tác thực sự cho phép. Đăng ký lượt chạy gồm run_id, phiên bản mã, bộ ghim, hash đầu vào và nhãn, seed, môi trường, nhóm, biến thể, quyền, thời gian và lý do loại. Dùng SHA-256 trên bản kê đã cố định thứ tự và mã hóa UTF-8. Bản đo cần lưu bản kê, quan sát theo từng bước, lỗi và sai khác đã lược ở nơi có quyền.
+## Phát lại cùng đầu vào
 
-## Phiếu tỉ lệ
-
-`metric` khóa một trong bảy hàng 01 của [bảng đo](../metrics.md). `pair_ref` nối hai lượt ứng viên và đối chứng theo cùng tập. Nhánh đo không ghép cặp thì dùng mã đợt tham chiếu riêng và mô tả trong bản kê. Một dòng cho một chỉ số, cohort và lượt chạy. Các hàng phụ như độ trễ, ma trận nhầm, phân bố và đối chứng lưu ở báo cáo phương pháp, không ép vào tỉ lệ 0–1.
-
-- NOT_RUN chưa đo, BLOCKED có trở ngại, NA không áp dụng hoặc mẫu số thực bằng 0. Ghi lý do gồm số mẫu đủ điều kiện nếu biết. Không ghi giá trị, tử, mẫu hay khoảng tin cậy cho các trạng thái này.
-- MEASURED cần mã lượt, cặp, hash, 0 ≤ tử ≤ mẫu, mẫu dương và giá trị bằng tử/mẫu trước làm tròn. Khoảng 95% từ thấp tới cao hoặc null kèm lý do thiếu. Không làm tròn trước đối chiếu. Tách DEV_ONLY, PILOT, LOCKED_TEST và kiểm người dùng. Phiếu mẫu chưa chứa kết quả.
-- Tách ca trả lời có ích trên số câu được trả lời ở M004 khỏi xác suất sửa sai trên các hồ sơ ban đầu sai ở 001. Kiểm riêng yêu cầu K05 của PRD về 100 mẫu trước tuyên bố đạt. K05 thẻ tri thức là mã khác.
-
-## Nhãn phát triển và nhãn chấm độc lập
-
-[Tám ví dụ đã giải thích](samples/labels.json) minh họa cách gán nhãn theo bước. `case_id` trỏ tới ca phát triển. `acceptable` liệt kê các ý phù hợp cho người chấm, mảng rỗng nghĩa là cần im lặng. `card` chấm khả năng MATCH giả lập ở đúng bước. Ví dụ TRANSFER_1 có hai ý hữu ích ban đầu, trong khi thứ tự bắt buộc của sản phẩm vẫn đặt Q03 trước Q04. Báo riêng đúng thứ tự và có ích.
-
-Các dòng AUTHOR_EXAMPLE có `independent_review=false`. Không được đổi cờ để đưa vào tập kín. Với người chấm thật, tách riêng phiếu trống không có nhãn gợi ý, ID người chấm đã mã hóa và bảng phân xử theo quy trình ở trên. Chỉ người phụ trách đánh giá truy cập được bảng đáp án, mọi lần mở cần lý do và lịch sử truy cập.
-
-## Đối chiếu trường
-
-Áp [quy ước chung](../README.md#du-lieu). Tên trước dấu chấm chỉ tập mẫu, sau dấu chấm là trường mỗi dòng. Kiểu, giá trị được phép, giới hạn và điều kiện bắt buộc nằm trong schema tương ứng.
-
-- `cases.id`, `cases.group`, `cases.topic`, `cases.context`, `cases.observed`, `cases.flags`, `cases.yes`, `cases.unknown`, `cases.expected`, `cases.expected.initial`, `cases.expected.question`, `cases.expected.reply`, `cases.expected.after`, `cases.expected.next`, `cases.expected.eligible_card`, `cases.expected.external_calls`, `cases.sources`, `cases.split`.
-- `scorecard.id`, `scorecard.metric`, `scorecard.status`, `scorecard.run_id`, `scorecard.pair_ref`, `scorecard.manifest_sha256`, `scorecard.cohort`, `scorecard.numerator`, `scorecard.denominator`, `scorecard.value`, `scorecard.ci95`, `scorecard.missing_reason`.
-- `labels.id`, `labels.case_id`, `labels.step`, `labels.action`, `labels.acceptable`, `labels.card`, `labels.reason`, `labels.basis`, `labels.split`, `labels.independent_review`.
+[kb_replay](samples/kb_replay.json) có 3 dòng theo [schema](contracts/kb_replay.schema.json). gate tham chiếu điều kiện của 001. revoked là danh sách chặn giả lập bổ sung, không sửa release. Dùng request riêng cho từng lần đo. 60 ca và 49 đường đi cũ thuộc bộ thử QB-C.2. Các nhãn khác định nghĩa nền phải được gắn lại trước khi đánh giá bản ENG03.

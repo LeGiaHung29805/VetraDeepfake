@@ -1,0 +1,407 @@
+{
+  "format": "vee-review/0.4",
+  "scope": "DRAFT_ONLY",
+  "kind": "patterns",
+  "locale": "vi",
+  "edition": "EE1",
+  "items": [
+    {
+      "id": "PT_AUTH_1",
+      "event": "AUTH",
+      "sequence": [
+        "LX_AUTH_A",
+        "LX_AUTH_B"
+      ],
+      "max_gap": 6,
+      "exclude": "LX_AUTH_X",
+      "gate": "SHARE_SECRET",
+      "output": "CANDIDATE",
+      "match": "Gửi cho anh mật khẩu nhé",
+      "counter": "Gửi mã đơn hàng cho bên giao hàng",
+      "sources": [
+        "US04",
+        "POL03"
+      ]
+    },
+    {
+      "id": "PT_AUTH_2",
+      "event": "AUTH",
+      "sequence": [
+        "LX_AUTH_C",
+        "LX_AUTH_B"
+      ],
+      "max_gap": 6,
+      "exclude": "LX_AUTH_X",
+      "gate": "SHARE_SECRET",
+      "output": "CANDIDATE",
+      "match": "Nhắn lại mã đăng nhập cho tôi",
+      "counter": "Gửi mã đơn hàng cho bên giao hàng",
+      "sources": [
+        "US04",
+        "POL03"
+      ]
+    },
+    {
+      "id": "PT_PAY_1",
+      "event": "PAY",
+      "sequence": [
+        "LX_PAY_A",
+        "LX_PAY_B"
+      ],
+      "max_gap": 6,
+      "exclude": "LX_PAY_X",
+      "gate": "PAY_REQUEST",
+      "output": "CANDIDATE",
+      "match": "Chị chuyển hộ em ba triệu được không",
+      "counter": "Chuyển hồ sơ này cho tôi",
+      "sources": [
+        "US01",
+        "POL03",
+        "AU02"
+      ]
+    },
+    {
+      "id": "PT_PAY_2",
+      "event": "PAY",
+      "sequence": [
+        "LX_PAY_C",
+        "LX_PAY_B"
+      ],
+      "max_gap": 6,
+      "exclude": "LX_PAY_X",
+      "gate": "PAY_REQUEST",
+      "output": "CANDIDATE",
+      "match": "Chi hộ tiền nhà giúp chị",
+      "counter": "Chuyển hồ sơ này cho tôi",
+      "sources": [
+        "US01",
+        "POL03",
+        "AU02"
+      ]
+    },
+    {
+      "id": "PT_PRESS_1",
+      "event": "PRESS",
+      "sequence": [
+        "LX_PRESS_A",
+        "LX_PRESS_B"
+      ],
+      "max_gap": 6,
+      "exclude": "LX_PRESS_X",
+      "gate": "COERCION",
+      "output": "CANDIDATE",
+      "match": "Chuyển ngay kẻo mất lượt, không kịp kiểm tra đâu",
+      "counter": "Gấp áo giúp tôi",
+      "sources": [
+        "US01",
+        "POL03"
+      ]
+    },
+    {
+      "id": "PT_PRESS_2",
+      "event": "PRESS",
+      "sequence": [
+        "LX_PRESS_C",
+        "LX_PRESS_D"
+      ],
+      "max_gap": 6,
+      "exclude": "LX_PRESS_X",
+      "gate": "COERCION",
+      "output": "CANDIDATE",
+      "match": "Không được gọi lại kiểm tra trước khi trả",
+      "counter": "Gấp áo giúp tôi",
+      "sources": [
+        "US01",
+        "POL03"
+      ]
+    },
+    {
+      "id": "PT_APP_1",
+      "event": "APP",
+      "sequence": [
+        "LX_APP_A",
+        "LX_APP_B"
+      ],
+      "max_gap": 6,
+      "exclude": "LX_APP_X",
+      "gate": "DEVICE_REQUEST",
+      "output": "CANDIDATE",
+      "match": "Cài đặt ứng dụng này nhé",
+      "counter": "Xem ảnh ứng dụng giúp tôi",
+      "sources": [
+        "NEWS04",
+        "POL03"
+      ]
+    },
+    {
+      "id": "PT_APP_2",
+      "event": "APP",
+      "sequence": [
+        "LX_APP_C",
+        "LX_APP_D"
+      ],
+      "max_gap": 6,
+      "exclude": "LX_APP_X",
+      "gate": "DEVICE_REQUEST",
+      "output": "CANDIDATE",
+      "match": "Bấm vào đường dẫn này đi",
+      "counter": "Xem ảnh ứng dụng giúp tôi",
+      "sources": [
+        "NEWS04",
+        "POL03"
+      ]
+    },
+    {
+      "id": "PT_FIRST_1",
+      "event": "FIRST",
+      "sequence": [
+        "LX_FIRST_A",
+        "LX_FIRST_B"
+      ],
+      "max_gap": 6,
+      "exclude": "LX_FIRST_X",
+      "gate": "UPFRONT_CONDITION",
+      "output": "CANDIDATE",
+      "match": "Đóng phí trước rồi mới làm",
+      "counter": "Tôi vừa thêm người nhận mới",
+      "sources": [
+        "US03",
+        "NEWS11"
+      ]
+    },
+    {
+      "id": "PT_FIRST_2",
+      "event": "FIRST",
+      "sequence": [
+        "LX_FIRST_C",
+        "LX_FIRST_D"
+      ],
+      "max_gap": 6,
+      "exclude": "LX_FIRST_X",
+      "gate": "UPFRONT_CONDITION",
+      "output": "CANDIDATE",
+      "match": "Đặt cọc xong mới hỗ trợ",
+      "counter": "Tôi vừa thêm người nhận mới",
+      "sources": [
+        "US03",
+        "NEWS11"
+      ]
+    },
+    {
+      "id": "PT_MISMATCH_1",
+      "event": "MISMATCH",
+      "sequence": [
+        "LX_MISMATCH_A",
+        "LX_MISMATCH_B"
+      ],
+      "max_gap": 6,
+      "exclude": "LX_MISMATCH_X",
+      "gate": "WRONG_PAYEE",
+      "output": "CONFIRM_ONLY",
+      "match": "Người nhận khác dự kiến và chưa kiểm tra được",
+      "counter": "Tên hiển thị viết tắt",
+      "sources": [
+        "AU02",
+        "NEWS09"
+      ]
+    },
+    {
+      "id": "PT_MISMATCH_2",
+      "event": "MISMATCH",
+      "sequence": [
+        "LX_MISMATCH_C",
+        "LX_MISMATCH_D"
+      ],
+      "max_gap": 6,
+      "exclude": "LX_MISMATCH_X",
+      "gate": "WRONG_PAYEE",
+      "output": "CONFIRM_ONLY",
+      "match": "Sai bên nhận mà tôi chưa xác minh được",
+      "counter": "Tên hiển thị viết tắt",
+      "sources": [
+        "AU02",
+        "NEWS09"
+      ]
+    },
+    {
+      "id": "PT_DUBBED_1",
+      "event": "DUBBED",
+      "sequence": [
+        "LX_DUBBED_A",
+        "LX_DUBBED_B"
+      ],
+      "max_gap": 6,
+      "exclude": "LX_DUBBED_X",
+      "gate": "VOICE_REPLACED",
+      "output": "CONFIRM_ONLY",
+      "match": "Bản này tôi đã lồng tiếng",
+      "counter": "Tôi chèn phụ đề",
+      "sources": [
+        "AV01",
+        "YT01"
+      ]
+    },
+    {
+      "id": "PT_DUBBED_2",
+      "event": "DUBBED",
+      "sequence": [
+        "LX_DUBBED_C",
+        "LX_DUBBED_D"
+      ],
+      "max_gap": 6,
+      "exclude": "LX_DUBBED_X",
+      "gate": "VOICE_REPLACED",
+      "output": "CONFIRM_ONLY",
+      "match": "Tôi thay tiếng gốc bằng lời dịch",
+      "counter": "Tôi chèn phụ đề",
+      "sources": [
+        "AV01",
+        "YT01"
+      ]
+    },
+    {
+      "id": "PT_RECOVER_1",
+      "event": "RECOVER",
+      "sequence": [
+        "LX_RECOVER_A",
+        "LX_RECOVER_B"
+      ],
+      "max_gap": 6,
+      "exclude": "LX_RECOVER_X",
+      "gate": "ACCOUNT_RECOVERY",
+      "output": "CANDIDATE",
+      "match": "Hỗ trợ lấy lại tài khoản",
+      "counter": "Tôi giúp lấy lại tiền",
+      "sources": [
+        "HELP02",
+        "NEWS11"
+      ]
+    },
+    {
+      "id": "PT_RECOVER_2",
+      "event": "RECOVER",
+      "sequence": [
+        "LX_RECOVER_C",
+        "LX_RECOVER_B"
+      ],
+      "max_gap": 6,
+      "exclude": "LX_RECOVER_X",
+      "gate": "ACCOUNT_RECOVERY",
+      "output": "CANDIDATE",
+      "match": "Tôi giúp mở khóa tài khoản",
+      "counter": "Tôi giúp lấy lại tiền",
+      "sources": [
+        "HELP02",
+        "NEWS11"
+      ]
+    },
+    {
+      "id": "PT_REPOST_1",
+      "event": "REPOST",
+      "sequence": [
+        "LX_REPOST_A",
+        "LX_REPOST_B"
+      ],
+      "max_gap": 6,
+      "exclude": "LX_REPOST_X",
+      "gate": "REPUBLISHED",
+      "output": "CANDIDATE",
+      "match": "Video được đăng lại từ kênh cũ",
+      "counter": "Tôi vừa tải lại trang",
+      "sources": [
+        "NEWS10",
+        "SEARCH01"
+      ]
+    },
+    {
+      "id": "PT_REPOST_2",
+      "event": "REPOST",
+      "sequence": [
+        "LX_REPOST_C",
+        "LX_REPOST_D"
+      ],
+      "max_gap": 6,
+      "exclude": "LX_REPOST_X",
+      "gate": "REPUBLISHED",
+      "output": "CANDIDATE",
+      "match": "Reup video từ trang trước",
+      "counter": "Tôi vừa tải lại trang",
+      "sources": [
+        "NEWS10",
+        "SEARCH01"
+      ]
+    },
+    {
+      "id": "PT_UNVERIFIED_ORIGIN_1",
+      "event": "UNVERIFIED_ORIGIN",
+      "sequence": [
+        "LX_UNVERIFIED_ORIGIN_A",
+        "LX_UNVERIFIED_ORIGIN_B"
+      ],
+      "max_gap": 6,
+      "exclude": "LX_UNVERIFIED_ORIGIN_X",
+      "gate": "ORIGIN_CONCERN",
+      "output": "CONFIRM_ONLY",
+      "match": "Tài khoản liên hệ có dấu hiệu bị chiếm",
+      "counter": "Tôi chưa rõ nguồn",
+      "sources": [
+        "HELP02",
+        "POL03"
+      ]
+    },
+    {
+      "id": "PT_UNVERIFIED_ORIGIN_2",
+      "event": "UNVERIFIED_ORIGIN",
+      "sequence": [
+        "LX_UNVERIFIED_ORIGIN_C",
+        "LX_UNVERIFIED_ORIGIN_D"
+      ],
+      "max_gap": 6,
+      "exclude": "LX_UNVERIFIED_ORIGIN_X",
+      "gate": "ORIGIN_CONCERN",
+      "output": "CONFIRM_ONLY",
+      "match": "Chủ kênh bác bỏ việc gửi tin nên tôi nghi có người mạo danh",
+      "counter": "Tôi chưa rõ nguồn",
+      "sources": [
+        "HELP02",
+        "POL03"
+      ]
+    },
+    {
+      "id": "PT_DISCLOSE_1",
+      "event": "DISCLOSE",
+      "sequence": [
+        "LX_DISCLOSE_A",
+        "LX_DISCLOSE_B"
+      ],
+      "max_gap": 6,
+      "exclude": "LX_DISCLOSE_X",
+      "gate": "VISIBLE_DISCLOSURE",
+      "output": "CANDIDATE",
+      "match": "Nhãn ghi tạo bằng AI",
+      "counter": "Khóa học về AI",
+      "sources": [
+        "YT01",
+        "AV01"
+      ]
+    },
+    {
+      "id": "PT_DISCLOSE_2",
+      "event": "DISCLOSE",
+      "sequence": [
+        "LX_DISCLOSE_C",
+        "LX_DISCLOSE_D"
+      ],
+      "max_gap": 6,
+      "exclude": "LX_DISCLOSE_X",
+      "gate": "VISIBLE_DISCLOSURE",
+      "output": "CANDIDATE",
+      "match": "Giọng tổng hợp dùng trong video này",
+      "counter": "Khóa học về AI",
+      "sources": [
+        "YT01",
+        "AV01"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ENG03 v4.4 · eligibility",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "vee-review/0.4"
+    },
+    "scope": {
+      "const": "DRAFT_ONLY"
+    },
+    "kind": {
+      "const": "eligibility"
+    },
+    "locale": {
+      "const": "vi"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "action": {
+            "enum": [
+              "VERIFY",
+              "PAUSE",
+              "INSUFFICIENT",
+              "NO_MATCH"
+            ]
+          },
+          "lookup": {
+            "enum": [
+              "MISS",
+              "MATCH",
+              "HINT",
+              "REVOKED",
+              "QUARANTINE",
+              "ERROR"
+            ]
+          },
+          "flow": {
+            "enum": [
+              "STANDARD",
+              "MFI_01",
+              "SKIP"
+            ]
+          },
+          "op": {
+            "enum": [
+              "FINALIZE",
+              "ASK",
+              "EDIT",
+              "REPLAY",
+              "VIEW",
+              "REFINALIZE"
+            ]
+          },
+          "authorized": {
+            "type": "boolean"
+          },
+          "provider_rights": {
+            "type": "boolean"
+          },
+          "user_opt_in": {
+            "type": "boolean"
+          },
+          "explanation_requested": {
+            "type": "boolean"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "finalized": {
+            "type": "boolean"
+          },
+          "no_pending": {
+            "type": "boolean"
+          },
+          "current": {
+            "type": "boolean"
+          },
+          "not_stopped": {
+            "type": "boolean"
+          },
+          "evidence_agrees": {
+            "type": "boolean"
+          },
+          "confirmed_context": {
+            "type": "boolean"
+          },
+          "sufficient_evidence": {
+            "type": "boolean"
+          },
+          "budget_free": {
+            "type": "boolean"
+          },
+          "within_cost": {
+            "type": "boolean"
+          },
+          "simulated_dispatches": {
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "external_calls": {
+            "const": 0
+          },
+          "simulation": {
+            "const": true
+          }
+        },
+        "required": [
+          "id",
+          "action",
+          "lookup",
+          "flow",
+          "op",
+          "authorized",
+          "provider_rights",
+          "user_opt_in",
+          "explanation_requested",
+          "enabled",
+          "finalized",
+          "no_pending",
+          "current",
+          "not_stopped",
+          "evidence_agrees",
+          "confirmed_context",
+          "sufficient_evidence",
+          "budget_free",
+          "within_cost",
+          "simulated_dispatches",
+          "external_calls",
+          "simulation"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "action": {
+                  "const": "VERIFY"
+                },
+                "lookup": {
+                  "const": "MISS"
+                },
+                "flow": {
+                  "const": "STANDARD"
+                },
+                "op": {
+                  "const": "FINALIZE"
+                },
+                "authorized": {
+                  "const": true
+                },
+                "provider_rights": {
+                  "const": true
+                },
+                "user_opt_in": {
+                  "const": true
+                },
+                "explanation_requested": {
+                  "const": true
+                },
+                "enabled": {
+                  "const": true
+                },
+                "finalized": {
+                  "const": true
+                },
+                "no_pending": {
+                  "const": true
+                },
+                "current": {
+                  "const": true
+                },
+                "not_stopped": {
+                  "const": true
+                },
+                "evidence_agrees": {
+                  "const": true
+                },
+                "confirmed_context": {
+                  "const": true
+                },
+                "sufficient_evidence": {
+                  "const": true
+                },
+                "budget_free": {
+                  "const": true
+                },
+                "within_cost": {
+                  "const": true
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "simulated_dispatches": {
+                  "const": 1
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "simulated_dispatches": {
+                  "const": 0
+                }
+              }
+            }
+          }
+        ]
+      },
+      "uniqueItems": true,
+      "minItems": 1,
+      "maxItems": 2000
+    }
+  },
+  "required": [
+    "format",
+    "scope",
+    "kind",
+    "locale",
+    "items"
+  ],
+  "additionalProperties": false
+}

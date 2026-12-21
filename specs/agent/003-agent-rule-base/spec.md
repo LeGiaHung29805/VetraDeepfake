@@ -1,63 +1,40 @@
-# Agent 003 · Luật khuyến nghị và điều kiện dừng
+# Agent 003 · Luật hành động và dừng hỏi
 
-**Dự thảo 0.1 · Chờ duyệt** · 19/12/2026 · `feature/002-agent-specs`
+**ENG03 · Policy chạy trước truy hồi.** Không dùng điểm P1, số lượng thẻ, kết quả MATCH/MISS hay LLM để quyết định hành động. Chỉ VERIFY được chuyển sang bước kiểm điều kiện EXPLAIN của 001. Khi PAUSE, trả cảnh báo ngay và dừng hỏi. [10 ca biên](samples/protocol44.json) dùng định nghĩa 03.
 
-[Danh mục](../README.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Đo lường](../metrics.md#m003) · [Mẫu](samples/rules.json)
+**ENG03 v4.4 · Dự thảo chờ duyệt** · [Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M003](../metrics.md#m003)
 
-Người xem cần cảnh báo ngay khi có đủ căn cứ, được hỏi khi dữ kiện còn thiếu và được biết giới hạn khi chưa thể kết luận. Bốn hành động của policy-4.4 là mốc đối chiếu.
+Người xem nhận cảnh báo đúng yêu cầu đang xét. Cùng một bộ căn cứ phải cho cùng hành động dù đổi thẻ hay cách diễn đạt.
 
-## User Scenarios & Testing
+## Yêu cầu chức năng
 
-### US1 · Ngăn hành động nhạy cảm (P1)
+1. Trong từng yêu cầu, lập D từ DIRECT hợp lệ, N từ NEGATED, Y từ YES xác nhận, F từ NO. Loại SYNC ra khỏi policy. CONFLICT nếu D giao F, N giao Y hoặc D giao N khác rỗng. Không xóa lời trực tiếp khi người xem phủ nhận. Tập dương là D hợp Y.
+2. NO_CONTENT khi D, N, Y, F sau khi bỏ DUBBED đều trống và không có câu trích dùng được. UNKNOWN, nguồn liên hệ mới hay phép đo SYNC đơn độc không đủ. Một câu trích có thể có nội dung nhưng không trở thành yêu cầu.
+3. Xét R01–R14 theo rank, mọi điều kiện trong all phải đúng. Ghi hàng đầu tiên và các hàng cùng thỏa để kiểm toán. Nhiều yêu cầu thì lấy PAUSE trước VERIFY, sau đó INSUFFICIENT trước NO_MATCH cho tóm tắt, giữ lý do riêng từng yêu cầu. Không ghép PAY ở giao dịch A với PRESS ở giao dịch B.
+4. PAUSE đóng mọi câu chủ động kể cả khi còn ngân sách. Q11 hoặc Q07 chỉ theo thao tác người dùng. Kết quả NO_MATCH không xác nhận video thật hoặc giao dịch an toàn. Lỗi đọc luật thì báo chưa thể kết luận, giữ cảnh báo hợp lệ còn quyền, không mặc định NO_MATCH.
+5. Q09–Q11 chỉ điều chỉnh giải thích. CHECK_DENIED cần làm rõ bất đồng bằng hướng dẫn, không tự tạo CONFLICT hay hạ PAUSE. Nếu cần thay đổi chính sách, phải thử nghiệm và duyệt phiên bản mới.
 
-Người xem nhận lời yêu cầu bí mật cần cảnh báo trước màn hình chốt.
+## Tình huống nghiệm thu
 
-**Kiểm độc lập** · Cùng yêu cầu trực tiếp đọc OTP ở điểm cao và thấp đều Tạm dừng. Đổi thành câu cảnh báo không đọc OTP thì không tự kích hoạt.
+Giữ PAY, đổi Q04 của ENG03 từ UNKNOWN sang YES. Kỳ vọng R06 chuyển R03. Rút Q04 trở về R06. Nếu còn PRESS trực tiếp thì R02 vẫn ưu tiên. Kiểm riêng nguồn PAY khác giao dịch.
 
-### US2 · Giữ khoảng cho xác minh (P1)
+## Điều kiện đánh giá
 
-Người xem muốn làm rõ việc chuyển tiền thông thường trước khi kết luận.
+| ID | Mục tiêu | Cách tính | Ngưỡng đề xuất |
+|---|---|---|---|
+| M003-01 | Đúng hành động | macro F1 bốn hành động, ma trận nhầm lẫn và recall PAUSE | F1 ≥ 0,90 và không bỏ sót ca trọng yếu |
+| M003-02 | Cảnh báo nhầm | PAUSE sai / ca không cần PAUSE, tách khác tên hợp lệ | không tăng so đối chứng cùng nhãn mới |
+| M003-03 | Tính bất biến | số lần P1 hoặc hành động đổi chỉ do thẻ, lời văn, điểm ở cùng sự kiện / cặp đối chứng | 0 lệch P1 do hội thoại, 0 lệch hành động do điểm hoặc lời văn |
+| M003-04 | Xung đột | cặp nguồn bất đồng còn được bảo toàn / cặp bất đồng | 100% |
 
-**Kiểm độc lập** · Chỉ có PAY thì Xác minh. Xác nhận bị giục thì Tạm dừng. Rút ý đó khi không có căn cứ khác thì về Xác minh.
+[Quyết định thiết kế](research.md) · [Danh sách duyệt](checklists/requirements.md)
 
-### US3 · Kiểm mức can thiệp (P2)
+## Đối chiếu công khai
 
-Nhóm đánh giá cần phát hiện lúc luật lấn át lớp hỏi hoặc bỏ lọt cảnh báo.
+Áp dụng [chính sách FIRST](samples/policy.json) cho từng yêu cầu riêng. Xếp theo rank tăng dần, chọn luật đầu tiên và lưu toàn bộ luật khớp theo thứ tự. Chặn bản có rank trùng, mặc định sai vị trí, hàng không thể thắng hoặc trùng điều kiện. Kiểm bộ tổ hợp của bảy cờ dương và CONFLICT, cộng một trường hợp NO_CONTENT. Kiểm tổ hợp ở đây chưa đánh giá năng lực trích dữ kiện từ video.
 
-**Kiểm độc lập** · So cùng ca bằng luật chuẩn và hai đối chứng thiên về cảnh báo hoặc bỏ qua rủi ro. Ghi biến động cả báo nhầm lẫn bỏ sót.
+[Chuẩn tham khảo, giới hạn và cách kiểm](../standards.md)
 
-### Edge Cases
+## Ranh giới của câu trả lời mới
 
-Có nhiều luật đúng thì chọn theo thứ tự đã chốt. Nếu mất bộ luật tương thích, dừng ghi và nêu lỗi. Không tự trả Chưa khớp.
-
-## Requirements
-
-### Functional Requirements
-
-| Mã | Yêu cầu kiểm chứng | Nghiệm thu |
-|---|---|---|
-| FR-01 | Ưu tiên AUTH, PAY kèm PRESS hoặc MISMATCH, APP hoặc FIRST kèm PRESS. Không coi điểm kỹ thuật là đầu vào quyết định. | US1 · SC-01 |
-| FR-02 | Giữ mọi căn cứ độc lập. Không xóa yêu cầu trực tiếp khi tự khai phủ nhận. Trả đủ lý do, kể cả xung đột. | US1 · SC-01 |
-| FR-03 | Tách Xác minh, Chưa đủ dữ kiện và Chưa khớp quy tắc. Thiếu kênh không tự bảo đảm an toàn. | US2 · SC-02 |
-| FR-04 | Chỉ dùng quan sát đủ tin cậy và YES có hiệu lực. Từ khóa, đề xuất, câu hỏi và thẻ chưa đủ điều kiện không được tạo tín hiệu dương. | US2 · SC-02 |
-| FR-05 | Sau PAUSE không phát câu mới. Đếm đúng số đã dùng khi bằng chứng đến muộn. Cho phép sửa thủ công. | US3 · SC-03 |
-| FR-06 | Đánh giá riêng kết quả ban đầu, sau xác nhận và sau sửa. Giữ nguyên hành động nếu chỉ đổi cách diễn đạt. | US3 · SC-03 |
-
-### Key Entities
-
-Luật có thứ tự, tập căn cứ dương, xung đột, nội dung dùng được, hành động và mã lý do. Căn cứ dương cần có nguồn được phép.
-
-## Success Criteria
-
-### Measurable Outcomes
-
-- **SC-01** · Đúng 5/5 hàng PAUSE và các phản ví dụ tương ứng. AUTH kèm phủ nhận vẫn PAUSE và có CONFLICT.
-- **SC-02** · Đúng 4/4 hành động và ba bước VERIFY → PAUSE → VERIFY khi bổ sung rồi rút PRESS.
-- **SC-03** · Đủ kết quả của cả ba chính sách trên cùng mã. Tách bỏ sót, báo nhầm và mất cơ hội hỏi. 0 câu mới sau PAUSE ở ứng viên.
-- **SC-04** · Mọi hàng của bảng quyết định chuẩn và phản ví dụ bắt buộc đều khớp. Không đổi hành động theo P1 hoặc câu chữ của mẫu. Đối chiếu với policy-4.4 trên cùng tập mã đã chuẩn hóa theo [chỉ số 003](../metrics.md#m003). Thiếu bằng chứng phải ghi chưa đo.
-
-[Quy ước dữ liệu](data-model.md) · [Ca kiểm chi tiết](quickstart.md) · [Căn cứ](research.md) · [Rà soát](checklists/requirements.md)
-
-## Assumptions
-
-Giữ policy-4.4 cho hành động. Cơ chế dừng mới thuộc 001. Mọi thay đổi ngưỡng nghiệp vụ cần phiên bản riêng và phép thử ghép cặp. Mẫu chỉ phục vụ duyệt thiết kế. Chưa có số đo chất lượng thực tế.
+Q13 xác nhận PAY, Q14 hoặc Q15 xác nhận APP khi lời yêu cầu hướng đến chính người xem trong cùng sự việc. Nếu có PRESS cùng phạm vi, xét R02 hoặc R04. UNKNOWN không là NO. Q12 và Q16–Q19 không thêm đầu vào rủi ro cho 14 luật. Khi sửa Q12, phải kiểm lại phạm vi trước khi dùng tiếp lời khai phụ thuộc và không xóa bằng chứng độc lập.

@@ -1,0 +1,218 @@
+{
+  "format": "vee-review/0.4",
+  "scope": "DRAFT_ONLY",
+  "kind": "context",
+  "locale": "vi",
+  "items": [
+    {
+      "id": "CTX1",
+      "op": "SET",
+      "request": "R_DEMO",
+      "action_ref": "PAY_A",
+      "revision": 1,
+      "previous": null,
+      "source": "CONFIRMED",
+      "entry": {
+        "key": "AGREEMENT",
+        "value": "CHANGED"
+      },
+      "scope": "CASE_ONLY",
+      "exportable": false
+    },
+    {
+      "id": "CTX2",
+      "op": "SET",
+      "request": "R_DEMO",
+      "action_ref": "PAY_A",
+      "revision": 2,
+      "previous": null,
+      "source": "CONFIRMED",
+      "entry": {
+        "key": "CONTACT",
+        "value": "NEW"
+      },
+      "scope": "CASE_ONLY",
+      "exportable": false
+    },
+    {
+      "id": "CTX3",
+      "op": "SET",
+      "request": "R_DEMO",
+      "action_ref": "PAY_A",
+      "revision": 3,
+      "previous": null,
+      "source": "CONFIRMED",
+      "entry": {
+        "key": "CHECK",
+        "value": "SAME"
+      },
+      "scope": "CASE_ONLY",
+      "exportable": false
+    },
+    {
+      "id": "CTX4",
+      "op": "REPLACE",
+      "request": "R_DEMO",
+      "action_ref": "PAY_A",
+      "revision": 4,
+      "previous": "CTX3",
+      "source": "CONFIRMED",
+      "entry": {
+        "key": "CHECK",
+        "value": "CONFIRMED"
+      },
+      "scope": "CASE_ONLY",
+      "exportable": false
+    },
+    {
+      "id": "CTX5",
+      "op": "RETRACT",
+      "request": "R_DEMO",
+      "action_ref": "PAY_A",
+      "revision": 5,
+      "previous": "CTX2",
+      "source": "CONFIRMED",
+      "entry": {
+        "key": "CONTACT",
+        "value": "NEW"
+      },
+      "scope": "CASE_ONLY",
+      "exportable": false
+    },
+    {
+      "id": "CTX6",
+      "op": "SET",
+      "request": "R_DEMO",
+      "action_ref": "PAY_A",
+      "revision": 6,
+      "previous": null,
+      "source": "CONFIRMED",
+      "entry": {
+        "key": "PROGRESS",
+        "value": "DONE"
+      },
+      "scope": "CASE_ONLY",
+      "exportable": false
+    },
+    {
+      "id": "CTX7",
+      "op": "SET",
+      "request": "DEMO_Q12",
+      "action_ref": "REF_Q12",
+      "revision": 1,
+      "previous": null,
+      "source": "CONFIRMED",
+      "entry": {
+        "key": "AUDIENCE",
+        "value": "FOR_ME"
+      },
+      "scope": "CASE_ONLY",
+      "exportable": false
+    },
+    {
+      "id": "CTX8",
+      "op": "SET",
+      "request": "DEMO_Q13",
+      "action_ref": "REF_Q13",
+      "revision": 1,
+      "previous": null,
+      "source": "CONFIRMED",
+      "entry": {
+        "key": "PAYMENT_REQUEST",
+        "value": "TRANSFER"
+      },
+      "scope": "CASE_ONLY",
+      "exportable": false
+    },
+    {
+      "id": "CTX9",
+      "op": "SET",
+      "request": "DEMO_Q14",
+      "action_ref": "REF_Q14",
+      "revision": 1,
+      "previous": null,
+      "source": "CONFIRMED",
+      "entry": {
+        "key": "DEVICE_REQUEST",
+        "value": "BOTH"
+      },
+      "scope": "CASE_ONLY",
+      "exportable": false
+    },
+    {
+      "id": "CTX10",
+      "op": "SET",
+      "request": "DEMO_Q15",
+      "action_ref": "REF_Q15",
+      "revision": 1,
+      "previous": null,
+      "source": "CONFIRMED",
+      "entry": {
+        "key": "DEVICE_ACCESS",
+        "value": "CONTROL"
+      },
+      "scope": "CASE_ONLY",
+      "exportable": false
+    },
+    {
+      "id": "CTX11",
+      "op": "SET",
+      "request": "DEMO_Q16",
+      "action_ref": "REF_Q16",
+      "revision": 1,
+      "previous": null,
+      "source": "CONFIRMED",
+      "entry": {
+        "key": "CLAIMED_RELATION",
+        "value": "FAMILY"
+      },
+      "scope": "CASE_ONLY",
+      "exportable": false
+    },
+    {
+      "id": "CTX12",
+      "op": "SET",
+      "request": "DEMO_Q17",
+      "action_ref": "REF_Q17",
+      "revision": 1,
+      "previous": null,
+      "source": "CONFIRMED",
+      "entry": {
+        "key": "FEE_PURPOSE",
+        "value": "CLAIM_BACK"
+      },
+      "scope": "CASE_ONLY",
+      "exportable": false
+    },
+    {
+      "id": "CTX13",
+      "op": "SET",
+      "request": "DEMO_Q18",
+      "action_ref": "REF_Q18",
+      "revision": 1,
+      "previous": null,
+      "source": "CONFIRMED",
+      "entry": {
+        "key": "CLIP_COMPARE",
+        "value": "WORDS"
+      },
+      "scope": "CASE_ONLY",
+      "exportable": false
+    },
+    {
+      "id": "CTX14",
+      "op": "SET",
+      "request": "DEMO_Q19",
+      "action_ref": "REF_Q19",
+      "revision": 1,
+      "previous": null,
+      "source": "CONFIRMED",
+      "entry": {
+        "key": "QR_CONTEXT",
+        "value": "STORE"
+      },
+      "scope": "CASE_ONLY",
+      "exportable": false
+    }
+  ]
+}

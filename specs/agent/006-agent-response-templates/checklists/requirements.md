@@ -1,20 +1,8 @@
-# Rà soát đặc tả 006
+# 006 · Duyệt Câu trả lời cục bộ, LLM và mẫu dự phòng
 
-[Đặc tả](../spec.md) · 19/12/2026 · Dấu kiểm dưới đây chỉ dành cho tài liệu.
+- [ ] Đồng ý với [yêu cầu](../spec.md) và ý nghĩa [dữ liệu](../data-model.md).
+- [ ] Xử lý được tình huống sau. Chạy SIM_ONE cho VERIFY + MISS rồi sửa “Bạn cho biết” thành “Vetra xác nhận người gửi giả mạo” nhưng giữ refs. Phải loại phần sinh. Ở hồ sơ MATCH riêng, kiểm K10 dùng 0 lượt và loại cả dẫn xuất khi thu hồi. Khi Q11 DONE, kiểm lời hướng dẫn không yêu cầu dừng thao tác đã hoàn tất.
+- [ ] Kiểm phản ví dụ. Thay ý mà giữ trích dẫn, thêm URL, tự đổi hành động, lặp lời khuyên, xóa hồ sơ trong lúc chờ.
+- [ ] Duyệt [ngưỡng đo](../../metrics.md#m006) trước khi mở tập độc lập.
 
-## Nội dung
-
-- [x] Có mục tiêu, đối tượng sử dụng và ba tình huống độc lập.
-- [x] Tách yêu cầu nghiệp vụ khỏi thiết kế kỹ thuật và giới hạn mở rộng.
-
-## Độ đầy đủ
-
-- [x] Sáu yêu cầu có ca tương ứng, gồm phản ví dụ và điều kiện biên.
-- [x] Có đối chứng, mẫu số, ngưỡng đề xuất và điều kiện dừng ở [bảng đo](../../metrics.md#m006).
-- [x] Quyền và giới hạn của mẫu được nêu rõ. Không còn ô để trống trong đặc tả.
-
-## Sẵn sàng trình duyệt
-
-- [x] Đã phân biệt mẫu biên soạn với kết quả đo và dữ liệu được phát hành.
-
-Điểm cần duyệt trong mốc này là không đổi hành động, không có phát biểu sai nguồn hoặc biến chứa thông tin riêng. Bốn hành động đều có đường dự phòng.
+- [ ] Kiểm 21 nhánh phản hồi. MATCH có trích dẫn và 0 lượt mới. VERIFY + MISS trả mẫu khi tắt EXPLAIN. Timeout hoặc sai căn cứ mất lượt. Mất quyền thì từ chối.
