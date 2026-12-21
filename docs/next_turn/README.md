@@ -1,5 +1,11 @@
 # Tiếp tục train VetraDeepfake
 
+## 21/12/2026 · Lõi triển khai Vee R8
+
+Nhánh `feature/vee44-implementation` xuất phát từ develop `72ba63d`. Snapshot specs Agent theo bản đã duyệt `db815e4`. [Cách chạy và bảng tiến độ](../../backend/app/vee/README.md). Luồng cục bộ chiếu quan sát đã gắn nhãn, chạy 14 luật theo từng việc, chọn câu có điều kiện, giữ ngân sách và dựng lời dẫn. Ca SCREEN với Q15 YES chạy từ INSUFFICIENT sang VERIFY và minh họa K35 trên TEST_R8. 42 bài kiểm lõi đạt, bao phủ 33 ca phạm vi, 100 dòng kiểm cảnh báo nhầm và bỏ sót, cùng 20 cặp R7/R8. Chạy chung với bộ kiểm hợp đồng đạt 50/50.
+
+Tiếp theo triển khai API phiên có hợp đồng riêng, lưu dữ kiện và P1, xác thực chủ hồ sơ, kiểm idempotency và quyền KB, rồi nối giao diện. Tập đánh giá độc lập, quyền phát hành thẻ và adapter ASR/OCR cần bằng chứng riêng.
+
 ## 21/12/2026 · Merge bàn giao backend010 vào develop
 +
 +Theo yêu cầu merge feature/backend-010-local-database-handoff/d162cdb vào develop/2c64218. [Biên bản](../../reports/merge-backend-010-handoff-develop.md). Chỉ11 tệp Markdown, không xung đột; index bằng nguồn trước thêm biên bản. Kiểm links/placeholder/42 checksum/diff; không chạy lại pytest/build vì mã ứng dụng/frontend/migration/contracts không đổi.297/297 và19/19 vẫn là bằng chứng lượt mã trước.

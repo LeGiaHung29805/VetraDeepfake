@@ -1,5 +1,7 @@
 # Vee · Duyệt Agent 001–007
 
+[Tiến độ triển khai và lệnh chạy thử lõi Vee](../../backend/app/vee/README.md) · Thiết kế R8 đã được chủ dự án duyệt.
+
 **[Duyệt Vee R8 · K23–K40, ca hợp lệ, đánh giá độc lập và kho thiếu tri thức](review-r8.md)** · Dự thảo, chưa phát hành.
 
 **ENG03 v4.4 · Một Agent Vee · Dự thảo chờ duyệt · Chưa triển khai**
