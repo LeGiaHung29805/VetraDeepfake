@@ -1,5 +1,13 @@
 # Tiếp tục train VetraDeepfake
 
+## 22/12/2026 · Preview Vee v2 chạy trên localhost
+
+Chạy cây develop `062656c` ở https://localhost:8443/ với `VETRA_VEE_V2_SAMPLES=1`. Đã sao lưu hai schema public ngoài Git, kiểm TOC và đọc lại dump, nâng `vetra_test` rồi `vetra` m14 → m15. Hồ sơ và P1 cũ khớp trước và sau. App đọc/thêm phiên, không cập nhật P1. Giữ cụm PostgreSQL và TLS dùng chung với môi trường mẫu.
+
+Với tài khoản demo riêng, tải video mẫu 01, chọn chia sẻ màn hình, trả lời Q15 bằng YES, nhận R08 VERIFY và chốt. Đăng nhập lại thấy FINALIZED tại phiên bản 2, một câu đã hỏi và P1 minh họa 0,79. GET không đăng nhập trả 401. Liên kết hồ sơ, tài khoản demo và ảnh kiểm thử ở ngoài Git.
+
+Vee đã qua tích hợp cục bộ và nghiệm thu trọn luồng mẫu. ASR/OCR thật, phát hành tri thức, cổng EXPLAIN và đánh giá độc lập vẫn theo tasks Agent 001–007. [Cách bật thử](../../backend/RUNBOOK.md#frontend-007--bật-thử-phiên-vee-trên-hồ-sơ-mẫu).
+
 ## 22/12/2026 · Frontend 007 · Phiên Vee v2 trên hồ sơ mẫu
 
 Chủ dự án đã duyệt `b9b45d3`. Triển khai ở `feature/frontend-007-vee-v2-session` từ develop `7e9ed1f`. [Spec](../../specs/frontend/007-vee-v2-session/spec.md) · [Bật thử](../../backend/RUNBOOK.md#frontend-007--bật-thử-phiên-vee-trên-hồ-sơ-mẫu). Dùng `VETRA_VEE_V2_SAMPLES=1` và schema m15 để mở V2 cho hồ sơ mẫu. Cấu hình mặc định tắt. Hồ sơ có phiên xác minh cũ vẫn dùng giao thức cũ. Tắt thử nghiệm vẫn giữ P1 và dữ liệu V2.

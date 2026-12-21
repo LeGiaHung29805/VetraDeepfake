@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 22/12/2026 · Mở preview Vee v2 trên m15
+
+Dùng https://localhost:8443/ với chứng chỉ hiện tại và cấu hình Origin cùng hostname. `127.0.0.1` là địa chỉ bind, chứng chỉ local qua kiểm hostname `localhost`. Xác minh TLS, migration, quyền app và P1 trước khi chạy giao diện. Sau khi chốt bằng trình duyệt, đăng nhập lại để kiểm dữ liệu được lưu. Giữ bản ghi tài khoản và ảnh mẫu ngoài repo.
+
 ## 22/12/2026 · Frontend 007 · Tách giao thức khi thử Vee v2
 
 Giao diện dùng quyết định giao thức trên kết quả hồ sơ đã xác thực. Cả hai đường tạo phiên khóa cùng hàng hồ sơ để tránh tạo hai giao thức khi hai tab cùng hoạt động. Khi phục hồi sau mất phản hồi, gửi lại đúng mã lệnh và khóa chống lặp. P1 đọc ở vùng kỹ thuật riêng để lỗi phiên không che kết quả đã có. Test Chromium dùng `CHROMIUM_PATH` nếu máy có Chromium khác bản mặc định của Playwright. Kiểm HTTPS từ Node dùng `VETRA_TEST_PYTHON` trỏ vào Python có phụ thuộc backend.
