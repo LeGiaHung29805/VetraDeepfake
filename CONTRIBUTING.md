@@ -1,6 +1,6 @@
 # Làm việc cùng nhóm
 
-Sau mỗi lượt đã kiểm tra, commit đúng phần công việc và push nhánh lên origin theo ủy quyền thường trực trong Agent.md. Xác minh commit trên remote, rồi chuyển worktree Codex sang detached HEAD tại commit bàn giao để nhả nhánh. Giữ nguyên cây làm việc đang có thay đổi của người dùng. Nếu push lỗi, giữ commit cục bộ, báo nguyên nhân và nhả nhánh. Chỉ merge develop khi có yêu cầu. Merge main cần review và đồng ý rõ ràng.
+Sau mỗi lượt đã kiểm tra, commit đúng phần công việc và push nhánh lên origin theo ủy quyền thường trực trong Agent.md. Xác minh commit trên remote, rồi chuyển worktree Codex sang detached HEAD tại commit bàn giao để nhả nhánh. Giữ nguyên cây làm việc đang có thay đổi của người dùng. Nếu push lỗi, giữ commit cục bộ, báo nguyên nhân và nhả nhánh. Xét merge theo loại công việc và nhánh đích bên dưới.
 
 1. Mở [danh sách mốc](specs/README.md), kiểm tra đầu ra bước trước và chọn task đầu tiên còn mở. Trong PR ghi đường dẫn và mã task, ví dụ `training/001-data-protocol/T001`.
 2. Chọn nhánh theo [bảng bàn giao](docs/next_turn/README.md). Giữ tên nhánh hiện hữu khi số thứ tự thư mục thay đổi. Đọc [hiến chương](.specify/memory/constitution.md), spec, plan, tasks và tài liệu thiết kế được dẫn trong spec.
@@ -34,6 +34,25 @@ Chủ repo chọn tổ chức, quyền truy cập và phạm vi chia sẻ tài l
 
 ## Đặt tên nhánh
 
-Nhánh mới dùng feature/ cho tính năng mới hoặc bổ sung chức năng, fix/ cho sửa lỗi của phiên bản hoặc chức năng đã có. Dùng chữ thường và tên ngắn có nghĩa, có thể kèm mã spec hoặc phiên bản. Ví dụ feature/001-vee-integration và fix/v1.0.0-otp. Giữ tên các nhánh hiện hữu khi tiếp tục công việc.
+Dùng `<type>/<scope>-<description>` bằng chữ thường, không dấu. Phạm vi thường dùng gồm agent, frontend, backend, ml, rag, db, ci và repo. Mã mốc có thể đặt sau phạm vi.
 
-Dùng skill vetra-feature-branch và chỉ định nhánh gốc đã kiểm tra qua --base, ví dụ --base develop khi phát triển từ develop hoặc --base release-v1 khi sửa bản đó. Không merge vào main khi chưa được người dùng review và đồng ý rõ ràng.
+| Loại | Ví dụ |
+|---|---|
+| feature | `feature/agent-001-vee-session-api` |
+| experiment | `experiment/ml-m1-lr-shap` |
+| fix, hotfix | `fix/backend-010-worker-retry`, `hotfix/backend-auth-session` |
+| docs | `docs/frontend-007-vee-v2-session` |
+| refactor, test | `refactor/agent-session-storage`, `test/agent-session-race` |
+| chore, release | `chore/ci-python-lock`, `release/repo-v0.2` |
+
+Dùng skill vetra-feature-branch với `--base develop` hoặc nhánh phụ thuộc đã xác minh. Không thêm tiền tố của công cụ. [Bảng tra tên nhánh](docs/branch-map.md) ghi tên mới và tên cũ còn dùng cho liên kết.
+
+## Duyệt và tích hợp
+
+| Loại công việc | Điều kiện merge vào develop |
+|---|---|
+| Specs mới hoặc đổi phạm vi, hành vi đã duyệt | Push dự thảo để chủ dự án duyệt. Bắt đầu triển khai theo bản đã duyệt. |
+| Training và thí nghiệm mô hình | Đối chiếu chỉ tiêu của đúng spec ENG03, bộ dữ liệu và split đã ghi, run ID, hash, seed, ngưỡng đã khóa và kiểm thử/CI áp dụng. Mô hình đạt thì merge phần đã kiểm. Lượt đang chạy, bị gián đoạn hoặc thiếu bằng chứng tiếp tục ở nhánh thí nghiệm. |
+| Triển khai specs đã duyệt, sửa lỗi, tài liệu vận hành và phần còn lại | Kiểm diff, xung đột, hồi quy và điều kiện bắt buộc của GitHub rồi merge. Chủ dự án đã cho phép thực hiện trực tiếp phần này. |
+
+Quyền tích hợp training không mở tập test trước thời điểm đã quy định trong spec, không đổi ngưỡng theo kết quả test và không kích hoạt mô hình. Chỉ đưa `develop` vào `main` sau khi bản tích hợp đã kiểm lại và chủ dự án đồng ý riêng.

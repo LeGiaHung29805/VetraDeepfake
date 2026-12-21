@@ -33,9 +33,9 @@ class BranchTests(unittest.TestCase):
     def test_feature_preserves_main_and_dirty_file(self):
         file = self.root / "draft.txt"
         file.write_text("keep this")
-        result = self.start("feature/001-vee")
+        result = self.start("feature/agent-001-vee")
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(self.git("branch", "--show-current"), "feature/001-vee")
+        self.assertEqual(self.git("branch", "--show-current"), "feature/agent-001-vee")
         self.assertEqual(self.git("rev-parse", "main"), self.original_main)
         self.assertEqual(file.read_text(), "keep this")
         self.assertIn("?? draft.txt", self.git("status", "--porcelain"))
@@ -45,32 +45,47 @@ class BranchTests(unittest.TestCase):
         self.git("commit", "--allow-empty", "-m", "release")
         release = self.git("rev-parse", "HEAD")
         self.git("switch", "main")
-        result = self.start("fix/v1.2.3-otp", "--base", "release-v1")
+        result = self.start("fix/backend-v1.2.3-otp", "--base", "release-v1")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(self.git("rev-parse", "HEAD"), release)
         self.assertEqual(self.git("rev-parse", "main"), self.original_main)
 
     def test_collision_gets_suffix(self):
-        self.git("branch", "feature/vee")
-        self.git("branch", "feature/vee-02")
-        result = self.start("feature/vee")
+        self.git("branch", "feature/agent-vee")
+        self.git("branch", "feature/agent-vee-02")
+        result = self.start("feature/agent-vee")
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(result.stdout.strip(), "feature/vee-03")
-        self.assertEqual(self.git("rev-parse", "feature/vee"), self.original_main)
+        self.assertEqual(result.stdout.strip(), "feature/agent-vee-03")
+        self.assertEqual(self.git("rev-parse", "feature/agent-vee"), self.original_main)
+
+    def test_accepts_experiment_and_defaults_to_develop(self):
+        self.git("switch", "-c", "develop")
+        self.git("commit", "--allow-empty", "-m", "integration base")
+        integration = self.git("rev-parse", "develop")
+        self.git("switch", "main")
+        result = self.start("experiment/ml-m1-recall")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.git("rev-parse", "HEAD"), integration)
+
+    def test_remote_collision_gets_suffix(self):
+        self.git("update-ref", "refs/remotes/origin/docs/frontend-vee-v2", self.original_main)
+        result = self.start("docs/frontend-vee-v2")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.strip(), "docs/frontend-vee-v2-02")
 
     def test_invalid_names_do_not_change_refs(self):
         refs = self.git("show-ref", "--heads")
-        for name in ("001-vee", "hotfix/vee", "feature/Upper", "fix/../main", "fix/release/otp", "feature/vee.lock"):
+        for name in ("001-vee", "hotfix/vee", "feature/Upper", "fix/../main", "fix/release/otp", "feature/agent-vee.lock"):
             with self.subTest(name=name):
                 self.assertNotEqual(self.start(name).returncode, 0)
                 self.assertEqual(self.git("show-ref", "--heads"), refs)
                 self.assertEqual(self.git("branch", "--show-current"), "main")
 
     def test_missing_base_does_not_create_branch(self):
-        result = self.start("fix/otp", "--base", "missing")
+        result = self.start("fix/backend-otp", "--base", "missing")
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(self.git("branch", "--show-current"), "main")
-        self.assertEqual(self.git("branch", "--list", "fix/otp"), "")
+        self.assertEqual(self.git("branch", "--list", "fix/backend-otp"), "")
 
 
 if __name__ == "__main__":

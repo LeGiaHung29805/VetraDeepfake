@@ -1,10 +1,22 @@
 # Bảng tra nhánh VetraDeepfake
 
-Tên nhánh công việc theo dạng `feature/<mảng>-<mốc>-<chức-năng>` hoặc `fix/<mảng>-<mốc>-<lỗi>`. Có thể bỏ mã mốc khi công việc liên quan nhiều mốc.
+Tên nhánh công việc theo dạng `<type>/<scope>-<description>`. Xem [quy ước và điều kiện merge](../CONTRIBUTING.md#đặt-tên-nhánh).
 
-`main` là nhánh mặc định trên GitHub. `develop` là nhánh tích hợp. Hai nhánh này giữ nguyên tên và commit.
+`main` là nhánh mặc định trên GitHub. `develop` là nhánh tích hợp. Hai nhánh này giữ tên qua các đợt đổi quy ước.
 
 Đã đối chiếu mã commit trước và sau khi đổi tên cho 32 nhánh local và 27 nhánh GitHub. Năm nhánh còn lại đã được xuất bản. Cột **Commit** ghi phiên bản trên GitHub. Bốn worktree chuyên viên, giám sát và RAG giữ các thay đổi local, nên nhánh local theo dõi bản đã xuất bản và có thể đứng sau.
+
+## Chuyển nhóm cho các nhánh đang bàn giao
+
+Tên mới giữ nguyên commit. Tên GitHub cũ được giữ làm liên kết tương thích. Các nhánh đang checkout và các nhánh lịch sử không nằm trong đợt chuyển này.
+
+| Tên trước | Tên dùng tiếp | SHA |
+|---|---|---|
+| `feature/001-vee-session-api` | `feature/agent-001-vee-session-api` | `aa1b4c4` |
+| `feature/vee44-implementation` | `feature/agent-vee44-core` | `d96bd55` |
+| `feature/vee44-kb-review` | `docs/agent-vee44-r8-kb-review` | `db815e4` |
+| `feature/vee44-spec-check` | `docs/agent-vee44-spec-check` | `e75f091` |
+| `feature/training-003-m1-lr-shap` | `experiment/ml-m1-lr-shap` | `d5b9003` |
 
 ## Frontend
 
