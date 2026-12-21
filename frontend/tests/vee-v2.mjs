@@ -1,0 +1,228 @@
+import { chromium } from 'playwright'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import path from 'node:path'
+
+const origin = process.argv[2]
+assert.match(origin, /^https:\/\/127\.0\.0\.1:\d+$/)
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
+const shots = path.resolve('../artifacts/frontend-007')
+fs.mkdirSync(shots, { recursive: true })
+try {
+  const context = await browser.newContext({
+    ignoreHTTPSErrors: true,
+    reducedMotion: 'reduce',
+    viewport: { width: 360, height: 780 },
+  })
+  const page = await context.newPage()
+  page.setDefaultTimeout(18000)
+  const errors = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  const button = (name, tab = page) => tab.getByRole('button', { name, exact: true })
+  const keyButton = async (name, tab = page) => {
+    const control = button(name, tab)
+    await tab.waitForFunction(
+      (text) =>
+        [...document.querySelectorAll('button')].some(
+          (node) =>
+            node.textContent.trim() === text && !node.disabled && node.getClientRects().length > 0,
+        ),
+      name,
+    )
+    await control.press('Enter')
+  }
+  const panel = 'Hướng dẫn xác minh'
+  const advice = (tab = page) => tab.getByRole('region', { name: panel })
+  const technical = page.getByRole('region', { name: 'Kết quả kỹ thuật' })
+  const fit = async () => {
+    assert.equal(
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      true,
+    )
+  }
+  const keyFocus = async (text) => {
+    assert.equal(await page.evaluate(() => document.activeElement.textContent), text)
+  }
+  const writes = []
+  page.on('request', (request) => {
+    if (request.method() === 'POST' && /\/(vee\/v2\/sessions|verify\/start)/.test(request.url()))
+      writes.push(request)
+  })
+  await page.goto(origin + '/#dang-ky')
+  await page.getByLabel('Tên hiển thị').fill('Frontend 007')
+  await page.getByLabel('Tên đăng nhập', { exact: true }).fill('frontend-007')
+  await page.getByLabel('Mật khẩu', { exact: true }).fill('test-password-only')
+  await page.getByLabel('Nhập lại mật khẩu').fill('test-password-only')
+  await button('Đăng ký').click()
+  await page.locator('#case-01').click()
+  await button('Đã xem hạn lưu, gửi mẫu').click()
+  await technical.getByText('79%', { exact: true }).waitFor()
+  await button('Bắt đầu cùng Vee').waitFor()
+  const jobUrl = page.url()
+  const rid = jobUrl.split('/').at(-1)
+  const sessionPath = '/web/api/v1/deepfake/vee/v2/sessions/' + rid
+  assert.equal(writes.length, 0)
+  await fit()
+  await page.getByLabel('Chủ đề cần xác minh').focus()
+  await page.keyboard.press('End')
+  await page.keyboard.press('Tab')
+  await keyFocus('Bắt đầu cùng Vee')
+  await page.keyboard.press('Enter')
+  const question = page.getByRole('group', { name: 'Họ có yêu cầu bạn chia sẻ màn hình không?' })
+  await question.waitFor()
+  await keyFocus(panel)
+  assert.match(await question.ariaSnapshot(), /radio "Có"/)
+  await fit()
+  await page.screenshot({ path: path.join(shots, '360px-question.png'), fullPage: true })
+
+  // Let the server commit once, then drop only the browser response.
+  await page.route(
+    '**' + sessionPath + '/commands',
+    async (route) => {
+      const response = await route.fetch()
+      assert.equal(response.status(), 200)
+      await route.abort('failed')
+    },
+    { times: 1 },
+  )
+  await question.getByRole('radio', { name: 'Có', exact: true }).focus()
+  await page.keyboard.press('Space')
+  await button('Gửi câu trả lời').focus()
+  await page.keyboard.press('Enter')
+  await button('Thử lại thao tác').waitFor()
+  await technical.getByText('79%', { exact: true }).waitFor()
+  await button('Thử lại thao tác').click()
+  await advice().getByText('Cần xác minh', { exact: true }).waitFor()
+  const commands = writes.filter((r) => r.url().endsWith('/commands'))
+  assert.equal(commands.length, 2)
+  assert.equal(commands[0].headers()['idempotency-key'], commands[1].headers()['idempotency-key'])
+  assert.deepEqual(commands[0].postDataJSON(), commands[1].postDataJSON())
+
+  await page.reload()
+  await advice().getByText('Q15 · Đã ghi lựa chọn', { exact: true }).waitFor()
+  await technical.getByText('79%', { exact: true }).waitFor()
+  const second = await context.newPage()
+  second.on('pageerror', (error) => errors.push(error.message))
+  await second.goto(jobUrl)
+  await button('Chốt hướng dẫn', second).waitFor()
+  // Keep the stale version visible in the first page while the other page finalizes.
+  await keyButton('Chốt hướng dẫn', second)
+  await advice(second).getByText('Đã chốt hướng dẫn.', { exact: true }).waitFor()
+  const stale = button('Chốt hướng dẫn')
+  const finalized = advice().getByText('Đã chốt hướng dẫn.', { exact: true })
+  await stale.or(finalized).first().waitFor()
+  if (await stale.isVisible())
+    await stale.click().catch(async (error) => {
+      if (!(await finalized.isVisible())) throw error
+    })
+  await finalized.waitFor()
+  await button('Mở lại để chỉnh sửa').click()
+  await advice().getByText('Đã dừng hỏi thêm.', { exact: true }).waitFor()
+  await button('Rút câu trả lời Q15').click()
+  await advice().getByText('Chưa đủ dữ kiện', { exact: true }).waitFor()
+  await technical.getByText('79%', { exact: true }).waitFor()
+  assert.equal(await question.count(), 0)
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await fit()
+  await page.screenshot({ path: path.join(shots, 'desktop-reopened.png'), fullPage: true })
+
+  // Read-only technical area survives a Vee error and the rollout being disabled.
+  await page.route('**' + sessionPath, (route) =>
+    route.fulfill({
+      status: 503,
+      json: { code: 'STORAGE', message_vi: 'Phiên Vee đang tạm gián đoạn.' },
+    }),
+  )
+  await page.reload()
+  await page.getByText('Phiên Vee đang tạm gián đoạn.', { exact: true }).waitFor()
+  await technical.getByText('79%', { exact: true }).waitFor()
+  await page.unroute('**' + sessionPath)
+  const jobPattern = '**/jobs/' + rid
+  await page.route(jobPattern, async (route) => {
+    const response = await route.fetch()
+    const item = await response.json()
+    await route.fulfill({ response, json: { ...item, vee_protocol: 'V2_DISABLED' } })
+  })
+  await page.reload()
+  await page.getByText('Phiên Vee v2 đang tạm tắt.', { exact: false }).waitFor()
+  await technical.getByText('79%', { exact: true }).waitFor()
+  assert.equal(await button('Bắt đầu cùng Vee').count(), 0)
+  await page.unroute(jobPattern)
+
+  // Backend fixture tests validate P1 persistence. Exercise each UI projection
+  // deterministically using the same case and controlled technical responses.
+  for (const [state, override, text] of [
+    ['RUNNING', undefined, 'Đang chờ kết quả phân tích video.'],
+    [
+      'COMPLETED',
+      { mode: 'B2', status: 'DEGRADED', p1: null, model_version: 'demo-1' },
+      'Chỉ có kết quả từ kênh âm thanh.',
+    ],
+    [
+      'COMPLETED',
+      { mode: 'NONE', status: 'ABSTAIN', p1: null, model_version: 'demo-1' },
+      'Hệ thống dừng chấm điểm do thiếu tín hiệu phù hợp.',
+    ],
+  ]) {
+    await page.route(jobPattern, async (route) => {
+      const response = await route.fetch()
+      const item = await response.json()
+      await route.fulfill({ response, json: { ...item, state, technical: override } })
+    })
+    await page.reload()
+    await technical.getByText(text, { exact: true }).waitFor()
+    assert.equal(await technical.getByText('79%', { exact: true }).count(), 0)
+    await page.unroute(jobPattern)
+  }
+
+  await page.route('**' + sessionPath, (route) =>
+    route.fulfill({ status: 404, json: { code: 'NOT_FOUND' } }),
+  )
+  await page.reload()
+  await page.getByRole('heading', { name: 'Hồ sơ không còn khả dụng' }).waitFor()
+  assert.equal(await technical.count(), 0)
+  assert.equal(await advice().count(), 0)
+  await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+  assert.equal(await technical.count(), 0)
+  await page.unroute('**' + sessionPath)
+
+  // On the canonical urgent fixture, PAUSE is above the results and no question opens.
+  await page.goto(origin + '/#mau')
+  await page.locator('#case-03').click()
+  await button('Đã xem hạn lưu, gửi mẫu').click()
+  await page.getByText('Tạm dừng', { exact: true }).first().waitFor()
+  await button('Bắt đầu cùng Vee').click()
+  await advice().getByText('Đã hỏi 0/3 câu', { exact: true }).waitFor()
+  assert.equal(await button('Gửi câu trả lời').count(), 0)
+
+  await page.setViewportSize({ width: 360, height: 780 })
+  await page.goto(origin + '/#mau')
+  await page.locator('#case-02').click()
+  await button('Đã xem hạn lưu, gửi mẫu').click()
+  await page.getByLabel('Chủ đề cần xác minh').selectOption('INSTALL')
+  await keyButton('Bắt đầu cùng Vee')
+  await keyButton('Bỏ qua')
+  await button('Gửi câu trả lời').waitFor({ state: 'hidden' })
+  await advice().getByText('Đã hỏi 1/3 câu', { exact: true }).waitFor()
+  await keyButton('Dừng hỏi')
+  await advice().getByText('Đã dừng hỏi thêm.', { exact: true }).waitFor()
+  await keyButton('Chốt hướng dẫn')
+  await advice().getByText('Đã chốt hướng dẫn.', { exact: true }).waitFor()
+  await fit()
+  await page.goto(jobUrl)
+
+  await page.reload()
+  await advice().getByText('Đã dừng hỏi thêm.', { exact: true }).waitFor()
+  await second.goto(origin + '/#tai-khoan')
+  await button('Đăng xuất', second).click()
+  await page.getByRole('heading', { name: 'Đăng nhập', exact: true }).waitFor()
+  assert.equal(await advice().count(), 0)
+  assert.equal(await technical.count(), 0)
+  assert.equal(writes.filter((r) => r.url().includes('/verify/start')).length, 0)
+  assert.deepEqual(errors, [])
+  console.log(
+    'Frontend 007: bàn phím và 360px, lưu phiên, retry, hai tab, P1, rollback và đăng xuất đạt',
+  )
+} finally {
+  await browser.close()
+}

@@ -1,0 +1,82 @@
+.vee-v2-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+.vee-v2-column {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+  align-content: start;
+  overflow-wrap: anywhere;
+}
+.vee-v2-column > .vee {
+  justify-self: start;
+}
+.vee-v2-pause,
+.vee-v2-decision,
+.vee-v2-form {
+  border-radius: 12px;
+  padding: 14px;
+}
+.vee-v2-pause {
+  color: #792e25;
+  background: #ffede9;
+  border: 1px solid #bc6256;
+}
+.vee-v2-pause p,
+.vee-v2-decision p {
+  margin: 6px 0 0;
+}
+.vee-v2-decision,
+.vee-v2-form {
+  background: #f2f8f5;
+  border: 1px solid var(--line);
+}
+.vee-v2-form {
+  display: grid;
+  gap: 12px;
+}
+.vee-v2-form select {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 6px;
+  border: 1px solid #779c90;
+  border-radius: 8px;
+  background: white;
+  color: inherit;
+  font: inherit;
+}
+.vee-v2-form legend {
+  font-weight: 700;
+}
+.vee-v2-choice {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+}
+.service-vee-v2 .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.service-vee-v2 button {
+  min-height: 44px;
+  white-space: normal;
+}
+.vee-v2-answers {
+  padding-inline-start: 20px;
+}
+.vee-v2-answers span {
+  margin-inline-end: 8px;
+}
+@media (max-width: 820px) {
+  .vee-v2-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

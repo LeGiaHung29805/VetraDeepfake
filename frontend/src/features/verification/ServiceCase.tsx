@@ -32,6 +32,7 @@ import { Status } from '../../shared/Status'
 import './review.css'
 import './service-case.css'
 import { RetentionDetails } from '../../shared/retention'
+import { ServiceVeeCase } from './ServiceVeeCase'
 
 const reasons: Record<string, string> = {
   PRESS:
@@ -67,6 +68,8 @@ export function ServiceCase({
         <Status message={workspace.busy ? 'Đang mở hồ sơ…' : 'Chưa mở được hồ sơ này.'} />
       </main>
     )
+  if (item.vee_protocol && user)
+    return <ServiceVeeCase key={item.vee_protocol} workspace={workspace} item={item} askByDefault={askByDefault} />
   if (item.state !== 'COMPLETED') {
     const state = knownVeeState(item.vee_state) ?? 'WAITING'
     return (

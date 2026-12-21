@@ -1,5 +1,11 @@
 # Tiếp tục train VetraDeepfake
 
+## 22/12/2026 · Frontend 007 · Phiên Vee v2 trên hồ sơ mẫu
+
+Chủ dự án đã duyệt `b9b45d3`. Triển khai ở `feature/frontend-007-vee-v2-session` từ develop `7e9ed1f`. [Spec](../../specs/frontend/007-vee-v2-session/spec.md) · [Bật thử](../../backend/RUNBOOK.md#frontend-007--bật-thử-phiên-vee-trên-hồ-sơ-mẫu). Dùng `VETRA_VEE_V2_SAMPLES=1` và schema m15 để mở V2 cho hồ sơ mẫu. Cấu hình mặc định tắt. Hồ sơ có phiên xác minh cũ vẫn dùng giao thức cũ. Tắt thử nghiệm vẫn giữ P1 và dữ liệu V2.
+
+Lượt hồi quy đạt 73/73 bài kiểm backend, hợp đồng và trình duyệt, 23/23 bài kiểm frontend, build, 42 checksum và kiểm tĩnh specs Agent. Bằng chứng Chromium trong `artifacts/frontend-007/`. Đã kiểm luồng mở phiên, lựa chọn Q15, retry khi server đã lưu, hai tab, kết quả kỹ thuật, mất quyền và ca hồi quy cả sáu clip ở giao thức cũ. Kiểm bàn phím, focus và cây trợ năng Chromium trên khung 360px và desktop. Video thật, kiểm bằng trình đọc màn hình độc lập và mở rộng release V2 cần đánh giá riêng.
+
 ## 22/12/2026 · Tích hợp Agent 001 và quy ước nhánh
 
 Đích `develop` từ `72ba63d`. Nguồn Agent 001 `feature/agent-001-vee-session-api@aa1b4c4` và quy trình `docs/repo-branch-workflow@9dc0386`. Cây tích hợp mã `0b29db5` kiểm 102/102 trên PostgreSQL test và hợp đồng, 7/7 ca script nhánh, 42 checksum, bộ kiểm specs và frontend build đạt. [Danh sách đổi tên](../branch-map.md) · [Quyền tích hợp](../../CONTRIBUTING.md#duyệt-và-tích-hợp).

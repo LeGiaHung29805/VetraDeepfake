@@ -7,6 +7,7 @@ from ..decision_policy import rules
 from ..knowledge_releases import service as knowledge
 from ..storage.db import execute, one, rows
 from ..storage.transactions import Intent, Problem, emit, now
+from ..vee.protocol import require_protocol
 from . import store
 
 # Fixed scripts for the approved synthetic examples. No generated questions.
@@ -244,6 +245,7 @@ def reconcile_direct_auth(c, r):
 
 def start(c, a, r, key, manual):
     case = owner(c, a, r)
+    require_protocol(c, r, v2=False)
     intent = Intent(c, a, "POST", "verify/start", key, [r, manual])
     existing = one(c, "SELECT session_id FROM verification_sessions WHERE request_id=:r", r=r)
     if existing:

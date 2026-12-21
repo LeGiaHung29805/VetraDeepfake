@@ -13,13 +13,14 @@ from ..monitoring import telemetry
 from ..storage import retention
 from ..storage.purge import receipt, receipts, remove
 from ..storage.transactions import Problem
+from ..vee.protocol import web_protocol
 from ..verification import views
 from ..verification.presentation import wire_response
 from . import service
 from .store import accept
 
 
-def mount(router, db, test, prefix, Token, runtime, inference_config=None):
+def mount(router, db, test, prefix, Token, runtime, inference_config=None, *, vee_v2_samples=False):
     @router.get("/assessments/{request_id}/signals", response_model=SignalSummary)
     def signal_details(request_id: UUID, token: Token):
         with db.begin() as c:
@@ -117,9 +118,14 @@ def mount(router, db, test, prefix, Token, runtime, inference_config=None):
     @router.get("/jobs/{request_id}")
     def read(request_id: UUID, request: Request, token: Token):
         with db.begin() as c:
-            return wire_response(
+            result = wire_response(
                 request, views.assessment(c, auth.bearer(c, token, test), request_id)
             )
+            if request.url.path.startswith("/web/"):
+                protocol = web_protocol(c, request_id, vee_v2_samples)
+                if protocol is not None:
+                    result["vee_protocol"] = protocol
+            return result
 
     @router.delete("/jobs/{request_id}", status_code=202)
     def delete(request_id: UUID, request: Request, token: Token):

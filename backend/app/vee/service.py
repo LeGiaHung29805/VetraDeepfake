@@ -11,6 +11,7 @@ from .api_inputs import initial_scopes, technical, with_current_evidence
 from .api_models import VeeSessionView
 from .bundle import PROFILE, load_bundle
 from .engine import Scope
+from .protocol import require_protocol
 from .session import Answer, Issue, Session
 
 SCOPE_SETS = ("direct", "negated", "confirmed", "denied", "flags")
@@ -160,6 +161,7 @@ def read(c, actor, request_id):
 
 def start(c, actor, request_id, key, topic):
     case = _owner(c, actor, request_id, write=True)
+    require_protocol(c, request_id, v2=True)
     intent = Intent(c, actor, "POST", "vee/v2/start", key, [request_id, topic])
     bundle = load_bundle()
     base = initial_scopes(topic) or (Scope("ACT_UNKNOWN"),)
