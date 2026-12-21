@@ -45,8 +45,15 @@ def inspect(c, *, mode="fixture", test=False, config=None, deep=False):
     else:
         reasons.append("HANDOFF_APPROVAL_MISSING")
     if config and result.config_state == "VALID":
+        resources_available = True
         try:
             config.check_resources()
+        except Problem as error:
+            resources_available = False
+            reasons.append(error.code)
+        # Registration and storage availability are independent observations.
+        # An I/O failure must never turn an existing registration into MISSING.
+        try:
             row = one(
                 c,
                 """SELECT b.bundle_id FROM model_bundles b JOIN model_pointers p USING(bundle_id)
@@ -57,7 +64,7 @@ def inspect(c, *, mode="fixture", test=False, config=None, deep=False):
             if not row:
                 raise Problem(503, "MISSING_BUNDLE")
             result.bundle_state = "REGISTERED"
-            if deep:
+            if deep and resources_available:
                 registry.resolve(c, config, row.bundle_id)
                 result.bundle_state = "VERIFIED"
                 result.handoff_state = "VERIFIED"

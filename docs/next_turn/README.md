@@ -1,5 +1,15 @@
 # Tiếp tục train VetraDeepfake
 
+## 21/12/2026 · Review010 · Kho, quyền và gửi mẫu
+
+Nhánh `fix/backend-010-local-review` từ `feature/backend-010-model-bundle-gates`/4ccb533. [Biên bản](../../reports/backend-010-local-review.md). Tái hiện hai lỗi kho làm gói đã đăng ký bị báo MISSING; sửa giữ REGISTERED + mã lỗi, bỏ probe sâu khi kho chưa dùng được. Frontend operator giải thích lỗi kho/quyền/hết hạn theo allowlist, không hiện giá trị lạ; owner giữ thông báo mẫu. Không đổi API/schema/agent/training hoặc bật inference/private upload.
+
+65/65 backend/contracts đạt101,71s (6 mới,36 bundle,15 lifecycle,8 contracts); frontend thông báo4/4, API errors8/8, build/typecheck/Ruff/Prettier/42 checksum qua.28 bước HTTPS thật qua Vite kiểm owner/operator tách realm, revoke role chặn403 ngay trong phiên, gói revoke/expired INVALID, kho lỗi giữ REGISTERED, mẫu01 COMPLETED/retry cùng mã, mẫu08 ABSTAIN khi kho inference lỗi, logout401. Chỉ schema/kho TEST_ONLY; đã khôi phục nguyên byte catalog/kho, thêm grant mới trả lại đúng role operator. Không public DDL/DML/migration/CA/install.
+
+CUA vẫn Local browser access is unavailable for this chat dù ambient xác nhận tab5193 mở; đã khởi tạo lại handle/getBrowser/getTab/listBrowsers và thử lại sau “Tiếp tục”. Chưa thao tác UI hoặc xem DOM/ảnh/focus/bố cục; không Chrome cá nhân, không thay CUA bằng runner khác. Cần nối lại kênh điều khiển browser của chat để review trực quan, không coi HTTP là UI.
+
+Preview vẫn https://localhost:5193/ và /staff/#van-hanh. API8465 đã resume đúng schema thử m13, helper artifacts/010-review/serve_resume.py, PID20524/exec14015; Vite PID3488/exec38247. Metadata/tài khoản/TOTP ở private-fixture.json ignored; owner review-010/only-a-test-password. Kiểm listener/cmdline trước dừng. Kết thúc push/đối chiếu remote/detached worktree Codex để nhả nhánh theo Agent.md §5, không merge develop/main, giữ cây E đang có thay đổi người dùng.
+
 ## 21/12/2026 · Backend/010 US1 · Cổng gói và pin
 
 Nhánh `feature/backend-010-model-bundle-gates` từ `fix/backend-001-codex-live-review`/88c17ec, giữ UI gửi mẫu mới nhất; chưa merge develop/main. [Biên bản](../../reports/backend-010-us1.md). Đã có config/kho riêng, sidecar/hash/dấu duyệt ngoài gói, registry CAS, pin request/bundle/hash/env/nguồn bất biến, m13/lease budget, readiness owner/operator và frontend. T001 audit thiếu reports/fusion-evaluation.md; T002/T004 kiểm dựng đạt. T003/T005 có cổng kiểm và IN01–02 TESTED_SYNTHETIC, giữ mở loader/probe/gói thật. T006–T013 chưa làm; không đổi agent/training hoặc mở private upload/models/promote.

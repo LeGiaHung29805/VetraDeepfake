@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ApiError, call, type User } from './api'
+import { inferenceBlockers } from './inferenceBlockers'
 
 export type InferenceStatus = {
   schema_version: 'inference-readiness/v1'
@@ -39,6 +40,7 @@ export function InferenceReadiness({
   const [busy, setBusy] = useState(false)
   const lostRef = useRef(lost)
   lostRef.current = lost
+  const blockers = operator && data ? inferenceBlockers(data.reasons) : []
   useEffect(() => {
     const controller = new AbortController()
     setData(undefined)
@@ -105,6 +107,16 @@ export function InferenceReadiness({
                   <dt>Bộ suy luận</dt>
                   <dd>Chưa tích hợp</dd>
                 </dl>
+                {blockers.length > 0 && (
+                  <div role="status" aria-label="Điều kiện gói chưa đạt">
+                    <p>Cần kiểm tra thêm:</p>
+                    <ul>
+                      {blockers.map((message) => (
+                        <li key={message}>{message}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
                 <p>Đăng ký gói không bật phân tích thật hoặc cho phép nhận video cá nhân.</p>
               </>
             )}

@@ -39,6 +39,8 @@ GET `/api/v1/deepfake/inference/readiness` cần USER; GET `/api/v1/admin/infere
 
 Owner chỉ đọc trạng thái registry nhẹ; operator bấm **Kiểm tra lại dịch vụ** mới yêu cầu kiểm sâu artifact. Không kiểm lại các GB trọng số theo timer. Frontend hủy request cũ khi đổi tài khoản và bỏ phản hồi đến muộn. Người dùng thấy chế độ video mẫu; operator xem cấu hình/bàn giao/gói/bộ suy luận tại **Vận hành → Sức khỏe dịch vụ**.
 
+Đăng ký và khả năng truy cập kho là hai quan sát riêng. Kho lỗi không biến gói đã đăng ký thành MISSING: giữ REGISTERED, báo lý do lưu trữ và không kiểm sâu/không xác nhận VERIFIED. Operator thấy lý do tiếng Việt theo danh sách cố định; giá trị lạ không được hiển thị nguyên văn. [Review và bằng chứng lỗi kho/quyền](../../../reports/backend-010-local-review.md). Kiểm thông báo bằng `npm --prefix frontend run test:inference-status`.
+
 US1 luôn `runtime_ready=false`, `private_media_enabled=false`, `state=BLOCKED`, kể cả metadata/artifact VERIFIED. `/ready` và POST real trả 503 theo gate thiếu đầu tiên; không nhận job hay giả kết quả. Khi có gói thật và T006–T012 được triển khai, mở từng phạm vi theo [điều kiện chung](../README.md), không đổi ba cờ chỉ từ việc đăng ký gói.
 
 ## Tái lập
