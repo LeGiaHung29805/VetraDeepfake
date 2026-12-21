@@ -353,6 +353,13 @@ function ServiceReview({
               </button>
             </p>
           )}
+          {(!ctx || expired) && (
+            <div className="service-compose-top">
+              <button className="link" onClick={() => options.current?.showModal()}>
+                Tùy chọn hồ sơ
+              </button>
+            </div>
+          )}
           {expired ? (
             <div className="conversation">
               <h2>Phiên đã hết hạn</h2>

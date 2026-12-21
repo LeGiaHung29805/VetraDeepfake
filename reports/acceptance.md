@@ -216,3 +216,10 @@ SHA-256 trong tests/fixtures/example
 - probe.mp4 · 0c6148cc39b9612cff44e0c878132a4b051fcfcc8425ebca94ac7e706b7f397c
 
 Các ca mô phỏng dùng dữ liệu từ Workbench. Không dùng kết quả trên để đánh giá chất lượng mô hình.
+# 21/12/2026 · Review UI backend/010 US2
+
+Đã review trực tiếp trong Codex: B1/B2/B3/NONE, số đo chưa lưu, chất lượng 0%, nguồn minh họa/TEST_ONLY, lỗi đọc và thử lại, khác chủ bị chặn. Sửa lối mở Tùy chọn hồ sơ khi chưa có phiên và thông báo UNSUPPORTED_PIN. 13 backend/contracts và 16 frontend đạt; 8 P1 không thay đổi. [Biên bản](backend-010-signal-ui-review.md). Không nghiệm thu native model/T006/T009 thật hoặc phần worker T010.
+
+---
+
+#

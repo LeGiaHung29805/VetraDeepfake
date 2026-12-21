@@ -1,5 +1,15 @@
 # Tiếp tục train VetraDeepfake
 
+## 21/12/2026 · Review010 US2 trực tiếp trong Codex
+
+Nhánh `fix/backend-010-signal-ui-review` từ feature/backend-010-channels-fusion-results/fdf2007; [biên bản](../../reports/backend-010-signal-ui-review.md). Browser iab đã nối được. Tab cũ trắng do Vite dừng, khởi động lại frontend5194/API8466 và resume đúng schema thử cũ, không DDL/reseed cũ hoặc CA/install. Tab lỗi cũ kẹt trang nội bộ nên dùng tab mới cùng browser Codex, không Chrome cá nhân.
+
+Đã sửa hai lỗi: ServiceCase thiếu nút Tùy chọn hồ sơ khi chưa có ctx/hết hạn; Verification diễn giải UNSUPPORTED_PIN thành xung đột dữ liệu. Nay vẫn đọc được Chi tiết kỹ thuật khi 002 chưa hỗ trợ, thông báo rõ nguyên nhân và chỗ xem kết quả. Chỉ hai tệp UI; không sửa agent/training/backend/API/schema hoặc bật model/upload thật.
+
+Đã thao tác UI B1/B2/B3/NONE, NOT_RECORDED, q0%, thiếu/giới hạn từng kênh, nhãn ILLUSTRATIVE/TEST_ONLY, Fusion metadata chưa lưu; tắt API→lỗi→resume/thử lại; logout/đổi chủ→không thấy hồ sơ cũ; Enter/Escape/focus/modal trong viewport mặc định. Thêm bốn ca render minh họa và một ca numeric compose TEST_ONLY ở schema thử, không native ML.13/13 backend/contracts đạt29,45s;16/16 frontend, build/typecheck/Prettier/42 checksum/diff qua;8 P1 trước/sau không đổi. Không cộng lại112 ca lượt triển khai hoặc nhận là nghiệm thu mô hình thật.
+
+Preview https://localhost:5194/ giữ tab mới ở Chi tiết kỹ thuật TEST_ONLY. Owner review-010-us2/only-a-test-password. API PID25688/exec1957, Vite PID1656/exec74189; kiểm listener/cmdline trước dừng. artifacts/010-us2/serve_resume.py và private-ui-cases.json/log/helper ignored; không sửa preview5193. Phần UI nay đã review, T006/T009 thật vẫn BLOCKED gói/quyền/tham chiếu; metadata Fusion ghi một lần thuộc T010. Push/đối chiếu remote/detached nhả nhánh theo Agent.md của worktree §5, không merge develop/main, giữ cây E của người dùng.
+
 ## 21/12/2026 · Backend/010 US2 · Kênh, Fusion và kết quả
 
 Nhánh `feature/backend-010-channels-fusion-results` từ develop/a7eb0d4. [Biên bản](../../reports/backend-010-us2.md). Đã có channels binding theo hash trọng số/transform/quality/class/device/dtype, chuẩn hóa/gộp và lỗi tách thiếu tín hiệu; fusion M3/M4/T/bốn mode; compose/wire Technical v4.4, context ràng buộc request/digest/duration/bundle/hash, resolve bằng chứng trong DB; API owner GETsignals và frontend Chi tiết kỹ thuật. Không thêm migration/bảng, vẫn m13/72; không sửa agent/training, không cài thư viện model hoặc nạp checkpoint.

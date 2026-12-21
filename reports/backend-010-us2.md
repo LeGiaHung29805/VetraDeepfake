@@ -1,5 +1,7 @@
 # Backend/010 T006–T009 · Kênh/Fusion/kết quả
 
+**Review bổ sung21/12/2026:** đã nối được browser Codex, review trực tiếp trạng thái kênh/điểm và sửa lối mở chi tiết khi phiên xác minh chưa hỗ trợ. [Biên bản và hai lỗi UI](backend-010-signal-ui-review.md). Phần UI BLOCKED bên dưới là tình trạng tại lượt triển khai ban đầu; gói/loader và đối chiếu mô hình thật vẫn BLOCKED.
+
 21/12/2026 · `feature/backend-010-channels-fusion-results` từ develop/a7eb0d4. [Thiết kế và biên tích hợp](../specs/backend/010-inference-integration/us2.md). Không sửa agent/training, không tự merge develop/main.
 
 Đã triển khai phần tính số độc lập với model runtime, ràng buộc kết quả theo hồ sơ và đọc chi tiết qua frontend. **Chưa hoàn tất native transform/loader T006 hoặc đối chiếu gói thật T009:** reports/fusion-evaluation.md vẫn không có, chưa nhận gói cuối/quyền/tập tham chiếu. Không dùng checkpoint đang train, không cài thư viện mô hình, không fit/chọn lại tham số hoặc ngưỡng.

@@ -207,6 +207,13 @@ export default function Verification({
           refresh()
           return
         }
+        if (e.code === 'UNSUPPORTED_PIN') {
+          retry.current = null
+          setError(
+            'Hồ sơ này chưa hỗ trợ mở phiên xác minh. Bạn vẫn có thể xem Chi tiết kỹ thuật trong Tùy chọn hồ sơ.',
+          )
+          return
+        }
         if (e.status === 409) {
           retry.current = null
           allow(false)
