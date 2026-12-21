@@ -74,6 +74,17 @@ def test_website(env, tmp_path):
         )
 
 
+def test_vee_v2_website(env, tmp_path, monkeypatch):
+    monkeypatch.setenv("VETRA_VEE_V2_SAMPLES", "1")
+    with serve_site(env, tmp_path) as (frontend, origin):
+        subprocess.run(
+            ["node", "tests/vee-v2.mjs", origin],
+            check=True,
+            cwd=frontend,
+            timeout=160,
+        )
+
+
 def test_operator_website(env, tmp_path):
     x = Case(env)
     x.quick(0)

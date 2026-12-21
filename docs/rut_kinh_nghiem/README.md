@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 22/12/2026 · Frontend 007 · Tách giao thức khi thử Vee v2
+
+Giao diện dùng quyết định giao thức trên kết quả hồ sơ đã xác thực. Cả hai đường tạo phiên khóa cùng hàng hồ sơ để tránh tạo hai giao thức khi hai tab cùng hoạt động. Khi phục hồi sau mất phản hồi, gửi lại đúng mã lệnh và khóa chống lặp. P1 đọc ở vùng kỹ thuật riêng để lỗi phiên không che kết quả đã có. Test Chromium dùng `CHROMIUM_PATH` nếu máy có Chromium khác bản mặc định của Playwright. Kiểm HTTPS từ Node dùng `VETRA_TEST_PYTHON` trỏ vào Python có phụ thuộc backend.
+
 ## 22/12/2026 · Tách tên nhánh và quyền tích hợp
 
 Dùng `<type>/<scope>-<description>`. Đối chiếu SHA trước và sau khi chuyển 5 nhánh, giữ các tên GitHub cũ làm đường dẫn tương thích. Cây đang chạy training vẫn dùng nhánh hiện tại. So chỉ tiêu theo từng spec Vetra, đặc biệt giữ đúng split và ngưỡng đã khóa. Chỉ tích hợp phần Agent đã duyệt và quy ước vận hành trong lượt này.

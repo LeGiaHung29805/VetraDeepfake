@@ -16,11 +16,18 @@ export function hasDirectAuth(events?: Observation[]) {
 export type Assessment = Pick<Summary, 'state' | 'request_id'> & {
   session_id?: string
   simulated: boolean
+  vee_protocol?: "V2" | "V2_DISABLED"
   vee_state?: string
   knowledge_update_available?: boolean
   events?: Observation[]
   reason_code?: string
-  technical?: { mode: string; status: string; p1: number | null; model_version: string }
+  technical?: {
+    mode: string
+    status: string
+    p1: number | null
+    model_version: string
+    reason?: string | null
+  }
 }
 export type Grants = {
   version: number

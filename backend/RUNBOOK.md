@@ -113,6 +113,17 @@ API cho chủ hồ sơ là GET /api/v1/deepfake/assessments/{request_id}/evidenc
 4. Chọn **Sửa ngữ cảnh**, rút một dữ kiện rồi chốt lại. Tải trang và mở từ **Lịch sử** để kiểm tra cùng hồ sơ. P1 vẫn giữ nguyên. Điểm, quyền, các lần chốt, phản hồi và bản rút gọn nằm trong **Tùy chọn hồ sơ**.
 5. Với mẫu **Yêu cầu mã OTP**, cảnh báo **Không chia sẻ mã OTP** xuất hiện ngay và không có câu hỏi chủ động. Vẫn cho tự bổ sung và xác nhận. Chọn xem kết quả sẽ thấy hướng dẫn Tạm dừng. Đóng tab hoặc đổi người dùng không làm mất hồ sơ đã lưu trong database.
 
+## Frontend 007 · Bật thử phiên Vee trên hồ sơ mẫu
+
+Backend cần migration m15. Đặt biến ở phiên shell chạy backend, rồi khởi động bằng quy trình HTTPS hiện có. Với Vite local, dùng terminal đã đặt biến để chạy `backend.dev`.
+
+```powershell
+$env:VETRA_VEE_V2_SAMPLES = '1'
+python -m backend.serve
+```
+
+Mở **Tình huống mẫu**, gửi một video mẫu rồi bấm **Bắt đầu cùng Vee**. Hồ sơ đã dùng phiên xác minh cũ tiếp tục ở giao thức cũ. Khi bỏ hoặc đặt biến bằng 0 rồi khởi động lại, hồ sơ đã mở Vee v2 còn xem được phần kỹ thuật và dữ liệu phiên vẫn lưu. [Hành vi và ca nghiệm thu](../specs/frontend/007-vee-v2-session/spec.md).
+
 ## Hợp đồng 004 đang hoạt động
 
 U = `/api/v1/deepfake`, A = `/api/v1/admin`. Đăng nhập và quyền dùng lớp web cùng nguồn. Mọi POST/PUT cần Origin khớp VETRA_WEB_ORIGIN, mặc định của backend.serve là https://127.0.0.1:8443, và Idempotency-Key mới cho ý định mới. Đăng nhập xác thực lại, không phát lại cookie từ bộ nhớ đệm. Với PUT và logout, gửi cookie đúng miền và X-CSRF-Token nhận khi đăng nhập hoặc từ GET me.

@@ -76,6 +76,7 @@ def create_app(
     test_origin="https://testserver",
     analysis_runtime=None,
     inference_config=None,
+    vee_v2_samples=None,
 ):
     from .analysis.runtime import Runtime
 
@@ -247,7 +248,11 @@ def create_app(
 
     user_api = APIRouter(prefix=USER)
     token = token_type(db, test)
-    analysis.mount(user_api, db, test, USER, token, runtime, inference_config)
+    if vee_v2_samples is None:
+        vee_v2_samples = os.environ.get("VETRA_VEE_V2_SAMPLES") == "1"
+    analysis.mount(
+        user_api, db, test, USER, token, runtime, inference_config, vee_v2_samples=vee_v2_samples
+    )
     media.mount(user_api, db, test, token)
     verification.mount(user_api, db, test, token)
     vee.mount(user_api, db, test, token)

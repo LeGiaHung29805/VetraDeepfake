@@ -14488,6 +14488,12 @@
           },
           "knowledge_update_available": {
             "type": "boolean"
+          },
+          "vee_protocol": {
+            "enum": [
+              "V2",
+              "V2_DISABLED"
+            ]
           }
         },
         "required": [

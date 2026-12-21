@@ -175,6 +175,7 @@ def publish(api):
     for name, additions in {
         "Assessment": {
             "vee_state": {"type": "string"},
+            "vee_protocol": {"enum": ["V2", "V2_DISABLED"]},
             "vee_result_state": {"type": "string"},
             "knowledge_update_available": {"type": "boolean"},
         },

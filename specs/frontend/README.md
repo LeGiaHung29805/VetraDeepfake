@@ -12,4 +12,4 @@
 | 004 | [Điều tra hồ sơ](004-case-investigation/spec.md) | [Plan](004-case-investigation/plan.md) | [Tasks](004-case-investigation/tasks.md) | Bản mẫu cục bộ |
 | 005 | [Quyền riêng tư theo hồ sơ](005-privacy-consent/spec.md) | [Plan](005-privacy-consent/plan.md) | [Tasks](005-privacy-consent/tasks.md) | Bản mẫu cục bộ |
 | 006 | [Chuyên viên kiểm tra kết quả](006-human-review/spec.md) | [Plan](006-human-review/plan.md) | [Tasks](006-human-review/tasks.md) | Bản mẫu cục bộ |
-| 007 | [Phiên Vee trên trang hồ sơ](007-vee-v2-session/spec.md) | [Plan](007-vee-v2-session/plan.md) | [Tasks](007-vee-v2-session/tasks.md) | Chờ chủ dự án duyệt |
+| 007 | [Phiên Vee trên trang hồ sơ](007-vee-v2-session/spec.md) | [Plan](007-vee-v2-session/plan.md) | [Tasks](007-vee-v2-session/tasks.md) | Phiên Vee V2 trên hồ sơ mẫu |

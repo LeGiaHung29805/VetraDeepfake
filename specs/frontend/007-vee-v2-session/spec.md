@@ -1,8 +1,8 @@
 # Frontend 007 · Phiên Vee trên trang hồ sơ
 
-**Trạng thái · Chờ chủ dự án duyệt**
+**Trạng thái · Đã duyệt phạm vi hồ sơ mẫu**
 
-**Nhánh · `docs/frontend-007-vee-v2-session`**
+**Nhánh triển khai · `feature/frontend-007-vee-v2-session`**
 
 [API phiên đã triển khai](../../agent/001-agent-orchestration/contracts/session-api.md) · [Luồng hồ sơ hiện hành](../001-frontend-experience/integration.md) · [Kế hoạch](plan.md) · [Việc triển khai](tasks.md)
 
@@ -57,7 +57,7 @@ Là người xem, tôi muốn nội dung phiên biến mất khi tôi đăng xu�
 | SC-04 | Chạy luồng nhập chủ đề, chọn đáp án, bỏ qua và chốt bằng bàn phím trên chiều rộng 360px và desktop. | Hoàn tất từng ca với focus nhìn thấy và thao tác đọc được. |
 | SC-05 | Khi Vee trả lỗi hoặc V2 tắt, chạy hồi quy luồng xem video và kết quả kỹ thuật của hồ sơ đang còn quyền. | Cả hai tình huống vẫn đọc được phần kết quả kỹ thuật. |
 
-## Đề nghị duyệt
+## Phạm vi đã duyệt
 
 - Cho người xem chủ động bắt đầu Vee từ trang hồ sơ và chọn tối đa một chủ đề trước khi mở phiên.
 - Bật thử V2 cho luồng hồ sơ mẫu. Tiêu chí ở trên dùng để quyết định mở rộng.
