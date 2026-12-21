@@ -1,3 +1,11 @@
+## 21/12/2026 · Bàn giao backend010 và database local m14
+
+[Báo cáo T013](backend-010-backend-handoff.md) đã chốt IN01–07, môi trường, việc chờ và quyết định từng phạm vi theo yêu cầu chỉ hoàn thiện backend. Đã merge/push9592390 vào develop/2c64218, main giữ nguyên;297/297 backend/contracts đạt729,82s,19/19 frontend/build/Ruff/42 checksum qua. UI/41 bước HTTPS dùng bằng chứng review nguồn cùng mã, không ghi là đã chạy lại browser.
+
+Hai public database local đã nâng m13/72→m14/73 sau backup custom/TOC/readback và rehearsal cấu trúc riêng, không sao dữ liệu cá nhân sang test. Mọi cột dữ liệu cũ trên71 bảng nghiệp vụ mỗi DB giữ nguyên; vetra giữ3 hồ sơ/3 P1, vetra_test giữ0/0, recovery READY và ACL snapshot đúng vai trò. Route ready từ503 SCHEMA_UPGRADE_REQUIRED thành401 khi thiếu đăng nhập; không bỏ xác thực. Không thêm tài khoản public, không bật agent/mô hình/research/upload/promote. T013 hoàn thành phần báo cáo; các task kiểm mô hình/truyền media giữ cho giai đoạn sau như bảng trong báo cáo. Tài liệu bàn giao ở nhánh feature riêng chờ review, chưa merge vào develop/main.
+
+---
+
 ## 21/12/2026 · Review010 US3 trực tiếp trong Codex
 
 [Biên bản](backend-010-worker-ui-review.md): đã review Fusion M3/M4 đã lưu, B1/B2/NONE, chuyển hồ sơ, ngắt API/worker lúc RUNNING, phục hồi cùng mã, trace retry và số đo bộ nhớ/độ phủ. Sửa hook workspace chỉ dùng item khớp request hiện tại, sửa NONE non-fixture ghi hai kênh không dùng được thay vì thiếu quan sát. Một ca phục hồi generation2/attempt2 có đúng1 P1/1 snapshot/1 COMPLETED; NONE mới kiểm độ phủ. Sáu snapshot cũ không đổi, tổng8 P1/8 snapshot,0 attempt còn lại; public vẫn m13/72. Chỉ TEST_ONLY, chưa có native model; T012/T013/001 T003 giữ mở phần thật. Chi tiết hồi quy/HTTPS và giới hạn đo trong biên bản, không cộng số ca trùng của lượt trước. Chưa merge nhánh sửa vào develop/main.

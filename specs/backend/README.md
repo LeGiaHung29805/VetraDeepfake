@@ -1,6 +1,6 @@
 # Backend · Kế hoạch cho đề tài VetraDeepfake
 
-**Backend/010 US1–US3** · [Kiểm gói/ghim](010-inference-integration/integration.md), [kênh/Fusion/kết quả](010-inference-integration/us2.md), [worker/phục hồi/đối chiếu](010-inference-integration/us3.md). T010/T011 đã triển khai và kiểm TESTED_SYNTHETIC Windows CPU; m14 thêm snapshot kết quả, frontend đọc Fusion đã lưu và 008 phân biệt bộ nhớ job. IN01–07 có phần dựng; T003/T005/T006/T009/T012/T013 giữ mở phần thật vì thiếu báo cáo/gói duyệt/native transform/tham chiếu. Public local vẫn m13/72, m14/73 chỉ trên schema thử; chưa mở research/upload thật. [Bằng chứng US3](../../reports/backend-010-us3.md).
+**Backend/010 US1–US3** · [Kiểm gói/ghim](010-inference-integration/integration.md), [kênh/Fusion/kết quả](010-inference-integration/us2.md), [worker/phục hồi/đối chiếu](010-inference-integration/us3.md). T010/T011 có mã và kiểm TESTED_SYNTHETIC Windows CPU, T013 đã chốt [bàn giao backend](../../reports/backend-010-backend-handoff.md). Hai database local đã nâng m14/73 bảng sau backup và rehearsal; snapshot/P1 cũ giữ nguyên. Frontend Fusion/giám sát/phục hồi đã review. T003/T005/T006/T009/T012 dành cho giai đoạn tích hợp mô hình; chưa triển khai agent/mô hình hoặc mở research/upload/promote. [Bằng chứng US3 ban đầu](../../reports/backend-010-us3.md).
 
 **Backend/009 T021–T024** · [Tích hợp](009-backend-foundation/integration.md): hợp đồng máy đọc API/web, thông báo hạn trước gửi, receipt xóa và diễn tập nâng m11/phục hồi cô lập. Frontend đọc cùng policy và trạng thái dọn. [Bằng chứng và giới hạn](../../reports/backend-009-completion.md). Chỉ dữ liệu tổng hợp; models/promote vẫn bị chặn theo điều kiện vận hành.
 
@@ -24,7 +24,7 @@ Mục tiêu vòng đầu là tái lập kết quả hình và tiếng trên vide
 | P2 | 003 + 006 | Quy trình tri thức có kiểm duyệt, bản ghim và thu hồi; điều tra theo tổ chức | Adapter nguồn thật, chỉ mục ngữ nghĩa và phân trang quy mô lớn |
 | P3 | 007 | Đã triển khai review theo bản chốt dùng chat đã xác nhận, [tích hợp và điều kiện](007-human-review/integration.md) | Media chuyên viên từ xa sau EV01–04 |
 
-**Việc tiếp theo** · Tiếp tục kiểm môi trường/tải 001 T008–T009 hoặc chuẩn bị ca đối chiếu 010 trong lúc chờ gói đã duyệt. 006 T004–T006 đã kiểm trên mẫu với m12 và frontend, xem [báo cáo](../../reports/backend-006-pagination.md). Tích hợp số liệu suy luận thật cho 008 qua 010 sau khi đủ điều kiện. Dùng một dịch vụ chia module, một PostgreSQL và worker theo nhu cầu. Không bắt buộc hoàn thành P2/P3 để báo cáo kết quả nghiên cứu.
+**Việc tiếp theo** · Review [bàn giao backend](../../reports/backend-010-backend-handoff.md) và tiếp tục agent/mô hình ở giai đoạn riêng theo kế hoạch của chủ dự án. Các ca001 T003/T008–T009,002 T008,005 T008 và010 còn mở sẽ kiểm khi có đầu vào tích hợp tương ứng;005 T005–T006 chỉ làm khi mở quyền truyền media. Giữ kiến trúc một dịch vụ chia module, PostgreSQL và worker theo nhu cầu. Không tự mở runtime, upload hoặc promotion từ kết quả mẫu.
 
 ## Bằng chứng và điều kiện chuyển bước
 

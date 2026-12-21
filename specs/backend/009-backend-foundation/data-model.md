@@ -1,5 +1,7 @@
 # Mô hình PostgreSQL cho một lần kiểm tra
 
+**Trạng thái local hiện tại:** backend/010 bổ sung inference_results và generation guard, hai public schema vetra/vetra_test đã ở m14, mỗi schema73 bảng gồm alembic_version. [Bàn giao và bằng chứng](../../../reports/backend-010-backend-handoff.md). Các mục theo revision dưới đây mô tả từng lần bổ sung, giữ số liệu lịch sử.
+
 ## Bổ sung m11 · Hợp đồng và vòng đời
 
 Thêm hai bảng, tổng public 70 gồm alembic_version. `retention_policy_heads(environment,retention_policy_id,version)` chọn chính sách; app chỉ đọc, đổi chính sách bằng bản mới vì dòng policy bất biến. `recovery_state(singleton,instance_id,state,checkpoint,updated_at)` giữ định danh bộ dữ liệu và gate LOCKED/READY; chỉ migrate được ghi, app/worker đọc để khóa phục vụ và lease.

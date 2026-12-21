@@ -31,10 +31,12 @@ T006 có adapter binding/chuẩn hóa/gộp/phân loại lỗi, nhưng thiếu n
 T012 có IN05–07 TESTED_SYNTHETIC: rollback nguyên tử, generation cũ, hai chủ cùng byte, rút gói/xóa đang chạy, heartbeat, timeout/hết RAM, supervisor crash/reaper/retry và số đo008. Kiểm HTTPS Vite→API trên sáu hồ sơ worker dựng: đủ bốn mode, M3/M4 đối chiếu Decimal60, đọc chéo404 và P1 không đổi. [Review trực tiếp trong Codex](../../../reports/backend-010-worker-ui-review.md) đã kiểm thêm hai ca phục hồi/NONE, sửa dữ liệu hồ sơ cũ khi chuyển route và cách đếm kênh NONE; sáu snapshot cũ không đổi. Giữ checkbox mở vì chưa có native transform/loader/gói và clip tham chiếu được duyệt; 002/005 với gói mới vẫn BLOCKED riêng. [Bằng chứng US3 gốc](../../../reports/backend-010-us3.md).
 
 ## 6. Bàn giao
-- [ ] T013 FR-07 · Ghi IN01–07, ca còn chặn và quyết định vào reports/acceptance.md. Kiểm điều kiện [mở từng phạm vi](../README.md).
+- [x] T013 FR-07 · Ghi IN01–07, ca còn chặn và quyết định vào reports/acceptance.md. Kiểm điều kiện [mở từng phạm vi](../README.md). **Đã chốt báo cáo bàn giao backend, gồm trạng thái chờ giai đoạn mô hình và phạm vi chưa mở. Không xác nhận nghiệm thu suy luận thật.**
 
-Báo cáo tạm đã cập nhật IN01–07 và điều kiện còn thiếu trong reports/acceptance.md; chưa có đủ bằng chứng thật để nghiệm thu T013 hoặc mở phạm vi mới.
+[Báo cáo bàn giao backend](../../../reports/backend-010-backend-handoff.md) hoàn thành đầu ra báo cáo của T013: IN01–07, môi trường, bằng chứng, ca chờ và quyết định từng phạm vi. Theo phạm vi người dùng đã làm rõ, chưa triển khai agent/mô hình; T003/T005/T006/T009/T012 giữ mở cho giai đoạn tích hợp mô hình. Hoàn thành báo cáo không mở research/upload/promote.
 
 ## Phụ thuộc và cách chia việc
 
 T001 → T002 → US1 → US2 → US3 → T013. Trong mỗi nhóm có thể làm song song T003/T004, T006/T007 và T010/T011. Bắt đầu với US1 trong kho thử. T008 cần hợp đồng mốc thời gian và nguồn của 005 T001, T004. T008 không chờ 005 T008 kiểm bằng chứng thật. Có thể chuẩn bị ca hợp lệ và ca từ chối trước khi nhận gói. Chỉ đánh dấu phần thật sau đối chiếu trên gói thật. T009 kiểm độc lập đầu ra của bộ suy luận, T012 mới kiểm đường worker. 001 T003 nhận bằng chứng T012, không phải điều kiện để bắt đầu 010.
+
+Đầu ra báo cáo T013 có thể chốt cho phạm vi backend đã kiểm, kèm các task chờ giai đoạn sau. Các ca tích hợp T012 và quyết định mở từng phạm vi tiếp tục có điều kiện nghiệm thu riêng.

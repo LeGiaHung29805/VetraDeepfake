@@ -63,6 +63,7 @@ Sau workspace/001 có thể làm song song frontend/001 bằng mẫu và trainin
 | 007 | [Tiếp nhận và phản hồi chuyên viên](backend/007-human-review/spec.md) | [Plan](backend/007-human-review/plan.md) | [Tasks](backend/007-human-review/tasks.md) | Đã kiểm review theo bản chốt dùng chat đã xác nhận |
 | 008 | [Sức khỏe dịch vụ và giám sát vận hành](backend/008-system-monitoring/spec.md) | [Plan](backend/008-system-monitoring/plan.md) | [Tasks](backend/008-system-monitoring/tasks.md) | Hợp đồng đề xuất |
 | 009 | [Nền dữ liệu và ngữ cảnh hồ sơ](backend/009-backend-foundation/spec.md) | [Plan](backend/009-backend-foundation/plan.md) | [Tasks](backend/009-backend-foundation/tasks.md) | Thiết kế dùng chung, triển khai trước tích hợp |
+| 010 | [Gói, tín hiệu và worker](backend/010-inference-integration/spec.md) | [Plan](backend/010-inference-integration/plan.md) | [Tasks](backend/010-inference-integration/tasks.md) | Backend TEST_ONLY đã bàn giao, local m14/73; tích hợp mô hình ở giai đoạn sau |
 
 ## [Nền tảng dự án](workspace/README.md)
 
