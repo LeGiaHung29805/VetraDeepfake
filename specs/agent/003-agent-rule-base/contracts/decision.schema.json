@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vee V4 · decision",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "vee-review/0.4"
+    },
+    "scope": {
+      "const": "DRAFT_ONLY"
+    },
+    "kind": {
+      "const": "decision"
+    },
+    "locale": {
+      "const": "vi"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "scope": {
+            "enum": [
+              "SAME",
+              "SEPARATE"
+            ]
+          },
+          "input": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]*$"
+            },
+            "uniqueItems": true,
+            "minItems": 1,
+            "maxItems": 1000
+          },
+          "excluded": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "AUTH",
+                "PAY",
+                "PRESS",
+                "APP",
+                "FIRST",
+                "MISMATCH",
+                "DUBBED",
+                "RECOVER",
+                "REPOST",
+                "UNVERIFIED_ORIGIN",
+                "DISCLOSE",
+                "SYNC"
+              ]
+            },
+            "uniqueItems": true,
+            "minItems": 0,
+            "maxItems": 1000
+          },
+          "rule": {
+            "enum": [
+              "R01",
+              "R02",
+              "R03",
+              "R04",
+              "R05",
+              "R06",
+              "R07",
+              "R08",
+              "R09",
+              "R10",
+              "R11",
+              "R12",
+              "R13",
+              "R14"
+            ]
+          },
+          "action": {
+            "enum": [
+              "PAUSE",
+              "VERIFY",
+              "INSUFFICIENT",
+              "NO_MATCH"
+            ]
+          },
+          "score_delta": {
+            "const": 0
+          }
+        },
+        "required": [
+          "id",
+          "scope",
+          "input",
+          "excluded",
+          "rule",
+          "action",
+          "score_delta"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true,
+      "minItems": 1,
+      "maxItems": 2000
+    }
+  },
+  "required": [
+    "format",
+    "scope",
+    "kind",
+    "locale",
+    "items"
+  ],
+  "additionalProperties": false
+}

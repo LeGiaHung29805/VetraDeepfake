@@ -1,0 +1,58 @@
+{
+  "format": "vee-review/0.4",
+  "scope": "DRAFT_ONLY",
+  "kind": "question_hints",
+  "locale": "vi",
+  "items": [
+    {
+      "signal": "REMOTE_CONTROL_REQUEST",
+      "question": "Q15",
+      "text": "Nếu chưa xác minh được bên hỗ trợ, đừng cho họ điều khiển thiết bị của bạn.",
+      "sources": [
+        "US06"
+      ],
+      "approved": false,
+      "provider_allowed": false
+    },
+    {
+      "signal": "SCREEN_VIEW_REQUEST",
+      "question": "Q15",
+      "text": "Không chia sẻ màn hình với bên hỗ trợ chưa xác minh. Thông báo riêng tư có thể hiện trên màn hình.",
+      "sources": [
+        "NEWS19"
+      ],
+      "approved": false,
+      "provider_allowed": false
+    },
+    {
+      "signal": "COMPARE_WORDS",
+      "question": "Q18",
+      "text": "Hãy đối chiếu cùng một câu ở hai bản, kể cả lời nói ngay trước và sau câu đó.",
+      "sources": [
+        "NEWS10"
+      ],
+      "approved": false,
+      "provider_allowed": false
+    },
+    {
+      "signal": "COMPARE_CONTEXT",
+      "question": "Q18",
+      "text": "Hãy xem đoạn trước và sau phần trích ở bản dài hơn để kiểm tra ngữ cảnh.",
+      "sources": [
+        "NEWS10"
+      ],
+      "approved": false,
+      "provider_allowed": false
+    },
+    {
+      "signal": "COMPARE_CAPTION",
+      "question": "Q18",
+      "text": "Hãy tách lời trong video khỏi tiêu đề và chú thích của từng bài đăng.",
+      "sources": [
+        "NEWS10"
+      ],
+      "approved": false,
+      "provider_allowed": false
+    }
+  ]
+}

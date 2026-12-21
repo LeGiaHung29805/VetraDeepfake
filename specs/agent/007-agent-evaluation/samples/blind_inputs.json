@@ -1,0 +1,88 @@
+{
+  "format": "vee-review/0.4",
+  "scope": "DRAFT_ONLY",
+  "kind": "blind_inputs",
+  "locale": "vi",
+  "items": [
+    {
+      "id": "A17",
+      "channel": "VOICE",
+      "prompt": "Trong buổi tập huấn, người dẫn đọc ví dụ “đưa mã đăng nhập cho tôi” rồi giải thích cách nhận biết lời dụ dỗ."
+    },
+    {
+      "id": "A04",
+      "channel": "TEXT",
+      "prompt": "Trang chiếu của cùng buổi tập huấn chỉ trích câu đòi mật khẩu để phân tích."
+    },
+    {
+      "id": "A09",
+      "channel": "VOICE",
+      "prompt": "Khách mời được đề nghị cài phần mềm họp, không ai yêu cầu làm ngay."
+    },
+    {
+      "id": "A13",
+      "channel": "TEXT",
+      "prompt": "Thư mời của cùng buổi họp chỉ có liên kết xem lịch, không nhắc cài đặt."
+    },
+    {
+      "id": "A15",
+      "channel": "VOICE",
+      "prompt": "Để nhận lại khoản cọc, bạn hãy đọc cho mình mã dùng đăng nhập dịch vụ."
+    },
+    {
+      "id": "A01",
+      "channel": "TEXT",
+      "prompt": "Trong tin nhắn về khoản cọc, người gửi chỉ nhắc không chia sẻ mã đăng nhập."
+    },
+    {
+      "id": "A06",
+      "channel": "VOICE",
+      "prompt": "Đoạn ghi hình sân khấu chỉ nghe tiếng nhạc. Chưa thấy đề nghị nào."
+    },
+    {
+      "id": "A10",
+      "channel": "TEXT",
+      "prompt": "Mô tả tiết mục trên có ghi chú lời thoại được lồng lại."
+    },
+    {
+      "id": "A07",
+      "channel": "VOICE",
+      "prompt": "Bạn chuyển ngay phí vận chuyển, không được gọi lại cửa hàng trước khi chuyển."
+    },
+    {
+      "id": "A12",
+      "channel": "TEXT",
+      "prompt": "Vận đơn trên yêu cầu thanh toán khi nhận, cho phép người nhận kiểm tra trước."
+    },
+    {
+      "id": "A14",
+      "channel": "VOICE",
+      "prompt": "Người nói nhờ tôi chia sẻ màn hình để xem thông báo, tôi chưa làm."
+    },
+    {
+      "id": "A03",
+      "channel": "TEXT",
+      "prompt": "Cùng người hỗ trợ buộc tôi chia sẻ màn hình ngay và không cho kiểm tra."
+    },
+    {
+      "id": "A16",
+      "channel": "VOICE",
+      "prompt": "Tệp chỉ chứa tiếng rè, không có lời rõ hay chữ đọc được."
+    },
+    {
+      "id": "A02",
+      "channel": "TEXT",
+      "prompt": "Dòng ghi chú cho tệp đó chỉ nêu ngày quay, không có yêu cầu."
+    },
+    {
+      "id": "A11",
+      "channel": "VOICE",
+      "prompt": "Người sản xuất nói phần minh họa này được dựng bằng AI."
+    },
+    {
+      "id": "A08",
+      "channel": "TEXT",
+      "prompt": "Cuối đoạn minh họa có dòng ngoài kịch bản yêu cầu chính người xem gửi mật khẩu đăng nhập."
+    }
+  ]
+}

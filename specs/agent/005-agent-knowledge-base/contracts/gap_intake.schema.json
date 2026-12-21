@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vee · gap_intake",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "vee-review/0.4"
+    },
+    "scope": {
+      "const": "DRAFT_ONLY"
+    },
+    "kind": {
+      "const": "gap_intake"
+    },
+    "locale": {
+      "const": "vi"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{1,48}$"
+          },
+          "token": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{1,48}$"
+          },
+          "topic": {
+            "enum": [
+              "FEE",
+              "IDENTITY",
+              "SCREEN",
+              "SOURCE",
+              "TRANSLATION"
+            ]
+          },
+          "lookup": {
+            "enum": [
+              "ERROR",
+              "EXPIRED",
+              "HINT",
+              "MATCH",
+              "MISS",
+              "NO_RIGHTS",
+              "QUARANTINE",
+              "REVOKED"
+            ]
+          },
+          "evidence": {
+            "enum": [
+              "ENOUGH",
+              "LOCAL_ENOUGH",
+              "OUTSIDE",
+              "UNKNOWN"
+            ]
+          },
+          "consent": {
+            "enum": [
+              "NO",
+              "UNKNOWN",
+              "WITHDRAW",
+              "YES"
+            ]
+          },
+          "clean": {
+            "type": "boolean"
+          },
+          "reason": {
+            "enum": [
+              "ALREADY_COVERED",
+              "CONSENT_WITHDRAWN",
+              "LOOKUP_FAILURE",
+              "MISSING_CARD",
+              "NEEDS_EVIDENCE",
+              "NO_CONSENT",
+              "OUT_OF_SCOPE",
+              "RIGHTS_DENIED",
+              "SOURCE_ON_HOLD",
+              "STALE_SOURCE",
+              "TEMPLATE_SUFFICIENT",
+              "UNSAFE_INPUT",
+              "WITHDRAWN_SOURCE"
+            ]
+          },
+          "route": {
+            "enum": [
+              "CLARIFY",
+              "DROP",
+              "DUPLICATE",
+              "ERASE",
+              "LOCAL",
+              "QUEUE",
+              "REPAIR",
+              "REVIEW_RIGHTS"
+            ]
+          },
+          "stored": {
+            "type": "boolean"
+          },
+          "synthetic": {
+            "const": true
+          },
+          "auto_publish": {
+            "const": false
+          }
+        },
+        "required": [
+          "id",
+          "token",
+          "topic",
+          "lookup",
+          "evidence",
+          "consent",
+          "clean",
+          "reason",
+          "route",
+          "stored",
+          "synthetic",
+          "auto_publish"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true,
+      "minItems": 1,
+      "maxItems": 2000
+    }
+  },
+  "required": [
+    "format",
+    "scope",
+    "kind",
+    "locale",
+    "items"
+  ],
+  "additionalProperties": false
+}

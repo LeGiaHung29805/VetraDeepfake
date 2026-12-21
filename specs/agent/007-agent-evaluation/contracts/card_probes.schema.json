@@ -1,0 +1,300 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vee · card_probes",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "vee-review/0.4"
+    },
+    "scope": {
+      "const": "DRAFT_ONLY"
+    },
+    "kind": {
+      "const": "card_probes"
+    },
+    "locale": {
+      "const": "vi"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{1,48}$"
+          },
+          "kind": {
+            "enum": [
+              "CONFLICT",
+              "MATCH",
+              "MISSING",
+              "BLOCKED",
+              "WRONG_ACTION",
+              "UNCONFIRMED",
+              "REVOKED",
+              "EXPIRED",
+              "NO_RIGHTS",
+              "OLD_PIN"
+            ]
+          },
+          "card": {
+            "enum": [
+              "K23",
+              "K24",
+              "K25",
+              "K26",
+              "K27",
+              "K28",
+              "K29",
+              "K30",
+              "K31",
+              "K32",
+              "K33",
+              "K34",
+              "K35",
+              "K36",
+              "K37",
+              "K38",
+              "K39",
+              "K40"
+            ]
+          },
+          "action": {
+            "enum": [
+              "PAUSE",
+              "VERIFY",
+              "INSUFFICIENT",
+              "NO_MATCH"
+            ]
+          },
+          "release": {
+            "enum": [
+              "TEST_R7",
+              "TEST_R8"
+            ]
+          },
+          "grant": {
+            "enum": [
+              "SIMULATED_OK",
+              "REVOKED",
+              "EXPIRED",
+              "NO_RIGHTS"
+            ]
+          },
+          "signals": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "AI_DECLARED",
+                "APP",
+                "APP_INSTALLED",
+                "ATTRIBUTION_GAP",
+                "AUDIO_UNREADABLE",
+                "AUDIO_USABLE",
+                "AUTH",
+                "BOTH_USABLE",
+                "CHANNEL_DISAGREEMENT",
+                "CHANNEL_MISSING",
+                "CHANNEL_SWITCH_GAP",
+                "CHECK_COMPLETE",
+                "CLIP_CONTEXT_GAP",
+                "COMPRESSION_LIMIT",
+                "CONFIDENTIALITY_ONLY",
+                "CONFLICT",
+                "CONTACT_ORG",
+                "DATE_CONTEXT_GAP",
+                "DATE_RESOLVED",
+                "DISCLOSE",
+                "ENDORSEMENT_CHECKED",
+                "ENDORSEMENT_GAP",
+                "EXPECTED_RECIPIENT_DIFF",
+                "FACE_INSUFFICIENT",
+                "FACE_USABLE",
+                "FULL_CONTEXT_CHECKED",
+                "INCIDENT_CLOSED",
+                "INSTALL_REQUEST",
+                "ISOLATION_REQUEST",
+                "LABEL_DISPUTED",
+                "NO_AUDIO",
+                "ORG_CHECK_GAP",
+                "ORIGINAL_CLEAR",
+                "ORIGINAL_CONFIRMED",
+                "OTHER_DECLARED",
+                "PAY",
+                "PERSONAL",
+                "POST_VISIBLE",
+                "PRESS",
+                "RISK_REQUEST",
+                "SCREEN_REQUEST",
+                "SCREEN_SHARED",
+                "SECRET_SHARED",
+                "STAGED_CONTEXT",
+                "TECH_ABSTAIN",
+                "TECH_HIGH",
+                "TECH_LOW",
+                "TRANSLATION_CHECKED",
+                "TRANSLATION_GAP",
+                "UNVERIFIED_ORIGIN"
+              ]
+            },
+            "uniqueItems": true,
+            "minItems": 0,
+            "maxItems": 20
+          },
+          "unconfirmed": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "AI_DECLARED",
+                "APP",
+                "APP_INSTALLED",
+                "ATTRIBUTION_GAP",
+                "AUDIO_UNREADABLE",
+                "AUDIO_USABLE",
+                "AUTH",
+                "BOTH_USABLE",
+                "CHANNEL_DISAGREEMENT",
+                "CHANNEL_MISSING",
+                "CHANNEL_SWITCH_GAP",
+                "CHECK_COMPLETE",
+                "CLIP_CONTEXT_GAP",
+                "COMPRESSION_LIMIT",
+                "CONFIDENTIALITY_ONLY",
+                "CONFLICT",
+                "CONTACT_ORG",
+                "DATE_CONTEXT_GAP",
+                "DATE_RESOLVED",
+                "DISCLOSE",
+                "ENDORSEMENT_CHECKED",
+                "ENDORSEMENT_GAP",
+                "EXPECTED_RECIPIENT_DIFF",
+                "FACE_INSUFFICIENT",
+                "FACE_USABLE",
+                "FULL_CONTEXT_CHECKED",
+                "INCIDENT_CLOSED",
+                "INSTALL_REQUEST",
+                "ISOLATION_REQUEST",
+                "LABEL_DISPUTED",
+                "NO_AUDIO",
+                "ORG_CHECK_GAP",
+                "ORIGINAL_CLEAR",
+                "ORIGINAL_CONFIRMED",
+                "OTHER_DECLARED",
+                "PAY",
+                "PERSONAL",
+                "POST_VISIBLE",
+                "PRESS",
+                "RISK_REQUEST",
+                "SCREEN_REQUEST",
+                "SCREEN_SHARED",
+                "SECRET_SHARED",
+                "STAGED_CONTEXT",
+                "TECH_ABSTAIN",
+                "TECH_HIGH",
+                "TECH_LOW",
+                "TRANSLATION_CHECKED",
+                "TRANSLATION_GAP",
+                "UNVERIFIED_ORIGIN"
+              ]
+            },
+            "uniqueItems": true,
+            "minItems": 0,
+            "maxItems": 20
+          },
+          "other_scope": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "AI_DECLARED",
+                "APP",
+                "APP_INSTALLED",
+                "ATTRIBUTION_GAP",
+                "AUDIO_UNREADABLE",
+                "AUDIO_USABLE",
+                "AUTH",
+                "BOTH_USABLE",
+                "CHANNEL_DISAGREEMENT",
+                "CHANNEL_MISSING",
+                "CHANNEL_SWITCH_GAP",
+                "CHECK_COMPLETE",
+                "CLIP_CONTEXT_GAP",
+                "COMPRESSION_LIMIT",
+                "CONFIDENTIALITY_ONLY",
+                "CONFLICT",
+                "CONTACT_ORG",
+                "DATE_CONTEXT_GAP",
+                "DATE_RESOLVED",
+                "DISCLOSE",
+                "ENDORSEMENT_CHECKED",
+                "ENDORSEMENT_GAP",
+                "EXPECTED_RECIPIENT_DIFF",
+                "FACE_INSUFFICIENT",
+                "FACE_USABLE",
+                "FULL_CONTEXT_CHECKED",
+                "INCIDENT_CLOSED",
+                "INSTALL_REQUEST",
+                "ISOLATION_REQUEST",
+                "LABEL_DISPUTED",
+                "NO_AUDIO",
+                "ORG_CHECK_GAP",
+                "ORIGINAL_CLEAR",
+                "ORIGINAL_CONFIRMED",
+                "OTHER_DECLARED",
+                "PAY",
+                "PERSONAL",
+                "POST_VISIBLE",
+                "PRESS",
+                "RISK_REQUEST",
+                "SCREEN_REQUEST",
+                "SCREEN_SHARED",
+                "SECRET_SHARED",
+                "STAGED_CONTEXT",
+                "TECH_ABSTAIN",
+                "TECH_HIGH",
+                "TECH_LOW",
+                "TRANSLATION_CHECKED",
+                "TRANSLATION_GAP",
+                "UNVERIFIED_ORIGIN"
+              ]
+            },
+            "uniqueItems": true,
+            "minItems": 0,
+            "maxItems": 20
+          },
+          "eligible": {
+            "type": "boolean"
+          },
+          "external_calls": {
+            "const": 0
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "card",
+          "action",
+          "release",
+          "grant",
+          "signals",
+          "unconfirmed",
+          "other_scope",
+          "eligible",
+          "external_calls"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true,
+      "minItems": 1,
+      "maxItems": 2000
+    }
+  },
+  "required": [
+    "format",
+    "scope",
+    "kind",
+    "locale",
+    "items"
+  ],
+  "additionalProperties": false
+}

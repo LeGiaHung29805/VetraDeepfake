@@ -1,0 +1,894 @@
+{
+  "format": "vee-review/0.4",
+  "scope": "DRAFT_ONLY",
+  "kind": "review_register",
+  "locale": "vi",
+  "items": [
+    {
+      "id": "REV_K01",
+      "card": "K01",
+      "card_version": 6,
+      "families": [
+        "C2PA",
+        "YT"
+      ],
+      "source_ids": [
+        "NEWS07",
+        "YT01",
+        "PROV01"
+      ],
+      "review_state": "PENDING",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K02",
+      "card": "K02",
+      "card_version": 6,
+      "families": [
+        "GUARDIAN",
+        "TACL",
+        "YT"
+      ],
+      "source_ids": [
+        "NEWS08",
+        "AV01",
+        "YT02"
+      ],
+      "review_state": "PENDING",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K03",
+      "card": "K03",
+      "card_version": 6,
+      "families": [
+        "FTC",
+        "NEWS01",
+        "VLPOL"
+      ],
+      "source_ids": [
+        "NEWS01",
+        "POL03",
+        "US01"
+      ],
+      "review_state": "PENDING",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K04",
+      "card": "K04",
+      "card_version": 6,
+      "families": [
+        "AFP",
+        "C2PA",
+        "GOOGLE_SEARCH"
+      ],
+      "source_ids": [
+        "NEWS10",
+        "SEARCH01",
+        "PROV01"
+      ],
+      "review_state": "WITHDRAWN",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K05",
+      "card": "K05",
+      "card_version": 6,
+      "families": [
+        "FTC",
+        "GOOGLE_ACCOUNT",
+        "TUOITRE"
+      ],
+      "source_ids": [
+        "NEWS11",
+        "HELP01",
+        "US05"
+      ],
+      "review_state": "WITHDRAWN",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K06",
+      "card": "K06",
+      "card_version": 6,
+      "families": [
+        "ABBANK",
+        "FTC",
+        "GOOGLE_ACCOUNT"
+      ],
+      "source_ids": [
+        "NEWS03",
+        "US04",
+        "HELP01"
+      ],
+      "review_state": "PENDING",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K07",
+      "card": "K07",
+      "card_version": 6,
+      "families": [
+        "ANDROID",
+        "NEWS04",
+        "VLPOL"
+      ],
+      "source_ids": [
+        "NEWS04",
+        "POL03",
+        "PLAY01"
+      ],
+      "review_state": "PENDING",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K08",
+      "card": "K08",
+      "card_version": 6,
+      "families": [
+        "ABBANK",
+        "ACCC",
+        "VLPOL"
+      ],
+      "source_ids": [
+        "NEWS03",
+        "POL03",
+        "AU02"
+      ],
+      "review_state": "PENDING",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K09",
+      "card": "K09",
+      "card_version": 6,
+      "families": [
+        "FTC",
+        "VLPOL",
+        "VTV_QN"
+      ],
+      "source_ids": [
+        "NEWS09",
+        "POL03",
+        "US01"
+      ],
+      "review_state": "PENDING",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K10",
+      "card": "K10",
+      "card_version": 6,
+      "families": [
+        "ABC_AU",
+        "ACCC"
+      ],
+      "source_ids": [
+        "NEWS13",
+        "AU02"
+      ],
+      "review_state": "PENDING",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K11",
+      "card": "K11",
+      "card_version": 6,
+      "families": [
+        "ACCC",
+        "NLDO"
+      ],
+      "source_ids": [
+        "NEWS12",
+        "AU02",
+        "AU01"
+      ],
+      "review_state": "PENDING",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K12",
+      "card": "K12",
+      "card_version": 6,
+      "families": [
+        "ELEVEN"
+      ],
+      "source_ids": [
+        "NEWS14",
+        "AUDIO01"
+      ],
+      "review_state": "PENDING",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K13",
+      "card": "K13",
+      "card_version": 6,
+      "families": [
+        "GUARDIAN",
+        "TACL",
+        "YT"
+      ],
+      "source_ids": [
+        "NEWS15",
+        "YT03",
+        "AV01"
+      ],
+      "review_state": "PENDING",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K14",
+      "card": "K14",
+      "card_version": 6,
+      "families": [
+        "FTC",
+        "VN_HANDBOOK",
+        "VTV_QN"
+      ],
+      "source_ids": [
+        "NEWS17",
+        "VN03",
+        "US02"
+      ],
+      "review_state": "PENDING",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K15",
+      "card": "K15",
+      "card_version": 6,
+      "families": [
+        "FTC",
+        "GOOGLE_ACCOUNT",
+        "VN_HANDBOOK",
+        "VTV",
+        "VTV_QN"
+      ],
+      "source_ids": [
+        "NEWS16",
+        "NEWS17",
+        "VN03",
+        "US02",
+        "HELP02"
+      ],
+      "review_state": "PENDING",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K16",
+      "card": "K16",
+      "card_version": 6,
+      "families": [
+        "C2PA",
+        "YT"
+      ],
+      "source_ids": [
+        "NEWS18",
+        "YT02",
+        "PROV01"
+      ],
+      "review_state": "PENDING",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K17",
+      "card": "K17",
+      "card_version": 1,
+      "families": [
+        "FTC",
+        "NEWS01"
+      ],
+      "source_ids": [
+        "NEWS01",
+        "US01"
+      ],
+      "review_state": "PENDING",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K18",
+      "card": "K18",
+      "card_version": 1,
+      "families": [
+        "ABBANK",
+        "POL02"
+      ],
+      "source_ids": [
+        "NEWS03",
+        "BANK01",
+        "POL02"
+      ],
+      "review_state": "PENDING",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K19",
+      "card": "K19",
+      "card_version": 1,
+      "families": [
+        "NEWS04",
+        "PHUTHO"
+      ],
+      "source_ids": [
+        "NEWS04",
+        "VN02"
+      ],
+      "review_state": "PENDING",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K20",
+      "card": "K20",
+      "card_version": 1,
+      "families": [
+        "VCB"
+      ],
+      "source_ids": [
+        "NEWS05",
+        "BANK02"
+      ],
+      "review_state": "PENDING",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K21",
+      "card": "K21",
+      "card_version": 1,
+      "families": [
+        "NEWS06",
+        "POL01",
+        "US03"
+      ],
+      "source_ids": [
+        "NEWS06",
+        "POL01",
+        "US03"
+      ],
+      "review_state": "PENDING",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K22",
+      "card": "K22",
+      "card_version": 1,
+      "families": [
+        "FTC",
+        "NEWS02"
+      ],
+      "source_ids": [
+        "NEWS02",
+        "US01"
+      ],
+      "review_state": "PENDING",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K23",
+      "card": "K23",
+      "card_version": 1,
+      "families": [
+        "C2PA",
+        "NIST",
+        "YT"
+      ],
+      "source_ids": [
+        "T01",
+        "YT01",
+        "PROV01"
+      ],
+      "review_state": "PENDING",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K24",
+      "card": "K24",
+      "card_version": 1,
+      "families": [
+        "FTC",
+        "MPS",
+        "NIST"
+      ],
+      "source_ids": [
+        "T01",
+        "US01",
+        "D09"
+      ],
+      "review_state": "PENDING",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K25",
+      "card": "K25",
+      "card_version": 1,
+      "families": [
+        "FFPP",
+        "NIST"
+      ],
+      "source_ids": [
+        "T01",
+        "T02"
+      ],
+      "review_state": "PENDING",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K26",
+      "card": "K26",
+      "card_version": 1,
+      "families": [
+        "MEDIAPIPE",
+        "NIST"
+      ],
+      "source_ids": [
+        "T03",
+        "T08"
+      ],
+      "review_state": "PENDING",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K27",
+      "card": "K27",
+      "card_version": 1,
+      "families": [
+        "ISCA22",
+        "SNR"
+      ],
+      "source_ids": [
+        "T04",
+        "T06"
+      ],
+      "review_state": "PENDING",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K28",
+      "card": "K28",
+      "card_version": 1,
+      "families": [
+        "MISAV",
+        "MODAL",
+        "NIST"
+      ],
+      "source_ids": [
+        "T05",
+        "T07",
+        "T01"
+      ],
+      "review_state": "PENDING",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K29",
+      "card": "K29",
+      "card_version": 1,
+      "families": [
+        "AFP",
+        "FULLFACT"
+      ],
+      "source_ids": [
+        "V01",
+        "V04"
+      ],
+      "review_state": "PENDING",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K30",
+      "card": "K30",
+      "card_version": 1,
+      "families": [
+        "AFP",
+        "C2PA"
+      ],
+      "source_ids": [
+        "V03",
+        "PROV01",
+        "NEWS10"
+      ],
+      "review_state": "PENDING",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K31",
+      "card": "K31",
+      "card_version": 1,
+      "families": [
+        "AFP",
+        "FULLFACT"
+      ],
+      "source_ids": [
+        "V04",
+        "V01"
+      ],
+      "review_state": "PENDING",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K32",
+      "card": "K32",
+      "card_version": 1,
+      "families": [
+        "CHORAY",
+        "FTC"
+      ],
+      "source_ids": [
+        "V06",
+        "V07"
+      ],
+      "review_state": "PENDING",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K33",
+      "card": "K33",
+      "card_version": 1,
+      "families": [
+        "AFP",
+        "YT"
+      ],
+      "source_ids": [
+        "V02",
+        "YT02"
+      ],
+      "review_state": "PENDING",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K34",
+      "card": "K34",
+      "card_version": 1,
+      "families": [
+        "FULLFACT",
+        "YT"
+      ],
+      "source_ids": [
+        "V05",
+        "YT01"
+      ],
+      "review_state": "PENDING",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K35",
+      "card": "K35",
+      "card_version": 1,
+      "families": [
+        "ASD",
+        "FCA",
+        "FTC"
+      ],
+      "source_ids": [
+        "D02",
+        "US06",
+        "D03"
+      ],
+      "review_state": "PENDING",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K36",
+      "card": "K36",
+      "card_version": 1,
+      "families": [
+        "ACCC",
+        "MPS"
+      ],
+      "source_ids": [
+        "D04",
+        "D07",
+        "D08"
+      ],
+      "review_state": "PENDING",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K37",
+      "card": "K37",
+      "card_version": 1,
+      "families": [
+        "FTC",
+        "MPS"
+      ],
+      "source_ids": [
+        "D01",
+        "D08",
+        "D05"
+      ],
+      "review_state": "PENDING",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K38",
+      "card": "K38",
+      "card_version": 1,
+      "families": [
+        "ACCC",
+        "FTC",
+        "MPS"
+      ],
+      "source_ids": [
+        "D05",
+        "D01",
+        "D07"
+      ],
+      "review_state": "PENDING",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K39",
+      "card": "K39",
+      "card_version": 1,
+      "families": [
+        "FCA",
+        "FTC"
+      ],
+      "source_ids": [
+        "D02",
+        "US02",
+        "US06"
+      ],
+      "review_state": "PENDING",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    },
+    {
+      "id": "REV_K40",
+      "card": "K40",
+      "card_version": 1,
+      "families": [
+        "ASD",
+        "FTC",
+        "GOOGLE_ACCOUNT"
+      ],
+      "source_ids": [
+        "US02",
+        "D06",
+        "D03"
+      ],
+      "review_state": "PENDING",
+      "editor_id": null,
+      "reviewer_id": null,
+      "approved_at": null,
+      "expires_at": null,
+      "display_rights": false,
+      "provider_rights": false,
+      "publish": false
+    }
+  ]
+}

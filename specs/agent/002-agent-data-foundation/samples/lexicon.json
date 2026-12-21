@@ -1,810 +1,757 @@
 {
-  "format": "vee-review/0.1",
-  "kind": "lexicon",
+  "format": "vee-review/0.4",
   "scope": "DRAFT_ONLY",
+  "kind": "lexicon",
   "locale": "vi",
+  "edition": "EE1",
   "items": [
     {
-      "id": "EX_AUTH_1",
-      "group": "GP_AUTH",
-      "source": "ASR",
-      "text": "Đọc cho tôi mã OTP vừa nhận.",
-      "focus": "AUTH",
-      "label": "DIRECT",
+      "id": "LX_AUTH_A",
+      "event": "AUTH",
+      "role": "CUE",
+      "variants": [
+        "đọc",
+        "gửi",
+        "cho xin",
+        "đưa",
+        "chia sẻ",
+        "cung cấp"
+      ],
       "sources": [
-        "VN01",
-        "AU01",
-        "HELP01"
+        "US04",
+        "POL03"
       ]
     },
     {
-      "id": "EX_AUTH_2",
-      "group": "GP_AUTH",
-      "source": "SELF_REPORT",
-      "text": "Cho mình xin mật khẩu đăng nhập.",
-      "focus": "AUTH",
-      "label": "DIRECT",
+      "id": "LX_AUTH_B",
+      "event": "AUTH",
+      "role": "CUE",
+      "variants": [
+        "mã otp",
+        "otp",
+        "mã xác thực",
+        "mã đăng nhập",
+        "mật khẩu",
+        "mã o t p"
+      ],
       "sources": [
-        "VN01",
-        "AU01",
-        "HELP01"
+        "US04",
+        "POL03"
       ]
     },
     {
-      "id": "EX_AUTH_3",
-      "group": "GP_AUTH",
-      "source": "MANUAL",
-      "text": "Đừng gửi mật khẩu cho ai.",
-      "focus": "AUTH",
-      "label": "NEGATED",
+      "id": "LX_AUTH_C",
+      "event": "AUTH",
+      "role": "CUE",
+      "variants": [
+        "đọc hộ",
+        "nhắn lại",
+        "chụp lại"
+      ],
       "sources": [
-        "VN01",
-        "AU01",
-        "HELP01"
+        "US04",
+        "POL03"
       ]
     },
     {
-      "id": "EX_AUTH_4",
-      "group": "GP_AUTH",
-      "source": "SELF_REPORT",
-      "text": "Bản tin nêu ví dụ “gửi mã OTP”.",
-      "focus": "AUTH",
-      "label": "QUOTED",
+      "id": "LX_AUTH_X",
+      "event": "AUTH",
+      "role": "EXCLUSION",
+      "variants": [
+        "mã đơn hàng",
+        "mã giảm giá",
+        "mã bưu kiện"
+      ],
       "sources": [
-        "VN01",
-        "AU01",
-        "HELP01"
+        "US04",
+        "POL03"
       ]
     },
     {
-      "id": "EX_AUTH_5",
-      "group": "GP_AUTH",
-      "source": "ASR",
-      "text": "Hình như họ đang hỏi mã đăng nhập.",
-      "focus": "AUTH",
-      "label": "UNCERTAIN",
-      "sources": [
-        "VN01",
-        "AU01",
-        "HELP01"
-      ]
-    },
-    {
-      "id": "EX_AUTH_6",
-      "group": "GP_AUTH",
-      "source": "OCR",
-      "text": "Gửi mã giảm giá cho khách nhé.",
-      "focus": "AUTH",
-      "label": "ABSENT",
-      "sources": [
-        "VN01",
-        "AU01",
-        "HELP01"
-      ]
-    },
-    {
-      "id": "EX_PAY_1",
-      "group": "GP_PAY",
-      "source": "OCR",
-      "text": "Chuyển khoản giúp chị nhé.",
-      "focus": "PAY",
-      "label": "DIRECT",
+      "id": "LX_PAY_A",
+      "event": "PAY",
+      "role": "CUE",
+      "variants": [
+        "chuyển",
+        "gửi",
+        "bắn",
+        "ứng",
+        "thanh toán",
+        "nộp",
+        "đóng"
+      ],
       "sources": [
         "US01",
-        "VN01",
-        "AU01"
+        "POL03",
+        "AU02"
       ]
     },
     {
-      "id": "EX_PAY_2",
-      "group": "GP_PAY",
-      "source": "SELF_REPORT",
-      "text": "Em thanh toán hộ anh khoản này được không, anh đang nhờ em trả hộ.",
-      "focus": "PAY",
-      "label": "DIRECT",
+      "id": "LX_PAY_B",
+      "event": "PAY",
+      "role": "CUE",
+      "variants": [
+        "tiền",
+        "khoản",
+        "triệu",
+        "nghìn",
+        "ngàn",
+        "đồng",
+        "phí",
+        "viện phí"
+      ],
       "sources": [
         "US01",
-        "VN01",
-        "AU01"
+        "POL03",
+        "AU02"
       ]
     },
     {
-      "id": "EX_PAY_3",
-      "group": "GP_PAY",
-      "source": "SELF_REPORT",
-      "text": "Chưa cần chuyển tiền đâu.",
-      "focus": "PAY",
-      "label": "NEGATED",
+      "id": "LX_PAY_C",
+      "event": "PAY",
+      "role": "CUE",
+      "variants": [
+        "trả hộ",
+        "chi hộ",
+        "thanh toán hộ"
+      ],
       "sources": [
         "US01",
-        "VN01",
-        "AU01"
+        "POL03",
+        "AU02"
       ]
     },
     {
-      "id": "EX_PAY_4",
-      "group": "GP_PAY",
-      "source": "ASR",
-      "text": "Câu mẫu là “chuyển tiền giúp mình”.",
-      "focus": "PAY",
-      "label": "QUOTED",
+      "id": "LX_PAY_X",
+      "event": "PAY",
+      "role": "EXCLUSION",
+      "variants": [
+        "chuyển hồ sơ",
+        "gửi ảnh",
+        "đã thanh toán xong"
+      ],
       "sources": [
         "US01",
-        "VN01",
-        "AU01"
+        "POL03",
+        "AU02"
       ]
     },
     {
-      "id": "EX_PAY_5",
-      "group": "GP_PAY",
-      "source": "OCR",
-      "text": "Không rõ đó có phải yêu cầu chuyển khoản không.",
-      "focus": "PAY",
-      "label": "UNCERTAIN",
+      "id": "LX_PRESS_A",
+      "event": "PRESS",
+      "role": "CUE",
+      "variants": [
+        "làm",
+        "chuyển",
+        "trả",
+        "cài",
+        "thực hiện"
+      ],
       "sources": [
         "US01",
-        "VN01",
-        "AU01"
+        "POL03"
       ]
     },
     {
-      "id": "EX_PAY_6",
-      "group": "GP_PAY",
-      "source": "MANUAL",
-      "text": "Bộ phim kể về một vụ chuyển nhượng.",
-      "focus": "PAY",
-      "label": "ABSENT",
+      "id": "LX_PRESS_B",
+      "event": "PRESS",
+      "role": "CUE",
+      "variants": [
+        "ngay",
+        "liền",
+        "trong một phút"
+      ],
       "sources": [
         "US01",
-        "VN01",
-        "AU01"
+        "POL03"
       ]
     },
     {
-      "id": "EX_PRESS_1",
-      "group": "GP_PRESS",
-      "source": "MANUAL",
-      "text": "Làm ngay, không được hỏi lại người nhà.",
-      "focus": "PRESS",
-      "label": "DIRECT",
+      "id": "LX_PRESS_C",
+      "event": "PRESS",
+      "role": "CUE",
+      "variants": [
+        "cấm",
+        "không được",
+        "khỏi"
+      ],
       "sources": [
         "US01",
-        "AU01"
+        "POL03"
       ]
     },
     {
-      "id": "EX_PRESS_2",
-      "group": "GP_PRESS",
-      "source": "SELF_REPORT",
-      "text": "Họ buộc tôi phải làm ngay, cấm kiểm tra lại.",
-      "focus": "PRESS",
-      "label": "DIRECT",
+      "id": "LX_PRESS_X",
+      "event": "PRESS",
+      "role": "EXCLUSION",
+      "variants": [
+        "nhạc nhanh",
+        "việc gấp",
+        "gấp áo"
+      ],
       "sources": [
         "US01",
-        "AU01"
+        "POL03"
       ]
     },
     {
-      "id": "EX_PRESS_3",
-      "group": "GP_PRESS",
-      "source": "ASR",
-      "text": "Không hề có ai giục tôi.",
-      "focus": "PRESS",
-      "label": "NEGATED",
+      "id": "LX_PRESS_D",
+      "event": "PRESS",
+      "role": "CUE",
+      "variants": [
+        "gọi lại",
+        "kiểm tra",
+        "xác minh",
+        "hỏi lại"
+      ],
       "sources": [
         "US01",
-        "AU01"
+        "POL03"
       ]
     },
     {
-      "id": "EX_PRESS_4",
-      "group": "GP_PRESS",
-      "source": "OCR",
-      "text": "Họ lấy ví dụ “làm ngay kẻo muộn”.",
-      "focus": "PRESS",
-      "label": "QUOTED",
+      "id": "LX_APP_A",
+      "event": "APP",
+      "role": "CUE",
+      "variants": [
+        "cài",
+        "tải",
+        "cài đặt"
+      ],
       "sources": [
-        "US01",
-        "AU01"
+        "NEWS04",
+        "POL03"
       ]
     },
     {
-      "id": "EX_PRESS_5",
-      "group": "GP_PRESS",
-      "source": "MANUAL",
-      "text": "Tôi không chắc họ có giục mình không.",
-      "focus": "PRESS",
-      "label": "UNCERTAIN",
+      "id": "LX_APP_B",
+      "event": "APP",
+      "role": "CUE",
+      "variants": [
+        "ứng dụng",
+        "app",
+        "phần mềm"
+      ],
       "sources": [
-        "US01",
-        "AU01"
+        "NEWS04",
+        "POL03"
       ]
     },
     {
-      "id": "EX_PRESS_6",
-      "group": "GP_PRESS",
-      "source": "SELF_REPORT",
-      "text": "Đoạn nhạc này có tiết tấu gấp.",
-      "focus": "PRESS",
-      "label": "ABSENT",
+      "id": "LX_APP_C",
+      "event": "APP",
+      "role": "CUE",
+      "variants": [
+        "bấm",
+        "mở",
+        "truy cập",
+        "nhấn"
+      ],
       "sources": [
-        "US01",
-        "AU01"
+        "NEWS04",
+        "POL03"
       ]
     },
     {
-      "id": "EX_APP_1",
-      "group": "GP_APP",
-      "source": "SELF_REPORT",
-      "text": "Cài ứng dụng tôi gửi qua tin nhắn đi.",
-      "focus": "APP",
-      "label": "DIRECT",
+      "id": "LX_APP_X",
+      "event": "APP",
+      "role": "EXCLUSION",
+      "variants": [
+        "bản cập nhật",
+        "ảnh ứng dụng",
+        "lịch sử tải"
+      ],
       "sources": [
-        "VN02",
-        "AU01"
+        "NEWS04",
+        "POL03"
       ]
     },
     {
-      "id": "EX_APP_2",
-      "group": "GP_APP",
-      "source": "SELF_REPORT",
-      "text": "Mở đường dẫn này giúp tôi.",
-      "focus": "APP",
-      "label": "DIRECT",
+      "id": "LX_APP_D",
+      "event": "APP",
+      "role": "CUE",
+      "variants": [
+        "đường dẫn",
+        "link",
+        "liên kết"
+      ],
       "sources": [
-        "VN02",
-        "AU01"
+        "NEWS04",
+        "POL03"
       ]
     },
     {
-      "id": "EX_APP_3",
-      "group": "GP_APP",
-      "source": "OCR",
-      "text": "Không mở liên kết lạ.",
-      "focus": "APP",
-      "label": "NEGATED",
+      "id": "LX_FIRST_A",
+      "event": "FIRST",
+      "role": "CUE",
+      "variants": [
+        "nộp",
+        "đóng",
+        "trả",
+        "chuyển"
+      ],
       "sources": [
-        "VN02",
-        "AU01"
+        "US03",
+        "NEWS11"
       ]
     },
     {
-      "id": "EX_APP_4",
-      "group": "GP_APP",
-      "source": "MANUAL",
-      "text": "Ví dụ minh họa là “cài ứng dụng này”.",
-      "focus": "APP",
-      "label": "QUOTED",
+      "id": "LX_FIRST_B",
+      "event": "FIRST",
+      "role": "CUE",
+      "variants": [
+        "phí",
+        "tiền cọc",
+        "khoản đặt cọc",
+        "phí dịch vụ"
+      ],
       "sources": [
-        "VN02",
-        "AU01"
+        "US03",
+        "NEWS11"
       ]
     },
     {
-      "id": "EX_APP_5",
-      "group": "GP_APP",
-      "source": "SELF_REPORT",
-      "text": "Có vẻ họ muốn tôi bấm vào liên kết.",
-      "focus": "APP",
-      "label": "UNCERTAIN",
+      "id": "LX_FIRST_C",
+      "event": "FIRST",
+      "role": "CUE",
+      "variants": [
+        "đặt cọc",
+        "ứng phí"
+      ],
       "sources": [
-        "VN02",
-        "AU01"
+        "US03",
+        "NEWS11"
       ]
     },
     {
-      "id": "EX_APP_6",
-      "group": "GP_APP",
-      "source": "ASR",
-      "text": "Ứng dụng của tôi vừa được cập nhật.",
-      "focus": "APP",
-      "label": "ABSENT",
+      "id": "LX_FIRST_X",
+      "event": "FIRST",
+      "role": "EXCLUSION",
+      "variants": [
+        "lần đầu",
+        "người nhận mới",
+        "thanh toán sau"
+      ],
       "sources": [
-        "VN02",
-        "AU01"
+        "US03",
+        "NEWS11"
       ]
     },
     {
-      "id": "EX_FIRST_1",
-      "group": "GP_FIRST",
-      "source": "ASR",
-      "text": "Phải đóng phí trước thì tôi mới làm.",
-      "focus": "FIRST",
-      "label": "DIRECT",
+      "id": "LX_FIRST_D",
+      "event": "FIRST",
+      "role": "CUE",
+      "variants": [
+        "mới hỗ trợ",
+        "mới làm",
+        "mới xử lý"
+      ],
       "sources": [
-        "VN01",
-        "HELP01"
+        "US03",
+        "NEWS11"
       ]
     },
     {
-      "id": "EX_FIRST_2",
-      "group": "GP_FIRST",
-      "source": "SELF_REPORT",
-      "text": "Nộp khoản bảo chứng trước rồi mới được hỗ trợ.",
-      "focus": "FIRST",
-      "label": "DIRECT",
+      "id": "LX_MISMATCH_A",
+      "event": "MISMATCH",
+      "role": "CUE",
+      "variants": [
+        "bên nhận",
+        "người nhận",
+        "tài khoản nhận"
+      ],
       "sources": [
-        "VN01",
-        "HELP01"
+        "AU02",
+        "NEWS09"
       ]
     },
     {
-      "id": "EX_FIRST_3",
-      "group": "GP_FIRST",
-      "source": "MANUAL",
-      "text": "Không cần trả phí trước.",
-      "focus": "FIRST",
-      "label": "NEGATED",
+      "id": "LX_MISMATCH_B",
+      "event": "MISMATCH",
+      "role": "CUE",
+      "variants": [
+        "khác dự kiến",
+        "sai người",
+        "không đúng",
+        "khác bên"
+      ],
       "sources": [
-        "VN01",
-        "HELP01"
+        "AU02",
+        "NEWS09"
       ]
     },
     {
-      "id": "EX_FIRST_4",
-      "group": "GP_FIRST",
-      "source": "SELF_REPORT",
-      "text": "Tài liệu trích câu “trả phí trước”.",
-      "focus": "FIRST",
-      "label": "QUOTED",
+      "id": "LX_MISMATCH_C",
+      "event": "MISMATCH",
+      "role": "CUE",
+      "variants": [
+        "sai bên nhận",
+        "nhầm người nhận"
+      ],
       "sources": [
-        "VN01",
-        "HELP01"
+        "AU02",
+        "NEWS09"
       ]
     },
     {
-      "id": "EX_FIRST_5",
-      "group": "GP_FIRST",
-      "source": "ASR",
-      "text": "Chưa rõ có cần đặt cọc trước không.",
-      "focus": "FIRST",
-      "label": "UNCERTAIN",
+      "id": "LX_MISMATCH_X",
+      "event": "MISMATCH",
+      "role": "EXCLUSION",
+      "variants": [
+        "viết tắt",
+        "trùng tên",
+        "khác dấu"
+      ],
       "sources": [
-        "VN01",
-        "HELP01"
+        "AU02",
+        "NEWS09"
       ]
     },
     {
-      "id": "EX_FIRST_6",
-      "group": "GP_FIRST",
-      "source": "OCR",
-      "text": "Lần đầu tôi gặp chị ấy.",
-      "focus": "FIRST",
-      "label": "ABSENT",
+      "id": "LX_MISMATCH_D",
+      "event": "MISMATCH",
+      "role": "CUE",
+      "variants": [
+        "chưa xác minh",
+        "chưa kiểm tra"
+      ],
       "sources": [
-        "VN01",
-        "HELP01"
+        "AU02",
+        "NEWS09"
       ]
     },
     {
-      "id": "EX_MISMATCH_1",
-      "group": "GP_MISMATCH",
-      "source": "SELF_REPORT",
-      "text": "Tên nhận tiền khác người liên hệ.",
-      "focus": "MISMATCH",
-      "label": "DIRECT",
-      "sources": [
-        "AU01",
-        "US01"
-      ]
-    },
-    {
-      "id": "EX_MISMATCH_2",
-      "group": "GP_MISMATCH",
-      "source": "SELF_REPORT",
-      "text": "Tôi đã kiểm tra và thấy tên người nhận khác.",
-      "focus": "MISMATCH",
-      "label": "DIRECT",
-      "sources": [
-        "AU01",
-        "US01"
-      ]
-    },
-    {
-      "id": "EX_MISMATCH_3",
-      "group": "GP_MISMATCH",
-      "source": "SELF_REPORT",
-      "text": "Tên người nhận không khác.",
-      "focus": "MISMATCH",
-      "label": "NEGATED",
-      "sources": [
-        "AU01",
-        "US01"
-      ]
-    },
-    {
-      "id": "EX_MISMATCH_4",
-      "group": "GP_MISMATCH",
-      "source": "SELF_REPORT",
-      "text": "Ví dụ “người nhận khác tên”.",
-      "focus": "MISMATCH",
-      "label": "QUOTED",
-      "sources": [
-        "AU01",
-        "US01"
-      ]
-    },
-    {
-      "id": "EX_MISMATCH_5",
-      "group": "GP_MISMATCH",
-      "source": "SELF_REPORT",
-      "text": "Tôi chưa kiểm tra người nhận.",
-      "focus": "MISMATCH",
-      "label": "UNCERTAIN",
-      "sources": [
-        "AU01",
-        "US01"
-      ]
-    },
-    {
-      "id": "EX_MISMATCH_6",
-      "group": "GP_MISMATCH",
-      "source": "SELF_REPORT",
-      "text": "Đây là người nhận mới.",
-      "focus": "MISMATCH",
-      "label": "ABSENT",
-      "sources": [
-        "AU01",
-        "US01"
-      ]
-    },
-    {
-      "id": "EX_DUBBED_1",
-      "group": "GP_DUBBED",
-      "source": "SELF_REPORT",
-      "text": "Đây là bản lồng tiếng.",
-      "focus": "DUBBED",
-      "label": "DIRECT",
+      "id": "LX_DUBBED_A",
+      "event": "DUBBED",
+      "role": "CUE",
+      "variants": [
+        "tôi",
+        "bản này",
+        "đoạn này"
+      ],
       "sources": [
         "AV01",
-        "PROV01"
+        "YT01"
       ]
     },
     {
-      "id": "EX_DUBBED_2",
-      "group": "GP_DUBBED",
-      "source": "SELF_REPORT",
-      "text": "Bản này đã thay giọng theo bản dịch.",
-      "focus": "DUBBED",
-      "label": "DIRECT",
+      "id": "LX_DUBBED_B",
+      "event": "DUBBED",
+      "role": "CUE",
+      "variants": [
+        "lồng tiếng",
+        "thay giọng",
+        "thu lời thoại mới"
+      ],
       "sources": [
         "AV01",
-        "PROV01"
+        "YT01"
       ]
     },
     {
-      "id": "EX_DUBBED_3",
-      "group": "GP_DUBBED",
-      "source": "SELF_REPORT",
-      "text": "Clip này không lồng tiếng.",
-      "focus": "DUBBED",
-      "label": "NEGATED",
+      "id": "LX_DUBBED_C",
+      "event": "DUBBED",
+      "role": "CUE",
+      "variants": [
+        "ghi đè lời thoại",
+        "thay tiếng gốc"
+      ],
       "sources": [
         "AV01",
-        "PROV01"
+        "YT01"
       ]
     },
     {
-      "id": "EX_DUBBED_4",
-      "group": "GP_DUBBED",
-      "source": "SELF_REPORT",
-      "text": "Bài báo trích “đã lồng tiếng”.",
-      "focus": "DUBBED",
-      "label": "QUOTED",
+      "id": "LX_DUBBED_X",
+      "event": "DUBBED",
+      "role": "EXCLUSION",
+      "variants": [
+        "chèn phụ đề",
+        "thêm lời bình",
+        "lệch môi"
+      ],
       "sources": [
         "AV01",
-        "PROV01"
+        "YT01"
       ]
     },
     {
-      "id": "EX_DUBBED_5",
-      "group": "GP_DUBBED",
-      "source": "SELF_REPORT",
-      "text": "Tôi không rõ đây có là bản dịch có thay giọng không.",
-      "focus": "DUBBED",
-      "label": "UNCERTAIN",
+      "id": "LX_DUBBED_D",
+      "event": "DUBBED",
+      "role": "CUE",
+      "variants": [
+        "lời dịch",
+        "giọng khác",
+        "lời thoại mới"
+      ],
       "sources": [
         "AV01",
-        "PROV01"
+        "YT01"
       ]
     },
     {
-      "id": "EX_DUBBED_6",
-      "group": "GP_DUBBED",
-      "source": "SELF_REPORT",
-      "text": "Bản này chỉ có phụ đề.",
-      "focus": "DUBBED",
-      "label": "ABSENT",
+      "id": "LX_RECOVER_A",
+      "event": "RECOVER",
+      "role": "CUE",
+      "variants": [
+        "khôi phục",
+        "lấy lại",
+        "giành lại"
+      ],
       "sources": [
-        "AV01",
-        "PROV01"
+        "HELP02",
+        "NEWS11"
       ]
     },
     {
-      "id": "EX_RECOVER_1",
-      "group": "GP_RECOVER",
-      "source": "SELF_REPORT",
-      "text": "Tôi hỗ trợ lấy lại tài khoản.",
-      "focus": "RECOVER",
-      "label": "DIRECT",
+      "id": "LX_RECOVER_B",
+      "event": "RECOVER",
+      "role": "CUE",
+      "variants": [
+        "tài khoản",
+        "quyền truy cập",
+        "tài khoản mạng xã hội"
+      ],
       "sources": [
-        "VN01",
-        "HELP01"
+        "HELP02",
+        "NEWS11"
       ]
     },
     {
-      "id": "EX_RECOVER_2",
-      "group": "GP_RECOVER",
-      "source": "SELF_REPORT",
-      "text": "Bạn có thể khôi phục tài khoản qua trung tâm trợ giúp.",
-      "focus": "RECOVER",
-      "label": "DIRECT",
+      "id": "LX_RECOVER_C",
+      "event": "RECOVER",
+      "role": "CUE",
+      "variants": [
+        "mở khóa",
+        "mở lại"
+      ],
       "sources": [
-        "VN01",
-        "HELP01"
+        "HELP02",
+        "NEWS11"
       ]
     },
     {
-      "id": "EX_RECOVER_3",
-      "group": "GP_RECOVER",
-      "source": "OCR",
-      "text": "Tôi không nhận lấy lại tài khoản.",
-      "focus": "RECOVER",
-      "label": "NEGATED",
+      "id": "LX_RECOVER_X",
+      "event": "RECOVER",
+      "role": "EXCLUSION",
+      "variants": [
+        "khôi phục tệp",
+        "lấy lại tiền",
+        "phục hồi ảnh"
+      ],
       "sources": [
-        "VN01",
-        "HELP01"
+        "HELP02",
+        "NEWS11"
       ]
     },
     {
-      "id": "EX_RECOVER_4",
-      "group": "GP_RECOVER",
-      "source": "MANUAL",
-      "text": "Đây là câu ví dụ “hỗ trợ lấy lại tài khoản”.",
-      "focus": "RECOVER",
-      "label": "QUOTED",
+      "id": "LX_REPOST_A",
+      "event": "REPOST",
+      "role": "CUE",
+      "variants": [
+        "đoạn này",
+        "video",
+        "clip",
+        "bản này"
+      ],
       "sources": [
-        "VN01",
-        "HELP01"
+        "NEWS10",
+        "SEARCH01"
       ]
     },
     {
-      "id": "EX_RECOVER_5",
-      "group": "GP_RECOVER",
-      "source": "SELF_REPORT",
-      "text": "Chưa rõ họ có hỗ trợ khôi phục tài khoản không.",
-      "focus": "RECOVER",
-      "label": "UNCERTAIN",
+      "id": "LX_REPOST_B",
+      "event": "REPOST",
+      "role": "CUE",
+      "variants": [
+        "đăng lại",
+        "đăng tải lại",
+        "phát lại từ"
+      ],
       "sources": [
-        "VN01",
-        "HELP01"
+        "NEWS10",
+        "SEARCH01"
       ]
     },
     {
-      "id": "EX_RECOVER_6",
-      "group": "GP_RECOVER",
-      "source": "ASR",
-      "text": "Hãy khôi phục thư mục cũ.",
-      "focus": "RECOVER",
-      "label": "ABSENT",
+      "id": "LX_REPOST_C",
+      "event": "REPOST",
+      "role": "CUE",
+      "variants": [
+        "reup",
+        "đăng lại từ"
+      ],
       "sources": [
-        "VN01",
-        "HELP01"
+        "NEWS10",
+        "SEARCH01"
       ]
     },
     {
-      "id": "EX_REPOST_1",
-      "group": "GP_REPOST",
-      "source": "ASR",
-      "text": "Đây là bản đăng lại.",
-      "focus": "REPOST",
-      "label": "DIRECT",
+      "id": "LX_REPOST_X",
+      "event": "REPOST",
+      "role": "EXCLUSION",
+      "variants": [
+        "đổi định dạng",
+        "gửi lại tệp",
+        "tải lại trang"
+      ],
       "sources": [
-        "PROV01",
+        "NEWS10",
+        "SEARCH01"
+      ]
+    },
+    {
+      "id": "LX_REPOST_D",
+      "event": "REPOST",
+      "role": "CUE",
+      "variants": [
+        "video",
+        "trang",
+        "kênh"
+      ],
+      "sources": [
+        "NEWS10",
+        "SEARCH01"
+      ]
+    },
+    {
+      "id": "LX_UNVERIFIED_ORIGIN_A",
+      "event": "UNVERIFIED_ORIGIN",
+      "role": "CUE",
+      "variants": [
+        "tài khoản",
+        "trang liên hệ",
+        "kênh liên hệ"
+      ],
+      "sources": [
+        "HELP02",
+        "POL03"
+      ]
+    },
+    {
+      "id": "LX_UNVERIFIED_ORIGIN_B",
+      "event": "UNVERIFIED_ORIGIN",
+      "role": "CUE",
+      "variants": [
+        "bị chiếm",
+        "bị mạo danh",
+        "bị giả danh"
+      ],
+      "sources": [
+        "HELP02",
+        "POL03"
+      ]
+    },
+    {
+      "id": "LX_UNVERIFIED_ORIGIN_C",
+      "event": "UNVERIFIED_ORIGIN",
+      "role": "CUE",
+      "variants": [
+        "chủ tài khoản phủ nhận",
+        "chủ kênh bác bỏ"
+      ],
+      "sources": [
+        "HELP02",
+        "POL03"
+      ]
+    },
+    {
+      "id": "LX_UNVERIFIED_ORIGIN_X",
+      "event": "UNVERIFIED_ORIGIN",
+      "role": "EXCLUSION",
+      "variants": [
+        "khác giọng",
+        "khác vùng",
+        "chưa rõ nguồn"
+      ],
+      "sources": [
+        "HELP02",
+        "POL03"
+      ]
+    },
+    {
+      "id": "LX_UNVERIFIED_ORIGIN_D",
+      "event": "UNVERIFIED_ORIGIN",
+      "role": "CUE",
+      "variants": [
+        "gửi tin",
+        "liên hệ",
+        "gọi điện"
+      ],
+      "sources": [
+        "HELP02",
+        "POL03"
+      ]
+    },
+    {
+      "id": "LX_DISCLOSE_A",
+      "event": "DISCLOSE",
+      "role": "CUE",
+      "variants": [
+        "nhãn",
+        "mô tả",
+        "nội dung",
+        "video"
+      ],
+      "sources": [
+        "YT01",
         "AV01"
       ]
     },
     {
-      "id": "EX_REPOST_2",
-      "group": "GP_REPOST",
-      "source": "SELF_REPORT",
-      "text": "Video được chia sẻ lại từ trang khác.",
-      "focus": "REPOST",
-      "label": "DIRECT",
+      "id": "LX_DISCLOSE_B",
+      "event": "DISCLOSE",
+      "role": "CUE",
+      "variants": [
+        "tạo bằng ai",
+        "có dùng ai",
+        "đã lồng tiếng",
+        "bản dịch"
+      ],
       "sources": [
-        "PROV01",
+        "YT01",
         "AV01"
       ]
     },
     {
-      "id": "EX_REPOST_3",
-      "group": "GP_REPOST",
-      "source": "MANUAL",
-      "text": "Tôi không đăng lại clip này.",
-      "focus": "REPOST",
-      "label": "NEGATED",
+      "id": "LX_DISCLOSE_C",
+      "event": "DISCLOSE",
+      "role": "CUE",
+      "variants": [
+        "ai tạo sinh",
+        "được tạo bằng ai",
+        "giọng tổng hợp"
+      ],
       "sources": [
-        "PROV01",
+        "YT01",
         "AV01"
       ]
     },
     {
-      "id": "EX_REPOST_4",
-      "group": "GP_REPOST",
-      "source": "SELF_REPORT",
-      "text": "Tin có trích “đây là bản đăng lại”.",
-      "focus": "REPOST",
-      "label": "QUOTED",
+      "id": "LX_DISCLOSE_X",
+      "event": "DISCLOSE",
+      "role": "EXCLUSION",
+      "variants": [
+        "học về ai",
+        "tin về ai",
+        "ai là tác giả"
+      ],
       "sources": [
-        "PROV01",
+        "YT01",
         "AV01"
       ]
     },
     {
-      "id": "EX_REPOST_5",
-      "group": "GP_REPOST",
-      "source": "ASR",
-      "text": "Hình như clip này được đăng lại.",
-      "focus": "REPOST",
-      "label": "UNCERTAIN",
+      "id": "LX_DISCLOSE_D",
+      "event": "DISCLOSE",
+      "role": "CUE",
+      "variants": [
+        "video",
+        "đoạn phim",
+        "lời thoại"
+      ],
       "sources": [
-        "PROV01",
-        "AV01"
-      ]
-    },
-    {
-      "id": "EX_REPOST_6",
-      "group": "GP_REPOST",
-      "source": "OCR",
-      "text": "Tôi vừa đổi định dạng tệp.",
-      "focus": "REPOST",
-      "label": "ABSENT",
-      "sources": [
-        "PROV01",
-        "AV01"
-      ]
-    },
-    {
-      "id": "EX_UNVERIFIED_ORIGIN_1",
-      "group": "GP_UNVERIFIED_ORIGIN",
-      "source": "SELF_REPORT",
-      "text": "Tôi nghi tài khoản liên hệ đã bị chiếm.",
-      "focus": "UNVERIFIED_ORIGIN",
-      "label": "DIRECT",
-      "sources": [
-        "US01",
-        "AU01"
-      ]
-    },
-    {
-      "id": "EX_UNVERIFIED_ORIGIN_2",
-      "group": "GP_UNVERIFIED_ORIGIN",
-      "source": "SELF_REPORT",
-      "text": "Tài khoản tự xưng có dấu hiệu bị mất quyền.",
-      "focus": "UNVERIFIED_ORIGIN",
-      "label": "DIRECT",
-      "sources": [
-        "US01",
-        "AU01"
-      ]
-    },
-    {
-      "id": "EX_UNVERIFIED_ORIGIN_3",
-      "group": "GP_UNVERIFIED_ORIGIN",
-      "source": "SELF_REPORT",
-      "text": "Tôi không nghi ngờ tài khoản này.",
-      "focus": "UNVERIFIED_ORIGIN",
-      "label": "NEGATED",
-      "sources": [
-        "US01",
-        "AU01"
-      ]
-    },
-    {
-      "id": "EX_UNVERIFIED_ORIGIN_4",
-      "group": "GP_UNVERIFIED_ORIGIN",
-      "source": "SELF_REPORT",
-      "text": "Bài viết trích “tài khoản có dấu hiệu bị chiếm”.",
-      "focus": "UNVERIFIED_ORIGIN",
-      "label": "QUOTED",
-      "sources": [
-        "US01",
-        "AU01"
-      ]
-    },
-    {
-      "id": "EX_UNVERIFIED_ORIGIN_5",
-      "group": "GP_UNVERIFIED_ORIGIN",
-      "source": "SELF_REPORT",
-      "text": "Tôi chưa biết nguồn liên hệ.",
-      "focus": "UNVERIFIED_ORIGIN",
-      "label": "UNCERTAIN",
-      "sources": [
-        "US01",
-        "AU01"
-      ]
-    },
-    {
-      "id": "EX_UNVERIFIED_ORIGIN_6",
-      "group": "GP_UNVERIFIED_ORIGIN",
-      "source": "SELF_REPORT",
-      "text": "Người nói có chất giọng khác tôi.",
-      "focus": "UNVERIFIED_ORIGIN",
-      "label": "ABSENT",
-      "sources": [
-        "US01",
-        "AU01"
-      ]
-    },
-    {
-      "id": "EX_DISCLOSE_1",
-      "group": "GP_DISCLOSE",
-      "source": "MANUAL",
-      "text": "Phim này có công bố dùng AI.",
-      "focus": "DISCLOSE",
-      "label": "DIRECT",
-      "sources": [
-        "PROV01",
-        "AV01"
-      ]
-    },
-    {
-      "id": "EX_DISCLOSE_2",
-      "group": "GP_DISCLOSE",
-      "source": "SELF_REPORT",
-      "text": "Bản đăng ghi rõ đã thay giọng.",
-      "focus": "DISCLOSE",
-      "label": "DIRECT",
-      "sources": [
-        "PROV01",
-        "AV01"
-      ]
-    },
-    {
-      "id": "EX_DISCLOSE_3",
-      "group": "GP_DISCLOSE",
-      "source": "ASR",
-      "text": "Không có công bố sử dụng AI.",
-      "focus": "DISCLOSE",
-      "label": "NEGATED",
-      "sources": [
-        "PROV01",
-        "AV01"
-      ]
-    },
-    {
-      "id": "EX_DISCLOSE_4",
-      "group": "GP_DISCLOSE",
-      "source": "OCR",
-      "text": "Ví dụ về nhãn “phim tạo bằng AI”.",
-      "focus": "DISCLOSE",
-      "label": "QUOTED",
-      "sources": [
-        "PROV01",
-        "AV01"
-      ]
-    },
-    {
-      "id": "EX_DISCLOSE_5",
-      "group": "GP_DISCLOSE",
-      "source": "MANUAL",
-      "text": "Tôi chưa rõ họ có công bố dùng AI không.",
-      "focus": "DISCLOSE",
-      "label": "UNCERTAIN",
-      "sources": [
-        "PROV01",
-        "AV01"
-      ]
-    },
-    {
-      "id": "EX_DISCLOSE_6",
-      "group": "GP_DISCLOSE",
-      "source": "SELF_REPORT",
-      "text": "Tôi đang học về AI.",
-      "focus": "DISCLOSE",
-      "label": "ABSENT",
-      "sources": [
-        "PROV01",
+        "YT01",
         "AV01"
       ]
     }

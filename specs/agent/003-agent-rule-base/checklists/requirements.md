@@ -1,20 +1,10 @@
-# Rà soát đặc tả 003
+# 003 · Duyệt Luật hành động và dừng hỏi
 
-[Đặc tả](../spec.md) · 19/12/2026 · Dấu kiểm dưới đây chỉ dành cho tài liệu.
+- [ ] Đồng ý với [yêu cầu](../spec.md) và ý nghĩa [dữ liệu](../data-model.md).
+- [ ] Xử lý được tình huống sau. Giữ PAY, đổi Q04 của ENG03 từ UNKNOWN sang YES. Kỳ vọng R06 chuyển R03. Rút Q04 trở về R06. Nếu còn PRESS trực tiếp thì R02 vẫn ưu tiên. Kiểm riêng nguồn PAY khác giao dịch.
+- [ ] Kiểm phản ví dụ. Tách yêu cầu chung khỏi yêu cầu cá nhân, đối chiếu các tổ hợp chồng luật và thiếu dữ liệu.
+- [ ] Duyệt [ngưỡng đo](../../metrics.md#m003) trước khi mở tập độc lập.
 
-## Nội dung
+- [ ] Chạy 10 tình huống protocol44, tách hai thao tác APP và kiểm MISMATCH. Giữ cùng hành động khi thay thẻ hoặc bật EXPLAIN.
 
-- [x] Có mục tiêu, đối tượng sử dụng và ba tình huống độc lập.
-- [x] Tách yêu cầu nghiệp vụ khỏi thiết kế kỹ thuật và giới hạn mở rộng.
-
-## Độ đầy đủ
-
-- [x] Sáu yêu cầu có ca tương ứng, gồm phản ví dụ và điều kiện biên.
-- [x] Có đối chứng, mẫu số, ngưỡng đề xuất và điều kiện dừng ở [bảng đo](../../metrics.md#m003).
-- [x] Quyền và giới hạn của mẫu được nêu rõ. Không còn ô để trống trong đặc tả.
-
-## Sẵn sàng trình duyệt
-
-- [x] Đã phân biệt mẫu biên soạn với kết quả đo và dữ liệu được phát hành.
-
-Điểm cần duyệt trong mốc này là mọi hàng của bảng quyết định chuẩn và phản ví dụ bắt buộc đều khớp. Không đổi hành động theo P1 hoặc câu chữ của mẫu.
+- [ ] Đối chiếu [ca nền ENG03_44](../../acceptance44.md) và [giới hạn kiểm tĩnh](../../validation.md). Ghi người duyệt, phiên bản và ngoại lệ của module.

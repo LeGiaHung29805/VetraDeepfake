@@ -1,0 +1,328 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ENG03_44 · Đối chứng theo từng yêu cầu",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "vee-review/0.4"
+    },
+    "scope": {
+      "const": "DRAFT_ONLY"
+    },
+    "kind": {
+      "const": "scopes44"
+    },
+    "locale": {
+      "const": "vi"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]+$"
+          },
+          "profile": {
+            "const": "ENG03_44"
+          },
+          "release": {
+            "const": "TEST_R7"
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "action_ref": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_]+$"
+                },
+                "direct": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "AUTH",
+                      "PAY",
+                      "PRESS",
+                      "FIRST",
+                      "INSTALL_REQUEST",
+                      "SCREEN_REQUEST",
+                      "RECOVER",
+                      "DISCLOSE"
+                    ]
+                  },
+                  "uniqueItems": true,
+                  "minItems": 0,
+                  "maxItems": 16
+                },
+                "negated": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "AUTH",
+                      "PAY",
+                      "PRESS",
+                      "FIRST",
+                      "INSTALL_REQUEST",
+                      "SCREEN_REQUEST",
+                      "RECOVER",
+                      "DISCLOSE"
+                    ]
+                  },
+                  "uniqueItems": true,
+                  "minItems": 0,
+                  "maxItems": 16
+                },
+                "confirmed": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "AUTH",
+                      "PAY",
+                      "PRESS",
+                      "FIRST",
+                      "INSTALL_REQUEST",
+                      "SCREEN_REQUEST",
+                      "RECOVER",
+                      "DISCLOSE",
+                      "MISMATCH",
+                      "UNVERIFIED_ORIGIN",
+                      "DUBBED"
+                    ]
+                  },
+                  "uniqueItems": true,
+                  "minItems": 0,
+                  "maxItems": 16
+                },
+                "denied": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "AUTH",
+                      "PAY",
+                      "PRESS",
+                      "FIRST",
+                      "INSTALL_REQUEST",
+                      "SCREEN_REQUEST",
+                      "RECOVER",
+                      "DISCLOSE",
+                      "MISMATCH",
+                      "UNVERIFIED_ORIGIN",
+                      "DUBBED"
+                    ]
+                  },
+                  "uniqueItems": true,
+                  "minItems": 0,
+                  "maxItems": 16
+                },
+                "quoted": {
+                  "type": "boolean"
+                },
+                "flags": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "PERSONAL",
+                      "GENERAL",
+                      "RECIPIENT_PRESENT",
+                      "DEVICE_GAP",
+                      "SUPPORT_UNVERIFIED",
+                      "ACCESS_GAP",
+                      "QUOTED_ONLY",
+                      "HINTS_OFF",
+                      "STOPPED",
+                      "NO_RIGHTS",
+                      "PENDING",
+                      "CLOSED",
+                      "ORIGIN_GAP",
+                      "POST_VISIBLE",
+                      "DISCLOSURE_GAP",
+                      "EXPECTED_RECIPIENT_DIFF",
+                      "VNEID_LINK",
+                      "VCB_BIO_LINK"
+                    ]
+                  },
+                  "uniqueItems": true,
+                  "minItems": 0,
+                  "maxItems": 16
+                }
+              },
+              "required": [
+                "action_ref",
+                "direct",
+                "negated",
+                "confirmed",
+                "denied",
+                "quoted",
+                "flags"
+              ],
+              "additionalProperties": false
+            },
+            "uniqueItems": true,
+            "minItems": 1,
+            "maxItems": 3
+          },
+          "focus": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]+$"
+          },
+          "asked": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "question": {
+            "anyOf": [
+              {
+                "enum": [
+                  "Q04",
+                  "Q14",
+                  "Q15",
+                  "Q05",
+                  "Q08"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "answers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]+$"
+            },
+            "uniqueItems": true,
+            "minItems": 0,
+            "maxItems": 5
+          },
+          "rule": {
+            "enum": [
+              "R01",
+              "R02",
+              "R03",
+              "R04",
+              "R05",
+              "R06",
+              "R07",
+              "R08",
+              "R09",
+              "R10",
+              "R11",
+              "R12",
+              "R13",
+              "R14"
+            ]
+          },
+          "action": {
+            "enum": [
+              "PAUSE",
+              "VERIFY",
+              "NO_MATCH",
+              "INSUFFICIENT"
+            ]
+          },
+          "card": {
+            "anyOf": [
+              {
+                "enum": [
+                  "K01",
+                  "K02",
+                  "K03",
+                  "K04",
+                  "K05",
+                  "K06",
+                  "K07",
+                  "K08",
+                  "K09",
+                  "K10",
+                  "K11",
+                  "K12",
+                  "K13",
+                  "K14",
+                  "K15",
+                  "K16",
+                  "K17",
+                  "K18",
+                  "K19",
+                  "K20",
+                  "K21",
+                  "K22"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "lead": {
+            "enum": [
+              "BASE_PAUSE",
+              "BASE_VERIFY",
+              "BASE_INSUFFICIENT",
+              "BASE_NO_MATCH",
+              "AUTH_NOW",
+              "PAY_NOW",
+              "PAY_CHECK",
+              "SOURCE_CHECK",
+              "LIMIT_SYNC",
+              "ABSENT",
+              "PROPOSE",
+              "ACCEPT",
+              "DECLINE",
+              "RETRACT",
+              "UNCLEAR",
+              "SECRET",
+              "STOP",
+              "CHANGE",
+              "WITHDRAWN",
+              "TIMEOUT",
+              "RELOAD",
+              "FINAL",
+              "PAID_STOP",
+              "PAID_VERIFY",
+              "SHARED_STOP",
+              "APP_DONE",
+              "APP_REVIEW",
+              "DENIAL",
+              "MISMATCH_NOW"
+            ]
+          },
+          "external_calls": {
+            "const": 0
+          }
+        },
+        "required": [
+          "id",
+          "profile",
+          "release",
+          "groups",
+          "focus",
+          "asked",
+          "question",
+          "answers",
+          "rule",
+          "action",
+          "card",
+          "lead",
+          "external_calls"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true,
+      "minItems": 1,
+      "maxItems": 100
+    }
+  },
+  "required": [
+    "format",
+    "scope",
+    "kind",
+    "locale",
+    "items"
+  ],
+  "additionalProperties": false
+}

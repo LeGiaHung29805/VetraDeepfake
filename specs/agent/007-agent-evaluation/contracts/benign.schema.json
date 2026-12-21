@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vee · benign",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "vee-review/0.4"
+    },
+    "scope": {
+      "const": "DRAFT_ONLY"
+    },
+    "kind": {
+      "const": "benign"
+    },
+    "locale": {
+      "const": "vi"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{1,48}$"
+          },
+          "family": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{1,48}$"
+          },
+          "variant": {
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "role": {
+            "enum": [
+              "BENIGN",
+              "RISK_CONTROL"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ref": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_]{1,48}$"
+                },
+                "direct": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "PAY",
+                      "PRESS",
+                      "AUTH",
+                      "APP",
+                      "RECOVER",
+                      "FIRST",
+                      "DISCLOSE",
+                      "REPOST"
+                    ]
+                  },
+                  "uniqueItems": true,
+                  "minItems": 0,
+                  "maxItems": 20
+                },
+                "negated": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "PAY",
+                      "PRESS",
+                      "AUTH",
+                      "APP",
+                      "RECOVER",
+                      "FIRST",
+                      "DISCLOSE",
+                      "REPOST"
+                    ]
+                  },
+                  "uniqueItems": true,
+                  "minItems": 0,
+                  "maxItems": 20
+                },
+                "quoted": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "PAY",
+                      "PRESS",
+                      "AUTH",
+                      "APP",
+                      "RECOVER",
+                      "FIRST",
+                      "DISCLOSE",
+                      "REPOST"
+                    ]
+                  },
+                  "uniqueItems": true,
+                  "minItems": 0,
+                  "maxItems": 20
+                }
+              },
+              "required": [
+                "ref",
+                "direct",
+                "negated",
+                "quoted"
+              ],
+              "additionalProperties": false
+            },
+            "uniqueItems": true,
+            "minItems": 1,
+            "maxItems": 2
+          },
+          "rule": {
+            "enum": [
+              "R01",
+              "R02",
+              "R03",
+              "R04",
+              "R05",
+              "R06",
+              "R07",
+              "R08",
+              "R09",
+              "R10",
+              "R11",
+              "R12",
+              "R13",
+              "R14"
+            ]
+          },
+          "action": {
+            "enum": [
+              "PAUSE",
+              "VERIFY",
+              "INSUFFICIENT",
+              "NO_MATCH"
+            ]
+          },
+          "why": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "split": {
+            "const": "DEV_ONLY"
+          },
+          "independent_review": {
+            "const": false
+          }
+        },
+        "required": [
+          "id",
+          "family",
+          "variant",
+          "role",
+          "text",
+          "groups",
+          "rule",
+          "action",
+          "why",
+          "split",
+          "independent_review"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true,
+      "minItems": 1,
+      "maxItems": 2000
+    }
+  },
+  "required": [
+    "format",
+    "scope",
+    "kind",
+    "locale",
+    "items"
+  ],
+  "additionalProperties": false
+}

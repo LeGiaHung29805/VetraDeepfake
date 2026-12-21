@@ -1,0 +1,120 @@
+{
+  "format": "vee-review/0.4",
+  "scope": "DRAFT_ONLY",
+  "kind": "protocol44",
+  "locale": "vi",
+  "items": [
+    {
+      "id": "NAME_YES",
+      "question": "Q04",
+      "answer": "YES",
+      "prior": [
+        "PAY"
+      ],
+      "signal": "MISMATCH",
+      "rule": "R03",
+      "action": "PAUSE",
+      "external_calls": 0
+    },
+    {
+      "id": "NAME_UNKNOWN",
+      "question": "Q04",
+      "answer": "UNKNOWN",
+      "prior": [
+        "PAY"
+      ],
+      "signal": null,
+      "rule": "R06",
+      "action": "VERIFY",
+      "external_calls": 0
+    },
+    {
+      "id": "NAME_NO",
+      "question": "Q04",
+      "answer": "NO",
+      "prior": [
+        "PAY"
+      ],
+      "signal": null,
+      "rule": "R06",
+      "action": "VERIFY",
+      "external_calls": 0
+    },
+    {
+      "id": "NAME_ONLY",
+      "question": "Q04",
+      "answer": "YES",
+      "prior": [],
+      "signal": "MISMATCH",
+      "rule": "R10",
+      "action": "VERIFY",
+      "external_calls": 0
+    },
+    {
+      "id": "SHARE_YES",
+      "question": "Q15",
+      "answer": "YES",
+      "prior": [],
+      "signal": "APP",
+      "rule": "R08",
+      "action": "VERIFY",
+      "external_calls": 0
+    },
+    {
+      "id": "SHARE_PRESS",
+      "question": "Q15",
+      "answer": "YES",
+      "prior": [
+        "PRESS"
+      ],
+      "signal": "APP",
+      "rule": "R04",
+      "action": "PAUSE",
+      "external_calls": 0
+    },
+    {
+      "id": "SHARE_UNKNOWN",
+      "question": "Q15",
+      "answer": "UNKNOWN",
+      "prior": [
+        "PRESS"
+      ],
+      "signal": null,
+      "rule": "R09",
+      "action": "VERIFY",
+      "external_calls": 0
+    },
+    {
+      "id": "INSTALL",
+      "question": "Q14",
+      "answer": "YES",
+      "prior": [],
+      "signal": "APP",
+      "rule": "R08",
+      "action": "VERIFY",
+      "external_calls": 0
+    },
+    {
+      "id": "NO_INSTALL",
+      "question": "Q14",
+      "answer": "NO",
+      "prior": [
+        "APP"
+      ],
+      "signal": null,
+      "rule": "R08",
+      "action": "VERIFY",
+      "external_calls": 0
+    },
+    {
+      "id": "SHARE_NO",
+      "question": "Q15",
+      "answer": "NO",
+      "prior": [],
+      "signal": null,
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "external_calls": 0
+    }
+  ]
+}

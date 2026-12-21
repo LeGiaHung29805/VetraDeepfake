@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ENG03 v4.4 · protocol44",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "vee-review/0.4"
+    },
+    "scope": {
+      "const": "DRAFT_ONLY"
+    },
+    "kind": {
+      "const": "protocol44"
+    },
+    "locale": {
+      "const": "vi"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "question": {
+            "enum": [
+              "Q04",
+              "Q14",
+              "Q15"
+            ]
+          },
+          "answer": {
+            "enum": [
+              "YES",
+              "NO",
+              "UNKNOWN"
+            ]
+          },
+          "prior": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "PAY",
+                "APP",
+                "PRESS"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "signal": {
+            "enum": [
+              "MISMATCH",
+              "APP",
+              null
+            ]
+          },
+          "rule": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "action": {
+            "enum": [
+              "PAUSE",
+              "VERIFY",
+              "NO_MATCH"
+            ]
+          },
+          "external_calls": {
+            "const": 0
+          }
+        },
+        "required": [
+          "id",
+          "question",
+          "answer",
+          "prior",
+          "signal",
+          "rule",
+          "action",
+          "external_calls"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true,
+      "minItems": 1,
+      "maxItems": 2000
+    }
+  },
+  "required": [
+    "format",
+    "scope",
+    "kind",
+    "locale",
+    "items"
+  ],
+  "additionalProperties": false
+}

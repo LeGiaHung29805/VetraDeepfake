@@ -1,0 +1,28 @@
+{
+  "format": "vee-review/0.4",
+  "scope": "DRAFT_ONLY",
+  "kind": "policy",
+  "locale": "vi",
+  "items": [
+    {
+      "id": "VEE_DECISION",
+      "hit_policy": "FIRST",
+      "ordering": "RANK_ASC",
+      "default_rule": "R14",
+      "risk_inputs": [
+        "AUTH",
+        "PAY",
+        "PRESS",
+        "APP",
+        "FIRST",
+        "MISMATCH",
+        "UNVERIFIED_ORIGIN"
+      ],
+      "flags": [
+        "CONFLICT",
+        "NO_CONTENT"
+      ],
+      "retain_matches": true
+    }
+  ]
+}

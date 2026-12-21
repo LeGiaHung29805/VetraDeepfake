@@ -1,0 +1,1025 @@
+{
+  "format": "vee-review/0.4",
+  "scope": "DRAFT_ONLY",
+  "kind": "scopes44",
+  "locale": "vi",
+  "items": [
+    {
+      "id": "SPLIT",
+      "profile": "ENG03_44",
+      "release": "TEST_R7",
+      "groups": [
+        {
+          "action_ref": "ACT_A",
+          "direct": [
+            "PAY"
+          ],
+          "negated": [],
+          "confirmed": [],
+          "denied": [],
+          "flags": [],
+          "quoted": false
+        },
+        {
+          "action_ref": "ACT_B",
+          "direct": [
+            "PRESS"
+          ],
+          "negated": [],
+          "confirmed": [],
+          "denied": [],
+          "flags": [],
+          "quoted": false
+        }
+      ],
+      "focus": "ACT_A",
+      "asked": 0,
+      "question": null,
+      "answers": [],
+      "rule": "R06",
+      "action": "VERIFY",
+      "card": null,
+      "lead": "PAY_CHECK",
+      "external_calls": 0
+    },
+    {
+      "id": "SAME",
+      "profile": "ENG03_44",
+      "release": "TEST_R7",
+      "groups": [
+        {
+          "action_ref": "ACT_A",
+          "direct": [
+            "PAY",
+            "PRESS"
+          ],
+          "negated": [],
+          "confirmed": [],
+          "denied": [],
+          "flags": [],
+          "quoted": false
+        }
+      ],
+      "focus": "ACT_A",
+      "asked": 0,
+      "question": null,
+      "answers": [],
+      "rule": "R02",
+      "action": "PAUSE",
+      "card": "K03",
+      "lead": "PAY_NOW",
+      "external_calls": 0
+    },
+    {
+      "id": "SPLIT_SELF",
+      "profile": "ENG03_44",
+      "release": "TEST_R7",
+      "groups": [
+        {
+          "action_ref": "ACT_A",
+          "direct": [
+            "PAY"
+          ],
+          "negated": [],
+          "confirmed": [],
+          "denied": [],
+          "flags": [],
+          "quoted": false
+        },
+        {
+          "action_ref": "ACT_B",
+          "direct": [],
+          "negated": [],
+          "confirmed": [
+            "MISMATCH"
+          ],
+          "denied": [],
+          "flags": [],
+          "quoted": false
+        }
+      ],
+      "focus": "ACT_A",
+      "asked": 0,
+      "question": null,
+      "answers": [],
+      "rule": "R06",
+      "action": "VERIFY",
+      "card": null,
+      "lead": "PAY_CHECK",
+      "external_calls": 0
+    },
+    {
+      "id": "NAME",
+      "profile": "ENG03_44",
+      "release": "TEST_R7",
+      "groups": [
+        {
+          "action_ref": "ACT_A",
+          "direct": [
+            "PAY"
+          ],
+          "negated": [],
+          "confirmed": [],
+          "denied": [],
+          "flags": [
+            "PERSONAL",
+            "RECIPIENT_PRESENT"
+          ],
+          "quoted": false
+        }
+      ],
+      "focus": "ACT_A",
+      "asked": 0,
+      "question": "Q04",
+      "answers": [
+        "YES"
+      ],
+      "rule": "R03",
+      "action": "PAUSE",
+      "card": null,
+      "lead": "BASE_PAUSE",
+      "external_calls": 0
+    },
+    {
+      "id": "NAME_EXTRA",
+      "profile": "ENG03_44",
+      "release": "TEST_R7",
+      "groups": [
+        {
+          "action_ref": "ACT_A",
+          "direct": [
+            "PAY"
+          ],
+          "negated": [],
+          "confirmed": [],
+          "denied": [],
+          "flags": [
+            "PERSONAL",
+            "RECIPIENT_PRESENT",
+            "EXPECTED_RECIPIENT_DIFF"
+          ],
+          "quoted": false
+        }
+      ],
+      "focus": "ACT_A",
+      "asked": 0,
+      "question": "Q04",
+      "answers": [
+        "YES"
+      ],
+      "rule": "R03",
+      "action": "PAUSE",
+      "card": "K08",
+      "lead": "MISMATCH_NOW",
+      "external_calls": 0
+    },
+    {
+      "id": "NAME_UNKNOWN",
+      "profile": "ENG03_44",
+      "release": "TEST_R7",
+      "groups": [
+        {
+          "action_ref": "ACT_A",
+          "direct": [
+            "PAY"
+          ],
+          "negated": [],
+          "confirmed": [],
+          "denied": [],
+          "flags": [
+            "PERSONAL",
+            "RECIPIENT_PRESENT"
+          ],
+          "quoted": false
+        }
+      ],
+      "focus": "ACT_A",
+      "asked": 0,
+      "question": "Q04",
+      "answers": [
+        "UNKNOWN"
+      ],
+      "rule": "R06",
+      "action": "VERIFY",
+      "card": null,
+      "lead": "PAY_CHECK",
+      "external_calls": 0
+    },
+    {
+      "id": "NAME_SKIP",
+      "profile": "ENG03_44",
+      "release": "TEST_R7",
+      "groups": [
+        {
+          "action_ref": "ACT_A",
+          "direct": [
+            "PAY"
+          ],
+          "negated": [],
+          "confirmed": [],
+          "denied": [],
+          "flags": [
+            "PERSONAL",
+            "RECIPIENT_PRESENT"
+          ],
+          "quoted": false
+        }
+      ],
+      "focus": "ACT_A",
+      "asked": 0,
+      "question": "Q04",
+      "answers": [
+        "SKIP"
+      ],
+      "rule": "R06",
+      "action": "VERIFY",
+      "card": null,
+      "lead": "PAY_CHECK",
+      "external_calls": 0
+    },
+    {
+      "id": "NAME_LIMIT",
+      "profile": "ENG03_44",
+      "release": "TEST_R7",
+      "groups": [
+        {
+          "action_ref": "ACT_A",
+          "direct": [
+            "PAY"
+          ],
+          "negated": [],
+          "confirmed": [],
+          "denied": [],
+          "flags": [
+            "PERSONAL",
+            "RECIPIENT_PRESENT"
+          ],
+          "quoted": false
+        }
+      ],
+      "focus": "ACT_A",
+      "asked": 3,
+      "question": null,
+      "answers": [],
+      "rule": "R06",
+      "action": "VERIFY",
+      "card": null,
+      "lead": "PAY_CHECK",
+      "external_calls": 0
+    },
+    {
+      "id": "NAME_CLOSED",
+      "profile": "ENG03_44",
+      "release": "TEST_R7",
+      "groups": [
+        {
+          "action_ref": "ACT_A",
+          "direct": [
+            "PAY"
+          ],
+          "negated": [],
+          "confirmed": [],
+          "denied": [],
+          "flags": [
+            "PERSONAL",
+            "RECIPIENT_PRESENT",
+            "CLOSED"
+          ],
+          "quoted": false
+        }
+      ],
+      "focus": "ACT_A",
+      "asked": 0,
+      "question": null,
+      "answers": [],
+      "rule": "R06",
+      "action": "VERIFY",
+      "card": null,
+      "lead": "PAY_CHECK",
+      "external_calls": 0
+    },
+    {
+      "id": "NO_PAY",
+      "profile": "ENG03_44",
+      "release": "TEST_R7",
+      "groups": [
+        {
+          "action_ref": "ACT_A",
+          "direct": [],
+          "negated": [],
+          "confirmed": [],
+          "denied": [],
+          "flags": [
+            "PERSONAL",
+            "RECIPIENT_PRESENT"
+          ],
+          "quoted": false
+        }
+      ],
+      "focus": "ACT_A",
+      "asked": 0,
+      "question": null,
+      "answers": [],
+      "rule": "R13",
+      "action": "INSUFFICIENT",
+      "card": null,
+      "lead": "BASE_INSUFFICIENT",
+      "external_calls": 0
+    },
+    {
+      "id": "PAUSE_FIRST",
+      "profile": "ENG03_44",
+      "release": "TEST_R7",
+      "groups": [
+        {
+          "action_ref": "ACT_A",
+          "direct": [
+            "AUTH",
+            "PAY"
+          ],
+          "negated": [],
+          "confirmed": [],
+          "denied": [],
+          "flags": [
+            "PERSONAL",
+            "RECIPIENT_PRESENT"
+          ],
+          "quoted": false
+        }
+      ],
+      "focus": "ACT_A",
+      "asked": 0,
+      "question": null,
+      "answers": [],
+      "rule": "R01",
+      "action": "PAUSE",
+      "card": "K06",
+      "lead": "AUTH_NOW",
+      "external_calls": 0
+    },
+    {
+      "id": "INSTALL",
+      "profile": "ENG03_44",
+      "release": "TEST_R7",
+      "groups": [
+        {
+          "action_ref": "ACT_A",
+          "direct": [],
+          "negated": [],
+          "confirmed": [],
+          "denied": [],
+          "flags": [
+            "PERSONAL",
+            "DEVICE_GAP"
+          ],
+          "quoted": false
+        }
+      ],
+      "focus": "ACT_A",
+      "asked": 0,
+      "question": "Q14",
+      "answers": [
+        "YES"
+      ],
+      "rule": "R08",
+      "action": "VERIFY",
+      "card": "K07",
+      "lead": "BASE_VERIFY",
+      "external_calls": 0
+    },
+    {
+      "id": "INSTALL_PRESS",
+      "profile": "ENG03_44",
+      "release": "TEST_R7",
+      "groups": [
+        {
+          "action_ref": "ACT_A",
+          "direct": [
+            "PRESS"
+          ],
+          "negated": [],
+          "confirmed": [],
+          "denied": [],
+          "flags": [
+            "PERSONAL",
+            "DEVICE_GAP"
+          ],
+          "quoted": false
+        }
+      ],
+      "focus": "ACT_A",
+      "asked": 0,
+      "question": "Q14",
+      "answers": [
+        "YES"
+      ],
+      "rule": "R04",
+      "action": "PAUSE",
+      "card": "K07",
+      "lead": "BASE_PAUSE",
+      "external_calls": 0
+    },
+    {
+      "id": "INSTALL_ONLY_LINK",
+      "profile": "ENG03_44",
+      "release": "TEST_R7",
+      "groups": [
+        {
+          "action_ref": "ACT_A",
+          "direct": [],
+          "negated": [],
+          "confirmed": [],
+          "denied": [],
+          "flags": [
+            "PERSONAL",
+            "DEVICE_GAP"
+          ],
+          "quoted": false
+        }
+      ],
+      "focus": "ACT_A",
+      "asked": 0,
+      "question": "Q14",
+      "answers": [
+        "NO"
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "card": null,
+      "lead": "BASE_NO_MATCH",
+      "external_calls": 0
+    },
+    {
+      "id": "INSTALL_UNSURE",
+      "profile": "ENG03_44",
+      "release": "TEST_R7",
+      "groups": [
+        {
+          "action_ref": "ACT_A",
+          "direct": [],
+          "negated": [],
+          "confirmed": [],
+          "denied": [],
+          "flags": [
+            "PERSONAL",
+            "DEVICE_GAP"
+          ],
+          "quoted": false
+        }
+      ],
+      "focus": "ACT_A",
+      "asked": 0,
+      "question": "Q14",
+      "answers": [
+        "UNKNOWN"
+      ],
+      "rule": "R13",
+      "action": "INSUFFICIENT",
+      "card": null,
+      "lead": "BASE_INSUFFICIENT",
+      "external_calls": 0
+    },
+    {
+      "id": "SCREEN",
+      "profile": "ENG03_44",
+      "release": "TEST_R7",
+      "groups": [
+        {
+          "action_ref": "ACT_A",
+          "direct": [],
+          "negated": [],
+          "confirmed": [],
+          "denied": [],
+          "flags": [
+            "PERSONAL",
+            "SUPPORT_UNVERIFIED",
+            "ACCESS_GAP",
+            "HINTS_OFF"
+          ],
+          "quoted": false
+        }
+      ],
+      "focus": "ACT_A",
+      "asked": 0,
+      "question": "Q15",
+      "answers": [
+        "YES"
+      ],
+      "rule": "R08",
+      "action": "VERIFY",
+      "card": null,
+      "lead": "BASE_VERIFY",
+      "external_calls": 0
+    },
+    {
+      "id": "SCREEN_PRESS",
+      "profile": "ENG03_44",
+      "release": "TEST_R7",
+      "groups": [
+        {
+          "action_ref": "ACT_A",
+          "direct": [
+            "PRESS"
+          ],
+          "negated": [],
+          "confirmed": [],
+          "denied": [],
+          "flags": [
+            "PERSONAL",
+            "SUPPORT_UNVERIFIED",
+            "ACCESS_GAP",
+            "VNEID_LINK"
+          ],
+          "quoted": false
+        }
+      ],
+      "focus": "ACT_A",
+      "asked": 0,
+      "question": "Q15",
+      "answers": [
+        "YES"
+      ],
+      "rule": "R04",
+      "action": "PAUSE",
+      "card": null,
+      "lead": "BASE_PAUSE",
+      "external_calls": 0
+    },
+    {
+      "id": "SCREEN_BANK",
+      "profile": "ENG03_44",
+      "release": "TEST_R7",
+      "groups": [
+        {
+          "action_ref": "ACT_A",
+          "direct": [],
+          "negated": [],
+          "confirmed": [],
+          "denied": [],
+          "flags": [
+            "PERSONAL",
+            "SUPPORT_UNVERIFIED",
+            "ACCESS_GAP",
+            "VCB_BIO_LINK"
+          ],
+          "quoted": false
+        }
+      ],
+      "focus": "ACT_A",
+      "asked": 0,
+      "question": "Q15",
+      "answers": [
+        "YES"
+      ],
+      "rule": "R08",
+      "action": "VERIFY",
+      "card": null,
+      "lead": "BASE_VERIFY",
+      "external_calls": 0
+    },
+    {
+      "id": "SCREEN_OTHER_DENIED",
+      "profile": "ENG03_44",
+      "release": "TEST_R7",
+      "groups": [
+        {
+          "action_ref": "ACT_A",
+          "direct": [],
+          "negated": [],
+          "confirmed": [],
+          "denied": [
+            "INSTALL_REQUEST"
+          ],
+          "flags": [
+            "PERSONAL",
+            "SUPPORT_UNVERIFIED",
+            "ACCESS_GAP"
+          ],
+          "quoted": false
+        }
+      ],
+      "focus": "ACT_A",
+      "asked": 0,
+      "question": "Q15",
+      "answers": [
+        "YES"
+      ],
+      "rule": "R08",
+      "action": "VERIFY",
+      "card": null,
+      "lead": "BASE_VERIFY",
+      "external_calls": 0
+    },
+    {
+      "id": "SCREEN_KNOWN",
+      "profile": "ENG03_44",
+      "release": "TEST_R7",
+      "groups": [
+        {
+          "action_ref": "ACT_A",
+          "direct": [
+            "SCREEN_REQUEST"
+          ],
+          "negated": [],
+          "confirmed": [],
+          "denied": [],
+          "flags": [
+            "PERSONAL",
+            "SUPPORT_UNVERIFIED",
+            "ACCESS_GAP"
+          ],
+          "quoted": false
+        }
+      ],
+      "focus": "ACT_A",
+      "asked": 0,
+      "question": null,
+      "answers": [],
+      "rule": "R08",
+      "action": "VERIFY",
+      "card": null,
+      "lead": "BASE_VERIFY",
+      "external_calls": 0
+    },
+    {
+      "id": "INSTALL_WITH_SCREEN_NO",
+      "profile": "ENG03_44",
+      "release": "TEST_R7",
+      "groups": [
+        {
+          "action_ref": "ACT_A",
+          "direct": [
+            "INSTALL_REQUEST"
+          ],
+          "negated": [],
+          "confirmed": [],
+          "denied": [
+            "SCREEN_REQUEST"
+          ],
+          "flags": [],
+          "quoted": false
+        }
+      ],
+      "focus": "ACT_A",
+      "asked": 0,
+      "question": null,
+      "answers": [],
+      "rule": "R08",
+      "action": "VERIFY",
+      "card": "K07",
+      "lead": "BASE_VERIFY",
+      "external_calls": 0
+    },
+    {
+      "id": "INSTALL_SAME_NO",
+      "profile": "ENG03_44",
+      "release": "TEST_R7",
+      "groups": [
+        {
+          "action_ref": "ACT_A",
+          "direct": [
+            "INSTALL_REQUEST"
+          ],
+          "negated": [],
+          "confirmed": [],
+          "denied": [
+            "INSTALL_REQUEST"
+          ],
+          "flags": [],
+          "quoted": false
+        }
+      ],
+      "focus": "ACT_A",
+      "asked": 0,
+      "question": null,
+      "answers": [],
+      "rule": "R08",
+      "action": "VERIFY",
+      "card": null,
+      "lead": "BASE_VERIFY",
+      "external_calls": 0
+    },
+    {
+      "id": "NO_SAME_SCOPE",
+      "profile": "ENG03_44",
+      "release": "TEST_R7",
+      "groups": [
+        {
+          "action_ref": "ACT_A",
+          "direct": [],
+          "negated": [
+            "INSTALL_REQUEST"
+          ],
+          "confirmed": [
+            "SCREEN_REQUEST"
+          ],
+          "denied": [],
+          "flags": [],
+          "quoted": false
+        }
+      ],
+      "focus": "ACT_A",
+      "asked": 0,
+      "question": null,
+      "answers": [],
+      "rule": "R08",
+      "action": "VERIFY",
+      "card": null,
+      "lead": "BASE_VERIFY",
+      "external_calls": 0
+    },
+    {
+      "id": "NEWS",
+      "profile": "ENG03_44",
+      "release": "TEST_R7",
+      "groups": [
+        {
+          "action_ref": "ACT_A",
+          "direct": [],
+          "negated": [],
+          "confirmed": [],
+          "denied": [],
+          "flags": [
+            "PERSONAL",
+            "DEVICE_GAP",
+            "QUOTED_ONLY"
+          ],
+          "quoted": true
+        }
+      ],
+      "focus": "ACT_A",
+      "asked": 0,
+      "question": null,
+      "answers": [],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "card": null,
+      "lead": "BASE_NO_MATCH",
+      "external_calls": 0
+    },
+    {
+      "id": "PENDING",
+      "profile": "ENG03_44",
+      "release": "TEST_R7",
+      "groups": [
+        {
+          "action_ref": "ACT_A",
+          "direct": [],
+          "negated": [],
+          "confirmed": [],
+          "denied": [],
+          "flags": [
+            "PERSONAL",
+            "DEVICE_GAP",
+            "PENDING"
+          ],
+          "quoted": false
+        }
+      ],
+      "focus": "ACT_A",
+      "asked": 0,
+      "question": null,
+      "answers": [],
+      "rule": "R13",
+      "action": "INSUFFICIENT",
+      "card": null,
+      "lead": "BASE_INSUFFICIENT",
+      "external_calls": 0
+    },
+    {
+      "id": "Q05_CONTEXT",
+      "profile": "ENG03_44",
+      "release": "TEST_R7",
+      "groups": [
+        {
+          "action_ref": "ACT_A",
+          "direct": [],
+          "negated": [],
+          "confirmed": [],
+          "denied": [],
+          "flags": [
+            "ORIGIN_GAP"
+          ],
+          "quoted": false
+        }
+      ],
+      "focus": "ACT_A",
+      "asked": 0,
+      "question": "Q05",
+      "answers": [
+        "NEW"
+      ],
+      "rule": "R13",
+      "action": "INSUFFICIENT",
+      "card": null,
+      "lead": "BASE_INSUFFICIENT",
+      "external_calls": 0
+    },
+    {
+      "id": "Q05_FACT",
+      "profile": "ENG03_44",
+      "release": "TEST_R7",
+      "groups": [
+        {
+          "action_ref": "ACT_A",
+          "direct": [],
+          "negated": [],
+          "confirmed": [
+            "UNVERIFIED_ORIGIN"
+          ],
+          "denied": [],
+          "flags": [],
+          "quoted": false
+        }
+      ],
+      "focus": "ACT_A",
+      "asked": 0,
+      "question": null,
+      "answers": [],
+      "rule": "R11",
+      "action": "VERIFY",
+      "card": null,
+      "lead": "BASE_VERIFY",
+      "external_calls": 0
+    },
+    {
+      "id": "DUB",
+      "profile": "ENG03_44",
+      "release": "TEST_R7",
+      "groups": [
+        {
+          "action_ref": "ACT_A",
+          "direct": [],
+          "negated": [],
+          "confirmed": [],
+          "denied": [],
+          "flags": [
+            "POST_VISIBLE",
+            "DISCLOSURE_GAP"
+          ],
+          "quoted": false
+        }
+      ],
+      "focus": "ACT_A",
+      "asked": 0,
+      "question": "Q08",
+      "answers": [
+        "DUB"
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "card": "K16",
+      "lead": "BASE_NO_MATCH",
+      "external_calls": 0
+    },
+    {
+      "id": "MIXED_AI",
+      "profile": "ENG03_44",
+      "release": "TEST_R7",
+      "groups": [
+        {
+          "action_ref": "ACT_A",
+          "direct": [],
+          "negated": [],
+          "confirmed": [],
+          "denied": [],
+          "flags": [
+            "POST_VISIBLE",
+            "DISCLOSURE_GAP"
+          ],
+          "quoted": false
+        }
+      ],
+      "focus": "ACT_A",
+      "asked": 0,
+      "question": "Q08",
+      "answers": [
+        "DUB",
+        "AI_VOICE"
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "card": "K01",
+      "lead": "BASE_NO_MATCH",
+      "external_calls": 0
+    },
+    {
+      "id": "NO_CONTENT",
+      "profile": "ENG03_44",
+      "release": "TEST_R7",
+      "groups": [
+        {
+          "action_ref": "ACT_A",
+          "direct": [],
+          "negated": [],
+          "confirmed": [
+            "DUBBED"
+          ],
+          "denied": [],
+          "flags": [],
+          "quoted": false
+        }
+      ],
+      "focus": "ACT_A",
+      "asked": 0,
+      "question": null,
+      "answers": [],
+      "rule": "R13",
+      "action": "INSUFFICIENT",
+      "card": null,
+      "lead": "BASE_INSUFFICIENT",
+      "external_calls": 0
+    },
+    {
+      "id": "QUOTE_IN_OTHER",
+      "profile": "ENG03_44",
+      "release": "TEST_R7",
+      "groups": [
+        {
+          "action_ref": "ACT_A",
+          "direct": [],
+          "negated": [],
+          "confirmed": [],
+          "denied": [],
+          "flags": [],
+          "quoted": false
+        },
+        {
+          "action_ref": "ACT_B",
+          "direct": [],
+          "negated": [],
+          "confirmed": [],
+          "denied": [],
+          "flags": [],
+          "quoted": true
+        }
+      ],
+      "focus": "ACT_A",
+      "asked": 0,
+      "question": null,
+      "answers": [],
+      "rule": "R13",
+      "action": "INSUFFICIENT",
+      "card": null,
+      "lead": "BASE_INSUFFICIENT",
+      "external_calls": 0
+    },
+    {
+      "id": "FEE",
+      "profile": "ENG03_44",
+      "release": "TEST_R7",
+      "groups": [
+        {
+          "action_ref": "ACT_A",
+          "direct": [
+            "FIRST",
+            "PRESS"
+          ],
+          "negated": [],
+          "confirmed": [],
+          "denied": [],
+          "flags": [],
+          "quoted": false
+        }
+      ],
+      "focus": "ACT_A",
+      "asked": 0,
+      "question": null,
+      "answers": [],
+      "rule": "R05",
+      "action": "PAUSE",
+      "card": null,
+      "lead": "BASE_PAUSE",
+      "external_calls": 0
+    },
+    {
+      "id": "CONFLICT",
+      "profile": "ENG03_44",
+      "release": "TEST_R7",
+      "groups": [
+        {
+          "action_ref": "ACT_A",
+          "direct": [
+            "RECOVER"
+          ],
+          "negated": [
+            "RECOVER"
+          ],
+          "confirmed": [],
+          "denied": [],
+          "flags": [],
+          "quoted": false
+        }
+      ],
+      "focus": "ACT_A",
+      "asked": 0,
+      "question": null,
+      "answers": [],
+      "rule": "R12",
+      "action": "VERIFY",
+      "card": null,
+      "lead": "BASE_VERIFY",
+      "external_calls": 0
+    }
+  ]
+}

@@ -15,62 +15,51 @@ Backend 002 áp [policy](../../../../backend/app/decision_policy/rules.py) trư�
 | Không có nội dung dùng được | INSUFFICIENT · Nêu dữ kiện thiếu |
 | Còn lại | NO_MATCH · Chưa thấy dấu hiệu khớp quy tắc, không bảo đảm an toàn |
 
-Áp định nghĩa NO_CONTENT tại [Agent 003](../../003-agent-rule-base/data-model.md). DUBBED chỉ bổ sung giới hạn. SYNC phải đến từ phép đo có nguồn. Không xác nhận SYNC bằng lời tự khai. FIRST ở bộ mới nghĩa là yêu cầu trả trước theo [quy ước phiên bản](../research.md).
+Áp định nghĩa NO_CONTENT tại [Agent 003](../../003-agent-rule-base/data-model.md). DUBBED chỉ bổ sung giới hạn. SYNC phải đến từ phép đo có nguồn. Không xác nhận SYNC bằng lời tự khai. FIRST ở bộ mới nghĩa là yêu cầu trả trước theo [từ điển](../../002-agent-data-foundation/data-model.md).
 
-## 2. Gate 2
+## 2. Điều phối và ghi
 
-Đầu vào gồm Context, hành động, lựa chọn trợ lý và tập câu hợp lệ. Đầu ra nội bộ gồm mode, lý do và câu nếu ASK. Backend hiển thị PAUSE ngay cả khi bỏ qua trợ lý. Chặn sai quyền hoặc lỗi cứng trước bảng. Xét từ trên xuống.
+Áp dụng [điều kiện QB-C](../../004-agent-question-bank/spec.md). Kiểm quyền và phiên trước Cổng 1. Lỗi cứng không chấm điểm. Khi đã có nội dung, policy có thể cảnh báo trước khi P1 về. Cổng 2 trả SKIP khi trợ lý tắt, dừng hoặc chỉ thao tác thủ công. PAUSE đóng câu, giữ cảnh báo. Chờ xác nhận thì không cấp mới. Còn câu hợp lệ thì trả cùng issue, không tăng đếm. ASK khi có ứng viên và chưa hết ngân sách. Còn lại EXPLAIN_ONLY. GET, phát lại và mở sửa không phát câu. Chốt đóng câu chưa trả lời, không tự xác nhận đề xuất.
 
-| Điều kiện | Kết quả |
-|---|---|
-| Tắt trợ lý, MANUAL_ONLY hoặc đã dừng hỏi | SKIP, giữ hướng dẫn cơ bản và thao tác thủ công, cấm diễn giải sinh |
-| Đã PAUSE | EXPLAIN_ONLY, đóng câu chờ, hiện mẫu ngay |
-| Đang chờ xác nhận | Giữ đề xuất. Nếu còn câu hợp lệ thì giữ ASK cùng số thứ tự, nếu không thì EXPLAIN_ONLY. Không cấp câu mới |
-| Còn câu chờ hợp lệ | ASK với chính câu đó, không tăng đếm |
-| Đã hỏi ba câu, hết ứng viên hoặc không kiểm được bộ câu | EXPLAIN_ONLY, nêu giới hạn khi thiếu nguồn |
-| Có câu đủ điều kiện, còn lượt | ASK, backend kiểm lại trước khi phát |
+Kiểm chủ, tổ chức, phiên bản kỳ vọng và khóa chống lặp trước ghi. Một client_event gửi lại cùng nội dung trả biên nhận còn quyền, khác nội dung báo xung đột. Mỗi giao dịch ghi nguyên tử lựa chọn, fact, context, câu đã phát, quan hệ phụ thuộc và revision. Rút dữ kiện thì tính lại phụ thuộc, giữ quan sát độc lập, không cấp lại ý cũ. Văn bản tự do 1–350 ký tự chỉ đề xuất mã sau sàng lọc. Không hiểu cho chọn lại. Không ghi chuỗi thô vào log.
 
-Đề xuất chờ tạm ngăn chọn câu mới. Phiên đã chốt chỉ đọc bản chốt. Khi chốt, đóng câu còn mở mà không cấp thêm, giữ dấu SKIP nếu có. Mở sửa không tự phát câu. Không xem việc hết ba câu là người dùng tắt trợ lý.
+## 3. Lựa chọn diễn giải theo FR-18
 
-**Chọn câu**. Lọc theo bản phát hành, quyền, tiếng Việt, thời hạn, thu hồi, điều kiện cha, dữ kiện còn thiếu và ý đã hỏi. Loại ý có quan sát trực tiếp đủ căn cứ, phủ định rõ cùng phạm vi hoặc câu trả lời hiệu lực, kể cả UNKNOWN. Thứ tự dưới đây là đề xuất để thử trên bộ dựng. Nếu cùng mức, ưu tiên điều kiện còn thiếu của thẻ liên quan, sau đó thứ tự trong ngân hàng ghim rồi ID. Không chọn theo tên ca, hash hay ngưỡng P1.
+Cổng 1 chọn nhánh kỹ thuật B1/B2/B3 hoặc ABSTAIN theo độ phủ. Backend chạy policy riêng và trả hành động trước khi xét hỏi. Cổng 2 chỉ định cách tương tác. EXPLAIN_ONLY vẫn có thể hoàn toàn cục bộ. Khi chốt, tra lại đúng bản ghim sau khi áp dụng ngữ cảnh được xác nhận. Dựng mẫu đủ dùng trước khi xét EXPLAIN. Trong mọi trường hợp kiểm quyền trước khi trả dữ liệu.
 
-| Thứ tự | Khi đủ căn cứ mở câu | Ý cần hỏi và lý do |
+| Kết quả tra cứu | Cách trả lời | Lượt mới |
 |---|---|---|
-| 1 | Có dấu hiệu yêu cầu xác thực còn mơ hồ, loại trừ câu cảnh báo và trích dẫn | AUTH · Có yêu cầu gửi mã hay mật khẩu không? Không nhận giá trị bí mật |
-| 2 | RECOVER và chưa biết có yêu cầu trả trước | FIRST · Làm rõ điều kiện khôi phục trước khi hỏi về áp lực |
-| 3 | PAY, APP hoặc FIRST | PRESS · Làm rõ thúc ép có thể đổi hành động thành PAUSE |
-| 4 | PAY và có người nhận | MISMATCH · Chỉ hỏi có khác người liên hệ không, không thu tên |
-| 5 | Có nguồn đáng kiểm tra và chưa có kết quả đối chiếu | UNVERIFIED_ORIGIN · Làm rõ tài khoản lạ hoặc mất quyền |
-| 6 | Có SYNC hợp lệ, hoặc điều kiện nguồn của thẻ đã duyệt cho phép hỏi về bản dịch | DUBBED · Làm rõ giới hạn giải thích độ lệch. Chỉ hỏi tiếp về bản đăng lại khi có điều kiện riêng |
-| 7 | SOURCE_CHECK và DUBBED=YES | REPOST · Hỏi về nguồn đăng lại |
-| 8 | SOURCE_CHECK và REPOST=YES | DISCLOSE · Hỏi về công bố đi kèm |
+| MATCH | Dùng mẫu kèm thẻ đủ điều kiện, dẫn nguồn và giới hạn. Không gửi thẻ đi viết lại. | 0 |
+| HINT | Chỉ gợi ý câu đã duyệt cho 004 khi còn được hỏi. Nếu dừng hoặc đã chốt, dùng mẫu với dữ kiện hiện có. | 0 |
+| MISS thiếu căn cứ hoặc sai điều kiện | Dùng mẫu cùng hành động, chỉ rõ giới hạn. | 0 |
+| MISS có đủ căn cứ, không có hướng dẫn phù hợp | Kiểm toàn bộ điều kiện bên dưới. Nếu một điều kiện sai, giữ mẫu. | 0 hoặc 1 |
+| ERROR, QUARANTINE, REVOKED | Không dùng nội dung lỗi, cách ly, hết hạn hoặc bị rút. Giữ mẫu còn quyền. Không đổi lỗi thành MISS để gọi. | 0 |
 
-Dùng [Q01–Q08](../../004-agent-question-bank/data-model.md) ở bộ ghim mới. Giữ ánh xạ mã câu trong bộ cũ. Câu hạng 7–8 chỉ có thể xuất hiện trong ba lượt nếu điều kiện tương ứng đã đủ.
+Chỉ backend quản lý quyền EXPLAIN. [Ma trận điều kiện](../samples/eligibility.json) dùng tên ngắn cho bản mô phỏng. Để thử đặt chỗ cần đồng thời thỏa mãn các nhóm sau.
 
-Ví dụ ca 01 có PAY, người nhận và chưa có tự khai. Phát PRESS với lý do PAY. Trả lời Có làm policy chuyển PAUSE và đóng mọi câu chờ. Trả lời Chưa rõ giữ VERIFY, chuyển sang MISMATCH nếu còn hợp lệ. Bỏ qua câu không sinh dữ kiện. Không điền đủ ba câu cho đủ số.
+1. Hành động cuối là VERIFY, truy hồi là MISS, luồng STANDARD và lần chốt đầu FINALIZE sau xác nhận. PAUSE, INSUFFICIENT, NO_MATCH, MFI-01, SKIP, hỏi, sửa, xem, phát lại và chốt lại đều không cấp lượt. NO_MATCH là kết quả luật, độc lập với MISS của kho tri thức.
+2. Đã chốt, có ngữ cảnh đã xác nhận và đủ bằng chứng cho lời giải thích. Không còn câu chờ, đề xuất chờ, bất đồng hoặc lệnh dừng. Đúng chủ, phiên, revision và bản ghim còn hiệu lực.
+3. EXPLAIN được bật, người dùng yêu cầu và cho phép diễn giải, có quyền xử lý từng mệnh đề, còn chi phí và chưa đặt lượt. Mặc định tắt. Không dùng số người truy cập làm điều kiện. Dữ liệu thử không có quyền gửi thật.
 
-## 3. Giao dịch và giao diện
+## 4. Giới hạn cứng
 
-- Giữ nguyên các đường dẫn của 002. Không thêm trường vào Session, Turn, Finalize, Explanation hay context đóng. Session.question là chữ, `current_question` trong context chứa question_id, reason_code, ordinal. Chỉ ghép khi cùng S và version. Hiển thị lý do theo mẫu được phép. Lệch phiên bản thì tải lại cả hai. GET không phát câu, ghi dữ kiện, chốt hoặc gọi diễn giải.
-- `start` mới, `quick`, `confirm` và `skip` có thể phát câu trong cùng giao dịch. Kiểm lại điều kiện đóng câu sau mọi thay đổi. `retract` đóng cả hậu duệ và câu mất điều kiện, không hỏi lại ý đã rút. `stop` đóng câu và giữ bổ sung thủ công. Nếu thẻ bị rút giữa hai lượt, ẩn câu khi đọc và chặn trả lời câu hết hiệu lực ở đường ghi.
-- `propose` nhận 1–350 ký tự, từ chối bí mật và loại định danh trước mọi ghi hay ghi vết. Chỉ trả mã đề xuất. Mơ hồ thì cho chọn có cấu trúc, không tự ghi. Không hiểu trả 422 CHOOSE_STRUCTURED. `confirm` kiểm toàn bộ hoặc hủy toàn bộ. `reject` không tạo fact. `quick` đúng câu với YES, NO hoặc UNKNOWN là xác nhận. Nếu trùng khớp đề xuất, giải quyết đồng thời. Nếu khác, xử lý đề xuất trước. Có mã đang hiệu lực phải rút trước khi thay thế.
-- Dùng Idempotency-Key và với lệnh trên S dùng client_event_id, expected_version. Tra biên nhận cùng ý định trước kiểm version. Xung đột 409 buộc đồng bộ. Khóa R rồi S. Ghi dữ kiện, phiên, quyết định, câu, biên nhận trong một giao dịch. Không lưu văn bản gốc trong biên nhận.
-- Khi giải thích, tách đoạn có evidence_id cùng R và đúng khoảng thời gian khỏi event_id, dữ kiện tự khai và nguồn thẻ. NO_SEGMENT không được mở đoạn. Không tự thêm E-ID, câu thoại, logit hay bản đồ nhiệt. Nếu cần thêm trường nguồn công khai ngoài hợp đồng hiện hữu, phải cập nhật hợp đồng có phiên bản và ca kiểm trước khi mở.
+Ghi bản cục bộ và bản chốt trước. Dùng khóa duy nhất (tenant, request_id gốc, EXPLAIN) ở máy chủ trên mọi revision, phiên, thiết bị, worker và phiên bản mô hình. Đặt chỗ nguyên tử UNUSED → RESERVED. Chỉ tiến trình thắng được chuyển RESERVED → DISPATCHED một lần bằng so sánh trạng thái. Kiểm lại quyền và phiên ngay trước bước này. Ghi DISPATCHED trước khi gửi. Mất tiến trình hoặc không rõ kết quả thì đóng lượt. Tách số đặt chỗ, lần chuyển giao, số lần thực sự ra mạng và lần văn bản được dùng. Không reset sau khi chốt lại.
 
-## 4. Tra cứu và một lượt diễn giải
+Tắt retry SDK, proxy, chuyển nhà cung cấp, gọi đồng thời dự phòng, sửa bằng mô hình, công cụ và vòng lặp. Một yêu cầu không streaming, một ứng viên. Đề xuất timeout 2,5 giây, tối đa 180 token sinh. Hết thời gian, lỗi, thu hồi hoặc kết quả sai thì kết thúc bằng bản cục bộ còn quyền. Cấm ghi đè revision mới hoặc sử dụng lại lời sinh sau sửa. Nếu chỉ chờ trạng thái, đọc bản đã lưu. Kiểm quyền ở mọi lần đọc. Không giữ hồ sơ đã xóa để phục vụ ngân sách. Khi mất quyền, từ chối trả cả nội dung cũ. Mọi cập nhật sau sửa chỉ dùng mẫu hoặc MATCH hiện hành trong bản ghim.
 
-Alias gợi ý thiếu dữ kiện, không cấp YES hoặc DIRECT. Không thêm trường vào Explanation. Chỉ tra bộ KB, câu hỏi và chỉ mục ghim đồng bộ. Kiểm quyền, ngôn ngữ, thời hạn, thu hồi, điều kiện bắt buộc, cực tính và loại trừ trước khi dùng. Kiểm lại lúc chốt, trả kết quả và đọc lịch sử.
+## 5. Ranh giới tích hợp
 
-| Kết quả | Phản hồi nếu yêu cầu giải thích | Lượt mới |
-|---|---|---|
-| MATCH đủ căn cứ | `provider=kb`, mẫu đã duyệt và card_id. Đọc nguồn theo [hợp đồng 005](../../005-agent-knowledge-base/data-model.md) khi được hỗ trợ | 0 |
-| HINT thiếu dữ kiện | Mẫu cơ bản, chỉ gợi ý câu hợp lệ trước chốt | 0 |
-| REVOKED hoặc không kiểm được nguồn | Chặn thẻ, alias và dẫn xuất. Trả mẫu độc lập nếu còn quyền. Bỏ hit khi lỗi tra cứu | 0 |
-| MISS sau tra cứu thành công | Mẫu cơ bản, chỉ xét ngoại lệ bên dưới | 0 hoặc 1 |
+OpenAPI 4.4 hiện đóng. Không nhồi mảng mã vào câu chữ hoặc thêm trường giả. QB-C cần hợp đồng phiên bản mới cho issue, selections, quyền sửa, nguồn, ngân sách và lý do hiển thị. Đường cũ chỉ đọc đúng bản ghim cũ. Từ chối lệnh lệch phiên bản. Chưa bật API, crawl, provider hay thay đổi schema sản phẩm trong hồ sơ duyệt này.
 
-**Điều kiện đồng thời của V3 mô phỏng**. Chốt chủ động, VERIFY, MISS, không SKIP, không MFI-01, caller được máy chủ cho phép, cấu hình thử bật, người dùng yêu cầu giải thích và bật riêng diễn giải, chưa dùng lượt. Đề xuất hiểu “đủ căn cứ” là có ít nhất một YES đã xác nhận liên quan trực tiếp đến lý do VERIFY, không xung đột chưa giải quyết, mọi khẳng định cụ thể trỏ đúng căn cứ được phép, không còn đề xuất chờ. Cờ `include_explanation` một mình không đủ. Không cấp khả năng gọi thật. Hỏi, sửa, xem lý do, phát lại và đọc lịch sử luôn dùng 0 lượt mới.
+## QB-C.2 và phản hồi
 
-1. Lưu chốt và đặt RESERVED duy nhất theo (R,EXPLAIN) trong giao dịch, chỉ bên đặt thành công được thử sau commit. Nếu đã có khóa, dùng kết quả hợp lệ cùng V hoặc mẫu. Không giữ khóa khi chờ, không dùng cơ chế tự thử lại.
-2. Mô phỏng chỉ nhận mã hành động, mã lý do và tham chiếu căn cứ thay bằng bí danh cục bộ. Không gửi định danh, điểm, media, giọng, URL, transcript, chat hay dữ liệu nhận diện. Không cho công cụ bên sinh truy cập hồ sơ.
-3. Kiểm từng phát biểu về nguồn, nghĩa, phủ định, hành động và phạm vi. Kiểm lại V, tập căn cứ, quyền và thu hồi. Chỉ nhận văn bản tiếng Việt hợp lệ. Nếu không chứng minh được thì loại, trả mẫu khi còn quyền. Mất quyền thì từ chối. Hết giờ, chết tiến trình sau đặt chỗ, sai nguồn hoặc trả muộn đều mất lượt.
-4. Khi `include_explanation=false` giữ quyết định và bỏ phần diễn giải. Nếu có Explanation, dùng đúng enum v4.4. Đề xuất `llm_calls` phản ánh số lượt ngân sách đã tiêu tại bản chốt đó (0 hoặc 1), kể cả khi trả template do lỗi. Bản sửa dùng mẫu mới hoặc MATCH, không thừa kế câu sinh. Tách số đặt chỗ và số lần thật sự gửi trong báo cáo. Bản thử không phát sinh cuộc gọi mạng.
+Sử dụng [quy tắc lựa chọn](../../004-agent-question-bank/data-model.md) với cùng request và action_ref. Khi người xem sửa dữ kiện, tính lại quyền hỏi và thẻ theo tín hiệu còn hiệu lực. Không thay bản ghim giữa phiên để phát thêm câu. Bản đã thu hồi phải ngừng dùng ngay. Sau mỗi lần áp dụng câu trả lời, ưu tiên hiển thị quyết định của 003. Không trả thông tin riêng, điều kiện nội bộ hoặc phương án giả định dùng để xếp hạng cho LLM.
+
+## 6. Khôi phục đúng phiên ENG03_44
+
+1. Máy chủ xác nhận chủ, tổ chức, thời hạn, trạng thái hồ sơ và bản ghim trước khi trả nội dung. Tách số phiên bản ghi của phiên, revision quyết định và phiên bản lời hiển thị. Đổi cách diễn đạt không tự tạo quyết định mới. Khi mất quyền, không hiển thị cả dữ liệu cũ lẫn mẫu riêng của hồ sơ.
+2. Khi phát, lưu định danh lần phát, mã ý, phạm vi việc, câu chữ hoặc tham chiếu bất biến, bộ ghim, thứ tự và revision tại thời điểm phát. Đọc lại ghép đúng lần phát còn mở và quyền hiện tại. Nếu không xác định được đang hỏi việc nào thì tạm khóa trả lời, cho xem lại căn cứ.
+3. Gửi trùng cùng lệnh và cùng tập lựa chọn sau chuẩn hóa chỉ trả biên nhận còn quyền. Kiểm trùng mã trước khi chuẩn hóa thứ tự. Lệnh khác từ tab cũ phải đồng bộ lại, không gán cho câu mới. Chốt, hủy, xóa hoặc mất quyền chặn mọi ghi muộn trái trạng thái.
+4. Q07 và Q11 chỉ mở khi người xem chủ động và còn quyền. Không nối thành câu chủ động thứ tư. Hướng dẫn PAUSE vẫn hiển thị. Sau rút hoặc sửa, giữ số lần phát và ngân sách ban đầu.
+
+[Phạm vi chứng cứ](../../acceptance44.md) chỉ mô phỏng trạng thái. Giao dịch đồng thời, vòng đời lưu trữ, xóa và phát lại HTTP còn cần kiểm trên hệ thống sau duyệt.

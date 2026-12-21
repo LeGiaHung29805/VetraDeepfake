@@ -1,0 +1,408 @@
+{
+  "format": "vee-review/0.4",
+  "scope": "DRAFT_ONLY",
+  "kind": "evidence44",
+  "locale": "vi",
+  "items": [
+    {
+      "event_id": "EV_01",
+      "profile": "ENG03_44",
+      "case_id": "SPLIT",
+      "action_ref": "ACT_A",
+      "source": "ASR",
+      "start_ms": 0,
+      "end_ms": 900,
+      "actor": "SENDER_A",
+      "target": "VIEWER",
+      "label": "PAY",
+      "aspect": null,
+      "polarity": "DIRECT",
+      "confidence": null,
+      "evidence_ids": [
+        "SEG_01"
+      ],
+      "extractor_version": "ML0_DRAFT",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "EV_02",
+      "profile": "ENG03_44",
+      "case_id": "SPLIT",
+      "action_ref": "ACT_B",
+      "source": "ASR",
+      "start_ms": 1100,
+      "end_ms": 2000,
+      "actor": "SENDER_B",
+      "target": "VIEWER",
+      "label": "PRESS",
+      "aspect": null,
+      "polarity": "DIRECT",
+      "confidence": null,
+      "evidence_ids": [
+        "SEG_02"
+      ],
+      "extractor_version": "ML0_DRAFT",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "EV_03",
+      "profile": "ENG03_44",
+      "case_id": "SAME",
+      "action_ref": "ACT_A",
+      "source": "ASR",
+      "start_ms": 0,
+      "end_ms": 900,
+      "actor": "SENDER_A",
+      "target": "VIEWER",
+      "label": "PAY",
+      "aspect": null,
+      "polarity": "DIRECT",
+      "confidence": null,
+      "evidence_ids": [
+        "SEG_03"
+      ],
+      "extractor_version": "ML0_DRAFT",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "EV_04",
+      "profile": "ENG03_44",
+      "case_id": "SAME",
+      "action_ref": "ACT_A",
+      "source": "ASR",
+      "start_ms": 1100,
+      "end_ms": 2000,
+      "actor": "SENDER_A",
+      "target": "VIEWER",
+      "label": "PRESS",
+      "aspect": null,
+      "polarity": "DIRECT",
+      "confidence": null,
+      "evidence_ids": [
+        "SEG_04"
+      ],
+      "extractor_version": "ML0_DRAFT",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "EV_05",
+      "profile": "ENG03_44",
+      "case_id": "SPLIT_SELF",
+      "action_ref": "ACT_A",
+      "source": "MANUAL",
+      "start_ms": null,
+      "end_ms": null,
+      "actor": "SENDER_A",
+      "target": "VIEWER",
+      "label": "PAY",
+      "aspect": null,
+      "polarity": "DIRECT",
+      "confidence": null,
+      "evidence_ids": [
+        "ENTRY_05"
+      ],
+      "extractor_version": "ML0_DRAFT",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "EV_06",
+      "profile": "ENG03_44",
+      "case_id": "SPLIT_SELF",
+      "action_ref": "ACT_B",
+      "source": "SELF_REPORT",
+      "start_ms": null,
+      "end_ms": null,
+      "actor": "VIEWER",
+      "target": "PAYEE_B",
+      "label": "MISMATCH",
+      "aspect": null,
+      "polarity": "YES",
+      "confidence": null,
+      "evidence_ids": [
+        "ENTRY_06"
+      ],
+      "extractor_version": "ML0_DRAFT",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "EV_07",
+      "profile": "ENG03_44",
+      "case_id": "NEWS",
+      "action_ref": "ACT_A",
+      "source": "ASR",
+      "start_ms": 0,
+      "end_ms": 900,
+      "actor": "REPORTER",
+      "target": "OTHER",
+      "label": "AUTH",
+      "aspect": null,
+      "polarity": "QUOTED",
+      "confidence": null,
+      "evidence_ids": [
+        "SEG_07"
+      ],
+      "extractor_version": "ML0_DRAFT",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "EV_08",
+      "profile": "ENG03_44",
+      "case_id": "PENDING",
+      "action_ref": "ACT_A",
+      "source": "SELF_REPORT",
+      "start_ms": null,
+      "end_ms": null,
+      "actor": "VIEWER",
+      "target": "DEVICE",
+      "label": "APP",
+      "aspect": "INSTALL_REQUEST",
+      "polarity": "YES",
+      "confidence": null,
+      "evidence_ids": [
+        "ENTRY_08"
+      ],
+      "extractor_version": "ML0_DRAFT",
+      "status": "PENDING"
+    },
+    {
+      "event_id": "EV_09",
+      "profile": "ENG03_44",
+      "case_id": "SCREEN_KNOWN",
+      "action_ref": "ACT_A",
+      "source": "OCR",
+      "start_ms": 0,
+      "end_ms": 900,
+      "actor": "SENDER_A",
+      "target": "VIEWER",
+      "label": "APP",
+      "aspect": "SCREEN_REQUEST",
+      "polarity": "DIRECT",
+      "confidence": null,
+      "evidence_ids": [
+        "SEG_09"
+      ],
+      "extractor_version": "ML0_DRAFT",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "EV_10",
+      "profile": "ENG03_44",
+      "case_id": "INSTALL_WITH_SCREEN_NO",
+      "action_ref": "ACT_A",
+      "source": "ASR",
+      "start_ms": 0,
+      "end_ms": 900,
+      "actor": "SENDER_A",
+      "target": "VIEWER",
+      "label": "APP",
+      "aspect": "INSTALL_REQUEST",
+      "polarity": "DIRECT",
+      "confidence": null,
+      "evidence_ids": [
+        "SEG_10"
+      ],
+      "extractor_version": "ML0_DRAFT",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "EV_11",
+      "profile": "ENG03_44",
+      "case_id": "INSTALL_WITH_SCREEN_NO",
+      "action_ref": "ACT_A",
+      "source": "SELF_REPORT",
+      "start_ms": null,
+      "end_ms": null,
+      "actor": "VIEWER",
+      "target": "DEVICE",
+      "label": "APP",
+      "aspect": "SCREEN_REQUEST",
+      "polarity": "NO",
+      "confidence": null,
+      "evidence_ids": [
+        "ENTRY_11"
+      ],
+      "extractor_version": "ML0_DRAFT",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "EV_12",
+      "profile": "ENG03_44",
+      "case_id": "INSTALL_SAME_NO",
+      "action_ref": "ACT_A",
+      "source": "ASR",
+      "start_ms": 0,
+      "end_ms": 900,
+      "actor": "SENDER_A",
+      "target": "VIEWER",
+      "label": "APP",
+      "aspect": "INSTALL_REQUEST",
+      "polarity": "DIRECT",
+      "confidence": null,
+      "evidence_ids": [
+        "SEG_12"
+      ],
+      "extractor_version": "ML0_DRAFT",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "EV_13",
+      "profile": "ENG03_44",
+      "case_id": "INSTALL_SAME_NO",
+      "action_ref": "ACT_A",
+      "source": "SELF_REPORT",
+      "start_ms": null,
+      "end_ms": null,
+      "actor": "VIEWER",
+      "target": "DEVICE",
+      "label": "APP",
+      "aspect": "INSTALL_REQUEST",
+      "polarity": "NO",
+      "confidence": null,
+      "evidence_ids": [
+        "ENTRY_13"
+      ],
+      "extractor_version": "ML0_DRAFT",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "EV_14",
+      "profile": "ENG03_44",
+      "case_id": "NO_SAME_SCOPE",
+      "action_ref": "ACT_A",
+      "source": "MANUAL",
+      "start_ms": null,
+      "end_ms": null,
+      "actor": "SENDER_A",
+      "target": "VIEWER",
+      "label": "APP",
+      "aspect": "INSTALL_REQUEST",
+      "polarity": "NEGATED",
+      "confidence": null,
+      "evidence_ids": [
+        "ENTRY_14"
+      ],
+      "extractor_version": "ML0_DRAFT",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "EV_15",
+      "profile": "ENG03_44",
+      "case_id": "NO_SAME_SCOPE",
+      "action_ref": "ACT_A",
+      "source": "SELF_REPORT",
+      "start_ms": null,
+      "end_ms": null,
+      "actor": "VIEWER",
+      "target": "DEVICE",
+      "label": "APP",
+      "aspect": "SCREEN_REQUEST",
+      "polarity": "YES",
+      "confidence": null,
+      "evidence_ids": [
+        "ENTRY_15"
+      ],
+      "extractor_version": "ML0_DRAFT",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "EV_16",
+      "profile": "ENG03_44",
+      "case_id": "NO_CONTENT",
+      "action_ref": "ACT_A",
+      "source": "SELF_REPORT",
+      "start_ms": null,
+      "end_ms": null,
+      "actor": "VIEWER",
+      "target": "CLIP",
+      "label": "DUBBED",
+      "aspect": null,
+      "polarity": "YES",
+      "confidence": null,
+      "evidence_ids": [
+        "ENTRY_16"
+      ],
+      "extractor_version": "ML0_DRAFT",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "EV_17",
+      "profile": "ENG03_44",
+      "case_id": "NO_CONTENT",
+      "action_ref": "ACT_A",
+      "source": "SELF_REPORT",
+      "start_ms": null,
+      "end_ms": null,
+      "actor": "VIEWER",
+      "target": "PAYEE_A",
+      "label": "PAY",
+      "aspect": null,
+      "polarity": "YES",
+      "confidence": null,
+      "evidence_ids": [
+        "ENTRY_17"
+      ],
+      "extractor_version": "ML0_DRAFT",
+      "status": "RETRACTED"
+    },
+    {
+      "event_id": "EV_18",
+      "profile": "ENG03_44",
+      "case_id": "NO_CONTENT",
+      "action_ref": "ACT_A",
+      "source": "ASR",
+      "start_ms": 2200,
+      "end_ms": 3100,
+      "actor": "SENDER_A",
+      "target": "VIEWER",
+      "label": "AUTH",
+      "aspect": null,
+      "polarity": "UNCERTAIN",
+      "confidence": null,
+      "evidence_ids": [
+        "SEG_18"
+      ],
+      "extractor_version": "ML0_DRAFT",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "EV_19",
+      "profile": "ENG03_44",
+      "case_id": "FEE",
+      "action_ref": "ACT_A",
+      "source": "ASR",
+      "start_ms": 0,
+      "end_ms": 900,
+      "actor": "SENDER_A",
+      "target": "VIEWER",
+      "label": "FIRST",
+      "aspect": null,
+      "polarity": "DIRECT",
+      "confidence": null,
+      "evidence_ids": [
+        "SEG_19"
+      ],
+      "extractor_version": "ML0_DRAFT",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "EV_20",
+      "profile": "ENG03_44",
+      "case_id": "FEE",
+      "action_ref": "ACT_A",
+      "source": "ASR",
+      "start_ms": 1100,
+      "end_ms": 2000,
+      "actor": "SENDER_A",
+      "target": "VIEWER",
+      "label": "PRESS",
+      "aspect": null,
+      "polarity": "DIRECT",
+      "confidence": null,
+      "evidence_ids": [
+        "SEG_20"
+      ],
+      "extractor_version": "ML0_DRAFT",
+      "status": "ACTIVE"
+    }
+  ]
+}

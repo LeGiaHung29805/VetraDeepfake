@@ -1,37 +1,38 @@
-# Agent 003 · Dữ liệu và ràng buộc
+# 003 · Dữ liệu và ràng buộc
 
-[Đặc tả](spec.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Đo lường](../metrics.md#m003)
+[Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M003](../metrics.md#m003)
 
-[rules · 14 dòng](samples/rules.json) · [Schema](contracts/rules.schema.json)
+R01 áp dụng cho AUTH. R02–05 áp dụng lần lượt cho PAY với PRESS, PAY với MISMATCH, APP với PRESS, FIRST với PRESS. R06–11 yêu cầu đối chiếu khi có một trong PAY, FIRST, APP, PRESS, MISMATCH, UNVERIFIED_ORIGIN. R12 xử lý CONFLICT. R13 thiếu nội dung. R14 còn lại. Xem bảng 14 hàng bên dưới.
 
-## Bảng quyết định có thứ tự
+Theo 03, Q04 YES xác nhận khác tên, chưa kiểm tra là UNKNOWN. Với PAY, Q04 YES dẫn tới R03. Không kết luận sai người hoặc lừa đảo từ khác tên. Q14 hỏi về cài đặt và Q15 hỏi chia sẻ màn hình. NO ở một thao tác không phủ nhận thao tác kia. Câu trả lời cũ VERIFIED hoặc UNEXPECTED không được tự chuyển sang bộ mới. [10 ca đối chiếu](samples/protocol44.json) và [schema](contracts/protocol44.schema.json) dùng prior là tập dương độc lập, signal là phần thêm sau xác nhận, rule và action là kết quả kỳ vọng. NO_INSTALL giữ APP từ chia sẻ màn hình.
 
-`id` và `rank` duy nhất, thứ tự từ nhỏ tới lớn. Điều kiện `all` là phép AND. Mảng trống chỉ hợp lệ ở hàng cuối. `why` mô tả mục đích, không được dùng làm bằng chứng.
+## Cặp mẫu và JSON Schema 2020-12
 
-| Hàng | Điều kiện đủ | Hành động | Khoảng cho lớp sau |
+| Tập | Số dòng | Hợp đồng |
+|---|---:|---|
+| [policy](samples/policy.json) | 1 | [policy.schema.json](contracts/policy.schema.json) |
+| [rules](samples/rules.json) | 14 | [rules.schema.json](contracts/rules.schema.json) |
+| [decision](samples/decision.json) | 6 | [decision.schema.json](contracts/decision.schema.json) |
+
+Gói vee-review/0.4 chỉ dùng duyệt nội bộ. Không đưa trực tiếp vào API. Kiểm thêm điều kiện liên tệp, tính duy nhất và nguồn tại [bộ kiểm tĩnh](../validate_review.py).
+
+| Luật | Cần đủ | Hành động | Lý do |
 |---|---|---|---|
-| R01 | AUTH | PAUSE | Hiện cảnh báo ngay ở mọi chế độ |
-| R02–05 | PAY + PRESS, PAY + MISMATCH, APP + PRESS, FIRST + PRESS | PAUSE | Đóng câu chờ, cho xem và sửa căn cứ |
-| R06–11 | Từng mã PAY, FIRST, APP, PRESS, MISMATCH, UNVERIFIED_ORIGIN | VERIFY | Xét câu làm rõ còn thiếu |
-| R12 | CONFLICT | VERIFY | Chỉ nguồn bất đồng, không tự xóa quan sát |
-| R13 | NO_CONTENT | INSUFFICIENT | Nêu giới hạn, có thể hỏi nếu còn gợi ý hợp lệ |
-| R14 | Còn lại | NO_MATCH | Không bảo đảm an toàn, vẫn có thể làm rõ bối cảnh |
+| R01 | AUTH | PAUSE | Tạm dừng khi có yêu cầu bí mật đủ căn cứ. |
+| R02 | PAY + PRESS | PAUSE | Yêu cầu chuyển tiền kèm áp lực. |
+| R03 | PAY + MISMATCH | PAUSE | Người dùng xác nhận tên người nhận khác tên người đang liên hệ trong yêu cầu thanh toán. |
+| R04 | APP + PRESS | PAUSE | Yêu cầu cài ứng dụng hoặc chia sẻ màn hình kèm áp lực. |
+| R05 | FIRST + PRESS | PAUSE | Yêu cầu trả trước kèm thúc ép. |
+| R06 | PAY | VERIFY | Đề nghị thanh toán cần đối chiếu. |
+| R07 | FIRST | VERIFY | Kiểm lại điều kiện trả trước. |
+| R08 | APP | VERIFY | Đối chiếu nguồn yêu cầu thao tác. |
+| R09 | PRESS | VERIFY | Làm rõ áp lực hành động. |
+| R10 | MISMATCH | VERIFY | Người xem xác nhận khác tên, cần đối chiếu thêm. |
+| R11 | UNVERIFIED_ORIGIN | VERIFY | Kiểm tra nguồn nghi ngờ. |
+| R12 | CONFLICT | VERIFY | Giữ cả hai nguồn mâu thuẫn. |
+| R13 | NO_CONTENT | INSUFFICIENT | Chưa có nội dung dùng được. |
+| R14 | Còn lại | NO_MATCH | Chưa có quy tắc phù hợp, không bảo đảm an toàn. |
 
-## Cách tính và ranh giới
+## Từ nhiều yêu cầu đến kết quả chung
 
-- Từ cùng hồ sơ và phạm vi yêu cầu do 002 xác lập, lập D gồm sự kiện DIRECT, N gồm NEGATED, Y và F gồm YES và NO còn hiệu lực. Xét `D ∪ Y`. CONFLICT nếu D giao F, N giao Y hoặc D giao N khác rỗng. Phủ nhận lời từ clip không xóa lời đó.
-- Theo [decide](../../../backend/app/decision_policy/rules.py), có nội dung dùng được khi `(D ∪ Y ∪ F ∪ N) trừ DUBBED` khác rỗng hoặc có sự kiện QUOTED. NO_CONTENT là phủ định của điều kiện đó. SYNC tách khỏi tập sự kiện policy. Văn bản vô can, UNKNOWN hoặc SYNC đơn độc vẫn có thể INSUFFICIENT. Dữ kiện bổ sung phải làm tính lại cờ này.
-- Lấy hành động của hàng đầu tiên thỏa. Ghi các mã dương đã sắp xếp và CONFLICT nếu có làm lý do hiện hành. Ghi riêng mọi hàng cụ thể cùng khớp trong báo cáo kiểm. Không dùng R14 làm lý do khi đã có hàng đúng. Phân biệt phiên bản từ điển thay đổi đầu vào và phiên bản luật thay đổi quyết định.
-- Việc dừng hỏi thuộc [001](../001-agent-orchestration/contracts/orchestration.md). Với bộ mới, PAUSE luôn đóng câu còn mở. Tải lại, rút và mở sửa không xóa số lượt. Không hạ cảnh báo khi chỉ đổi điểm, thẻ, quyền diễn giải hay cách nói. Lỗi ghim không trả NO_MATCH mặc định.
-
-## Thử mức can thiệp
-
-Giữ nguyên dữ kiện, thử ba chính sách ngoại tuyến. A giữ nguyên bảng. B nâng mọi VERIFY thành PAUSE. C chỉ PAUSE khi có AUTH, đổi các PAUSE khác thành VERIFY. Các hành động khác giữ nguyên. Ghi hai lượt đo tách biệt, một với luồng dữ kiện cố định và một với câu thực tế từng chính sách cho phép. Tránh gán câu trả lời giả cho câu chưa từng hỏi. Duyệt A theo [M003](../metrics.md#m003) và M004. B và C chỉ là đối chứng, không bật trong sản phẩm.
-
-Rà thêm cặp PRESS khác chủ thể, yêu cầu giả định, có phí hợp lệ và mạo danh có chứng cứ độc lập. Nếu sai do gộp câu hoặc bỏ sót phủ định thì sửa 002 rồi đo lại trước khi đề xuất sửa luật.
-
-## Đối chiếu trường
-
-Áp [quy ước chung](../README.md#du-lieu). Tên trước dấu chấm chỉ tập mẫu, sau dấu chấm là trường mỗi dòng. Kiểu, giá trị được phép, giới hạn và điều kiện bắt buộc nằm trong schema tương ứng.
-
-- `rules.id`, `rules.rank`, `rules.all`, `rules.action`, `rules.why`, `rules.sources`.
+Tách theo action_ref trước khi tính bất đồng. So đối tượng và loại thao tác trước khi chiếu về APP. NO ở cài đặt không phủ định YES ở chia sẻ màn hình. D và F trái nhau về cùng thao tác tạo CONFLICT, giữ bằng chứng dương độc lập. Tính R01–R14 riêng từng việc. Khi nhiều việc cùng mức ưu tiên, đề xuất dùng rank nhỏ hơn rồi action_ref tăng dần để chọn lời dẫn chung. Giữ các lý do riêng. Không hợp các tập mã để chạy lại luật trên toàn video. [Ca đối chứng](../acceptance44.md) tách các phép thử này khỏi bộ lịch sử.

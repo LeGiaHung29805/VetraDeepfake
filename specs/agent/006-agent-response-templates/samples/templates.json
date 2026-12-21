@@ -1,60 +1,68 @@
 {
-  "format": "vee-review/0.1",
-  "kind": "templates",
+  "format": "vee-review/0.4",
   "scope": "DRAFT_ONLY",
+  "kind": "templates",
   "locale": "vi",
   "items": [
     {
       "id": "BASE_PAUSE",
       "action": "PAUSE",
-      "text": "Tạm dừng yêu cầu này. Hãy đối chiếu qua một kênh liên hệ bạn đã biết.",
+      "text": "Tạm dừng yêu cầu này để kiểm tra thêm.",
       "requires": [],
       "slots": [],
       "fallback": null,
       "sources": [
         "US01",
         "AU01"
-      ]
+      ],
+      "delivery": "URGENT",
+      "intent": "DEFAULT"
     },
     {
       "id": "BASE_VERIFY",
       "action": "VERIFY",
-      "text": "Xác minh lại qua kênh độc lập trước khi làm theo yêu cầu.",
+      "text": "Hãy xác minh yêu cầu trước khi tiếp tục.",
       "requires": [],
       "slots": [],
       "fallback": null,
       "sources": [
         "US01",
         "AU01"
-      ]
+      ],
+      "delivery": "RESULT",
+      "intent": "DEFAULT"
     },
     {
       "id": "BASE_INSUFFICIENT",
       "action": "INSUFFICIENT",
-      "text": "Chưa đủ thông tin. Bạn có thể bổ sung hoặc xin bản rõ hơn.",
+      "text": "Chưa đủ thông tin để kết luận.",
       "requires": [],
       "slots": [],
       "fallback": null,
       "sources": [
         "HAX02"
-      ]
+      ],
+      "delivery": "RESULT",
+      "intent": "DEFAULT"
     },
     {
       "id": "BASE_NO_MATCH",
       "action": "NO_MATCH",
-      "text": "Chưa thấy yêu cầu khớp quy tắc. Kết quả này không bảo đảm an toàn.",
+      "text": "Chưa thấy yêu cầu thuộc nhóm cần cảnh báo. Bạn vẫn cần thận trọng khi làm theo yêu cầu.",
       "requires": [],
       "slots": [],
       "fallback": null,
       "sources": [
         "HAX02",
         "PROV01"
-      ]
+      ],
+      "delivery": "RESULT",
+      "intent": "DEFAULT"
     },
     {
       "id": "AUTH_NOW",
       "action": "PAUSE",
-      "text": "Tạm dừng. Không gửi mã hay mật khẩu cho người liên hệ.",
+      "text": "Tạm dừng. Đừng đọc hoặc gửi mã xác thực hay mật khẩu cho người liên hệ.",
       "requires": [
         "AUTH"
       ],
@@ -63,7 +71,9 @@
       "sources": [
         "AU01",
         "HELP01"
-      ]
+      ],
+      "delivery": "URGENT",
+      "intent": "SPECIFIC"
     },
     {
       "id": "PAY_NOW",
@@ -78,12 +88,14 @@
       "sources": [
         "US01",
         "VN01"
-      ]
+      ],
+      "delivery": "URGENT",
+      "intent": "SPECIFIC"
     },
     {
       "id": "PAY_CHECK",
       "action": "VERIFY",
-      "text": "Có yêu cầu thanh toán. Hãy kiểm tra qua kênh bạn đã biết.",
+      "text": "Có yêu cầu thanh toán cần được đối chiếu.",
       "requires": [
         "PAY"
       ],
@@ -91,12 +103,14 @@
       "fallback": "BASE_VERIFY",
       "sources": [
         "US01"
-      ]
+      ],
+      "delivery": "RESULT",
+      "intent": "SPECIFIC"
     },
     {
       "id": "SOURCE_CHECK",
       "action": "VERIFY",
-      "text": "Các nguồn đang mâu thuẫn. Hãy đối chiếu trước khi tiếp tục.",
+      "text": "Các nguồn đang mâu thuẫn. Hãy đối chiếu thông tin trước khi tiếp tục.",
       "requires": [
         "CONFLICT"
       ],
@@ -105,7 +119,9 @@
       "sources": [
         "GOV01",
         "HAX02"
-      ]
+      ],
+      "delivery": "RESULT",
+      "intent": "SPECIFIC"
     },
     {
       "id": "LIMIT_SYNC",
@@ -119,7 +135,9 @@
       "fallback": "OMIT",
       "sources": [
         "AV01"
-      ]
+      ],
+      "delivery": "STATUS",
+      "intent": "NOTICE"
     },
     {
       "id": "ABSENT",
@@ -134,7 +152,9 @@
       "fallback": "OMIT",
       "sources": [
         "HAX02"
-      ]
+      ],
+      "delivery": "STATUS",
+      "intent": "NOTICE"
     },
     {
       "id": "PROPOSE",
@@ -149,7 +169,9 @@
       "fallback": "OMIT",
       "sources": [
         "HAX01"
-      ]
+      ],
+      "delivery": "STATUS",
+      "intent": "NOTICE"
     },
     {
       "id": "ACCEPT",
@@ -162,7 +184,9 @@
       "fallback": "OMIT",
       "sources": [
         "A11Y01"
-      ]
+      ],
+      "delivery": "STATUS",
+      "intent": "NOTICE"
     },
     {
       "id": "DECLINE",
@@ -176,7 +200,9 @@
       "sources": [
         "A11Y01",
         "HAX01"
-      ]
+      ],
+      "delivery": "STATUS",
+      "intent": "NOTICE"
     },
     {
       "id": "RETRACT",
@@ -191,12 +217,14 @@
       "fallback": "OMIT",
       "sources": [
         "HAX01"
-      ]
+      ],
+      "delivery": "STATUS",
+      "intent": "NOTICE"
     },
     {
       "id": "UNCLEAR",
       "action": "*",
-      "text": "Mình chưa hiểu rõ. Bạn có thể chọn Có, Không hoặc Chưa rõ.",
+      "text": "Vee chưa xác định được ý này. Bạn có thể chọn một mục phù hợp hoặc bỏ qua.",
       "requires": [
         "PARSE_FAILED"
       ],
@@ -204,12 +232,14 @@
       "fallback": "OMIT",
       "sources": [
         "A11Y02"
-      ]
+      ],
+      "delivery": "STATUS",
+      "intent": "NOTICE"
     },
     {
       "id": "SECRET",
       "action": "*",
-      "text": "Vui lòng bỏ mã và thông tin riêng trước khi gửi lại.",
+      "text": "Hãy bỏ mã hoặc thông tin riêng trước khi gửi lại. Bạn cũng có thể bỏ qua.",
       "requires": [
         "SENSITIVE"
       ],
@@ -218,7 +248,9 @@
       "sources": [
         "A11Y02",
         "AU01"
-      ]
+      ],
+      "delivery": "STATUS",
+      "intent": "NOTICE"
     },
     {
       "id": "STOP",
@@ -231,7 +263,9 @@
       "fallback": "OMIT",
       "sources": [
         "HAX01"
-      ]
+      ],
+      "delivery": "STATUS",
+      "intent": "NOTICE"
     },
     {
       "id": "CHANGE",
@@ -248,7 +282,9 @@
       "sources": [
         "HAX02",
         "A11Y01"
-      ]
+      ],
+      "delivery": "STATUS",
+      "intent": "NOTICE"
     },
     {
       "id": "WITHDRAWN",
@@ -262,12 +298,14 @@
       "sources": [
         "GOV01",
         "A11Y01"
-      ]
+      ],
+      "delivery": "STATUS",
+      "intent": "NOTICE"
     },
     {
       "id": "TIMEOUT",
       "action": "*",
-      "text": "Đã dùng hướng dẫn cơ bản vì diễn giải không hoàn thành.",
+      "text": "Phần giải thích bổ sung chưa sẵn sàng. Bạn vẫn có thể xem hướng dẫn hiện có.",
       "requires": [
         "TIMEOUT"
       ],
@@ -276,7 +314,9 @@
       "sources": [
         "HAX02",
         "A11Y01"
-      ]
+      ],
+      "delivery": "STATUS",
+      "intent": "NOTICE"
     },
     {
       "id": "RELOAD",
@@ -290,7 +330,9 @@
       "sources": [
         "HAX01",
         "A11Y02"
-      ]
+      ],
+      "delivery": "STATUS",
+      "intent": "NOTICE"
     },
     {
       "id": "FINAL",
@@ -304,7 +346,120 @@
       "sources": [
         "A11Y01",
         "HAX01"
-      ]
+      ],
+      "delivery": "STATUS",
+      "intent": "NOTICE"
+    },
+    {
+      "id": "PAID_STOP",
+      "action": "PAUSE",
+      "text": "Tạm dừng các bước tiếp theo của giao dịch. Bạn cho biết mình đã chuyển tiền.",
+      "requires": [
+        "PAY",
+        "MONEY_SENT"
+      ],
+      "slots": [],
+      "fallback": "BASE_PAUSE",
+      "sources": [
+        "US02"
+      ],
+      "delivery": "URGENT",
+      "intent": "SPECIFIC"
+    },
+    {
+      "id": "PAID_VERIFY",
+      "action": "VERIFY",
+      "text": "Bạn cho biết mình đã chuyển tiền. Hãy kiểm tra lại giao dịch đã thực hiện.",
+      "requires": [
+        "PAY",
+        "MONEY_SENT"
+      ],
+      "slots": [],
+      "fallback": "BASE_VERIFY",
+      "sources": [
+        "US02"
+      ],
+      "delivery": "RESULT",
+      "intent": "SPECIFIC"
+    },
+    {
+      "id": "SHARED_STOP",
+      "action": "PAUSE",
+      "text": "Dừng chia sẻ thêm thông tin. Bạn cho biết mình đã cung cấp thông tin đăng nhập.",
+      "requires": [
+        "AUTH",
+        "SECRET_SHARED"
+      ],
+      "slots": [],
+      "fallback": "BASE_PAUSE",
+      "sources": [
+        "HELP02"
+      ],
+      "delivery": "URGENT",
+      "intent": "SPECIFIC"
+    },
+    {
+      "id": "APP_DONE",
+      "action": "PAUSE",
+      "text": "Tạm dừng làm theo hướng dẫn tiếp theo trong ứng dụng bạn đã cài.",
+      "requires": [
+        "APP",
+        "APP_INSTALLED"
+      ],
+      "slots": [],
+      "fallback": "BASE_PAUSE",
+      "sources": [
+        "VN02"
+      ],
+      "delivery": "URGENT",
+      "intent": "SPECIFIC"
+    },
+    {
+      "id": "APP_REVIEW",
+      "action": "VERIFY",
+      "text": "Kiểm tra lại nguồn ứng dụng bạn cho biết đã cài.",
+      "requires": [
+        "APP",
+        "APP_INSTALLED"
+      ],
+      "slots": [],
+      "fallback": "BASE_VERIFY",
+      "sources": [
+        "VN02"
+      ],
+      "delivery": "RESULT",
+      "intent": "SPECIFIC"
+    },
+    {
+      "id": "DENIAL",
+      "action": "VERIFY",
+      "text": "Bạn cho biết người được liên hệ qua kênh khác đã phủ nhận yêu cầu. Hãy đối chiếu sự khác biệt này.",
+      "requires": [
+        "CHECK_DENIED"
+      ],
+      "slots": [],
+      "fallback": "BASE_VERIFY",
+      "sources": [
+        "US01"
+      ],
+      "delivery": "RESULT",
+      "intent": "SPECIFIC"
+    },
+    {
+      "id": "MISMATCH_NOW",
+      "action": "PAUSE",
+      "text": "Tạm dừng chuyển tiền. Bạn cho biết bên nhận khác với dự kiến.",
+      "requires": [
+        "PAY",
+        "MISMATCH"
+      ],
+      "slots": [],
+      "fallback": "BASE_PAUSE",
+      "sources": [
+        "AU01"
+      ],
+      "delivery": "URGENT",
+      "intent": "SPECIFIC"
     }
   ]
 }

@@ -1,0 +1,1256 @@
+{
+  "format": "vee-review/0.4",
+  "scope": "DRAFT_ONLY",
+  "kind": "claims",
+  "locale": "vi",
+  "items": [
+    {
+      "id": "CLAIM_K01",
+      "card": "K01",
+      "version": 6,
+      "tag": "AI_DECLARED",
+      "scope": "Nhãn ghi rõ hình hoặc giọng có sử dụng AI.",
+      "limit": "TechCrunch và YouTube cùng nói về tính năng của YouTube. C2PA giải thích giới hạn của thông tin nguồn gốc, không kiểm chứng nhãn cụ thể.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "NEWS07",
+          "publication_date": "2026-05-27",
+          "kind": "PRESS",
+          "family": "YT"
+        },
+        {
+          "source": "YT01",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "YT"
+        },
+        {
+          "source": "PROV01",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "C2PA"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Nhãn có thể do nền tảng tự thêm. Bỏ suy diễn rằng người đăng đã tự khai."
+    },
+    {
+      "id": "CLAIM_K02",
+      "card": "K02",
+      "version": 6,
+      "tag": "DUBBED",
+      "scope": "Có phép đo lệch hợp lệ và xác nhận riêng rằng lời gốc đã được thay.",
+      "limit": "Nghiên cứu TACL bàn về khớp môi khi lồng tiếng. The Guardian mô tả một trường hợp chỉnh hình môi. YouTube minh họa cách xem hai đường tiếng. Không nguồn nào xác định nguyên nhân của video đang xét.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "NEWS08",
+          "publication_date": "2025-07-08",
+          "kind": "PRESS",
+          "family": "GUARDIAN"
+        },
+        {
+          "source": "AV01",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "TACL"
+        },
+        {
+          "source": "YT02",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "YT"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Tách phép đo của hệ thống khỏi lời xác nhận của người xem."
+    },
+    {
+      "id": "CLAIM_K03",
+      "card": "K03",
+      "version": 6,
+      "tag": "PRESS",
+      "scope": "Đề nghị thanh toán đi kèm áp lực trong cùng giao dịch.",
+      "limit": "VnExpress mô tả tình huống. Công an Vĩnh Long và FTC hỗ trợ nguyên tắc dùng liên hệ có từ trước. Không kết luận deepfake qua giọng hay thời lượng.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "NEWS01",
+          "publication_date": "2023-05-02",
+          "kind": "PRESS",
+          "family": "NEWS01"
+        },
+        {
+          "source": "POL03",
+          "publication_date": "2026-10-20",
+          "kind": "PRIMARY",
+          "family": "VLPOL"
+        },
+        {
+          "source": "US01",
+          "publication_date": "2023-03-20",
+          "kind": "PRIMARY",
+          "family": "FTC"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Không nhắc lại cách gọi đã thất bại hoặc bước phòng ngừa khi đã chuyển."
+    },
+    {
+      "id": "CLAIM_K04",
+      "card": "K04",
+      "version": 6,
+      "tag": "REPOST",
+      "scope": "Đã xác nhận đây là bản đăng lại, chỉ dùng kiểm điều kiện trong môi trường tách biệt.",
+      "limit": "AFP dùng khung hình để tìm bản trước. Google mô tả thời điểm hệ thống tìm thấy hình, không chứng minh tác giả. Không tự gửi hình người dùng ra ngoài.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "NEWS10",
+          "publication_date": "2024-12-26",
+          "kind": "PRESS",
+          "family": "AFP"
+        },
+        {
+          "source": "SEARCH01",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "GOOGLE_SEARCH"
+        },
+        {
+          "source": "PROV01",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "C2PA"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Bỏ giả định video đã bị thay đổi. Duy trì đối chứng thu hồi ở mọi bản."
+    },
+    {
+      "id": "CLAIM_K05",
+      "card": "K05",
+      "version": 6,
+      "tag": "FIRST",
+      "scope": "Có điều kiện nộp phí hoặc cọc trước khi khôi phục tài khoản.",
+      "limit": "Tuổi Trẻ nêu trường hợp Facebook. FTC chỉ đến kênh khôi phục của từng nền tảng, gồm Facebook và Google. Trang Google chỉ mô tả chính sách Google. Không suy dịch vụ bên ngoài đều gian lận.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "NEWS11",
+          "publication_date": "2026-08-24",
+          "kind": "PRESS",
+          "family": "TUOITRE"
+        },
+        {
+          "source": "HELP01",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "GOOGLE_ACCOUNT"
+        },
+        {
+          "source": "US05",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "FTC"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Giữ nguyên điều kiện và phạm vi thu hồi. Không đánh đồng với K21."
+    },
+    {
+      "id": "CLAIM_K06",
+      "card": "K06",
+      "version": 6,
+      "tag": "AUTH",
+      "scope": "Người liên hệ yêu cầu đọc hoặc gửi bí mật đăng nhập cho họ.",
+      "limit": "VietnamPlus và FTC đề cập mã ngân hàng. Google phân biệt khôi phục tài khoản với tiết lộ thông tin bí mật. Không xác nhận bất kỳ liên kết nào là an toàn.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "NEWS03",
+          "publication_date": "2024-01-01",
+          "kind": "PRESS",
+          "family": "ABBANK"
+        },
+        {
+          "source": "US04",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "FTC"
+        },
+        {
+          "source": "HELP01",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "GOOGLE_ACCOUNT"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Lời dẫn AUTH_NOW đã yêu cầu ngừng chia sẻ. Thẻ chỉ bổ sung cách kiểm tra. Nếu đã lộ, chuyển hướng K15."
+    },
+    {
+      "id": "CLAIM_K07",
+      "card": "K07",
+      "version": 6,
+      "tag": "APP",
+      "scope": "Người liên hệ yêu cầu truy cập liên kết hoặc cài ứng dụng.",
+      "limit": "Báo Chính phủ minh họa VNeID. Công an Vĩnh Long nêu cả hai hành vi. Android Help chỉ hướng dẫn tải trên Android.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "NEWS04",
+          "publication_date": "2023-10-06",
+          "kind": "PRESS",
+          "family": "NEWS04"
+        },
+        {
+          "source": "POL03",
+          "publication_date": "2026-10-20",
+          "kind": "PRIMARY",
+          "family": "VLPOL"
+        },
+        {
+          "source": "PLAY01",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "ANDROID"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Bổ sung trường hợp chỉ yêu cầu mở liên kết. Không gán mọi liên kết là độc hại."
+    },
+    {
+      "id": "CLAIM_K08",
+      "card": "K08",
+      "version": 6,
+      "tag": "MISMATCH",
+      "scope": "Người xem xác nhận sai bên nhận dự kiến, chưa giải quyết.",
+      "limit": "VietnamPlus đề cập kiểm bên nhận tại điểm bán. Công an Vĩnh Long và Scamwatch hỗ trợ việc đối chiếu với bên dự định trả.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "NEWS03",
+          "publication_date": "2024-01-01",
+          "kind": "PRESS",
+          "family": "ABBANK"
+        },
+        {
+          "source": "POL03",
+          "publication_date": "2026-10-20",
+          "kind": "PRIMARY",
+          "family": "VLPOL"
+        },
+        {
+          "source": "AU02",
+          "publication_date": "2024-04-04",
+          "kind": "PRIMARY",
+          "family": "ACCC"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Tách sai bên nhận khỏi khác tên đơn thuần. Sau khi gửi chuyển sang K14."
+    },
+    {
+      "id": "CLAIM_K09",
+      "card": "K09",
+      "version": 6,
+      "tag": "PERSONAL",
+      "scope": "Có yêu cầu cá nhân, tài khoản mới tự nhận là người quen và hành động đã là VERIFY hoặc PAUSE.",
+      "limit": "VTV minh họa tài khoản giống người quen. Công an Vĩnh Long và FTC khuyến nghị dùng liên hệ đã biết. Việc tài khoản mới là thông tin do người dùng cung cấp.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "NEWS09",
+          "publication_date": "2024-05-13",
+          "kind": "PRESS",
+          "family": "VTV_QN"
+        },
+        {
+          "source": "POL03",
+          "publication_date": "2026-10-20",
+          "kind": "PRIMARY",
+          "family": "VLPOL"
+        },
+        {
+          "source": "US01",
+          "publication_date": "2023-03-20",
+          "kind": "PRIMARY",
+          "family": "FTC"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Không biến việc đổi tài khoản thành bằng chứng mạo danh."
+    },
+    {
+      "id": "CLAIM_K10",
+      "card": "K10",
+      "version": 6,
+      "tag": "AGREEMENT_CHANGED",
+      "scope": "Người xem xác nhận đã có thỏa thuận và thông tin thanh toán vừa đổi.",
+      "limit": "ABC News Australia và Scamwatch minh họa thay đổi chi tiết thanh toán. Chỉ dùng nguyên tắc xác minh, không áp quy định pháp lý Úc.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "NEWS13",
+          "publication_date": "2024-07-17",
+          "kind": "PRESS",
+          "family": "ABC_AU"
+        },
+        {
+          "source": "AU02",
+          "publication_date": "2024-04-04",
+          "kind": "PRIMARY",
+          "family": "ACCC"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "So với thỏa thuận cũ là chưa đủ khi chính chuỗi thông báo có thể bị can thiệp."
+    },
+    {
+      "id": "CLAIM_K11",
+      "card": "K11",
+      "version": 6,
+      "tag": "PERSONAL",
+      "scope": "Người dùng chọn chỉ hỏi lại cùng tài khoản trong một yêu cầu cá nhân.",
+      "limit": "Người Lao Động khuyến nghị kiểm tra qua kênh chính thức. Scamwatch giải thích rủi ro trả lời cùng chuỗi tin. Hai bài Scamwatch chỉ tính một nhóm.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "NEWS12",
+          "publication_date": "2026-03-09",
+          "kind": "PRESS",
+          "family": "NLDO"
+        },
+        {
+          "source": "AU02",
+          "publication_date": "2024-04-04",
+          "kind": "PRIMARY",
+          "family": "ACCC"
+        },
+        {
+          "source": "AU01",
+          "publication_date": "2024-10-18",
+          "kind": "PRIMARY",
+          "family": "ACCC"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Làm rõ vì sao bước đã thực hiện chưa độc lập."
+    },
+    {
+      "id": "CLAIM_K12",
+      "card": "K12",
+      "version": 6,
+      "tag": "NO_AUDIO",
+      "scope": "Bộ đọc tệp đã xác nhận không có đường âm thanh.",
+      "limit": "TechCrunch và ElevenLabs mô tả cùng một họ sản phẩm cần mẫu âm thanh. Điều kiện NO_AUDIO là quy tắc kỹ thuật của Vetra, không phải kết quả kiểm thử M2 và không yêu cầu gửi file cho ElevenLabs.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "NEWS14",
+          "publication_date": "2023-06-20",
+          "kind": "PRESS",
+          "family": "ELEVEN"
+        },
+        {
+          "source": "AUDIO01",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "ELEVEN"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Bỏ nguồn HAX vốn chỉ hướng dẫn trải nghiệm. Tách thiếu kênh khỏi chất lượng kém và lỗi xử lý."
+    },
+    {
+      "id": "CLAIM_K13",
+      "card": "K13",
+      "version": 6,
+      "tag": "SYNC",
+      "scope": "Có đoạn đo được độ lệch hợp lệ, đúng người đang nói.",
+      "limit": "The Guardian minh họa độ trễ thiết bị. YouTube nêu khác biệt thời lượng hai đường dữ liệu. TACL bàn về bản dịch. Đây là các khả năng, không phải chẩn đoán của clip.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "NEWS15",
+          "publication_date": "2020-09-06",
+          "kind": "PRESS",
+          "family": "GUARDIAN"
+        },
+        {
+          "source": "YT03",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "YT"
+        },
+        {
+          "source": "AV01",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "TACL"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Phân biệt lỗi đồng bộ trong tệp với độ trễ khi phát. Khi có xác nhận lồng tiếng ưu tiên K02."
+    },
+    {
+      "id": "CLAIM_K14",
+      "card": "K14",
+      "version": 6,
+      "tag": "MONEY_SENT",
+      "scope": "Người dùng xác nhận đã chuyển một phần hoặc toàn bộ trong giao dịch đang xét.",
+      "limit": "VTV và sổ tay lưu trên cổng An Giang hỗ trợ xử lý sớm. FTC chỉ đối chiếu cách báo đơn vị chuyển tiền, không suy thời hạn hoặc quyền hoàn tiền tại Việt Nam.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "NEWS17",
+          "publication_date": "2026-07-30",
+          "kind": "PRESS",
+          "family": "VTV_QN"
+        },
+        {
+          "source": "VN03",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "VN_HANDBOOK"
+        },
+        {
+          "source": "US02",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "FTC"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Thêm kênh ngân hàng tại Việt Nam và giới hạn không bảo đảm lấy lại tiền."
+    },
+    {
+      "id": "CLAIM_K15",
+      "card": "K15",
+      "version": 6,
+      "tag": "SECRET_SHARED",
+      "scope": "Đã xác nhận chia sẻ bí mật đăng nhập của yêu cầu hiện tại.",
+      "limit": "VTV và sổ tay trong nước hỗ trợ nhánh ngân hàng. FTC và Google hỗ trợ đổi mật khẩu, kiểm tra tài khoản. Không suy mất quyền hay thiệt hại khi người dùng chưa xác nhận.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "NEWS16",
+          "publication_date": "2023-06-23",
+          "kind": "PRESS",
+          "family": "VTV"
+        },
+        {
+          "source": "NEWS17",
+          "publication_date": "2026-07-30",
+          "kind": "PRESS",
+          "family": "VTV_QN"
+        },
+        {
+          "source": "VN03",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "VN_HANDBOOK"
+        },
+        {
+          "source": "US02",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "FTC"
+        },
+        {
+          "source": "HELP02",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "GOOGLE_ACCOUNT"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Tách xử lý khi lộ mật khẩu khỏi khi lộ mã. Không dùng lời khuyên đổi mật khẩu như biện pháp duy nhất cho OTP ngân hàng."
+    },
+    {
+      "id": "CLAIM_K16",
+      "card": "K16",
+      "version": 6,
+      "tag": "OTHER_DECLARED",
+      "scope": "Mô tả ghi có dịch, thuyết minh hoặc dựng minh họa, không kèm nhãn AI cụ thể.",
+      "limit": "TechCrunch và YouTube chỉ xác minh tính năng đường tiếng. C2PA hỗ trợ giới hạn suy luận. Với nội dung dựng minh họa hoặc thuyết minh, Vee chỉ thuật lại nhãn, chưa xác minh kỹ thuật.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "NEWS18",
+          "publication_date": "2023-02-23",
+          "kind": "PRESS",
+          "family": "YT"
+        },
+        {
+          "source": "YT02",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "YT"
+        },
+        {
+          "source": "PROV01",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "C2PA"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Không mặc định người đăng tự ghi, không chuyển DUB thành DUBBED hay SYNTHETIC."
+    },
+    {
+      "id": "CLAIM_K17",
+      "card": "K17",
+      "version": 1,
+      "tag": "FAMILY_REQUEST",
+      "scope": "Có lời tự nhận là người thân trong cùng yêu cầu. Không suy từ giọng giống nhau.",
+      "limit": "Không lặp bước gọi đã thử. FTC nêu phương án nhờ người thân khác. VnExpress mô tả bối cảnh và việc đối chiếu.",
+      "checked_on": "2026-12-20",
+      "references": [
+        {
+          "source": "NEWS01",
+          "publication_date": "2023-05-02",
+          "kind": "PRESS",
+          "family": "NEWS01"
+        },
+        {
+          "source": "US01",
+          "publication_date": "2023-03-20",
+          "kind": "PRIMARY",
+          "family": "FTC"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Giữ kết quả vòng K17–K22 ngày 20/12. Không mở rộng phạm vi sử dụng."
+    },
+    {
+      "id": "CLAIM_K18",
+      "card": "K18",
+      "version": 1,
+      "tag": "STORE_QR",
+      "scope": "Có yêu cầu thanh toán tại điểm bán bằng QR. Không suy từ hình mã QR.",
+      "limit": "VietnamPlus dẫn ABBANK, tính chung một họ. Công an Đại Phước bổ sung bước đối chiếu số tiền.",
+      "checked_on": "2026-12-20",
+      "references": [
+        {
+          "source": "NEWS03",
+          "publication_date": "2024-01-01",
+          "kind": "PRESS",
+          "family": "ABBANK"
+        },
+        {
+          "source": "BANK01",
+          "publication_date": "2025-01-24",
+          "kind": "PRIMARY",
+          "family": "ABBANK"
+        },
+        {
+          "source": "POL02",
+          "publication_date": "2026-12-05",
+          "kind": "PRIMARY",
+          "family": "POL02"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Giữ kết quả vòng K17–K22 ngày 20/12. Không mở rộng phạm vi sử dụng."
+    },
+    {
+      "id": "CLAIM_K19",
+      "card": "K19",
+      "version": 1,
+      "tag": "VNEID_LINK",
+      "scope": "Đề nghị cài VNeID từ đường dẫn do người liên hệ cung cấp.",
+      "limit": "Báo Chính phủ và Công an Phú Thọ nêu kênh cài đặt. Không kết luận người gọi là giả danh.",
+      "checked_on": "2026-12-20",
+      "references": [
+        {
+          "source": "NEWS04",
+          "publication_date": "2023-10-06",
+          "kind": "PRESS",
+          "family": "NEWS04"
+        },
+        {
+          "source": "VN02",
+          "publication_date": "2024-04-15",
+          "kind": "PRIMARY",
+          "family": "PHUTHO"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Giữ kết quả vòng K17–K22 ngày 20/12. Không mở rộng phạm vi sử dụng."
+    },
+    {
+      "id": "CLAIM_K20",
+      "card": "K20",
+      "version": 1,
+      "tag": "VCB_BIO_LINK",
+      "scope": "Đủ ba chi tiết gồm tự nhận đại diện Vietcombank, hỗ trợ sinh trắc học và liên kết lạ.",
+      "limit": "Bài báo dẫn chính ngân hàng, tính là một họ nguồn. Chỉ áp dụng cho kênh của đơn vị nêu tên, cần kiểm lại trước phát hành.",
+      "checked_on": "2026-12-20",
+      "references": [
+        {
+          "source": "NEWS05",
+          "publication_date": "2024-07-03",
+          "kind": "PRESS",
+          "family": "VCB"
+        },
+        {
+          "source": "BANK02",
+          "publication_date": "2024-07-01",
+          "kind": "PRIMARY",
+          "family": "VCB"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Giữ kết quả vòng K17–K22 ngày 20/12. Không mở rộng phạm vi sử dụng."
+    },
+    {
+      "id": "CLAIM_K21",
+      "card": "K21",
+      "version": 1,
+      "tag": "REFUND_FEE",
+      "scope": "Lời đề nghị thu hồi tiền đã mất do lừa đảo đi kèm khoản phí ứng trước. Tách giao dịch cũ khỏi yêu cầu trả phí mới.",
+      "limit": "VTV nêu dấu hiệu yêu cầu phí. Bộ Công an ghi nhận yêu cầu chuyển khoản tiếp. FTC đối chiếu thủ đoạn, không dùng quy định pháp lý Mỹ.",
+      "checked_on": "2026-12-20",
+      "references": [
+        {
+          "source": "NEWS06",
+          "publication_date": "2026-04-24",
+          "kind": "PRESS",
+          "family": "NEWS06"
+        },
+        {
+          "source": "POL01",
+          "publication_date": "2025-09-24",
+          "kind": "PRIMARY",
+          "family": "POL01"
+        },
+        {
+          "source": "US03",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "US03"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Giữ kết quả vòng K17–K22 ngày 20/12. Không mở rộng phạm vi sử dụng."
+    },
+    {
+      "id": "CLAIM_K22",
+      "card": "K22",
+      "version": 1,
+      "tag": "NAME_ONLY",
+      "scope": "Người xem xác nhận chỉ thấy tên giống nhau. Không dùng tên thật, không chuyển thành MISMATCH.",
+      "limit": "Vụ việc báo chí cho thấy trùng tên vẫn có thể bị mạo danh. FTC hỗ trợ bước liên hệ độc lập.",
+      "checked_on": "2026-12-20",
+      "references": [
+        {
+          "source": "NEWS02",
+          "publication_date": "2023-03-12",
+          "kind": "PRESS",
+          "family": "NEWS02"
+        },
+        {
+          "source": "US01",
+          "publication_date": "2023-03-20",
+          "kind": "PRIMARY",
+          "family": "FTC"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Giữ kết quả vòng K17–K22 ngày 20/12. Không mở rộng phạm vi sử dụng."
+    },
+    {
+      "id": "CLAIM_K23",
+      "card": "K23",
+      "version": 1,
+      "tag": "AI_DECLARED",
+      "scope": "Phim có nhãn hình ảnh AI và kết quả kỹ thuật cao đã được cấp.",
+      "limit": "Không suy gian lận hay kết luận nhãn giải thích mọi khung hình.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "T01",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "NIST"
+        },
+        {
+          "source": "YT01",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "YT"
+        },
+        {
+          "source": "PROV01",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "C2PA"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Đề xuất TEST_R8. Chỉ có điểm cao hoặc chỉ có nhãn bản dịch."
+    },
+    {
+      "id": "CLAIM_K24",
+      "card": "K24",
+      "version": 1,
+      "tag": "TECH_LOW",
+      "scope": "Điểm thấp nhưng có yêu cầu chia sẻ mã.",
+      "limit": "Gắn sau hướng dẫn hành động. Không tự tạo PAUSE.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "T01",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "NIST"
+        },
+        {
+          "source": "US01",
+          "publication_date": "2023-03-20",
+          "kind": "PRIMARY",
+          "family": "FTC"
+        },
+        {
+          "source": "D09",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "MPS"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Đề xuất TEST_R8. Điểm thấp trên video phong cảnh."
+    },
+    {
+      "id": "CLAIM_K25",
+      "card": "K25",
+      "version": 1,
+      "tag": "COMPRESSION_LIMIT",
+      "scope": "Báo cáo kỹ thuật chỉ rõ giới hạn do nén.",
+      "limit": "Không suy bị sửa từ chất lượng thấp.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "T01",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "NIST"
+        },
+        {
+          "source": "T02",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "FFPP"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Đề xuất TEST_R8. Chỉ biết video đến từ mạng xã hội."
+    },
+    {
+      "id": "CLAIM_K26",
+      "card": "K26",
+      "version": 1,
+      "tag": "FACE_INSUFFICIENT",
+      "scope": "Mặt nhỏ hoặc bị che, bộ kiểm chất lượng báo không đủ.",
+      "limit": "Không xác định danh tính hay suy thuộc tính cá nhân.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "T03",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "NIST"
+        },
+        {
+          "source": "T08",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "MEDIAPIPE"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Đề xuất TEST_R8. Người đeo kính nhưng kênh hình vẫn dùng được."
+    },
+    {
+      "id": "CLAIM_K27",
+      "card": "K27",
+      "version": 1,
+      "tag": "AUDIO_UNREADABLE",
+      "scope": "Có luồng âm thanh và cờ chất lượng không đạt.",
+      "limit": "Không áp ngưỡng SNR từ bài báo cho Vetra.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "T04",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "SNR"
+        },
+        {
+          "source": "T06",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "ISCA22"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Đề xuất TEST_R8. Tệp hoàn toàn không có đường tiếng, xét K12."
+    },
+    {
+      "id": "CLAIM_K28",
+      "card": "K28",
+      "version": 1,
+      "tag": "CHANNEL_DISAGREEMENT",
+      "scope": "Có kết quả hợp lệ của cả hai kênh và báo cáo bất đồng.",
+      "limit": "Không tự chọn kênh đúng, tính trung bình hay sửa P1.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "T05",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "MODAL"
+        },
+        {
+          "source": "T07",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "MISAV"
+        },
+        {
+          "source": "T01",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "NIST"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Đề xuất TEST_R8. Một kênh không chạy hoặc chỉ có lệch thời gian."
+    },
+    {
+      "id": "CLAIM_K29",
+      "card": "K29",
+      "version": 1,
+      "tag": "ATTRIBUTION_GAP",
+      "scope": "Lời gán cho một diễn giả chưa có bản đầy đủ đối chiếu.",
+      "limit": "Không nhận diện người trong video.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "V01",
+          "publication_date": null,
+          "kind": "PRESS",
+          "family": "AFP"
+        },
+        {
+          "source": "V04",
+          "publication_date": null,
+          "kind": "PRESS",
+          "family": "FULLFACT"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Đề xuất TEST_R8. Chỉ thấy một gương mặt quen."
+    },
+    {
+      "id": "CLAIM_K30",
+      "card": "K30",
+      "version": 1,
+      "tag": "DATE_CONTEXT_GAP",
+      "scope": "Chú thích hôm nay khác mốc thời gian ở một bản khác.",
+      "limit": "Không tự gửi khung hình ra ngoài. Khác ngày chưa chứng minh giả.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "V03",
+          "publication_date": null,
+          "kind": "PRESS",
+          "family": "AFP"
+        },
+        {
+          "source": "PROV01",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "C2PA"
+        },
+        {
+          "source": "NEWS10",
+          "publication_date": "2024-12-26",
+          "kind": "PRESS",
+          "family": "AFP"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Đề xuất TEST_R8. Video đã cũ nhưng ghi đúng ngày."
+    },
+    {
+      "id": "CLAIM_K31",
+      "card": "K31",
+      "version": 1,
+      "tag": "CLIP_CONTEXT_GAP",
+      "scope": "Có bản dài hơn với phần câu chưa nghe hết.",
+      "limit": "Không suy động cơ cắt ghép.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "V04",
+          "publication_date": null,
+          "kind": "PRESS",
+          "family": "FULLFACT"
+        },
+        {
+          "source": "V01",
+          "publication_date": null,
+          "kind": "PRESS",
+          "family": "AFP"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Đề xuất TEST_R8. Bản rút gọn đã giữ nguyên ý và không có nhu cầu so."
+    },
+    {
+      "id": "CLAIM_K32",
+      "card": "K32",
+      "version": 1,
+      "tag": "ENDORSEMENT_GAP",
+      "scope": "Bài quảng cáo viện dẫn chuyên gia, chưa tìm được xác nhận.",
+      "limit": "Không kết luận sản phẩm hoặc cá nhân gian lận.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "V06",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "FTC"
+        },
+        {
+          "source": "V07",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "CHORAY"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Đề xuất TEST_R8. Bài giảng không có tuyên bố bảo trợ."
+    },
+    {
+      "id": "CLAIM_K33",
+      "card": "K33",
+      "version": 1,
+      "tag": "TRANSLATION_GAP",
+      "scope": "Có thông tin cụ thể về câu dịch cần đối chiếu.",
+      "limit": "Không coi giọng địa phương hay phụ đề tự động là bằng chứng sai.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "V02",
+          "publication_date": null,
+          "kind": "PRESS",
+          "family": "AFP"
+        },
+        {
+          "source": "YT02",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "YT"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Đề xuất TEST_R8. Chỉ biết có nhiều ngôn ngữ."
+    },
+    {
+      "id": "CLAIM_K34",
+      "card": "K34",
+      "version": 1,
+      "tag": "STAGED_CONTEXT",
+      "scope": "Mô tả ghi rõ đây là cảnh minh họa.",
+      "limit": "Không suy nhãn châm biếm chứng minh mọi chi tiết đều hư cấu.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "V05",
+          "publication_date": null,
+          "kind": "PRESS",
+          "family": "FULLFACT"
+        },
+        {
+          "source": "YT01",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "YT"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Đề xuất TEST_R8. Chỉ cảm thấy tình huống có vẻ hài hước."
+    },
+    {
+      "id": "CLAIM_K35",
+      "card": "K35",
+      "version": 1,
+      "tag": "SCREEN_REQUEST",
+      "scope": "Q15 Có, cùng việc và chưa ghi nhận đã chia sẻ.",
+      "limit": "Xem màn hình không đồng nghĩa điều khiển thiết bị.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "D02",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "FCA"
+        },
+        {
+          "source": "US06",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "FTC"
+        },
+        {
+          "source": "D03",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "ASD"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Đề xuất TEST_R8. Chỉ yêu cầu cài ứng dụng hoặc buổi hướng dẫn chung."
+    },
+    {
+      "id": "CLAIM_K36",
+      "card": "K36",
+      "version": 1,
+      "tag": "CHANNEL_SWITCH_GAP",
+      "scope": "Đề nghị chuyển sang ứng dụng khác và chưa rõ nguồn liên hệ.",
+      "limit": "Đổi kênh không tự tạo rủi ro hoặc đổi hành động.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "D04",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "ACCC"
+        },
+        {
+          "source": "D07",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "ACCC"
+        },
+        {
+          "source": "D08",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "MPS"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Đề xuất TEST_R8. Nhóm đã thống nhất đổi phòng họp từ trước."
+    },
+    {
+      "id": "CLAIM_K37",
+      "card": "K37",
+      "version": 1,
+      "tag": "ISOLATION_REQUEST",
+      "scope": "Yêu cầu cắt liên lạc với gia đình để làm theo hướng dẫn.",
+      "limit": "Không tự suy PRESS từ yêu cầu giữ kín.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "D01",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "MPS"
+        },
+        {
+          "source": "D08",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "MPS"
+        },
+        {
+          "source": "D05",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "FTC"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Đề xuất TEST_R8. Nhắc bảo mật mật khẩu hoặc thông tin riêng."
+    },
+    {
+      "id": "CLAIM_K38",
+      "card": "K38",
+      "version": 1,
+      "tag": "CONTACT_ORG",
+      "scope": "Tự xưng là nhân viên và còn thiếu xác minh.",
+      "limit": "Không khẳng định quy trình của mọi tổ chức giống nhau.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "D05",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "FTC"
+        },
+        {
+          "source": "D01",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "MPS"
+        },
+        {
+          "source": "D07",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "ACCC"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Đề xuất TEST_R8. Thông báo công khai không nhắm vào người xem."
+    },
+    {
+      "id": "CLAIM_K39",
+      "card": "K39",
+      "version": 1,
+      "tag": "SCREEN_SHARED",
+      "scope": "Người xem xác nhận đã chia sẻ đúng phiên đang xét.",
+      "limit": "Không khẳng định đã mất tiền, lộ mã hay bị điều khiển.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "D02",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "FCA"
+        },
+        {
+          "source": "US02",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "FTC"
+        },
+        {
+          "source": "US06",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "FTC"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Đề xuất TEST_R8. Chỉ nhận lời đề nghị hoặc chỉ cài phần mềm."
+    },
+    {
+      "id": "CLAIM_K40",
+      "card": "K40",
+      "version": 1,
+      "tag": "APP_INSTALLED",
+      "scope": "Người xem xác nhận đã cài đúng ứng dụng được yêu cầu.",
+      "limit": "Không suy có mã độc, không chỉ dẫn xóa dữ liệu hoặc đặt lại thiết bị.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "US02",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "FTC"
+        },
+        {
+          "source": "D06",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "GOOGLE_ACCOUNT"
+        },
+        {
+          "source": "D03",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "ASD"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Đề xuất TEST_R8. Chỉ mở trang tải hoặc chỉ chia sẻ màn hình."
+    }
+  ]
+}

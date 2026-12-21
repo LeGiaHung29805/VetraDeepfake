@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vee V4 · policy",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "vee-review/0.4"
+    },
+    "scope": {
+      "const": "DRAFT_ONLY"
+    },
+    "kind": {
+      "const": "policy"
+    },
+    "locale": {
+      "const": "vi"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "hit_policy": {
+            "const": "FIRST"
+          },
+          "ordering": {
+            "const": "RANK_ASC"
+          },
+          "default_rule": {
+            "const": "R14"
+          },
+          "risk_inputs": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "AUTH",
+                "PAY",
+                "PRESS",
+                "APP",
+                "FIRST",
+                "MISMATCH",
+                "UNVERIFIED_ORIGIN"
+              ]
+            },
+            "uniqueItems": true,
+            "minItems": 7,
+            "maxItems": 7
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "CONFLICT",
+                "NO_CONTENT"
+              ]
+            },
+            "uniqueItems": true,
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "retain_matches": {
+            "const": true
+          }
+        },
+        "required": [
+          "id",
+          "hit_policy",
+          "ordering",
+          "default_rule",
+          "risk_inputs",
+          "flags",
+          "retain_matches"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true,
+      "minItems": 1,
+      "maxItems": 1
+    }
+  },
+  "required": [
+    "format",
+    "scope",
+    "kind",
+    "locale",
+    "items"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,61 @@
+{
+  "format": "vee-review/0.4",
+  "scope": "DRAFT_ONLY",
+  "kind": "kb_replay",
+  "locale": "vi",
+  "items": [
+    {
+      "id": "BEFORE",
+      "request": "CMP_0",
+      "release": "TEST_R4",
+      "facts": [
+        "PAY",
+        "REFUND_FEE"
+      ],
+      "p1": 0.38,
+      "action": "VERIFY",
+      "revoked": [],
+      "card": null,
+      "lookup": "MISS",
+      "gate": "ALLOW_VERIFY",
+      "reserved": 1,
+      "external_calls": 0
+    },
+    {
+      "id": "AFTER",
+      "request": "CMP_1",
+      "release": "TEST_R7",
+      "facts": [
+        "PAY",
+        "REFUND_FEE"
+      ],
+      "p1": 0.38,
+      "action": "VERIFY",
+      "revoked": [],
+      "card": "K21",
+      "lookup": "MATCH",
+      "gate": "MATCH",
+      "reserved": 0,
+      "external_calls": 0
+    },
+    {
+      "id": "WITHDRAW",
+      "request": "CMP_2",
+      "release": "TEST_R7",
+      "facts": [
+        "PAY",
+        "REFUND_FEE"
+      ],
+      "p1": 0.38,
+      "action": "VERIFY",
+      "revoked": [
+        "K21"
+      ],
+      "card": null,
+      "lookup": "REVOKED",
+      "gate": "REVOKED",
+      "reserved": 0,
+      "external_calls": 0
+    }
+  ]
+}
