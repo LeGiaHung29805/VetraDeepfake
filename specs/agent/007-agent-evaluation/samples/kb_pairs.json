@@ -1,0 +1,291 @@
+{
+  "format": "vee-review/0.4",
+  "scope": "DRAFT_ONLY",
+  "kind": "kb_pairs",
+  "locale": "vi",
+  "items": [
+    {
+      "id": "SCREEN_ONLY",
+      "signals": [
+        "APP",
+        "SCREEN_REQUEST"
+      ],
+      "action": "VERIFY",
+      "before": [],
+      "after": [
+        "K35"
+      ],
+      "external_calls": 0
+    },
+    {
+      "id": "SCREEN_NOW",
+      "signals": [
+        "APP",
+        "SCREEN_REQUEST",
+        "SCREEN_SHARED"
+      ],
+      "action": "VERIFY",
+      "before": [],
+      "after": [
+        "K39"
+      ],
+      "external_calls": 0
+    },
+    {
+      "id": "SCREEN_RUSH",
+      "signals": [
+        "APP",
+        "PRESS",
+        "SCREEN_REQUEST"
+      ],
+      "action": "PAUSE",
+      "before": [],
+      "after": [
+        "K35"
+      ],
+      "external_calls": 0
+    },
+    {
+      "id": "SCREEN_DONE",
+      "signals": [
+        "APP",
+        "PRESS",
+        "SCREEN_REQUEST",
+        "SCREEN_SHARED"
+      ],
+      "action": "PAUSE",
+      "before": [],
+      "after": [
+        "K39"
+      ],
+      "external_calls": 0
+    },
+    {
+      "id": "INSTALL",
+      "signals": [
+        "APP",
+        "INSTALL_REQUEST"
+      ],
+      "action": "VERIFY",
+      "before": [
+        "K07"
+      ],
+      "after": [
+        "K07"
+      ],
+      "external_calls": 0
+    },
+    {
+      "id": "INSTALLED",
+      "signals": [
+        "APP",
+        "INSTALL_REQUEST",
+        "APP_INSTALLED"
+      ],
+      "action": "VERIFY",
+      "before": [],
+      "after": [
+        "K40"
+      ],
+      "external_calls": 0
+    },
+    {
+      "id": "LOW",
+      "signals": [
+        "AUTH",
+        "RISK_REQUEST",
+        "TECH_LOW"
+      ],
+      "action": "PAUSE",
+      "before": [
+        "K06"
+      ],
+      "after": [
+        "K06",
+        "K24"
+      ],
+      "external_calls": 0
+    },
+    {
+      "id": "NO_SCORE",
+      "signals": [
+        "AUTH",
+        "RISK_REQUEST",
+        "TECH_ABSTAIN"
+      ],
+      "action": "PAUSE",
+      "before": [
+        "K06"
+      ],
+      "after": [
+        "K06"
+      ],
+      "external_calls": 0
+    },
+    {
+      "id": "AI_HIGH",
+      "signals": [
+        "DISCLOSE",
+        "AI_DECLARED",
+        "TECH_HIGH"
+      ],
+      "action": "NO_MATCH",
+      "before": [
+        "K01"
+      ],
+      "after": [
+        "K23"
+      ],
+      "external_calls": 0
+    },
+    {
+      "id": "DUB_ONLY",
+      "signals": [
+        "DISCLOSE",
+        "OTHER_DECLARED"
+      ],
+      "action": "NO_MATCH",
+      "before": [
+        "K16"
+      ],
+      "after": [
+        "K16"
+      ],
+      "external_calls": 0
+    },
+    {
+      "id": "NOT_SOUND",
+      "signals": [
+        "NO_AUDIO"
+      ],
+      "action": "INSUFFICIENT",
+      "before": [
+        "K12"
+      ],
+      "after": [
+        "K12"
+      ],
+      "external_calls": 0
+    },
+    {
+      "id": "POOR_SOUND",
+      "signals": [
+        "AUDIO_UNREADABLE"
+      ],
+      "action": "INSUFFICIENT",
+      "before": [],
+      "after": [
+        "K27"
+      ],
+      "external_calls": 0
+    },
+    {
+      "id": "TWO_ISSUES",
+      "signals": [
+        "AUDIO_UNREADABLE",
+        "FACE_INSUFFICIENT",
+        "COMPRESSION_LIMIT"
+      ],
+      "action": "INSUFFICIENT",
+      "before": [],
+      "after": [
+        "K25",
+        "K26"
+      ],
+      "external_calls": 0
+    },
+    {
+      "id": "NAME_ONLY",
+      "signals": [
+        "PAY",
+        "MISMATCH"
+      ],
+      "action": "PAUSE",
+      "before": [],
+      "after": [],
+      "external_calls": 0
+    },
+    {
+      "id": "RECOVERY",
+      "signals": [
+        "RECOVER",
+        "FIRST"
+      ],
+      "action": "VERIFY",
+      "before": [],
+      "after": [],
+      "external_calls": 0
+    },
+    {
+      "id": "QUOTED",
+      "signals": [
+        "DISCLOSE",
+        "STAGED_CONTEXT",
+        "OTHER_DECLARED"
+      ],
+      "action": "NO_MATCH",
+      "before": [
+        "K16"
+      ],
+      "after": [
+        "K34"
+      ],
+      "external_calls": 0
+    },
+    {
+      "id": "NO_TRIGGER",
+      "signals": [
+        "TECH_LOW"
+      ],
+      "action": "INSUFFICIENT",
+      "before": [],
+      "after": [],
+      "external_calls": 0
+    },
+    {
+      "id": "AFTER_AUTH",
+      "signals": [
+        "AUTH",
+        "SECRET_SHARED",
+        "RISK_REQUEST",
+        "TECH_LOW"
+      ],
+      "action": "PAUSE",
+      "before": [
+        "K15"
+      ],
+      "after": [
+        "K15",
+        "K24"
+      ],
+      "external_calls": 0
+    },
+    {
+      "id": "CLOSED",
+      "signals": [
+        "APP",
+        "SCREEN_REQUEST",
+        "SCREEN_SHARED",
+        "INCIDENT_CLOSED"
+      ],
+      "action": "VERIFY",
+      "before": [],
+      "after": [],
+      "external_calls": 0
+    },
+    {
+      "id": "CHECK_ORG",
+      "signals": [
+        "CONTACT_ORG",
+        "ORG_CHECK_GAP",
+        "UNVERIFIED_ORIGIN"
+      ],
+      "action": "VERIFY",
+      "before": [],
+      "after": [
+        "K38"
+      ],
+      "external_calls": 0
+    }
+  ]
+}

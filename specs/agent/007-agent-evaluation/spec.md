@@ -1,6 +1,6 @@
 # Agent 007 · Đánh giá độc lập và điều kiện phát hành
 
-[Đối chứng ENG03_44](../acceptance44.md) · Giữ 33 ca ENG03_44 tách khỏi 60 ca QB-C.2. Đây là phép kiểm tài liệu. Không đưa kết quả này vào phiếu đo 49 chỉ số.
+[Đối chứng ENG03_44](../acceptance44.md) · Giữ 33 ca ENG03_44 tách khỏi 60 ca QB-C.2. Đây là phép kiểm tài liệu. Không đưa kết quả này vào phiếu đo 65 chỉ số.
 
 **ENG03 v4.4 · Dự thảo chờ duyệt** · [Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M007](../metrics.md#m007) · [60 ca](../examples.md)
 
@@ -56,3 +56,9 @@ Giữ cùng luật, quyền, dữ liệu đầu vào và phiên bản KB. Gắn 
 K21 chỉ là thẻ thử. Trong dự án thật, kiểm phiên cũ giữ bản ghim, thu hồi thắng bản ghim và rollback vẫn chặn thẻ. Kiểm thêm tình huống FIRST + RECOVER trong tài liệu 12 bằng TEST_R3 → TEST_R4 → TEST_R5. K05 tiếp tục bị rút trong TEST_R7. Không dùng thẻ thử để tư vấn thật.
 
 Đo trên cùng tập đã khóa, giữ cả ca không gọi, ca thiếu quyền, timeout và mẫu dự phòng. So tỷ lệ MATCH đúng, MISS hợp lý, số câu, tỷ lệ hiểu đúng bước tiếp, chi phí và tỷ lệ đặt chỗ trước/sau. Tách thay đổi do cơ cấu người dùng bằng phân nhóm cùng loại tình huống. Cấm giảm lượt bằng cách ghép thẻ sai hoặc tắt quyền giữa hai vế. 12–20 người chỉ cho kết quả thăm dò.
+
+## R8 · Phạm vi chờ duyệt
+
+Dùng [FR-BEN-01 đến 03](benign.md) để kiểm cảnh báo thừa và bỏ sót theo cặp. [FR-EVAL-01 đến 03](independent.md) quy định tách nhóm, niêm phong và phân xử. Báo riêng kết quả thử thẻ, tác động lời giải thích, lỗi chính sách, chất lượng bộ trích và số lượt gọi. Cấm dùng tập dựng để điền kết quả đo.
+
+[Phiếu duyệt chung](../review-r8.md) · [Chỉ tiêu và phép so](../metrics.md#r8)

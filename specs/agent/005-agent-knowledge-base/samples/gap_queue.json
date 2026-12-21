@@ -1,0 +1,86 @@
+{
+  "format": "vee-review/0.4",
+  "scope": "DRAFT_ONLY",
+  "kind": "gap_queue",
+  "locale": "vi",
+  "items": [
+    {
+      "id": "QUEUE_5_SCREEN",
+      "through": 5,
+      "topic": "SCREEN",
+      "unique_inputs": 5,
+      "status": "EDITORIAL_REVIEW",
+      "candidate": "K35",
+      "release": "TEST_R7",
+      "window_days": 30,
+      "threshold": 5,
+      "internal_only": true,
+      "auto_publish": false
+    },
+    {
+      "id": "QUEUE_8_SCREEN",
+      "through": 8,
+      "topic": "SCREEN",
+      "unique_inputs": 5,
+      "status": "EDITORIAL_REVIEW",
+      "candidate": "K35",
+      "release": "TEST_R7",
+      "window_days": 30,
+      "threshold": 5,
+      "internal_only": true,
+      "auto_publish": false
+    },
+    {
+      "id": "QUEUE_13_TRANSLATION",
+      "through": 13,
+      "topic": "TRANSLATION",
+      "unique_inputs": 5,
+      "status": "EDITORIAL_REVIEW",
+      "candidate": "K33",
+      "release": "TEST_R7",
+      "window_days": 30,
+      "threshold": 5,
+      "internal_only": true,
+      "auto_publish": false
+    },
+    {
+      "id": "QUEUE_14_TRANSLATION",
+      "through": 14,
+      "topic": "TRANSLATION",
+      "unique_inputs": 4,
+      "status": "SUPPRESSED",
+      "candidate": null,
+      "release": "TEST_R7",
+      "window_days": 30,
+      "threshold": 5,
+      "internal_only": true,
+      "auto_publish": false
+    },
+    {
+      "id": "QUEUE_27_SCREEN",
+      "through": 27,
+      "topic": "SCREEN",
+      "unique_inputs": 5,
+      "status": "EDITORIAL_REVIEW",
+      "candidate": "K35",
+      "release": "TEST_R7",
+      "window_days": 30,
+      "threshold": 5,
+      "internal_only": true,
+      "auto_publish": false
+    },
+    {
+      "id": "QUEUE_27_TRANSLATION",
+      "through": 27,
+      "topic": "TRANSLATION",
+      "unique_inputs": 4,
+      "status": "SUPPRESSED",
+      "candidate": null,
+      "release": "TEST_R7",
+      "window_days": 30,
+      "threshold": 5,
+      "internal_only": true,
+      "auto_publish": false
+    }
+  ]
+}

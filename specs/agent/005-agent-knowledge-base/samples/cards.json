@@ -701,6 +701,563 @@
       ],
       "priority": 10,
       "provider_allowed": false
+    },
+    {
+      "id": "K23",
+      "version": 1,
+      "title": "Công bố AI và tín hiệu kỹ thuật cao",
+      "requires": [
+        "AI_DECLARED",
+        "DISCLOSE",
+        "TECH_HIGH"
+      ],
+      "blocks": [
+        "CONFLICT",
+        "LABEL_DISPUTED"
+      ],
+      "question": null,
+      "sources": [
+        "T01",
+        "YT01",
+        "PROV01"
+      ],
+      "guidance": "Bản đăng có công bố về AI. Tín hiệu kỹ thuật cao cũng không cho biết mục đích sử dụng. Hãy xem phần nào được người đăng hoặc nền tảng ghi chú.",
+      "positive": "Phim có nhãn hình ảnh AI và kết quả kỹ thuật cao đã được cấp.",
+      "negative": "Chỉ có điểm cao hoặc chỉ có nhãn bản dịch.",
+      "aliases": [],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "NO_MATCH"
+      ],
+      "priority": 23,
+      "provider_allowed": false
+    },
+    {
+      "id": "K24",
+      "version": 1,
+      "title": "Điểm thấp vẫn cần xem xét yêu cầu",
+      "requires": [
+        "TECH_LOW",
+        "RISK_REQUEST"
+      ],
+      "blocks": [
+        "CONFLICT",
+        "TECH_ABSTAIN"
+      ],
+      "question": null,
+      "sources": [
+        "T01",
+        "US01",
+        "D09"
+      ],
+      "guidance": "Tín hiệu kỹ thuật thấp chưa xác minh người gửi. Hãy ưu tiên cảnh báo về yêu cầu cụ thể và kiểm tra qua kênh bạn đã biết.",
+      "positive": "Điểm thấp nhưng có yêu cầu chia sẻ mã.",
+      "negative": "Điểm thấp trên video phong cảnh.",
+      "aliases": [],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "PAUSE",
+        "VERIFY"
+      ],
+      "priority": 24,
+      "provider_allowed": false
+    },
+    {
+      "id": "K25",
+      "version": 1,
+      "title": "Bản nén làm giảm chi tiết",
+      "requires": [
+        "COMPRESSION_LIMIT"
+      ],
+      "blocks": [
+        "CONFLICT",
+        "ORIGINAL_CLEAR"
+      ],
+      "question": null,
+      "sources": [
+        "T01",
+        "T02"
+      ],
+      "guidance": "Bản đang xem bị hạn chế chi tiết. Nếu có bản gốc rõ hơn, bạn có thể phân tích lại để đối chiếu.",
+      "positive": "Báo cáo kỹ thuật chỉ rõ giới hạn do nén.",
+      "negative": "Chỉ biết video đến từ mạng xã hội.",
+      "aliases": [],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "INSUFFICIENT",
+        "NO_MATCH"
+      ],
+      "priority": 25,
+      "provider_allowed": false
+    },
+    {
+      "id": "K26",
+      "version": 1,
+      "title": "Không đủ vùng mặt để đánh giá",
+      "requires": [
+        "FACE_INSUFFICIENT"
+      ],
+      "blocks": [
+        "CONFLICT",
+        "FACE_USABLE"
+      ],
+      "question": null,
+      "sources": [
+        "T03",
+        "T08"
+      ],
+      "guidance": "Hệ thống chưa có đủ hình ảnh khuôn mặt rõ để đánh giá phần này. Bạn có thể xem giới hạn của kênh còn lại nếu có.",
+      "positive": "Mặt nhỏ hoặc bị che, bộ kiểm chất lượng báo không đủ.",
+      "negative": "Người đeo kính nhưng kênh hình vẫn dùng được.",
+      "aliases": [],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "INSUFFICIENT",
+        "NO_MATCH"
+      ],
+      "priority": 26,
+      "provider_allowed": false
+    },
+    {
+      "id": "K27",
+      "version": 1,
+      "title": "Có tiếng nhưng không đủ chất lượng",
+      "requires": [
+        "AUDIO_UNREADABLE"
+      ],
+      "blocks": [
+        "CONFLICT",
+        "NO_AUDIO",
+        "AUDIO_USABLE"
+      ],
+      "question": null,
+      "sources": [
+        "T04",
+        "T06"
+      ],
+      "guidance": "Tệp có đường tiếng nhưng chất lượng chưa đủ để đánh giá giọng. Nếu có, hãy thử bản ít nhiễu hơn.",
+      "positive": "Có luồng âm thanh và cờ chất lượng không đạt.",
+      "negative": "Tệp hoàn toàn không có đường tiếng, xét K12.",
+      "aliases": [],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "INSUFFICIENT",
+        "NO_MATCH"
+      ],
+      "priority": 27,
+      "provider_allowed": false
+    },
+    {
+      "id": "K28",
+      "version": 1,
+      "title": "Kết quả hai kênh chưa thống nhất",
+      "requires": [
+        "CHANNEL_DISAGREEMENT",
+        "BOTH_USABLE"
+      ],
+      "blocks": [
+        "CONFLICT",
+        "CHANNEL_MISSING",
+        "TECH_ABSTAIN"
+      ],
+      "question": null,
+      "sources": [
+        "T05",
+        "T07",
+        "T01"
+      ],
+      "guidance": "Dấu hiệu ở hình và tiếng chưa thống nhất. Hãy xem giới hạn của từng kênh và tìm bản gốc trước khi kết luận.",
+      "positive": "Có kết quả hợp lệ của cả hai kênh và báo cáo bất đồng.",
+      "negative": "Một kênh không chạy hoặc chỉ có lệch thời gian.",
+      "aliases": [],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "INSUFFICIENT",
+        "NO_MATCH",
+        "VERIFY"
+      ],
+      "priority": 28,
+      "provider_allowed": false
+    },
+    {
+      "id": "K29",
+      "version": 1,
+      "title": "Đối chiếu câu nói được gán cho người khác",
+      "requires": [
+        "ATTRIBUTION_GAP"
+      ],
+      "blocks": [
+        "CONFLICT",
+        "ORIGINAL_CONFIRMED"
+      ],
+      "question": null,
+      "sources": [
+        "V01",
+        "V04"
+      ],
+      "guidance": "Hãy tìm bản phát biểu đầy đủ từ nơi công bố gốc và đối chiếu đúng câu. Tên trên hình chưa xác nhận ai đã nói.",
+      "positive": "Lời gán cho một diễn giả chưa có bản đầy đủ đối chiếu.",
+      "negative": "Chỉ thấy một gương mặt quen.",
+      "aliases": [],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "INSUFFICIENT",
+        "NO_MATCH",
+        "VERIFY"
+      ],
+      "priority": 29,
+      "provider_allowed": false
+    },
+    {
+      "id": "K30",
+      "version": 1,
+      "title": "Ngày đăng và thời điểm sự kiện",
+      "requires": [
+        "DATE_CONTEXT_GAP"
+      ],
+      "blocks": [
+        "CONFLICT",
+        "DATE_RESOLVED"
+      ],
+      "question": null,
+      "sources": [
+        "V03",
+        "PROV01",
+        "NEWS10"
+      ],
+      "guidance": "Hãy đối chiếu mốc thời gian, địa điểm và chú thích với bản đăng trước. Ngày đăng lại chưa chứng minh ngày quay.",
+      "positive": "Chú thích hôm nay khác mốc thời gian ở một bản khác.",
+      "negative": "Video đã cũ nhưng ghi đúng ngày.",
+      "aliases": [],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "INSUFFICIENT",
+        "NO_MATCH",
+        "VERIFY"
+      ],
+      "priority": 30,
+      "provider_allowed": false
+    },
+    {
+      "id": "K31",
+      "version": 1,
+      "title": "Đoạn trích thiếu ngữ cảnh",
+      "requires": [
+        "CLIP_CONTEXT_GAP"
+      ],
+      "blocks": [
+        "CONFLICT",
+        "FULL_CONTEXT_CHECKED"
+      ],
+      "question": null,
+      "sources": [
+        "V04",
+        "V01"
+      ],
+      "guidance": "Bạn có thể xem đoạn ngay trước và sau lời trích để kiểm tra điều kiện, phủ định hoặc lời đính chính bị bỏ sót.",
+      "positive": "Có bản dài hơn với phần câu chưa nghe hết.",
+      "negative": "Bản rút gọn đã giữ nguyên ý và không có nhu cầu so.",
+      "aliases": [],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "INSUFFICIENT",
+        "NO_MATCH",
+        "VERIFY"
+      ],
+      "priority": 31,
+      "provider_allowed": false
+    },
+    {
+      "id": "K32",
+      "version": 1,
+      "title": "Quảng cáo gắn tên chuyên gia",
+      "requires": [
+        "ENDORSEMENT_GAP"
+      ],
+      "blocks": [
+        "CONFLICT",
+        "ENDORSEMENT_CHECKED"
+      ],
+      "question": null,
+      "sources": [
+        "V06",
+        "V07"
+      ],
+      "guidance": "Hãy kiểm tra thông tin bảo trợ qua kênh do chính người hoặc tổ chức đó công bố. Hình ảnh trong quảng cáo chưa đủ xác nhận họ đồng ý.",
+      "positive": "Bài quảng cáo viện dẫn chuyên gia, chưa tìm được xác nhận.",
+      "negative": "Bài giảng không có tuyên bố bảo trợ.",
+      "aliases": [],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "INSUFFICIENT",
+        "NO_MATCH",
+        "VERIFY"
+      ],
+      "priority": 32,
+      "provider_allowed": false
+    },
+    {
+      "id": "K33",
+      "version": 1,
+      "title": "Phụ đề và lời gốc có thể khác nhau",
+      "requires": [
+        "TRANSLATION_GAP"
+      ],
+      "blocks": [
+        "CONFLICT",
+        "TRANSLATION_CHECKED"
+      ],
+      "question": null,
+      "sources": [
+        "V02",
+        "YT02"
+      ],
+      "guidance": "Hãy so phần phụ đề với lời gốc hoặc một bản dịch đáng tin cậy, nhất là các từ phủ định và điều kiện.",
+      "positive": "Có thông tin cụ thể về câu dịch cần đối chiếu.",
+      "negative": "Chỉ biết có nhiều ngôn ngữ.",
+      "aliases": [],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "INSUFFICIENT",
+        "NO_MATCH",
+        "VERIFY"
+      ],
+      "priority": 33,
+      "provider_allowed": false
+    },
+    {
+      "id": "K34",
+      "version": 1,
+      "title": "Châm biếm và cảnh tái dựng",
+      "requires": [
+        "STAGED_CONTEXT"
+      ],
+      "blocks": [
+        "CONFLICT",
+        "LABEL_DISPUTED"
+      ],
+      "question": null,
+      "sources": [
+        "V05",
+        "YT01"
+      ],
+      "guidance": "Hãy xem mô tả và mục đích của bản dựng trước khi dùng đoạn này làm bằng chứng về một sự kiện.",
+      "positive": "Mô tả ghi rõ đây là cảnh minh họa.",
+      "negative": "Chỉ cảm thấy tình huống có vẻ hài hước.",
+      "aliases": [],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "NO_MATCH",
+        "INSUFFICIENT"
+      ],
+      "priority": 34,
+      "provider_allowed": false
+    },
+    {
+      "id": "K35",
+      "version": 1,
+      "title": "Yêu cầu chia sẻ màn hình",
+      "requires": [
+        "SCREEN_REQUEST",
+        "APP"
+      ],
+      "blocks": [
+        "CONFLICT",
+        "SCREEN_SHARED",
+        "CHECK_COMPLETE"
+      ],
+      "question": null,
+      "sources": [
+        "D02",
+        "US06",
+        "D03"
+      ],
+      "guidance": "Hãy hoãn chia sẻ màn hình với bên hỗ trợ chưa xác minh. Tự liên hệ dịch vụ qua kênh chính thức trước khi tiếp tục.",
+      "positive": "Q15 Có, cùng việc và chưa ghi nhận đã chia sẻ.",
+      "negative": "Chỉ yêu cầu cài ứng dụng hoặc buổi hướng dẫn chung.",
+      "aliases": [],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "VERIFY",
+        "PAUSE"
+      ],
+      "priority": 35,
+      "provider_allowed": false
+    },
+    {
+      "id": "K36",
+      "version": 1,
+      "title": "Chuyển sang kênh liên lạc khác",
+      "requires": [
+        "CHANNEL_SWITCH_GAP",
+        "PERSONAL"
+      ],
+      "blocks": [
+        "CONFLICT",
+        "CHECK_COMPLETE"
+      ],
+      "question": null,
+      "sources": [
+        "D04",
+        "D07",
+        "D08"
+      ],
+      "guidance": "Nếu được đề nghị đổi nơi liên lạc, hãy xác nhận lại qua kênh cũ mà bạn đã biết trước khi làm theo yêu cầu mới.",
+      "positive": "Đề nghị chuyển sang ứng dụng khác và chưa rõ nguồn liên hệ.",
+      "negative": "Nhóm đã thống nhất đổi phòng họp từ trước.",
+      "aliases": [],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "VERIFY",
+        "INSUFFICIENT",
+        "NO_MATCH"
+      ],
+      "priority": 36,
+      "provider_allowed": false
+    },
+    {
+      "id": "K37",
+      "version": 1,
+      "title": "Bị ngăn kiểm tra với người khác",
+      "requires": [
+        "ISOLATION_REQUEST",
+        "PERSONAL"
+      ],
+      "blocks": [
+        "CONFLICT",
+        "CONFIDENTIALITY_ONLY"
+      ],
+      "question": null,
+      "sources": [
+        "D01",
+        "D08",
+        "D05"
+      ],
+      "guidance": "Nếu bị ngăn kiểm tra với người khác, hãy dừng cuộc trao đổi để tự xác minh qua một đầu mối tin cậy.",
+      "positive": "Yêu cầu cắt liên lạc với gia đình để làm theo hướng dẫn.",
+      "negative": "Nhắc bảo mật mật khẩu hoặc thông tin riêng.",
+      "aliases": [],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "VERIFY",
+        "PAUSE",
+        "INSUFFICIENT",
+        "NO_MATCH"
+      ],
+      "priority": 37,
+      "provider_allowed": false
+    },
+    {
+      "id": "K38",
+      "version": 1,
+      "title": "Người liên hệ tự nhận đại diện tổ chức",
+      "requires": [
+        "CONTACT_ORG",
+        "ORG_CHECK_GAP"
+      ],
+      "blocks": [
+        "CONFLICT",
+        "CHECK_COMPLETE"
+      ],
+      "question": null,
+      "sources": [
+        "D05",
+        "D01",
+        "D07"
+      ],
+      "guidance": "Hãy tìm thông tin liên hệ công khai của đơn vị và hỏi lại về yêu cầu. Tên hiển thị hoặc chức danh chưa xác minh tư cách người gửi.",
+      "positive": "Tự xưng là nhân viên và còn thiếu xác minh.",
+      "negative": "Thông báo công khai không nhắm vào người xem.",
+      "aliases": [],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "VERIFY",
+        "PAUSE",
+        "INSUFFICIENT",
+        "NO_MATCH"
+      ],
+      "priority": 38,
+      "provider_allowed": false
+    },
+    {
+      "id": "K39",
+      "version": 1,
+      "title": "Đã chia sẻ màn hình",
+      "requires": [
+        "SCREEN_SHARED",
+        "SCREEN_REQUEST",
+        "APP"
+      ],
+      "blocks": [
+        "CONFLICT",
+        "INCIDENT_CLOSED"
+      ],
+      "question": null,
+      "sources": [
+        "D02",
+        "US02",
+        "US06"
+      ],
+      "guidance": "Nếu phiên chia sẻ vẫn mở, hãy dừng chia sẻ. Kiểm tra thông tin có thể đã hiện và liên hệ dịch vụ liên quan qua kênh chính thức nếu cần hỗ trợ.",
+      "positive": "Người xem xác nhận đã chia sẻ đúng phiên đang xét.",
+      "negative": "Chỉ nhận lời đề nghị hoặc chỉ cài phần mềm.",
+      "aliases": [],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "VERIFY",
+        "PAUSE"
+      ],
+      "priority": 39,
+      "provider_allowed": false
+    },
+    {
+      "id": "K40",
+      "version": 1,
+      "title": "Đã cài ứng dụng theo yêu cầu",
+      "requires": [
+        "APP_INSTALLED",
+        "INSTALL_REQUEST",
+        "APP"
+      ],
+      "blocks": [
+        "CONFLICT",
+        "INCIDENT_CLOSED"
+      ],
+      "question": null,
+      "sources": [
+        "US02",
+        "D06",
+        "D03"
+      ],
+      "guidance": "Hãy ngừng làm theo chỉ dẫn chưa xác minh. Kiểm tra ứng dụng với bộ phận hỗ trợ chính thức và dùng công cụ bảo vệ phù hợp với thiết bị.",
+      "positive": "Người xem xác nhận đã cài đúng ứng dụng được yêu cầu.",
+      "negative": "Chỉ mở trang tải hoặc chỉ chia sẻ màn hình.",
+      "aliases": [],
+      "state": "DRAFT",
+      "fixture_role": "CANDIDATE",
+      "actions": [
+        "VERIFY",
+        "PAUSE"
+      ],
+      "priority": 40,
+      "provider_allowed": false
     }
   ]
 }

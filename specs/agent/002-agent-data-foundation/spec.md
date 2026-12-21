@@ -110,3 +110,9 @@ Ca bổ sung gồm lời nhờ gửi tiền thiếu từ “tiền”, báo giá
 Sáu nhãn bổ trợ trong [sổ đối chiếu](../005-agent-knowledge-base/verification.md) đi cùng đúng action_ref. Quyền tạo chỉ từ quan sát trực tiếp đủ ngữ cảnh hoặc thông tin người dùng tự bổ sung đã xác nhận. NAME_ONLY chỉ là tự khai. Không dùng từ trích, suy đoán của LLM, tên thật, suy giọng hoặc đọc mã QR để lập nhãn. CHECK_UNREACHABLE từ Q10 UNREACHABLE. RECIPIENT_CHECKED từ Q04 MATCH hoặc VERIFIED. Các nhãn không thuộc tập dương của Rule Base. Rút căn cứ xóa nhãn phụ thuộc. Chưa có nguồn đạt yêu cầu thì không áp thẻ.
 
 [Chuẩn tham khảo, giới hạn và cách kiểm](../standards.md)
+
+## R8 · Phạm vi chờ duyệt
+
+Mã ngữ cảnh bổ sung cho K23–K40 chỉ có hiệu lực nếu có căn cứ đã xác nhận, đúng kênh và đúng việc. Khi ML0 chưa cung cấp được trường cần thiết, bỏ ứng viên. Không tự tạo nhãn kỹ thuật từ điểm thô hoặc suy thao tác từ tên tệp.
+
+[Phiếu duyệt chung](../review-r8.md) · [Chỉ tiêu và phép so](../metrics.md#r8)

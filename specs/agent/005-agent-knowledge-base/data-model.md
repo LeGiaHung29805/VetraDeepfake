@@ -1,6 +1,6 @@
 # 005 · Dữ liệu và ràng buộc
 
-[Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M005](../metrics.md#m005) · [Đọc 22 thẻ](catalog.md)
+[Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M005](../metrics.md#m005) · [Đọc 40 thẻ](catalog.md)
 
 Tra cứu cục bộ theo release, locale, phạm vi, action và mã đã xác nhận. Loại sai quyền, hết hạn, bị rút, thiếu requires, có blocks hoặc sai actions trước khi xếp priority tăng dần. Không nâng từ khóa thành bằng chứng. Một thẻ chính có thể kèm tối đa một thẻ bổ trợ khác ý, cùng hành động và nguồn tương thích. Khi có AUTH ưu tiên bảo vệ bí mật. Đã thực hiện thì ưu tiên bước xử lý sau sự cố. Không dùng hướng dẫn lặp bước đã hoàn tất. Không tìm được thẻ thì dùng mẫu cục bộ và nêu đúng giới hạn. HINT thiếu đúng một dữ kiện chỉ được đề nghị ứng viên đã vượt 004. Không dùng HINT như căn cứ.
 
@@ -12,12 +12,15 @@ Mẫu crawl dành cho giai đoạn sau thử nghiệm nền, chỉ ghi kỳ vọ
 
 | Tập | Số dòng | Hợp đồng |
 |---|---:|---|
-| [claims](samples/claims.json) | 22 | [claims.schema.json](contracts/claims.schema.json) |
-| [sources](samples/sources.json) | 53 | [sources.schema.json](contracts/sources.schema.json) |
-| [cards](samples/cards.json) | 22 | [cards.schema.json](contracts/cards.schema.json) |
+| [claims](samples/claims.json) | 40 | [claims.schema.json](contracts/claims.schema.json) |
+| [sources](samples/sources.json) | 80 | [sources.schema.json](contracts/sources.schema.json) |
+| [cards](samples/cards.json) | 40 | [cards.schema.json](contracts/cards.schema.json) |
 | [intake](samples/intake.json) | 7 | [intake.schema.json](contracts/intake.schema.json) |
 | [crawl](samples/crawl.json) | 8 | [crawl.schema.json](contracts/crawl.schema.json) |
-| [release](samples/release.json) | 5 | [release.schema.json](contracts/release.schema.json) |
+| [release](samples/release.json) | 6 | [release.schema.json](contracts/release.schema.json) |
+| [review_register](samples/review_register.json) | 40 | [review_register.schema.json](contracts/review_register.schema.json) |
+| [gap_intake](samples/gap_intake.json) | 27 | [gap_intake.schema.json](contracts/gap_intake.schema.json) |
+| [gap_queue](samples/gap_queue.json) | 6 | [gap_queue.schema.json](contracts/gap_queue.schema.json) |
 
 Gói vee-review/0.4 chỉ dùng duyệt nội bộ. Không đưa trực tiếp vào API. Kiểm thêm điều kiện liên tệp, tính duy nhất và nguồn tại [bộ kiểm tĩnh](../validate_review.py).
 
@@ -40,13 +43,13 @@ Khóa nội dung là (source_id, canonical_url, body_hash, parser_version). Mỗ
 
 Mọi thẻ có một claims khớp ID và version. revision_note ghi thay đổi, references liên kết từng nguồn tới ngày đăng nếu có và nhóm phát ngôn. checked_on trong claims là ngày rà nội dung cho thẻ. checked_on của sổ nguồn có thể mới hơn nếu tài liệu được dùng lại. Nhóm trùng phải đếm một lần. Không coi hai đường dẫn là hai phép xác thực độc lập.
 
-R7 là bản kiểm mới. K01–K16 dùng phiên bản 6 trong bộ soạn. Các bản TEST_R3–R6 là tập quyền giả lập chạy hồi quy trên dữ liệu hiện hành, không phải kho bản phát hành bất biến. Trong môi trường thật phải ghim cả (id, version) cùng hash. Không dùng R4 để vượt sổ thu hồi của R7.
+R7 là bản đối chứng của R8. K01–K16 dùng phiên bản 6 trong bộ soạn. Các bản TEST_R3–R6 là tập quyền giả lập chạy hồi quy trên dữ liệu hiện hành, không phải kho bản phát hành bất biến. Trong môi trường thật phải ghim cả (id, version) cùng hash. Không dùng R4 để vượt sổ thu hồi của R7.
 
 NO_AUDIO cần NO_TRACK thực sự. AUDIO_PRESENT hoặc AUDIO_UNREADABLE loại K12. SYNC_INVALID, NO_AUDIO hoặc CHANNEL_MISSING đều chặn K02 và K13. K02 ưu tiên khi có xác nhận thay giọng, K13 không suy ra lồng tiếng. MONEY_SENT chặn hướng dẫn trước chuyển. SECRET_SHARED chặn K06 và ưu tiên K15. Khi biết đã làm một việc thì loại bước lặp ở cả lời dẫn, thẻ bổ trợ và bản diễn giải.
 
 ## Liên kết QB-C.2
 
-Sổ 53 nguồn gồm hai tài liệu tham khảo thêm cho Q15, NEWS19 và US06. Hai mục này không tạo thẻ KB mới. Q16 cần K17 hoặc K22, Q17 cần K21, Q19 cần K18. So thẻ thắng theo toàn bộ tín hiệu và quy tắc chặn trong cùng phiên bản. Khi K21 đã thắng, không hỏi Q19 chỉ để thêm K18 có ưu tiên thấp hơn. Không tự thêm một thẻ vào bản phát hành khi người dùng bổ sung ngữ cảnh.
+Sổ nền gồm 53 nguồn, trong đó có hai tài liệu tham khảo thêm cho Q15, NEWS19 và US06. Hai mục này không tạo thẻ KB mới. Q16 cần K17 hoặc K22, Q17 cần K21, Q19 cần K18. So thẻ thắng theo toàn bộ tín hiệu và quy tắc chặn trong cùng phiên bản. Khi K21 đã thắng, không hỏi Q19 chỉ để thêm K18 có ưu tiên thấp hơn. Không tự thêm một thẻ vào bản phát hành khi người dùng bổ sung ngữ cảnh.
 
 ## Áp dụng theo nghĩa sự kiện ENG03
 
@@ -55,3 +58,9 @@ Kiểm đích và loại thao tác trước khi nhận thẻ. APP chỉ do chia 
 ### Tình huống kiểm thẻ theo phạm vi
 
 [TEST_R7 trong 33 ca dựng](../acceptance44.md) chỉ chấm thẻ chính. EXPECTED_RECIPIENT_DIFF là cờ thử về căn cứ độc lập cho khác bên nhận dự kiến, không phải HINT hay sự kiện mới của policy. Q04 YES đơn độc không được tạo cờ này. Kiểm cài đặt trước K07, K19 và K20 kể cả khi có tên dịch vụ. Không trộn thẻ từ hành động khác. Quyền nguồn, khớp đoạn trích và tính tương thích thẻ bổ trợ vẫn phải kiểm riêng.
+
+## R8 · Phân quyền
+
+`review_register` ghép từng phiên bản thẻ với claims và họ nguồn. Thu hồi luôn thắng bản ghim. [Điều kiện và thứ tự chọn thẻ](release-r8.md).
+
+`gap_intake` là luồng sự kiện mô phỏng trước lọc, chỉ để kiểm. `gap_queue` biểu diễn trạng thái nội bộ theo chủ đề, mốc sự kiện và cửa sổ 30 ngày. Không lấy trường kỳ vọng làm đầu vào bộ lọc. [Quyền, ngưỡng và cách tính lại](gaps.md).

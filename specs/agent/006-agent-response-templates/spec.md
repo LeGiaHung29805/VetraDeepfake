@@ -35,3 +35,9 @@ Chạy SIM_ONE cho VERIFY + MISS rồi sửa “Bạn cho biết” thành “Ve
 delivery URGENT ưu tiên hiển thị tức thời, chỉ thông báo khẩn một lần khi xuất hiện hoặc thay đổi thực sự. STATUS là cập nhật trạng thái, thông báo lịch sự mà không giành tiêu điểm. RESULT là phần kết quả có tiêu đề dễ tìm. Không mặc định mọi dòng là alert. Tránh đọc lặp lúc tải lại. Khi có lỗi chọn, nêu nhóm sai và cách sửa bằng chữ. Với dữ liệu bí mật, không đọc lại giá trị. Kiểm bằng bàn phím và trình đọc màn hình trên giao diện thật.
 
 [Chuẩn tham khảo, giới hạn và cách kiểm](../standards.md)
+
+## R8 · Phạm vi chờ duyệt
+
+Lời dẫn và thẻ bổ trợ đều phải qua kiểm quyền, cùng hành động và đúng thời điểm. Không nêu danh tính hay kết luận gian lận từ một dấu hiệu. Nếu xung đột với bước người dùng đã làm, bỏ lời dẫn không phù hợp và dùng mẫu cục bộ còn hiệu lực. Áp dụng cả khi mở lại hồ sơ.
+
+[Phiếu duyệt chung](../review-r8.md) · [Chỉ tiêu và phép so](../metrics.md#r8)

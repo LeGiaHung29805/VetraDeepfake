@@ -1,5 +1,7 @@
 # Danh mục đặc tả
 
+**[Duyệt Vee R8 · K23–K40, ca hợp lệ, đánh giá độc lập và kho thiếu tri thức](agent/review-r8.md)** · Dự thảo, chưa phát hành.
+
 Mỗi mảng đánh số riêng từ 001. Ghi đủ mảng và mã khi dẫn task, ví dụ `frontend/001 T001`. Xem [pipeline](PIPELINE.md) và [runbook nghiên cứu](research-runbook.md).
 
 

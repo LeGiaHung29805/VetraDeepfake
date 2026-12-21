@@ -30,3 +30,9 @@ Hai tab cùng chốt một hồ sơ. Tab đến sau đọc bản cục bộ, kh�
 | M001-04 | Độ trễ đến hành động đầu tiên | P50 và P95 từ lúc có bằng chứng, tách PAUSE | PAUSE không chờ KB hoặc LLM, P95 không tăng quá 10% so V2 |
 
 [Quyết định thiết kế](research.md) · [Danh sách duyệt](checklists/requirements.md)
+
+## R8 · Phạm vi chờ duyệt
+
+Ghim bản tri thức khi tạo hồ sơ, kiểm lại thu hồi khi đọc và giữ nguyên quyền, ngân sách, P1. R8 chỉ mô phỏng. Từ chối góp phản hồi không làm thay đổi kết quả. Tách hoàn toàn thao tác biên tập khỏi đường trả lời.
+
+[Phiếu duyệt chung](../review-r8.md) · [Chỉ tiêu và phép so](../metrics.md#r8)

@@ -40,3 +40,9 @@ Giữ PAY, đổi Q04 của ENG03 từ UNKNOWN sang YES. Kỳ vọng R06 chuyể
 ## Ranh giới của câu trả lời mới
 
 Q13 xác nhận PAY, Q14 hoặc Q15 xác nhận APP khi lời yêu cầu hướng đến chính người xem trong cùng sự việc. Nếu có PRESS cùng phạm vi, xét R02 hoặc R04. UNKNOWN không là NO. Q12 và Q16–Q19 không thêm đầu vào rủi ro cho 14 luật. Khi sửa Q12, phải kiểm lại phạm vi trước khi dùng tiếp lời khai phụ thuộc và không xóa bằng chứng độc lập.
+
+## R8 · Phạm vi chờ duyệt
+
+Đối chiếu 14 luật hiện có với [20 họ dễ cảnh báo nhầm](../007-agent-evaluation/benign.md). Kiểm riêng VERIFY hợp lý, PAUSE thừa, thiếu PAUSE và tính ổn định theo cách nói bằng M003-05 đến M003-08. Chỉ dùng tín hiệu cùng việc. Tên họ tình huống và nhãn dựng không tham gia tính luật.
+
+[Phiếu duyệt chung](../review-r8.md) · [Chỉ tiêu và phép so](../metrics.md#r8)

@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vee · mock_ratings",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "vee-review/0.4"
+    },
+    "scope": {
+      "const": "DRAFT_ONLY"
+    },
+    "kind": {
+      "const": "mock_ratings"
+    },
+    "locale": {
+      "const": "vi"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{1,48}$"
+          },
+          "item": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{1,48}$"
+          },
+          "first": {
+            "enum": [
+              "PAUSE",
+              "VERIFY",
+              "INSUFFICIENT",
+              "NO_MATCH"
+            ]
+          },
+          "second": {
+            "enum": [
+              "PAUSE",
+              "VERIFY",
+              "INSUFFICIENT",
+              "NO_MATCH"
+            ]
+          },
+          "arbiter": {
+            "anyOf": [
+              {
+                "enum": [
+                  "PAUSE",
+                  "VERIFY",
+                  "INSUFFICIENT",
+                  "NO_MATCH"
+                ]
+              },
+              {
+                "const": null
+              }
+            ]
+          },
+          "reference": {
+            "enum": [
+              "PAUSE",
+              "VERIFY",
+              "INSUFFICIENT",
+              "NO_MATCH"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "simulation": {
+            "const": true
+          },
+          "independent_review": {
+            "const": false
+          },
+          "reportable": {
+            "const": false
+          }
+        },
+        "required": [
+          "id",
+          "item",
+          "first",
+          "second",
+          "arbiter",
+          "reference",
+          "reason",
+          "simulation",
+          "independent_review",
+          "reportable"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true,
+      "minItems": 1,
+      "maxItems": 2000
+    }
+  },
+  "required": [
+    "format",
+    "scope",
+    "kind",
+    "locale",
+    "items"
+  ],
+  "additionalProperties": false
+}

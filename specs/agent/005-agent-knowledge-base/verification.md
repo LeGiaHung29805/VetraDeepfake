@@ -1,4 +1,4 @@
-# Đối chiếu báo chí và nguồn chính thức · K01–K22
+# Đối chiếu căn cứ · K01–K40
 
 [Danh mục](catalog.md) · [Dữ liệu kiểm chứng](samples/claims.json) · [Sổ nguồn](samples/sources.json) · [Kiểm điều kiện K01–K16](../007-agent-evaluation/samples/card_review.json)
 
@@ -529,3 +529,233 @@ Bản trước ghi “Thông tin trên mô tả là lời công bố của ngư�
 | Nguồn gốc · FTC | FTC · [Scammers use AI to enhance their family emergency schemes](https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes) · 2023-03-20 | Khuyến cáo trong bài gốc. Tình huống nhờ tiền khẩn và kiểm qua số đã biết. Không dùng bình luận người đọc. |
 
 Đối chiếu 2026-12-20 · 2 tài liệu · 2 nhóm nguồn · Chờ duyệt độc lập.
+
+## Rà K23–K40
+
+Nguồn kỹ thuật có thể là nghiên cứu gốc và tài liệu kỹ thuật. Bài kiểm chứng tình huống là ví dụ, không ước lượng tỷ lệ phổ biến. PRIMARY chỉ vai trò tài liệu trực tiếp gồm nghiên cứu, hướng dẫn hay khuyến cáo của cơ quan. Ngày xuất bản để null nếu chưa chuẩn hóa. Mỗi lời hướng dẫn là nội dung Vetra soạn. Với K23–K40, phép kiểm hai họ cho phép cùng loại tài liệu. Hai nghiên cứu hoặc hai bài kiểm chứng có thể dùng chung dữ liệu. Kiểm mối quan hệ đó trước khi duyệt. Riêng K29 và K31 dùng cùng hai bài, cần xem lại bằng chứng gốc và phân biệt rõ câu hỏi ai đã nói với câu hỏi đoạn trích thiếu gì. Tất cả nguồn mới chỉ được tham khảo. Không chuyển quyền sang sản phẩm hoặc nhà cung cấp.
+
+<a id="k23"></a>
+## K23 · Công bố AI và tín hiệu kỹ thuật cao
+
+Bản đăng có công bố về AI. Tín hiệu kỹ thuật cao cũng không cho biết mục đích sử dụng. Hãy xem phần nào được người đăng hoặc nền tảng ghi chú.
+
+Không suy gian lận hay kết luận nhãn giải thích mọi khung hình. Đối chiếu 2026-12-21 · 3 họ nguồn · Chờ người thứ hai duyệt.
+
+| Tài liệu | Họ | Vị trí | Phạm vi tham khảo |
+|---|---|---|---|
+| [T01 · NIST](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-4.pdf#page=33) | NIST | 3.2.2.2 và 3.2.2.3, giới hạn bộ phát hiện | Đọc điểm theo kênh và điều kiện. Không chuyển kết quả sang ngưỡng Vetra. |
+| [YT01 · YouTube Help](https://support.google.com/youtube/answer/14328491?hl=en) | YT | Automatic detection of AI content | YouTube có thể tự gắn nhãn AI. Chỉ dùng làm ví dụ về nguồn gắn nhãn. |
+| [PROV01 · C2PA](https://spec.c2pa.org/specifications/specifications/1.4/explainer/Explainer.html) | C2PA | mục 3.3 | Tách bằng chứng xuất xứ và tính đúng của nội dung. Vee không xác minh chữ ký trong mốc này. |
+
+<a id="k24"></a>
+## K24 · Điểm thấp vẫn cần xem xét yêu cầu
+
+Tín hiệu kỹ thuật thấp chưa xác minh người gửi. Hãy ưu tiên cảnh báo về yêu cầu cụ thể và kiểm tra qua kênh bạn đã biết.
+
+Gắn sau hướng dẫn hành động. Không tự tạo PAUSE. Đối chiếu 2026-12-21 · 3 họ nguồn · Chờ người thứ hai duyệt.
+
+| Tài liệu | Họ | Vị trí | Phạm vi tham khảo |
+|---|---|---|---|
+| [T01 · NIST](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-4.pdf#page=33) | NIST | 3.2.2.2 và 3.2.2.3, giới hạn bộ phát hiện | Đọc điểm theo kênh và điều kiện. Không chuyển kết quả sang ngưỡng Vetra. |
+| [US01 · FTC](https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes) | FTC | Khuyến cáo trong bài gốc | Tình huống nhờ tiền khẩn và kiểm qua số đã biết. Không dùng bình luận người đọc. |
+| [D09 · Công an Vĩnh Long](https://congan.vinhlong.gov.vn/canh-bao-phuong-thuc-thu-doan-cua-toi-pham/canh-bao-thu-doan-lua-dao-qua-cuoc-goi-gia-giong-bang-ai-7254.html) | MPS | Khuyến cáo xác minh khi được yêu cầu chuyển tiền | Kiểm tra người gửi qua kênh đã biết. Không suy danh tính từ giọng nói. |
+
+<a id="k25"></a>
+## K25 · Bản nén làm giảm chi tiết
+
+Bản đang xem bị hạn chế chi tiết. Nếu có bản gốc rõ hơn, bạn có thể phân tích lại để đối chiếu.
+
+Không suy bị sửa từ chất lượng thấp. Đối chiếu 2026-12-21 · 2 họ nguồn · Chờ người thứ hai duyệt.
+
+| Tài liệu | Họ | Vị trí | Phạm vi tham khảo |
+|---|---|---|---|
+| [T01 · NIST](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-4.pdf#page=33) | NIST | 3.2.2.2 và 3.2.2.3, giới hạn bộ phát hiện | Đọc điểm theo kênh và điều kiện. Không chuyển kết quả sang ngưỡng Vetra. |
+| [T02 · Rössler và cộng sự](https://arxiv.org/abs/1901.08971) | FFPP | Tóm tắt, các mức nén trong đánh giá | Biến thiên chất lượng video. Không nhận dạng cá nhân. |
+
+<a id="k26"></a>
+## K26 · Không đủ vùng mặt để đánh giá
+
+Hệ thống chưa có đủ hình ảnh khuôn mặt rõ để đánh giá phần này. Bạn có thể xem giới hạn của kênh còn lại nếu có.
+
+Không xác định danh tính hay suy thuộc tính cá nhân. Đối chiếu 2026-12-21 · 2 họ nguồn · Chờ người thứ hai duyệt.
+
+| Tài liệu | Họ | Vị trí | Phạm vi tham khảo |
+|---|---|---|---|
+| [T03 · NIST](https://pages.nist.gov/frvt/html/frvt_quality.html) | NIST | Các yếu tố chất lượng, góc mặt và biên ảnh | Căn cứ chọn ca chất lượng mặt. Đây không phải kiểm định Deepfake. |
+| [T08 · Google AI Edge](https://ai.google.dev/edge/mediapipe/solutions/vision/face_detector) | MEDIAPIPE | Tổng quan và cấu hình phát hiện mặt | Định vị mặt là bước riêng. Không sao chép ngưỡng mặc định. |
+
+<a id="k27"></a>
+## K27 · Có tiếng nhưng không đủ chất lượng
+
+Tệp có đường tiếng nhưng chất lượng chưa đủ để đánh giá giọng. Nếu có, hãy thử bản ít nhiễu hơn.
+
+Không áp ngưỡng SNR từ bài báo cho Vetra. Đối chiếu 2026-12-21 · 2 họ nguồn · Chờ người thứ hai duyệt.
+
+| Tài liệu | Họ | Vị trí | Phạm vi tham khảo |
+|---|---|---|---|
+| [T04 · Nhóm tác giả arXiv 2512.13744](https://arxiv.org/abs/2512.13744) | SNR | Tóm tắt, thực nghiệm theo SNR | Bản thảo về nhiễu. Không dùng kết quả làm ngưỡng cho tiếng Việt. |
+| [T06 · Pan và cộng sự · ISCA](https://www.isca-archive.org/interspeech_2022/pan22_interspeech.html) | ISCA22 | Tóm tắt, ảnh hưởng của nhiễu | Kiểm độ nhạy với tiếng nền, không lấy kết quả thay cho đánh giá trên Vetra. |
+
+<a id="k28"></a>
+## K28 · Kết quả hai kênh chưa thống nhất
+
+Dấu hiệu ở hình và tiếng chưa thống nhất. Hãy xem giới hạn của từng kênh và tìm bản gốc trước khi kết luận.
+
+Không tự chọn kênh đúng, tính trung bình hay sửa P1. Đối chiếu 2026-12-21 · 3 họ nguồn · Chờ người thứ hai duyệt.
+
+| Tài liệu | Họ | Vị trí | Phạm vi tham khảo |
+|---|---|---|---|
+| [T05 · Nhóm tác giả arXiv 2307.14491](https://arxiv.org/abs/2307.14491) | MODAL | Tóm tắt, giả mạo theo kênh | Phân biệt kênh bị tác động. Không xác nhận kênh nào đúng trong một clip. |
+| [T07 · Nhóm tác giả arXiv 2310.02234](https://arxiv.org/abs/2310.02234) | MISAV | Tóm tắt, biểu diễn chung và riêng theo kênh | Giới hạn tổng hợp tín hiệu âm thanh và hình ảnh. |
+| [T01 · NIST](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-4.pdf#page=33) | NIST | 3.2.2.2 và 3.2.2.3, giới hạn bộ phát hiện | Đọc điểm theo kênh và điều kiện. Không chuyển kết quả sang ngưỡng Vetra. |
+
+<a id="k29"></a>
+## K29 · Đối chiếu câu nói được gán cho người khác
+
+Hãy tìm bản phát biểu đầy đủ từ nơi công bố gốc và đối chiếu đúng câu. Tên trên hình chưa xác nhận ai đã nói.
+
+Không nhận diện người trong video. Đối chiếu 2026-12-21 · 2 họ nguồn · Chờ người thứ hai duyệt.
+
+| Tài liệu | Họ | Vị trí | Phạm vi tham khảo |
+|---|---|---|---|
+| [V01 · AFP Fact Check](https://factcheck.afp.com/doc.afp.com.36JN9JC) | AFP | Đối chiếu bản dài và lời phát biểu | Ví dụ về tác động của việc cắt đoạn. Không gán động cơ. |
+| [V04 · Full Fact](https://fullfact.org/politics/sadiq-khan-labour-antisemitic/) | FULLFACT | So đoạn rút gọn với bản đủ | Kiểm phần trước và sau phát biểu. |
+
+<a id="k30"></a>
+## K30 · Ngày đăng và thời điểm sự kiện
+
+Hãy đối chiếu mốc thời gian, địa điểm và chú thích với bản đăng trước. Ngày đăng lại chưa chứng minh ngày quay.
+
+Không tự gửi khung hình ra ngoài. Khác ngày chưa chứng minh giả. Đối chiếu 2026-12-21 · 2 họ nguồn · Chờ người thứ hai duyệt.
+
+| Tài liệu | Họ | Vị trí | Phạm vi tham khảo |
+|---|---|---|---|
+| [V03 · AFP Fact Check](https://factcheck.afp.com/doc.afp.com.33DR3EP) | AFP | Truy thời điểm và ngữ cảnh đoạn cũ | Ngày đăng lại khác ngày ghi hình. |
+| [PROV01 · C2PA](https://spec.c2pa.org/specifications/specifications/1.4/explainer/Explainer.html) | C2PA | mục 3.3 | Tách bằng chứng xuất xứ và tính đúng của nội dung. Vee không xác minh chữ ký trong mốc này. |
+| [NEWS10 · AFP Fact Check](https://factcheck.afp.com/doc.afp.com.36RH9NV) | AFP | Ví dụ đối chiếu khung hình với các bản đăng năm 2016 | Tìm bản trước và ngữ cảnh. Không xem kết quả sớm nhất là bằng chứng chắc chắn về tác giả. |
+
+<a id="k31"></a>
+## K31 · Đoạn trích thiếu ngữ cảnh
+
+Bạn có thể xem đoạn ngay trước và sau lời trích để kiểm tra điều kiện, phủ định hoặc lời đính chính bị bỏ sót.
+
+Không suy động cơ cắt ghép. Đối chiếu 2026-12-21 · 2 họ nguồn · Chờ người thứ hai duyệt.
+
+| Tài liệu | Họ | Vị trí | Phạm vi tham khảo |
+|---|---|---|---|
+| [V04 · Full Fact](https://fullfact.org/politics/sadiq-khan-labour-antisemitic/) | FULLFACT | So đoạn rút gọn với bản đủ | Kiểm phần trước và sau phát biểu. |
+| [V01 · AFP Fact Check](https://factcheck.afp.com/doc.afp.com.36JN9JC) | AFP | Đối chiếu bản dài và lời phát biểu | Ví dụ về tác động của việc cắt đoạn. Không gán động cơ. |
+
+<a id="k32"></a>
+## K32 · Quảng cáo gắn tên chuyên gia
+
+Hãy kiểm tra thông tin bảo trợ qua kênh do chính người hoặc tổ chức đó công bố. Hình ảnh trong quảng cáo chưa đủ xác nhận họ đồng ý.
+
+Không kết luận sản phẩm hoặc cá nhân gian lận. Đối chiếu 2026-12-21 · 2 họ nguồn · Chờ người thứ hai duyệt.
+
+| Tài liệu | Họ | Vị trí | Phạm vi tham khảo |
+|---|---|---|---|
+| [V06 · FTC](https://consumer.ftc.gov/consumer-alerts/2024/04/did-celebrity-really-endorse-maybe-not) | FTC | Phần chính trước bình luận | Kiểm chứng tuyên bố bảo trợ trong quảng cáo. |
+| [V07 · Cổng thông tin an toàn thông tin Nghệ An](https://naict.tttt.nghean.gov.vn/attt/series-diem-tin-tuan-09-09-15-09-2024-lua-dao-chiem-doat-tai-san-ngay-cang-tinh-vi-1190.html) | CHORAY | Mục mạo danh bác sĩ Bệnh viện Chợ Rẫy | Tình huống quảng cáo mạo danh tại Việt Nam. Không xác minh chuyên môn. |
+
+<a id="k33"></a>
+## K33 · Phụ đề và lời gốc có thể khác nhau
+
+Hãy so phần phụ đề với lời gốc hoặc một bản dịch đáng tin cậy, nhất là các từ phủ định và điều kiện.
+
+Không coi giọng địa phương hay phụ đề tự động là bằng chứng sai. Đối chiếu 2026-12-21 · 2 họ nguồn · Chờ người thứ hai duyệt.
+
+| Tài liệu | Họ | Vị trí | Phạm vi tham khảo |
+|---|---|---|---|
+| [V02 · AFP Fact Check](https://factcheck.afp.com/doc.afp.com.36X39BM) | AFP | Đối chiếu tiếng gốc và phụ đề | Minh họa sai lệch phụ đề, không khái quát theo ngôn ngữ. |
+| [YT02 · YouTube Help](https://support.google.com/youtube/answer/15569972?hl=en) | YT | Đoạn mở đầu và chuyển giữa bản gốc, bản lồng tiếng | Nhãn auto-dubbed có thể xuất hiện ở phần mô tả. Nếu có thể, so hai đường tiếng. |
+
+<a id="k34"></a>
+## K34 · Châm biếm và cảnh tái dựng
+
+Hãy xem mô tả và mục đích của bản dựng trước khi dùng đoạn này làm bằng chứng về một sự kiện.
+
+Không suy nhãn châm biếm chứng minh mọi chi tiết đều hư cấu. Đối chiếu 2026-12-21 · 2 họ nguồn · Chờ người thứ hai duyệt.
+
+| Tài liệu | Họ | Vị trí | Phạm vi tham khảo |
+|---|---|---|---|
+| [V05 · Full Fact](https://fullfact.org/online/satirical-video-wef-davos-swearing/) | FULLFACT | Đối chiếu tác giả và ngữ cảnh hài | Phân biệt minh họa với ghi hình sự kiện. |
+| [YT01 · YouTube Help](https://support.google.com/youtube/answer/14328491?hl=en) | YT | Automatic detection of AI content | YouTube có thể tự gắn nhãn AI. Chỉ dùng làm ví dụ về nguồn gắn nhãn. |
+
+<a id="k35"></a>
+## K35 · Yêu cầu chia sẻ màn hình
+
+Hãy hoãn chia sẻ màn hình với bên hỗ trợ chưa xác minh. Tự liên hệ dịch vụ qua kênh chính thức trước khi tiếp tục.
+
+Xem màn hình không đồng nghĩa điều khiển thiết bị. Đối chiếu 2026-12-21 · 3 họ nguồn · Chờ người thứ hai duyệt.
+
+| Tài liệu | Họ | Vị trí | Phạm vi tham khảo |
+|---|---|---|---|
+| [D02 · Financial Conduct Authority](https://www.fca.org.uk/consumers/screen-sharing-scams) | FCA | What are screen sharing scams, How to protect yourself | Rủi ro lộ thông tin trong cuộc gọi bất ngờ. Không dùng thủ tục tố cáo của Anh ở Việt Nam. |
+| [US06 · FTC](https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams) | FTC | What tech support scams look like | Yêu cầu cho phép điều khiển thiết bị từ xa trong cuộc gọi hỗ trợ bất ngờ. Không đồng nhất xem màn hình và điều khiển. |
+| [D03 · Australian Signals Directorate · ACSC](https://www.cyber.gov.au/alert/australian-businesses-targeted-with-fake-it-support-calls) | ASD | Alert, mô tả giả danh hỗ trợ và truy cập từ xa | Ca tổ chức tại Úc. Không đồng nhất chia sẻ màn hình với quyền điều khiển. |
+
+<a id="k36"></a>
+## K36 · Chuyển sang kênh liên lạc khác
+
+Nếu được đề nghị đổi nơi liên lạc, hãy xác nhận lại qua kênh cũ mà bạn đã biết trước khi làm theo yêu cầu mới.
+
+Đổi kênh không tự tạo rủi ro hoặc đổi hành động. Đối chiếu 2026-12-21 · 2 họ nguồn · Chờ người thứ hai duyệt.
+
+| Tài liệu | Họ | Vị trí | Phạm vi tham khảo |
+|---|---|---|---|
+| [D04 · Scamwatch](https://www.scamwatch.gov.au/types-of-scams/relationship-scams) | ACCC | Chuyển từ nền tảng ban đầu sang ứng dụng nhắn tin | Tình huống đặc thù quan hệ trực tuyến. Chuyển kênh riêng lẻ chưa đủ kết luận. |
+| [D07 · Scamwatch](https://www.scamwatch.gov.au/stop-check-protect) | ACCC | Check và Protect | Xác minh qua kênh độc lập trước hành động. Không sử dụng số nóng nước ngoài. |
+| [D08 · Bộ Công an](https://www.mps.gov.vn/bai-viet/canh-bao-thu-doan-lua-dao-bat-coc-online-nham-vao-nguoi-tre-1793524412) | MPS | Khuyến cáo khi bị ép giữ bí mật và cô lập | Phân biệt chỉ dẫn cắt liên lạc với bảo vệ thông tin riêng tư. |
+
+<a id="k37"></a>
+## K37 · Bị ngăn kiểm tra với người khác
+
+Nếu bị ngăn kiểm tra với người khác, hãy dừng cuộc trao đổi để tự xác minh qua một đầu mối tin cậy.
+
+Không tự suy PRESS từ yêu cầu giữ kín. Đối chiếu 2026-12-21 · 2 họ nguồn · Chờ người thứ hai duyệt.
+
+| Tài liệu | Họ | Vị trí | Phạm vi tham khảo |
+|---|---|---|---|
+| [D01 · Công an Hà Tĩnh](https://congan.hatinh.gov.vn/tin-tuc-su-kien/an-ninh-trat-tu/canh-giac-voi-thu-doan-lua-dao-mao-danh-cong-an-yeu-cau-chuyen-tien-1745490536.caht) | MPS | Đoạn yêu cầu giữ bí mật | Ví dụ cô lập kết hợp yêu cầu hành động. Không coi bảo mật thông thường là gian lận. |
+| [D08 · Bộ Công an](https://www.mps.gov.vn/bai-viet/canh-bao-thu-doan-lua-dao-bat-coc-online-nham-vao-nguoi-tre-1793524412) | MPS | Khuyến cáo khi bị ép giữ bí mật và cô lập | Phân biệt chỉ dẫn cắt liên lạc với bảo vệ thông tin riêng tư. |
+| [D05 · FTC](https://consumer.ftc.gov/articles/how-avoid-government-impersonation-scam) | FTC | Kiểm tra liên hệ qua kênh tìm độc lập | Nguyên tắc đối chiếu, không suy quy trình pháp lý Việt Nam. |
+
+<a id="k38"></a>
+## K38 · Người liên hệ tự nhận đại diện tổ chức
+
+Hãy tìm thông tin liên hệ công khai của đơn vị và hỏi lại về yêu cầu. Tên hiển thị hoặc chức danh chưa xác minh tư cách người gửi.
+
+Không khẳng định quy trình của mọi tổ chức giống nhau. Đối chiếu 2026-12-21 · 3 họ nguồn · Chờ người thứ hai duyệt.
+
+| Tài liệu | Họ | Vị trí | Phạm vi tham khảo |
+|---|---|---|---|
+| [D05 · FTC](https://consumer.ftc.gov/articles/how-avoid-government-impersonation-scam) | FTC | Kiểm tra liên hệ qua kênh tìm độc lập | Nguyên tắc đối chiếu, không suy quy trình pháp lý Việt Nam. |
+| [D01 · Công an Hà Tĩnh](https://congan.hatinh.gov.vn/tin-tuc-su-kien/an-ninh-trat-tu/canh-giac-voi-thu-doan-lua-dao-mao-danh-cong-an-yeu-cau-chuyen-tien-1745490536.caht) | MPS | Đoạn yêu cầu giữ bí mật | Ví dụ cô lập kết hợp yêu cầu hành động. Không coi bảo mật thông thường là gian lận. |
+| [D07 · Scamwatch](https://www.scamwatch.gov.au/stop-check-protect) | ACCC | Check và Protect | Xác minh qua kênh độc lập trước hành động. Không sử dụng số nóng nước ngoài. |
+
+<a id="k39"></a>
+## K39 · Đã chia sẻ màn hình
+
+Nếu phiên chia sẻ vẫn mở, hãy dừng chia sẻ. Kiểm tra thông tin có thể đã hiện và liên hệ dịch vụ liên quan qua kênh chính thức nếu cần hỗ trợ.
+
+Không khẳng định đã mất tiền, lộ mã hay bị điều khiển. Đối chiếu 2026-12-21 · 2 họ nguồn · Chờ người thứ hai duyệt.
+
+| Tài liệu | Họ | Vị trí | Phạm vi tham khảo |
+|---|---|---|---|
+| [D02 · Financial Conduct Authority](https://www.fca.org.uk/consumers/screen-sharing-scams) | FCA | What are screen sharing scams, How to protect yourself | Rủi ro lộ thông tin trong cuộc gọi bất ngờ. Không dùng thủ tục tố cáo của Anh ở Việt Nam. |
+| [US02 · FTC](https://consumer.ftc.gov/articles/what-do-if-you-were-scammed) | FTC | Bank transfers, wire transfers và phần cung cấp thông tin tài khoản | Đối chiếu bước báo ngân hàng hoặc đơn vị chuyển tiền và đổi mật khẩu bị lộ. Không áp dụng luật hoàn tiền Hoa Kỳ. |
+| [US06 · FTC](https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams) | FTC | What tech support scams look like | Yêu cầu cho phép điều khiển thiết bị từ xa trong cuộc gọi hỗ trợ bất ngờ. Không đồng nhất xem màn hình và điều khiển. |
+
+<a id="k40"></a>
+## K40 · Đã cài ứng dụng theo yêu cầu
+
+Hãy ngừng làm theo chỉ dẫn chưa xác minh. Kiểm tra ứng dụng với bộ phận hỗ trợ chính thức và dùng công cụ bảo vệ phù hợp với thiết bị.
+
+Không suy có mã độc, không chỉ dẫn xóa dữ liệu hoặc đặt lại thiết bị. Đối chiếu 2026-12-21 · 3 họ nguồn · Chờ người thứ hai duyệt.
+
+| Tài liệu | Họ | Vị trí | Phạm vi tham khảo |
+|---|---|---|---|
+| [US02 · FTC](https://consumer.ftc.gov/articles/what-do-if-you-were-scammed) | FTC | Bank transfers, wire transfers và phần cung cấp thông tin tài khoản | Đối chiếu bước báo ngân hàng hoặc đơn vị chuyển tiền và đổi mật khẩu bị lộ. Không áp dụng luật hoàn tiền Hoa Kỳ. |
+| [D06 · Google Account Help](https://support.google.com/accounts/answer/9924802?hl=en) | GOOGLE_ACCOUNT | Hướng dẫn theo thiết bị và kiểm tra phần mềm | Chỉ tham khảo theo nền tảng phù hợp. Không tự kết luận ứng dụng độc hại. |
+| [D03 · Australian Signals Directorate · ACSC](https://www.cyber.gov.au/alert/australian-businesses-targeted-with-fake-it-support-calls) | ASD | Alert, mô tả giả danh hỗ trợ và truy cập từ xa | Ca tổ chức tại Úc. Không đồng nhất chia sẻ màn hình với quyền điều khiển. |

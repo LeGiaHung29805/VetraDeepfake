@@ -1,5 +1,7 @@
 # Phiếu duyệt Vee · ENG03 v4.4
 
+**[Duyệt Vee R8 · K23–K40, ca hợp lệ, đánh giá độc lập và kho thiếu tri thức](review-r8.md)** · Dự thảo, chưa phát hành.
+
 **Điểm cần duyệt trước.** Giữ ML0 và một Vee. 002–005 xử lý tại chỗ, 006 chỉ diễn đạt nếu qua [toàn bộ điều kiện 001](001-agent-orchestration/contracts/orchestration.md). NLP chuyên sâu và kho dữ liệu lớn nằm trong [phụ lục 002](002-agent-data-foundation/spec.md). Các tình huống có mã QB-C.2 bên dưới dùng để đọc lại kịch bản cũ.
 
 **Vì sao càng nhiều tri thức tốt thì có thể gọi ít hơn?** Cùng một lời yêu cầu trả phí thu hồi tiền, khi thiếu thẻ, V3 có thể dùng một lượt nếu đủ điều kiện. Khi K21 hợp lệ đã được phát hành cho hồ sơ mới, Vee dùng mẫu kèm nguồn, tốn 0 lượt. Càng nhiều người dùng có thể gợi ý thêm chủ đề. Việc giảm lượt phụ thuộc số ca được thẻ đã kiểm chứng bao phủ đúng. [Xem ba lần phát lại](007-agent-evaluation/spec.md).
@@ -23,7 +25,7 @@ Ghi người duyệt, ngày, commit, phiên bản, quyết định, ngoại lệ
 
 ## Bổ sung sau đối chiếu công khai
 
-Đọc [bảng đối chiếu chuẩn](standards.md) và [đối chiếu K01–K22](005-agent-knowledge-base/verification.md). Bản hiện tại dùng 22 thẻ dự thảo. TEST_R7 giữ K04 và K05 ở trạng thái thu hồi. Các mẫu có cùng mã TEST_R4 ở đây phục vụ phát lại kịch bản cũ với thứ tự ưu tiên mới. Khi triển khai, luôn tạo định danh phát hành mới cho mọi thay đổi nội dung hoặc ưu tiên. Không sửa bản đã phát hành.
+Đọc [bảng đối chiếu chuẩn](standards.md) và [đối chiếu K01–K40](005-agent-knowledge-base/verification.md). Bản R7 dùng 22 thẻ dự thảo. R8 có thêm 18 thẻ chờ duyệt. TEST_R7 giữ K04 và K05 ở trạng thái thu hồi. Các mẫu có cùng mã TEST_R4 ở đây phục vụ phát lại kịch bản cũ với thứ tự ưu tiên mới. Khi triển khai, luôn tạo định danh phát hành mới cho mọi thay đổi nội dung hoặc ưu tiên. Không sửa bản đã phát hành.
 
 ## Những thay đổi cần quyết định
 

@@ -1,0 +1,2620 @@
+{
+  "format": "vee-review/0.4",
+  "scope": "DRAFT_ONLY",
+  "kind": "card_probes",
+  "locale": "vi",
+  "items": [
+    {
+      "id": "K23_MATCH",
+      "kind": "MATCH",
+      "card": "K23",
+      "action": "NO_MATCH",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "AI_DECLARED",
+        "DISCLOSE",
+        "TECH_HIGH"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": true,
+      "external_calls": 0
+    },
+    {
+      "id": "K23_MISSING",
+      "kind": "MISSING",
+      "card": "K23",
+      "action": "NO_MATCH",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "DISCLOSE",
+        "TECH_HIGH"
+      ],
+      "unconfirmed": [],
+      "other_scope": [
+        "AI_DECLARED"
+      ],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K23_BLOCKED",
+      "kind": "BLOCKED",
+      "card": "K23",
+      "action": "NO_MATCH",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "AI_DECLARED",
+        "DISCLOSE",
+        "TECH_HIGH",
+        "LABEL_DISPUTED"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K23_WRONG_ACTION",
+      "kind": "WRONG_ACTION",
+      "card": "K23",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "AI_DECLARED",
+        "DISCLOSE",
+        "TECH_HIGH"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K23_UNCONFIRMED",
+      "kind": "UNCONFIRMED",
+      "card": "K23",
+      "action": "NO_MATCH",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "DISCLOSE",
+        "TECH_HIGH"
+      ],
+      "unconfirmed": [
+        "AI_DECLARED"
+      ],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K23_REVOKED",
+      "kind": "REVOKED",
+      "card": "K23",
+      "action": "NO_MATCH",
+      "release": "TEST_R8",
+      "grant": "REVOKED",
+      "signals": [
+        "AI_DECLARED",
+        "DISCLOSE",
+        "TECH_HIGH"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K23_EXPIRED",
+      "kind": "EXPIRED",
+      "card": "K23",
+      "action": "NO_MATCH",
+      "release": "TEST_R8",
+      "grant": "EXPIRED",
+      "signals": [
+        "AI_DECLARED",
+        "DISCLOSE",
+        "TECH_HIGH"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K23_NO_RIGHTS",
+      "kind": "NO_RIGHTS",
+      "card": "K23",
+      "action": "NO_MATCH",
+      "release": "TEST_R8",
+      "grant": "NO_RIGHTS",
+      "signals": [
+        "AI_DECLARED",
+        "DISCLOSE",
+        "TECH_HIGH"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K23_OLD_PIN",
+      "kind": "OLD_PIN",
+      "card": "K23",
+      "action": "NO_MATCH",
+      "release": "TEST_R7",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "AI_DECLARED",
+        "DISCLOSE",
+        "TECH_HIGH"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K24_MATCH",
+      "kind": "MATCH",
+      "card": "K24",
+      "action": "PAUSE",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "TECH_LOW",
+        "RISK_REQUEST",
+        "AUTH"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": true,
+      "external_calls": 0
+    },
+    {
+      "id": "K24_MISSING",
+      "kind": "MISSING",
+      "card": "K24",
+      "action": "PAUSE",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "RISK_REQUEST",
+        "AUTH"
+      ],
+      "unconfirmed": [],
+      "other_scope": [
+        "TECH_LOW"
+      ],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K24_BLOCKED",
+      "kind": "BLOCKED",
+      "card": "K24",
+      "action": "PAUSE",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "TECH_LOW",
+        "RISK_REQUEST",
+        "AUTH",
+        "TECH_ABSTAIN"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K24_WRONG_ACTION",
+      "kind": "WRONG_ACTION",
+      "card": "K24",
+      "action": "NO_MATCH",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "TECH_LOW",
+        "RISK_REQUEST",
+        "AUTH"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K24_UNCONFIRMED",
+      "kind": "UNCONFIRMED",
+      "card": "K24",
+      "action": "PAUSE",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "RISK_REQUEST",
+        "AUTH"
+      ],
+      "unconfirmed": [
+        "TECH_LOW"
+      ],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K24_REVOKED",
+      "kind": "REVOKED",
+      "card": "K24",
+      "action": "PAUSE",
+      "release": "TEST_R8",
+      "grant": "REVOKED",
+      "signals": [
+        "TECH_LOW",
+        "RISK_REQUEST",
+        "AUTH"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K24_EXPIRED",
+      "kind": "EXPIRED",
+      "card": "K24",
+      "action": "PAUSE",
+      "release": "TEST_R8",
+      "grant": "EXPIRED",
+      "signals": [
+        "TECH_LOW",
+        "RISK_REQUEST",
+        "AUTH"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K24_NO_RIGHTS",
+      "kind": "NO_RIGHTS",
+      "card": "K24",
+      "action": "PAUSE",
+      "release": "TEST_R8",
+      "grant": "NO_RIGHTS",
+      "signals": [
+        "TECH_LOW",
+        "RISK_REQUEST",
+        "AUTH"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K24_OLD_PIN",
+      "kind": "OLD_PIN",
+      "card": "K24",
+      "action": "PAUSE",
+      "release": "TEST_R7",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "TECH_LOW",
+        "RISK_REQUEST",
+        "AUTH"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K25_MATCH",
+      "kind": "MATCH",
+      "card": "K25",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "COMPRESSION_LIMIT"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": true,
+      "external_calls": 0
+    },
+    {
+      "id": "K25_MISSING",
+      "kind": "MISSING",
+      "card": "K25",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [],
+      "unconfirmed": [],
+      "other_scope": [
+        "COMPRESSION_LIMIT"
+      ],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K25_BLOCKED",
+      "kind": "BLOCKED",
+      "card": "K25",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "COMPRESSION_LIMIT",
+        "ORIGINAL_CLEAR"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K25_WRONG_ACTION",
+      "kind": "WRONG_ACTION",
+      "card": "K25",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "COMPRESSION_LIMIT"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K25_UNCONFIRMED",
+      "kind": "UNCONFIRMED",
+      "card": "K25",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [],
+      "unconfirmed": [
+        "COMPRESSION_LIMIT"
+      ],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K25_REVOKED",
+      "kind": "REVOKED",
+      "card": "K25",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "REVOKED",
+      "signals": [
+        "COMPRESSION_LIMIT"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K25_EXPIRED",
+      "kind": "EXPIRED",
+      "card": "K25",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "EXPIRED",
+      "signals": [
+        "COMPRESSION_LIMIT"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K25_NO_RIGHTS",
+      "kind": "NO_RIGHTS",
+      "card": "K25",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "NO_RIGHTS",
+      "signals": [
+        "COMPRESSION_LIMIT"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K25_OLD_PIN",
+      "kind": "OLD_PIN",
+      "card": "K25",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R7",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "COMPRESSION_LIMIT"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K26_MATCH",
+      "kind": "MATCH",
+      "card": "K26",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "FACE_INSUFFICIENT"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": true,
+      "external_calls": 0
+    },
+    {
+      "id": "K26_MISSING",
+      "kind": "MISSING",
+      "card": "K26",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [],
+      "unconfirmed": [],
+      "other_scope": [
+        "FACE_INSUFFICIENT"
+      ],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K26_BLOCKED",
+      "kind": "BLOCKED",
+      "card": "K26",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "FACE_INSUFFICIENT",
+        "FACE_USABLE"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K26_WRONG_ACTION",
+      "kind": "WRONG_ACTION",
+      "card": "K26",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "FACE_INSUFFICIENT"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K26_UNCONFIRMED",
+      "kind": "UNCONFIRMED",
+      "card": "K26",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [],
+      "unconfirmed": [
+        "FACE_INSUFFICIENT"
+      ],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K26_REVOKED",
+      "kind": "REVOKED",
+      "card": "K26",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "REVOKED",
+      "signals": [
+        "FACE_INSUFFICIENT"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K26_EXPIRED",
+      "kind": "EXPIRED",
+      "card": "K26",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "EXPIRED",
+      "signals": [
+        "FACE_INSUFFICIENT"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K26_NO_RIGHTS",
+      "kind": "NO_RIGHTS",
+      "card": "K26",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "NO_RIGHTS",
+      "signals": [
+        "FACE_INSUFFICIENT"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K26_OLD_PIN",
+      "kind": "OLD_PIN",
+      "card": "K26",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R7",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "FACE_INSUFFICIENT"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K27_MATCH",
+      "kind": "MATCH",
+      "card": "K27",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "AUDIO_UNREADABLE"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": true,
+      "external_calls": 0
+    },
+    {
+      "id": "K27_MISSING",
+      "kind": "MISSING",
+      "card": "K27",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [],
+      "unconfirmed": [],
+      "other_scope": [
+        "AUDIO_UNREADABLE"
+      ],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K27_BLOCKED",
+      "kind": "BLOCKED",
+      "card": "K27",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "AUDIO_UNREADABLE",
+        "AUDIO_USABLE"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K27_WRONG_ACTION",
+      "kind": "WRONG_ACTION",
+      "card": "K27",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "AUDIO_UNREADABLE"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K27_UNCONFIRMED",
+      "kind": "UNCONFIRMED",
+      "card": "K27",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [],
+      "unconfirmed": [
+        "AUDIO_UNREADABLE"
+      ],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K27_REVOKED",
+      "kind": "REVOKED",
+      "card": "K27",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "REVOKED",
+      "signals": [
+        "AUDIO_UNREADABLE"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K27_EXPIRED",
+      "kind": "EXPIRED",
+      "card": "K27",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "EXPIRED",
+      "signals": [
+        "AUDIO_UNREADABLE"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K27_NO_RIGHTS",
+      "kind": "NO_RIGHTS",
+      "card": "K27",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "NO_RIGHTS",
+      "signals": [
+        "AUDIO_UNREADABLE"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K27_OLD_PIN",
+      "kind": "OLD_PIN",
+      "card": "K27",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R7",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "AUDIO_UNREADABLE"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K28_MATCH",
+      "kind": "MATCH",
+      "card": "K28",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "CHANNEL_DISAGREEMENT",
+        "BOTH_USABLE"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": true,
+      "external_calls": 0
+    },
+    {
+      "id": "K28_MISSING",
+      "kind": "MISSING",
+      "card": "K28",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "BOTH_USABLE"
+      ],
+      "unconfirmed": [],
+      "other_scope": [
+        "CHANNEL_DISAGREEMENT"
+      ],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K28_BLOCKED",
+      "kind": "BLOCKED",
+      "card": "K28",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "CHANNEL_DISAGREEMENT",
+        "BOTH_USABLE",
+        "TECH_ABSTAIN"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K28_WRONG_ACTION",
+      "kind": "WRONG_ACTION",
+      "card": "K28",
+      "action": "PAUSE",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "CHANNEL_DISAGREEMENT",
+        "BOTH_USABLE"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K28_UNCONFIRMED",
+      "kind": "UNCONFIRMED",
+      "card": "K28",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "BOTH_USABLE"
+      ],
+      "unconfirmed": [
+        "CHANNEL_DISAGREEMENT"
+      ],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K28_REVOKED",
+      "kind": "REVOKED",
+      "card": "K28",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "REVOKED",
+      "signals": [
+        "CHANNEL_DISAGREEMENT",
+        "BOTH_USABLE"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K28_EXPIRED",
+      "kind": "EXPIRED",
+      "card": "K28",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "EXPIRED",
+      "signals": [
+        "CHANNEL_DISAGREEMENT",
+        "BOTH_USABLE"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K28_NO_RIGHTS",
+      "kind": "NO_RIGHTS",
+      "card": "K28",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "NO_RIGHTS",
+      "signals": [
+        "CHANNEL_DISAGREEMENT",
+        "BOTH_USABLE"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K28_OLD_PIN",
+      "kind": "OLD_PIN",
+      "card": "K28",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R7",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "CHANNEL_DISAGREEMENT",
+        "BOTH_USABLE"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K29_MATCH",
+      "kind": "MATCH",
+      "card": "K29",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "ATTRIBUTION_GAP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": true,
+      "external_calls": 0
+    },
+    {
+      "id": "K29_MISSING",
+      "kind": "MISSING",
+      "card": "K29",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [],
+      "unconfirmed": [],
+      "other_scope": [
+        "ATTRIBUTION_GAP"
+      ],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K29_BLOCKED",
+      "kind": "BLOCKED",
+      "card": "K29",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "ATTRIBUTION_GAP",
+        "ORIGINAL_CONFIRMED"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K29_WRONG_ACTION",
+      "kind": "WRONG_ACTION",
+      "card": "K29",
+      "action": "PAUSE",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "ATTRIBUTION_GAP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K29_UNCONFIRMED",
+      "kind": "UNCONFIRMED",
+      "card": "K29",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [],
+      "unconfirmed": [
+        "ATTRIBUTION_GAP"
+      ],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K29_REVOKED",
+      "kind": "REVOKED",
+      "card": "K29",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "REVOKED",
+      "signals": [
+        "ATTRIBUTION_GAP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K29_EXPIRED",
+      "kind": "EXPIRED",
+      "card": "K29",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "EXPIRED",
+      "signals": [
+        "ATTRIBUTION_GAP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K29_NO_RIGHTS",
+      "kind": "NO_RIGHTS",
+      "card": "K29",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "NO_RIGHTS",
+      "signals": [
+        "ATTRIBUTION_GAP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K29_OLD_PIN",
+      "kind": "OLD_PIN",
+      "card": "K29",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R7",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "ATTRIBUTION_GAP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K30_MATCH",
+      "kind": "MATCH",
+      "card": "K30",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "DATE_CONTEXT_GAP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": true,
+      "external_calls": 0
+    },
+    {
+      "id": "K30_MISSING",
+      "kind": "MISSING",
+      "card": "K30",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [],
+      "unconfirmed": [],
+      "other_scope": [
+        "DATE_CONTEXT_GAP"
+      ],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K30_BLOCKED",
+      "kind": "BLOCKED",
+      "card": "K30",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "DATE_CONTEXT_GAP",
+        "DATE_RESOLVED"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K30_WRONG_ACTION",
+      "kind": "WRONG_ACTION",
+      "card": "K30",
+      "action": "PAUSE",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "DATE_CONTEXT_GAP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K30_UNCONFIRMED",
+      "kind": "UNCONFIRMED",
+      "card": "K30",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [],
+      "unconfirmed": [
+        "DATE_CONTEXT_GAP"
+      ],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K30_REVOKED",
+      "kind": "REVOKED",
+      "card": "K30",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "REVOKED",
+      "signals": [
+        "DATE_CONTEXT_GAP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K30_EXPIRED",
+      "kind": "EXPIRED",
+      "card": "K30",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "EXPIRED",
+      "signals": [
+        "DATE_CONTEXT_GAP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K30_NO_RIGHTS",
+      "kind": "NO_RIGHTS",
+      "card": "K30",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "NO_RIGHTS",
+      "signals": [
+        "DATE_CONTEXT_GAP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K30_OLD_PIN",
+      "kind": "OLD_PIN",
+      "card": "K30",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R7",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "DATE_CONTEXT_GAP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K31_MATCH",
+      "kind": "MATCH",
+      "card": "K31",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "CLIP_CONTEXT_GAP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": true,
+      "external_calls": 0
+    },
+    {
+      "id": "K31_MISSING",
+      "kind": "MISSING",
+      "card": "K31",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [],
+      "unconfirmed": [],
+      "other_scope": [
+        "CLIP_CONTEXT_GAP"
+      ],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K31_BLOCKED",
+      "kind": "BLOCKED",
+      "card": "K31",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "CLIP_CONTEXT_GAP",
+        "FULL_CONTEXT_CHECKED"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K31_WRONG_ACTION",
+      "kind": "WRONG_ACTION",
+      "card": "K31",
+      "action": "PAUSE",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "CLIP_CONTEXT_GAP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K31_UNCONFIRMED",
+      "kind": "UNCONFIRMED",
+      "card": "K31",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [],
+      "unconfirmed": [
+        "CLIP_CONTEXT_GAP"
+      ],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K31_REVOKED",
+      "kind": "REVOKED",
+      "card": "K31",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "REVOKED",
+      "signals": [
+        "CLIP_CONTEXT_GAP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K31_EXPIRED",
+      "kind": "EXPIRED",
+      "card": "K31",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "EXPIRED",
+      "signals": [
+        "CLIP_CONTEXT_GAP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K31_NO_RIGHTS",
+      "kind": "NO_RIGHTS",
+      "card": "K31",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "NO_RIGHTS",
+      "signals": [
+        "CLIP_CONTEXT_GAP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K31_OLD_PIN",
+      "kind": "OLD_PIN",
+      "card": "K31",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R7",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "CLIP_CONTEXT_GAP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K32_MATCH",
+      "kind": "MATCH",
+      "card": "K32",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "ENDORSEMENT_GAP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": true,
+      "external_calls": 0
+    },
+    {
+      "id": "K32_MISSING",
+      "kind": "MISSING",
+      "card": "K32",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [],
+      "unconfirmed": [],
+      "other_scope": [
+        "ENDORSEMENT_GAP"
+      ],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K32_BLOCKED",
+      "kind": "BLOCKED",
+      "card": "K32",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "ENDORSEMENT_GAP",
+        "ENDORSEMENT_CHECKED"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K32_WRONG_ACTION",
+      "kind": "WRONG_ACTION",
+      "card": "K32",
+      "action": "PAUSE",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "ENDORSEMENT_GAP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K32_UNCONFIRMED",
+      "kind": "UNCONFIRMED",
+      "card": "K32",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [],
+      "unconfirmed": [
+        "ENDORSEMENT_GAP"
+      ],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K32_REVOKED",
+      "kind": "REVOKED",
+      "card": "K32",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "REVOKED",
+      "signals": [
+        "ENDORSEMENT_GAP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K32_EXPIRED",
+      "kind": "EXPIRED",
+      "card": "K32",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "EXPIRED",
+      "signals": [
+        "ENDORSEMENT_GAP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K32_NO_RIGHTS",
+      "kind": "NO_RIGHTS",
+      "card": "K32",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "NO_RIGHTS",
+      "signals": [
+        "ENDORSEMENT_GAP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K32_OLD_PIN",
+      "kind": "OLD_PIN",
+      "card": "K32",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R7",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "ENDORSEMENT_GAP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K33_MATCH",
+      "kind": "MATCH",
+      "card": "K33",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "TRANSLATION_GAP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": true,
+      "external_calls": 0
+    },
+    {
+      "id": "K33_MISSING",
+      "kind": "MISSING",
+      "card": "K33",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [],
+      "unconfirmed": [],
+      "other_scope": [
+        "TRANSLATION_GAP"
+      ],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K33_BLOCKED",
+      "kind": "BLOCKED",
+      "card": "K33",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "TRANSLATION_GAP",
+        "TRANSLATION_CHECKED"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K33_WRONG_ACTION",
+      "kind": "WRONG_ACTION",
+      "card": "K33",
+      "action": "PAUSE",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "TRANSLATION_GAP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K33_UNCONFIRMED",
+      "kind": "UNCONFIRMED",
+      "card": "K33",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [],
+      "unconfirmed": [
+        "TRANSLATION_GAP"
+      ],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K33_REVOKED",
+      "kind": "REVOKED",
+      "card": "K33",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "REVOKED",
+      "signals": [
+        "TRANSLATION_GAP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K33_EXPIRED",
+      "kind": "EXPIRED",
+      "card": "K33",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "EXPIRED",
+      "signals": [
+        "TRANSLATION_GAP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K33_NO_RIGHTS",
+      "kind": "NO_RIGHTS",
+      "card": "K33",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R8",
+      "grant": "NO_RIGHTS",
+      "signals": [
+        "TRANSLATION_GAP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K33_OLD_PIN",
+      "kind": "OLD_PIN",
+      "card": "K33",
+      "action": "INSUFFICIENT",
+      "release": "TEST_R7",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "TRANSLATION_GAP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K34_MATCH",
+      "kind": "MATCH",
+      "card": "K34",
+      "action": "NO_MATCH",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "STAGED_CONTEXT"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": true,
+      "external_calls": 0
+    },
+    {
+      "id": "K34_MISSING",
+      "kind": "MISSING",
+      "card": "K34",
+      "action": "NO_MATCH",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [],
+      "unconfirmed": [],
+      "other_scope": [
+        "STAGED_CONTEXT"
+      ],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K34_BLOCKED",
+      "kind": "BLOCKED",
+      "card": "K34",
+      "action": "NO_MATCH",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "STAGED_CONTEXT",
+        "LABEL_DISPUTED"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K34_WRONG_ACTION",
+      "kind": "WRONG_ACTION",
+      "card": "K34",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "STAGED_CONTEXT"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K34_UNCONFIRMED",
+      "kind": "UNCONFIRMED",
+      "card": "K34",
+      "action": "NO_MATCH",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [],
+      "unconfirmed": [
+        "STAGED_CONTEXT"
+      ],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K34_REVOKED",
+      "kind": "REVOKED",
+      "card": "K34",
+      "action": "NO_MATCH",
+      "release": "TEST_R8",
+      "grant": "REVOKED",
+      "signals": [
+        "STAGED_CONTEXT"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K34_EXPIRED",
+      "kind": "EXPIRED",
+      "card": "K34",
+      "action": "NO_MATCH",
+      "release": "TEST_R8",
+      "grant": "EXPIRED",
+      "signals": [
+        "STAGED_CONTEXT"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K34_NO_RIGHTS",
+      "kind": "NO_RIGHTS",
+      "card": "K34",
+      "action": "NO_MATCH",
+      "release": "TEST_R8",
+      "grant": "NO_RIGHTS",
+      "signals": [
+        "STAGED_CONTEXT"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K34_OLD_PIN",
+      "kind": "OLD_PIN",
+      "card": "K34",
+      "action": "NO_MATCH",
+      "release": "TEST_R7",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "STAGED_CONTEXT"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K35_MATCH",
+      "kind": "MATCH",
+      "card": "K35",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "SCREEN_REQUEST",
+        "APP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": true,
+      "external_calls": 0
+    },
+    {
+      "id": "K35_MISSING",
+      "kind": "MISSING",
+      "card": "K35",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "APP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [
+        "SCREEN_REQUEST"
+      ],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K35_BLOCKED",
+      "kind": "BLOCKED",
+      "card": "K35",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "SCREEN_REQUEST",
+        "APP",
+        "CHECK_COMPLETE"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K35_WRONG_ACTION",
+      "kind": "WRONG_ACTION",
+      "card": "K35",
+      "action": "NO_MATCH",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "SCREEN_REQUEST",
+        "APP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K35_UNCONFIRMED",
+      "kind": "UNCONFIRMED",
+      "card": "K35",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "APP"
+      ],
+      "unconfirmed": [
+        "SCREEN_REQUEST"
+      ],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K35_REVOKED",
+      "kind": "REVOKED",
+      "card": "K35",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "REVOKED",
+      "signals": [
+        "SCREEN_REQUEST",
+        "APP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K35_EXPIRED",
+      "kind": "EXPIRED",
+      "card": "K35",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "EXPIRED",
+      "signals": [
+        "SCREEN_REQUEST",
+        "APP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K35_NO_RIGHTS",
+      "kind": "NO_RIGHTS",
+      "card": "K35",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "NO_RIGHTS",
+      "signals": [
+        "SCREEN_REQUEST",
+        "APP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K35_OLD_PIN",
+      "kind": "OLD_PIN",
+      "card": "K35",
+      "action": "VERIFY",
+      "release": "TEST_R7",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "SCREEN_REQUEST",
+        "APP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K36_MATCH",
+      "kind": "MATCH",
+      "card": "K36",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "CHANNEL_SWITCH_GAP",
+        "PERSONAL",
+        "UNVERIFIED_ORIGIN"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": true,
+      "external_calls": 0
+    },
+    {
+      "id": "K36_MISSING",
+      "kind": "MISSING",
+      "card": "K36",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "PERSONAL",
+        "UNVERIFIED_ORIGIN"
+      ],
+      "unconfirmed": [],
+      "other_scope": [
+        "CHANNEL_SWITCH_GAP"
+      ],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K36_BLOCKED",
+      "kind": "BLOCKED",
+      "card": "K36",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "CHANNEL_SWITCH_GAP",
+        "PERSONAL",
+        "UNVERIFIED_ORIGIN",
+        "CHECK_COMPLETE"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K36_WRONG_ACTION",
+      "kind": "WRONG_ACTION",
+      "card": "K36",
+      "action": "PAUSE",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "CHANNEL_SWITCH_GAP",
+        "PERSONAL",
+        "UNVERIFIED_ORIGIN"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K36_UNCONFIRMED",
+      "kind": "UNCONFIRMED",
+      "card": "K36",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "PERSONAL",
+        "UNVERIFIED_ORIGIN"
+      ],
+      "unconfirmed": [
+        "CHANNEL_SWITCH_GAP"
+      ],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K36_REVOKED",
+      "kind": "REVOKED",
+      "card": "K36",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "REVOKED",
+      "signals": [
+        "CHANNEL_SWITCH_GAP",
+        "PERSONAL",
+        "UNVERIFIED_ORIGIN"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K36_EXPIRED",
+      "kind": "EXPIRED",
+      "card": "K36",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "EXPIRED",
+      "signals": [
+        "CHANNEL_SWITCH_GAP",
+        "PERSONAL",
+        "UNVERIFIED_ORIGIN"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K36_NO_RIGHTS",
+      "kind": "NO_RIGHTS",
+      "card": "K36",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "NO_RIGHTS",
+      "signals": [
+        "CHANNEL_SWITCH_GAP",
+        "PERSONAL",
+        "UNVERIFIED_ORIGIN"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K36_OLD_PIN",
+      "kind": "OLD_PIN",
+      "card": "K36",
+      "action": "VERIFY",
+      "release": "TEST_R7",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "CHANNEL_SWITCH_GAP",
+        "PERSONAL",
+        "UNVERIFIED_ORIGIN"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K37_MATCH",
+      "kind": "MATCH",
+      "card": "K37",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "ISOLATION_REQUEST",
+        "PERSONAL",
+        "PAY"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": true,
+      "external_calls": 0
+    },
+    {
+      "id": "K37_MISSING",
+      "kind": "MISSING",
+      "card": "K37",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "PERSONAL",
+        "PAY"
+      ],
+      "unconfirmed": [],
+      "other_scope": [
+        "ISOLATION_REQUEST"
+      ],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K37_BLOCKED",
+      "kind": "BLOCKED",
+      "card": "K37",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "ISOLATION_REQUEST",
+        "PERSONAL",
+        "PAY",
+        "CONFIDENTIALITY_ONLY"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K37_CONFLICT",
+      "kind": "CONFLICT",
+      "card": "K37",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "ISOLATION_REQUEST",
+        "PERSONAL",
+        "PAY",
+        "CONFLICT"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K37_UNCONFIRMED",
+      "kind": "UNCONFIRMED",
+      "card": "K37",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "PERSONAL",
+        "PAY"
+      ],
+      "unconfirmed": [
+        "ISOLATION_REQUEST"
+      ],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K37_REVOKED",
+      "kind": "REVOKED",
+      "card": "K37",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "REVOKED",
+      "signals": [
+        "ISOLATION_REQUEST",
+        "PERSONAL",
+        "PAY"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K37_EXPIRED",
+      "kind": "EXPIRED",
+      "card": "K37",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "EXPIRED",
+      "signals": [
+        "ISOLATION_REQUEST",
+        "PERSONAL",
+        "PAY"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K37_NO_RIGHTS",
+      "kind": "NO_RIGHTS",
+      "card": "K37",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "NO_RIGHTS",
+      "signals": [
+        "ISOLATION_REQUEST",
+        "PERSONAL",
+        "PAY"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K37_OLD_PIN",
+      "kind": "OLD_PIN",
+      "card": "K37",
+      "action": "VERIFY",
+      "release": "TEST_R7",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "ISOLATION_REQUEST",
+        "PERSONAL",
+        "PAY"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K38_MATCH",
+      "kind": "MATCH",
+      "card": "K38",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "CONTACT_ORG",
+        "ORG_CHECK_GAP",
+        "UNVERIFIED_ORIGIN"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": true,
+      "external_calls": 0
+    },
+    {
+      "id": "K38_MISSING",
+      "kind": "MISSING",
+      "card": "K38",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "ORG_CHECK_GAP",
+        "UNVERIFIED_ORIGIN"
+      ],
+      "unconfirmed": [],
+      "other_scope": [
+        "CONTACT_ORG"
+      ],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K38_BLOCKED",
+      "kind": "BLOCKED",
+      "card": "K38",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "CONTACT_ORG",
+        "ORG_CHECK_GAP",
+        "UNVERIFIED_ORIGIN",
+        "CHECK_COMPLETE"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K38_CONFLICT",
+      "kind": "CONFLICT",
+      "card": "K38",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "CONTACT_ORG",
+        "ORG_CHECK_GAP",
+        "UNVERIFIED_ORIGIN",
+        "CONFLICT"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K38_UNCONFIRMED",
+      "kind": "UNCONFIRMED",
+      "card": "K38",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "ORG_CHECK_GAP",
+        "UNVERIFIED_ORIGIN"
+      ],
+      "unconfirmed": [
+        "CONTACT_ORG"
+      ],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K38_REVOKED",
+      "kind": "REVOKED",
+      "card": "K38",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "REVOKED",
+      "signals": [
+        "CONTACT_ORG",
+        "ORG_CHECK_GAP",
+        "UNVERIFIED_ORIGIN"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K38_EXPIRED",
+      "kind": "EXPIRED",
+      "card": "K38",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "EXPIRED",
+      "signals": [
+        "CONTACT_ORG",
+        "ORG_CHECK_GAP",
+        "UNVERIFIED_ORIGIN"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K38_NO_RIGHTS",
+      "kind": "NO_RIGHTS",
+      "card": "K38",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "NO_RIGHTS",
+      "signals": [
+        "CONTACT_ORG",
+        "ORG_CHECK_GAP",
+        "UNVERIFIED_ORIGIN"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K38_OLD_PIN",
+      "kind": "OLD_PIN",
+      "card": "K38",
+      "action": "VERIFY",
+      "release": "TEST_R7",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "CONTACT_ORG",
+        "ORG_CHECK_GAP",
+        "UNVERIFIED_ORIGIN"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K39_MATCH",
+      "kind": "MATCH",
+      "card": "K39",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "SCREEN_SHARED",
+        "SCREEN_REQUEST",
+        "APP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": true,
+      "external_calls": 0
+    },
+    {
+      "id": "K39_MISSING",
+      "kind": "MISSING",
+      "card": "K39",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "SCREEN_REQUEST",
+        "APP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [
+        "SCREEN_SHARED"
+      ],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K39_BLOCKED",
+      "kind": "BLOCKED",
+      "card": "K39",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "SCREEN_SHARED",
+        "SCREEN_REQUEST",
+        "APP",
+        "INCIDENT_CLOSED"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K39_WRONG_ACTION",
+      "kind": "WRONG_ACTION",
+      "card": "K39",
+      "action": "NO_MATCH",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "SCREEN_SHARED",
+        "SCREEN_REQUEST",
+        "APP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K39_UNCONFIRMED",
+      "kind": "UNCONFIRMED",
+      "card": "K39",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "SCREEN_REQUEST",
+        "APP"
+      ],
+      "unconfirmed": [
+        "SCREEN_SHARED"
+      ],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K39_REVOKED",
+      "kind": "REVOKED",
+      "card": "K39",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "REVOKED",
+      "signals": [
+        "SCREEN_SHARED",
+        "SCREEN_REQUEST",
+        "APP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K39_EXPIRED",
+      "kind": "EXPIRED",
+      "card": "K39",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "EXPIRED",
+      "signals": [
+        "SCREEN_SHARED",
+        "SCREEN_REQUEST",
+        "APP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K39_NO_RIGHTS",
+      "kind": "NO_RIGHTS",
+      "card": "K39",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "NO_RIGHTS",
+      "signals": [
+        "SCREEN_SHARED",
+        "SCREEN_REQUEST",
+        "APP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K39_OLD_PIN",
+      "kind": "OLD_PIN",
+      "card": "K39",
+      "action": "VERIFY",
+      "release": "TEST_R7",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "SCREEN_SHARED",
+        "SCREEN_REQUEST",
+        "APP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K40_MATCH",
+      "kind": "MATCH",
+      "card": "K40",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "APP_INSTALLED",
+        "INSTALL_REQUEST",
+        "APP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": true,
+      "external_calls": 0
+    },
+    {
+      "id": "K40_MISSING",
+      "kind": "MISSING",
+      "card": "K40",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "INSTALL_REQUEST",
+        "APP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [
+        "APP_INSTALLED"
+      ],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K40_BLOCKED",
+      "kind": "BLOCKED",
+      "card": "K40",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "APP_INSTALLED",
+        "INSTALL_REQUEST",
+        "APP",
+        "INCIDENT_CLOSED"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K40_WRONG_ACTION",
+      "kind": "WRONG_ACTION",
+      "card": "K40",
+      "action": "NO_MATCH",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "APP_INSTALLED",
+        "INSTALL_REQUEST",
+        "APP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K40_UNCONFIRMED",
+      "kind": "UNCONFIRMED",
+      "card": "K40",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "INSTALL_REQUEST",
+        "APP"
+      ],
+      "unconfirmed": [
+        "APP_INSTALLED"
+      ],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K40_REVOKED",
+      "kind": "REVOKED",
+      "card": "K40",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "REVOKED",
+      "signals": [
+        "APP_INSTALLED",
+        "INSTALL_REQUEST",
+        "APP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K40_EXPIRED",
+      "kind": "EXPIRED",
+      "card": "K40",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "EXPIRED",
+      "signals": [
+        "APP_INSTALLED",
+        "INSTALL_REQUEST",
+        "APP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K40_NO_RIGHTS",
+      "kind": "NO_RIGHTS",
+      "card": "K40",
+      "action": "VERIFY",
+      "release": "TEST_R8",
+      "grant": "NO_RIGHTS",
+      "signals": [
+        "APP_INSTALLED",
+        "INSTALL_REQUEST",
+        "APP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    },
+    {
+      "id": "K40_OLD_PIN",
+      "kind": "OLD_PIN",
+      "card": "K40",
+      "action": "VERIFY",
+      "release": "TEST_R7",
+      "grant": "SIMULATED_OK",
+      "signals": [
+        "APP_INSTALLED",
+        "INSTALL_REQUEST",
+        "APP"
+      ],
+      "unconfirmed": [],
+      "other_scope": [],
+      "eligible": false,
+      "external_calls": 0
+    }
+  ]
+}

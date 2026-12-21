@@ -8,6 +8,7 @@ from itertools import combinations, product
 from pathlib import Path
 
 from check_eng03 import check_profile
+from check_r8 import run_review
 from jsonschema import Draft202012Validator, FormatChecker
 
 ROOT = Path(__file__).resolve().parent
@@ -525,7 +526,7 @@ for c in db["cards"]:
     assert len(set(map(norm, terms))) == len(terms)
     assert not set(c["requires"]) & set(c["blocks"])
 claims = {x["card"]: x for x in db["claims"]}
-assert len(claims) == len(db["claims"]) == 22 and set(claims) == set(index["cards"])
+assert len(claims) == len(db["claims"]) == 40 and set(claims) == set(index["cards"])
 review_text = next(ROOT.glob("005*/verification.md")).read_text("utf8")
 assert len({s["url"] for s in db["sources"]}) == len(db["sources"])
 assert set(index["release"]["TEST_R7"]["withdrawn"]) == {"K04", "K05"}
@@ -533,7 +534,10 @@ for key, cl in claims.items():
     c = index["cards"][key]
     assert cl["version"] == c["version"] and cl["tag"] in c["requires"]
     assert set(c["sources"]) == {r["source"] for r in cl["references"]}
-    assert {r["kind"] for r in cl["references"]} == {"PRESS", "PRIMARY"}
+    if int(key[1:]) <= 22:
+        assert {r["kind"] for r in cl["references"]} == {"PRESS", "PRIMARY"}
+    else:
+        assert len({r["family"] for r in cl["references"]}) >= 2
     assert len({r["source"] for r in cl["references"]}) == len(cl["references"])
     section = review_text.split("## " + key + " · ")[1].split("<a id=")[0]
     assert c["guidance"] in section and cl["checked_on"] in section
@@ -544,7 +548,9 @@ for key, cl in claims.items():
             not ref["publication_date"] or ref["publication_date"] <= cl["checked_on"]
         )
         assert not src["approved"] and not src["provider_allowed"]
-    if int(key[1:]) >= 17:
+    if int(key[1:]) >= 23:
+        assert cl["version"] == 1 and cl["state"] == "EDITORIAL_CHECK_ONLY"
+    elif int(key[1:]) >= 17:
         assert {x["kind"] for x in db["knowledge_checks"] if x["card"] == key} == {
             "POSITIVE",
             "MISSING",
@@ -922,9 +928,10 @@ def validate_ee_samples():
 
 validate_ee_samples()
 check_profile(ROOT, db, index, choose, answer_valid, rule, rejects)
-assert len(db["scorecard"]) == len({r["metric"] for r in db["scorecard"]}) == 49
+run_review(db, index, rule, rejects)
+assert len(db["scorecard"]) == len({r["metric"] for r in db["scorecard"]}) == 65
 assert all(r["status"] == "NOT_RUN" and r["value"] is None for r in db["scorecard"])
-assert (len(db), sum(map(len, db.values()))) == (36, 944)
+assert (len(db), sum(map(len, db.values()))) == (45, 1427)
 metrics = (ROOT / "metrics.md").read_text("utf8")
 assert sorted(re.findall(r"\| (M\d{3}-\d\d) \|", metrics)) == sorted(
     r["metric"] for r in db["scorecard"]

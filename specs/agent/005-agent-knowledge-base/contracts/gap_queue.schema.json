@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vee · gap_queue",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "vee-review/0.4"
+    },
+    "scope": {
+      "const": "DRAFT_ONLY"
+    },
+    "kind": {
+      "const": "gap_queue"
+    },
+    "locale": {
+      "const": "vi"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{1,48}$"
+          },
+          "through": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 27
+          },
+          "topic": {
+            "enum": [
+              "SCREEN",
+              "TRANSLATION"
+            ]
+          },
+          "unique_inputs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 27
+          },
+          "status": {
+            "enum": [
+              "EDITORIAL_REVIEW",
+              "SUPPRESSED"
+            ]
+          },
+          "candidate": {
+            "enum": [
+              null,
+              "K35",
+              "K33"
+            ]
+          },
+          "release": {
+            "const": "TEST_R7"
+          },
+          "window_days": {
+            "const": 30
+          },
+          "threshold": {
+            "const": 5
+          },
+          "internal_only": {
+            "const": true
+          },
+          "auto_publish": {
+            "const": false
+          }
+        },
+        "required": [
+          "id",
+          "through",
+          "topic",
+          "unique_inputs",
+          "status",
+          "candidate",
+          "release",
+          "window_days",
+          "threshold",
+          "internal_only",
+          "auto_publish"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true,
+      "minItems": 1,
+      "maxItems": 2000
+    }
+  },
+  "required": [
+    "format",
+    "scope",
+    "kind",
+    "locale",
+    "items"
+  ],
+  "additionalProperties": false
+}

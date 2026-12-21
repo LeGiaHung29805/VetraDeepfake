@@ -53,3 +53,9 @@ TRANSFER_3 trả UNKNOWN ở Q03 vẫn cho phép Q04. DEVICE_6 không hỏi tron
 Giao diện hiển thị prompt, reason và help theo cùng mã. min_choices và max_choices dùng khi chọn. SKIP không gửi lựa chọn. exclusive chỉ được chọn riêng. Khi mục phù hợp không tồn tại, cho chọn chưa rõ hoặc bỏ qua, không ép lựa chọn gần nhất. Nếu thay nghĩa một lựa chọn phải tăng bundle, từ chối lệnh cũ và giữ đúng cách đọc lịch sử.
 
 [Chuẩn tham khảo, giới hạn và cách kiểm](../standards.md)
+
+## R8 · Phạm vi chờ duyệt
+
+Giữ 18 câu ENG03_44 và ngân sách cũ. Thiếu thẻ không tự mở câu hỏi. Q15 phân biệt yêu cầu chia sẻ màn hình với cài ứng dụng. Nếu chưa biết đã làm hay chưa, không suy trạng thái sau sự cố. Yêu cầu đồng ý góp phản hồi nằm ngoài hội thoại đánh giá và không được dùng làm điều kiện trả kết quả.
+
+[Phiếu duyệt chung](../review-r8.md) · [Chỉ tiêu và phép so](../metrics.md#r8)

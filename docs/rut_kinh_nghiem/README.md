@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 21/12/2026 · Tách kỳ vọng khỏi kết quả đo Vee R8
+
+Cùng một yêu cầu chia sẻ màn hình, trước và sau thao tác cần hướng dẫn khác nhau. Kiểm hành động độc lập với thẻ, giữ cặp đối chứng khi thay KB. Một MISS chưa đủ để ghi nhận thiếu tri thức. Thử rút đồng ý và tính lại nhóm dưới ngưỡng. Tệp chấm mù đã có trong Git chỉ dùng diễn tập, không bao giờ đưa lại vào tập kín. [Ca kiểm và giới hạn](../../specs/agent/review-r8.md).
+
 ## 21/12/2026 · Duyệt Vee theo đúng bộ ghim
 
 Khi mã câu giữ nguyên nhưng nghĩa thay đổi, kiểm tra hợp lệ của JSON chưa đủ để chọn thẻ và lời dẫn. Tách [danh mục ENG03_44](../../specs/agent/004-agent-question-bank/catalog44.md) và QB-C.2. Ở [bộ đối chứng](../../specs/agent/acceptance44.md), tách cài đặt với chia sẻ màn hình trước khi chiếu sang APP, tách khác tên với sai người nhận trước K08. Đối chiếu thẻ và lời dẫn sau khi chọn luật. Kiểm được lỗi ghép chéo bằng cách đổi action_ref trên bản sao trong bộ nhớ. Nhãn dựng chỉ dùng rà tài liệu. Giữ nguyên ca lịch sử để đối chiếu, không suy kết quả vận hành từ số ví dụ khớp.

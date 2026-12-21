@@ -705,6 +705,552 @@
       "independent_review": false,
       "publish": false,
       "revision_note": "Giữ kết quả vòng K17–K22 ngày 20/12. Không mở rộng phạm vi sử dụng."
+    },
+    {
+      "id": "CLAIM_K23",
+      "card": "K23",
+      "version": 1,
+      "tag": "AI_DECLARED",
+      "scope": "Phim có nhãn hình ảnh AI và kết quả kỹ thuật cao đã được cấp.",
+      "limit": "Không suy gian lận hay kết luận nhãn giải thích mọi khung hình.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "T01",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "NIST"
+        },
+        {
+          "source": "YT01",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "YT"
+        },
+        {
+          "source": "PROV01",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "C2PA"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Đề xuất TEST_R8. Chỉ có điểm cao hoặc chỉ có nhãn bản dịch."
+    },
+    {
+      "id": "CLAIM_K24",
+      "card": "K24",
+      "version": 1,
+      "tag": "TECH_LOW",
+      "scope": "Điểm thấp nhưng có yêu cầu chia sẻ mã.",
+      "limit": "Gắn sau hướng dẫn hành động. Không tự tạo PAUSE.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "T01",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "NIST"
+        },
+        {
+          "source": "US01",
+          "publication_date": "2023-03-20",
+          "kind": "PRIMARY",
+          "family": "FTC"
+        },
+        {
+          "source": "D09",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "MPS"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Đề xuất TEST_R8. Điểm thấp trên video phong cảnh."
+    },
+    {
+      "id": "CLAIM_K25",
+      "card": "K25",
+      "version": 1,
+      "tag": "COMPRESSION_LIMIT",
+      "scope": "Báo cáo kỹ thuật chỉ rõ giới hạn do nén.",
+      "limit": "Không suy bị sửa từ chất lượng thấp.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "T01",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "NIST"
+        },
+        {
+          "source": "T02",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "FFPP"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Đề xuất TEST_R8. Chỉ biết video đến từ mạng xã hội."
+    },
+    {
+      "id": "CLAIM_K26",
+      "card": "K26",
+      "version": 1,
+      "tag": "FACE_INSUFFICIENT",
+      "scope": "Mặt nhỏ hoặc bị che, bộ kiểm chất lượng báo không đủ.",
+      "limit": "Không xác định danh tính hay suy thuộc tính cá nhân.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "T03",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "NIST"
+        },
+        {
+          "source": "T08",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "MEDIAPIPE"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Đề xuất TEST_R8. Người đeo kính nhưng kênh hình vẫn dùng được."
+    },
+    {
+      "id": "CLAIM_K27",
+      "card": "K27",
+      "version": 1,
+      "tag": "AUDIO_UNREADABLE",
+      "scope": "Có luồng âm thanh và cờ chất lượng không đạt.",
+      "limit": "Không áp ngưỡng SNR từ bài báo cho Vetra.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "T04",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "SNR"
+        },
+        {
+          "source": "T06",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "ISCA22"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Đề xuất TEST_R8. Tệp hoàn toàn không có đường tiếng, xét K12."
+    },
+    {
+      "id": "CLAIM_K28",
+      "card": "K28",
+      "version": 1,
+      "tag": "CHANNEL_DISAGREEMENT",
+      "scope": "Có kết quả hợp lệ của cả hai kênh và báo cáo bất đồng.",
+      "limit": "Không tự chọn kênh đúng, tính trung bình hay sửa P1.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "T05",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "MODAL"
+        },
+        {
+          "source": "T07",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "MISAV"
+        },
+        {
+          "source": "T01",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "NIST"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Đề xuất TEST_R8. Một kênh không chạy hoặc chỉ có lệch thời gian."
+    },
+    {
+      "id": "CLAIM_K29",
+      "card": "K29",
+      "version": 1,
+      "tag": "ATTRIBUTION_GAP",
+      "scope": "Lời gán cho một diễn giả chưa có bản đầy đủ đối chiếu.",
+      "limit": "Không nhận diện người trong video.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "V01",
+          "publication_date": null,
+          "kind": "PRESS",
+          "family": "AFP"
+        },
+        {
+          "source": "V04",
+          "publication_date": null,
+          "kind": "PRESS",
+          "family": "FULLFACT"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Đề xuất TEST_R8. Chỉ thấy một gương mặt quen."
+    },
+    {
+      "id": "CLAIM_K30",
+      "card": "K30",
+      "version": 1,
+      "tag": "DATE_CONTEXT_GAP",
+      "scope": "Chú thích hôm nay khác mốc thời gian ở một bản khác.",
+      "limit": "Không tự gửi khung hình ra ngoài. Khác ngày chưa chứng minh giả.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "V03",
+          "publication_date": null,
+          "kind": "PRESS",
+          "family": "AFP"
+        },
+        {
+          "source": "PROV01",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "C2PA"
+        },
+        {
+          "source": "NEWS10",
+          "publication_date": "2024-12-26",
+          "kind": "PRESS",
+          "family": "AFP"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Đề xuất TEST_R8. Video đã cũ nhưng ghi đúng ngày."
+    },
+    {
+      "id": "CLAIM_K31",
+      "card": "K31",
+      "version": 1,
+      "tag": "CLIP_CONTEXT_GAP",
+      "scope": "Có bản dài hơn với phần câu chưa nghe hết.",
+      "limit": "Không suy động cơ cắt ghép.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "V04",
+          "publication_date": null,
+          "kind": "PRESS",
+          "family": "FULLFACT"
+        },
+        {
+          "source": "V01",
+          "publication_date": null,
+          "kind": "PRESS",
+          "family": "AFP"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Đề xuất TEST_R8. Bản rút gọn đã giữ nguyên ý và không có nhu cầu so."
+    },
+    {
+      "id": "CLAIM_K32",
+      "card": "K32",
+      "version": 1,
+      "tag": "ENDORSEMENT_GAP",
+      "scope": "Bài quảng cáo viện dẫn chuyên gia, chưa tìm được xác nhận.",
+      "limit": "Không kết luận sản phẩm hoặc cá nhân gian lận.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "V06",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "FTC"
+        },
+        {
+          "source": "V07",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "CHORAY"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Đề xuất TEST_R8. Bài giảng không có tuyên bố bảo trợ."
+    },
+    {
+      "id": "CLAIM_K33",
+      "card": "K33",
+      "version": 1,
+      "tag": "TRANSLATION_GAP",
+      "scope": "Có thông tin cụ thể về câu dịch cần đối chiếu.",
+      "limit": "Không coi giọng địa phương hay phụ đề tự động là bằng chứng sai.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "V02",
+          "publication_date": null,
+          "kind": "PRESS",
+          "family": "AFP"
+        },
+        {
+          "source": "YT02",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "YT"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Đề xuất TEST_R8. Chỉ biết có nhiều ngôn ngữ."
+    },
+    {
+      "id": "CLAIM_K34",
+      "card": "K34",
+      "version": 1,
+      "tag": "STAGED_CONTEXT",
+      "scope": "Mô tả ghi rõ đây là cảnh minh họa.",
+      "limit": "Không suy nhãn châm biếm chứng minh mọi chi tiết đều hư cấu.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "V05",
+          "publication_date": null,
+          "kind": "PRESS",
+          "family": "FULLFACT"
+        },
+        {
+          "source": "YT01",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "YT"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Đề xuất TEST_R8. Chỉ cảm thấy tình huống có vẻ hài hước."
+    },
+    {
+      "id": "CLAIM_K35",
+      "card": "K35",
+      "version": 1,
+      "tag": "SCREEN_REQUEST",
+      "scope": "Q15 Có, cùng việc và chưa ghi nhận đã chia sẻ.",
+      "limit": "Xem màn hình không đồng nghĩa điều khiển thiết bị.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "D02",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "FCA"
+        },
+        {
+          "source": "US06",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "FTC"
+        },
+        {
+          "source": "D03",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "ASD"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Đề xuất TEST_R8. Chỉ yêu cầu cài ứng dụng hoặc buổi hướng dẫn chung."
+    },
+    {
+      "id": "CLAIM_K36",
+      "card": "K36",
+      "version": 1,
+      "tag": "CHANNEL_SWITCH_GAP",
+      "scope": "Đề nghị chuyển sang ứng dụng khác và chưa rõ nguồn liên hệ.",
+      "limit": "Đổi kênh không tự tạo rủi ro hoặc đổi hành động.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "D04",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "ACCC"
+        },
+        {
+          "source": "D07",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "ACCC"
+        },
+        {
+          "source": "D08",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "MPS"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Đề xuất TEST_R8. Nhóm đã thống nhất đổi phòng họp từ trước."
+    },
+    {
+      "id": "CLAIM_K37",
+      "card": "K37",
+      "version": 1,
+      "tag": "ISOLATION_REQUEST",
+      "scope": "Yêu cầu cắt liên lạc với gia đình để làm theo hướng dẫn.",
+      "limit": "Không tự suy PRESS từ yêu cầu giữ kín.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "D01",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "MPS"
+        },
+        {
+          "source": "D08",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "MPS"
+        },
+        {
+          "source": "D05",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "FTC"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Đề xuất TEST_R8. Nhắc bảo mật mật khẩu hoặc thông tin riêng."
+    },
+    {
+      "id": "CLAIM_K38",
+      "card": "K38",
+      "version": 1,
+      "tag": "CONTACT_ORG",
+      "scope": "Tự xưng là nhân viên và còn thiếu xác minh.",
+      "limit": "Không khẳng định quy trình của mọi tổ chức giống nhau.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "D05",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "FTC"
+        },
+        {
+          "source": "D01",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "MPS"
+        },
+        {
+          "source": "D07",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "ACCC"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Đề xuất TEST_R8. Thông báo công khai không nhắm vào người xem."
+    },
+    {
+      "id": "CLAIM_K39",
+      "card": "K39",
+      "version": 1,
+      "tag": "SCREEN_SHARED",
+      "scope": "Người xem xác nhận đã chia sẻ đúng phiên đang xét.",
+      "limit": "Không khẳng định đã mất tiền, lộ mã hay bị điều khiển.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "D02",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "FCA"
+        },
+        {
+          "source": "US02",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "FTC"
+        },
+        {
+          "source": "US06",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "FTC"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Đề xuất TEST_R8. Chỉ nhận lời đề nghị hoặc chỉ cài phần mềm."
+    },
+    {
+      "id": "CLAIM_K40",
+      "card": "K40",
+      "version": 1,
+      "tag": "APP_INSTALLED",
+      "scope": "Người xem xác nhận đã cài đúng ứng dụng được yêu cầu.",
+      "limit": "Không suy có mã độc, không chỉ dẫn xóa dữ liệu hoặc đặt lại thiết bị.",
+      "checked_on": "2026-12-21",
+      "references": [
+        {
+          "source": "US02",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "FTC"
+        },
+        {
+          "source": "D06",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "GOOGLE_ACCOUNT"
+        },
+        {
+          "source": "D03",
+          "publication_date": null,
+          "kind": "PRIMARY",
+          "family": "ASD"
+        }
+      ],
+      "state": "EDITORIAL_CHECK_ONLY",
+      "independent_review": false,
+      "publish": false,
+      "revision_note": "Đề xuất TEST_R8. Chỉ mở trang tải hoặc chỉ chia sẻ màn hình."
     }
   ]
 }

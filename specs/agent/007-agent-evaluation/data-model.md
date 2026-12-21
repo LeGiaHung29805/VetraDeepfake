@@ -4,7 +4,7 @@
 
 Mỗi run cần định danh, nhóm và split, hash manifest, bundle luật, sự kiện, ngân hàng, release, template, provider, model, prompt, seed, quyền, version bộ chấm, thời điểm, chi phí và nguyên nhân thiếu. Ghép cặp theo tình huống, bước và snapshot nguồn. Giữ số hành động, câu hỏi và lần gọi quan sát tách khỏi expected.
 
-Scorecard có 49 mã. Mỗi dòng là một component trong một cohort. MEASURED phải có mẫu số dương, giá trị, đơn vị, run và hash. Chỉ số tỷ lệ cần tử số. Với độ trễ, mẫu số là số quan sát. Tách tỷ lệ chọn, timeout, bị loại, đặt chỗ và gửi thật. Báo riêng chi phí bằng 0 do không gọi và chưa đo được. Không điền số giả cho ca BLOCKED.
+Scorecard có 65 mã. Mỗi dòng là một component trong một cohort. MEASURED phải có mẫu số dương, giá trị, đơn vị, run và hash. Chỉ số tỷ lệ cần tử số. Với độ trễ, mẫu số là số quan sát. Tách tỷ lệ chọn, timeout, bị loại, đặt chỗ và gửi thật. Báo riêng chi phí bằng 0 do không gọi và chưa đo được. Không điền số giả cho ca BLOCKED.
 
 ## Cặp mẫu và JSON Schema 2020-12
 
@@ -15,7 +15,13 @@ Scorecard có 49 mã. Mỗi dòng là một component trong một cohort. MEASUR
 | [question_paths](samples/question_paths.json) | 49 | [question_paths.schema.json](contracts/question_paths.schema.json) |
 | [cases](samples/cases.json) | 60 | [cases.schema.json](contracts/cases.schema.json) |
 | [labels](samples/labels.json) | 60 | [labels.schema.json](contracts/labels.schema.json) |
-| [scorecard](samples/scorecard.json) | 49 | [scorecard.schema.json](contracts/scorecard.schema.json) |
+| [scorecard](samples/scorecard.json) | 65 | [scorecard.schema.json](contracts/scorecard.schema.json) |
+| [benign](samples/benign.json) | 100 | [benign.schema.json](contracts/benign.schema.json) |
+| [card_probes](samples/card_probes.json) | 162 | [card_probes.schema.json](contracts/card_probes.schema.json) |
+| [kb_pairs](samples/kb_pairs.json) | 20 | [kb_pairs.schema.json](contracts/kb_pairs.schema.json) |
+| [blind_inputs](samples/blind_inputs.json) | 16 | [blind_inputs.schema.json](contracts/blind_inputs.schema.json) |
+| [split_manifest](samples/split_manifest.json) | 16 | [split_manifest.schema.json](contracts/split_manifest.schema.json) |
+| [mock_ratings](samples/mock_ratings.json) | 16 | [mock_ratings.schema.json](contracts/mock_ratings.schema.json) |
 
 Gói vee-review/0.4 chỉ dùng duyệt nội bộ. Không đưa trực tiếp vào API. Kiểm thêm điều kiện liên tệp, tính duy nhất và nguồn tại [bộ kiểm tĩnh](../validate_review.py).
 
@@ -34,3 +40,9 @@ M002-01 đến M002-20 dùng [quy trình đo](../002-agent-data-foundation/evalu
 ## Đối chứng theo phạm vi ENG03_44
 
 [scopes44 · 33 ca](samples/scopes44.json) · [Schema](contracts/scopes44.schema.json) · [Định nghĩa, kỳ vọng và giới hạn](../acceptance44.md). 11 ca có nhãn nguồn liên kết từ [evidence44](../002-agent-data-foundation/samples/evidence44.json). Các ca còn lại xuất phát từ tập dữ kiện đã tách sẵn. Đây là mẫu kiểm hồi quy do tác giả soạn. Chỉ tiêu đo sản phẩm giữ NOT_RUN. Không trộn với 60 ca và 49 đường đi của ngân hàng trước.
+
+## R8 · Hợp đồng và luồng dữ liệu
+
+- [Kiểm thẻ](../005-agent-knowledge-base/release-r8.md) dùng `card_probes` để xét từng điều kiện của một thẻ. `kb_pairs` giữ cùng dữ kiện và so thứ tự thẻ trên hai bản ghim.
+- [Ca hợp lệ](benign.md) nhóm theo family. Tách văn bản, sự kiện được gắn sẵn và kỳ vọng để kiểm từng tầng.
+- [Chấm mù](independent.md) ghép `blind_inputs.id` với `split_manifest.item` và `mock_ratings.item` theo quan hệ 1–1–1. Chỉ gửi đầu vào cho bên xử lý. Ba tệp đều là diễn tập, không nhận dữ liệu thật theo schema này.

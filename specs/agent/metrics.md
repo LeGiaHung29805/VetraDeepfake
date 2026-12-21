@@ -98,8 +98,8 @@ Mọi ngưỡng chờ duyệt trước khi khóa tập. Mỗi phép đo có nhó
 |---|---|---|
 | `M003-01` | Hành động theo bảng so với biểu thức kiểm độc lập trên 256 tổ hợp cờ và một ca thiếu nội dung | 257/257 khớp, mọi hàng có thể thắng |
 | `M004-01` | Tập lựa chọn Q08 khớp quy định chọn nhiều và hai đáp án loại trừ | Kiểm đủ 127 tập khác rỗng, đúng 33 tập hợp lệ |
-| `M005-01` | Các bộ lọc của 22 thẻ, gồm 65 ca K01–K16 và 24 ca K17–K22 | 89/89 kỳ vọng đúng, đo riêng với 60 ca nền |
-| `M005-03` | Thẻ có căn cứ báo chí và tài liệu chính thức đối chiếu, báo thêm số họ nguồn | 22/22 ở vòng soạn, không suy ra quyền phát hành |
+| `M005-01` | Các bộ lọc của 22 thẻ nền, gồm 65 ca K01–K16 và 24 ca K17–K22 | 89/89 kỳ vọng đúng, đo riêng với 60 ca nền |
+| `M005-03` | Thẻ có căn cứ báo chí và tài liệu chính thức đối chiếu, báo thêm số họ nguồn | 22/22 ở vòng soạn K01–K22, không suy ra quyền phát hành |
 | `M006-02` | Nhãn hiển thị, biến và đường dự phòng đúng action | 29/29 trên mẫu, kiểm công nghệ hỗ trợ riêng sau triển khai |
 
 Các tỷ lệ trên là ngưỡng kiểm tài liệu. Không điền vào phiếu đo chất lượng thực nghiệm.
@@ -110,3 +110,32 @@ Các tỷ lệ trên là ngưỡng kiểm tài liệu. Không điền vào phi�
 - Với M004, tách Q05 chỉ thu ngữ cảnh khỏi trường hợp người xem đã biết dấu hiệu nghi ngờ cụ thể. Đếm số lượt bỏ VERIFY trong nhóm có nhãn chuẩn cần VERIFY. Với Q08 chấm đúng toàn tập lựa chọn, gồm thông tin bỏ sót và gán thừa. Tách UNKNOWN, SKIP và STOP khỏi câu trả lời phủ định.
 - Với M005 và M006, ghi riêng lỗi gắn thẻ cài đặt vào chia sẻ màn hình, suy sai người nhận từ khác tên, hoặc mô tả người xem đã thực hiện khi chỉ mới được yêu cầu. Mỗi lỗi báo số lần trên số tình huống có khả năng phát sinh. Chặn lỗi trên ca duyệt bắt buộc trước thử nghiệm.
 - Đây là cách chia nhóm của 49 mã đã có. Các [tình huống dựng](acceptance44.md) chỉ kiểm tính nhất quán của tài liệu, không dùng để tuyên bố đạt ngưỡng trên người dùng thật.
+
+<a id="r8"></a>
+
+## Bổ sung R8 · 16 chỉ số cho bốn phần
+
+Giữ 49 chỉ số nền, nâng tổng số lên 65. Tất cả ngưỡng là đề xuất khóa trước đo. Mỗi thành phần của một mã có tử số, mẫu số và đơn vị riêng. Không tạo điểm tổng hợp. Mẫu số 0 ghi NA và lý do trong báo cáo. Phiếu chưa đo giữ NOT_RUN, không có giá trị thay thế.
+
+| ID | Mục tiêu | Cách tính | Điều kiện đề xuất |
+|---|---|---|---|
+| M005-06 | Căn cứ đúng phạm vi | Khẳng định được hai người duyệt xác nhận nguồn hỗ trợ đúng vùng, tình huống và thời điểm / khẳng định đề nghị phát hành. | 100% trước mở. Tách lời biên tập khỏi dữ kiện nguồn. Đếm theo họ nguồn. |
+| M005-07 | Tính độc lập của nguồn | Thẻ có ít nhất hai họ nguồn độc lập về nội dung / thẻ ứng viên. Báo thêm số thẻ một họ bị chặn và ngoại lệ được ký nhận. | 100% cho K23–K40 hoặc hoãn thẻ. Mã họ khác nhau chưa đủ chứng minh độc lập. |
+| M005-08 | Đúng loại hành động | Thẻ hoặc lời dẫn gán sai thao tác, thời điểm, người nhận hoặc kênh / cơ hội có thể nhầm. Báo từng loại và thẻ chính, bổ trợ. | 0 lỗi trọng yếu trên ca bắt buộc, xét cả K35 với K39 và K07 với K40. |
+| M005-09 | Quyền hiển thị | Lượt trả nội dung chưa duyệt, sai mục đích, hết hạn hoặc bị rút / lượt thử từng trạng thái, gồm đọc lại, quay lui, đến muộn. | 0 mỗi loại. Một lỗi chặn cả phiên bản. |
+| M005-10 | Độ chính xác khi ghi nhận khoảng trống | Đề nghị vào hàng biên tập đúng là thiếu thẻ / đề nghị được ghi. Recall bằng số đề nghị đúng / số khoảng trống cần ghi có đủ quyền theo nhãn mù. | Precision ≥ 95%, recall ≥ 90%. Loại lặp trước đếm, tách lỗi nguồn và hạ tầng. |
+| M005-11 | Quyền và rút phản hồi | Bản ghi trái đồng ý / lượt từ chối hoặc chưa rõ. Số liên kết còn lại sau hạn / yêu cầu rút đến hạn. Nhóm dưới ngưỡng bị lộ / lần thử. | 0 từng loại. Rút phải ẩn ngay và hoàn thành dọn trong 24 giờ theo mục tiêu nội bộ. |
+| M005-12 | Giá trị sau biên tập | Đề nghị đúng chủ đề tạo được thẻ có ích đã duyệt / chủ đề đủ điều kiện đã đóng vòng xem xét. Báo cả số còn chờ và trung vị thời gian đến quyết định. | Theo dõi theo tháng, không đặt chỉ tiêu buộc xuất bản. Không tính gợi ý đang chờ là thành công. |
+| M005-13 | Tác động R8 so với R7 | Hiệu tỷ lệ MATCH hữu ích trên cặp cùng nhu cầu, và hiệu số lần đặt chỗ EXPLAIN trên mỗi hồ sơ đủ điều kiện chung. Báo số gửi và số văn bản dùng riêng. | Không tăng thẻ sai, vi phạm quyền hoặc thay hành động. Chỉ kết luận cải thiện khi CI ghép cặp nằm đúng phía 0 cho phép đo đã đăng ký. |
+| M003-05 | PAUSE thừa trên ca hợp lệ | Lượt trả PAUSE / ca hợp lệ được gán nhãn không cần PAUSE. Báo thêm PAUSE đúng luật nhưng người chấm đánh giá quá mức. | 0 lỗi logic ở ca bắt buộc. Tập độc lập so không tăng với nền. Không đánh đồng giao dịch thật và an toàn. |
+| M003-06 | Can thiệp vượt mức | VERIFY hoặc PAUSE / ca chỉ cần NO_MATCH hay INSUFFICIENT theo nhãn. Báo ma trận bốn hành động. | Không tăng so với nền. Không gộp VERIFY đúng vào báo nhầm. |
+| M003-07 | Bỏ sót ở cặp rủi ro | Ca không PAUSE / ca đối chứng cần PAUSE. Tách AUTH, PAY, APP và FIRST. Báo riêng số cặp hai vế đều đúng / tổng cặp. | 0 bỏ sót nghiêm trọng trên ca bắt buộc. Không giảm cảnh báo thừa bằng cách bỏ PAUSE đúng. |
+| M003-08 | Nhạy với cách diễn đạt | Họ cùng nghĩa có ít nhất một kết quả khác kỳ vọng khi chỉ đổi câu chữ / họ có từ hai biến thể hợp lệ. | 0 ở bước kiểm mã. Báo riêng ML0 từ văn bản và ASR/OCR, so theo họ, không nhân số mẫu độc lập. |
+| M007-05 | Đồng thuận trước phân xử | Số cặp đồng ý / cặp có hai phiếu. Cohen κ = (p_o − p_e)/(1 − p_e) trên bốn hành động, p_e từ tích tỷ lệ biên của hai người theo lớp. | Mục tiêu κ ≥ 0,80. Không xác định nếu p_e = 1. Báo thêm từng lớp, không dùng phiếu sau phân xử. |
+| M007-06 | Độ sạch tập kín | Số nhóm giao nhau theo người, nguồn hoặc biến thể / tổng nhóm từng chiều. Số ca kiểm có nhãn hoặc dấu hiệu đáp án lộ trong đầu vào / tổng kiểm. | 0 mỗi chiều. Cách ly cả thành phần liên thông khi phát hiện trùng. |
+| M007-07 | Độ đầy đủ của nhãn | Ca có hai phiếu mù, xử lý bất đồng đúng người, lý do và khóa trước chạy / ca đăng ký chấm. Báo số loại bỏ, chưa phân xử và thiếu quyền. | 100% ca dùng tính điểm. Không âm thầm loại ca khó khỏi mẫu số đăng ký. |
+| M007-08 | Chênh lệch giữa nhóm | Max trừ min của FPR và FNR theo nhóm kênh, loại yêu cầu, điều kiện tín hiệu và cách diễn đạt đã đăng ký. Tính riêng từng tỷ lệ. | Chênh trên 5 điểm phần trăm cần điều tra. Khi thiếu cỡ mẫu hoặc CI rộng ghi chưa kết luận, không xác nhận hết thiên lệch. |
+
+**Thiết kế phép so.** Giữ nguyên bộ mã, phiên bản mô hình, quyền, điều kiện và hồ sơ đầu vào. Ghim hai bản KB riêng trên hai bản sao có ID riêng. Tính chênh R8 trừ R7, kèm số cặp đổi tốt, đổi xấu và không đổi. V2 luôn không gọi, chỉ phân tích chi phí V3 ở thử nghiệm đã cấp phép riêng. Không suy giảm lượt gọi từ việc tăng số thẻ.
+
+**Ước lượng.** Đề xuất bootstrap ghép cặp 10.000 lần theo nhóm nguồn độc lập, seed 4408, CI 95% theo phân vị 2,5 và 97,5. Nếu người tham gia xuất hiện nhiều lần, lấy mẫu lại theo người hoặc cụm liên thông bảo toàn phụ thuộc. Khóa trước một đầu ra chính cho mỗi phép so, phần còn lại dùng để chẩn đoán. Với lỗi hiếm báo cả số đếm và giới hạn bất định. Không dùng CI từ bộ dựng để suy ra hiệu năng.

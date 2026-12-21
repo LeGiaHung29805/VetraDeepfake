@@ -4,7 +4,7 @@
 
 **ENG03 12 · Tra cứu cục bộ, không gọi LLM.** Kiểm quyền, điều kiện, loại trừ và nguồn trên bản ghim. MATCH dùng thẻ với mẫu và trích dẫn. HINT còn thiếu dữ kiện chỉ gợi ý câu 004. MISS khi chưa đủ căn cứ hoặc chưa có hướng dẫn phù hợp. 001 chỉ xét EXPLAIN trong trường hợp thứ hai khi đủ mọi điều kiện. Thu hồi, cách ly, tra lỗi phải có trạng thái riêng. Tần suất gặp chủ đề giúp sắp thứ tự biên tập. Tăng người dùng không tự động tăng MATCH.
 
-**ENG03 v4.4 · Dự thảo chờ duyệt** · [Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M005](../metrics.md#m005) · [Đọc 22 thẻ](catalog.md)
+**ENG03 v4.4 · Dự thảo chờ duyệt** · [Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M005](../metrics.md#m005) · [Đọc 40 thẻ](catalog.md)
 
 Vee có thể cập nhật kiến thức thường xuyên mà vẫn biết điều gì đã được kiểm tra, ai được phép dùng và khi nào phải rút.
 
@@ -35,10 +35,16 @@ Tra RECOVER + FIRST ở TEST_R3, R4 và R5. Chỉ R4 cho K05. Thu hồi K05 sau 
 
 ## Đối chiếu công khai
 
-[Sổ đối chiếu K01–K22](verification.md) ghi rõ bằng chứng và giới hạn. TEST_R6 kế thừa K04 và K05 bị rút từ TEST_R5. TEST_R4 tiếp tục là đối chứng 60 ca. R6 thêm 6 thẻ vào tập có thể xét, không tăng số gọi. Trên cùng yêu cầu, ưu tiên tình trạng sau sự cố, sai bên nhận và thẻ chuyên biệt, giữ cảnh báo do luật quyết định. Có nguồn nhưng chưa được duyệt thì chặn sử dụng thật.
+[Sổ đối chiếu K01–K40](verification.md) ghi rõ bằng chứng và giới hạn. TEST_R6 kế thừa K04 và K05 bị rút từ TEST_R5. TEST_R4 tiếp tục là đối chứng 60 ca. R6 thêm 6 thẻ vào tập có thể xét, không tăng số gọi. Trên cùng yêu cầu, ưu tiên tình trạng sau sự cố, sai bên nhận và thẻ chuyên biệt, giữ cảnh báo do luật quyết định. Có nguồn nhưng chưa được duyệt thì chặn sử dụng thật.
 
 [Chuẩn tham khảo, giới hạn và cách kiểm](../standards.md)
 
 ## Nghiệm thu vòng K01–K16
 
 Mỗi thẻ cần bài báo và nguồn chính thức hoặc nghiên cứu gốc hỗ trợ đúng phần dùng. Kiểm phạm vi theo quốc gia, nền tảng, thời điểm và mức độ độc lập. Không tự chứng nhận một bài báo là bằng chứng của video người dùng. K04 không hoạt động. K05 chỉ cho kiểm dương ở TEST_R4. TEST_R7 tiếp tục loại cả hai thẻ. Thiếu quyền hoặc nguồn bị rút thì không sử dụng câu diễn giải phụ thuộc. [Xem thay đổi từng thẻ](verification.md).
+
+## R8 · Phạm vi chờ duyệt
+
+Áp dụng [FR-R8-01 đến 03](release-r8.md) cho kiểm nguồn và điều kiện dùng K23–K40. Áp dụng [FR-GAP-01 đến 04](gaps.md) cho đề xuất thiếu tri thức sau phiên. Không có đường ghi thẳng từ phản hồi tới kho tra cứu. Kiểm riêng M005-06 đến M005-13.
+
+[Phiếu duyệt chung](../review-r8.md) · [Chỉ tiêu và phép so](../metrics.md#r8)

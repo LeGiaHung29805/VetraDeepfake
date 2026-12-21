@@ -1,5 +1,9 @@
 # Tiếp tục train VetraDeepfake
 
+## 21/12/2026 · Vee R8 chờ duyệt bốn phần
+
+Nhánh `feature/vee44-kb-review` từ `feature/vee44-spec-check` tại `e75f091`. Đọc [phiếu duyệt R8](../../specs/agent/review-r8.md), [bộ kiểm](../../specs/agent/validation.md) và [chỉ số](../../specs/agent/metrics.md#r8). Phạm vi gồm K23–K40, kho ca hợp lệ, diễn tập chấm mù và kho chủ đề còn thiếu. Kiểm tĩnh bằng `python -B specs/agent/validate_review.py` với 45 cặp, 1.427 dòng, 65 chỉ số chưa đo. Giữ một Vee, 14 luật và 18 câu. Chờ chủ dự án duyệt nguồn, khả năng cung cấp tín hiệu, quyền, hợp đồng nhập và phương án đánh giá trước triển khai. Chưa thu dữ liệu thật, chưa cấp quyền, chưa merge.
+
 ## 21/12/2026 · Vee ENG03_44 · Chờ duyệt thiết kế
 
 `feature/vee44-spec-check` từ develop `2c64218`. Đã đưa bản dự thảo Vee v4 của chủ dự án vào nhánh riêng, giữ nguyên hai cây làm việc ổ E. Đọc [phiếu duyệt](../../specs/agent/review.md), [18 câu nền](../../specs/agent/004-agent-question-bank/catalog44.md), [đối chứng](../../specs/agent/acceptance44.md) và [biên bản kiểm](../../specs/agent/validation.md). Phạm vi gồm ML0, một Vee, V2 cục bộ. Tách 60 ca QB-C.2 và EE1. Trước tích hợp cần chốt bản ghim cho FIRST, APP, MISMATCH, kiểm quyền nguồn và tương thích API. Chưa triển khai, chưa đo 49 chỉ số, chưa bật V3, crawl hay dịch vụ ngoài. Không merge.
