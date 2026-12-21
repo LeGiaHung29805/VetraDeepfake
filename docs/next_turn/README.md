@@ -1,5 +1,11 @@
 # Tiếp tục train VetraDeepfake
 
+## 22/12/2026 · Tích hợp Agent 001 và quy ước nhánh
+
+Đích `develop` từ `72ba63d`. Nguồn Agent 001 `feature/agent-001-vee-session-api@aa1b4c4` và quy trình `docs/repo-branch-workflow@9dc0386`. Cây tích hợp mã `0b29db5` kiểm 102/102 trên PostgreSQL test và hợp đồng, 7/7 ca script nhánh, 42 checksum, bộ kiểm specs và frontend build đạt. [Danh sách đổi tên](../branch-map.md) · [Quyền tích hợp](../../CONTRIBUTING.md#duyệt-và-tích-hợp).
+
+Frontend 007 được đề xuất ở nhánh `docs/frontend-007-vee-v2-session` riêng, chờ chủ dự án duyệt trước khi nối API. Migration m15 mới chạy trên schema test. GRAY seed 44 còn theo dõi trên nhánh training đang mở, chưa có nghiệm thu đạt chỉ tiêu để tích hợp.
+
 ## 21/12/2026 · Agent 001 · API phiên và kết quả phân tích
 
 Nhánh `feature/001-vee-session-api` từ `feature/vee44-implementation` tại `d96bd55`. [Hợp đồng API](../../specs/agent/001-agent-orchestration/contracts/session-api.md) · [Các ca kiểm thật trên PostgreSQL](../../backend/tests/test_vee_session_api.py). Migration m15 lưu phiên theo hồ sơ và phiên bản. Lệnh dùng khóa chống lặp, giữ nguyên ngân sách khi tải lại hoặc sửa và xác thực chủ hồ sơ ở mỗi lượt. P1 đọc qua snapshot của job, có trạng thái chờ/thiếu và giữ kết quả qua các lần chốt, mở lại, rút lựa chọn.

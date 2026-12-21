@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 22/12/2026 · Tách tên nhánh và quyền tích hợp
+
+Dùng `<type>/<scope>-<description>`. Đối chiếu SHA trước và sau khi chuyển 5 nhánh, giữ các tên GitHub cũ làm đường dẫn tương thích. Cây đang chạy training vẫn dùng nhánh hiện tại. So chỉ tiêu theo từng spec Vetra, đặc biệt giữ đúng split và ngưỡng đã khóa. Chỉ tích hợp phần Agent đã duyệt và quy ước vận hành trong lượt này.
+
 ## 21/12/2026 · Agent 001 · Quyền trước biên nhận và P1 đọc riêng
 
 Đặt khóa ghi trên hàng hồ sơ để tuần tự hóa hai tab. Bản ghi phiên và biên nhận cùng transaction. Gửi lại nhận phiên bản từng chấp nhận nhưng nội dung lấy từ trạng thái hiện tại. Thử lỗi sau ghi để xác nhận rollback cả biên nhận. Đọc lại P1 theo request và giữ null khi thiếu, chỉ chấp nhận snapshot khớp bộ ghim. Tên tệp fixture OTP đúng là `03-voice.mp4`; ca thử dùng timeline minh họa chính thống. [Hợp đồng và giới hạn](../../specs/agent/001-agent-orchestration/contracts/session-api.md).
