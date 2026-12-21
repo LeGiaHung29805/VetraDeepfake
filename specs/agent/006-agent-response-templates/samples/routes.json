@@ -1,0 +1,218 @@
+{
+  "format": "vee-review/0.4",
+  "scope": "DRAFT_ONLY",
+  "kind": "routes",
+  "locale": "vi",
+  "items": [
+    {
+      "id": "BASIC",
+      "gate": "BLOCK_ENABLED",
+      "action": "VERIFY",
+      "lookup": "MISS",
+      "outcome": "NONE",
+      "dispatches": 0,
+      "view": "TEMPLATE",
+      "external_calls": 0
+    },
+    {
+      "id": "KNOWN",
+      "gate": "MATCH",
+      "action": "VERIFY",
+      "lookup": "MATCH",
+      "outcome": "NONE",
+      "dispatches": 0,
+      "view": "LOCAL",
+      "external_calls": 0
+    },
+    {
+      "id": "PARTIAL",
+      "gate": "HINT",
+      "action": "VERIFY",
+      "lookup": "HINT",
+      "outcome": "NONE",
+      "dispatches": 0,
+      "view": "TEMPLATE",
+      "external_calls": 0
+    },
+    {
+      "id": "NO_RIGHTS",
+      "gate": "BLOCK_PROVIDER_RIGHTS",
+      "action": "VERIFY",
+      "lookup": "MISS",
+      "outcome": "DENIED_PROVIDER",
+      "dispatches": 0,
+      "view": "TEMPLATE",
+      "external_calls": 0
+    },
+    {
+      "id": "OPT_IN",
+      "gate": "ALLOW_VERIFY",
+      "action": "VERIFY",
+      "lookup": "MISS",
+      "outcome": "VALID",
+      "dispatches": 1,
+      "view": "ENRICHED",
+      "external_calls": 0
+    },
+    {
+      "id": "BAD_CLAIM",
+      "gate": "ALLOW_VERIFY",
+      "action": "VERIFY",
+      "lookup": "MISS",
+      "outcome": "UNSUPPORTED",
+      "dispatches": 1,
+      "view": "TEMPLATE",
+      "external_calls": 0
+    },
+    {
+      "id": "LATE",
+      "gate": "ALLOW_VERIFY",
+      "action": "VERIFY",
+      "lookup": "MISS",
+      "outcome": "TIMEOUT",
+      "dispatches": 1,
+      "view": "TEMPLATE",
+      "external_calls": 0
+    },
+    {
+      "id": "OUTDATED",
+      "gate": "ALLOW_VERIFY",
+      "action": "VERIFY",
+      "lookup": "MISS",
+      "outcome": "RETRACTED",
+      "dispatches": 1,
+      "view": "TEMPLATE",
+      "external_calls": 0
+    },
+    {
+      "id": "NO_ACCESS",
+      "gate": "ALLOW_VERIFY",
+      "action": "VERIFY",
+      "lookup": "MISS",
+      "outcome": "OWNER_LOST",
+      "dispatches": 1,
+      "view": "DENY",
+      "external_calls": 0
+    },
+    {
+      "id": "INJECTION",
+      "gate": "QUARANTINE",
+      "action": "VERIFY",
+      "lookup": "QUARANTINE",
+      "outcome": "NONE",
+      "dispatches": 0,
+      "view": "TEMPLATE",
+      "external_calls": 0
+    },
+    {
+      "id": "REMOVED",
+      "gate": "REVOKED",
+      "action": "VERIFY",
+      "lookup": "REVOKED",
+      "outcome": "NONE",
+      "dispatches": 0,
+      "view": "TEMPLATE",
+      "external_calls": 0
+    },
+    {
+      "id": "LOOKUP_FAILED",
+      "gate": "ERROR",
+      "action": "VERIFY",
+      "lookup": "ERROR",
+      "outcome": "NONE",
+      "dispatches": 0,
+      "view": "TEMPLATE",
+      "external_calls": 0
+    },
+    {
+      "id": "PAUSE_NOW",
+      "gate": "PAUSE",
+      "action": "PAUSE",
+      "lookup": "MISS",
+      "outcome": "NONE",
+      "dispatches": 0,
+      "view": "TEMPLATE",
+      "external_calls": 0
+    },
+    {
+      "id": "STOPPED",
+      "gate": "SKIP",
+      "action": "VERIFY",
+      "lookup": "MISS",
+      "outcome": "NONE",
+      "dispatches": 0,
+      "view": "TEMPLATE",
+      "external_calls": 0
+    },
+    {
+      "id": "TECH_ONLY",
+      "gate": "MFI_01",
+      "action": "VERIFY",
+      "lookup": "MISS",
+      "outcome": "NONE",
+      "dispatches": 0,
+      "view": "TEMPLATE",
+      "external_calls": 0
+    },
+    {
+      "id": "MISSING",
+      "gate": "INSUFFICIENT",
+      "action": "INSUFFICIENT",
+      "lookup": "MISS",
+      "outcome": "NONE",
+      "dispatches": 0,
+      "view": "TEMPLATE",
+      "external_calls": 0
+    },
+    {
+      "id": "NO_RULE",
+      "gate": "NO_MATCH",
+      "action": "NO_MATCH",
+      "lookup": "MISS",
+      "outcome": "NONE",
+      "dispatches": 0,
+      "view": "TEMPLATE",
+      "external_calls": 0
+    },
+    {
+      "id": "CHAT",
+      "gate": "ASK",
+      "action": "VERIFY",
+      "lookup": "MISS",
+      "outcome": "NONE",
+      "dispatches": 0,
+      "view": "TEMPLATE",
+      "external_calls": 0
+    },
+    {
+      "id": "CORRECT",
+      "gate": "EDIT",
+      "action": "VERIFY",
+      "lookup": "MISS",
+      "outcome": "NONE",
+      "dispatches": 0,
+      "view": "TEMPLATE",
+      "external_calls": 0
+    },
+    {
+      "id": "BAD_REF",
+      "gate": "ALLOW_VERIFY",
+      "action": "VERIFY",
+      "lookup": "MISS",
+      "outcome": "BAD_REF",
+      "dispatches": 1,
+      "view": "TEMPLATE",
+      "external_calls": 0
+    },
+    {
+      "id": "NETWORK",
+      "gate": "ALLOW_VERIFY",
+      "action": "VERIFY",
+      "lookup": "MISS",
+      "outcome": "NETWORK",
+      "dispatches": 1,
+      "view": "TEMPLATE",
+      "external_calls": 0
+    }
+  ]
+}

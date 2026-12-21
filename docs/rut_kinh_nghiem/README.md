@@ -1,5 +1,13 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 21/12/2026 · Agent 001 · Quyền trước biên nhận và P1 đọc riêng
+
+Đặt khóa ghi trên hàng hồ sơ để tuần tự hóa hai tab. Bản ghi phiên và biên nhận cùng transaction. Gửi lại nhận phiên bản từng chấp nhận nhưng nội dung lấy từ trạng thái hiện tại. Thử lỗi sau ghi để xác nhận rollback cả biên nhận. Đọc lại P1 theo request và giữ null khi thiếu, chỉ chấp nhận snapshot khớp bộ ghim. Tên tệp fixture OTP đúng là `03-voice.mp4`; ca thử dùng timeline minh họa chính thống. [Hợp đồng và giới hạn](../../specs/agent/001-agent-orchestration/contracts/session-api.md).
+
+## 21/12/2026 · Chạy lõi Vee trên ca dựng
+
+Bộ kiểm tài liệu thử một số lời dẫn, còn mã chọn SOURCE_CHECK khi nguồn mâu thuẫn theo spec 006. Hai ca INSTALL_SAME_NO và CONFLICT vẫn giữ luật, hành động và thẻ kỳ vọng. Bộ kiểm mã ghi rõ khác biệt lời dẫn. Giữ tách thử quyền mô phỏng và quyền hiển thị sản phẩm. Kiểm phiên bộ nhớ chưa bao phủ ghi đồng thời giữa tab hoặc đọc lại từ PostgreSQL. [Bằng chứng và phần còn mở](../../backend/app/vee/README.md).
+
 ## 21/12/2026 · Merge tài liệu bàn giao backend010
 +
 +Nhánh d162cdb chỉ có11 Markdown, mã ứng dụng bằng develop/2c64218. Chứng minh phạm vi bằng git diff và index bằng cây nguồn; kiểm links/placeholder/42 checksum/diff rồi merge. Không chạy lại297 ca hoặc build cho tài liệu, không ghi kết quả cũ thành mới. Không chạy migration lại khi chỉ merge báo cáo m14 đã áp dụng. Chỉ push develop, xác minh remote và detached nhả branch; giữ nguồn/main/cây người dùng. [Biên bản](../../reports/merge-backend-010-handoff-develop.md).

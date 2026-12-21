@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vee V4 · release",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "vee-review/0.4"
+    },
+    "scope": {
+      "const": "DRAFT_ONLY"
+    },
+    "kind": {
+      "const": "release"
+    },
+    "locale": {
+      "const": "vi"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "parent": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              {
+                "const": null
+              }
+            ]
+          },
+          "active": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "K15",
+                "K06",
+                "K14",
+                "K08",
+                "K21",
+                "K19",
+                "K20",
+                "K17",
+                "K18",
+                "K22",
+                "K03",
+                "K05",
+                "K07",
+                "K10",
+                "K11",
+                "K09",
+                "K02",
+                "K13",
+                "K12",
+                "K01",
+                "K16",
+                "K04",
+                "K23",
+                "K24",
+                "K25",
+                "K26",
+                "K27",
+                "K28",
+                "K29",
+                "K30",
+                "K31",
+                "K32",
+                "K33",
+                "K34",
+                "K35",
+                "K36",
+                "K37",
+                "K38",
+                "K39",
+                "K40"
+              ]
+            },
+            "uniqueItems": true,
+            "minItems": 1,
+            "maxItems": 1000
+          },
+          "withdrawn": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "K15",
+                "K06",
+                "K14",
+                "K08",
+                "K21",
+                "K19",
+                "K20",
+                "K17",
+                "K18",
+                "K22",
+                "K03",
+                "K05",
+                "K07",
+                "K10",
+                "K11",
+                "K09",
+                "K02",
+                "K13",
+                "K12",
+                "K01",
+                "K16",
+                "K04",
+                "K23",
+                "K24",
+                "K25",
+                "K26",
+                "K27",
+                "K28",
+                "K29",
+                "K30",
+                "K31",
+                "K32",
+                "K33",
+                "K34",
+                "K35",
+                "K36",
+                "K37",
+                "K38",
+                "K39",
+                "K40"
+              ]
+            },
+            "uniqueItems": true,
+            "minItems": 0,
+            "maxItems": 1000
+          },
+          "simulation": {
+            "const": true
+          },
+          "provider_allowed": {
+            "const": false
+          }
+        },
+        "required": [
+          "id",
+          "parent",
+          "active",
+          "withdrawn",
+          "simulation",
+          "provider_allowed"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true,
+      "minItems": 1,
+      "maxItems": 2000
+    }
+  },
+  "required": [
+    "format",
+    "scope",
+    "kind",
+    "locale",
+    "items"
+  ],
+  "additionalProperties": false
+}

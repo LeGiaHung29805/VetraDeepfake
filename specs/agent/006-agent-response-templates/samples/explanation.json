@@ -1,0 +1,39 @@
+{
+  "format": "vee-review/0.4",
+  "scope": "DRAFT_ONLY",
+  "kind": "explanation",
+  "locale": "vi",
+  "items": [
+    {
+      "id": "SIM_ONE",
+      "simulation": true,
+      "action": "VERIFY",
+      "base": "PAY_CHECK",
+      "allowed": [
+        {
+          "ref": "E1",
+          "kind": "OBSERVED",
+          "meaning": "PAY",
+          "phrase": "Trong video có lời nhờ thanh toán."
+        },
+        {
+          "ref": "U1",
+          "kind": "CONFIRMED",
+          "meaning": "CHECK_CONFIRMED",
+          "phrase": "Bạn cho biết đã liên hệ qua kênh quen thuộc và nhận được xác nhận."
+        }
+      ],
+      "output": [
+        {
+          "text": "Video có lời nhờ thanh toán. Bạn cho biết đã nhận được xác nhận qua kênh quen thuộc.",
+          "refs": [
+            "E1",
+            "U1"
+          ]
+        }
+      ],
+      "external_calls": 0,
+      "lookup": "MISS"
+    }
+  ]
+}

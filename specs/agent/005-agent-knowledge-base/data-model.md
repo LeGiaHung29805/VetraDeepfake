@@ -1,56 +1,66 @@
-# Agent 005 · Dữ liệu và ràng buộc
+# 005 · Dữ liệu và ràng buộc
 
-[Đặc tả](spec.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Đo lường](../metrics.md#m005)
+[Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M005](../metrics.md#m005) · [Đọc 40 thẻ](catalog.md)
 
-[sources · 14 dòng](samples/sources.json) · [Schema](contracts/sources.schema.json) · [cards · 7 dòng](samples/cards.json) · [Schema](contracts/cards.schema.json) · [intake · 7 dòng](samples/intake.json) · [Schema](contracts/intake.schema.json)
+Tra cứu cục bộ theo release, locale, phạm vi, action và mã đã xác nhận. Loại sai quyền, hết hạn, bị rút, thiếu requires, có blocks hoặc sai actions trước khi xếp priority tăng dần. Không nâng từ khóa thành bằng chứng. Một thẻ chính có thể kèm tối đa một thẻ bổ trợ khác ý, cùng hành động và nguồn tương thích. Khi có AUTH ưu tiên bảo vệ bí mật. Đã thực hiện thì ưu tiên bước xử lý sau sự cố. Không dùng hướng dẫn lặp bước đã hoàn tất. Không tìm được thẻ thì dùng mẫu cục bộ và nêu đúng giới hạn. HINT thiếu đúng một dữ kiện chỉ được đề nghị ứng viên đã vượt 004. Không dùng HINT như căn cứ.
 
-## Nguồn và thẻ
+CONTACT_NEW, AGREEMENT_CHANGED, CHECK_SAME, CHECK_DENIED lấy từ cặp key/value có xác nhận. CHECK_COMPLETE khi đã xác nhận hoặc phủ nhận độc lập. Q08 AI_IMAGE hoặc AI_VOICE tạo AI_DECLARED. Chỉ có DUB, NARRATION hoặc STAGED tạo OTHER_DECLARED. Không suy DUBBED. MONEY_SENT dùng khi PAY hay khoản FIRST thực sự đã chuyển một phần hoặc toàn bộ, SECRET_SHARED và APP_INSTALLED cần DONE đúng hành động. Không suy PAY từ FIRST. K14 hiện đòi PAY, nếu chỉ có FIRST thì dùng hướng dẫn giới hạn cho tới khi duyệt thẻ. NO_AUDIO cần trạng thái thiếu kênh có căn cứ. SYNC không đủ điều kiện cho K02 nếu thiếu DUBBED.
 
-- Sổ `sources` giữ ID, tác giả hoặc đơn vị, khu vực, tiêu đề, URL chuẩn, vị trí, phạm vi dùng và ngày kiểm. Tất cả nguồn thuộc `REFERENCE_ONLY`, `approved=false`, `provider_allowed=false`. Đọc [bảng đối chiếu](../sources.md) để thấy giới hạn. Việc thấy một trang công khai chưa đủ để phát hành nội dung.
-- Khóa thẻ là `(id, version)`. `sources` tham chiếu đúng bản sổ nguồn trong gói. `positive` và `negative` là đối chứng biên tập. `guidance` chỉ bổ sung hướng dẫn. `requires` cần đủ mọi mã. Một điều kiện `blocks` đã đủ loại. `actions` giới hạn hành động tương thích khi MATCH. `question` có thể null. `aliases` là cụm gợi ý đã chuẩn hóa.
-- Mọi thẻ hiện là DRAFT. `fixture_role` tách ứng viên và đối chứng đã rút K04. Dữ liệu thật đi theo [backend/003](../../backend/003-knowledge-release/spec.md) với người soạn, người duyệt độc lập, quyền xuất bản theo mục đích, hiệu lực, ngôn ngữ, phiên bản, hash, lý do duyệt và sổ thu hồi. Không sửa trực tiếp cờ trong tệp mẫu để phát hành.
+Mẫu crawl dành cho giai đoạn sau thử nghiệm nền, chỉ ghi kỳ vọng theo sự kiện tổng hợp, không chạy mạng. Khi triển khai phải ghi source, URL chuẩn, thời gian kiểm, HTTP status, hash và ref trước/sau, phiên bản parser, quyền và lý do chuyển trạng thái. TEST_R3–R7 chỉ mô phỏng quyền nội bộ. Tất cả nguồn ở đây là REFERENCE_ONLY, mọi thẻ DRAFT, không chuyển nhà cung cấp.
 
-## Trình tự tra cứu
+## Cặp mẫu và JSON Schema 2020-12
 
-1. Kiểm quyền hồ sơ, bộ ghim, ngôn ngữ, hiệu lực và sổ thu hồi. Tra theo mã được phép của hồ sơ. Không dùng transcript, chat, tên, P1 hay dữ kiện hồ sơ khác làm truy vấn. Lỗi dịch vụ, thiếu ghim hoặc không kiểm được quyền thì bỏ kết quả, trả mẫu độc lập nếu còn quyền. Không ghi MISS.
-2. Lọc thẻ đã rút và mọi dẫn xuất bị rút. Loại khi có điều cấm, phủ định yêu cầu, nguồn trái nhau hoặc thiếu phép đo bắt buộc. Chỉ DIRECT đủ căn cứ, YES còn hiệu lực và phép đo do hệ thống kiểm mới thỏa `requires`. Không cộng điểm từ khóa.
-3. MATCH cần đủ điều kiện và hành động tương thích. Khi có AUTH và PAUSE ưu tiên K06. Sau đó chọn nhiều điều kiện bắt buộc hơn, hòa thì ID tăng dần. Trả tối đa một hướng dẫn. Nếu nhiều thẻ xung đột nghĩa, chặn phần tranh chấp và chuyển biên tập. Không thay quyết định.
-4. HINT chỉ khi chưa có MATCH, thiếu đúng một ý có thể hỏi, có ít nhất một căn cứ khác khớp và câu liên kết đã qua bộ lọc 004. Kiểm hành động tương thích sau câu trả lời giả định YES để xét khả năng phù hợp, không ghi YES. Chỉ gợi ý trước chốt. Không dùng HINT làm trích dẫn. Cụm từ mới một mình không đủ mở câu.
-5. Nếu chỉ còn kết quả liên quan bị thu hồi thì REVOKED. Chỉ MISS sau khi tra thành công và không có ứng viên phù hợp, gợi ý hoặc thu hồi liên quan. Lưu nguồn của mọi dẫn xuất để vô hiệu hóa khi cần. Chặn diễn giải sinh nếu có thu hồi liên quan chưa giải quyết, kể cả khi có đường trả mẫu khác.
+| Tập | Số dòng | Hợp đồng |
+|---|---:|---|
+| [claims](samples/claims.json) | 40 | [claims.schema.json](contracts/claims.schema.json) |
+| [sources](samples/sources.json) | 80 | [sources.schema.json](contracts/sources.schema.json) |
+| [cards](samples/cards.json) | 40 | [cards.schema.json](contracts/cards.schema.json) |
+| [intake](samples/intake.json) | 7 | [intake.schema.json](contracts/intake.schema.json) |
+| [crawl](samples/crawl.json) | 8 | [crawl.schema.json](contracts/crawl.schema.json) |
+| [release](samples/release.json) | 6 | [release.schema.json](contracts/release.schema.json) |
+| [review_register](samples/review_register.json) | 40 | [review_register.schema.json](contracts/review_register.schema.json) |
+| [gap_intake](samples/gap_intake.json) | 27 | [gap_intake.schema.json](contracts/gap_intake.schema.json) |
+| [gap_queue](samples/gap_queue.json) | 6 | [gap_queue.schema.json](contracts/gap_queue.schema.json) |
 
-## Hai bản dựng để thử vòng đời
+Gói vee-review/0.4 chỉ dùng duyệt nội bộ. Không đưa trực tiếp vào API. Kiểm thêm điều kiện liên tệp, tính duy nhất và nguồn tại [bộ kiểm tĩnh](../validate_review.py).
 
-| Bản | Mô phỏng quyền | Phép thử |
+## Bảng trạng thái và lưu vết
+
+| Sự kiện | Kết quả | Khi nào được dùng |
 |---|---|---|
-| R1 | K01, K02, K03, K06, K07 đủ quyền trong bộ thử, K04 bị rút | SYNC hợp lệ thiếu DUBBED cho HINT Q06. Có YES thì K02. |
-| R2 | Giữ R1 và thêm K05 cùng hai cụm mới | RECOVER độc lập mở Q02 được cả hai bản. Cụm “đặt phí giữ lượt” chỉ gợi ý ở R2. Đủ RECOVER và FIRST mới MATCH K05. |
-| Thu hồi | Rút K05 rồi quay về R1 | Đọc mới, lịch sử, bộ nhớ đệm và câu chờ đều lọc lại. Bỏ gợi ý phụ thuộc, giữ Q02 nếu có căn cứ độc lập. Không tự đổi ghim của phiên cũ. |
+| NEW, CHANGED | QUARANTINE rồi REVIEW khi kiểm được quyền | Chỉ được tra cứu sau khi bản mới qua kiểm và phát hành |
+| UNCHANGED | NOOP, cập nhật lần kiểm | Giữ giới hạn hiệu lực cũ, không tự gia hạn |
+| REMOVED, REVOKED | HOLD hoặc PURGE khẩn cấp | Chặn ngay nguồn và các câu phụ thuộc, chỉ dùng thẻ thay thế đã duyệt |
+| DENIED, INJECTION | SKIP hoặc QUARANTINE | Không đưa vào truy hồi hoặc câu lệnh mô hình |
+| TRANSIENT | BACKOFF | Bản cũ chỉ dùng trong hạn còn quyền |
+| FEEDBACK | GRANTED mới cho rà chủ đề | Chỉ dùng chung sau đối chiếu nguồn khác và duyệt như DOCUMENT |
 
-Từ điển đồng nghĩa của `manual-v1` chỉ gợi ý. Nếu một bộ trích riêng đã nhận PAY từ “đặt phí”, phải giữ riêng nguồn PAY giữa hai nhánh. Không gán tác dụng này cho alias. Bất kỳ thay đổi nào cho phép tạo sự kiện từ từ điển phát hành cần phiên bản, quyền, kiểm cực tính và duyệt riêng.
+Khóa nội dung là (source_id, canonical_url, body_hash, parser_version). Mỗi mệnh đề có source_ref, locator, valid_from, valid_until, locale, scope, allow_display, allow_provider và release_id. Theo dõi quan hệ từ mệnh đề đến bản thẻ, chỉ mục, bản trả lời và cache để thu hồi có chọn lọc. Dòng thiếu trường quyền mặc định bị từ chối. TEST_R4 chỉ cho kiểm logic chọn thẻ. Tham chiếu [quản lý tri thức backend](../../backend/README.md) trước khi triển khai.
 
-## Ranh giới tích hợp
+**Ví dụ xuyên suốt**. Trong kịch bản lịch sử TEST_R4 đã có RECOVER, một người chọn DEPOSIT. Ghi FIRST vào đúng yêu cầu và tra K05 của bản ghim mà không gọi LLM. Nếu họ đồng ý đóng góp, chỉ gửi mã chủ đề về phí trả trước để người biên tập xét. Khi nguồn HELP01 thay đổi, tạo bản chênh lệch. Nếu không còn hỗ trợ khẳng định cũ, tạm khóa K05, rút câu dẫn và dùng mẫu VERIFY nếu không còn căn cứ phù hợp khác. Kiểm nguồn mới và duyệt thẻ sửa trước khi phát hành. TEST_R7 vẫn chặn K05. Nếu người dùng rút DEPOSIT, tính lại FIRST trong hồ sơ, giữ nguyên P1 và ngân sách đã dùng.
 
-Explanation v4.4 đóng. Dùng đúng `provider`, `card_id`, `text_vi` và trường đã quy định. Không nhồi danh sách nguồn vào văn bản hoặc thêm khóa. Đường đọc tham chiếu riêng dự kiến của backend/003 là `GET /api/v1/deepfake/assessments/{request_id}/knowledge`, kiểm chủ, quyền, cùng revision và release, không lưu cache. Chỉ bật nếu hợp đồng và kiểm thử đường đọc đã có trên nhánh tích hợp. Nếu chưa có, dùng mẫu độc lập và ghi phần dẫn nguồn chưa được nghiệm thu. Không gửi nguồn ngoài qua Agent.
+## Vòng kiểm chứng ngày 21/12
 
-## Hai luồng tiếp nhận trước biên tập
+Mọi thẻ có một claims khớp ID và version. revision_note ghi thay đổi, references liên kết từng nguồn tới ngày đăng nếu có và nhóm phát ngôn. checked_on trong claims là ngày rà nội dung cho thẻ. checked_on của sổ nguồn có thể mới hơn nếu tài liệu được dùng lại. Nhóm trùng phải đếm một lần. Không coi hai đường dẫn là hai phép xác thực độc lập.
 
-[Hợp đồng quyền](../../backend/004-identity-consent/spec.md) và [phát hành](../../backend/003-knowledge-release/spec.md) vẫn thuộc backend. [Bảy kịch bản](samples/intake.json) biểu diễn điều kiện và kết quả mong đợi. DROP và ERASE là ca thử loại bỏ, chỉ lưu trong bộ dựng.
+R7 là bản đối chứng của R8. K01–K16 dùng phiên bản 6 trong bộ soạn. Các bản TEST_R3–R6 là tập quyền giả lập chạy hồi quy trên dữ liệu hiện hành, không phải kho bản phát hành bất biến. Trong môi trường thật phải ghim cả (id, version) cùng hash. Không dùng R4 để vượt sổ thu hồi của R7.
 
-| Luồng | Trình tự | Chặn hoặc rút |
-|---|---|---|
-| DOCUMENT | Kiểm chủ quản, mục đích, quyền trích, ngày kiểm lại và hạn. Với quyền hợp lệ mới nhận thủ công, chuẩn hóa, kiểm trùng theo nguồn, định danh ngoài và hash bản chuẩn. Rà thông tin cá nhân và lệnh nhúng. | Các ví dụ chỉ có quyền tham khảo. Không nhập toàn văn. Bản sửa cần revision mới. Nguồn bị rút chặn mọi dẫn xuất. |
-| FEEDBACK | Sau chốt, kiểm biên nhận góp mã riêng còn hiệu lực. Chỉ nhận chủ đề mã hóa đã lược. Đồng ý training hoặc chat không thay thế quyền này. Tìm nguồn độc lập trước khi chuyển người biên tập. | Không đồng ý thì bỏ, rút quyền thì xóa đóng góp và tính lại nhóm. Không tạo thẻ tự động dù phản hồi lặp lại. |
+NO_AUDIO cần NO_TRACK thực sự. AUDIO_PRESENT hoặc AUDIO_UNREADABLE loại K12. SYNC_INVALID, NO_AUDIO hoặc CHANNEL_MISSING đều chặn K02 và K13. K02 ưu tiên khi có xác nhận thay giọng, K13 không suy ra lồng tiếng. MONEY_SENT chặn hướng dẫn trước chuyển. SECRET_SHARED chặn K06 và ưu tiên K15. Khi biết đã làm một việc thì loại bước lặp ở cả lời dẫn, thẻ bổ trợ và bản diễn giải.
 
-Tách danh tính và biên nhận ở backend. Không có ID hồ sơ, đoạn, văn bản tự do hoặc thông tin nhận diện trong bảng chủ đề. `sources` ở nhánh phản hồi là tài liệu độc lập người biên tập tìm thêm. `REVIEW_TOPIC` chỉ cho phép rà chủ đề. Mọi nhánh đều có `can_publish=false`. Kiểm 7/7 đường xử lý đúng, 0 đóng góp tồn tại sau khi rút và 0 thẻ sinh thẳng từ phản hồi.
+## Liên kết QB-C.2
 
-## Điều kiện mở rộng K05 theo ENG03 phần 12
+Sổ nền gồm 53 nguồn, trong đó có hai tài liệu tham khảo thêm cho Q15, NEWS19 và US06. Hai mục này không tạo thẻ KB mới. Q16 cần K17 hoặc K22, Q17 cần K21, Q19 cần K18. So thẻ thắng theo toàn bộ tín hiệu và quy tắc chặn trong cùng phiên bản. Khi K21 đã thắng, không hỏi Q19 chỉ để thêm K18 có ưu tiên thấp hơn. Không tự thêm một thẻ vào bản phát hành khi người dùng bổ sung ngữ cảnh.
 
-Ngoài thử HINT, tách một phép thử **sau khi có bộ trích mới được duyệt**. Ghim từ điển và ánh xạ FIRST có phiên bản riêng cùng R2. Giữ nguyên model và clip, dùng cặp “Đặt phí giữ lượt trước để được hỗ trợ khôi phục tài khoản” và “Đừng đặt phí giữ lượt”. Chỉ trong nhánh này bộ trích có thể lập DIRECT FIRST có mệnh đề và nguồn cho câu thứ nhất. Câu phủ định, trích dẫn và lời tự khai chưa xác nhận không được sinh DIRECT. Rút ánh xạ thì loại dẫn xuất tương ứng và tính lại từ căn cứ còn quyền. So bản chỉ gợi ý và bản có bộ trích theo M002, M003, M005. Nếu chưa có hợp đồng cho ánh xạ thì ghi BLOCKED cho thử nghiệm mở rộng.
+## Áp dụng theo nghĩa sự kiện ENG03
 
-## Đối chiếu trường
+Kiểm đích và loại thao tác trước khi nhận thẻ. APP chỉ do chia sẻ màn hình không đủ điều kiện dùng K07, K19 hoặc K20 về cài đặt. Khác tên ở Q04 không tự chứng minh sai bên nhận. Chỉ dùng K08 theo nội dung đã biên tập nếu có căn cứ độc lập đúng tình huống của thẻ. Khi thiếu, giữ hành động của 003 và dùng mẫu trung tính. Kiểm thử riêng bản nền và bộ cũ QB-C.2.
 
-Áp [quy ước chung](../README.md#du-lieu). Tên trước dấu chấm chỉ tập mẫu, sau dấu chấm là trường mỗi dòng. Kiểu, giá trị được phép, giới hạn và điều kiện bắt buộc nằm trong schema tương ứng.
+### Tình huống kiểm thẻ theo phạm vi
 
-- `sources.id`, `sources.publisher`, `sources.region`, `sources.title`, `sources.url`, `sources.locator`, `sources.use`, `sources.checked_on`, `sources.rights`, `sources.provider_allowed`, `sources.approved`.
-- `cards.id`, `cards.version`, `cards.title`, `cards.requires`, `cards.blocks`, `cards.question`, `cards.sources`, `cards.guidance`, `cards.positive`, `cards.negative`, `cards.aliases`, `cards.state`, `cards.fixture_role`, `cards.actions`.
-- `intake.id`, `intake.stream`, `intake.consent`, `intake.topic`, `intake.sources`, `intake.expected`, `intake.can_publish`.
+[TEST_R7 trong 33 ca dựng](../acceptance44.md) chỉ chấm thẻ chính. EXPECTED_RECIPIENT_DIFF là cờ thử về căn cứ độc lập cho khác bên nhận dự kiến, không phải HINT hay sự kiện mới của policy. Q04 YES đơn độc không được tạo cờ này. Kiểm cài đặt trước K07, K19 và K20 kể cả khi có tên dịch vụ. Không trộn thẻ từ hành động khác. Quyền nguồn, khớp đoạn trích và tính tương thích thẻ bổ trợ vẫn phải kiểm riêng.
+
+## R8 · Phân quyền
+
+`review_register` ghép từng phiên bản thẻ với claims và họ nguồn. Thu hồi luôn thắng bản ghim. [Điều kiện và thứ tự chọn thẻ](release-r8.md).
+
+`gap_intake` là luồng sự kiện mô phỏng trước lọc, chỉ để kiểm. `gap_queue` biểu diễn trạng thái nội bộ theo chủ đề, mốc sự kiện và cửa sổ 30 ngày. Không lấy trường kỳ vọng làm đầu vào bộ lọc. [Quyền, ngưỡng và cách tính lại](gaps.md).

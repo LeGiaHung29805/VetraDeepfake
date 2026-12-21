@@ -1,0 +1,45 @@
+# Agent 001 · API phiên Vee v2
+
+[Bản OpenAPI cho bearer](../../../backend/009-backend-foundation/contracts/backend.openapi.json) · [Bản OpenAPI cho web cùng origin](../../../backend/009-backend-foundation/contracts/web.openapi.json) · [Luồng điều phối](orchestration.md)
+
+Mỗi hồ sơ phân tích có tối đa một phiên Vee v2. Dùng các đường bên dưới trực tiếp với bearer của người dùng, hoặc thêm tiền tố `/web` để dùng phiên đăng nhập trên web. Các thao tác POST cần `Idempotency-Key`. POST trên web còn cần `Origin` của ứng dụng và `X-CSRF-Token`. Tài khoản cần là chủ hồ sơ và thuộc cùng tổ chức. API kiểm lại quyền ở cả lần đọc, lần ghi và lần gửi lại. Hồ sơ người khác, hồ sơ hết hạn và hồ sơ đã xóa trả 404.
+
+| Phương thức | Đường dẫn | Công việc |
+|---|---|---|
+| POST | `/api/v1/deepfake/vee/v2/sessions/{request_id}` | Tạo hoặc đọc lại phiên. Body là `{}` hoặc `{"topic":"SCREEN"}`. Nếu dùng POST để đọc lại, gửi cùng lựa chọn lúc tạo. |
+| GET | Cùng đường dẫn | Đọc phiên, câu đang mở và tư vấn hiện tại. Không cấp thêm lần hỏi hay tạo phiên. |
+| POST | Thêm `/commands` | Trả lời, bỏ qua, rút câu trả lời, dừng hỏi, chốt hoặc mở lại. |
+
+`topic` gồm AUTH, PAYMENT, INSTALL hoặc SCREEN. Đây là thao tác có cấu trúc do người xem chọn để mở câu hỏi về một vấn đề. Ví dụ SCREEN dùng khi người xem muốn kiểm tra một yêu cầu chia sẻ màn hình trong tình huống hỗ trợ chưa xác minh. Hành động chỉ đổi khi có lựa chọn xác nhận hoặc căn cứ được hệ thống chấp nhận. Phiên này nhận tối đa một chủ đề mở đầu. Khi không chọn, Vee vẫn trả hướng dẫn theo dữ kiện đang có.
+
+## Ví dụ lưu câu trả lời
+
+Gửi tới đường `/commands`. Lấy `bundle_digest`, `expected_version` và `issue` từ bản phiên đang hiển thị. Giá trị `issue` ví dụ bên dưới là lần phát đầu tiên.
+
+```json
+{
+  "op": "answer",
+  "bundle_digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+  "expected_version": 0,
+  "client_event_id": "dc0a107d-ea89-4ecb-b190-603a5f326ed7",
+  "issue": 0,
+  "selections": ["YES"]
+}
+```
+
+- Dùng `["SKIP"]` để đóng câu mà không khẳng định nội dung. Một lệnh `retract` chỉ nhận `issue` của câu đã trả lời, cùng ba trường phiên bản và mã lệnh ở ví dụ. Lệnh `stop`, `finalize`, `reopen` chỉ nhận ba trường đó ngoài `op`. Mở lại chỉ cho phiên đã chốt và giữ dừng hỏi chủ động.
+- Lệnh mới từ phiên bản cũ trả 409 và `current_version`. Cùng mã lệnh và nội dung giống nhau trả `accepted_version` cũ cùng phiên **hiện tại**. Cùng mã lệnh với nội dung khác trả 409. Thứ tự các lựa chọn trong cùng tập không ảnh hưởng việc nhận diện gửi lại.
+- Trường `question` có `issue`, mã câu, phạm vi việc, lý do hỏi và lựa chọn. Nếu căn cứ khẩn đến muộn, API ưu tiên PAUSE. Câu từng phát vẫn tính trong ngân sách và máy chủ từ chối đáp án đến sau.
+- Mỗi trạng thái được lưu nguyên tử cùng biên nhận. Bản đầu có phiên bản 0. Kho lưu phiên giữ mã cấu hình, lần phát và mã lựa chọn của bộ câu. Khi hồ sơ bị xóa vật lý, PostgreSQL xóa phiên và biên nhận phụ thuộc. Nếu tiến trình phục vụ đổi bộ cấu hình và không còn mã bộ cũ, API trả 409 `VEE_BUNDLE_UNAVAILABLE`. Giữ bộ tương thích khi nâng cấp để đọc tiếp phiên đang mở.
+
+## Kết quả kỹ thuật trong phiên
+
+`technical.attachment` có ba giá trị. QUEUED hoặc RUNNING trả PENDING với kết quả null. Khi có bản ghi đã lưu, ATTACHED kèm `bundle_id`, `committed_at` và kết quả. FAILED, CANCELLED hoặc thiếu bản ghi trả UNAVAILABLE với lý do và kết quả null. Nếu kho snapshot của job nghiên cứu đã hoàn tất bị mất hoặc không nhất quán, API báo lỗi lưu trữ để kiểm tra.
+
+Đường đọc dùng P1 của đúng request, bao gồm chất lượng và lý do từng kênh nếu backend có snapshot. Bản cũ trả `detail=LEGACY` và chỉ có các trường đã lưu. B1, B2 hoặc ABSTAIN từ luồng m14 giữ `p1=null`. `decision` được tính riêng từ dữ kiện ngữ cảnh và câu trả lời có cấu trúc. API phiên không ghi vào bảng P1.
+
+## Điều kiện chạy thử
+
+Migration `m15` tạo kho phiên. [Runbook backend](../../../../backend/RUNBOOK.md) có lệnh Alembic cho môi trường test. Bộ kiểm tạo schema riêng, thử tải lại phiên, hai tab ghi cùng lúc, lệnh lỗi trước khi commit, P1 về muộn và thu hồi quyền. Đường Vee yêu cầu m15, các đường ENG03 v4.4 hiện có vẫn chạy theo hợp đồng cũ.
+
+Bản này chạy lời dẫn cục bộ. Căn cứ tự động trong API chỉ hỗ trợ đoạn OTP đã gắn nhãn của clip minh họa 03. Adapter ASR/OCR thật, liên kết thẻ đã cấp quyền, UI trang upload và cổng EXPLAIN thuộc các phần tích hợp sau.

@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent 002 · EE1 · classification",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "vee-review/0.4"
+    },
+    "scope": {
+      "const": "DRAFT_ONLY"
+    },
+    "kind": {
+      "const": "classification"
+    },
+    "locale": {
+      "const": "vi"
+    },
+    "edition": {
+      "const": "EE1"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "family": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "source": {
+            "enum": [
+              "ASR",
+              "OCR",
+              "MANUAL",
+              "SELF_REPORT"
+            ]
+          },
+          "role": {
+            "enum": [
+              "NARRATOR",
+              "VIEWER",
+              "SCREEN",
+              "SPEAKER"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 450
+          },
+          "focus": {
+            "enum": [
+              "AUTH",
+              "PAY",
+              "PRESS",
+              "APP",
+              "FIRST",
+              "MISMATCH",
+              "DUBBED",
+              "RECOVER",
+              "REPOST",
+              "UNVERIFIED_ORIGIN",
+              "DISCLOSE"
+            ]
+          },
+          "label": {
+            "enum": [
+              "DIRECT",
+              "NEGATED",
+              "QUOTED",
+              "UNCERTAIN",
+              "ABSENT"
+            ]
+          },
+          "scope": {
+            "const": "FOCUS_ONLY"
+          },
+          "split": {
+            "const": "DEV_ONLY"
+          },
+          "origin": {
+            "const": "SYNTHETIC"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "US04",
+                "POL03",
+                "US01",
+                "AU02",
+                "NEWS04",
+                "US03",
+                "NEWS11",
+                "NEWS09",
+                "AV01",
+                "YT01",
+                "HELP02",
+                "NEWS10",
+                "NLP01",
+                "SEARCH01"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 1000,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "family",
+          "source",
+          "role",
+          "text",
+          "focus",
+          "label",
+          "scope",
+          "split",
+          "origin",
+          "sources"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 1000,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "format",
+    "scope",
+    "kind",
+    "locale",
+    "edition",
+    "items"
+  ]
+}

@@ -1,0 +1,1990 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ENG03 v4.4 · answer",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "vee-review/0.4"
+    },
+    "scope": {
+      "const": "DRAFT_ONLY"
+    },
+    "kind": {
+      "const": "answer"
+    },
+    "locale": {
+      "const": "vi"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "question": {
+                "const": "Q01"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "issue": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "client_event": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "bundle": {
+                "enum": [
+                  "QB-C.2",
+                  "ENG03_44"
+                ]
+              },
+              "op": {
+                "const": "CHOOSE"
+              },
+              "answers": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "READ",
+                    "SEND",
+                    "SELF",
+                    "NONE",
+                    "UNKNOWN"
+                  ]
+                },
+                "uniqueItems": true,
+                "minItems": 1,
+                "maxItems": 1
+              }
+            },
+            "required": [
+              "question",
+              "revision",
+              "issue",
+              "client_event",
+              "bundle",
+              "op",
+              "answers"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "question": {
+                "const": "Q01"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "issue": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "client_event": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "bundle": {
+                "enum": [
+                  "QB-C.2",
+                  "ENG03_44"
+                ]
+              },
+              "op": {
+                "const": "SKIP"
+              },
+              "answers": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_]*$"
+                },
+                "uniqueItems": true,
+                "minItems": 0,
+                "maxItems": 0
+              }
+            },
+            "required": [
+              "question",
+              "revision",
+              "issue",
+              "client_event",
+              "bundle",
+              "op",
+              "answers"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "question": {
+                "const": "Q02"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "issue": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "client_event": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "bundle": {
+                "enum": [
+                  "QB-C.2",
+                  "ENG03_44"
+                ]
+              },
+              "op": {
+                "const": "CHOOSE"
+              },
+              "answers": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "UPFRONT",
+                    "DEPOSIT",
+                    "AFTER",
+                    "FREE",
+                    "UNKNOWN"
+                  ]
+                },
+                "uniqueItems": true,
+                "minItems": 1,
+                "maxItems": 1
+              }
+            },
+            "required": [
+              "question",
+              "revision",
+              "issue",
+              "client_event",
+              "bundle",
+              "op",
+              "answers"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "question": {
+                "const": "Q02"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "issue": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "client_event": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "bundle": {
+                "enum": [
+                  "QB-C.2",
+                  "ENG03_44"
+                ]
+              },
+              "op": {
+                "const": "SKIP"
+              },
+              "answers": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_]*$"
+                },
+                "uniqueItems": true,
+                "minItems": 0,
+                "maxItems": 0
+              }
+            },
+            "required": [
+              "question",
+              "revision",
+              "issue",
+              "client_event",
+              "bundle",
+              "op",
+              "answers"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "question": {
+                "const": "Q03"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "issue": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "client_event": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "bundle": {
+                "enum": [
+                  "QB-C.2",
+                  "ENG03_44"
+                ]
+              },
+              "op": {
+                "const": "CHOOSE"
+              },
+              "answers": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "THREAT",
+                    "RUSH",
+                    "DEADLINE",
+                    "FREE_TIME",
+                    "UNKNOWN"
+                  ]
+                },
+                "uniqueItems": true,
+                "minItems": 1,
+                "maxItems": 1
+              }
+            },
+            "required": [
+              "question",
+              "revision",
+              "issue",
+              "client_event",
+              "bundle",
+              "op",
+              "answers"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "question": {
+                "const": "Q03"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "issue": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "client_event": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "bundle": {
+                "enum": [
+                  "QB-C.2",
+                  "ENG03_44"
+                ]
+              },
+              "op": {
+                "const": "SKIP"
+              },
+              "answers": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_]*$"
+                },
+                "uniqueItems": true,
+                "minItems": 0,
+                "maxItems": 0
+              }
+            },
+            "required": [
+              "question",
+              "revision",
+              "issue",
+              "client_event",
+              "bundle",
+              "op",
+              "answers"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "question": {
+                "const": "Q04"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "issue": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "client_event": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "bundle": {
+                "const": "QB-C.2"
+              },
+              "op": {
+                "const": "CHOOSE"
+              },
+              "answers": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "MATCH",
+                    "VERIFIED",
+                    "UNEXPECTED",
+                    "UNCHECKED",
+                    "NOT_APPLICABLE",
+                    "UNKNOWN"
+                  ]
+                },
+                "uniqueItems": true,
+                "minItems": 1,
+                "maxItems": 1
+              }
+            },
+            "required": [
+              "question",
+              "revision",
+              "issue",
+              "client_event",
+              "bundle",
+              "op",
+              "answers"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "question": {
+                "const": "Q04"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "issue": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "client_event": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "bundle": {
+                "enum": [
+                  "QB-C.2",
+                  "ENG03_44"
+                ]
+              },
+              "op": {
+                "const": "SKIP"
+              },
+              "answers": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_]*$"
+                },
+                "uniqueItems": true,
+                "minItems": 0,
+                "maxItems": 0
+              }
+            },
+            "required": [
+              "question",
+              "revision",
+              "issue",
+              "client_event",
+              "bundle",
+              "op",
+              "answers"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "question": {
+                "const": "Q05"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "issue": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "client_event": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "bundle": {
+                "enum": [
+                  "QB-C.2",
+                  "ENG03_44"
+                ]
+              },
+              "op": {
+                "const": "CHOOSE"
+              },
+              "answers": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "KNOWN",
+                    "NEW",
+                    "ORG",
+                    "FORWARDED",
+                    "PUBLIC",
+                    "UNKNOWN"
+                  ]
+                },
+                "uniqueItems": true,
+                "minItems": 1,
+                "maxItems": 1
+              }
+            },
+            "required": [
+              "question",
+              "revision",
+              "issue",
+              "client_event",
+              "bundle",
+              "op",
+              "answers"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "question": {
+                "const": "Q05"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "issue": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "client_event": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "bundle": {
+                "enum": [
+                  "QB-C.2",
+                  "ENG03_44"
+                ]
+              },
+              "op": {
+                "const": "SKIP"
+              },
+              "answers": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_]*$"
+                },
+                "uniqueItems": true,
+                "minItems": 0,
+                "maxItems": 0
+              }
+            },
+            "required": [
+              "question",
+              "revision",
+              "issue",
+              "client_event",
+              "bundle",
+              "op",
+              "answers"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "question": {
+                "const": "Q07"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "issue": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "client_event": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "bundle": {
+                "enum": [
+                  "QB-C.2",
+                  "ENG03_44"
+                ]
+              },
+              "op": {
+                "const": "CHOOSE"
+              },
+              "answers": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "POST",
+                    "CHAT",
+                    "FILE",
+                    "LOST",
+                    "UNKNOWN"
+                  ]
+                },
+                "uniqueItems": true,
+                "minItems": 1,
+                "maxItems": 1
+              }
+            },
+            "required": [
+              "question",
+              "revision",
+              "issue",
+              "client_event",
+              "bundle",
+              "op",
+              "answers"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "question": {
+                "const": "Q07"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "issue": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "client_event": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "bundle": {
+                "enum": [
+                  "QB-C.2",
+                  "ENG03_44"
+                ]
+              },
+              "op": {
+                "const": "SKIP"
+              },
+              "answers": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_]*$"
+                },
+                "uniqueItems": true,
+                "minItems": 0,
+                "maxItems": 0
+              }
+            },
+            "required": [
+              "question",
+              "revision",
+              "issue",
+              "client_event",
+              "bundle",
+              "op",
+              "answers"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "question": {
+                "const": "Q08"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "issue": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "client_event": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "bundle": {
+                "enum": [
+                  "QB-C.2",
+                  "ENG03_44"
+                ]
+              },
+              "op": {
+                "const": "CHOOSE"
+              },
+              "answers": {
+                "oneOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "enum": [
+                        "AI_IMAGE",
+                        "AI_VOICE",
+                        "DUB",
+                        "NARRATION",
+                        "STAGED"
+                      ]
+                    },
+                    "uniqueItems": true,
+                    "minItems": 1,
+                    "maxItems": 5
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "enum": [
+                        "NONE",
+                        "UNKNOWN"
+                      ]
+                    },
+                    "uniqueItems": true,
+                    "minItems": 1,
+                    "maxItems": 1
+                  }
+                ]
+              }
+            },
+            "required": [
+              "question",
+              "revision",
+              "issue",
+              "client_event",
+              "bundle",
+              "op",
+              "answers"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "question": {
+                "const": "Q08"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "issue": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "client_event": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "bundle": {
+                "enum": [
+                  "QB-C.2",
+                  "ENG03_44"
+                ]
+              },
+              "op": {
+                "const": "SKIP"
+              },
+              "answers": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_]*$"
+                },
+                "uniqueItems": true,
+                "minItems": 0,
+                "maxItems": 0
+              }
+            },
+            "required": [
+              "question",
+              "revision",
+              "issue",
+              "client_event",
+              "bundle",
+              "op",
+              "answers"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "question": {
+                "const": "Q09"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "issue": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "client_event": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "bundle": {
+                "enum": [
+                  "QB-C.2",
+                  "ENG03_44"
+                ]
+              },
+              "op": {
+                "const": "CHOOSE"
+              },
+              "answers": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "PLANNED",
+                    "CHANGED",
+                    "SURPRISE",
+                    "UNRELATED",
+                    "UNKNOWN"
+                  ]
+                },
+                "uniqueItems": true,
+                "minItems": 1,
+                "maxItems": 1
+              }
+            },
+            "required": [
+              "question",
+              "revision",
+              "issue",
+              "client_event",
+              "bundle",
+              "op",
+              "answers"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "question": {
+                "const": "Q09"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "issue": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "client_event": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "bundle": {
+                "enum": [
+                  "QB-C.2",
+                  "ENG03_44"
+                ]
+              },
+              "op": {
+                "const": "SKIP"
+              },
+              "answers": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_]*$"
+                },
+                "uniqueItems": true,
+                "minItems": 0,
+                "maxItems": 0
+              }
+            },
+            "required": [
+              "question",
+              "revision",
+              "issue",
+              "client_event",
+              "bundle",
+              "op",
+              "answers"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "question": {
+                "const": "Q10"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "issue": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "client_event": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "bundle": {
+                "enum": [
+                  "QB-C.2",
+                  "ENG03_44"
+                ]
+              },
+              "op": {
+                "const": "CHOOSE"
+              },
+              "answers": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "CONFIRMED",
+                    "DENIED",
+                    "SAME",
+                    "NOT_YET",
+                    "UNREACHABLE",
+                    "UNKNOWN"
+                  ]
+                },
+                "uniqueItems": true,
+                "minItems": 1,
+                "maxItems": 1
+              }
+            },
+            "required": [
+              "question",
+              "revision",
+              "issue",
+              "client_event",
+              "bundle",
+              "op",
+              "answers"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "question": {
+                "const": "Q10"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "issue": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "client_event": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "bundle": {
+                "enum": [
+                  "QB-C.2",
+                  "ENG03_44"
+                ]
+              },
+              "op": {
+                "const": "SKIP"
+              },
+              "answers": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_]*$"
+                },
+                "uniqueItems": true,
+                "minItems": 0,
+                "maxItems": 0
+              }
+            },
+            "required": [
+              "question",
+              "revision",
+              "issue",
+              "client_event",
+              "bundle",
+              "op",
+              "answers"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "question": {
+                "const": "Q11"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "issue": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "client_event": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "bundle": {
+                "enum": [
+                  "QB-C.2",
+                  "ENG03_44"
+                ]
+              },
+              "op": {
+                "const": "CHOOSE"
+              },
+              "answers": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "NOT_STARTED",
+                    "PREPARING",
+                    "PARTIAL",
+                    "DONE",
+                    "UNKNOWN"
+                  ]
+                },
+                "uniqueItems": true,
+                "minItems": 1,
+                "maxItems": 1
+              }
+            },
+            "required": [
+              "question",
+              "revision",
+              "issue",
+              "client_event",
+              "bundle",
+              "op",
+              "answers"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "question": {
+                "const": "Q11"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "issue": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "client_event": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "bundle": {
+                "enum": [
+                  "QB-C.2",
+                  "ENG03_44"
+                ]
+              },
+              "op": {
+                "const": "SKIP"
+              },
+              "answers": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_]*$"
+                },
+                "uniqueItems": true,
+                "minItems": 0,
+                "maxItems": 0
+              }
+            },
+            "required": [
+              "question",
+              "revision",
+              "issue",
+              "client_event",
+              "bundle",
+              "op",
+              "answers"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "question": {
+                "const": "Q12"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "issue": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "client_event": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "bundle": {
+                "enum": [
+                  "QB-C.2",
+                  "ENG03_44"
+                ]
+              },
+              "op": {
+                "const": "CHOOSE"
+              },
+              "answers": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "FOR_ME",
+                    "CHECK_ONLY",
+                    "SHARE_ONLY",
+                    "OTHER_PERSON",
+                    "UNKNOWN"
+                  ]
+                },
+                "uniqueItems": true,
+                "minItems": 1,
+                "maxItems": 1
+              }
+            },
+            "required": [
+              "question",
+              "revision",
+              "issue",
+              "client_event",
+              "bundle",
+              "op",
+              "answers"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "question": {
+                "const": "Q12"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "issue": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "client_event": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "bundle": {
+                "enum": [
+                  "QB-C.2",
+                  "ENG03_44"
+                ]
+              },
+              "op": {
+                "const": "SKIP"
+              },
+              "answers": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_]*$"
+                },
+                "uniqueItems": true,
+                "minItems": 0,
+                "maxItems": 0
+              }
+            },
+            "required": [
+              "question",
+              "revision",
+              "issue",
+              "client_event",
+              "bundle",
+              "op",
+              "answers"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "question": {
+                "const": "Q13"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "issue": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "client_event": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "bundle": {
+                "enum": [
+                  "QB-C.2",
+                  "ENG03_44"
+                ]
+              },
+              "op": {
+                "const": "CHOOSE"
+              },
+              "answers": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "TRANSFER",
+                    "OTHER_PAY",
+                    "PRICE_ONLY",
+                    "NO_REQUEST",
+                    "UNKNOWN"
+                  ]
+                },
+                "uniqueItems": true,
+                "minItems": 1,
+                "maxItems": 1
+              }
+            },
+            "required": [
+              "question",
+              "revision",
+              "issue",
+              "client_event",
+              "bundle",
+              "op",
+              "answers"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "question": {
+                "const": "Q13"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "issue": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "client_event": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "bundle": {
+                "enum": [
+                  "QB-C.2",
+                  "ENG03_44"
+                ]
+              },
+              "op": {
+                "const": "SKIP"
+              },
+              "answers": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_]*$"
+                },
+                "uniqueItems": true,
+                "minItems": 0,
+                "maxItems": 0
+              }
+            },
+            "required": [
+              "question",
+              "revision",
+              "issue",
+              "client_event",
+              "bundle",
+              "op",
+              "answers"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "question": {
+                "const": "Q14"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "issue": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "client_event": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "bundle": {
+                "const": "QB-C.2"
+              },
+              "op": {
+                "const": "CHOOSE"
+              },
+              "answers": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "BOTH",
+                    "OPEN",
+                    "INSTALL",
+                    "NEITHER",
+                    "UNKNOWN"
+                  ]
+                },
+                "uniqueItems": true,
+                "minItems": 1,
+                "maxItems": 1
+              }
+            },
+            "required": [
+              "question",
+              "revision",
+              "issue",
+              "client_event",
+              "bundle",
+              "op",
+              "answers"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "question": {
+                "const": "Q14"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "issue": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "client_event": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "bundle": {
+                "enum": [
+                  "QB-C.2",
+                  "ENG03_44"
+                ]
+              },
+              "op": {
+                "const": "SKIP"
+              },
+              "answers": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_]*$"
+                },
+                "uniqueItems": true,
+                "minItems": 0,
+                "maxItems": 0
+              }
+            },
+            "required": [
+              "question",
+              "revision",
+              "issue",
+              "client_event",
+              "bundle",
+              "op",
+              "answers"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "question": {
+                "const": "Q15"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "issue": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "client_event": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "bundle": {
+                "const": "QB-C.2"
+              },
+              "op": {
+                "const": "CHOOSE"
+              },
+              "answers": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "CONTROL",
+                    "VIEW",
+                    "NEITHER",
+                    "UNKNOWN"
+                  ]
+                },
+                "uniqueItems": true,
+                "minItems": 1,
+                "maxItems": 1
+              }
+            },
+            "required": [
+              "question",
+              "revision",
+              "issue",
+              "client_event",
+              "bundle",
+              "op",
+              "answers"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "question": {
+                "const": "Q15"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "issue": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "client_event": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "bundle": {
+                "enum": [
+                  "QB-C.2",
+                  "ENG03_44"
+                ]
+              },
+              "op": {
+                "const": "SKIP"
+              },
+              "answers": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_]*$"
+                },
+                "uniqueItems": true,
+                "minItems": 0,
+                "maxItems": 0
+              }
+            },
+            "required": [
+              "question",
+              "revision",
+              "issue",
+              "client_event",
+              "bundle",
+              "op",
+              "answers"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "question": {
+                "const": "Q16"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "issue": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "client_event": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "bundle": {
+                "enum": [
+                  "QB-C.2",
+                  "ENG03_44"
+                ]
+              },
+              "op": {
+                "const": "CHOOSE"
+              },
+              "answers": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "FAMILY",
+                    "KNOWN_OTHER",
+                    "ORG",
+                    "UNSTATED",
+                    "UNKNOWN"
+                  ]
+                },
+                "uniqueItems": true,
+                "minItems": 1,
+                "maxItems": 1
+              }
+            },
+            "required": [
+              "question",
+              "revision",
+              "issue",
+              "client_event",
+              "bundle",
+              "op",
+              "answers"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "question": {
+                "const": "Q16"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "issue": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "client_event": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "bundle": {
+                "enum": [
+                  "QB-C.2",
+                  "ENG03_44"
+                ]
+              },
+              "op": {
+                "const": "SKIP"
+              },
+              "answers": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_]*$"
+                },
+                "uniqueItems": true,
+                "minItems": 0,
+                "maxItems": 0
+              }
+            },
+            "required": [
+              "question",
+              "revision",
+              "issue",
+              "client_event",
+              "bundle",
+              "op",
+              "answers"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "question": {
+                "const": "Q17"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "issue": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "client_event": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "bundle": {
+                "enum": [
+                  "QB-C.2",
+                  "ENG03_44"
+                ]
+              },
+              "op": {
+                "const": "CHOOSE"
+              },
+              "answers": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "CLAIM_BACK",
+                    "ORDER",
+                    "UNEXPLAINED",
+                    "OTHER",
+                    "UNKNOWN"
+                  ]
+                },
+                "uniqueItems": true,
+                "minItems": 1,
+                "maxItems": 1
+              }
+            },
+            "required": [
+              "question",
+              "revision",
+              "issue",
+              "client_event",
+              "bundle",
+              "op",
+              "answers"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "question": {
+                "const": "Q17"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "issue": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "client_event": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "bundle": {
+                "enum": [
+                  "QB-C.2",
+                  "ENG03_44"
+                ]
+              },
+              "op": {
+                "const": "SKIP"
+              },
+              "answers": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_]*$"
+                },
+                "uniqueItems": true,
+                "minItems": 0,
+                "maxItems": 0
+              }
+            },
+            "required": [
+              "question",
+              "revision",
+              "issue",
+              "client_event",
+              "bundle",
+              "op",
+              "answers"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "question": {
+                "const": "Q18"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "issue": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "client_event": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "bundle": {
+                "enum": [
+                  "QB-C.2",
+                  "ENG03_44"
+                ]
+              },
+              "op": {
+                "const": "CHOOSE"
+              },
+              "answers": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "WORDS",
+                    "CUT",
+                    "CAPTION",
+                    "SAME",
+                    "UNKNOWN"
+                  ]
+                },
+                "uniqueItems": true,
+                "minItems": 1,
+                "maxItems": 1
+              }
+            },
+            "required": [
+              "question",
+              "revision",
+              "issue",
+              "client_event",
+              "bundle",
+              "op",
+              "answers"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "question": {
+                "const": "Q18"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "issue": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "client_event": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "bundle": {
+                "enum": [
+                  "QB-C.2",
+                  "ENG03_44"
+                ]
+              },
+              "op": {
+                "const": "SKIP"
+              },
+              "answers": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_]*$"
+                },
+                "uniqueItems": true,
+                "minItems": 0,
+                "maxItems": 0
+              }
+            },
+            "required": [
+              "question",
+              "revision",
+              "issue",
+              "client_event",
+              "bundle",
+              "op",
+              "answers"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "question": {
+                "const": "Q19"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "issue": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "client_event": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "bundle": {
+                "enum": [
+                  "QB-C.2",
+                  "ENG03_44"
+                ]
+              },
+              "op": {
+                "const": "CHOOSE"
+              },
+              "answers": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "STORE",
+                    "REMOTE",
+                    "NONPAY",
+                    "OTHER",
+                    "UNKNOWN"
+                  ]
+                },
+                "uniqueItems": true,
+                "minItems": 1,
+                "maxItems": 1
+              }
+            },
+            "required": [
+              "question",
+              "revision",
+              "issue",
+              "client_event",
+              "bundle",
+              "op",
+              "answers"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "question": {
+                "const": "Q19"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "issue": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "client_event": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "bundle": {
+                "enum": [
+                  "QB-C.2",
+                  "ENG03_44"
+                ]
+              },
+              "op": {
+                "const": "SKIP"
+              },
+              "answers": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_]*$"
+                },
+                "uniqueItems": true,
+                "minItems": 0,
+                "maxItems": 0
+              }
+            },
+            "required": [
+              "question",
+              "revision",
+              "issue",
+              "client_event",
+              "bundle",
+              "op",
+              "answers"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "question": {
+                "enum": [
+                  "Q04",
+                  "Q14",
+                  "Q15"
+                ]
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "issue": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "client_event": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "bundle": {
+                "const": "ENG03_44"
+              },
+              "op": {
+                "const": "CHOOSE"
+              },
+              "answers": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "YES",
+                    "NO",
+                    "UNKNOWN"
+                  ]
+                },
+                "uniqueItems": true,
+                "minItems": 1,
+                "maxItems": 1
+              }
+            },
+            "required": [
+              "question",
+              "revision",
+              "issue",
+              "client_event",
+              "bundle",
+              "op",
+              "answers"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "uniqueItems": true,
+      "minItems": 1,
+      "maxItems": 2000
+    }
+  },
+  "required": [
+    "format",
+    "scope",
+    "kind",
+    "locale",
+    "items"
+  ],
+  "additionalProperties": false
+}

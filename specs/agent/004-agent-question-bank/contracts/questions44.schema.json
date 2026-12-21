@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ENG03 v4.4 · questions44",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "vee-review/0.4"
+    },
+    "scope": {
+      "const": "DRAFT_ONLY"
+    },
+    "kind": {
+      "const": "questions44"
+    },
+    "locale": {
+      "const": "vi"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "enum": [
+              "Q04",
+              "Q14",
+              "Q15"
+            ]
+          },
+          "profile": {
+            "const": "ENG03_44"
+          },
+          "rank": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "enum": [
+              "RECIPIENT_NAME",
+              "INSTALL_REQUEST",
+              "SCREEN_REQUEST"
+            ]
+          },
+          "all": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]*$"
+            }
+          },
+          "blocks": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]*$"
+            }
+          },
+          "options": {
+            "const": [
+              "YES",
+              "NO",
+              "UNKNOWN"
+            ]
+          },
+          "yes": {
+            "enum": [
+              "APP",
+              "MISMATCH"
+            ]
+          },
+          "external_calls": {
+            "const": 0
+          },
+          "sources": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]*$"
+            },
+            "minItems": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "help": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "profile",
+          "rank",
+          "prompt",
+          "scope",
+          "all",
+          "blocks",
+          "options",
+          "yes",
+          "external_calls",
+          "sources",
+          "reason",
+          "help"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true,
+      "minItems": 3,
+      "maxItems": 3
+    }
+  },
+  "required": [
+    "format",
+    "scope",
+    "kind",
+    "locale",
+    "items"
+  ],
+  "additionalProperties": false
+}

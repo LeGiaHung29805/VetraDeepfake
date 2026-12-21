@@ -22,6 +22,7 @@ from .monitoring import ops_routes, telemetry
 from .monitoring import routes as investigation
 from .storage.db import engine, one
 from .storage.transactions import Problem, now
+from .vee import api as vee
 from .verification import routes as verification
 
 USER = "/api/v1/deepfake"
@@ -112,7 +113,12 @@ def create_app(
                     USER + "/feedback",
                 )
                 or req.url.path.startswith(
-                    (USER + "/jobs/", USER + "/verify/", ADMIN + "/knowledge/")
+                    (
+                        USER + "/jobs/",
+                        USER + "/verify/",
+                        USER + "/vee/v2/sessions/",
+                        ADMIN + "/knowledge/",
+                    )
                 )
                 or req.url.path == ADMIN + "/feedback/review"
                 or req.url.path == ADMIN + "/models/promote"
@@ -244,6 +250,7 @@ def create_app(
     analysis.mount(user_api, db, test, USER, token, runtime, inference_config)
     media.mount(user_api, db, test, token)
     verification.mount(user_api, db, test, token)
+    vee.mount(user_api, db, test, token)
     api.include_router(user_api)
     http_contracts.include_web(api, user_api)
 

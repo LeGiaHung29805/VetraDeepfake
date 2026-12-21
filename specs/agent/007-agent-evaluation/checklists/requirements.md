@@ -1,20 +1,18 @@
-# Rà soát đặc tả 007
+# 007 · Duyệt Đánh giá độc lập và điều kiện phát hành
 
-[Đặc tả](../spec.md) · 19/12/2026 · Dấu kiểm dưới đây chỉ dành cho tài liệu.
+- [ ] Đồng ý với [yêu cầu](../spec.md) và ý nghĩa [dữ liệu](../data-model.md).
+- [ ] Xử lý được tình huống sau. Kiểm một cặp V2 và V3 cùng đầu vào. Chỉ thay cờ bật EXPLAIN với cùng quyền và dữ kiện. Hành động và P1 phải bất biến. Chạy thêm hai tab, thẻ bị rút, câu trả lời đến sau xóa, Q08 chọn sai và lỗi dịch vụ. Ghi cả ca không đủ điều kiện vào mẫu số phù hợp.
+- [ ] Kiểm phản ví dụ. Cặp khác quyền, ca không có mẫu số, trùng nhóm và chênh lệch kết quả giữa hai người chấm.
+- [ ] Duyệt [ngưỡng đo](../../metrics.md#m007) trước khi mở tập độc lập.
 
-## Nội dung
+- [ ] So V0–V3 theo tài liệu 10. Chạy kb_replay và đo trên cùng nhóm, công bố số hồ sơ 0 lượt, 1 lượt và số vi phạm. Tách các phép thử EE1 sau phần nền.
 
-- [x] Có mục tiêu, đối tượng sử dụng và ba tình huống độc lập.
-- [x] Tách yêu cầu nghiệp vụ khỏi thiết kế kỹ thuật và giới hạn mở rộng.
+- [ ] Đối chiếu [ca nền ENG03_44](../../acceptance44.md) và [giới hạn kiểm tĩnh](../../validation.md). Ghi người duyệt, phiên bản và ngoại lệ của module.
 
-## Độ đầy đủ
+## R8 · Xác nhận trước khi mở thử nghiệm
 
-- [x] Sáu yêu cầu có ca tương ứng, gồm phản ví dụ và điều kiện biên.
-- [x] Có đối chứng, mẫu số, ngưỡng đề xuất và điều kiện dừng ở [bảng đo](../../metrics.md#m007).
-- [x] Quyền và giới hạn của mẫu được nêu rõ. Không còn ô để trống trong đặc tả.
+- [ ] Rà 20 họ với QA và người dùng tiếng Việt, tách lỗi nhận dạng khỏi lỗi hành động.
+- [ ] Khóa kế hoạch đo, lấy quyền, chia tập theo cụm, chấm hai vòng độc lập và phân xử trước khi chạy.
+- [ ] Đo M003-05 đến M003-08, M007-05 đến M007-08 và kiểm tra ngưỡng chặn theo nhóm cùng các chỉ số M005.
 
-## Sẵn sàng trình duyệt
-
-- [x] Đã phân biệt mẫu biên soạn với kết quả đo và dữ liệu được phát hành.
-
-Điểm cần duyệt trong mốc này là không có nhóm gốc xuất hiện ở nhiều tập, không có kết quả tự gán làm chuẩn, không trình bày số mô phỏng như số thực nghiệm.
+[Phiếu duyệt bốn phần](../../review-r8.md)

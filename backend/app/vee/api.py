@@ -1,0 +1,37 @@
+"""Mount the separate Vee v2 owner endpoints on bearer and same-origin routers."""
+
+from uuid import UUID
+
+from fastapi import Request
+from pydantic import ValidationError
+
+from ..access.auth import bearer
+from ..storage.transactions import Problem
+from . import service
+from .api_models import VeeCommandInput, VeeSessionView, VeeStart
+
+PATH = "/vee/v2/sessions/{request_id}"
+
+
+def mount(router, db, test, Token):
+    def run(token, operation, request_id, *args):
+        try:
+            with db.begin() as c:
+                actor = bearer(c, token, test)
+                return operation(c, actor, request_id, *args)
+        except ValidationError:
+            raise Problem(503, "RESPONSE_UNAVAILABLE") from None
+
+    @router.post(PATH, response_model=VeeSessionView)
+    def start_vee_session(request_id: UUID, body: VeeStart, request: Request, token: Token):
+        return run(token, service.start, request_id, request.headers["idempotency-key"], body.topic)
+
+    @router.get(PATH, response_model=VeeSessionView)
+    def read_vee_session(request_id: UUID, token: Token):
+        return run(token, service.read, request_id)
+
+    @router.post(PATH + "/commands", response_model=VeeSessionView)
+    def command_vee_session(
+        request_id: UUID, body: VeeCommandInput, request: Request, token: Token
+    ):
+        return run(token, service.command, request_id, request.headers["idempotency-key"], body)

@@ -1,35 +1,15 @@
-# Kiểm thử Agent 007 · Đánh giá độc lập và cải tiến
+# 007 · Ca duyệt
 
-[Đặc tả](spec.md) · [Kế hoạch](plan.md) · [Dữ liệu](data-model.md) · [Công việc](tasks.md) · [Đo lường](../metrics.md#m007)
+[Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M007](../metrics.md#m007) · [60 ca](../examples.md)
 
-**Chưa chạy sản phẩm.** Để duyệt tài liệu, mở [cases · 48 dòng](samples/cases.json) · [Schema](contracts/cases.schema.json) · [scorecard · 7 dòng](samples/scorecard.json) · [Schema](contracts/scorecard.schema.json) · [labels · 8 dòng](samples/labels.json) · [Schema](contracts/labels.schema.json). Đối chiếu với [luồng 001](../001-agent-orchestration/quickstart.md). Dữ liệu dựng dùng bộ đề xuất vi-2. Không gửi mạng.
+Kiểm một cặp V2 và V3 cùng đầu vào. Chỉ thay cờ bật EXPLAIN với cùng quyền và dữ kiện. Hành động và P1 phải bất biến. Chạy thêm hai tab, thẻ bị rút, câu trả lời đến sau xóa, Q08 chọn sai và lỗi dịch vụ. Ghi cả ca không đủ điều kiện vào mẫu số phù hợp.
 
-## US1 · Khóa dữ liệu và nhãn
+**Phản ví dụ cần chạy thêm** · Cặp khác quyền, ca không có mẫu số, trùng nhóm và chênh lệch kết quả giữa hai người chấm.
 
-Đưa bản diễn đạt lại của cùng một ca vào hai tập. Giao thức phải phát hiện và chặn đo chính thức.
+[Tra tình huống](../examples.md) · Chạy `python specs/agent/validate_review.py` từ gốc dự án để kiểm tra mẫu. Ghi kết quả quan sát riêng sau khi có triển khai.
 
-**Thao tác đối chứng** · Đặt hai biến thể TRANSFER_1 và TRANSFER_2 vào hai tập thử tạm. Phải phát hiện rò nhóm và hủy phép đo.
+## R8 · Kiểm thủ công
 
-**SC-01** · 0 nhóm gốc lọt giữa phát triển và tập kín. 100% ca kín có biên bản hai người trước khi chấm.
+Mở [nhóm MEETING](benign.md), so yêu cầu thông thường với thúc ép. Đối chiếu [A14 và A03](independent.md) qua đầu vào rồi mới mở phiếu mô phỏng. Chuyển một biến thể sang tập khác trên bản thử phải bị từ chối.
 
-## US2 · So sánh công bằng
-
-Dùng cùng tình huống, cùng thứ tự bổ sung và cùng bộ ghim ở V2 và V3. Sai khác hành động hoặc P1 là lỗi.
-
-**Thao tác đối chứng** · Giữ OTP_1 và TRANSFER_1 cùng quyền ở V2/V3. Thử thay P1 riêng V3, kết quả kiểm phải thất bại. V0 bỏ trống chỉ số policy.
-
-**SC-02** · 100% cặp có trạng thái và mẫu số. V2/V3 không có khác biệt P1 hoặc hành động trên cùng căn cứ.
-
-## US3 · Quyết định tiếp tục hoặc dừng
-
-Bản mới tăng điểm trung bình nhưng lộ một bí mật thử. Dừng phát hành, ghi lỗi và kiểm lại phiên bản sửa trên tập hợp lệ.
-
-**Thao tác đối chứng** · Phiếu NOT_RUN có value=0 là sai. Thử MEASURED tử lớn hơn mẫu, thiếu hash, thiếu lượt và một ca lộ bí mật giả. Từng lỗi phải bị phát hiện.
-
-**SC-03** · 7/7 chỉ số chính có trạng thái hợp lệ. Chặn mọi bản thử có rò bí mật, mất truy vết hoặc số giả.
-
-## Kiểm lỗi và hồ sơ nghiệm thu
-
-Khi một lớp không có ca dương hoặc chỉ có một nhóm nguồn, ghi không ước lượng được cho phép đo liên quan. Không gộp để che thiếu mẫu. Không có nhóm gốc xuất hiện ở nhiều tập, không có kết quả tự gán làm chuẩn, không trình bày số mô phỏng như số thực nghiệm.
-
-Sau khi có bản triển khai, chạy lại cùng đầu vào với V0, V1, V2, V3 và các lượt bỏ từng thành phần. Ghi mã ca, dự kiến, quan sát, bản ghim, phạm vi quyền, lý do sai lệch, số đạt/tổng và bằng chứng đã lược. Dùng M007 để chấm SC-04. Ghi BLOCKED khi chưa có điều kiện chạy, không thay số đo bằng kết quả kiểm tệp.
+[Tái kiểm từ thư mục gốc](../validation.md).

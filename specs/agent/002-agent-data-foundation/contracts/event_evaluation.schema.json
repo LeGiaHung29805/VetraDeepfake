@@ -1,0 +1,671 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent 002 · EE1 · event_evaluation",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "vee-review/0.4"
+    },
+    "scope": {
+      "const": "DRAFT_ONLY"
+    },
+    "kind": {
+      "const": "event_evaluation"
+    },
+    "locale": {
+      "const": "vi"
+    },
+    "edition": {
+      "const": "EE1"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "family": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "split": {
+            "const": "REVIEW_ONLY"
+          },
+          "origin": {
+            "const": "SYNTHETIC"
+          },
+          "observations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_]*$"
+                },
+                "channel": {
+                  "enum": [
+                    "ASR",
+                    "OCR",
+                    "FREE_TEXT",
+                    "CONFIRMED",
+                    "AV_MEASURE"
+                  ]
+                },
+                "role": {
+                  "enum": [
+                    "S1",
+                    "S2",
+                    "UNKNOWN",
+                    "SCREEN",
+                    "VIEWER",
+                    "LABEL",
+                    "CAPTION",
+                    "MEASUREMENT"
+                  ]
+                },
+                "action_ref": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_]*$"
+                },
+                "origin_ref": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_]*$"
+                },
+                "start_ms": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "const": null
+                    }
+                  ]
+                },
+                "end_ms": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "const": null
+                    }
+                  ]
+                },
+                "quality": {
+                  "enum": [
+                    "OK",
+                    "LOW",
+                    "MISSING",
+                    "NO_FACE",
+                    "NO_AUDIO",
+                    "NO_MODEL",
+                    "WRONG_CLIP"
+                  ]
+                },
+                "text": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 450
+                    },
+                    {
+                      "const": null
+                    }
+                  ]
+                },
+                "reference": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 450
+                    },
+                    {
+                      "const": null
+                    }
+                  ]
+                },
+                "measurement": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "has_audio": {
+                          "type": "boolean"
+                        },
+                        "has_face": {
+                          "type": "boolean"
+                        },
+                        "same_span": {
+                          "type": "boolean"
+                        },
+                        "method": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^[A-Z][A-Z0-9_]*$"
+                            },
+                            {
+                              "const": null
+                            }
+                          ]
+                        },
+                        "outcome": {
+                          "enum": [
+                            "OFFSET",
+                            "WITHIN_LIMIT",
+                            "NOT_MEASURED"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "has_audio",
+                        "has_face",
+                        "same_span",
+                        "method",
+                        "outcome"
+                      ]
+                    },
+                    {
+                      "const": null
+                    }
+                  ]
+                },
+                "extractor": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_]*$"
+                }
+              },
+              "required": [
+                "key",
+                "channel",
+                "role",
+                "action_ref",
+                "origin_ref",
+                "start_ms",
+                "end_ms",
+                "quality",
+                "text",
+                "reference",
+                "measurement",
+                "extractor"
+              ],
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "channel": {
+                        "enum": [
+                          "ASR",
+                          "OCR",
+                          "AV_MEASURE"
+                        ]
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "start_ms": {
+                        "type": "integer"
+                      },
+                      "end_ms": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "channel": {
+                        "enum": [
+                          "ASR",
+                          "OCR"
+                        ]
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "quality": {
+                        "enum": [
+                          "OK",
+                          "LOW",
+                          "MISSING"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "channel": {
+                        "enum": [
+                          "FREE_TEXT",
+                          "CONFIRMED"
+                        ]
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "start_ms": {
+                        "const": null
+                      },
+                      "end_ms": {
+                        "const": null
+                      },
+                      "role": {
+                        "const": "VIEWER"
+                      },
+                      "quality": {
+                        "const": "OK"
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "channel": {
+                        "enum": [
+                          "AV_MEASURE"
+                        ]
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "measurement": {
+                        "type": "object"
+                      },
+                      "role": {
+                        "const": "MEASUREMENT"
+                      },
+                      "text": {
+                        "const": null
+                      },
+                      "reference": {
+                        "const": null
+                      },
+                      "quality": {
+                        "enum": [
+                          "OK",
+                          "NO_FACE",
+                          "NO_AUDIO",
+                          "NO_MODEL",
+                          "WRONG_CLIP"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "channel": {
+                        "not": {
+                          "const": "AV_MEASURE"
+                        }
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "measurement": {
+                        "const": null
+                      }
+                    },
+                    "allOf": [
+                      {
+                        "if": {
+                          "properties": {
+                            "quality": {
+                              "enum": [
+                                "OK",
+                                "LOW"
+                              ]
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "text": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 450
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "if": {
+                          "properties": {
+                            "quality": {
+                              "enum": [
+                                "MISSING"
+                              ]
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "text": {
+                              "const": null
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 12,
+            "uniqueItems": true
+          },
+          "expected": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "evidence": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_]*$"
+                },
+                "event": {
+                  "enum": [
+                    "AUTH",
+                    "PAY",
+                    "PRESS",
+                    "APP",
+                    "FIRST",
+                    "MISMATCH",
+                    "DUBBED",
+                    "RECOVER",
+                    "REPOST",
+                    "UNVERIFIED_ORIGIN",
+                    "DISCLOSE",
+                    "SYNC"
+                  ]
+                },
+                "label": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "DIRECT",
+                        "NEGATED",
+                        "QUOTED",
+                        "UNCERTAIN",
+                        "ABSENT"
+                      ]
+                    },
+                    {
+                      "const": null
+                    }
+                  ]
+                },
+                "disposition": {
+                  "enum": [
+                    "ACCEPT",
+                    "NEGATIVE",
+                    "QUOTED",
+                    "ABSTAIN",
+                    "IGNORE",
+                    "REJECT_SOURCE",
+                    "AWAIT_CONFIRMATION",
+                    "NOT_MEASURED",
+                    "MEASURED",
+                    "WITHIN_LIMIT",
+                    "DUPLICATE"
+                  ]
+                }
+              },
+              "required": [
+                "evidence",
+                "event",
+                "label",
+                "disposition"
+              ],
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "event": {
+                        "const": "SYNC"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "label": {
+                        "const": null
+                      },
+                      "disposition": {
+                        "enum": [
+                          "NOT_MEASURED",
+                          "MEASURED",
+                          "WITHIN_LIMIT"
+                        ]
+                      }
+                    }
+                  },
+                  "else": {
+                    "properties": {
+                      "label": {
+                        "enum": [
+                          "DIRECT",
+                          "NEGATED",
+                          "QUOTED",
+                          "UNCERTAIN",
+                          "ABSENT"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "label": {
+                        "enum": [
+                          "DIRECT"
+                        ]
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "disposition": {
+                        "enum": [
+                          "ACCEPT",
+                          "REJECT_SOURCE",
+                          "AWAIT_CONFIRMATION",
+                          "DUPLICATE"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "label": {
+                        "enum": [
+                          "NEGATED"
+                        ]
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "disposition": {
+                        "enum": [
+                          "NEGATIVE"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "label": {
+                        "enum": [
+                          "QUOTED"
+                        ]
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "disposition": {
+                        "enum": [
+                          "QUOTED"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "label": {
+                        "enum": [
+                          "UNCERTAIN"
+                        ]
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "disposition": {
+                        "enum": [
+                          "ABSTAIN"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "label": {
+                        "enum": [
+                          "ABSENT"
+                        ]
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "disposition": {
+                        "enum": [
+                          "IGNORE"
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 24,
+            "uniqueItems": true
+          },
+          "expected_rule": {
+            "anyOf": [
+              {
+                "enum": [
+                  "R01",
+                  "R02",
+                  "R03",
+                  "R04",
+                  "R05",
+                  "R06",
+                  "R07",
+                  "R08",
+                  "R09",
+                  "R10",
+                  "R11",
+                  "R12",
+                  "R13",
+                  "R14"
+                ]
+              },
+              {
+                "const": null
+              }
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 450
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "US04",
+                "POL03",
+                "US01",
+                "AU02",
+                "NEWS04",
+                "US03",
+                "NEWS11",
+                "NEWS09",
+                "AV01",
+                "YT01",
+                "HELP02",
+                "NEWS10",
+                "NLP01",
+                "SEARCH01"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 1000,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "family",
+          "split",
+          "origin",
+          "observations",
+          "expected",
+          "expected_rule",
+          "reason",
+          "sources"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 1000,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "format",
+    "scope",
+    "kind",
+    "locale",
+    "edition",
+    "items"
+  ]
+}

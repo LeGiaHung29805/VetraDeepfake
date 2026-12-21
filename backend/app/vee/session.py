@@ -1,0 +1,138 @@
+"""Local versioned conversation state. The caller owns authorization and atomic persistence."""
+
+from dataclasses import dataclass, replace
+
+from .engine import Scope, apply_choices, evaluate, next_question, no_cards, validate_selection
+
+
+class StaleVersion(ValueError):
+    pass
+
+
+@dataclass(frozen=True)
+class Issue:
+    number: int
+    action_ref: str
+    question_id: str
+    active: bool
+
+
+@dataclass(frozen=True)
+class Answer:
+    issue: Issue
+    codes: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class Session:
+    bundle_digest: str
+    # Only these observed or already confirmed inputs survive answer retractions.
+    base: tuple[Scope, ...]
+    version: int = 0
+    asked: int = 0
+    seen: frozenset[str] = frozenset()
+    open_issue: Issue | None = None
+    answers: tuple[Answer, ...] = ()
+    stopped: bool = False
+    finalized: bool = False
+
+    @classmethod
+    def start(cls, bundle, scopes, *, select_cards=no_cards):
+        base = tuple(scopes) or (Scope("ACT_UNKNOWN"),)
+        return cls(bundle.digest, base)._offer(bundle, select_cards)
+
+    def _questions(self, bundle):
+        if bundle.digest != self.bundle_digest:
+            raise ValueError("Wrong session bundle")
+        return {row["id"]: row for row in bundle.questions}
+
+    def project(self, bundle):
+        questions = self._questions(bundle)
+        by_ref = {scope.action_ref: scope for scope in self.base}
+        for answer in self.answers:
+            issue = answer.issue
+            by_ref[issue.action_ref] = apply_choices(
+                by_ref[issue.action_ref], questions[issue.question_id], answer.codes
+            )
+        return tuple(by_ref.values())
+
+    def result(self, bundle, *, select_cards=no_cards):
+        return evaluate(bundle, self.project(bundle), select_cards)
+
+    def _offer(self, bundle, select_cards, *, action_ref=None, mode="ACTIVE", enable_hints=False):
+        if self.open_issue or self.finalized or (self.stopped and mode == "ACTIVE"):
+            return self
+        scopes = self.project(bundle)
+        ranked = evaluate(bundle, scopes, select_cards)
+        scope_by_ref = {scope.action_ref: scope for scope in scopes}
+        candidates = (hit.action_ref for hit in ranked) if action_ref is None else (action_ref,)
+        for ref in candidates:
+            row = next_question(
+                bundle,
+                scope_by_ref[ref],
+                ranked[0].action,
+                seen=self.seen,
+                asked=self.asked,
+                mode=mode,
+                enable_hints=enable_hints,
+                select_cards=select_cards,
+            )
+            if row:
+                return replace(
+                    self,
+                    open_issue=Issue(self.version, ref, row["id"], mode == "ACTIVE"),
+                    seen=self.seen | {row["id"]},
+                    asked=self.asked + (mode == "ACTIVE"),
+                )
+        return self
+
+    def _change(self, bundle, expected_version):
+        self._questions(bundle)
+        if self.version != expected_version:
+            raise StaleVersion("Reload the current Vee session")
+        if self.finalized:
+            raise ValueError("Finalized Vee session")
+        return replace(self, version=self.version + 1)
+
+    def answer(self, bundle, expected_version, issue_number, codes, *, select_cards=no_cards):
+        updated = self._change(bundle, expected_version)
+        issue = self.open_issue
+        if issue is None or issue.number != issue_number:
+            raise ValueError("Question issue is closed or stale")
+        row = self._questions(bundle)[issue.question_id]
+        selected = validate_selection(row, codes)
+        answer = Answer(issue, tuple(option["code"] for option in selected) or ("SKIP",))
+        return replace(updated, open_issue=None, answers=self.answers + (answer,))._offer(
+            bundle, select_cards
+        )
+
+    def retract(self, bundle, expected_version, issue_number):
+        updated = self._change(bundle, expected_version)
+        prior = next(
+            (answer for answer in self.answers if answer.issue.number == issue_number), None
+        )
+        if prior is None or prior.codes == ("SKIP",):
+            raise ValueError("No active answer at this issue")
+        # Conservative invalidation within this action. Later answers in another
+        # scope and all independent observations are left intact.
+        answers = tuple(
+            answer
+            for answer in self.answers
+            if answer.issue.action_ref != prior.issue.action_ref
+            or answer.issue.number < issue_number
+        )
+        return replace(updated, open_issue=None, answers=answers)
+
+    def reopen(self, bundle, expected_version):
+        self._questions(bundle)
+        if self.version != expected_version:
+            raise StaleVersion("Reload the current Vee session")
+        if not self.finalized:
+            raise ValueError("Only a finalized session can reopen")
+        return replace(self, version=self.version + 1, finalized=False, stopped=True)
+
+    def stop(self, bundle, expected_version):
+        return replace(self._change(bundle, expected_version), stopped=True, open_issue=None)
+
+    def finalize(self, bundle, expected_version):
+        return replace(self._change(bundle, expected_version), finalized=True, open_issue=None)

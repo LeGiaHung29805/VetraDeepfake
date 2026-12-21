@@ -1,89 +1,55 @@
-# Vee · Hồ sơ duyệt Agent 001–007
+# Vee · Duyệt Agent 001–007
 
-**Dự thảo 0.1 · 19/12/2026 · Chờ duyệt**
+[Tiến độ triển khai và lệnh chạy thử lõi Vee](../../backend/app/vee/README.md) · Thiết kế R8 đã được chủ dự án duyệt.
 
-Nhánh `feature/002-agent-specs` · Nền `742ca0d` · [Danh mục dự án](../README.md)
+**[Duyệt Vee R8 · K23–K40, ca hợp lệ, đánh giá độc lập và kho thiếu tri thức](review-r8.md)** · Dự thảo, chưa phát hành.
 
-[48 tình huống bằng tiếng Việt](examples.md) · [Đọc ví dụ 7 bước](001-agent-orchestration/samples/session.json) · [Luật](003-agent-rule-base/data-model.md) · [Câu hỏi](004-agent-question-bank/data-model.md) · [Chỉ số](metrics.md) · [Nguồn](sources.md) · [Biên bản rà tài liệu](review.md)
+**ENG03 v4.4 · Một Agent Vee · Dự thảo chờ duyệt · Chưa triển khai**
 
-## Quyết định đề nghị duyệt
+**Đề nghị duyệt thiết kế V2 cục bộ.** Một Vee dùng bảy module. Backend quyết định hành động. Người xem có thể bỏ qua toàn bộ câu hỏi. Chưa phê duyệt phát hành, gọi nhà cung cấp hay thu thập dữ liệu thật.
 
-Giữ backend chịu trách nhiệm quyết định hành động. Vee giải thích căn cứ, hỏi từng ý còn thiếu và cho người xem sửa. Đề nghị duyệt phần cốt lõi trên hồ sơ dựng trước. Chưa dùng video riêng, chưa phát hành tri thức và chưa gọi mô hình sinh.
-
-| Nội dung | Đề xuất | Đánh đổi cần theo dõi |
+| Người đọc | Tài liệu chính | Cần quyết định |
 |---|---|---|
-| Ngưỡng can thiệp | Giữ bốn hành động policy-4.4. Tạm dừng khi có yêu cầu bí mật rõ hoặc tổ hợp rủi ro đã quy định. | Đo cả bỏ sót, báo nhầm và mất cơ hội hỏi. Một lời đề nghị thanh toán riêng lẻ chỉ dẫn đến Xác minh. |
-| Hội thoại | Dừng phát câu khi đã PAUSE, tối đa ba ý toàn phiên. Cho tự bổ sung, từ chối và rút dữ kiện. | Có thể bỏ qua câu hữu ích nếu xếp sai thứ tự. Chấm riêng mức phù hợp và tác hại. |
-| Phiên bản | Bộ đề xuất `vi-2` dùng FIRST cho phí trả trước, khóa cả từ điển, câu, luật tương thích và nhãn. | Giữ cách đọc cũ cho phiên cũ. Không nâng cấp ngầm một phần. |
-| Nguồn | HINT chỉ gợi ý, MATCH mới dùng thẻ. Chặn nguồn đã rút ngay khi đọc lại. | Chấp nhận độ phủ thấp hơn khi thiếu quyền. Tách thử nhận diện từ mới của ENG03 phần 12. |
-| Chất lượng | Khóa giao thức trước đo, có đối chứng và người gán nhãn độc lập. | Mục tiêu trong [bảng đo](metrics.md) đang chờ duyệt. Tập công khai không chứng minh hiệu quả thực tế. |
+| Chủ dự án | [Phiếu duyệt](review.md) · [33 ca đối chứng](acceptance44.md) | Chốt nghĩa của hành động, phạm vi và lời khuyên |
+| Thiết kế hội thoại | [18 câu và 88 lựa chọn](004-agent-question-bank/catalog44.md) | Duyệt lời hỏi, lý do, đáp án và các trường hợp cần im lặng |
+| Backend và dữ liệu | [Hợp đồng phiên](001-agent-orchestration/contracts/orchestration.md) · [ML0](002-agent-data-foundation/spec.md) | Phân phiên bản và kiểm tra bằng chứng trước khi ghép |
+| QA và nghiên cứu | [Bộ kiểm](validation.md) · [65 chỉ số](metrics.md) · [Căn cứ tham chiếu](standards.md) | Tách kiểm mẫu khỏi kết quả thực nghiệm |
 
-## Người xem trải qua điều gì
+Đọc [phiếu duyệt và ví dụ](review.md), [điều kiện EXPLAIN](001-agent-orchestration/contracts/orchestration.md) và [đối chiếu tài liệu gốc 01–12](sources.md) trước. 001–007 là bảy phần của cùng một quy trình.
 
-Ví dụ dựng là một clip nhờ chuyển khoản. Người xem bổ sung rằng mình bị thúc giục, sau đó nhận ra đã nhớ nhầm.
+**Phần nền** gồm kết quả kỹ thuật và giới hạn, ML0, policy, chat có xác nhận, tra cứu KB ghim và mẫu trả lời. Mặc định xử lý cục bộ theo V2. V3 là phép thử bật diễn giải có điều kiện. MATCH dùng mẫu và nguồn, HINT chỉ đề cử câu hỏi. Chỉ VERIFY + MISS đủ căn cứ sau khi chốt mới xét 0–1 lượt cho cả hồ sơ.
 
-| Thời điểm | Hệ thống làm gì | Người xem thấy gì |
+**Giữ để duyệt sau** gồm EE1, thu thập quy mô lớn, NLP chuyên sâu và crawl tự động. Mã vee-review/0.4 và nhãn Vee V4 ở một số schema cũ là phiên bản tài liệu mẫu, độc lập với phép so V0–V3. QB-C.2 và EE1 là bộ thử lịch sử, xem [ba câu cần đổi nghĩa](004-agent-question-bank/spec.md) trước khi dùng lại.
+
+[Agent 002 · 6 tài liệu quản trị mở rộng](002-agent-data-foundation/spec.md) · [Mục tiêu và số mẫu hiện có](002-agent-data-foundation/governance/DATASET_CARD.md)
+
+[Agent 002 · 5 kho trích xuất sự kiện](002-agent-data-foundation/data-model.md) · [Duyệt 12 mã và 52 tình huống](002-agent-data-foundation/catalog.md) · [20 chỉ số của Agent 002](002-agent-data-foundation/evaluation.md)
+
+[Đối chiếu 10 tài liệu chuẩn và hướng dẫn](standards.md) · [Xác minh K01–K40](005-agent-knowledge-base/verification.md)
+
+[8 câu bổ sung và đối chiếu FIN-19](004-agent-question-bank/research.md) · [49 luồng kiểm thử](007-agent-evaluation/samples/question_paths.json) · [5 gợi ý sau khi trả lời](006-agent-response-templates/data-model.md)
+
+Rà soát 21/12/2026 · 80 nguồn trong sổ tham khảo, 40 thẻ dự thảo, 89 phép thử điều kiện nền và 162 phép thử bổ sung bên cạnh 60 ca hội thoại. Không cấp quyền xuất bản hay gửi nhà cung cấp.
+
+[Quyết định và ví dụ trước/sau](review.md) · [18 câu nền](004-agent-question-bank/spec.md) · [Bộ cũ](004-agent-question-bank/catalog.md) · [40 thẻ](005-agent-knowledge-base/catalog.md) · [29 mẫu](006-agent-response-templates/catalog.md) · [60 ca](examples.md) · [65 chỉ số](metrics.md) · [Kiểm tra](validation.md)
+
+Video → kiểm tra kỹ thuật và nội dung → hiển thị hành động sớm → hỏi 0–3 câu nếu hữu ích → áp dụng xác nhận → tra lại kho đã ghim → chốt mẫu → kiểm điều kiện EXPLAIN.
+
+**Mặc định 0 lần gọi.** Chỉ có một ngân sách cho toàn bộ hồ sơ. Sửa câu trả lời, tải lại và cập nhật tri thức đều không cấp thêm lượt. Câu trả lời dùng được ngay cả khi chưa có nội dung đủ quyền gửi nhà cung cấp.
+
+| Mốc | Giá trị với người dùng | Đối chiếu |
 |---|---|---|
-| Tải lên | Backend kiểm quyền, loại tệp, trạng thái xử lý và khả năng dùng từng kênh. Ghim phiên bản theo hồ sơ. | Trạng thái phân tích. Lỗi cứng thì dừng. Khi đang xử lý chỉ hiện cảnh báo sơ bộ có nguồn nếu có. |
-| Kết quả kỹ thuật cuối | Gate 1 trả nhánh hình, tiếng, cả hai hoặc từ chối chấm kèm giới hạn. Trong ví dụ P1 dựng bằng 0,79. 002 ghi PAY có nguồn. | Điểm kỹ thuật riêng và lời yêu cầu được phát hiện. Điểm không xác định mức độ đáng tin của người gửi. |
-| Bắt đầu · STEP_0 | 003 chọn VERIFY. Gate 2 chọn Q03 từ 004. | “Người gửi có thúc giục bạn làm ngay không?” Có thể xem lý do, chọn Có, Không, Chưa rõ, bỏ qua hoặc dừng. |
-| Bổ sung · STEP_1 | Người xem gõ “Họ giục tôi chuyển ngay”. PRESS mới là đề xuất. | Vee hỏi xác nhận cách hiểu. Hướng dẫn vẫn là Xác minh. Không tăng số câu chủ động. |
-| Xác nhận · STEP_2 | PAY + PRESS đủ R02. Đóng Q03 và ngừng hỏi, đã dùng một câu. | Tạm dừng chuyển tiền. Vee phân biệt lời trong clip và thông tin tự khai. Không buộc chốt để thấy cảnh báo. |
-| Chốt · STEP_3 | Kiểm lại quyền, bộ ghim và nguồn. Mẫu cơ bản luôn sẵn. Chỉ trong giả lập R2 đủ quyền mới xét K03. | Hướng dẫn bản 2. Không gửi nội dung ra ngoài. |
-| Mở sửa, rút, chốt lại · STEP_4–6 | Rút PRESS, giữ PAY độc lập. Trở về VERIFY, không hỏi lại. Lưu hướng dẫn bản 4. | Biết điều gì đã đổi. P1 vẫn 0,79. Số câu vẫn là một. |
+| [001 · Điều phối một phiên Vee](001-agent-orchestration/spec.md) | Người xem nhận được hướng dẫn ngay cả khi không trả lời câu nào. Một Vee điều phối các bước. Chỉ backend quyết định hành động và quyền tiếp tục. | [Schema và mẫu](001-agent-orchestration/data-model.md) |
+| [002 · Dữ kiện và ngữ cảnh người xem](002-agent-data-foundation/spec.md) | Người xem phân biệt được điều video thể hiện, điều họ đã xác nhận, nội dung người đăng tự công bố và phần hệ thống chưa đo được. | [Schema và mẫu](002-agent-data-foundation/data-model.md) |
+| [003 · Luật hành động và dừng hỏi](003-agent-rule-base/spec.md) | Người xem nhận cảnh báo đúng yêu cầu đang xét. Cùng một bộ căn cứ phải cho cùng hành động dù đổi thẻ hay cách diễn đạt. | [Schema và mẫu](003-agent-rule-base/data-model.md) |
+| [004 · Question Bank C](004-agent-question-bank/spec.md) | Người xem chỉ được hỏi về điều họ có thể quan sát hoặc biết thêm. Hệ thống không chuyển việc chẩn đoán kỹ thuật sang người dùng. | [Schema và mẫu](004-agent-question-bank/data-model.md) |
+| [005 · Tri thức, thu thập và phát hành](005-agent-knowledge-base/spec.md) | Vee có thể cập nhật kiến thức thường xuyên mà vẫn biết điều gì đã được kiểm tra, ai được phép dùng và khi nào phải rút. | [Schema và mẫu](005-agent-knowledge-base/data-model.md) |
+| [006 · Câu trả lời cục bộ, LLM và mẫu dự phòng](006-agent-response-templates/spec.md) | Mỗi phản hồi giúp người xem biết nên làm gì tiếp, căn cứ đến từ đâu và còn điều gì chưa xác định. Vee vẫn làm được việc này với 0 lần gọi. | [Schema và mẫu](006-agent-response-templates/data-model.md) |
+| [007 · Đánh giá độc lập và điều kiện phát hành](007-agent-evaluation/spec.md) | Người duyệt biết V3 có trả lời đúng, hữu ích và ít tốn lượt hơn ở đâu, nhóm nào bị giảm chất lượng và khi nào phải giữ bản cục bộ. | [Schema và mẫu](007-agent-evaluation/data-model.md) |
 
-**Hai phản ví dụ** · Nếu có lời trực tiếp yêu cầu đọc OTP, cảnh báo ngay từ đầu với 0 câu. Nếu chỉ phát hiện lệch hình và tiếng thì có thể hỏi về bản dịch khi đủ điều kiện. Việc xác nhận lồng tiếng chỉ giúp giải thích giới hạn của phép đo.
+## Hai loại cập nhật
 
-## Đọc theo mốc
+- Ngữ cảnh cá nhân được xác nhận trong hồ sơ, có thể sửa hoặc rút. Vee chỉ tính lại phần liên quan. P1 không đổi.
+- Nguồn được biên tập thủ công trước, tự động hóa sau thí điểm, phản hồi tự nguyện chỉ gợi ý chủ đề. Dữ liệu phải qua kiểm tra và phát hành trước khi dùng chung. [Quy trình](005-agent-knowledge-base/spec.md) · [Nguồn](sources.md).
 
-Mỗi `spec.md` nêu nhu cầu và tiêu chí. `data-model.md` giải nghĩa trường và vòng đời. `research.md` giải thích lựa chọn. `quickstart.md` có ca kiểm độc lập. `plan.md` đặt ranh giới tích hợp và phục hồi. `tasks.md` chia việc sau duyệt. `checklists/requirements.md` chỉ rà tài liệu.
-
-| Mốc và đặc tả | Trọng tâm | Hồ sơ thiết kế | Nghiệm thu | Sau duyệt |
-|---|---|---|---|---|
-| [001 · Điều phối Vee](001-agent-orchestration/spec.md) | Quyền, hai cổng, sửa và chốt | [Dữ liệu](001-agent-orchestration/data-model.md) · [Căn cứ](001-agent-orchestration/research.md) | [Thử](001-agent-orchestration/quickstart.md) · [Rà soát](001-agent-orchestration/checklists/requirements.md) · [M001](metrics.md#m001) | [Kế hoạch](001-agent-orchestration/plan.md) · [Việc](001-agent-orchestration/tasks.md) |
-| [002 · Từ điển sự kiện và tiếng Việt](002-agent-data-foundation/spec.md) | Phân biệt yêu cầu, trích dẫn, phủ định | [Dữ liệu](002-agent-data-foundation/data-model.md) · [Căn cứ](002-agent-data-foundation/research.md) | [Thử](002-agent-data-foundation/quickstart.md) · [Rà soát](002-agent-data-foundation/checklists/requirements.md) · [M002](metrics.md#m002) | [Kế hoạch](002-agent-data-foundation/plan.md) · [Việc](002-agent-data-foundation/tasks.md) |
-| [003 · Luật khuyến nghị và điều kiện dừng](003-agent-rule-base/spec.md) | Khi nào dừng hoặc cần xác minh | [Dữ liệu](003-agent-rule-base/data-model.md) · [Căn cứ](003-agent-rule-base/research.md) | [Thử](003-agent-rule-base/quickstart.md) · [Rà soát](003-agent-rule-base/checklists/requirements.md) · [M003](metrics.md#m003) | [Kế hoạch](003-agent-rule-base/plan.md) · [Việc](003-agent-rule-base/tasks.md) |
-| [004 · Ngân hàng câu hỏi xác minh](004-agent-question-bank/spec.md) | Hỏi gì, khi nào im lặng | [Dữ liệu](004-agent-question-bank/data-model.md) · [Căn cứ](004-agent-question-bank/research.md) | [Thử](004-agent-question-bank/quickstart.md) · [Rà soát](004-agent-question-bank/checklists/requirements.md) · [M004](metrics.md#m004) | [Kế hoạch](004-agent-question-bank/plan.md) · [Việc](004-agent-question-bank/tasks.md) |
-| [005 · Nguồn và thẻ tri thức](005-agent-knowledge-base/spec.md) | Quyền, dẫn nguồn và thu hồi | [Dữ liệu](005-agent-knowledge-base/data-model.md) · [Căn cứ](005-agent-knowledge-base/research.md) | [Thử](005-agent-knowledge-base/quickstart.md) · [Rà soát](005-agent-knowledge-base/checklists/requirements.md) · [M005](metrics.md#m005) | [Kế hoạch](005-agent-knowledge-base/plan.md) · [Việc](005-agent-knowledge-base/tasks.md) |
-| [006 · Mẫu hội thoại và giải thích](006-agent-response-templates/spec.md) | Người xem đọc và sửa được gì | [Dữ liệu](006-agent-response-templates/data-model.md) · [Căn cứ](006-agent-response-templates/research.md) | [Thử](006-agent-response-templates/quickstart.md) · [Rà soát](006-agent-response-templates/checklists/requirements.md) · [M006](metrics.md#m006) | [Kế hoạch](006-agent-response-templates/plan.md) · [Việc](006-agent-response-templates/tasks.md) |
-| [007 · Đánh giá độc lập và cải tiến](007-agent-evaluation/spec.md) | Bằng chứng để chọn phiên bản | [Dữ liệu](007-agent-evaluation/data-model.md) · [Căn cứ](007-agent-evaluation/research.md) | [Thử](007-agent-evaluation/quickstart.md) · [Rà soát](007-agent-evaluation/checklists/requirements.md) · [M007](metrics.md#m007) | [Kế hoạch](007-agent-evaluation/plan.md) · [Việc](007-agent-evaluation/tasks.md) |
-
-<a id="du-lieu"></a>
-## Dữ liệu cần chuẩn bị
-
-Các kho dưới đây là **12 tập dữ liệu logic**. Có thể quản lý bằng tệp được kiểm phiên bản trong giai đoạn duyệt. Chưa cần tạo 12 cơ sở dữ liệu, vector database hay quy trình huấn luyện. Dữ kiện riêng của từng phiên và lịch sử quyền vẫn do backend lưu theo vòng đời của hồ sơ.
-
-| Mốc | Kho hoặc bản chiếu | Số dòng | Kiểm cấu trúc |
-|---|---|---:|---|
-| 001 | [Phiên minh họa](001-agent-orchestration/samples/session.json) | 7 | [session.schema.json](001-agent-orchestration/contracts/session.schema.json) |
-| 002 | [Từ điển sự kiện](002-agent-data-foundation/samples/events.json) | 12 | [events.schema.json](002-agent-data-foundation/contracts/events.schema.json) |
-| 002 | [Câu tiếng Việt](002-agent-data-foundation/samples/lexicon.json) | 66 | [lexicon.schema.json](002-agent-data-foundation/contracts/lexicon.schema.json) |
-| 003 | [Bảng quyết định](003-agent-rule-base/samples/rules.json) | 14 | [rules.schema.json](003-agent-rule-base/contracts/rules.schema.json) |
-| 004 | [Ý hỏi, mỗi ý hai cách viết](004-agent-question-bank/samples/questions.json) | 8 | [questions.schema.json](004-agent-question-bank/contracts/questions.schema.json) |
-| 005 | [Nguồn đã đối chiếu](005-agent-knowledge-base/samples/sources.json) | 14 | [sources.schema.json](005-agent-knowledge-base/contracts/sources.schema.json) |
-| 005 | [Thẻ dự thảo](005-agent-knowledge-base/samples/cards.json) | 7 | [cards.schema.json](005-agent-knowledge-base/contracts/cards.schema.json) |
-| 005 | [Kịch bản tiếp nhận](005-agent-knowledge-base/samples/intake.json) | 7 | [intake.schema.json](005-agent-knowledge-base/contracts/intake.schema.json) |
-| 006 | [Mẫu phản hồi](006-agent-response-templates/samples/templates.json) | 22 | [templates.schema.json](006-agent-response-templates/contracts/templates.schema.json) |
-| 007 | [Ca phát triển](007-agent-evaluation/samples/cases.json) | 48 | [cases.schema.json](007-agent-evaluation/contracts/cases.schema.json) |
-| 007 | [Phiếu chỉ số chính](007-agent-evaluation/samples/scorecard.json) | 7 | [scorecard.schema.json](007-agent-evaluation/contracts/scorecard.schema.json) |
-| 007 | [Nhãn minh họa theo bước](007-agent-evaluation/samples/labels.json) | 8 | [labels.schema.json](007-agent-evaluation/contracts/labels.schema.json) |
-
-Mọi tệp mẫu dùng UTF-8, JSON Schema Draft 2020-12, `format=vee-review/0.1`, `kind` theo tên tệp, `scope=DRAFT_ONLY`, `locale=vi` và `items`. Cấm trường lạ và ID trùng trong một tập. Dùng ID để nối, không nối theo vị trí dòng. Trường `sources` trong mẫu trỏ đến tài liệu tham khảo ngoài, không thay cho đoạn bằng chứng của video hoặc quyền xuất bản. Tập nhãn và phiếu đo tách riêng đầu vào cần chấm.
-
-## Thứ tự chuẩn bị và điều kiện chuyển bước
-
-1. **Trước khi viết chức năng** · Duyệt nghĩa mã 002 và hướng dẫn gán nhãn 007. Khóa phản ví dụ trước khi chỉnh 003. Đơn vị đánh giá giữ tập kín riêng. Nguồn tham khảo và nhật ký quyền bắt đầu từ đây.
-2. **Bản tối thiểu** · Kiểm 003 với backend/002, nối 004, mẫu nền 006 và 001 US1–US2. Dùng ca dựng và đo theo 007. Chưa cần triển khai kho tri thức đầy đủ. Khi chưa có KB thì bỏ nhánh dẫn nguồn và không mở diễn giải sinh.
-3. **Bản có nguồn** · 005 và 001 US3 cần người rà quyền, người duyệt độc lập, bộ phát hành, kiểm thu hồi và hợp đồng backend/003. Thử K02, K05 và quay lui. Tra lỗi không được coi là MISS.
-4. **Mở rộng** · 001 US4 chỉ mô phỏng khi đủ điều kiện, tối đa một lượt trên hồ sơ. Video thật đợi [backend/005 T004](../backend/005-media-evidence/tasks.md), [010 T009](../backend/010-inference-integration/tasks.md), [002 T008](../backend/002-verification-policy/tasks.md) và bộ trích được duyệt. Không tự suy hành vi khi thiếu kênh.
-
-## Biên bản quyết định
-
-| Vai trò đề xuất | Phạm vi cần ký nhận | Trạng thái |
-|---|---|---|
-| Chủ sản phẩm và người phụ trách nghiên cứu | Bốn hành động, giới hạn hỏi, FIRST, phạm vi bản đầu | Chờ duyệt |
-| Backend và trải nghiệm người dùng | Tương thích phiên cũ, chốt và sửa, mẫu, tiếp cận và dẫn nguồn | Chờ duyệt |
-| Người phụ trách dữ liệu và quyền | Xuất xứ, nguồn độc lập, thời hạn, rút quyền và xóa | Chờ duyệt |
-| QA độc lập | Nhãn kín, cỡ mẫu, mốc so sánh, ngưỡng và chặn phát hành | Chờ duyệt |
-
-Khi duyệt, ghi phiên bản, người quyết định, ngày, phần chấp thuận, ngoại lệ và ca cần kiểm lại. Duyệt thiết kế và cho phép phát hành là hai quyết định riêng.
+Dùng V0–V3 theo tài liệu 10. Các con số ở đây mô tả bộ mẫu hoặc ngưỡng đề xuất. Không có kết quả thử trên người dùng thật.

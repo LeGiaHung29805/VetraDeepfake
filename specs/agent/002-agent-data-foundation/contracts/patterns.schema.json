@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent 002 · EE1 · patterns",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "vee-review/0.4"
+    },
+    "scope": {
+      "const": "DRAFT_ONLY"
+    },
+    "kind": {
+      "const": "patterns"
+    },
+    "locale": {
+      "const": "vi"
+    },
+    "edition": {
+      "const": "EE1"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "event": {
+            "enum": [
+              "AUTH",
+              "PAY",
+              "PRESS",
+              "APP",
+              "FIRST",
+              "MISMATCH",
+              "DUBBED",
+              "RECOVER",
+              "REPOST",
+              "UNVERIFIED_ORIGIN",
+              "DISCLOSE"
+            ]
+          },
+          "sequence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]*$"
+            },
+            "minItems": 2,
+            "maxItems": 4,
+            "uniqueItems": true
+          },
+          "max_gap": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "exclude": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "gate": {
+            "enum": [
+              "SHARE_SECRET",
+              "PAY_REQUEST",
+              "COERCION",
+              "DEVICE_REQUEST",
+              "UPFRONT_CONDITION",
+              "WRONG_PAYEE",
+              "VOICE_REPLACED",
+              "ACCOUNT_RECOVERY",
+              "REPUBLISHED",
+              "ORIGIN_CONCERN",
+              "VISIBLE_DISCLOSURE",
+              "VALID_SYNC"
+            ]
+          },
+          "output": {
+            "enum": [
+              "CONFIRM_ONLY",
+              "CANDIDATE"
+            ]
+          },
+          "match": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 450
+          },
+          "counter": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 450
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "US04",
+                "POL03",
+                "US01",
+                "AU02",
+                "NEWS04",
+                "US03",
+                "NEWS11",
+                "NEWS09",
+                "AV01",
+                "YT01",
+                "HELP02",
+                "NEWS10",
+                "NLP01",
+                "SEARCH01"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 1000,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "event",
+          "sequence",
+          "max_gap",
+          "exclude",
+          "gate",
+          "output",
+          "match",
+          "counter",
+          "sources"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 1000,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "format",
+    "scope",
+    "kind",
+    "locale",
+    "edition",
+    "items"
+  ]
+}

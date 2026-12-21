@@ -1,5 +1,7 @@
 # Danh mục đặc tả
 
+[Phiếu duyệt Vee R8](agent/review-r8.md) · [Lõi Vee và tiến độ triển khai](../backend/app/vee/README.md).
+
 Mỗi mảng đánh số riêng từ 001. Ghi đủ mảng và mã khi dẫn task, ví dụ `frontend/001 T001`. Xem [pipeline](PIPELINE.md) và [runbook nghiên cứu](research-runbook.md).
 
 

@@ -1,24 +1,16 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Ngân hàng biên soạn vi-2",
+  "title": "Vee V4 · questions",
   "type": "object",
-  "additionalProperties": false,
-  "required": [
-    "format",
-    "kind",
-    "scope",
-    "locale",
-    "items"
-  ],
   "properties": {
     "format": {
-      "const": "vee-review/0.1"
-    },
-    "kind": {
-      "const": "questions"
+      "const": "vee-review/0.4"
     },
     "scope": {
       "const": "DRAFT_ONLY"
+    },
+    "kind": {
+      "const": "questions"
     },
     "locale": {
       "const": "vi"
@@ -27,172 +19,346 @@
       "type": "array",
       "items": {
         "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "id",
-          "rank",
-          "intent",
-          "any",
-          "all",
-          "parent_yes",
-          "prompt",
-          "alternate",
-          "reason",
-          "answers",
-          "sources"
-        ],
         "properties": {
           "id": {
-            "type": "string",
-            "pattern": "^Q[0-9]{2}$"
+            "enum": [
+              "Q01",
+              "Q02",
+              "Q03",
+              "Q04",
+              "Q05",
+              "Q07",
+              "Q08",
+              "Q09",
+              "Q10",
+              "Q11",
+              "Q12",
+              "Q13",
+              "Q14",
+              "Q15",
+              "Q16",
+              "Q17",
+              "Q18",
+              "Q19"
+            ]
+          },
+          "mode": {
+            "enum": [
+              "ACTIVE",
+              "ON_DEMAND"
+            ]
           },
           "rank": {
             "type": "integer",
-            "minimum": 1,
-            "maximum": 99
-          },
-          "intent": {
-            "enum": [
-              "AUTH",
-              "PAY",
-              "PRESS",
-              "APP",
-              "FIRST",
-              "MISMATCH",
-              "DUBBED",
-              "RECOVER",
-              "REPOST",
-              "UNVERIFIED_ORIGIN",
-              "DISCLOSE"
-            ]
-          },
-          "any": {
-            "type": "array",
-            "items": {
-              "enum": [
-                "AUTH",
-                "PAY",
-                "PRESS",
-                "APP",
-                "FIRST",
-                "MISMATCH",
-                "DUBBED",
-                "RECOVER",
-                "REPOST",
-                "UNVERIFIED_ORIGIN",
-                "DISCLOSE",
-                "AUTH_UNCLEAR",
-                "RECIPIENT_PRESENT",
-                "ORIGIN_UNCLEAR",
-                "SYNC",
-                "DUB_CONTEXT",
-                "SOURCE_CHECK"
-              ]
-            },
-            "minItems": 1,
-            "maxItems": 500,
-            "uniqueItems": true
+            "minimum": 0,
+            "maximum": 16
           },
           "all": {
             "type": "array",
             "items": {
-              "enum": [
-                "AUTH",
-                "PAY",
-                "PRESS",
-                "APP",
-                "FIRST",
-                "MISMATCH",
-                "DUBBED",
-                "RECOVER",
-                "REPOST",
-                "UNVERIFIED_ORIGIN",
-                "DISCLOSE",
-                "AUTH_UNCLEAR",
-                "RECIPIENT_PRESENT",
-                "ORIGIN_UNCLEAR",
-                "SYNC",
-                "DUB_CONTEXT",
-                "SOURCE_CHECK"
-              ]
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]*$"
             },
-            "minItems": 0,
-            "maxItems": 500,
-            "uniqueItems": true
+            "uniqueItems": true,
+            "minItems": 1,
+            "maxItems": 1000
           },
-          "parent_yes": {
-            "enum": [
-              "AUTH",
-              "PAY",
-              "PRESS",
-              "APP",
-              "FIRST",
-              "MISMATCH",
-              "DUBBED",
-              "RECOVER",
-              "REPOST",
-              "UNVERIFIED_ORIGIN",
-              "DISCLOSE",
-              null
+          "any": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]*$"
+            },
+            "uniqueItems": true,
+            "minItems": 0,
+            "maxItems": 1000
+          },
+          "target": {
+            "oneOf": [
+              {
+                "enum": [
+                  "AUTH",
+                  "PAY",
+                  "PRESS",
+                  "APP",
+                  "FIRST",
+                  "MISMATCH",
+                  "DUBBED",
+                  "RECOVER",
+                  "REPOST",
+                  "UNVERIFIED_ORIGIN",
+                  "DISCLOSE",
+                  "SYNC"
+                ]
+              },
+              {
+                "const": null
+              }
+            ]
+          },
+          "context_key": {
+            "oneOf": [
+              {
+                "enum": [
+                  "SECRET_USE",
+                  "PRESSURE",
+                  "RECIPIENT",
+                  "CONTACT",
+                  "ACCESS",
+                  "DISCLOSURE",
+                  "AGREEMENT",
+                  "CHECK",
+                  "PROGRESS",
+                  "AUDIENCE",
+                  "PAYMENT_REQUEST",
+                  "DEVICE_REQUEST",
+                  "DEVICE_ACCESS",
+                  "CLAIMED_RELATION",
+                  "FEE_PURPOSE",
+                  "CLIP_COMPARE",
+                  "QR_CONTEXT"
+                ]
+              },
+              {
+                "const": null
+              }
             ]
           },
           "prompt": {
             "type": "string",
-            "minLength": 1,
-            "maxLength": 200,
-            "pattern": "\\S"
-          },
-          "alternate": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 200,
-            "pattern": "\\S"
+            "minLength": 1
           },
           "reason": {
             "type": "string",
-            "minLength": 1,
-            "maxLength": 200,
-            "pattern": "\\S"
+            "minLength": 1
           },
-          "answers": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-              "YES",
-              "NO",
-              "UNKNOWN",
-              "SKIP"
-            ],
-            "properties": {
-              "YES": {
-                "const": "YES"
+          "selection": {
+            "enum": [
+              "MULTI",
+              "SINGLE"
+            ]
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_]*$"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "fact": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "event": {
+                          "enum": [
+                            "AUTH",
+                            "PAY",
+                            "PRESS",
+                            "APP",
+                            "FIRST",
+                            "MISMATCH",
+                            "DUBBED",
+                            "RECOVER",
+                            "REPOST",
+                            "UNVERIFIED_ORIGIN",
+                            "DISCLOSE",
+                            "SYNC"
+                          ]
+                        },
+                        "value": {
+                          "enum": [
+                            "YES",
+                            "NO",
+                            "UNKNOWN"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "event",
+                        "value"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "const": null
+                    }
+                  ]
+                },
+                "context": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "key": {
+                          "enum": [
+                            "SECRET_USE",
+                            "PRESSURE",
+                            "RECIPIENT",
+                            "CONTACT",
+                            "ACCESS",
+                            "DISCLOSURE",
+                            "AGREEMENT",
+                            "CHECK",
+                            "PROGRESS",
+                            "AUDIENCE",
+                            "PAYMENT_REQUEST",
+                            "DEVICE_REQUEST",
+                            "DEVICE_ACCESS",
+                            "CLAIMED_RELATION",
+                            "FEE_PURPOSE",
+                            "CLIP_COMPARE",
+                            "QR_CONTEXT"
+                          ]
+                        },
+                        "value": {
+                          "type": "string",
+                          "pattern": "^[A-Z][A-Z0-9_]*$"
+                        }
+                      },
+                      "required": [
+                        "key",
+                        "value"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "const": null
+                    }
+                  ]
+                },
+                "signal": {
+                  "enum": [
+                    null,
+                    "RECIPIENT_CHECKED",
+                    "REVIEW_SCOPE",
+                    "CONTACT_ORG",
+                    "CHECK_COMPLETE",
+                    "CHECK_SAME",
+                    "CHECK_UNREACHABLE",
+                    "PERSONAL",
+                    "GENERAL",
+                    "REMOTE_CONTROL_REQUEST",
+                    "SCREEN_VIEW_REQUEST",
+                    "FAMILY_REQUEST",
+                    "REFUND_FEE",
+                    "COMPARE_WORDS",
+                    "COMPARE_CONTEXT",
+                    "COMPARE_CAPTION",
+                    "STORE_QR"
+                  ]
+                }
               },
-              "NO": {
-                "const": "NO"
-              },
-              "UNKNOWN": {
-                "const": "UNKNOWN"
-              },
-              "SKIP": {
-                "const": null
-              }
-            }
+              "required": [
+                "code",
+                "label",
+                "fact",
+                "context",
+                "signal"
+              ],
+              "additionalProperties": false
+            },
+            "uniqueItems": true,
+            "minItems": 3,
+            "maxItems": 8
           },
           "sources": {
             "type": "array",
             "items": {
               "type": "string",
-              "pattern": "^[A-Z][A-Z0-9]*[0-9]{2}$"
+              "pattern": "^[A-Z][A-Z0-9_]*$"
             },
+            "uniqueItems": true,
             "minItems": 1,
-            "maxItems": 8,
+            "maxItems": 1000
+          },
+          "help": {
+            "type": "string",
+            "minLength": 1
+          },
+          "min_choices": {
+            "const": 1
+          },
+          "max_choices": {
+            "enum": [
+              1,
+              5
+            ]
+          },
+          "exclusive": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "UNKNOWN",
+                "NONE"
+              ]
+            },
+            "uniqueItems": true,
+            "minItems": 0,
+            "maxItems": 2
+          },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]*$"
+            },
+            "uniqueItems": true,
+            "minItems": 0,
+            "maxItems": 1000
+          },
+          "card_gates": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "K17",
+                "K18",
+                "K21",
+                "K22"
+              ]
+            },
             "uniqueItems": true
           }
-        }
+        },
+        "required": [
+          "id",
+          "mode",
+          "rank",
+          "all",
+          "any",
+          "target",
+          "context_key",
+          "prompt",
+          "reason",
+          "selection",
+          "options",
+          "sources",
+          "help",
+          "min_choices",
+          "max_choices",
+          "exclusive",
+          "blocks",
+          "card_gates"
+        ],
+        "additionalProperties": false
       },
-      "minItems": 1,
-      "maxItems": 500,
-      "uniqueItems": true
+      "uniqueItems": true,
+      "minItems": 18,
+      "maxItems": 18
     }
-  }
+  },
+  "required": [
+    "format",
+    "scope",
+    "kind",
+    "locale",
+    "items"
+  ],
+  "additionalProperties": false
 }

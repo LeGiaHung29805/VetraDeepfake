@@ -1,0 +1,460 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vee V4 · context",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "vee-review/0.4"
+    },
+    "scope": {
+      "const": "DRAFT_ONLY"
+    },
+    "kind": {
+      "const": "context"
+    },
+    "locale": {
+      "const": "vi"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "op": {
+            "enum": [
+              "SET",
+              "REPLACE",
+              "RETRACT"
+            ]
+          },
+          "request": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "action_ref": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000
+          },
+          "previous": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              {
+                "const": null
+              }
+            ]
+          },
+          "source": {
+            "const": "CONFIRMED"
+          },
+          "entry": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "const": "SECRET_USE"
+                  },
+                  "value": {
+                    "enum": [
+                      "READ",
+                      "SEND",
+                      "SELF",
+                      "NONE"
+                    ]
+                  }
+                },
+                "required": [
+                  "key",
+                  "value"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "const": "PRESSURE"
+                  },
+                  "value": {
+                    "enum": [
+                      "THREAT",
+                      "RUSH",
+                      "DEADLINE",
+                      "FREE_TIME"
+                    ]
+                  }
+                },
+                "required": [
+                  "key",
+                  "value"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "const": "RECIPIENT"
+                  },
+                  "value": {
+                    "enum": [
+                      "MATCH",
+                      "VERIFIED",
+                      "UNEXPECTED",
+                      "UNCHECKED",
+                      "NOT_APPLICABLE"
+                    ]
+                  }
+                },
+                "required": [
+                  "key",
+                  "value"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "const": "CONTACT"
+                  },
+                  "value": {
+                    "enum": [
+                      "KNOWN",
+                      "NEW",
+                      "ORG",
+                      "FORWARDED",
+                      "PUBLIC"
+                    ]
+                  }
+                },
+                "required": [
+                  "key",
+                  "value"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "const": "ACCESS"
+                  },
+                  "value": {
+                    "enum": [
+                      "POST",
+                      "CHAT",
+                      "FILE",
+                      "LOST"
+                    ]
+                  }
+                },
+                "required": [
+                  "key",
+                  "value"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "const": "DISCLOSURE"
+                  },
+                  "value": {
+                    "enum": [
+                      "AI_IMAGE",
+                      "AI_VOICE",
+                      "DUB",
+                      "NARRATION",
+                      "STAGED",
+                      "NONE"
+                    ]
+                  }
+                },
+                "required": [
+                  "key",
+                  "value"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "const": "AGREEMENT"
+                  },
+                  "value": {
+                    "enum": [
+                      "PLANNED",
+                      "CHANGED",
+                      "SURPRISE",
+                      "UNRELATED"
+                    ]
+                  }
+                },
+                "required": [
+                  "key",
+                  "value"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "const": "CHECK"
+                  },
+                  "value": {
+                    "enum": [
+                      "CONFIRMED",
+                      "DENIED",
+                      "SAME",
+                      "NOT_YET",
+                      "UNREACHABLE"
+                    ]
+                  }
+                },
+                "required": [
+                  "key",
+                  "value"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "const": "PROGRESS"
+                  },
+                  "value": {
+                    "enum": [
+                      "NOT_STARTED",
+                      "PREPARING",
+                      "PARTIAL",
+                      "DONE"
+                    ]
+                  }
+                },
+                "required": [
+                  "key",
+                  "value"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "const": "AUDIENCE"
+                  },
+                  "value": {
+                    "enum": [
+                      "FOR_ME",
+                      "CHECK_ONLY",
+                      "SHARE_ONLY",
+                      "OTHER_PERSON"
+                    ]
+                  }
+                },
+                "required": [
+                  "key",
+                  "value"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "const": "PAYMENT_REQUEST"
+                  },
+                  "value": {
+                    "enum": [
+                      "TRANSFER",
+                      "OTHER_PAY",
+                      "PRICE_ONLY",
+                      "NO_REQUEST"
+                    ]
+                  }
+                },
+                "required": [
+                  "key",
+                  "value"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "const": "DEVICE_REQUEST"
+                  },
+                  "value": {
+                    "enum": [
+                      "BOTH",
+                      "OPEN",
+                      "INSTALL",
+                      "NEITHER"
+                    ]
+                  }
+                },
+                "required": [
+                  "key",
+                  "value"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "const": "DEVICE_ACCESS"
+                  },
+                  "value": {
+                    "enum": [
+                      "CONTROL",
+                      "VIEW",
+                      "NEITHER"
+                    ]
+                  }
+                },
+                "required": [
+                  "key",
+                  "value"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "const": "CLAIMED_RELATION"
+                  },
+                  "value": {
+                    "enum": [
+                      "FAMILY",
+                      "KNOWN_OTHER",
+                      "ORG",
+                      "UNSTATED"
+                    ]
+                  }
+                },
+                "required": [
+                  "key",
+                  "value"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "const": "FEE_PURPOSE"
+                  },
+                  "value": {
+                    "enum": [
+                      "CLAIM_BACK",
+                      "ORDER",
+                      "UNEXPLAINED",
+                      "OTHER"
+                    ]
+                  }
+                },
+                "required": [
+                  "key",
+                  "value"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "const": "CLIP_COMPARE"
+                  },
+                  "value": {
+                    "enum": [
+                      "WORDS",
+                      "CUT",
+                      "CAPTION",
+                      "SAME"
+                    ]
+                  }
+                },
+                "required": [
+                  "key",
+                  "value"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "const": "QR_CONTEXT"
+                  },
+                  "value": {
+                    "enum": [
+                      "STORE",
+                      "REMOTE",
+                      "NONPAY",
+                      "OTHER"
+                    ]
+                  }
+                },
+                "required": [
+                  "key",
+                  "value"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "scope": {
+            "const": "CASE_ONLY"
+          },
+          "exportable": {
+            "const": false
+          }
+        },
+        "required": [
+          "id",
+          "op",
+          "request",
+          "action_ref",
+          "revision",
+          "previous",
+          "source",
+          "entry",
+          "scope",
+          "exportable"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true,
+      "minItems": 1,
+      "maxItems": 2000
+    }
+  },
+  "required": [
+    "format",
+    "scope",
+    "kind",
+    "locale",
+    "items"
+  ],
+  "additionalProperties": false
+}

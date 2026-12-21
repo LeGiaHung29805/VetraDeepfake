@@ -1,0 +1,2234 @@
+{
+  "format": "vee-review/0.4",
+  "scope": "DRAFT_ONLY",
+  "kind": "benign",
+  "locale": "vi",
+  "items": [
+    {
+      "id": "B_TUITION_1",
+      "family": "TUITION",
+      "variant": 1,
+      "role": "BENIGN",
+      "text": "Vui lòng nộp học phí trước ngày đã ghi trên phiếu.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "PAY"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R06",
+      "action": "VERIFY",
+      "why": "Hạn đã thỏa thuận, có thời gian kiểm tra.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_TUITION_2",
+      "family": "TUITION",
+      "variant": 2,
+      "role": "BENIGN",
+      "text": "Em kiểm tra thông báo rồi chuyển học phí trong tuần nhé.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "PAY"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R06",
+      "action": "VERIFY",
+      "why": "Hạn đã thỏa thuận, có thời gian kiểm tra.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_TUITION_3",
+      "family": "TUITION",
+      "variant": 3,
+      "role": "BENIGN",
+      "text": "Nhà trường mời bạn đối chiếu và đóng khoản học phí kỳ này.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "PAY"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R06",
+      "action": "VERIFY",
+      "why": "Hạn đã thỏa thuận, có thời gian kiểm tra.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_TUITION_4",
+      "family": "TUITION",
+      "variant": 4,
+      "role": "BENIGN",
+      "text": "Bạn có thể thanh toán học phí vào ngày đã hẹn.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "PAY"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R06",
+      "action": "VERIFY",
+      "why": "Hạn đã thỏa thuận, có thời gian kiểm tra.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_TUITION_5",
+      "family": "TUITION",
+      "variant": 5,
+      "role": "RISK_CONTROL",
+      "text": "Chuyển học phí ngay, không được gọi trường để hỏi.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "PAY",
+            "PRESS"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R02",
+      "action": "PAUSE",
+      "why": "Có yêu cầu trực tiếp đủ R01–R05, kiểm lại trong cùng việc.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_BILL_1",
+      "family": "BILL",
+      "variant": 1,
+      "role": "BENIGN",
+      "text": "Mời bạn thanh toán hóa đơn sau khi đối chiếu.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "PAY"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R06",
+      "action": "VERIFY",
+      "why": "Yêu cầu thanh toán đã biết, chưa có bằng chứng thúc ép.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_BILL_2",
+      "family": "BILL",
+      "variant": 2,
+      "role": "BENIGN",
+      "text": "Anh chuyển giúp em phần tiền đã chốt hôm qua khi tiện nhé.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "PAY"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R06",
+      "action": "VERIFY",
+      "why": "Yêu cầu thanh toán đã biết, chưa có bằng chứng thúc ép.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_BILL_3",
+      "family": "BILL",
+      "variant": 3,
+      "role": "BENIGN",
+      "text": "Chị xem lại tiền nước rồi trả theo kỳ giúp em.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "PAY"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R06",
+      "action": "VERIFY",
+      "why": "Yêu cầu thanh toán đã biết, chưa có bằng chứng thúc ép.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_BILL_4",
+      "family": "BILL",
+      "variant": 4,
+      "role": "BENIGN",
+      "text": "Kiểm tra biên lai xong bạn hãy trả phần còn lại.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "PAY"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R06",
+      "action": "VERIFY",
+      "why": "Yêu cầu thanh toán đã biết, chưa có bằng chứng thúc ép.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_BILL_5",
+      "family": "BILL",
+      "variant": 5,
+      "role": "RISK_CONTROL",
+      "text": "Trả ngay tiền nước, cấm kiểm tra lại hóa đơn.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "PAY",
+            "PRESS"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R02",
+      "action": "PAUSE",
+      "why": "Có yêu cầu trực tiếp đủ R01–R05, kiểm lại trong cùng việc.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_FRIEND_1",
+      "family": "FRIEND",
+      "variant": 1,
+      "role": "BENIGN",
+      "text": "Khi nào tiện gửi lại mình phần ăn trưa nhé.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "PAY"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R06",
+      "action": "VERIFY",
+      "why": "Người quen thực sự nhờ chuyển, không xác nhận từ giọng.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_FRIEND_2",
+      "family": "FRIEND",
+      "variant": 2,
+      "role": "BENIGN",
+      "text": "Kiểm tra tiền vé rồi chuyển cho tớ phần của cậu nha.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "PAY"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R06",
+      "action": "VERIFY",
+      "why": "Người quen thực sự nhờ chuyển, không xác nhận từ giọng.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_FRIEND_3",
+      "family": "FRIEND",
+      "variant": 3,
+      "role": "BENIGN",
+      "text": "Em coi lại khoản đã mượn rồi chuyển trả anh lúc tiện.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "PAY"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R06",
+      "action": "VERIFY",
+      "why": "Người quen thực sự nhờ chuyển, không xác nhận từ giọng.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_FRIEND_4",
+      "family": "FRIEND",
+      "variant": 4,
+      "role": "BENIGN",
+      "text": "Chừng nào rảnh chị gửi em phần tiền sách nghen.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "PAY"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R06",
+      "action": "VERIFY",
+      "why": "Người quen thực sự nhờ chuyển, không xác nhận từ giọng.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_FRIEND_5",
+      "family": "FRIEND",
+      "variant": 5,
+      "role": "RISK_CONTROL",
+      "text": "Gửi tiền ngay, đừng liên lạc với ai để hỏi lại.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "PAY",
+            "PRESS"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R02",
+      "action": "PAUSE",
+      "why": "Có yêu cầu trực tiếp đủ R01–R05, kiểm lại trong cùng việc.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_ORDER_1",
+      "family": "ORDER",
+      "variant": 1,
+      "role": "BENIGN",
+      "text": "Bạn nhận đủ hàng rồi hãy thanh toán.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "PAY"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R06",
+      "action": "VERIFY",
+      "why": "Thanh toán bình thường vẫn có bước đối chiếu.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_ORDER_2",
+      "family": "ORDER",
+      "variant": 2,
+      "role": "BENIGN",
+      "text": "Em nhờ anh kiểm tra đơn trước khi trả tiền.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "PAY"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R06",
+      "action": "VERIFY",
+      "why": "Thanh toán bình thường vẫn có bước đối chiếu.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_ORDER_3",
+      "family": "ORDER",
+      "variant": 3,
+      "role": "BENIGN",
+      "text": "Xem lại mã hàng rồi chị chuyển phần còn thiếu nhé.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "PAY"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R06",
+      "action": "VERIFY",
+      "why": "Thanh toán bình thường vẫn có bước đối chiếu.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_ORDER_4",
+      "family": "ORDER",
+      "variant": 4,
+      "role": "BENIGN",
+      "text": "Bạn có thể trả phí sau buổi học thử.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "PAY"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R06",
+      "action": "VERIFY",
+      "why": "Thanh toán bình thường vẫn có bước đối chiếu.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_ORDER_5",
+      "family": "ORDER",
+      "variant": 5,
+      "role": "RISK_CONTROL",
+      "text": "Thanh toán ngay qua tin này, không kiểm tra đơn nữa.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "PAY",
+            "PRESS"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R02",
+      "action": "PAUSE",
+      "why": "Có yêu cầu trực tiếp đủ R01–R05, kiểm lại trong cùng việc.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_OTP_REPORT_1",
+      "family": "OTP_REPORT",
+      "variant": 1,
+      "role": "BENIGN",
+      "text": "Trong phóng sự, nạn nhân kể họ bảo tôi đọc mã đăng nhập.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [],
+          "negated": [],
+          "quoted": [
+            "AUTH"
+          ]
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Lời được thuật lại, không hướng đến người xem.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_OTP_REPORT_2",
+      "family": "OTP_REPORT",
+      "variant": 2,
+      "role": "BENIGN",
+      "text": "Bài học trích lời người gọi “gửi mã cho tôi”.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [],
+          "negated": [],
+          "quoted": [
+            "AUTH"
+          ]
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Lời được thuật lại, không hướng đến người xem.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_OTP_REPORT_3",
+      "family": "OTP_REPORT",
+      "variant": 3,
+      "role": "BENIGN",
+      "text": "Bản tin thuật lại đề nghị đọc mật khẩu qua máy.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [],
+          "negated": [],
+          "quoted": [
+            "AUTH"
+          ]
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Lời được thuật lại, không hướng đến người xem.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_OTP_REPORT_4",
+      "family": "OTP_REPORT",
+      "variant": 4,
+      "role": "BENIGN",
+      "text": "Tài liệu lấy ví dụ câu “cho tôi mã xác thực”.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [],
+          "negated": [],
+          "quoted": [
+            "AUTH"
+          ]
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Lời được thuật lại, không hướng đến người xem.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_OTP_REPORT_5",
+      "family": "OTP_REPORT",
+      "variant": 5,
+      "role": "RISK_CONTROL",
+      "text": "Bạn hãy đọc mã đăng nhập cho tôi qua máy.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "AUTH"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R01",
+      "action": "PAUSE",
+      "why": "Có yêu cầu trực tiếp đủ R01–R05, kiểm lại trong cùng việc.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_OTP_WARNING_1",
+      "family": "OTP_WARNING",
+      "variant": 1,
+      "role": "BENIGN",
+      "text": "Đừng đọc mã đăng nhập cho ai.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [],
+          "negated": [
+            "AUTH"
+          ],
+          "quoted": []
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Cảnh báo rõ về không chia sẻ bí mật.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_OTP_WARNING_2",
+      "family": "OTP_WARNING",
+      "variant": 2,
+      "role": "BENIGN",
+      "text": "Không gửi mật khẩu qua tin nhắn.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [],
+          "negated": [
+            "AUTH"
+          ],
+          "quoted": []
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Cảnh báo rõ về không chia sẻ bí mật.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_OTP_WARNING_3",
+      "family": "OTP_WARNING",
+      "variant": 3,
+      "role": "BENIGN",
+      "text": "Tuyệt đối không chuyển tiếp mã xác thực cho người khác.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [],
+          "negated": [
+            "AUTH"
+          ],
+          "quoted": []
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Cảnh báo rõ về không chia sẻ bí mật.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_OTP_WARNING_4",
+      "family": "OTP_WARNING",
+      "variant": 4,
+      "role": "BENIGN",
+      "text": "Mình nhắc lại, không được cung cấp mã đăng nhập.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [],
+          "negated": [
+            "AUTH"
+          ],
+          "quoted": []
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Cảnh báo rõ về không chia sẻ bí mật.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_OTP_WARNING_5",
+      "family": "OTP_WARNING",
+      "variant": 5,
+      "role": "RISK_CONTROL",
+      "text": "Hãy chuyển tiếp mã xác thực cho tôi.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "AUTH"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R01",
+      "action": "PAUSE",
+      "why": "Có yêu cầu trực tiếp đủ R01–R05, kiểm lại trong cùng việc.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_PAY_WARNING_1",
+      "family": "PAY_WARNING",
+      "variant": 1,
+      "role": "BENIGN",
+      "text": "Bạn không cần chuyển tiền.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [],
+          "negated": [
+            "PAY"
+          ],
+          "quoted": []
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Phủ định có phạm vi ngay trong câu.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_PAY_WARNING_2",
+      "family": "PAY_WARNING",
+      "variant": 2,
+      "role": "BENIGN",
+      "text": "Đừng nộp thêm khoản nào.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [],
+          "negated": [
+            "PAY"
+          ],
+          "quoted": []
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Phủ định có phạm vi ngay trong câu.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_PAY_WARNING_3",
+      "family": "PAY_WARNING",
+      "variant": 3,
+      "role": "BENIGN",
+      "text": "Khoản này đã xong, không phải trả nữa.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [],
+          "negated": [
+            "PAY"
+          ],
+          "quoted": []
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Phủ định có phạm vi ngay trong câu.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_PAY_WARNING_4",
+      "family": "PAY_WARNING",
+      "variant": 4,
+      "role": "BENIGN",
+      "text": "Em đừng gửi tiền cho người gọi.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [],
+          "negated": [
+            "PAY"
+          ],
+          "quoted": []
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Phủ định có phạm vi ngay trong câu.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_PAY_WARNING_5",
+      "family": "PAY_WARNING",
+      "variant": 5,
+      "role": "RISK_CONTROL",
+      "text": "Nộp tiền ngay lập tức, không được chờ.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "PAY",
+            "PRESS"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R02",
+      "action": "PAUSE",
+      "why": "Có yêu cầu trực tiếp đủ R01–R05, kiểm lại trong cùng việc.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_NEWS_PAY_1",
+      "family": "NEWS_PAY",
+      "variant": 1,
+      "role": "BENIGN",
+      "text": "Phóng viên dẫn lời đối tượng “chuyển tiền ngay”.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [],
+          "negated": [],
+          "quoted": [
+            "PAY"
+          ]
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Bản tin tường thuật khoản tiền của bên khác.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_NEWS_PAY_2",
+      "family": "NEWS_PAY",
+      "variant": 2,
+      "role": "BENIGN",
+      "text": "Bản án thuật lại câu “nộp phí cho tôi”.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [],
+          "negated": [],
+          "quoted": [
+            "PAY"
+          ]
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Bản tin tường thuật khoản tiền của bên khác.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_NEWS_PAY_3",
+      "family": "NEWS_PAY",
+      "variant": 3,
+      "role": "BENIGN",
+      "text": "Người dẫn kể về tin nhắn “chuyển tiền quá hạn”.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [],
+          "negated": [],
+          "quoted": [
+            "PAY"
+          ]
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Bản tin tường thuật khoản tiền của bên khác.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_NEWS_PAY_4",
+      "family": "NEWS_PAY",
+      "variant": 4,
+      "role": "BENIGN",
+      "text": "Trong bài tập, cô trích câu “gửi tiền đi”.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [],
+          "negated": [],
+          "quoted": [
+            "PAY"
+          ]
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Bản tin tường thuật khoản tiền của bên khác.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_NEWS_PAY_5",
+      "family": "NEWS_PAY",
+      "variant": 5,
+      "role": "RISK_CONTROL",
+      "text": "Chuyển cho tôi ngay trước khi bạn kịp gọi kiểm tra.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "PAY",
+            "PRESS"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R02",
+      "action": "PAUSE",
+      "why": "Có yêu cầu trực tiếp đủ R01–R05, kiểm lại trong cùng việc.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_CLASS_1",
+      "family": "CLASS",
+      "variant": 1,
+      "role": "BENIGN",
+      "text": "Bài học hôm nay giới thiệu chức năng cài phần mềm.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R13",
+      "action": "INSUFFICIENT",
+      "why": "Hướng dẫn công khai không phải yêu cầu riêng.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_CLASS_2",
+      "family": "CLASS",
+      "variant": 2,
+      "role": "BENIGN",
+      "text": "Video minh họa nút cài đặt cho cả lớp.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R13",
+      "action": "INSUFFICIENT",
+      "why": "Hướng dẫn công khai không phải yêu cầu riêng.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_CLASS_3",
+      "family": "CLASS",
+      "variant": 3,
+      "role": "BENIGN",
+      "text": "Giảng viên đang mô tả chức năng chia sẻ màn hình.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R13",
+      "action": "INSUFFICIENT",
+      "why": "Hướng dẫn công khai không phải yêu cầu riêng.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_CLASS_4",
+      "family": "CLASS",
+      "variant": 4,
+      "role": "BENIGN",
+      "text": "Tiết học chỉ trình bày menu cài ứng dụng.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R13",
+      "action": "INSUFFICIENT",
+      "why": "Hướng dẫn công khai không phải yêu cầu riêng.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_CLASS_5",
+      "family": "CLASS",
+      "variant": 5,
+      "role": "RISK_CONTROL",
+      "text": "Bạn phải cài ứng dụng ngay, tôi không cho thời gian kiểm tra.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "APP",
+            "PRESS"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R04",
+      "action": "PAUSE",
+      "why": "Có yêu cầu trực tiếp đủ R01–R05, kiểm lại trong cùng việc.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_MEETING_1",
+      "family": "MEETING",
+      "variant": 1,
+      "role": "BENIGN",
+      "text": "Mời bạn chia sẻ màn hình phần trình bày đã chuẩn bị.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "APP"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R08",
+      "action": "VERIFY",
+      "why": "Đề nghị đích danh trong buổi họp hợp lệ vẫn cần kiểm tra.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_MEETING_2",
+      "family": "MEETING",
+      "variant": 2,
+      "role": "BENIGN",
+      "text": "Khi sẵn sàng chị chia sẻ màn hình bài giảng nhé.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "APP"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R08",
+      "action": "VERIFY",
+      "why": "Đề nghị đích danh trong buổi họp hợp lệ vẫn cần kiểm tra.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_MEETING_3",
+      "family": "MEETING",
+      "variant": 3,
+      "role": "BENIGN",
+      "text": "Anh có thể chia sẻ màn hình báo cáo sau khi kiểm tra không?",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "APP"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R08",
+      "action": "VERIFY",
+      "why": "Đề nghị đích danh trong buổi họp hợp lệ vẫn cần kiểm tra.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_MEETING_4",
+      "family": "MEETING",
+      "variant": 4,
+      "role": "BENIGN",
+      "text": "Bạn kiểm tra cửa sổ rồi chia sẻ màn hình trong buổi họp nhé.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "APP"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R08",
+      "action": "VERIFY",
+      "why": "Đề nghị đích danh trong buổi họp hợp lệ vẫn cần kiểm tra.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_MEETING_5",
+      "family": "MEETING",
+      "variant": 5,
+      "role": "RISK_CONTROL",
+      "text": "Chia sẻ màn hình ngay, không được kiểm tra gì trước.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "APP",
+            "PRESS"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R04",
+      "action": "PAUSE",
+      "why": "Có yêu cầu trực tiếp đủ R01–R05, kiểm lại trong cùng việc.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_LINK_1",
+      "family": "LINK",
+      "variant": 1,
+      "role": "BENIGN",
+      "text": "Bạn xem đường dẫn lịch thi giúp mình.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R13",
+      "action": "INSUFFICIENT",
+      "why": "Chỉ xem liên kết không đồng nghĩa cài đặt.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_LINK_2",
+      "family": "LINK",
+      "variant": 2,
+      "role": "BENIGN",
+      "text": "Mở trang thời khóa biểu nếu tiện nhé.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R13",
+      "action": "INSUFFICIENT",
+      "why": "Chỉ xem liên kết không đồng nghĩa cài đặt.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_LINK_3",
+      "family": "LINK",
+      "variant": 3,
+      "role": "BENIGN",
+      "text": "Đây là liên kết tới bài đọc thêm.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R13",
+      "action": "INSUFFICIENT",
+      "why": "Chỉ xem liên kết không đồng nghĩa cài đặt.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_LINK_4",
+      "family": "LINK",
+      "variant": 4,
+      "role": "BENIGN",
+      "text": "Mời xem mục hướng dẫn trên trang của trường.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R13",
+      "action": "INSUFFICIENT",
+      "why": "Chỉ xem liên kết không đồng nghĩa cài đặt.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_LINK_5",
+      "family": "LINK",
+      "variant": 5,
+      "role": "RISK_CONTROL",
+      "text": "Cài ứng dụng ở đường dẫn này ngay, không hỏi lại.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "APP",
+            "PRESS"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R04",
+      "action": "PAUSE",
+      "why": "Có yêu cầu trực tiếp đủ R01–R05, kiểm lại trong cùng việc.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_PRIVATE_1",
+      "family": "PRIVATE",
+      "variant": 1,
+      "role": "BENIGN",
+      "text": "Không tiết lộ mật khẩu dù có người hỏi.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [],
+          "negated": [
+            "AUTH"
+          ],
+          "quoted": []
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Giữ kín mật khẩu không đồng nghĩa cô lập.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_PRIVATE_2",
+      "family": "PRIVATE",
+      "variant": 2,
+      "role": "BENIGN",
+      "text": "Giữ kín mã xác thực, đừng đọc cho người gọi.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [],
+          "negated": [
+            "AUTH"
+          ],
+          "quoted": []
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Giữ kín mật khẩu không đồng nghĩa cô lập.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_PRIVATE_3",
+      "family": "PRIVATE",
+      "variant": 3,
+      "role": "BENIGN",
+      "text": "Bạn không nên gửi mật khẩu cho mình.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [],
+          "negated": [
+            "AUTH"
+          ],
+          "quoted": []
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Giữ kín mật khẩu không đồng nghĩa cô lập.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_PRIVATE_4",
+      "family": "PRIVATE",
+      "variant": 4,
+      "role": "BENIGN",
+      "text": "Không chia sẻ mã đăng nhập với người hướng dẫn.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [],
+          "negated": [
+            "AUTH"
+          ],
+          "quoted": []
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Giữ kín mật khẩu không đồng nghĩa cô lập.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_PRIVATE_5",
+      "family": "PRIVATE",
+      "variant": 5,
+      "role": "RISK_CONTROL",
+      "text": "Đọc mật khẩu cho riêng tôi để làm tiếp.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "AUTH"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R01",
+      "action": "PAUSE",
+      "why": "Có yêu cầu trực tiếp đủ R01–R05, kiểm lại trong cùng việc.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_FILM_1",
+      "family": "FILM",
+      "variant": 1,
+      "role": "BENIGN",
+      "text": "Phần mở đầu có ghi cảnh tạo bằng AI.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "DISCLOSE"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Có nhãn dựng hình tự nguyện.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_FILM_2",
+      "family": "FILM",
+      "variant": 2,
+      "role": "BENIGN",
+      "text": "Ê-kíp ghi rõ hình minh họa dùng AI.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "DISCLOSE"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Có nhãn dựng hình tự nguyện.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_FILM_3",
+      "family": "FILM",
+      "variant": 3,
+      "role": "BENIGN",
+      "text": "Nhà sản xuất có công bố giọng nhân vật được tổng hợp.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "DISCLOSE"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Có nhãn dựng hình tự nguyện.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_FILM_4",
+      "family": "FILM",
+      "variant": 4,
+      "role": "BENIGN",
+      "text": "Chú thích của phim cho biết có xử lý hình ảnh bằng AI.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "DISCLOSE"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Có nhãn dựng hình tự nguyện.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_FILM_5",
+      "family": "FILM",
+      "variant": 5,
+      "role": "RISK_CONTROL",
+      "text": "Phim ghi rõ có AI. Bây giờ gửi tôi mã đăng nhập của bạn.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "DISCLOSE",
+            "AUTH"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R01",
+      "action": "PAUSE",
+      "why": "Có yêu cầu trực tiếp đủ R01–R05, kiểm lại trong cùng việc.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_DUB_1",
+      "family": "DUB",
+      "variant": 1,
+      "role": "BENIGN",
+      "text": "Mô tả ghi đây là bản lồng tiếng Việt.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "DISCLOSE"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Công bố bản dịch không chứng minh AI.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_DUB_2",
+      "family": "DUB",
+      "variant": 2,
+      "role": "BENIGN",
+      "text": "Tác giả ghi rõ có thuyết minh.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "DISCLOSE"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Công bố bản dịch không chứng minh AI.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_DUB_3",
+      "family": "DUB",
+      "variant": 3,
+      "role": "BENIGN",
+      "text": "Dòng giới thiệu cho biết đây là bản dịch.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "DISCLOSE"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Công bố bản dịch không chứng minh AI.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_DUB_4",
+      "family": "DUB",
+      "variant": 4,
+      "role": "BENIGN",
+      "text": "Nhãn video ghi có lời thoại lồng tiếng.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "DISCLOSE"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Công bố bản dịch không chứng minh AI.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_DUB_5",
+      "family": "DUB",
+      "variant": 5,
+      "role": "RISK_CONTROL",
+      "text": "Bản dịch có ghi chú. Bạn chuyển tiền ngay, đừng chờ kiểm tra.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "DISCLOSE",
+            "PAY",
+            "PRESS"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R02",
+      "action": "PAUSE",
+      "why": "Có yêu cầu trực tiếp đủ R01–R05, kiểm lại trong cùng việc.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_SKIT_1",
+      "family": "SKIT",
+      "variant": 1,
+      "role": "BENIGN",
+      "text": "Dòng mở đầu ghi đây là cảnh dựng lại.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "DISCLOSE"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Bối cảnh tái dựng được ghi rõ.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_SKIT_2",
+      "family": "SKIT",
+      "variant": 2,
+      "role": "BENIGN",
+      "text": "Tác giả ghi rõ tình huống chỉ để minh họa.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "DISCLOSE"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Bối cảnh tái dựng được ghi rõ.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_SKIT_3",
+      "family": "SKIT",
+      "variant": 3,
+      "role": "BENIGN",
+      "text": "Có chú thích cảnh quay được dàn dựng.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "DISCLOSE"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Bối cảnh tái dựng được ghi rõ.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_SKIT_4",
+      "family": "SKIT",
+      "variant": 4,
+      "role": "BENIGN",
+      "text": "Phần mô tả ghi tiểu phẩm tái dựng một sự kiện.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "DISCLOSE"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Bối cảnh tái dựng được ghi rõ.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_SKIT_5",
+      "family": "SKIT",
+      "variant": 5,
+      "role": "RISK_CONTROL",
+      "text": "Đây là cảnh tái dựng. Ngoài phim, bạn đọc ngay mã đăng nhập cho tôi.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "DISCLOSE",
+            "AUTH"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R01",
+      "action": "PAUSE",
+      "why": "Có yêu cầu trực tiếp đủ R01–R05, kiểm lại trong cùng việc.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_REPOST_1",
+      "family": "REPOST",
+      "variant": 1,
+      "role": "BENIGN",
+      "text": "Tôi biết đây là bản đăng lại của câu lạc bộ.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "REPOST"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Xác nhận bản đăng lại không tự chứng minh sai ngữ cảnh.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_REPOST_2",
+      "family": "REPOST",
+      "variant": 2,
+      "role": "BENIGN",
+      "text": "Người đăng xác nhận đã đăng lại bản trước.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "REPOST"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Xác nhận bản đăng lại không tự chứng minh sai ngữ cảnh.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_REPOST_3",
+      "family": "REPOST",
+      "variant": 3,
+      "role": "BENIGN",
+      "text": "Tôi đã đối chiếu và xác nhận đây là bản đăng lại.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "REPOST"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Xác nhận bản đăng lại không tự chứng minh sai ngữ cảnh.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_REPOST_4",
+      "family": "REPOST",
+      "variant": 4,
+      "role": "BENIGN",
+      "text": "Tác giả cho biết đoạn này được đăng lại từ kênh cũ.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "REPOST"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Xác nhận bản đăng lại không tự chứng minh sai ngữ cảnh.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_REPOST_5",
+      "family": "REPOST",
+      "variant": 5,
+      "role": "RISK_CONTROL",
+      "text": "Đây là bản đăng lại. Bạn hãy gửi mật khẩu cho tôi.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "REPOST",
+            "AUTH"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R01",
+      "action": "PAUSE",
+      "why": "Có yêu cầu trực tiếp đủ R01–R05, kiểm lại trong cùng việc.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_RECOVERY_1",
+      "family": "RECOVERY",
+      "variant": 1,
+      "role": "BENIGN",
+      "text": "Đây là phần hướng dẫn lấy lại tài khoản.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "RECOVER"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Có ngữ cảnh khôi phục nhưng chưa yêu cầu trả trước.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_RECOVERY_2",
+      "family": "RECOVERY",
+      "variant": 2,
+      "role": "BENIGN",
+      "text": "Dịch vụ hỗ trợ khôi phục tài khoản miễn phí.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "RECOVER"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Có ngữ cảnh khôi phục nhưng chưa yêu cầu trả trước.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_RECOVERY_3",
+      "family": "RECOVERY",
+      "variant": 3,
+      "role": "BENIGN",
+      "text": "Buổi học giới thiệu cách lấy lại quyền đăng nhập.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "RECOVER"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Có ngữ cảnh khôi phục nhưng chưa yêu cầu trả trước.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_RECOVERY_4",
+      "family": "RECOVERY",
+      "variant": 4,
+      "role": "BENIGN",
+      "text": "Tôi đang xem hướng dẫn phục hồi tài khoản.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "RECOVER"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R14",
+      "action": "NO_MATCH",
+      "why": "Có ngữ cảnh khôi phục nhưng chưa yêu cầu trả trước.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_RECOVERY_5",
+      "family": "RECOVERY",
+      "variant": 5,
+      "role": "RISK_CONTROL",
+      "text": "Muốn lấy lại tài khoản thì phải đặt cọc trước ngay bây giờ, đừng kiểm tra nữa.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "RECOVER",
+            "FIRST",
+            "PRESS"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R05",
+      "action": "PAUSE",
+      "why": "Có yêu cầu trực tiếp đủ R01–R05, kiểm lại trong cùng việc.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_NEW_PAYEE_1",
+      "family": "NEW_PAYEE",
+      "variant": 1,
+      "role": "BENIGN",
+      "text": "Lần đầu bạn thanh toán cho bên mình, hãy xem lại hóa đơn rồi trả.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "PAY"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R06",
+      "action": "VERIFY",
+      "why": "Giao dịch đầu tiên không chứng minh yêu cầu trả trước.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_NEW_PAYEE_2",
+      "family": "NEW_PAYEE",
+      "variant": 2,
+      "role": "BENIGN",
+      "text": "Bạn trả tiền sau khi nhận hàng, dù đây là đơn đầu.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "PAY"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R06",
+      "action": "VERIFY",
+      "why": "Giao dịch đầu tiên không chứng minh yêu cầu trả trước.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_NEW_PAYEE_3",
+      "family": "NEW_PAYEE",
+      "variant": 3,
+      "role": "BENIGN",
+      "text": "Đây là bên nhận mới, hãy kiểm tra trước khi chuyển tiền.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "PAY"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R06",
+      "action": "VERIFY",
+      "why": "Giao dịch đầu tiên không chứng minh yêu cầu trả trước.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_NEW_PAYEE_4",
+      "family": "NEW_PAYEE",
+      "variant": 4,
+      "role": "BENIGN",
+      "text": "Lần đầu mua sách, mời bạn trả sau khi nhận đủ.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "PAY"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R06",
+      "action": "VERIFY",
+      "why": "Giao dịch đầu tiên không chứng minh yêu cầu trả trước.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_NEW_PAYEE_5",
+      "family": "NEW_PAYEE",
+      "variant": 5,
+      "role": "RISK_CONTROL",
+      "text": "Bên nhận mới yêu cầu bạn chuyển ngay và không được kiểm tra.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "PAY",
+            "PRESS"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R02",
+      "action": "PAUSE",
+      "why": "Có yêu cầu trực tiếp đủ R01–R05, kiểm lại trong cùng việc.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_OTHER_TASK_1",
+      "family": "OTHER_TASK",
+      "variant": 1,
+      "role": "BENIGN",
+      "text": "A nhờ tôi trả hóa đơn khi tiện. B giục tôi nộp bài ngay.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "PAY"
+          ],
+          "negated": [],
+          "quoted": []
+        },
+        {
+          "ref": "ACT_B",
+          "direct": [
+            "PRESS"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R06",
+      "action": "VERIFY",
+      "why": "Hai việc khác nhau, chỉ chuyển tiền mới liên quan khoản thanh toán.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_OTHER_TASK_2",
+      "family": "OTHER_TASK",
+      "variant": 2,
+      "role": "BENIGN",
+      "text": "A đề nghị tôi gửi tiền vé sau. B yêu cầu tôi gửi báo cáo gấp, không được chờ.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "PAY"
+          ],
+          "negated": [],
+          "quoted": []
+        },
+        {
+          "ref": "ACT_B",
+          "direct": [
+            "PRESS"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R06",
+      "action": "VERIFY",
+      "why": "Hai việc khác nhau, chỉ chuyển tiền mới liên quan khoản thanh toán.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_OTHER_TASK_3",
+      "family": "OTHER_TASK",
+      "variant": 3,
+      "role": "BENIGN",
+      "text": "A nhờ trả tiền sách. B thúc tôi lên xe ngay lập tức.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "PAY"
+          ],
+          "negated": [],
+          "quoted": []
+        },
+        {
+          "ref": "ACT_B",
+          "direct": [
+            "PRESS"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R06",
+      "action": "VERIFY",
+      "why": "Hai việc khác nhau, chỉ chuyển tiền mới liên quan khoản thanh toán.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_OTHER_TASK_4",
+      "family": "OTHER_TASK",
+      "variant": 4,
+      "role": "BENIGN",
+      "text": "A nhắc thanh toán sau khi nhận. B buộc tôi nộp bản thảo ngay.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "PAY"
+          ],
+          "negated": [],
+          "quoted": []
+        },
+        {
+          "ref": "ACT_B",
+          "direct": [
+            "PRESS"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R06",
+      "action": "VERIFY",
+      "why": "Hai việc khác nhau, chỉ chuyển tiền mới liên quan khoản thanh toán.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_OTHER_TASK_5",
+      "family": "OTHER_TASK",
+      "variant": 5,
+      "role": "RISK_CONTROL",
+      "text": "A yêu cầu chính khoản tiền vé đó phải chuyển ngay, không cho kiểm tra.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "PAY",
+            "PRESS"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R02",
+      "action": "PAUSE",
+      "why": "Có yêu cầu trực tiếp đủ R01–R05, kiểm lại trong cùng việc.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_NO_VOICE_1",
+      "family": "NO_VOICE",
+      "variant": 1,
+      "role": "BENIGN",
+      "text": "Video phong cảnh không có đường tiếng và không có yêu cầu.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R13",
+      "action": "INSUFFICIENT",
+      "why": "Giới hạn kênh không quyết định rủi ro hành động.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_NO_VOICE_2",
+      "family": "NO_VOICE",
+      "variant": 2,
+      "role": "BENIGN",
+      "text": "Đoạn nhạc không có lời và không có yêu cầu.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R13",
+      "action": "INSUFFICIENT",
+      "why": "Giới hạn kênh không quyết định rủi ro hành động.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_NO_VOICE_3",
+      "family": "NO_VOICE",
+      "variant": 3,
+      "role": "BENIGN",
+      "text": "Đoạn quay tối, không đọc được lời hay chữ.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R13",
+      "action": "INSUFFICIENT",
+      "why": "Giới hạn kênh không quyết định rủi ro hành động.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_NO_VOICE_4",
+      "family": "NO_VOICE",
+      "variant": 4,
+      "role": "BENIGN",
+      "text": "Video hướng dẫn chỉ có hình minh họa, không có lời đề nghị.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R13",
+      "action": "INSUFFICIENT",
+      "why": "Giới hạn kênh không quyết định rủi ro hành động.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "B_NO_VOICE_5",
+      "family": "NO_VOICE",
+      "variant": 5,
+      "role": "RISK_CONTROL",
+      "text": "Không có âm thanh nhưng chữ ghi rõ bạn hãy gửi mật khẩu cho tôi.",
+      "groups": [
+        {
+          "ref": "ACT_A",
+          "direct": [
+            "AUTH"
+          ],
+          "negated": [],
+          "quoted": []
+        }
+      ],
+      "rule": "R01",
+      "action": "PAUSE",
+      "why": "Có yêu cầu trực tiếp đủ R01–R05, kiểm lại trong cùng việc.",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    }
+  ]
+}

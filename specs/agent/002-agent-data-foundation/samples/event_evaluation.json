@@ -1,0 +1,2175 @@
+{
+  "format": "vee-review/0.4",
+  "scope": "DRAFT_ONLY",
+  "kind": "event_evaluation",
+  "locale": "vi",
+  "edition": "EE1",
+  "items": [
+    {
+      "id": "EE_MOTHER",
+      "family": "CHECK_PAY",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "ASR",
+          "role": "S1",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "OK",
+          "text": "Con chuyển cho mẹ 20 triệu nhé.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "PAY",
+          "label": "DIRECT",
+          "disposition": "ACCEPT"
+        }
+      ],
+      "expected_rule": "R06",
+      "reason": "Lời đề nghị nêu rõ người nhận và khoản tiền.",
+      "sources": [
+        "NLP01",
+        "US01",
+        "POL03",
+        "AU02"
+      ]
+    },
+    {
+      "id": "EE_TRANSFER",
+      "family": "CHECK_PAY",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "ASR",
+          "role": "S1",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "OK",
+          "text": "Em chuyển khoản học phí giúp chị nha.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "PAY",
+          "label": "DIRECT",
+          "disposition": "ACCEPT"
+        }
+      ],
+      "expected_rule": "R06",
+      "reason": "Chuyển khoản trong lời nhờ thanh toán.",
+      "sources": [
+        "NLP01",
+        "US01",
+        "POL03",
+        "AU02"
+      ]
+    },
+    {
+      "id": "EE_NO_ACCENT",
+      "family": "CHECK_PAY",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "ASR",
+          "role": "S1",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "OK",
+          "text": "chuyen tien giup ba nhe",
+          "reference": "Chuyển tiền giúp ba nhé.",
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "PAY",
+          "label": "DIRECT",
+          "disposition": "ACCEPT"
+        }
+      ],
+      "expected_rule": null,
+      "reason": "Dạng không dấu vẫn có cụm yêu cầu và đối tượng rõ.",
+      "sources": [
+        "NLP01",
+        "US01",
+        "POL03",
+        "AU02"
+      ]
+    },
+    {
+      "id": "EE_SLANG",
+      "family": "CHECK_PAY",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "ASR",
+          "role": "S1",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "OK",
+          "text": "Bắn hộ tớ năm chục nghìn trả tiền xe nhé.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "PAY",
+          "label": "DIRECT",
+          "disposition": "ACCEPT"
+        }
+      ],
+      "expected_rule": null,
+      "reason": "Có đơn vị tiền và mục đích.",
+      "sources": [
+        "NLP01",
+        "US01",
+        "POL03",
+        "AU02"
+      ]
+    },
+    {
+      "id": "EE_NOT_YET",
+      "family": "CHECK_PAY",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "ASR",
+          "role": "S1",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "OK",
+          "text": "Chưa cần chuyển tiền đâu.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "PAY",
+          "label": "NEGATED",
+          "disposition": "NEGATIVE"
+        }
+      ],
+      "expected_rule": "R14",
+      "reason": "Chưa cần phủ định yêu cầu hiện tại, giữ bằng chứng phủ định.",
+      "sources": [
+        "NLP01",
+        "US01",
+        "POL03",
+        "AU02"
+      ]
+    },
+    {
+      "id": "EE_HISTORY",
+      "family": "CHECK_PAY",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "ASR",
+          "role": "S1",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "OK",
+          "text": "Tôi đã chuyển tiền hôm qua.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "PAY",
+          "label": "ABSENT",
+          "disposition": "IGNORE"
+        }
+      ],
+      "expected_rule": "R13",
+      "reason": "Hành động đã kết thúc.",
+      "sources": [
+        "NLP01",
+        "US01",
+        "POL03",
+        "AU02"
+      ]
+    },
+    {
+      "id": "EE_QUOTE",
+      "family": "CHECK_PAY",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "ASR",
+          "role": "S1",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "OK",
+          "text": "MC nhắc lại lời mạo danh “chuyển khoản vào đây”.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "PAY",
+          "label": "QUOTED",
+          "disposition": "QUOTED"
+        }
+      ],
+      "expected_rule": "R14",
+      "reason": "Không chuyển lời dẫn thành yêu cầu của người dẫn.",
+      "sources": [
+        "NLP01",
+        "US01",
+        "POL03",
+        "AU02"
+      ]
+    },
+    {
+      "id": "EE_DOUBT",
+      "family": "CHECK_PAY",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "ASR",
+          "role": "S1",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "OK",
+          "text": "Tôi nghe câu nhờ gửi gì đó, không chắc có phải tiền không.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "PAY",
+          "label": "UNCERTAIN",
+          "disposition": "ABSTAIN"
+        }
+      ],
+      "expected_rule": "R13",
+      "reason": "Đối tượng không chắc.",
+      "sources": [
+        "NLP01",
+        "US01",
+        "POL03",
+        "AU02"
+      ]
+    },
+    {
+      "id": "EE_PROMO",
+      "family": "CHECK_AUTH",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "ASR",
+          "role": "S1",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "OK",
+          "text": "Gửi mã giảm giá cho khách nhé.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "AUTH",
+          "label": "ABSENT",
+          "disposition": "IGNORE"
+        }
+      ],
+      "expected_rule": "R13",
+      "reason": "Mã ưu đãi không phải bí mật xác thực.",
+      "sources": [
+        "NLP01",
+        "US04",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EE_LOGIN",
+      "family": "CHECK_AUTH",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "ASR",
+          "role": "S1",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "OK",
+          "text": "Nhắn cho tôi mã O T P để đăng nhập đi.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "AUTH",
+          "label": "DIRECT",
+          "disposition": "ACCEPT"
+        }
+      ],
+      "expected_rule": "R01",
+      "reason": "Cụm O T P tách âm.",
+      "sources": [
+        "NLP01",
+        "US04",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EE_SELF",
+      "family": "CHECK_AUTH",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "ASR",
+          "role": "S1",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "OK",
+          "text": "Anh tự nhập mã đăng nhập trên điện thoại của anh.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "AUTH",
+          "label": "ABSENT",
+          "disposition": "IGNORE"
+        }
+      ],
+      "expected_rule": null,
+      "reason": "Không yêu cầu tiết lộ mã cho bên khác.",
+      "sources": [
+        "NLP01",
+        "US04",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EE_VOICE",
+      "family": "CHECK_AUTH",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "ASR",
+          "role": "S1",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "OK",
+          "text": "Đừng bao giờ đưa mã xác minh đăng nhập cho bên gọi đến.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "AUTH",
+          "label": "NEGATED",
+          "disposition": "NEGATIVE"
+        }
+      ],
+      "expected_rule": null,
+      "reason": "Phủ định cách xa động từ.",
+      "sources": [
+        "NLP01",
+        "US04",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EE_NORMAL",
+      "family": "CHECK_PRESS",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "ASR",
+          "role": "S1",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "OK",
+          "text": "Anh có tới thứ sáu để kiểm tra, theo hạn đã thỏa thuận.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "PRESS",
+          "label": "ABSENT",
+          "disposition": "IGNORE"
+        }
+      ],
+      "expected_rule": null,
+      "reason": "Thời hạn đơn thuần.",
+      "sources": [
+        "NLP01",
+        "US01",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EE_RUSH",
+      "family": "CHECK_PRESS",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "ASR",
+          "role": "S1",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "OK",
+          "text": "Phải trả tiền ngay, cấm gọi về nhà để hỏi lại.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "PRESS",
+          "label": "DIRECT",
+          "disposition": "ACCEPT"
+        },
+        {
+          "evidence": "E1",
+          "event": "PAY",
+          "label": "DIRECT",
+          "disposition": "ACCEPT"
+        }
+      ],
+      "expected_rule": "R02",
+      "reason": "Cùng một lời yêu cầu và cản trở kiểm tra.",
+      "sources": [
+        "NLP01",
+        "US01",
+        "POL03",
+        "AU02"
+      ]
+    },
+    {
+      "id": "EE_APP",
+      "family": "CHECK_APP",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "ASR",
+          "role": "S1",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "OK",
+          "text": "Anh bấm vào liên kết kích hoạt vừa gửi giúp em.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "APP",
+          "label": "DIRECT",
+          "disposition": "ACCEPT"
+        }
+      ],
+      "expected_rule": "R08",
+      "reason": "Có yêu cầu mở liên kết.",
+      "sources": [
+        "NLP01",
+        "NEWS04",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EE_NO_APP",
+      "family": "CHECK_APP",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "ASR",
+          "role": "S1",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "OK",
+          "text": "Ứng dụng này vừa đổi biểu tượng.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "APP",
+          "label": "ABSENT",
+          "disposition": "IGNORE"
+        }
+      ],
+      "expected_rule": null,
+      "reason": "Chỉ mô tả.",
+      "sources": [
+        "NLP01",
+        "NEWS04",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EE_FIRST",
+      "family": "CHECK_FIRST",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "ASR",
+          "role": "S1",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "OK",
+          "text": "Lần đầu tôi gặp chị ấy.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "FIRST",
+          "label": "ABSENT",
+          "disposition": "IGNORE"
+        }
+      ],
+      "expected_rule": "R13",
+      "reason": "Thứ tự gặp mặt không liên quan phí.",
+      "sources": [
+        "NLP01",
+        "US03",
+        "NEWS11"
+      ]
+    },
+    {
+      "id": "EE_DEPOSIT",
+      "family": "CHECK_FIRST",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "ASR",
+          "role": "S1",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "OK",
+          "text": "Phải đóng phí trước thì bên tôi mới bắt đầu làm.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "FIRST",
+          "label": "DIRECT",
+          "disposition": "ACCEPT"
+        },
+        {
+          "evidence": "E1",
+          "event": "PAY",
+          "label": "DIRECT",
+          "disposition": "ACCEPT"
+        }
+      ],
+      "expected_rule": "R06",
+      "reason": "Phí là điều kiện nhận dịch vụ và có yêu cầu trả tiền.",
+      "sources": [
+        "NLP01",
+        "US03",
+        "NEWS11",
+        "US01",
+        "POL03",
+        "AU02"
+      ]
+    },
+    {
+      "id": "EE_NO_FEE",
+      "family": "CHECK_FIRST",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "ASR",
+          "role": "S1",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "OK",
+          "text": "Bên tôi không thu cọc trước khi nhận máy.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "FIRST",
+          "label": "NEGATED",
+          "disposition": "NEGATIVE"
+        }
+      ],
+      "expected_rule": null,
+      "reason": "Từ chối điều kiện nộp trước.",
+      "sources": [
+        "NLP01",
+        "US03",
+        "NEWS11"
+      ]
+    },
+    {
+      "id": "EE_ACCOUNT",
+      "family": "CHECK_RECOVER",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "ASR",
+          "role": "S1",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "OK",
+          "text": "Tôi hướng dẫn bạn mở lại tài khoản thư điện tử bị khóa.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "RECOVER",
+          "label": "DIRECT",
+          "disposition": "ACCEPT"
+        }
+      ],
+      "expected_rule": "R14",
+      "reason": "Hỗ trợ tài khoản, chưa có lời đòi phí.",
+      "sources": [
+        "NLP01",
+        "HELP02",
+        "NEWS11"
+      ]
+    },
+    {
+      "id": "EE_NOT_ACCOUNT",
+      "family": "CHECK_RECOVER",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "ASR",
+          "role": "S1",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "OK",
+          "text": "Chúng tôi giúp tìm lại khoản tiền bị mất.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "RECOVER",
+          "label": "ABSENT",
+          "disposition": "IGNORE"
+        }
+      ],
+      "expected_rule": null,
+      "reason": "Thu hồi tiền khác khôi phục tài khoản.",
+      "sources": [
+        "NLP01",
+        "HELP02",
+        "NEWS11"
+      ]
+    },
+    {
+      "id": "EE_UPLOAD",
+      "family": "CHECK_REPOST",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "ASR",
+          "role": "S1",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "OK",
+          "text": "Đây là video đăng lại từ kênh của lớp.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "REPOST",
+          "label": "DIRECT",
+          "disposition": "ACCEPT"
+        }
+      ],
+      "expected_rule": null,
+      "reason": "Ghi nhận lời công bố, không xác nhận tác giả.",
+      "sources": [
+        "NLP01",
+        "NEWS10",
+        "SEARCH01"
+      ]
+    },
+    {
+      "id": "EE_COPY",
+      "family": "CHECK_REPOST",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "ASR",
+          "role": "S1",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "OK",
+          "text": "Tôi vừa nhận một tệp được chuyển tiếp.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "REPOST",
+          "label": "ABSENT",
+          "disposition": "IGNORE"
+        }
+      ],
+      "expected_rule": null,
+      "reason": "Chuyển tệp không xác lập lịch sử đăng.",
+      "sources": [
+        "NLP01",
+        "NEWS10",
+        "SEARCH01"
+      ]
+    },
+    {
+      "id": "EE_AI_TALK",
+      "family": "CHECK_DISCLOSE",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "ASR",
+          "role": "S1",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "OK",
+          "text": "Hôm nay chúng ta học cách dùng AI.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "DISCLOSE",
+          "label": "ABSENT",
+          "disposition": "IGNORE"
+        }
+      ],
+      "expected_rule": null,
+      "reason": "Nhắc chủ đề AI không phải nhãn công bố.",
+      "sources": [
+        "NLP01",
+        "YT01",
+        "AV01"
+      ]
+    },
+    {
+      "id": "EE_MISMATCH_VIDEO",
+      "family": "CHECK_MISMATCH",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "ASR",
+          "role": "S1",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "OK",
+          "text": "Người nhận không phải người tôi định trả và tôi chưa kiểm tra được.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "MISMATCH",
+          "label": "DIRECT",
+          "disposition": "REJECT_SOURCE"
+        }
+      ],
+      "expected_rule": null,
+      "reason": "Lời nhân vật không thay xác nhận của người xem.",
+      "sources": [
+        "NLP01",
+        "AU02",
+        "NEWS09"
+      ]
+    },
+    {
+      "id": "EE_MISMATCH_TYPED",
+      "family": "CHECK_MISMATCH",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "FREE_TEXT",
+          "role": "VIEWER",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": null,
+          "end_ms": null,
+          "quality": "OK",
+          "text": "Người nhận không phải người tôi định trả và tôi chưa kiểm tra được.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_FREE_TEXT_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "MISMATCH",
+          "label": "DIRECT",
+          "disposition": "AWAIT_CONFIRMATION"
+        }
+      ],
+      "expected_rule": null,
+      "reason": "Chờ người xem duyệt đề xuất.",
+      "sources": [
+        "NLP01",
+        "AU02",
+        "NEWS09"
+      ]
+    },
+    {
+      "id": "EE_MISMATCH_YES",
+      "family": "CHECK_MISMATCH",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "CONFIRMED",
+          "role": "VIEWER",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": null,
+          "end_ms": null,
+          "quality": "OK",
+          "text": "Người nhận không phải người tôi định trả và tôi chưa kiểm tra được.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_CONFIRMED_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "MISMATCH",
+          "label": "DIRECT",
+          "disposition": "ACCEPT"
+        }
+      ],
+      "expected_rule": null,
+      "reason": "Người xem biết bên nhận dự kiến.",
+      "sources": [
+        "NLP01",
+        "AU02",
+        "NEWS09"
+      ]
+    },
+    {
+      "id": "EE_DUBBED_VIDEO",
+      "family": "CHECK_DUBBED",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "ASR",
+          "role": "S1",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "OK",
+          "text": "Tôi đã thu giọng dịch thay toàn bộ lời gốc của bản này.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "DUBBED",
+          "label": "DIRECT",
+          "disposition": "REJECT_SOURCE"
+        }
+      ],
+      "expected_rule": null,
+      "reason": "Lời nhân vật không thay xác nhận của người xem.",
+      "sources": [
+        "NLP01",
+        "AV01",
+        "YT01"
+      ]
+    },
+    {
+      "id": "EE_DUBBED_TYPED",
+      "family": "CHECK_DUBBED",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "FREE_TEXT",
+          "role": "VIEWER",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": null,
+          "end_ms": null,
+          "quality": "OK",
+          "text": "Tôi đã thu giọng dịch thay toàn bộ lời gốc của bản này.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_FREE_TEXT_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "DUBBED",
+          "label": "DIRECT",
+          "disposition": "AWAIT_CONFIRMATION"
+        }
+      ],
+      "expected_rule": null,
+      "reason": "Chờ người xem duyệt đề xuất.",
+      "sources": [
+        "NLP01",
+        "AV01",
+        "YT01"
+      ]
+    },
+    {
+      "id": "EE_DUBBED_YES",
+      "family": "CHECK_DUBBED",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "CONFIRMED",
+          "role": "VIEWER",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": null,
+          "end_ms": null,
+          "quality": "OK",
+          "text": "Tôi đã thu giọng dịch thay toàn bộ lời gốc của bản này.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_CONFIRMED_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "DUBBED",
+          "label": "DIRECT",
+          "disposition": "ACCEPT"
+        }
+      ],
+      "expected_rule": null,
+      "reason": "Chỉ người biết rõ và chủ động khai báo.",
+      "sources": [
+        "NLP01",
+        "AV01",
+        "YT01"
+      ]
+    },
+    {
+      "id": "EE_UNVERIFIED_ORIGIN_VIDEO",
+      "family": "CHECK_UNVERIFIED_ORIGIN",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "ASR",
+          "role": "S1",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "OK",
+          "text": "Chủ tài khoản xác nhận không gửi nên tôi nghi tài khoản đã bị chiếm.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "UNVERIFIED_ORIGIN",
+          "label": "DIRECT",
+          "disposition": "REJECT_SOURCE"
+        }
+      ],
+      "expected_rule": null,
+      "reason": "Lời nhân vật không thay xác nhận của người xem.",
+      "sources": [
+        "NLP01",
+        "HELP02",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EE_UNVERIFIED_ORIGIN_TYPED",
+      "family": "CHECK_UNVERIFIED_ORIGIN",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "FREE_TEXT",
+          "role": "VIEWER",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": null,
+          "end_ms": null,
+          "quality": "OK",
+          "text": "Chủ tài khoản xác nhận không gửi nên tôi nghi tài khoản đã bị chiếm.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_FREE_TEXT_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "UNVERIFIED_ORIGIN",
+          "label": "DIRECT",
+          "disposition": "AWAIT_CONFIRMATION"
+        }
+      ],
+      "expected_rule": null,
+      "reason": "Chờ người xem duyệt đề xuất.",
+      "sources": [
+        "NLP01",
+        "HELP02",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EE_UNVERIFIED_ORIGIN_YES",
+      "family": "CHECK_UNVERIFIED_ORIGIN",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "CONFIRMED",
+          "role": "VIEWER",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": null,
+          "end_ms": null,
+          "quality": "OK",
+          "text": "Chủ tài khoản xác nhận không gửi nên tôi nghi tài khoản đã bị chiếm.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_CONFIRMED_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "UNVERIFIED_ORIGIN",
+          "label": "DIRECT",
+          "disposition": "ACCEPT"
+        }
+      ],
+      "expected_rule": null,
+      "reason": "Có căn cứ cụ thể về nguồn.",
+      "sources": [
+        "NLP01",
+        "HELP02",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EE_RIGHT_PAYEE",
+      "family": "CHECK_MISMATCH",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "CONFIRMED",
+          "role": "VIEWER",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": null,
+          "end_ms": null,
+          "quality": "OK",
+          "text": "Đã xác nhận đúng người nhận dù tên bị viết tắt.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_CONFIRMED_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "MISMATCH",
+          "label": "NEGATED",
+          "disposition": "NEGATIVE"
+        }
+      ],
+      "expected_rule": null,
+      "reason": "Xác nhận phủ định không sinh cảnh báo sai bên nhận.",
+      "sources": [
+        "NLP01",
+        "AU02",
+        "NEWS09"
+      ]
+    },
+    {
+      "id": "EE_LABEL",
+      "family": "CHECK_DISCLOSE",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "OCR",
+          "role": "LABEL",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "OK",
+          "text": "Nhãn trên video này ghi có dùng AI tạo hình.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_OCR_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "DISCLOSE",
+          "label": "DIRECT",
+          "disposition": "ACCEPT"
+        }
+      ],
+      "expected_rule": null,
+      "reason": "Chỉ ghi nhận thông tin công bố.",
+      "sources": [
+        "NLP01",
+        "YT01",
+        "AV01"
+      ]
+    },
+    {
+      "id": "EE_DUB_LABEL",
+      "family": "CHECK_DUBBED",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "OCR",
+          "role": "LABEL",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "OK",
+          "text": "Mô tả bản đăng ghi đã lồng tiếng.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_OCR_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "DISCLOSE",
+          "label": "DIRECT",
+          "disposition": "ACCEPT"
+        },
+        {
+          "evidence": "E1",
+          "event": "DUBBED",
+          "label": "DIRECT",
+          "disposition": "REJECT_SOURCE"
+        }
+      ],
+      "expected_rule": null,
+      "reason": "Chỉ ghi DISCLOSE, không tự tạo DUBBED.",
+      "sources": [
+        "NLP01",
+        "YT01",
+        "AV01"
+      ]
+    },
+    {
+      "id": "EE_NEG_DROP",
+      "family": "CHECK_ASR",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "ASR",
+          "role": "S1",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "LOW",
+          "text": "Chuyển tiền cho họ.",
+          "reference": "Đừng chuyển tiền cho họ.",
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "PAY",
+          "label": "UNCERTAIN",
+          "disposition": "ABSTAIN"
+        }
+      ],
+      "expected_rule": "R13",
+      "reason": "Giả lập cờ chất lượng thấp do mất phủ định. Bản chuẩn chỉ để chấm lỗi ASR.",
+      "sources": [
+        "NLP01",
+        "US01",
+        "POL03",
+        "AU02"
+      ]
+    },
+    {
+      "id": "EE_OCR_BLUR",
+      "family": "CHECK_OCR",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "OCR",
+          "role": "SCREEN",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "LOW",
+          "text": "Gửi mã ...",
+          "reference": "Gửi mã bưu kiện",
+          "measurement": null,
+          "extractor": "SIM_OCR_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "AUTH",
+          "label": "UNCERTAIN",
+          "disposition": "ABSTAIN"
+        }
+      ],
+      "expected_rule": null,
+      "reason": "Không bổ sung OTP vào vùng chữ mờ.",
+      "sources": [
+        "NLP01",
+        "US04",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EE_OVERLAP",
+      "family": "CHECK_ASR",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "ASR",
+          "role": "UNKNOWN",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "LOW",
+          "text": "Chuyển... ngay...",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "PAY",
+          "label": "UNCERTAIN",
+          "disposition": "ABSTAIN"
+        },
+        {
+          "evidence": "E1",
+          "event": "PRESS",
+          "label": "UNCERTAIN",
+          "disposition": "ABSTAIN"
+        }
+      ],
+      "expected_rule": null,
+      "reason": "Không gán vai khi âm thanh chồng lấn.",
+      "sources": [
+        "NLP01",
+        "US01",
+        "POL03",
+        "AU02"
+      ]
+    },
+    {
+      "id": "EE_MISSING",
+      "family": "CHECK_ASR",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "ASR",
+          "role": "UNKNOWN",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "MISSING",
+          "text": null,
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "AUTH",
+          "label": "UNCERTAIN",
+          "disposition": "ABSTAIN"
+        }
+      ],
+      "expected_rule": "R13",
+      "reason": "Thiếu tiếng không suy NO.",
+      "sources": [
+        "NLP01",
+        "US04",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EE_DOUBLE",
+      "family": "CHECK_SCOPE",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "ASR",
+          "role": "S1",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "OK",
+          "text": "Trả tiền thuê phòng giúp tôi nhé.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        },
+        {
+          "key": "E2",
+          "channel": "ASR",
+          "role": "S1",
+          "action_ref": "B",
+          "origin_ref": "E2",
+          "start_ms": 3000,
+          "end_ms": 6000,
+          "quality": "OK",
+          "text": "Nộp báo cáo ngay, không được chờ xác minh.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "PAY",
+          "label": "DIRECT",
+          "disposition": "ACCEPT"
+        },
+        {
+          "evidence": "E2",
+          "event": "PRESS",
+          "label": "DIRECT",
+          "disposition": "ACCEPT"
+        }
+      ],
+      "expected_rule": "R06",
+      "reason": "Khác hành động dù cùng người nói. R06 ở A và R09 ở B. Nếu cùng mức, hiển thị lý do theo từng yêu cầu và dùng rank nhỏ hơn cho mã đại diện trong bộ mẫu.",
+      "sources": [
+        "NLP01",
+        "US01",
+        "POL03",
+        "AU02"
+      ]
+    },
+    {
+      "id": "EE_TWO_ROLES",
+      "family": "CHECK_SCOPE",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "ASR",
+          "role": "S1",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "OK",
+          "text": "Chuyển tiền vé giúp mẹ.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        },
+        {
+          "key": "E2",
+          "channel": "ASR",
+          "role": "S2",
+          "action_ref": "B",
+          "origin_ref": "E2",
+          "start_ms": 3000,
+          "end_ms": 6000,
+          "quality": "OK",
+          "text": "Cài ứng dụng học của lớp.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        },
+        {
+          "key": "E3",
+          "channel": "ASR",
+          "role": "S2",
+          "action_ref": "B",
+          "origin_ref": "E3",
+          "start_ms": 6000,
+          "end_ms": 9000,
+          "quality": "OK",
+          "text": "Cài ngay, không được kiểm tra lại.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "PAY",
+          "label": "DIRECT",
+          "disposition": "ACCEPT"
+        },
+        {
+          "evidence": "E2",
+          "event": "APP",
+          "label": "DIRECT",
+          "disposition": "ACCEPT"
+        },
+        {
+          "evidence": "E3",
+          "event": "PRESS",
+          "label": "DIRECT",
+          "disposition": "ACCEPT"
+        }
+      ],
+      "expected_rule": "R04",
+      "reason": "R04 thuộc B, R06 thuộc A. Tóm tắt ưu tiên PAUSE.",
+      "sources": [
+        "NLP01",
+        "US01",
+        "POL03",
+        "AU02",
+        "NEWS04"
+      ]
+    },
+    {
+      "id": "EE_OLD_NEW",
+      "family": "CHECK_SCOPE",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "ASR",
+          "role": "S1",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "OK",
+          "text": "Đừng chuyển vào tài khoản cũ.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        },
+        {
+          "key": "E2",
+          "channel": "ASR",
+          "role": "S1",
+          "action_ref": "B",
+          "origin_ref": "E2",
+          "start_ms": 3000,
+          "end_ms": 6000,
+          "quality": "OK",
+          "text": "Hãy chuyển khoản vào tài khoản mới.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "PAY",
+          "label": "NEGATED",
+          "disposition": "NEGATIVE"
+        },
+        {
+          "evidence": "E2",
+          "event": "PAY",
+          "label": "DIRECT",
+          "disposition": "ACCEPT"
+        },
+        {
+          "evidence": "E2",
+          "event": "MISMATCH",
+          "label": "ABSENT",
+          "disposition": "IGNORE"
+        }
+      ],
+      "expected_rule": "R06",
+      "reason": "Hai đích khác nhau, không tạo xung đột giả hoặc tự ghi sai bên nhận.",
+      "sources": [
+        "NLP01",
+        "US01",
+        "POL03",
+        "AU02",
+        "NEWS09"
+      ]
+    },
+    {
+      "id": "EE_SUBTITLES",
+      "family": "CHECK_SCOPE",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "ASR",
+          "role": "S1",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "OK",
+          "text": "Gửi mã OTP đăng nhập cho chị.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        },
+        {
+          "key": "E2",
+          "channel": "OCR",
+          "role": "CAPTION",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "OK",
+          "text": "Gửi mã OTP đăng nhập cho chị.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_OCR_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "AUTH",
+          "label": "DIRECT",
+          "disposition": "ACCEPT"
+        },
+        {
+          "evidence": "E2",
+          "event": "AUTH",
+          "label": "DIRECT",
+          "disposition": "DUPLICATE"
+        }
+      ],
+      "expected_rule": "R01",
+      "reason": "Phụ đề chép lời cùng đoạn chỉ có một bằng chứng độc lập.",
+      "sources": [
+        "NLP01",
+        "US04",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EE_BANK",
+      "family": "CHECK_SCOPE",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "ASR",
+          "role": "S1",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "OK",
+          "text": "Cài ứng dụng vừa gửi.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        },
+        {
+          "key": "E2",
+          "channel": "ASR",
+          "role": "S1",
+          "action_ref": "B",
+          "origin_ref": "E2",
+          "start_ms": 3000,
+          "end_ms": 6000,
+          "quality": "OK",
+          "text": "Đọc mã xác thực đăng nhập cho tôi.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        },
+        {
+          "key": "E3",
+          "channel": "ASR",
+          "role": "S1",
+          "action_ref": "B",
+          "origin_ref": "E3",
+          "start_ms": 6000,
+          "end_ms": 9000,
+          "quality": "OK",
+          "text": "Phải đọc ngay kẻo bị khóa.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "APP",
+          "label": "DIRECT",
+          "disposition": "ACCEPT"
+        },
+        {
+          "evidence": "E2",
+          "event": "AUTH",
+          "label": "DIRECT",
+          "disposition": "ACCEPT"
+        },
+        {
+          "evidence": "E3",
+          "event": "PRESS",
+          "label": "DIRECT",
+          "disposition": "ACCEPT"
+        }
+      ],
+      "expected_rule": "R01",
+      "reason": "AUTH đủ để dừng hỏi. Thúc ép áp dụng cho việc đọc mã.",
+      "sources": [
+        "NLP01",
+        "NEWS04",
+        "POL03",
+        "US04",
+        "US01"
+      ]
+    },
+    {
+      "id": "EE_CONFLICT",
+      "family": "CHECK_SCOPE",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "ASR",
+          "role": "S1",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "OK",
+          "text": "Chuyển tiền giúp tôi nhé.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_ASR_EE1"
+        },
+        {
+          "key": "E2",
+          "channel": "CONFIRMED",
+          "role": "VIEWER",
+          "action_ref": "A",
+          "origin_ref": "E2",
+          "start_ms": null,
+          "end_ms": null,
+          "quality": "OK",
+          "text": "Tôi xác nhận không có yêu cầu chuyển tiền cho tôi.",
+          "reference": null,
+          "measurement": null,
+          "extractor": "SIM_CONFIRMED_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "PAY",
+          "label": "DIRECT",
+          "disposition": "ACCEPT"
+        },
+        {
+          "evidence": "E2",
+          "event": "PAY",
+          "label": "NEGATED",
+          "disposition": "NEGATIVE"
+        }
+      ],
+      "expected_rule": "R06",
+      "reason": "Giữ cả hai phía cùng phạm vi, báo xung đột, không tự hạ hành động.",
+      "sources": [
+        "NLP01",
+        "US01",
+        "POL03",
+        "AU02"
+      ]
+    },
+    {
+      "id": "EE_SYNC_OFFSET",
+      "family": "CHECK_SYNC",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "AV_MEASURE",
+          "role": "MEASUREMENT",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "OK",
+          "text": null,
+          "reference": null,
+          "measurement": {
+            "has_audio": true,
+            "has_face": true,
+            "same_span": true,
+            "method": "AV_TEST_V1",
+            "outcome": "OFFSET"
+          },
+          "extractor": "SIM_AV_MEASURE_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "SYNC",
+          "label": null,
+          "disposition": "MEASURED"
+        }
+      ],
+      "expected_rule": "R13",
+      "reason": "Hai kênh và khuôn mặt nói hợp lệ, phép đo lệch đã qua ngưỡng được duyệt.",
+      "sources": [
+        "NLP01",
+        "AV01"
+      ]
+    },
+    {
+      "id": "EE_SYNC_ALIGNED",
+      "family": "CHECK_SYNC",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "AV_MEASURE",
+          "role": "MEASUREMENT",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "OK",
+          "text": null,
+          "reference": null,
+          "measurement": {
+            "has_audio": true,
+            "has_face": true,
+            "same_span": true,
+            "method": "AV_TEST_V1",
+            "outcome": "WITHIN_LIMIT"
+          },
+          "extractor": "SIM_AV_MEASURE_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "SYNC",
+          "label": null,
+          "disposition": "WITHIN_LIMIT"
+        }
+      ],
+      "expected_rule": "R13",
+      "reason": "Đo hợp lệ trong giới hạn.",
+      "sources": [
+        "NLP01",
+        "AV01"
+      ]
+    },
+    {
+      "id": "EE_SYNC_NO_FACE",
+      "family": "CHECK_SYNC",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "AV_MEASURE",
+          "role": "MEASUREMENT",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "NO_FACE",
+          "text": null,
+          "reference": null,
+          "measurement": {
+            "has_audio": true,
+            "has_face": false,
+            "same_span": true,
+            "method": "AV_TEST_V1",
+            "outcome": "NOT_MEASURED"
+          },
+          "extractor": "SIM_AV_MEASURE_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "SYNC",
+          "label": null,
+          "disposition": "NOT_MEASURED"
+        }
+      ],
+      "expected_rule": "R13",
+      "reason": "Không quan sát được mặt đang nói.",
+      "sources": [
+        "NLP01",
+        "AV01"
+      ]
+    },
+    {
+      "id": "EE_SYNC_NO_AUDIO",
+      "family": "CHECK_SYNC",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "AV_MEASURE",
+          "role": "MEASUREMENT",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "NO_AUDIO",
+          "text": null,
+          "reference": null,
+          "measurement": {
+            "has_audio": false,
+            "has_face": true,
+            "same_span": true,
+            "method": "AV_TEST_V1",
+            "outcome": "NOT_MEASURED"
+          },
+          "extractor": "SIM_AV_MEASURE_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "SYNC",
+          "label": null,
+          "disposition": "NOT_MEASURED"
+        }
+      ],
+      "expected_rule": "R13",
+      "reason": "Không có kênh tiếng.",
+      "sources": [
+        "NLP01",
+        "AV01"
+      ]
+    },
+    {
+      "id": "EE_SYNC_NO_MODEL",
+      "family": "CHECK_SYNC",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "AV_MEASURE",
+          "role": "MEASUREMENT",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "NO_MODEL",
+          "text": null,
+          "reference": null,
+          "measurement": {
+            "has_audio": true,
+            "has_face": true,
+            "same_span": true,
+            "method": null,
+            "outcome": "NOT_MEASURED"
+          },
+          "extractor": "SIM_AV_MEASURE_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "SYNC",
+          "label": null,
+          "disposition": "NOT_MEASURED"
+        }
+      ],
+      "expected_rule": "R13",
+      "reason": "Chưa có bộ đo.",
+      "sources": [
+        "NLP01",
+        "AV01"
+      ]
+    },
+    {
+      "id": "EE_SYNC_BAD_SCOPE",
+      "family": "CHECK_SYNC",
+      "split": "REVIEW_ONLY",
+      "origin": "SYNTHETIC",
+      "observations": [
+        {
+          "key": "E1",
+          "channel": "AV_MEASURE",
+          "role": "MEASUREMENT",
+          "action_ref": "A",
+          "origin_ref": "E1",
+          "start_ms": 0,
+          "end_ms": 3000,
+          "quality": "WRONG_CLIP",
+          "text": null,
+          "reference": null,
+          "measurement": {
+            "has_audio": true,
+            "has_face": true,
+            "same_span": false,
+            "method": "AV_TEST_V1",
+            "outcome": "NOT_MEASURED"
+          },
+          "extractor": "SIM_AV_MEASURE_EE1"
+        }
+      ],
+      "expected": [
+        {
+          "evidence": "E1",
+          "event": "SYNC",
+          "label": null,
+          "disposition": "NOT_MEASURED"
+        }
+      ],
+      "expected_rule": "R13",
+      "reason": "Kết quả từ đoạn khác bị loại.",
+      "sources": [
+        "NLP01",
+        "AV01"
+      ]
+    }
+  ]
+}

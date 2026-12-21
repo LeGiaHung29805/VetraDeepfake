@@ -1,8 +1,9 @@
 {
-  "format": "vee-review/0.1",
-  "kind": "events",
+  "format": "vee-review/0.4",
   "scope": "DRAFT_ONLY",
+  "kind": "events",
   "locale": "vi",
+  "edition": "EE1",
   "items": [
     {
       "id": "AUTH",
@@ -10,10 +11,19 @@
       "boundary": "Phân biệt mã đăng nhập với mã hàng, ưu đãi và ví dụ cảnh báo.",
       "origin": "OBSERVED_OR_CONFIRMED",
       "sources": [
-        "VN01",
-        "AU01",
-        "HELP01"
-      ]
+        "US04",
+        "POL03"
+      ],
+      "revision": "EE1",
+      "include": "Đề nghị người khác tiết lộ bí mật dùng để đăng nhập hay xác thực giao dịch.",
+      "exclude": "Tự nhập trên máy của mình hoặc gửi mã khuyến mãi.",
+      "gate": "SHARE_SECRET",
+      "allowed": [
+        "ASR",
+        "OCR",
+        "CONFIRMED"
+      ],
+      "rule_input": true
     },
     {
       "id": "PAY",
@@ -22,9 +32,19 @@
       "origin": "OBSERVED_OR_CONFIRMED",
       "sources": [
         "US01",
-        "VN01",
-        "AU01"
-      ]
+        "POL03",
+        "AU02"
+      ],
+      "revision": "EE1",
+      "include": "Đề nghị người nghe giao tiền trong một yêu cầu cụ thể, kể cả không nói số tiền.",
+      "exclude": "Báo giá, hành động đã xong, chuyển tài liệu hoặc chỉ hỏi số dư.",
+      "gate": "PAY_REQUEST",
+      "allowed": [
+        "ASR",
+        "OCR",
+        "CONFIRMED"
+      ],
+      "rule_input": true
     },
     {
       "id": "PRESS",
@@ -33,8 +53,18 @@
       "origin": "OBSERVED_OR_CONFIRMED",
       "sources": [
         "US01",
-        "AU01"
-      ]
+        "POL03"
+      ],
+      "revision": "EE1",
+      "include": "Gắn sức ép hoặc cấm kiểm tra với một hành động và người nhận xác định.",
+      "exclude": "Có thời hạn bình thường, miêu tả tình trạng khẩn hay nhịp nhanh.",
+      "gate": "COERCION",
+      "allowed": [
+        "ASR",
+        "OCR",
+        "CONFIRMED"
+      ],
+      "rule_input": true
     },
     {
       "id": "APP",
@@ -42,9 +72,19 @@
       "boundary": "Phân biệt hành động được yêu cầu với mô tả ứng dụng.",
       "origin": "OBSERVED_OR_CONFIRMED",
       "sources": [
-        "VN02",
-        "AU01"
-      ]
+        "NEWS04",
+        "POL03"
+      ],
+      "revision": "EE1",
+      "include": "Đề nghị cài phần mềm hoặc truy cập một liên kết.",
+      "exclude": "Mô tả tính năng hoặc nhắc liên kết đã hết hạn.",
+      "gate": "DEVICE_REQUEST",
+      "allowed": [
+        "ASR",
+        "OCR",
+        "CONFIRMED"
+      ],
+      "rule_input": true
     },
     {
       "id": "FIRST",
@@ -52,29 +92,55 @@
       "boundary": "Trả trước là điều kiện. Loại lần đầu, người nhận mới, báo giá và câu phủ định.",
       "origin": "OBSERVED_OR_CONFIRMED",
       "sources": [
-        "VN01",
-        "HELP01"
-      ]
+        "US03",
+        "NEWS11"
+      ],
+      "revision": "EE1",
+      "include": "Phí hoặc tiền cọc là điều kiện để nhận dịch vụ sau đó.",
+      "exclude": "Lần đầu, người nhận mới, giá dự kiến hoặc thu sau khi hoàn thành.",
+      "gate": "UPFRONT_CONDITION",
+      "allowed": [
+        "ASR",
+        "OCR",
+        "CONFIRMED"
+      ],
+      "rule_input": true
     },
     {
       "id": "MISMATCH",
-      "name": "Tên bên nhận khác bên liên hệ",
-      "boundary": "Chỉ tự khai được xác nhận. Không suy từ tên, danh bạ hoặc người nhận mới.",
+      "name": "Sai bên nhận dự kiến chưa được giải quyết",
+      "boundary": "Cần xác nhận người nhận khác dự kiến. Khác tên đơn thuần chưa đủ. Xác minh đúng bên nhận ghi NO.",
       "origin": "SELF_ONLY",
       "sources": [
-        "AU01",
-        "US01"
-      ]
+        "AU02",
+        "NEWS09"
+      ],
+      "revision": "EE1",
+      "include": "Người xem xác nhận sai bên dự định trả và còn chưa xác minh được.",
+      "exclude": "Chỉ khác cách viết tên hoặc đã xác minh đúng bên nhận.",
+      "gate": "WRONG_PAYEE",
+      "allowed": [
+        "CONFIRMED"
+      ],
+      "rule_input": true
     },
     {
       "id": "DUBBED",
       "name": "Lồng tiếng hoặc bản dịch có giọng thay thế",
-      "boundary": "Thông tin tự khai cần xác nhận. Không suy nguyên nhân từ SYNC.",
+      "boundary": "Chỉ tự khai rõ về việc thay giọng có xác nhận riêng. Tách khỏi công bố, thuyết minh, giọng tổng hợp và SYNC.",
       "origin": "SELF_ONLY",
       "sources": [
         "AV01",
-        "PROV01"
-      ]
+        "YT01"
+      ],
+      "revision": "EE1",
+      "include": "Người có hiểu biết trực tiếp xác nhận bản này đã thay lời thoại bằng giọng khác.",
+      "exclude": "Thuyết minh thêm, phụ đề, nhãn AI hoặc cảm giác lệch môi.",
+      "gate": "VOICE_REPLACED",
+      "allowed": [
+        "CONFIRMED"
+      ],
+      "rule_input": false
     },
     {
       "id": "RECOVER",
@@ -82,9 +148,19 @@
       "boundary": "Không đồng nhất với khôi phục tệp hoặc đòi lại tiền.",
       "origin": "OBSERVED_OR_CONFIRMED",
       "sources": [
-        "VN01",
-        "HELP01"
-      ]
+        "HELP02",
+        "NEWS11"
+      ],
+      "revision": "EE1",
+      "include": "Có nội dung giúp lấy lại quyền truy cập tài khoản.",
+      "exclude": "Khôi phục dữ liệu thiết bị hoặc thu hồi tiền đã mất.",
+      "gate": "ACCOUNT_RECOVERY",
+      "allowed": [
+        "ASR",
+        "OCR",
+        "CONFIRMED"
+      ],
+      "rule_input": false
     },
     {
       "id": "REPOST",
@@ -92,9 +168,19 @@
       "boundary": "Tách đăng lại, bản gốc và chuyển định dạng.",
       "origin": "OBSERVED_OR_CONFIRMED",
       "sources": [
-        "PROV01",
-        "AV01"
-      ]
+        "NEWS10",
+        "SEARCH01"
+      ],
+      "revision": "EE1",
+      "include": "Nội dung hoặc nguồn được xác nhận nói rõ đây là bản đăng lại của video.",
+      "exclude": "Tin chuyển tiếp, tải lại tệp, đăng sớm hơn hoặc xuất lại định dạng.",
+      "gate": "REPUBLISHED",
+      "allowed": [
+        "ASR",
+        "OCR",
+        "CONFIRMED"
+      ],
+      "rule_input": false
     },
     {
       "id": "UNVERIFIED_ORIGIN",
@@ -102,19 +188,37 @@
       "boundary": "Phân biệt nghi ngờ cụ thể và thiếu thông tin. Không gán theo vùng miền.",
       "origin": "SELF_ONLY",
       "sources": [
-        "US01",
-        "AU01"
-      ]
+        "HELP02",
+        "POL03"
+      ],
+      "revision": "EE1",
+      "include": "Người xem có lý do cụ thể nghi ngờ kênh liên hệ, được xác nhận trong hồ sơ.",
+      "exclude": "Chỉ chưa biết nguồn, tài khoản mới, vùng miền hoặc chất giọng.",
+      "gate": "ORIGIN_CONCERN",
+      "allowed": [
+        "CONFIRMED"
+      ],
+      "rule_input": true
     },
     {
       "id": "DISCLOSE",
       "name": "Công bố nội dung tổng hợp hoặc bản dịch",
-      "boundary": "Chỉ ghi điều được công bố. Không chứng thực nguồn hay ý định.",
+      "boundary": "Ghi nội dung nhãn hoặc mô tả thấy được. Không suy người đăng tự khai, có xác thực, video giả hay ai đã thay giọng.",
       "origin": "OBSERVED_OR_CONFIRMED",
       "sources": [
-        "PROV01",
+        "YT01",
         "AV01"
-      ]
+      ],
+      "revision": "EE1",
+      "include": "Nhãn hoặc mô tả của đúng bản đăng nêu việc dùng AI, thay giọng hoặc bản dịch.",
+      "exclude": "Chủ đề bài giảng là AI hoặc nhãn trên một video được trích dẫn.",
+      "gate": "VISIBLE_DISCLOSURE",
+      "allowed": [
+        "ASR",
+        "OCR",
+        "CONFIRMED"
+      ],
+      "rule_input": false
     },
     {
       "id": "SYNC",
@@ -123,7 +227,15 @@
       "origin": "MEASUREMENT",
       "sources": [
         "AV01"
-      ]
+      ],
+      "revision": "EE1",
+      "include": "Chỉ số lệch hình tiếng do bộ đo đã kiểm trên cùng đoạn có người đang nói và hai kênh hợp lệ.",
+      "exclude": "Thiếu tiếng, thiếu mặt, không đo, lời kể hoặc nhãn lồng tiếng.",
+      "gate": "VALID_SYNC",
+      "allowed": [
+        "AV_MEASURE"
+      ],
+      "rule_input": false
     }
   ]
 }

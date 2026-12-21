@@ -1,36 +1,43 @@
-# Kế hoạch Agent 002 · Từ điển sự kiện và tiếng Việt
+# 002 · Kế hoạch thực hiện sau duyệt
 
-19/12/2026 · `feature/002-agent-specs` · Dự thảo trước triển khai
+> **Sau phần nền · Tài liệu chờ duyệt.** [ML0 của ENG03 v4.4](spec.md) là phạm vi thực hiện trước. Giữ EE1, kế hoạch dữ liệu và NLP chuyên sâu để duyệt riêng. Các chỉ tiêu quy mô, mô hình và mốc nghiên cứu dưới đây không chặn việc hoàn thành phần nền.
 
-[Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Công việc](tasks.md) · [Đo lường](../metrics.md#m002)
+## Thứ tự triển khai nền
 
-## Summary
+1. Chốt nguồn MANUAL và SELF_REPORT, dữ kiện có thể rút, quy tắc thiếu kênh và P1 bất biến.
+2. Dò cục bộ bằng từ điển nhỏ, kiểm vai, phủ định, trích dẫn và phạm vi. Ưu tiên lựa chọn có cấu trúc khi mơ hồ.
+3. Nối 003–006, kiểm các luồng ở 007. Sau khi nền đạt nghiệm thu, mới xin duyệt kế hoạch bên dưới.
 
-Người xem cần biết điều gì thực sự được yêu cầu, ai đưa ra yêu cầu và điều gì còn mơ hồ. Một cụm từ đơn lẻ có thể xuất hiện trong quảng cáo, lời cảnh báo hoặc yêu cầu thật. Đầu ra cần duyệt là bộ định nghĩa và ví dụ có phiên bản. Giữ mã ổn định theo bộ ghim. Từ điển mô tả khái niệm và ví dụ, bộ trích mới có trách nhiệm phân giải nghĩa. So khớp chuỗi đơn lẻ đã bỏ sót “chuyển khoản” và nhận nhầm “mã giảm giá” ở bộ mẫu.
+## Kế hoạch mở rộng lưu để duyệt
 
-## Technical Context
+[Tổng quan](spec.md) · [Danh mục dễ đọc](catalog.md) · [Năm kho](data-model.md) · [Nguồn](research.md) · [Tình huống](quickstart.md) · [Đánh giá](evaluation.md)
 
-- Phạm vi đầu tiên là hồ sơ dựng tiếng Việt. Có thể dùng bản chép tay dựng để tách lỗi hiểu ngôn ngữ khỏi lỗi nhận dạng tiếng nói. Không huấn luyện bộ nhận dạng trong mốc này.
-- Tài liệu dùng JSON Schema 2020-12 và JSON UTF-8. [events · 12 dòng](samples/events.json) · [Schema](contracts/events.schema.json) · [lexicon · 66 dòng](samples/lexicon.json) · [Schema](contracts/lexicon.schema.json). Tách mẫu đánh giá và bản dùng thật. Không tự nạp các tệp này vào hệ thống.
-- Dự kiến dùng Python 3.11–3.13, pytest và lớp backend hiện có. Giữ giao dịch và quyền của 009. Không thêm dịch vụ hoặc kho dữ liệu độc lập.
-- Phụ thuộc khi nối thật gồm 001 T003–T004 và backend/005. Định nghĩa đầu vào qua [mô hình](data-model.md), dùng dữ kiện dựng để kiểm riêng trước khi nối. Đo so với PATTERNS trên 742ca0d. [Căn cứ lựa chọn](research.md).
+| Mốc | Công việc | Bằng chứng hoàn thành |
+|---|---|---|
+| 1. Duyệt dữ liệu | Duyệt EE1, nguồn, quyền, 12 mã, năm kho và giới hạn ngôn ngữ | Biên bản duyệt, bản khóa, bộ kiểm qua, danh sách câu cần sửa |
+| 2. Chuẩn bị tập độc lập | Chốt quyền, đơn vị nhãn, vai, nhóm trùng, phân xử và cách tính | Manifest theo nhóm, kiểm rò rỉ, phiếu đồng thuận hai người gán nhãn |
+| 3. Đường cơ sở | Đóng băng E0. Đo ASR, OCR và xác nhận từ người xem trên bản chuẩn và video thật. Tách SYNC | Báo cáo theo kênh, sai lệch do nhận dạng và những nhánh còn thiếu |
+| 4. So E1 và E2 | Thử từ điển, mẫu và bộ mã hóa cục bộ. Không đưa dữ liệu kiểm vào chỉ mục | Cấu hình, phiên bản, lỗi mới và lỗi đã sửa, chi phí trên cùng thiết bị |
+| 5. Hiệu chỉnh | Chọn ngưỡng theo mã và kênh trên dữ liệu riêng, quyết định dùng hay tắt nhánh | Đường precision–recall, độ phủ, kiểm tra sai nguồn và bất đồng |
+| 6. Tích hợp | Phát lại 003, 004 và hướng dẫn theo cùng hồ sơ, sửa và rút ngữ cảnh qua 001 | P1 bất biến, không ghi chéo giao dịch, không phát sinh gọi LLM từ 002 |
+| 7. Duyệt phát hành | Chạy tập kiểm đã khóa theo [giao thức đo](evaluation.md) | Phiếu đo 007 và biên bản độc lập. Thiếu quyền hay thất bại ca bắt buộc thì dừng |
 
-## Constitution Check
+### Quyết định về nhánh ngữ nghĩa
 
-Đối chiếu [hiến chương](../../../.specify/memory/constitution.md) trước thiết kế và tại bước duyệt. Dùng nguồn có quyền, tách chủ hồ sơ, giữ P1 độc lập, ghim phiên bản, giữ hợp đồng công khai và nghiệm thu theo từng phần. Tất cả cặp quan trọng về bí mật, phủ định và FIRST qua kiểm duyệt hai người. Không có SYNC do người dùng tự khai. Chưa có bằng chứng chạy thực tế. Không xin ngoại lệ.
+Chọn bộ mã hóa hỗ trợ tiếng Việt có giấy phép và giới hạn lưu trữ phù hợp. Không dùng một ngưỡng cosine cho mọi mã. Lập chỉ mục chỉ từ mẫu đã duyệt cho phát triển hoặc dữ liệu TRAIN có quyền. So ví dụ dương với phủ định, trích dẫn và âm tính khó. Nếu chỉ có tương đồng cao nhưng thiếu động từ, đối tượng hoặc vai cần thiết, giữ chưa rõ. Cấu hình phải ghi top-k, mô hình, bộ tách từ, phiên bản chỉ mục, hàm tính điểm, ngưỡng từng mã, kênh và phương án dự phòng.
 
-## Project Structure
+Khi một nhánh không khả dụng, giữ nguyên bằng chứng độc lập. Không sử dụng lại ngưỡng đã hiệu chỉnh cho cấu hình khác. Quay lại phiên bản tương thích gần nhất có quyền, nếu chưa có thì chỉ chạy ngoại tuyến. Khi thay đổi hợp đồng bên ngoài, cập nhật schema, kiểm thử tích hợp, tài liệu giao diện và quy tắc tương thích trong cùng thay đổi.
 
-- Tài liệu tại `specs/agent/002-agent-data-foundation/`. `contracts/` quy định hình dạng, `samples/` chứa ví dụ. [Quickstart](quickstart.md) chỉ cách kiểm từng nhánh.
-- Vị trí sau duyệt dự kiến ở `backend/app/content_events/`. Kiểm thử ở `backend/tests/`. Báo cáo đã lược tại `reports/agent/002.md`. Người phụ trách dự kiến là biên tập ngôn ngữ và người rà nhãn độc lập.
+[Danh sách công việc](tasks.md) · [Điều kiện duyệt](checklists/requirements.md)
 
-## Trình tự và phục hồi
+### Lộ trình KLTN sau duyệt
 
-1. US1 · Rà vai nói, phủ định và đường biên mệnh đề. 11/11 ý có cặp trực tiếp và phản ví dụ. Không gán AUTH cho mã ưu đãi hoặc FIRST cho “lần đầu”.
-2. US2 · Ánh xạ các loại nguồn sang sự kiện hoặc đề xuất chờ, chặn tự khai tín hiệu đo. 0 tự khai chưa xác nhận biến thành quan sát, 0 SYNC thiếu phép đo. Báo đúng cực tính trên từng nguồn thử.
-3. US3 · So sánh bộ đọc FIRST cũ và mới, kiểm ghim khi khôi phục. 100% hồ sơ cũ mở đúng nghĩa cũ. Ngăn mọi bộ ghim trộn hai nghĩa FIRST.
-4. Đối chiếu M002, rà lỗi và ký nhận phạm vi. Nếu vi phạm điều kiện, cách ly phiên bản, giữ bằng chứng đã lược và kiểm lại bản trước còn quyền. Không đổi ghim lịch sử hoặc tự bỏ ca lỗi.
+| Vòng | Biến thể | Cấu trúc | Câu phát triển | Video kiểm đã dành riêng, chưa mở đáp án |
+|---|---:|---:|---:|---:|
+| 1 · Kiểm khả thi | 500 | 60 | 2.200 | 100 |
+| 2 · Tăng độ phủ | 800 | 100 | 3.300 | 200 |
+| 3 · Mục tiêu chính | 1.200 | 170 | 5.500 | 500 |
 
-## Complexity Tracking
+Đây là mốc lũy kế. Thử trên DEV sau mỗi vòng, báo độ phủ và đường học. Giữ DEV cố định khi so kích thước TRAIN hoặc dùng từng bản DEV có mã riêng và không so điểm trực tiếp qua bản khác. Không dùng video kiểm trong bất kỳ lần chọn cấu hình nào. Thu riêng dữ liệu phát triển nghe nhìn có quyền. CALIBRATION chỉ dùng sau khi chốt cấu hình. Mở rộng tới 11.000 câu nếu kết quả DEV cho thấy còn lợi ích và có kế hoạch dữ liệu mới được duyệt.
 
-Câu kể lại có cả câu trích và lời yêu cầu mới cần tách mệnh đề. Mất âm thanh không được ghi nhận như một phủ định. Giữ ranh giới trên ở bản đầu. Mọi thay đổi trường công khai, quyền, chính sách hoặc nguồn thật cần đối chiếu hợp đồng và ca kiểm quay lui trước khi tích hợp.
+Chỉ bắt đầu thu sau G0 của [quy trình nghiệm thu](governance/EVALUATION_PROTOCOL.md). [Chia tập](governance/DATA_SPLIT_PROTOCOL.md) quy định phần nào phải khóa trước tinh chỉnh. Ghi ngày cắt nguồn của bộ ngoài trước khi tiếp nhận. Trường hợp chưa thu đủ, dừng ở báo cáo tính khả thi và ghi giới hạn.

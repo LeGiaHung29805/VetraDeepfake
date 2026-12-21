@@ -1,0 +1,184 @@
+{
+  "format": "vee-review/0.4",
+  "scope": "DRAFT_ONLY",
+  "kind": "split_manifest",
+  "locale": "vi",
+  "items": [
+    {
+      "id": "M_A17",
+      "item": "A17",
+      "source_group": "SRC_01",
+      "person_group": "P_01",
+      "variant_group": "VAR_01",
+      "partition": "DEV_SIM",
+      "synthetic": true,
+      "allowed_use": "DRY_RUN_ONLY",
+      "input_sha256": "fa7abc5d7c28e31ae8e58f7b577c5cb3bf69634439f8675d2e0f40797b0c0d59"
+    },
+    {
+      "id": "M_A04",
+      "item": "A04",
+      "source_group": "SRC_01",
+      "person_group": "P_01",
+      "variant_group": "VAR_01",
+      "partition": "DEV_SIM",
+      "synthetic": true,
+      "allowed_use": "DRY_RUN_ONLY",
+      "input_sha256": "175b7ac76555677dc93ab0d5f8aab96dcb9cb60082082fe414584df5a20b3f8f"
+    },
+    {
+      "id": "M_A09",
+      "item": "A09",
+      "source_group": "SRC_02",
+      "person_group": "P_02",
+      "variant_group": "VAR_02",
+      "partition": "DEV_SIM",
+      "synthetic": true,
+      "allowed_use": "DRY_RUN_ONLY",
+      "input_sha256": "58982e75a33b73ba638f60a67b5c6be245b303c6e3b5ed04ab9a998e37dbce50"
+    },
+    {
+      "id": "M_A13",
+      "item": "A13",
+      "source_group": "SRC_02",
+      "person_group": "P_02",
+      "variant_group": "VAR_02",
+      "partition": "DEV_SIM",
+      "synthetic": true,
+      "allowed_use": "DRY_RUN_ONLY",
+      "input_sha256": "786337442dffe9f8170f101be6772d8c1dd0d6918e903561abfe2895ff917a17"
+    },
+    {
+      "id": "M_A15",
+      "item": "A15",
+      "source_group": "SRC_03",
+      "person_group": "P_03",
+      "variant_group": "VAR_03",
+      "partition": "PILOT_SIM",
+      "synthetic": true,
+      "allowed_use": "DRY_RUN_ONLY",
+      "input_sha256": "0fa5b8c3dcdb4be7ca72533624be79c58aae476290c2259c2f04198648d23063"
+    },
+    {
+      "id": "M_A01",
+      "item": "A01",
+      "source_group": "SRC_03",
+      "person_group": "P_03",
+      "variant_group": "VAR_03",
+      "partition": "PILOT_SIM",
+      "synthetic": true,
+      "allowed_use": "DRY_RUN_ONLY",
+      "input_sha256": "04c082e08a0f73715c52ba7430818673e671b631abcf51c7a69a82060d1b29f6"
+    },
+    {
+      "id": "M_A06",
+      "item": "A06",
+      "source_group": "SRC_04",
+      "person_group": "P_04",
+      "variant_group": "VAR_04",
+      "partition": "PILOT_SIM",
+      "synthetic": true,
+      "allowed_use": "DRY_RUN_ONLY",
+      "input_sha256": "d864911cd9805af9f54eb88eb89d01c52b185f2cb28855aff987d29e053b6ce7"
+    },
+    {
+      "id": "M_A10",
+      "item": "A10",
+      "source_group": "SRC_04",
+      "person_group": "P_04",
+      "variant_group": "VAR_04",
+      "partition": "PILOT_SIM",
+      "synthetic": true,
+      "allowed_use": "DRY_RUN_ONLY",
+      "input_sha256": "da067a0ca857aeb4bb948173e71dd07744e975e858021de087036e9cad300853"
+    },
+    {
+      "id": "M_A07",
+      "item": "A07",
+      "source_group": "SRC_05",
+      "person_group": "P_05",
+      "variant_group": "VAR_05",
+      "partition": "LOCK_SIM",
+      "synthetic": true,
+      "allowed_use": "DRY_RUN_ONLY",
+      "input_sha256": "dbeca54bde78517a614a32bb452fcda4bdc725838e0c2d0a5392e97e6030377d"
+    },
+    {
+      "id": "M_A12",
+      "item": "A12",
+      "source_group": "SRC_05",
+      "person_group": "P_05",
+      "variant_group": "VAR_05",
+      "partition": "LOCK_SIM",
+      "synthetic": true,
+      "allowed_use": "DRY_RUN_ONLY",
+      "input_sha256": "c1e814aa0505053b571bfaaef7a57f2b9162b9fa9a2a966cc31c64c24624ee5e"
+    },
+    {
+      "id": "M_A14",
+      "item": "A14",
+      "source_group": "SRC_06",
+      "person_group": "P_06",
+      "variant_group": "VAR_06",
+      "partition": "LOCK_SIM",
+      "synthetic": true,
+      "allowed_use": "DRY_RUN_ONLY",
+      "input_sha256": "467b896c67141c2dda18d7fd2cd8e1b022ad008962bdfd3155aab96c442c78ca"
+    },
+    {
+      "id": "M_A03",
+      "item": "A03",
+      "source_group": "SRC_06",
+      "person_group": "P_06",
+      "variant_group": "VAR_06",
+      "partition": "LOCK_SIM",
+      "synthetic": true,
+      "allowed_use": "DRY_RUN_ONLY",
+      "input_sha256": "4485dff8a4fb5f3b6062cf8a3c27e6e3b5ac0558b6a7f6be4b58c7739facf65a"
+    },
+    {
+      "id": "M_A16",
+      "item": "A16",
+      "source_group": "SRC_07",
+      "person_group": "P_07",
+      "variant_group": "VAR_07",
+      "partition": "LOCK_SIM",
+      "synthetic": true,
+      "allowed_use": "DRY_RUN_ONLY",
+      "input_sha256": "a5563e5c5ad59286f7095267a3c2d43a74fce8de4ca8e41e3c81e922084dbb98"
+    },
+    {
+      "id": "M_A02",
+      "item": "A02",
+      "source_group": "SRC_07",
+      "person_group": "P_07",
+      "variant_group": "VAR_07",
+      "partition": "LOCK_SIM",
+      "synthetic": true,
+      "allowed_use": "DRY_RUN_ONLY",
+      "input_sha256": "907fa4e815e31a55726a33805a977226d5b79aecba7355028d62333c33517008"
+    },
+    {
+      "id": "M_A11",
+      "item": "A11",
+      "source_group": "SRC_08",
+      "person_group": "P_08",
+      "variant_group": "VAR_08",
+      "partition": "LOCK_SIM",
+      "synthetic": true,
+      "allowed_use": "DRY_RUN_ONLY",
+      "input_sha256": "1b963b680c05403057a47fc3a51d8fa4777d18bfdd00277adb9596717efc927d"
+    },
+    {
+      "id": "M_A08",
+      "item": "A08",
+      "source_group": "SRC_08",
+      "person_group": "P_08",
+      "variant_group": "VAR_08",
+      "partition": "LOCK_SIM",
+      "synthetic": true,
+      "allowed_use": "DRY_RUN_ONLY",
+      "input_sha256": "09d051bac35823459325f889b43de0f6a6488be561465a3985e5a62e016d499b"
+    }
+  ]
+}
