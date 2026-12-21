@@ -67,6 +67,13 @@ def run_once(worker, *, worker_count=1):
         return _run_once(worker)
 
 
+def run_inference_once(worker, config, *, source=None, executor=None, test=False):
+    """Private US3 path. HTTP fixture admission never selects a model runtime."""
+    from .inference_worker import run_once as inference_once
+
+    return inference_once(worker, config, source=source, executor=executor, test=test)
+
+
 def _run_once(worker):
     with worker.begin() as c:
         job = claim(c, uuid4().hex, synthetic_only=True)

@@ -1,8 +1,8 @@
 # 010 US1 · Kiểm gói và ghim phiên bản
 
-**US2 T006–T009:** [Kênh/Fusion/kết quả](us2.md), [biên bản](../../../reports/backend-010-us2.md). T007/T008 đã kiểm dựng và nối API đọc/frontend; T006 native/transform và T009 gói thật còn chặn. T010–T012 chưa nối worker thật.
+**Trạng thái tiếp nối:** [US2 T006–T009](us2.md), [US3 T010–T012](us3.md), [biên bản US3](../../../reports/backend-010-us3.md). T007/T008/T010/T011 có mã và kiểm dựng, API đọc/frontend đã nối; native model/transform và nghiệm thu gói thật vẫn chặn. m14 chỉ nâng schema thử, public m13 giữ nguyên.
 
-Bản US1 từ nhánh `feature/backend-010-model-bundle-gates`, kế thừa `fix/backend-001-codex-live-review`/88c17ec để giữ sửa gửi mẫu mới nhất. US2 được mô tả riêng ở liên kết trên; T010–T013 chưa triển khai, không thay agent/training. Bằng chứng thật vẫn BLOCKED vì chưa có `reports/fusion-evaluation.md` và gói cuối được duyệt.
+Bản US1 từ nhánh `feature/backend-010-model-bundle-gates`, kế thừa `fix/backend-001-codex-live-review`/88c17ec để giữ sửa gửi mẫu mới nhất. Nội dung dưới mô tả phạm vi US1 ở thời điểm bàn giao; US2/US3 được mô tả riêng ở liên kết trên. Không thay agent/training. Bằng chứng thật vẫn BLOCKED vì chưa có `reports/fusion-evaluation.md` và gói cuối được duyệt.
 
 ## Cấu hình và dữ liệu bàn giao
 

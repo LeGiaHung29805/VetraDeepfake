@@ -267,6 +267,11 @@ def assessment(c, a, r):
             technical["calibration_version"] = t.calibration_version
         if t.reason:
             technical["reason"] = t.reason
+        from ..inference.records import recorded
+
+        snapshot = recorded(c, r)
+        if snapshot is not None:
+            technical = snapshot.wire()
         item["technical"] = technical
         if not t.available:
             item["reason_code"] = "MEDIA_EXPIRED"

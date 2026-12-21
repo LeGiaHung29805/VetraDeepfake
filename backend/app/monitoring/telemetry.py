@@ -55,6 +55,7 @@ def record(
     ram_peak_bytes=None,
     vram_peak_bytes=None,
     received_at=None,
+    memory_kind=None,
 ):
     at = (observed_at or now()).astimezone(UTC)
     if request_id is not None and model_id is None:
@@ -79,13 +80,18 @@ def record(
         "ram": ram_peak_bytes,
         "vram": vram_peak_bytes,
         "received": received_at.astimezone(UTC) if received_at else None,
+        "memory_kind": (memory_kind or "PROCESS_HIGH_WATER") if ram_peak_bytes else None,
     }
-    digest = hashlib.sha256(json.dumps(values, sort_keys=True, default=str).encode()).digest()
+    # Preserve v1 event digests for historical RSS/no-memory redeliveries.
+    hashed = {
+        key: value for key, value in values.items() if key != "memory_kind" or value == "JOB_COMMIT"
+    }
+    digest = hashlib.sha256(json.dumps(hashed, sort_keys=True, default=str).encode()).digest()
     out = execute(
         c,
         """INSERT INTO monitoring_events(event_id,org_id,request_id,trace_id,kind,synthetic,environment,
-        device,worker_count,model_id,observed_at,expires_at,wait_ms,process_ms,total_ms,ram_peak_bytes,vram_peak_bytes,payload_hash,received_at)
-        VALUES(:id,:org,:r,:trace,:kind,:syn,:env,:device,:workers,:model,:at,:expiry,:wait,:process,:total,:ram,:vram,:hash,:received)
+        device,worker_count,model_id,observed_at,expires_at,wait_ms,process_ms,total_ms,ram_peak_bytes,vram_peak_bytes,payload_hash,received_at,memory_kind)
+        VALUES(:id,:org,:r,:trace,:kind,:syn,:env,:device,:workers,:model,:at,:expiry,:wait,:process,:total,:ram,:vram,:hash,:received,:memory_kind)
         ON CONFLICT(event_id) DO UPDATE SET deliveries=monitoring_events.deliveries+1
         WHERE monitoring_events.payload_hash=excluded.payload_hash RETURNING event_id""",
         **values,
@@ -100,7 +106,7 @@ def case_event(c, r, kind, *, event_id=None, at=None, resources=False, received_
     row = one(
         c,
         """SELECT r.org_id,r.trace_id,r.synthetic,r.created_at,r.expires_at,r.reason_code,
-        p.bundle_id,l.first_started_at,l.started_at,adm.received_at FROM analysis_requests r JOIN ku_pins p USING(request_id)
+        p.bundle_id,p.environment,l.first_started_at,l.started_at,adm.received_at FROM analysis_requests r JOIN ku_pins p USING(request_id)
         JOIN job_leases l USING(request_id) LEFT JOIN monitoring_events adm ON adm.request_id=r.request_id AND adm.kind='ACCEPTED'
         WHERE r.request_id=:r AND r.deleted_at IS NULL""",
         r=r,
@@ -118,6 +124,7 @@ def case_event(c, r, kind, *, event_id=None, at=None, resources=False, received_
         return round(delta * 1000) if delta >= 0 else None
 
     received = received_at or row.received_at
+    sample = resources if isinstance(resources, dict) else {}
     return record(
         c,
         org=row.org_id,
@@ -126,25 +133,37 @@ def case_event(c, r, kind, *, event_id=None, at=None, resources=False, received_
         kind=kind,
         synthetic=row.synthetic,
         model_id=row.bundle_id,
-        device="cpu" if row.synthetic else "unknown",
+        device=sample.get("device", "cpu" if row.synthetic else "unknown"),
+        environment=row.environment,
         event_id=event_id,
         observed_at=at,
         expires_at=row.expires_at,
         wait_ms=elapsed(row.first_started_at, received) if row.first_started_at else None,
         process_ms=elapsed(at, row.started_at) if kind == "COMPLETE" else None,
         total_ms=elapsed(at, received) if kind == "COMPLETE" else None,
-        ram_peak_bytes=process_peak_rss() if resources else None,
+        ram_peak_bytes=sample.get("ram_peak_bytes")
+        if isinstance(resources, dict)
+        else process_peak_rss()
+        if resources and row.environment == "fixture"
+        else None,
+        vram_peak_bytes=sample.get("vram_peak_bytes"),
+        memory_kind=sample.get("memory_kind"),
         received_at=received,
     )
 
 
-def outbox_event(c, r, event, event_id, ref=None, *, received_at=None):
+def outbox_event(c, r, event, event_id, ref=None, *, received_at=None, resources=None):
     kind = {"QUEUED": "ACCEPTED", "COMPLETED": "COMPLETE", "FAILED": "ERROR"}.get(event)
     if kind:
         optional(
             c,
             lambda: case_event(
-                c, r, kind, event_id=event_id, resources=kind == "COMPLETE", received_at=received_at
+                c,
+                r,
+                kind,
+                event_id=event_id,
+                resources=resources if resources is not None else kind == "COMPLETE",
+                received_at=received_at,
             ),
         )
     elif event == "TURN" and ref:

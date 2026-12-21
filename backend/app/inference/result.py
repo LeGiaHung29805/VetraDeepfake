@@ -339,7 +339,8 @@ class SignalSummary(Data):
     status: Literal["OK", "DEGRADED", "ABSTAIN"]
     p1: FiniteFloat | None = Field(ge=0, le=1)
     channels: tuple[SignalChannel, SignalChannel]
-    fusion_state: Literal["NOT_RECORDED", "NOT_APPLICABLE"]
+    fusion_state: Literal["AVAILABLE", "NOT_RECORDED", "NOT_APPLICABLE"]
+    fusion: FusionWire | None = None
     missing_reasons: dict[str, str]
 
 
@@ -429,7 +430,23 @@ def signals(c, actor, request_id):
                     )
                 )
                 missing[label.lower()] = "MODEL_MEASUREMENTS_NOT_RECORDED"
-        if p1.mode == "B3":
+        from .records import recorded
+
+        snapshot = recorded(c, request_id)
+        if snapshot:
+            saved = {b.channel: b for b in snapshot.branches}
+            if len(by_kind) != 2 or any(
+                (
+                    saved[c.channel].model_version,
+                    saved[c.channel].status,
+                    saved[c.channel].quality,
+                    saved[c.channel].reason,
+                )
+                != (c.model_version, c.status, c.quality, c.reason)
+                for c in by_kind.values()
+            ):
+                raise ValueError("Stored branches do not match snapshot")
+        if p1.mode == "B3" and snapshot is None:
             missing["fusion"] = "FUSION_METADATA_NOT_RECORDED"
         missing["evidence"] = "XAI_NOT_AVAILABLE"
         return SignalSummary(
@@ -443,7 +460,10 @@ def signals(c, actor, request_id):
             status=p1.status,
             p1=p1.score,
             channels=tuple(channels),
-            fusion_state="NOT_RECORDED" if p1.mode == "B3" else "NOT_APPLICABLE",
+            fusion_state=("AVAILABLE" if snapshot else "NOT_RECORDED")
+            if p1.mode == "B3"
+            else "NOT_APPLICABLE",
+            fusion=snapshot.fusion if snapshot else None,
             missing_reasons=missing,
         )
     except (ValueError, TypeError, KeyError, ValidationError):

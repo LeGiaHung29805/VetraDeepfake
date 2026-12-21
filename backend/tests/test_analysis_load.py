@@ -180,11 +180,7 @@ def test_database_connection_loss_503_and_recovery(env, tmp_path, stage):
     fired = []
 
     def disconnect(connection, cursor, statement, parameters, context, executemany):
-        match = (
-            "SELECT state FROM recovery_state"
-            if stage == "ready"
-            else "INSERT INTO analysis_requests"
-        )
+        match = "FROM recovery_state" if stage == "ready" else "INSERT INTO analysis_requests"
         if match in statement and not fired:
             fired.append(True)
             connection.connection.driver_connection.close()

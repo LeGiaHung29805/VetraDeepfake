@@ -137,7 +137,9 @@ def heartbeat(c, job, *, at=None, verify_bundle=None):
     )
 
 
-def complete(c, job, measurement, *, at=None, failure="INFERENCE_FAILED", verify_bundle=None):
+def complete(
+    c, job, measurement, *, at=None, failure="INFERENCE_FAILED", verify_bundle=None, metrics=None
+):
     at = at or now()
     pin = check(c, job, at, verify_bundle)
     r = job.request_id
@@ -180,4 +182,55 @@ def complete(c, job, measurement, *, at=None, failure="INFERENCE_FAILED", verify
         state=state,
         reason=reason,
     )
-    emit(c, r, state)
+    emit(c, r, state, resources=metrics)
+
+
+def unsuccessful(c, job, code, *, retry=False, at=None, metrics=None):
+    """No P1 is written; even a withdrawn bundle must be allowed to fail safely."""
+    at = at or now()
+    if code == "TIMEOUT":
+        if not one(c, "SELECT 1 FROM recovery_state WHERE singleton AND state='READY'"):
+            raise Problem(503, "RECOVERY_PENDING")
+        owned = one(
+            c,
+            """SELECT 1 FROM analysis_requests r JOIN job_leases l USING(request_id)
+            JOIN ku_pins p USING(request_id) WHERE request_id=:r AND r.deleted_at IS NULL
+            AND r.expires_at>:at AND r.state='RUNNING' AND l.generation=:g AND l.worker_id=:w
+            AND p.bundle_id=:b AND p.bundle_manifest_hash=:h AND p.environment=:env
+            AND (l.lease_until>:at OR r.deadline<=:at) FOR UPDATE OF r,l""",
+            r=job.request_id,
+            g=job.generation,
+            w=job.worker_id,
+            b=job.bundle_id,
+            h=job.bundle_manifest_hash,
+            env=job.environment,
+            at=at,
+        )
+        if not owned:
+            raise Problem(409, "LEASE_LOST")
+        retry = False
+    else:
+        check(c, job, at, verify_bundle=lambda c, b: None)
+    row = one(
+        c, "SELECT attempt,attempt_limit FROM job_leases WHERE request_id=:r", r=job.request_id
+    )
+    case = one(c, "SELECT deadline FROM analysis_requests WHERE request_id=:r", r=job.request_id)
+    available = at + timedelta(seconds=2**row.attempt)
+    retry = retry and row.attempt < row.attempt_limit and available < case.deadline
+    execute(
+        c,
+        """UPDATE analysis_requests SET state=:state,reason_code=:reason,version=version+1
+                  WHERE request_id=:r""",
+        r=job.request_id,
+        state="QUEUED" if retry else "FAILED",
+        reason=None if retry else code,
+    )
+    execute(
+        c,
+        """UPDATE job_leases SET generation=generation+1,worker_id=NULL,lease_until=NULL,
+                  available_at=:available WHERE request_id=:r""",
+        r=job.request_id,
+        available=available,
+    )
+    emit(c, job.request_id, "RETRY_SCHEDULED" if retry else "FAILED", resources=metrics)
+    return retry

@@ -1,5 +1,17 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 21/12/2026 · Worker010: deadline, bộ nhớ và phạm vi bằng chứng
+
+Heartbeat có thể đi qua deadline giữa kiểm đồng hồ và truy vấn DB. LEASE_LOST sau đó không được làm job treo: TIMEOUT chỉ được chốt lỗi khi worker/generation/pin còn sở hữu dưới khóa, không công bố P1 hoặc ghi đè worker mới. Ca timeout và xóa/rút gói/crash kiểm tiến trình thật. Lỗi bước cuối snapshot phải rollback predictions/P1/state/outbox bằng savepoint, không chỉ bắt exception ngoài transaction.
+
+Đỉnh bộ nhớ Job Object có thể tăng sau lần poll cuối. metrics phải đọc lại peak trước đóng handle/chốt snapshot; ca child hoàn tất không parent poll bắt lỗi dùng số cũ. JOB_COMMIT khác RSS PROCESS_HIGH_WATER; UI/008 phải nêu đúng loại và nguồn inference-test, không gọi là nguồn thực. Giữ event hash cũ khi thêm trường telemetry tùy chọn để redelivery RSS không thành xung đột.
+
+Câu SELECT readiness thêm schema gate làm fault injector khớp chuỗi cũ không chạy; sửa matcher để bài mất DB vẫn thật sự gây lỗi và kiểm503/rollback. Không bỏ ca lỗi vì đổi câu SQL. Sau sửa cuối kiểm lại50/50, tách với lượt rộng296 trước đó, không cộng số trùng. Native adapter/decoder/PTS/crop/resample/GPU và clip tham chiếu chưa có: checksum/schema/math/worker dựng không xác nhận chúng hoặc mở upload.
+
+Kiểm TLS/options trước seed schema thử. Chứng chỉ hiện có khớp localhost, không khớp127.0.0.1; dùng đúng SAN/loopback thay vì cài CA hoặc bỏ kiểm certificate. Startup lỗi đã tự dọn schema thử; archive metadata cũ và tạo thư mục generated UUID mới, không xóa/ghi đè tài sản cũ. Chỉ helper/schema riêng, public m13 không đổi.
+
+CUA từng hoạt động ở lượt trước nhưng lượt US3 getBrowser vẫn unavailable/browsers rỗng; mở tab queued không chứng minh có quyền điều khiển. Không dùng Chrome cá nhân hoặc runner khác để nhận là đã review Codex. Ghi rõ UI mới BLOCKED và giữ preview sống. [Bằng chứng](../../reports/backend-010-us3.md).
+
 **Merge010 US2 · 21/12/2026** · So local/origin nguồn262a14a và đícha7eb0d4 trước merge no-ff/no-commit; đối chiếu index bằng toàn cây nguồn, chỉ thêm ba tệp biên bản/bàn giao. Kiểm112/112 trên cây merge thay vì dùng lại kết quả nguồn, frontend16/16 và build/42 checksum qua. Merge xong mới tạo nhánh feature cho US3; không đưa triển khai tiếp vào commit merge. Không đổi main/cây E/preview hoặc nâng schema trong bước merge. [Biên bản](../../reports/merge-backend-010-signals-develop.md).
 
 **Review010 US2 · 21/12/2026** · Quyền xem P1 đã lưu phải độc lập với mở phiên xác minh: không chỉ đặt nút tùy chọn trong nhánh đã có ctx. UNSUPPORTED_PIN khác xung đột phiên bản; thông báo rõ còn xem chi tiết được, giữ nguyên chặn backend. Đã tái hiện thiếu nút rồi kiểm lại trên gói numeric TEST_ONLY. Tab Codex có thể kết nối nhưng giữ trang lỗi data nội bộ: khởi động đúng dịch vụ, mở tab mới cùng browser khi reload/goto tab cũ bị chặn; không cố lặp hoặc mở Chrome cá nhân. Resume schema cũ thay reseed/DDL, dừng riêng API để kiểm lỗi đọc→retry, giữ P1 snapshot trước/sau. q0% là giá trị ghi nhận, NOT_RECORDED không thành0, thiếu calibration không dựng P1, metadata Fusion chưa lưu không suy ngược g. Giữ rõ ca render minh họa/numeric với suy luận thật. Prettier dùng CLI cache đã có và đúng single-quote/no-semi/print-width100; kiểm mặc định gây cảnh báo toàn tệp dù không lỗi mã. [Biên bản](../../reports/backend-010-signal-ui-review.md).

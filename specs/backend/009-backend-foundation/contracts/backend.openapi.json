@@ -8011,6 +8011,50 @@
         ],
         "additionalProperties": false
       },
+      "FusionWire": {
+        "properties": {
+          "variant": {
+            "type": "string",
+            "enum": [
+              "LOGISTIC",
+              "GATED"
+            ],
+            "title": "Variant"
+          },
+          "g": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "G"
+          },
+          "sync_valid": {
+            "type": "boolean",
+            "const": false,
+            "title": "Sync Valid",
+            "default": false
+          },
+          "temperature": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Temperature"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "variant",
+          "g",
+          "temperature"
+        ],
+        "title": "FusionWire"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -10413,10 +10457,21 @@
           "fusion_state": {
             "type": "string",
             "enum": [
+              "AVAILABLE",
               "NOT_RECORDED",
               "NOT_APPLICABLE"
             ],
             "title": "Fusion State"
+          },
+          "fusion": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FusionWire"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "missing_reasons": {
             "additionalProperties": {

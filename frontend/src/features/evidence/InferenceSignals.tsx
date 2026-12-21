@@ -71,6 +71,13 @@ export function InferenceSignals({
                 </div>
               ))}
             </dl>
+            {current.view.fusion && (
+              <section aria-label="Kết quả Fusion đã lưu">
+                <h3>{current.view.fusion.label}</h3>
+                <p>{current.view.fusion.temperature}</p>
+                {current.view.fusion.gate !== null && <p>{current.view.fusion.gate}</p>}
+              </section>
+            )}
             {current.view.notes.map((note) => (
               <p key={note}>{note}</p>
             ))}

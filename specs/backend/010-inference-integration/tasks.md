@@ -1,6 +1,6 @@
 # Công việc 010 · Tích hợp suy luận
 
-[Spec](spec.md) · [Plan](plan.md) · [IN01–07](quickstart.md) · [US1](integration.md) · [US2](us2.md) · Đường dẫn tính từ gốc repo. US1/US2 có mã và kiểm dựng; chưa nghiệm thu suy luận thật.
+[Spec](spec.md) · [Plan](plan.md) · [IN01–07](quickstart.md) · [US1](integration.md) · [US2](us2.md) · [US3](us3.md) · Đường dẫn tính từ gốc repo. US1–US3 có mã và kiểm dựng; chưa nghiệm thu suy luận thật.
 
 ## 1. Chuẩn bị
 - [x] T001 FR-01 · Kiểm biên bản training/004 T009 và quyền trong reports/fusion-evaluation.md. Ghi phạm vi và tình trạng thiếu gói vào reports/acceptance.md. **Đã audit: thiếu báo cáo/gói duyệt, BLOCKED kiểm thật; không xác nhận quyền từ dữ liệu dựng.**
@@ -24,12 +24,16 @@ T003 đã có schema/kiểm dữ liệu, hash artifact, dấu duyệt ngoài gó
 T006 có adapter binding/chuẩn hóa/gộp/phân loại lỗi, nhưng thiếu native transform/loader thật để xác nhận FPS/PTS/crop/resample/thiết bị; không đánh dấu xong từ callback dựng. T009 có IN03–05 dựng, Decimal tham chiếu/tolerance khóa trước, kiểm quyền và bất biến P1; clip/gói thật còn BLOCKED. 002/005 với gói mới chưa hỗ trợ, đã kiểm và báo riêng. [Thiết kế US2](us2.md) · [Bằng chứng](../../../reports/backend-010-us2.md).
 
 ## 5. US3 · Hoàn tất và phục hồi
-- [ ] T010 [P] [US3] FR-05, FR-06 · Nối worker tại backend/app/jobs/runner.py và backend/app/jobs/leases.py, kiểm heartbeat, giao dịch ghi một lần và dọn tệp. Đồng triển khai với 001 T003.
-- [ ] T011 [P] [US3] FR-07 · Tạo bộ đối chiếu ở backend/tests/inference_comparison.py theo [data-model.md](data-model.md) `Comparison.run`. Khóa dung sai trước đo.
+- [x] T010 [P] [US3] FR-05, FR-06 · Nối worker tại backend/app/jobs/runner.py và backend/app/jobs/leases.py, kiểm heartbeat, giao dịch ghi một lần và dọn tệp. Đồng triển khai với 001 T003. **TESTED_SYNTHETIC: executor Windows CPU float32, một worker, runtime do backend đăng ký; không có native model mặc định. m14 ghi snapshot bất biến. Research/GPU/upload thật vẫn đóng.**
+- [x] T011 [P] [US3] FR-07 · Tạo bộ đối chiếu ở backend/tests/inference_comparison.py theo [data-model.md](data-model.md) `Comparison.run`. Khóa dung sai trước đo. **Đã kiểm khóa protocol/tham chiếu/thiết bị/dtype, số và phía ngưỡng; không thay đối chứng mô hình thật hoặc quyết định triển khai.**
 - [ ] T012 [US3] SC-05, SC-06, SC-07 · Chạy lại IN05 đầu cuối, IN06–07 và kiểm API 001 tại backend/tests/test_inference_worker.py. Đối chiếu lỗi với số đo 008.
+
+T012 có IN05–07 TESTED_SYNTHETIC: rollback nguyên tử, generation cũ, hai chủ cùng byte, rút gói/xóa đang chạy, heartbeat, timeout/hết RAM, supervisor crash/reaper/retry và số đo008. Kiểm HTTPS Vite→API trên sáu hồ sơ worker dựng: đủ bốn mode, M3/M4 đối chiếu Decimal60, đọc chéo404 và P1 không đổi. Giữ checkbox mở vì chưa có native transform/loader/gói và clip tham chiếu được duyệt; 002/005 với gói mới vẫn BLOCKED riêng. Review trực quan US3 trong Codex chưa thực hiện được vì browser bridge unavailable. [Bằng chứng US3](../../../reports/backend-010-us3.md).
 
 ## 6. Bàn giao
 - [ ] T013 FR-07 · Ghi IN01–07, ca còn chặn và quyết định vào reports/acceptance.md. Kiểm điều kiện [mở từng phạm vi](../README.md).
+
+Báo cáo tạm đã cập nhật IN01–07 và điều kiện còn thiếu trong reports/acceptance.md; chưa có đủ bằng chứng thật để nghiệm thu T013 hoặc mở phạm vi mới.
 
 ## Phụ thuộc và cách chia việc
 

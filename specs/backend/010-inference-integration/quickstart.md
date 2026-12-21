@@ -1,8 +1,8 @@
 # Nghiệm thu 010
 
-US1 có bộ kiểm dựng tại backend/tests/test_inference_bundle.py; US2 có IN03–05 dựng tại test_inference_parity.py và test_inference_signals.py. Xem [US2](us2.md) và [biên bản](../../../reports/backend-010-us2.md). Dùng [môi trường thử riêng](../../../backend/RUNBOOK.md), kho tạm riêng và gói có phê duyệt nghiên cứu. Không điều chỉnh dung sai trên test chính thức. Thiếu gói/quyền thì BLOCKED kiểm thật. IN06–07 chưa triển khai; không chạy lệnh đầy đủ cuối trang trước khi có các module tương ứng.
+US1 có bộ kiểm dựng tại backend/tests/test_inference_bundle.py; US2 có IN03–05 dựng tại test_inference_parity.py và test_inference_signals.py. [US3](us3.md) thêm test_inference_worker.py, inference_comparison.py và test_inference_comparison.py cho worker/đối chiếu dựng. Dùng [môi trường thử riêng](../../../backend/RUNBOOK.md), kho tạm riêng; ca thật cần gói và quyền đã duyệt. Không điều chỉnh dung sai trên test chính thức. Thiếu gói/quyền thì BLOCKED kiểm thật. CPU Windows là executor hiện có; không suy rộng sang GPU hoặc hệ điều hành khác.
 
-Kiểm phần hiện có từ gốc: `python -m pytest backend/tests/test_inference_bundle.py backend/tests/test_inference_parity.py backend/tests/test_inference_signals.py tests/contracts -q -p no:cacheprovider`. Frontend: `npm --prefix frontend run test:inference-signals`, `npm --prefix frontend run build`. Không cần thêm thư viện mô hình cho các ca dựng.
+Kiểm phần hiện có từ gốc: `python -m pytest backend/tests/test_inference_bundle.py backend/tests/test_inference_parity.py backend/tests/test_inference_signals.py backend/tests/test_inference_worker.py backend/tests/test_inference_comparison.py tests/contracts -q -p no:cacheprovider`. Frontend: `npm --prefix frontend run test:inference-signals`, `npm --prefix frontend run build`. Không cần thêm thư viện mô hình cho các ca dựng. Pytest tạo schema m14 riêng, không nâng public; không chạy helper tạo schema song song pytest/Alembic.
 
 | Ca | Thao tác | Kết quả bắt buộc |
 |---|---|---|

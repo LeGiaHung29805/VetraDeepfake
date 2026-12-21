@@ -41,6 +41,8 @@ test('single-channel and abstention never fabricate calibrated scores', () => {
       mode,
       p1: null,
       status: mode === 'NONE' ? 'ABSTAIN' : 'DEGRADED',
+      fusion_state: 'NOT_APPLICABLE',
+      missing_reasons: { evidence: 'XAI_NOT_AVAILABLE' },
     })
     assert.match(view.score, /Chưa có điểm/)
     assert.throws(() => signalPresentation({ ...sample, mode, p1: 0.5 }))
@@ -66,4 +68,55 @@ test('unknown reasons never disclose raw backend data', () => {
     missing_reasons: { private: 'C:/private/checkpoint.pth' },
   })
   assert.doesNotMatch(JSON.stringify(view), /private|checkpoint|pth/)
+})
+
+test('recorded M3 and M4 use their stored parameters, including a zero gate', () => {
+  const base = { ...sample, source: 'TEST_ONLY', fusion_state: 'AVAILABLE', missing_reasons: {} }
+  const logistic = signalPresentation({
+    ...base,
+    fusion: { variant: 'LOGISTIC', g: null, temperature: 1.2, sync_valid: false },
+  })
+  assert.match(logistic.fusion.label, /M3/)
+  assert.equal(logistic.fusion.gate, null)
+  assert.match(logistic.fusion.temperature, /1,2/)
+  const gated = signalPresentation({
+    ...base,
+    fusion: { variant: 'GATED', g: 0, temperature: 1e-12, sync_valid: false },
+  })
+  assert.match(gated.fusion.label, /M4/)
+  assert.match(gated.fusion.gate, /0$/)
+  assert.match(gated.fusion.temperature, /[Ee]-12/)
+  assert.doesNotMatch(JSON.stringify(gated), /mẫu|chưa lưu/)
+})
+
+test('a fusion state never fabricates or accepts contradictory saved parameters', () => {
+  const valid = { variant: 'LOGISTIC', g: null, temperature: 1.2, sync_valid: false }
+  for (const change of [
+    { fusion_state: 'AVAILABLE' },
+    { fusion: valid },
+    { fusion_state: 'NOT_APPLICABLE' },
+    { fusion_state: 'AVAILABLE', fusion: { ...valid, g: 0.5 } },
+    { fusion_state: 'AVAILABLE', fusion: { ...valid, temperature: 0 } },
+    { fusion_state: 'AVAILABLE', fusion: { ...valid, temperature: Infinity } },
+    { fusion_state: 'AVAILABLE', fusion: { ...valid, sync_valid: true } },
+    { fusion_state: 'unknown' },
+  ])
+    assert.throws(() => signalPresentation({ ...sample, ...change }))
+})
+
+test('recorded channels must agree with the stored mode and result status', () => {
+  const channels = sample.channels.map((c) => ({ ...c, status: 'OK', quality: 0.8, reason: null }))
+  assert.throws(() => signalPresentation({ ...sample, status: 'ABSTAIN' }))
+  assert.throws(() => signalPresentation({ ...sample, mode: 'NONE', p1: null }))
+  assert.throws(() =>
+    signalPresentation({
+      ...sample,
+      channels: channels.map((c) => ({
+        ...c,
+        status: 'MISSING',
+        quality: null,
+        reason: 'NO_FACE',
+      })),
+    }),
+  )
 })

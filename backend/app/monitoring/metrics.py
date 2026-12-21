@@ -93,6 +93,11 @@ def summarize(cases, finalizations, events, channels):
     ):
         rss = [x["ram_peak_bytes"] for x in selected if x.get("ram_peak_bytes") is not None]
         vram = [x["vram_peak_bytes"] for x in selected if x.get("vram_peak_bytes") is not None]
+        kinds = {
+            x.get("memory_kind") or "PROCESS_HIGH_WATER"
+            for x in selected
+            if x.get("ram_peak_bytes") is not None
+        }
         groups.append(
             {
                 "environment": environment,
@@ -104,7 +109,9 @@ def summarize(cases, finalizations, events, channels):
                     for p in ("wait", "process", "total")
                 },
                 "ram_peak_bytes": max(rss) if rss else None,
-                "ram_reason": "PROCESS_HIGH_WATER" if rss else "NOT_MEASURED",
+                "ram_reason": (next(iter(kinds)) if len(kinds) == 1 else "MIXED_MEASUREMENTS")
+                if rss
+                else "NOT_MEASURED",
                 "vram_peak_bytes": max(vram) if vram else None,
                 "vram_reason": None
                 if vram

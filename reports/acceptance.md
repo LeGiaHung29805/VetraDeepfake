@@ -1,3 +1,19 @@
+## 21/12/2026 · Backend/010 T010–T012 · US3 dựng
+
+[Biên bản](backend-010-us3.md) · [Thiết kế](../specs/backend/010-inference-integration/us3.md). T010/T011 có mã và TESTED_SYNTHETIC Windows CPU/một worker: lease/heartbeat/ghi nguyên tử/snapshot m14/dọn crash, bộ đối chiếu khóa trước và frontend Fusion đã lưu/008 đúng loại bộ nhớ. T012 có kiểm dựng, T013 có báo cáo tạm, giữ mở phần thật. Không thay agent/training hoặc mở research/upload. Public vẫn m13/72; m14/73 chỉ schema thử.
+
+| Nhóm nghiệm thu | Tình trạng hiện tại |
+|---|---|
+| IN01–02 | Kiểm gói/pin/cách ly/rút quyền dựng đạt; loader/probe/gói/quyền thật BLOCKED |
+| IN03–04 | Math oracle/tolerance/phía ngưỡng/bốn mode và lỗi tài nguyên dựng đạt; native transform/clip tham chiếu thật BLOCKED |
+| IN05 | Hai chủ/cùng byte/evidence/snapshot/readback dựng đạt; 002 UNSUPPORTED_PIN,005 NO_MANIFEST với gói mới còn BLOCKED |
+| IN06 | Crash process/generation/heartbeat/xóa/rút gói/timeout/OS memory/reaper dựng đạt; native pipeline và thiết bị khác chưa nghiệm thu |
+| IN07 | Số đo008 đúng inference-test/n/job committed memory, comparison protocol đạt; đối chứng mô hình, tải và triển khai thật BLOCKED |
+
+Lượt rộng 296/296 backend/contracts đạt 683,08 giây; sau bổ sung đọc đỉnh bộ nhớ cuối, nhóm worker/comparison/signals/giám sát/contracts 50/50 đạt 118,96 giây, không cộng số ca trùng. Frontend 19/19, typecheck/build/Ruff/Prettier/42 checksum qua.32 bước HTTPS qua Vite kiểm6 hồ sơ worker TEST_ONLY, Decimal60 M3/M4, B1/B2/NONE, quyền404 và0 P1 thay đổi;6 snapshot/0 scratch. UI trực quan US3 trong Codex BLOCKED do browser bridge unavailable; open_in_codex queued, không Chrome cá nhân. Số đo6 ca không phải benchmark ML/A20. Chưa đủ dữ liệu để phê duyệt phạm vi mới, chưa nghiệm thu T013/001 T003. Lịch sử US1/US2 bên dưới giữ phạm vi tại thời điểm bàn giao.
+
+---
+
 ## 21/12/2026 · Backend/010 T006–T009 · US2 dựng
 
 [Biên bản](backend-010-us2.md): T007/T008 có numeric Fusion/hiệu chuẩn/ánh xạ/bằng chứng/API đọc/frontend, TESTED_SYNTHETIC. T006 chỉ adapter/chuẩn hóa, native transform/loader thật BLOCKED; T009 có IN03–05 dựng nhưng clip/gói thật BLOCKED. Không có reports/fusion-evaluation.md, không nạp hoặc lấy checkpoint đang train làm gói duyệt. 112/112 backend/contracts, frontend16/16/build,25 request HTTPS fixture qua; UI trực quan chưa kiểm do browser unavailable. Không migration/public DML/agent/training; T010–T013 và runtime/private upload chưa mở.

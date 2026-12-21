@@ -139,9 +139,10 @@ def test_nonfixture_policy_and_evidence_integration_remain_explicitly_unsupporte
         for row in measured.prediction_rows():
             execute(
                 c,
-                """INSERT INTO model_predictions(request_id,branch,model_version,channel,logit,quality,status,reason)
-                       VALUES(:r,:branch,:model_version,:channel,:logit,:quality,:status,:reason)""",
+                """INSERT INTO model_predictions(request_id,branch,model_version,channel,logit,quality,status,reason,inference_generation)
+                       VALUES(:r,:branch,:model_version,:channel,:logit,:quality,:status,:reason,:generation)""",
                 r=r,
+                generation=job.generation,
                 **row,
             )
         complete(c, job, measured.p1_row(), verify_bundle=verifier)
