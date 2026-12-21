@@ -18,7 +18,7 @@ from . import service
 from .store import accept
 
 
-def mount(router, db, test, prefix, Token, runtime):
+def mount(router, db, test, prefix, Token, runtime, inference_config=None):
     @router.get("/retention", response_model=RetentionNotice)
     def retention_notice(token: Token):
         with db.begin() as c:
@@ -49,7 +49,7 @@ def mount(router, db, test, prefix, Token, runtime):
     def ready(token: Token):
         with db.begin() as c:
             auth.bearer(c, token, test)
-            service.ready(c, runtime=runtime)
+            service.ready(c, runtime=runtime, test=test, inference_config=inference_config)
         return {"status": "OK"}
 
     def submit(token, key, sha, ref, explain, *, received_at=None, retention_terms=None):
@@ -62,7 +62,9 @@ def mount(router, db, test, prefix, Token, runtime):
                 sha,
                 client_ref=ref,
                 explain=explain,
-                verify_bundle=lambda c, bundle: service.ready(c, bundle, runtime=runtime),
+                verify_bundle=lambda c, bundle: service.ready(
+                    c, bundle, runtime=runtime, test=test, inference_config=inference_config
+                ),
                 capacity=runtime.capacity,
                 retry_after_s=runtime.retry_after_s,
                 received_at=received_at,

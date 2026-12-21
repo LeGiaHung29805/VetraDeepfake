@@ -1,6 +1,6 @@
 # Hợp đồng dữ liệu nội bộ 010
 
-Tái sử dụng [quan hệ 009](../009-backend-foundation/data-model.md). Các tên dưới đây mô tả dữ liệu bàn giao logic. Chưa yêu cầu tạo bảng hoặc thay migration. Trước khi triển khai, kiểm những trường m06 chưa lưu được và đề xuất migration tiến nếu cần.
+Tái sử dụng [quan hệ 009](../009-backend-foundation/data-model.md). Các tên dưới đây mô tả dữ liệu bàn giao logic. US1 mở rộng m12 bằng [m13](../../../backend/migrations/versions/m13_inference_pins.py), không thêm bảng: hash bất biến/khóa ngoại ghép tại ku_pins, chỉ mục môi trường, guard bản ghim/model/nguồn và ba trường ngân sách lease. [Hợp đồng sidecar và tích hợp](integration.md) ghi cách chuẩn hóa hash và ranh giới tin cậy của bản duyệt ngoài gói.
 
 | Trường | Ràng buộc |
 |---|---|

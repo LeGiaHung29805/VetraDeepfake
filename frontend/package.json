@@ -10,6 +10,7 @@
     "dev": "vite",
     "dev:local": "vite --mode local-backend",
     "test:api-errors": "node --test tests/api-errors.test.mjs",
+    "test:inference-status": "node --test tests/inference-status.test.mjs",
     "test:local-config": "node --test tests/local-https.test.mjs",
     "typecheck": "tsc --noEmit",
     "build": "npm run typecheck && vite build",

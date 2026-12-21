@@ -1,6 +1,6 @@
 # Nghiệm thu 010
 
-Chưa chạy. Dùng [môi trường thử riêng](../../../backend/RUNBOOK.md), kho tạm riêng và gói có phê duyệt nghiên cứu. Không dùng bộ test chính thức để điều chỉnh dung sai. Thiếu gói hoặc quyền thì báo BLOCKED cho kiểm thật. Kiểm bằng dữ liệu dựng ghi TESTED_SYNTHETIC riêng.
+US1 đã có bộ kiểm dựng tại backend/tests/test_inference_bundle.py, xem [tích hợp](integration.md) và [biên bản](../../../reports/backend-010-us1.md). Dùng [môi trường thử riêng](../../../backend/RUNBOOK.md), kho tạm riêng và gói có phê duyệt nghiên cứu. Không dùng bộ test chính thức để điều chỉnh dung sai. Thiếu gói hoặc quyền thì báo BLOCKED cho kiểm thật. Kiểm bằng dữ liệu dựng ghi TESTED_SYNTHETIC riêng. IN03–07 chưa triển khai; không chạy lệnh đầy đủ cuối trang trước khi có các module tương ứng.
 
 | Ca | Thao tác | Kết quả bắt buộc |
 |---|---|---|

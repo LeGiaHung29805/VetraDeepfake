@@ -8,11 +8,11 @@ Tích hợp trong môi trường nghiên cứu cô lập, dùng video ngoài tra
 
 ## Technical Context
 
-Dùng nền Python, PostgreSQL m06, FastAPI và worker của 001. Khóa phiên bản môi trường suy luận riêng, gồm decoder và thư viện mô hình. Một worker trên thiết bị đích ban đầu. Cấu hình rõ CPU hoặc GPU, kiểu số, thời hạn job, hạn lease, nhịp gia hạn, số lần thử, RAM, VRAM và dung lượng tạm trước chạy. Không tự đổi thiết bị hay giảm FPS khi hết bộ nhớ.
+Dùng nền Python, PostgreSQL m12 và migration cộng thêm m13 cho US1, FastAPI và worker của 001. [Tích hợp US1](integration.md) ghi phần đã kiểm bằng dữ liệu dựng và phần thật còn chặn. Khóa phiên bản môi trường suy luận riêng, gồm decoder và thư viện mô hình. Một worker trên thiết bị đích ban đầu. Cấu hình rõ CPU hoặc GPU, kiểu số, thời hạn job, hạn lease, nhịp gia hạn, số lần thử, RAM, VRAM và dung lượng tạm trước chạy. Không tự đổi thiết bị hay giảm FPS khi hết bộ nhớ.
 
 ## Constitution Check
 
-Trước tích hợp kiểm quyền nguồn, không đưa clip, trọng số hoặc cache vào Git. Sau thiết kế kiểm IN01–IN07 về tái lập, P1 bất biến, quyền, hợp đồng và bằng chứng riêng từng bước. Chỉ thay đổi giao diện qua hợp đồng và ca tương thích. Mọi ca vẫn chờ chạy.
+Trước tích hợp kiểm quyền nguồn, không đưa clip, trọng số hoặc cache vào Git. Sau thiết kế kiểm IN01–IN07 về tái lập, P1 bất biến, quyền, hợp đồng và bằng chứng riêng từng bước. Chỉ thay đổi giao diện qua hợp đồng và ca tương thích. US1 có bộ kiểm IN01–02 dựng; kiểm loader/gói thật và IN03–07 vẫn chờ.
 
 ## Project Structure
 

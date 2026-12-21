@@ -108,7 +108,7 @@ def test_db06_separate_pins_and_revocations(env):
         bundle = execute(
             c,
             """INSERT INTO model_bundles(manifest_hash,pipeline_id,model_version,transform_version,
-        calibration_version,components,approval_ref,synthetic) VALUES(:h,'new','m2','t1','c1','{}','test',true)
+        calibration_version,components,approval_ref,synthetic) VALUES(:h,'fixture','m2','t1','c1','{}','test',true)
         RETURNING bundle_id""",
             h=b"2" * 32,
         ).scalar_one()

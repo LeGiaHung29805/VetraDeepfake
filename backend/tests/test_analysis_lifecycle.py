@@ -262,18 +262,19 @@ def test_readiness_storage_failure_no_admission_and_retry_survives(env, tmp_path
     assert web.get(W + "/health").status_code == 200
 
 
-def test_real_profile_never_uses_fixture_bundle(env, tmp_path):
+def test_real_profile_never_uses_fixture_bundle(env, tmp_path, monkeypatch):
     from fastapi.testclient import TestClient
 
     from backend.app.analysis.runtime import Runtime
     from backend.app.main import create_app
 
+    monkeypatch.delenv("VETRA_INFERENCE_CONFIG", raising=False)
     web = TestClient(
         create_app(env.app, test=True, analysis_runtime=Runtime(mode="real", probe_root=tmp_path)),
         base_url="https://testserver",
     )
     user = signup(web, "real-blocked")
-    assert web.get(W + "/ready").json()["code"] == "REAL_INFERENCE_BLOCKED"
+    assert web.get(W + "/ready").json()["code"] == "INFERENCE_CONFIG_MISSING"
     response = upload(web, user)
     assert response.status_code == 503 and "request_id" not in response.json()
     with env.app.connect() as c:

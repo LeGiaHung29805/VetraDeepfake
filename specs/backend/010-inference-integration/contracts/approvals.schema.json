@@ -1,0 +1,106 @@
+{
+  "$defs": {
+    "Approval": {
+      "additionalProperties": false,
+      "properties": {
+        "bundle_id": {
+          "format": "uuid",
+          "title": "Bundle Id",
+          "type": "string"
+        },
+        "environment": {
+          "enum": [
+            "research",
+            "inference-test"
+          ],
+          "title": "Environment",
+          "type": "string"
+        },
+        "pipeline_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Pipeline Id",
+          "type": "string"
+        },
+        "synthetic": {
+          "title": "Synthetic",
+          "type": "boolean"
+        },
+        "rights_ref": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Rights Ref",
+          "type": "string"
+        },
+        "approval_ref": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Approval Ref",
+          "type": "string"
+        },
+        "manifest_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Manifest Sha256",
+          "type": "string"
+        },
+        "report_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Report Sha256",
+          "type": "string"
+        },
+        "scope": {
+          "const": "research-evaluation",
+          "title": "Scope",
+          "type": "string"
+        },
+        "valid_until": {
+          "format": "date-time",
+          "title": "Valid Until",
+          "type": "string"
+        },
+        "revoked": {
+          "title": "Revoked",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "bundle_id",
+        "environment",
+        "pipeline_id",
+        "synthetic",
+        "rights_ref",
+        "approval_ref",
+        "manifest_sha256",
+        "report_sha256",
+        "scope",
+        "valid_until",
+        "revoked"
+      ],
+      "title": "Approval",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "approvals": {
+      "items": {
+        "$ref": "#/$defs/Approval"
+      },
+      "maxItems": 1000,
+      "title": "Approvals",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "approvals"
+  ],
+  "title": "Catalog",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -74,6 +74,7 @@ def create_app(
     lifespan=None,
     test_origin="https://testserver",
     analysis_runtime=None,
+    inference_config=None,
 ):
     from .analysis.runtime import Runtime
 
@@ -196,6 +197,9 @@ def create_app(
     investigation.mount(api, db, test, ADMIN)
     human_review.mount(api, db, test, USER, ADMIN)
     ops_routes.mount(api, db, test, ADMIN)
+    from .inference import routes as inference_routes
+
+    inference_routes.mount(api, db, test, runtime, inference_config)
     manual_knowledge.mount(api, db, test, USER, ADMIN)
     knowledge_workflow.mount(api, db, test, ADMIN)
     model_registry.mount(api, db, test, ADMIN)
@@ -231,7 +235,7 @@ def create_app(
 
     user_api = APIRouter(prefix=USER)
     token = token_type(db, test)
-    analysis.mount(user_api, db, test, USER, token, runtime)
+    analysis.mount(user_api, db, test, USER, token, runtime, inference_config)
     media.mount(user_api, db, test, token)
     verification.mount(user_api, db, test, token)
     api.include_router(user_api)

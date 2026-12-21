@@ -16,6 +16,7 @@ import {
 } from '../features/verification/veeStates'
 import { mediaPath, readManifest, type OwnerManifest } from '../features/evidence/manifest'
 import type { CaseRetention, DeletionReceipt, DeletionPage, RetentionNotice } from './retention'
+import { submissionError } from './submissionErrors'
 
 export type WorkspaceCase = Assessment & {
   grants: Grants
@@ -105,7 +106,7 @@ export function useWorkspace(requestId?: string) {
             ? 'Hàng đợi đang đầy. Bạn có thể thử gửi lại mẫu này sau.'
             : e.message,
         )
-        if (uploading && [429, 503].includes(e.status))
+        if (uploading && ([429, 503].includes(e.status) || e.code === 'ACCEPTANCE_UNCONFIRMED'))
           setRetryUntil(Date.now() + (e.retryAfterS ?? 5) * 1000)
       } else {
         setVeeState(serviceErrorState())
@@ -491,7 +492,9 @@ export function useWorkspace(requestId?: string) {
           'Retention-Notice': notice.notice_version,
         },
         signal,
-      )
+      ).catch((error: unknown) => {
+        throw submissionError(error)
+      })
       if (valid()) {
         setRetryUntil(0)
         intents.current.delete('sample:' + sample)

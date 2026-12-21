@@ -1,0 +1,136 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "environment": {
+      "enum": [
+        "research",
+        "inference-test"
+      ],
+      "title": "Environment",
+      "type": "string"
+    },
+    "synthetic": {
+      "title": "Synthetic",
+      "type": "boolean"
+    },
+    "device": {
+      "enum": [
+        "cpu",
+        "cuda"
+      ],
+      "title": "Device",
+      "type": "string"
+    },
+    "dtype": {
+      "enum": [
+        "float32",
+        "float16"
+      ],
+      "title": "Dtype",
+      "type": "string"
+    },
+    "bundle_root": {
+      "format": "path",
+      "title": "Bundle Root",
+      "type": "string"
+    },
+    "workspace_root": {
+      "format": "path",
+      "title": "Workspace Root",
+      "type": "string"
+    },
+    "approval_file": {
+      "format": "path",
+      "title": "Approval File",
+      "type": "string"
+    },
+    "report_file": {
+      "format": "path",
+      "title": "Report File",
+      "type": "string"
+    },
+    "workers": {
+      "maximum": 4,
+      "minimum": 1,
+      "title": "Workers",
+      "type": "integer"
+    },
+    "threads": {
+      "maximum": 16,
+      "minimum": 1,
+      "title": "Threads",
+      "type": "integer"
+    },
+    "job_timeout_s": {
+      "maximum": 600,
+      "minimum": 1,
+      "title": "Job Timeout S",
+      "type": "integer"
+    },
+    "lease_s": {
+      "maximum": 120,
+      "minimum": 5,
+      "title": "Lease S",
+      "type": "integer"
+    },
+    "heartbeat_s": {
+      "maximum": 30,
+      "minimum": 1,
+      "title": "Heartbeat S",
+      "type": "integer"
+    },
+    "max_attempts": {
+      "maximum": 3,
+      "minimum": 1,
+      "title": "Max Attempts",
+      "type": "integer"
+    },
+    "ram_bytes": {
+      "maximum": 1099511627776,
+      "minimum": 16777216,
+      "title": "Ram Bytes",
+      "type": "integer"
+    },
+    "vram_bytes": {
+      "maximum": 1099511627776,
+      "minimum": 0,
+      "title": "Vram Bytes",
+      "type": "integer"
+    },
+    "temp_bytes": {
+      "maximum": 1099511627776,
+      "minimum": 31457280,
+      "title": "Temp Bytes",
+      "type": "integer"
+    },
+    "max_bundle_bytes": {
+      "maximum": 21474836480,
+      "minimum": 1,
+      "title": "Max Bundle Bytes",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "environment",
+    "synthetic",
+    "device",
+    "dtype",
+    "bundle_root",
+    "workspace_root",
+    "approval_file",
+    "report_file",
+    "workers",
+    "threads",
+    "job_timeout_s",
+    "lease_s",
+    "heartbeat_s",
+    "max_attempts",
+    "ram_bytes",
+    "vram_bytes",
+    "temp_bytes",
+    "max_bundle_bytes"
+  ],
+  "title": "InferenceConfig",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

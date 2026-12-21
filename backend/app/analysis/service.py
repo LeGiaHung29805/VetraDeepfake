@@ -80,10 +80,15 @@ def sample(digest):
     raise Problem(503, "FIXTURE_UNAVAILABLE")
 
 
-def ready(c, bundle_id=None, *, runtime=None):
+def ready(c, bundle_id=None, *, runtime=None, test=False, inference_config=None):
     from .runtime import Runtime
 
-    (runtime or Runtime.from_env()).check()
+    runtime = runtime or Runtime.from_env()
+    if runtime.mode == "real":
+        from ..inference.readiness import require_ready
+
+        require_ready(c, test=test, config=inference_config)
+    runtime.check()
     verify(c, bundle_id)
     from ..storage.retention import policy
 

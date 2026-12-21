@@ -1,5 +1,38 @@
 # Tiếp tục train VetraDeepfake
 
+## 21/12/2026 · Merge010 vào develop theo yêu cầu
+
+Merge no-ff `fix/backend-010-local-review`/bb1d84b vào develop574729c trong worktree backend-010-develop-merge; gồm nền010/4ccb533 và sửa gửi mẫu88c17ec. [Biên bản](../../reports/merge-backend-010-develop.md). Không xung đột; mã sản phẩm khớp cây nguồn, chỉ thêm biên bản và hai tệp bàn giao/kinh nghiệm. Kiểm trên cây merge65/65 backend/contracts trong77,37s; frontend thông báo4/4, API errors8/8, config local4/4, build/typecheck/Ruff/42 checksum/diff qua.
+
+Chỉ push develop và đối chiếu remote, detached worktree merge để nhả nhánh theo Agent.md §5. Main165d326 giữ nguyên, không xóa nguồn. Không chạy migration/đổi public data/agent/training hoặc khởi động lại preview trong lượt merge. Cây E: giữ nhánh và thay đổi người dùng. Preview5193/API8465 vẫn từ worktree backend-010-bundle-readiness tại bb1d84b (cùng mã sản phẩm), API20524/exec14015, Vite3488/exec38247; kiểm listener trước thao tác sau. UI trực tiếp vẫn BLOCKED vì browser chat unavailable; 010 T003/T005 phần gói thật còn chờ báo cáo/quyền/loader, không coi merge là nghiệm thu thật.
+
+## 21/12/2026 · Review010 · Kho, quyền và gửi mẫu
+
+Nhánh `fix/backend-010-local-review` từ `feature/backend-010-model-bundle-gates`/4ccb533. [Biên bản](../../reports/backend-010-local-review.md). Tái hiện hai lỗi kho làm gói đã đăng ký bị báo MISSING; sửa giữ REGISTERED + mã lỗi, bỏ probe sâu khi kho chưa dùng được. Frontend operator giải thích lỗi kho/quyền/hết hạn theo allowlist, không hiện giá trị lạ; owner giữ thông báo mẫu. Không đổi API/schema/agent/training hoặc bật inference/private upload.
+
+65/65 backend/contracts đạt101,71s (6 mới,36 bundle,15 lifecycle,8 contracts); frontend thông báo4/4, API errors8/8, build/typecheck/Ruff/Prettier/42 checksum qua.28 bước HTTPS thật qua Vite kiểm owner/operator tách realm, revoke role chặn403 ngay trong phiên, gói revoke/expired INVALID, kho lỗi giữ REGISTERED, mẫu01 COMPLETED/retry cùng mã, mẫu08 ABSTAIN khi kho inference lỗi, logout401. Chỉ schema/kho TEST_ONLY; đã khôi phục nguyên byte catalog/kho, thêm grant mới trả lại đúng role operator. Không public DDL/DML/migration/CA/install.
+
+CUA vẫn Local browser access is unavailable for this chat dù ambient xác nhận tab5193 mở; đã khởi tạo lại handle/getBrowser/getTab/listBrowsers và thử lại sau “Tiếp tục”. Chưa thao tác UI hoặc xem DOM/ảnh/focus/bố cục; không Chrome cá nhân, không thay CUA bằng runner khác. Cần nối lại kênh điều khiển browser của chat để review trực quan, không coi HTTP là UI.
+
+Preview vẫn https://localhost:5193/ và /staff/#van-hanh. API8465 đã resume đúng schema thử m13, helper artifacts/010-review/serve_resume.py, PID20524/exec14015; Vite PID3488/exec38247. Metadata/tài khoản/TOTP ở private-fixture.json ignored; owner review-010/only-a-test-password. Kiểm listener/cmdline trước dừng. Kết thúc push/đối chiếu remote/detached worktree Codex để nhả nhánh theo Agent.md §5, không merge develop/main, giữ cây E đang có thay đổi người dùng.
+
+## 21/12/2026 · Backend/010 US1 · Cổng gói và pin
+
+Nhánh `feature/backend-010-model-bundle-gates` từ `fix/backend-001-codex-live-review`/88c17ec, giữ UI gửi mẫu mới nhất; chưa merge develop/main. [Biên bản](../../reports/backend-010-us1.md). Đã có config/kho riêng, sidecar/hash/dấu duyệt ngoài gói, registry CAS, pin request/bundle/hash/env/nguồn bất biến, m13/lease budget, readiness owner/operator và frontend. T001 audit thiếu reports/fusion-evaluation.md; T002/T004 kiểm dựng đạt. T003/T005 có cổng kiểm và IN01–02 TESTED_SYNTHETIC, giữ mở loader/probe/gói thật. T006–T013 chưa làm; không đổi agent/training hoặc mở private upload/models/promote.
+
+Kiểm rộng225 đạt/2 lỗi/9 browser opt-in bỏ qua trong589,34s; sửa fixture DB06 và inventory hai route. Kiểm lại58 backend (36 ca010) đạt, contracts8/8 đạt8,66s ở tiến trình mới.232 ca riêng biệt đạt qua các lượt, không phải một lượt232/232. Build/typecheck, API frontend8/8, config local4/4, Ruff/Prettier/42 checksum/diff qua.16 bước HTTPS Vite→API gồm login/ready/gửi mẫu/retry cùng mã/COMPLETED/logout/operator VERIFIED nhưng runtime/private=false. CUA iab lại unavailable, browsers rỗng; open_in_codex queued, chưa kiểm UI trực quan, không Chrome cá nhân.
+
+Đã dump/kiểm TOC551 mục mỗi DB trước nâng hai public schema m13/72 bảng/READY; vetra giữ3 hồ sơ/3 P1, vetra_test giữ0/0. Backup ngoài Git tại `%LOCALAPPDATA%/VetraDeepfake/postgres/backups/m13-20261221T035740Z/`, SHA trong biên bản. Không restore. Preview https://localhost:5193/ và /staff/#van-hanh qua API8465 ở worktree backend-010-bundle-readiness; schema thử riêng, helper/metadata ignored artifacts/010-review. Owner review-010/only-a-test-password; operator/TOTP chỉ file private-fixture.json. API exec49649/PID36360, Vite exec38247/PID3488; kiểm listener/cmdline trước dừng, giữ preview cũ khác cổng.
+
+Kết thúc commit/push đúng phạm vi, xác minh remote và detached worktree Codex nhả nhánh theo Agent.md §5; chờ review, không merge. Cây E: có training người dùng đang dở, chỉ thêm bàn giao/kinh nghiệm, không switch/stash/reset/stage cây đó. Tiếp theo nối lại tab Codex kiểm bố cục/focus, nhận gói duyệt để đóng phần thật T003/T005 và tiếp tục T006 khi được yêu cầu.
+
+## 20/12/2026 · Đã review001 trực tiếp trong Codex
+
+Nhánh `fix/backend-001-codex-live-review` từ develop574729c, [báo cáo](../../reports/backend-001-codex-live-review.md). Browser iab đã nối được sau restart. Bật lại Postgres/API/Vite cũ trên schema thử, tạo tab mới cùng browser để thoát trang preview lỗi cũ; không Chrome cá nhân/CA/migration public. Đã thao tác UI gửi01, giữ02 để03 bị429/countdown, lỗi giữ qua30giây,503→retry, Escape busy/idle, hai lần dừng API sau commit202 và retry đúng mã, đóng/mở lại modal vẫn cùng mã, polling giữ ca và tự phục hồi.0 hồ sơ thừa do retry,1 P1;08 ABSTAIN/14 COMPLETED. Adapter frontend mới chỉ tại POST phân biệt chưa rõ tiếp nhận, giữ key/Retry-After hoặc chờ5giây; nút lỗi đổi Đóng thông báo để không hiểu nhầm đã hủy job. Không đổi backend/DB/agent/training.
+
+Frontend8/8, build/typecheck/Prettier/42 checksum/checkdiff và contracts8/8 trong11,61s đạt. Dữ liệu tổng hợp/chỉ viewport mặc định; không tuyên bố inference thật hoặc key bền sau reload. T008–T009 còn BLOCKED010/bundle/kho media thật. Tab Codex live giữ ở hồ sơ14 đã phục hồi. API PID25020/exec30256, Vite exec83928, helper artifacts/001-review/serve_resume.py và toàn bộ metadata ngoài Git, controls fault tắt/drain bật/hold0. Push nhánh rồi detached để nhả nhánh, chờ review, chưa merge develop/main. Giữ cây E: có training đang dở.
+
+
 ## 20/12/2026 · Merge001 vào develop
 
 Theo yêu cầu merge fix/backend-001-sample-retry-review/a67a1a2 (gồm feature001/27f516a) lên develop529fe4c. Merge sạch, mã sản phẩm bằng nguồn; chỉ thêm bốn tệp biên bản/bàn giao. [Báo cáo](../../reports/merge-backend-001-develop.md). Kiểm cây merge26/26 backend/contracts trong63,41s, API frontend4/4, build/typecheck, Ruff/42 checksum/git diff checks đạt. Ba lần đo tải1/2/4 nguồn không chạy lại. Không thay agent/training/migration/DB public/cây E: đang có thay đổi dở. Chỉ push develop, xác minh remote và detached worktree backend-001-develop-merge để nhả nhánh; main165d326 giữ nguyên.

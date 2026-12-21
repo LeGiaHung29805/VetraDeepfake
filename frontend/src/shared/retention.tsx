@@ -110,7 +110,7 @@ export function RetentionDialog({
         {busy ? 'Đang gửi…' : error ? 'Thử gửi lại mẫu' : 'Đã xem hạn lưu, gửi mẫu'}
       </button>
       <button className="secondary" disabled={busy} onClick={close}>
-        Hủy gửi
+        {error ? 'Đóng thông báo' : 'Hủy gửi'}
       </button>
     </dialog>
   )

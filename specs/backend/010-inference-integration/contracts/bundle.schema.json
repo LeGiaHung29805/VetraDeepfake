@@ -1,0 +1,308 @@
+{
+  "$defs": {
+    "Branch": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "M1",
+            "M2"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "target": {
+          "enum": [
+            "VISUAL",
+            "AUDIO"
+          ],
+          "title": "Target",
+          "type": "string"
+        },
+        "model_version": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Model Version",
+          "type": "string"
+        },
+        "final": {
+          "const": true,
+          "title": "Final",
+          "type": "boolean"
+        },
+        "weights": {
+          "$ref": "#/$defs/FileRef"
+        },
+        "class_order": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "enum": [
+                "REAL",
+                "FAKE"
+              ],
+              "type": "string"
+            },
+            {
+              "enum": [
+                "REAL",
+                "FAKE"
+              ],
+              "type": "string"
+            }
+          ],
+          "title": "Class Order",
+          "type": "array"
+        },
+        "fake_logit_sign": {
+          "enum": [
+            -1,
+            1
+          ],
+          "title": "Fake Logit Sign",
+          "type": "integer"
+        },
+        "transform_version": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Transform Version",
+          "type": "string"
+        },
+        "transform_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Transform Sha256",
+          "type": "string"
+        },
+        "aggregation_version": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Aggregation Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "target",
+        "model_version",
+        "final",
+        "weights",
+        "class_order",
+        "fake_logit_sign",
+        "transform_version",
+        "transform_sha256",
+        "aggregation_version"
+      ],
+      "title": "Branch",
+      "type": "object"
+    },
+    "FileRef": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "size": {
+          "minimum": 1,
+          "title": "Size",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "size"
+      ],
+      "title": "FileRef",
+      "type": "object"
+    },
+    "Fusion": {
+      "additionalProperties": false,
+      "properties": {
+        "strategy": {
+          "enum": [
+            "M3",
+            "M4"
+          ],
+          "title": "Strategy",
+          "type": "string"
+        },
+        "target": {
+          "const": "OR",
+          "title": "Target",
+          "type": "string"
+        },
+        "temperature": {
+          "exclusiveMinimum": 0,
+          "title": "Temperature",
+          "type": "number"
+        },
+        "calibration_version": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Calibration Version",
+          "type": "string"
+        },
+        "quality_version": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Quality Version",
+          "type": "string"
+        },
+        "parameters": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "maxProperties": 64,
+          "minProperties": 1,
+          "title": "Parameters",
+          "type": "object"
+        },
+        "threshold": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Threshold"
+        }
+      },
+      "required": [
+        "strategy",
+        "target",
+        "temperature",
+        "calibration_version",
+        "quality_version",
+        "parameters",
+        "threshold"
+      ],
+      "title": "Fusion",
+      "type": "object"
+    },
+    "Handoff": {
+      "additionalProperties": false,
+      "properties": {
+        "selection": {
+          "$ref": "#/$defs/FileRef"
+        },
+        "fusion_report": {
+          "$ref": "#/$defs/FileRef"
+        },
+        "paired_test": {
+          "$ref": "#/$defs/FileRef"
+        }
+      },
+      "required": [
+        "selection",
+        "fusion_report",
+        "paired_test"
+      ],
+      "title": "Handoff",
+      "type": "object"
+    },
+    "Identity": {
+      "additionalProperties": false,
+      "properties": {
+        "bundle_id": {
+          "format": "uuid",
+          "title": "Bundle Id",
+          "type": "string"
+        },
+        "environment": {
+          "enum": [
+            "research",
+            "inference-test"
+          ],
+          "title": "Environment",
+          "type": "string"
+        },
+        "pipeline_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Pipeline Id",
+          "type": "string"
+        },
+        "synthetic": {
+          "title": "Synthetic",
+          "type": "boolean"
+        },
+        "rights_ref": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Rights Ref",
+          "type": "string"
+        },
+        "approval_ref": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Approval Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "bundle_id",
+        "environment",
+        "pipeline_id",
+        "synthetic",
+        "rights_ref",
+        "approval_ref"
+      ],
+      "title": "Identity",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "inference-bundle/v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "identity": {
+      "$ref": "#/$defs/Identity"
+    },
+    "branches": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/Branch"
+        },
+        {
+          "$ref": "#/$defs/Branch"
+        }
+      ],
+      "title": "Branches",
+      "type": "array"
+    },
+    "fusion": {
+      "$ref": "#/$defs/Fusion"
+    },
+    "handoff": {
+      "$ref": "#/$defs/Handoff"
+    }
+  },
+  "required": [
+    "schema_version",
+    "identity",
+    "branches",
+    "fusion",
+    "handoff"
+  ],
+  "title": "Manifest",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
