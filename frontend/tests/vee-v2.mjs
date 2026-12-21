@@ -19,6 +19,18 @@ try {
   const errors = []
   page.on('pageerror', (error) => errors.push(error.message))
   const button = (name, tab = page) => tab.getByRole('button', { name, exact: true })
+  const keyButton = async (name, tab = page) => {
+    const control = button(name, tab)
+    await tab.waitForFunction(
+      (text) =>
+        [...document.querySelectorAll('button')].some(
+          (node) =>
+            node.textContent.trim() === text && !node.disabled && node.getClientRects().length > 0,
+        ),
+      name,
+    )
+    await control.press('Enter')
+  }
   const panel = 'Hướng dẫn xác minh'
   const advice = (tab = page) => tab.getByRole('region', { name: panel })
   const technical = page.getByRole('region', { name: 'Kết quả kỹ thuật' })
@@ -94,8 +106,7 @@ try {
   await second.goto(jobUrl)
   await button('Chốt hướng dẫn', second).waitFor()
   // Keep the stale version visible in the first page while the other page finalizes.
-  await button('Chốt hướng dẫn', second).focus()
-  await second.keyboard.press('Enter')
+  await keyButton('Chốt hướng dẫn', second)
   await advice(second).getByText('Đã chốt hướng dẫn.', { exact: true }).waitFor()
   const stale = button('Chốt hướng dẫn')
   const finalized = advice().getByText('Đã chốt hướng dẫn.', { exact: true })
@@ -189,17 +200,13 @@ try {
   await page.locator('#case-02').click()
   await button('Đã xem hạn lưu, gửi mẫu').click()
   await page.getByLabel('Chủ đề cần xác minh').selectOption('INSTALL')
-  await button('Bắt đầu cùng Vee').focus()
-  await page.keyboard.press('Enter')
-  await button('Bỏ qua').focus()
-  await page.keyboard.press('Enter')
+  await keyButton('Bắt đầu cùng Vee')
+  await keyButton('Bỏ qua')
   await button('Gửi câu trả lời').waitFor({ state: 'hidden' })
   await advice().getByText('Đã hỏi 1/3 câu', { exact: true }).waitFor()
-  await button('Dừng hỏi').focus()
-  await page.keyboard.press('Enter')
+  await keyButton('Dừng hỏi')
   await advice().getByText('Đã dừng hỏi thêm.', { exact: true }).waitFor()
-  await button('Chốt hướng dẫn').focus()
-  await page.keyboard.press('Enter')
+  await keyButton('Chốt hướng dẫn')
   await advice().getByText('Đã chốt hướng dẫn.', { exact: true }).waitFor()
   await fit()
   await page.goto(jobUrl)
