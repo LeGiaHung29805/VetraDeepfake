@@ -8,7 +8,7 @@ Mỗi hồ sơ phân tích có tối đa một phiên Vee v2. Dùng các đườ
 |---|---|---|
 | POST | `/api/v1/deepfake/vee/v2/sessions/{request_id}` | Tạo hoặc đọc lại phiên. Body là `{}` hoặc `{"topic":"SCREEN"}`. Nếu dùng POST để đọc lại, gửi cùng lựa chọn lúc tạo. |
 | GET | Cùng đường dẫn | Đọc phiên, câu đang mở và tư vấn hiện tại. Không cấp thêm lần hỏi hay tạo phiên. |
-| POST | Thêm `/commands` | Trả lời, bỏ qua, rút câu trả lời, dừng hỏi, chốt hoặc mở lại. |
+| POST | Thêm `/commands` | Trả lời, sửa, bỏ qua hoặc rút câu. Dừng, chốt, mở lại hoặc tự bổ sung ngữ cảnh. |
 
 `topic` gồm AUTH, PAYMENT, INSTALL hoặc SCREEN. Đây là thao tác có cấu trúc do người xem chọn để mở câu hỏi về một vấn đề. Ví dụ SCREEN dùng khi người xem muốn kiểm tra một yêu cầu chia sẻ màn hình trong tình huống hỗ trợ chưa xác minh. Hành động chỉ đổi khi có lựa chọn xác nhận hoặc căn cứ được hệ thống chấp nhận. Phiên này nhận tối đa một chủ đề mở đầu. Khi không chọn, Vee vẫn trả hướng dẫn theo dữ kiện đang có.
 
@@ -31,6 +31,12 @@ Gửi tới đường `/commands`. Lấy `bundle_digest`, `expected_version` và
 - Lệnh mới từ phiên bản cũ trả 409 và `current_version`. Cùng mã lệnh và nội dung giống nhau trả `accepted_version` cũ cùng phiên **hiện tại**. Cùng mã lệnh với nội dung khác trả 409. Thứ tự các lựa chọn trong cùng tập không ảnh hưởng việc nhận diện gửi lại.
 - Trường `question` có `issue`, mã câu, phạm vi việc, lý do hỏi và lựa chọn. Nếu căn cứ khẩn đến muộn, API ưu tiên PAUSE. Câu từng phát vẫn tính trong ngân sách và máy chủ từ chối đáp án đến sau.
 - Mỗi trạng thái được lưu nguyên tử cùng biên nhận. Bản đầu có phiên bản 0. Kho lưu phiên giữ mã cấu hình, lần phát và mã lựa chọn của bộ câu. Khi hồ sơ bị xóa vật lý, PostgreSQL xóa phiên và biên nhận phụ thuộc. Nếu tiến trình phục vụ đổi bộ cấu hình và không còn mã bộ cũ, API trả 409 `VEE_BUNDLE_UNAVAILABLE`. Giữ bộ tương thích khi nâng cấp để đọc tiếp phiên đang mở.
+
+## Tự bổ sung và sửa dữ kiện
+
+- `open_context` dùng `question_id`, `action_ref` và `operation` do server trả trong `context_options`. Có thể chọn Q07 để ghi nguồn còn xem được hoặc Q11 để cập nhật một thao tác cụ thể. Q11 ưu tiên hành động cùng phạm vi có căn cứ. Preview chưa có thao tác được xác nhận có thể chia phần nên Q11 ẩn PARTIAL và backend từ chối mã này.
+- Q07/Q11 chỉ có khi người dùng chọn. Cảnh báo PAUSE duy trì, hai câu tự mở không tiêu lượt chủ động và không nối câu chủ động sau khi trả lời. Với Q07, `source_hint` là hướng dẫn đối chiếu từ lựa chọn, không tạo sự kiện REPOST. Với Q11 DONE trên yêu cầu chia sẻ màn hình, chỉ thêm ngữ cảnh đã chia sẻ để cập nhật thẻ, giữ hành động và P1.
+- `replace` dùng cùng trường với `answer` và mã lần phát trong `answers[].edit_question`. Chỉ sửa một câu đã lưu khi phiên còn mở. Sau chốt phải mở sửa trước. Khi sửa hoặc rút, backend tính lại phạm vi, vô hiệu lời khai phụ thuộc và giữ bản ghi lịch sử. Q07 độc lập được giữ. Không phát lại câu tự động hay hoàn lượt hỏi.
 
 ## Kết quả kỹ thuật trong phiên
 

@@ -7,6 +7,8 @@
 - [ ] T006-3 · Thử ẩn tên với V2, báo chất lượng bản cục bộ riêng trước khi bật phần sinh.
 - [ ] T006-4 · Chạy ca đối chứng trên phiên bản đã ghim, lưu số quan sát, sai lệch và kết luận cho [M006](../metrics.md#m006).
 
+Đã hồi quy mẫu trước/sau thao tác trong [ca Q11](../../../backend/tests/test_vee_local_context.py) và [biên bản](../007-agent-evaluation/local-regression.md). Các điều kiện EXPLAIN vẫn thuộc phần thử riêng.
+
 **Thử lỗi** · Thay ý mà giữ trích dẫn, thêm URL, tự đổi hành động, lặp lời khuyên, xóa hồ sơ trong lúc chờ.
 Kiểm mẫu tài liệu không đóng các task triển khai.
 

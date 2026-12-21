@@ -2,6 +2,13 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { ApiError, call, W, type User } from '../history/server'
 
 export type VeeTopic = 'AUTH' | 'PAYMENT' | 'INSTALL' | 'SCREEN'
+type Operation = 'AUTH' | 'PAY' | 'FIRST' | 'INSTALL_REQUEST' | 'SCREEN_REQUEST'
+type ContextOption = {
+  question_id: 'Q07' | 'Q11'
+  action_ref: string
+  operation: Operation | null
+  label: string
+}
 export type VeeAdvice = {
   action_ref: string
   action: 'PAUSE' | 'VERIFY' | 'INSUFFICIENT' | 'NO_MATCH'
@@ -11,6 +18,7 @@ export type VeeQuestion = {
   issue: number
   question_id: string
   action_ref: string
+  active: boolean
   prompt: string
   reason: string
   help: string
@@ -32,10 +40,19 @@ export type Session = {
   } | null
   decision: VeeAdvice
   question: VeeQuestion | null
-  answers: { issue: number; question_id: string; action_ref: string; selections: string[] }[]
+  context_options?: ContextOption[]
+  source_hint?: string | null
+  answers: {
+    issue: number
+    question_id: string
+    action_ref: string
+    selections: string[]
+    edit_question?: VeeQuestion | null
+  }[]
 }
 type Command =
-  | { op: 'answer'; issue: number; selections: string[] }
+  | { op: 'answer' | 'replace'; issue: number; selections: string[] }
+  | ({ op: 'open_context' } & Omit<ContextOption, 'label'>)
   | { op: 'retract'; issue: number }
   | { op: 'stop' | 'finalize' | 'reopen' }
 type Intent = { path: string; body: object; key: string }

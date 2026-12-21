@@ -101,6 +101,23 @@ try {
   await page.reload()
   await advice().getByText('Q15 · Đã ghi lựa chọn', { exact: true }).waitFor()
   await technical.getByText('79%', { exact: true }).waitFor()
+  if (process.argv[3]) {
+    await advice().getByText('Tự bổ sung ngữ cảnh', { exact: true }).click()
+    await button('Cập nhật tiến độ chia sẻ màn hình').click()
+    const progress = page.getByRole('group', {
+      name: 'Bạn đã chia sẻ màn hình theo yêu cầu này chưa?',
+    })
+    await progress.getByRole('radio', { name: 'Đã thực hiện xong', exact: true }).check()
+    assert.equal(await progress.getByText('Đã thực hiện một phần', { exact: true }).count(), 0)
+    await keyButton('Gửi câu trả lời')
+    await advice().getByText('K39 · Bản 1 · TEST_R8', { exact: true }).waitFor()
+    await advice().getByText('Đã hỏi 1/3 câu', { exact: true }).waitFor()
+    await button('Sửa câu trả lời Q11').click()
+    await progress.getByRole('radio', { name: 'Tôi chưa bắt đầu chuẩn bị', exact: true }).check()
+    await keyButton('Lưu câu trả lời đã sửa')
+    await advice().getByText('K35 · Bản 1 · TEST_R8', { exact: true }).waitFor()
+    await technical.getByText('79%', { exact: true }).waitFor()
+  }
   const second = await context.newPage()
   second.on('pageerror', (error) => errors.push(error.message))
   await second.goto(jobUrl)
@@ -129,7 +146,13 @@ try {
   }
   await button('Mở lại để chỉnh sửa').click()
   await advice().getByText('Đã dừng hỏi thêm.', { exact: true }).waitFor()
+  await advice().getByText('Tự bổ sung ngữ cảnh', { exact: true }).click()
+  await button('Kiểm tra nguồn video').click()
+  await page.getByRole('radio', { name: 'Chỉ còn file video', exact: true }).check()
+  await keyButton('Gửi câu trả lời')
+  await advice().getByText('Q07 · Đã ghi lựa chọn', { exact: true }).waitFor()
   await button('Rút câu trả lời Q15').click()
+  await advice().getByText('Q07 · Đã ghi lựa chọn', { exact: true }).waitFor()
   await advice().getByText('Chưa đủ dữ kiện', { exact: true }).waitFor()
   await technical.getByText('79%', { exact: true }).waitFor()
   assert.equal(await question.count(), 0)
@@ -149,11 +172,14 @@ try {
   await technical.getByText('79%', { exact: true }).waitFor()
   await page.unroute('**' + sessionPath)
   const jobPattern = '**/jobs/' + rid
-  await page.route(jobPattern, async (route) => {
-    const response = await route.fetch()
-    const item = await response.json()
-    await route.fulfill({ response, json: { ...item, vee_protocol: 'V2_DISABLED' } })
-  })
+  const jobFixture = await page.evaluate(async (id) => {
+    const response = await fetch('/web/api/v1/deepfake/jobs/' + id, { cache: 'no-store' })
+    if (!response.ok) throw Error('Could not read technical fixture')
+    return response.json()
+  }, rid)
+  await page.route(jobPattern, (route) =>
+    route.fulfill({ json: { ...jobFixture, vee_protocol: 'V2_DISABLED' } }),
+  )
   await page.reload()
   await page.getByText('Phiên Vee v2 đang tạm tắt.', { exact: false }).waitFor()
   await technical.getByText('79%', { exact: true }).waitFor()
@@ -175,11 +201,9 @@ try {
       'Hệ thống dừng chấm điểm do thiếu tín hiệu phù hợp.',
     ],
   ]) {
-    await page.route(jobPattern, async (route) => {
-      const response = await route.fetch()
-      const item = await response.json()
-      await route.fulfill({ response, json: { ...item, state, technical: override } })
-    })
+    await page.route(jobPattern, (route) =>
+      route.fulfill({ json: { ...jobFixture, state, technical: override } }),
+    )
     await page.reload()
     await technical.getByText(text, { exact: true }).waitFor()
     assert.equal(await technical.getByText('79%', { exact: true }).count(), 0)

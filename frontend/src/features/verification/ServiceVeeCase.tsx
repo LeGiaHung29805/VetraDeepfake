@@ -38,6 +38,7 @@ export function ServiceVeeCase({
   const session = useVeeSession(item.request_id, workspace.user!, enabled, item.state)
   const [topic, setTopic] = useState<VeeTopic | ''>('')
   const [erase, setErase] = useState(false)
+  const [editIssue, setEditIssue] = useState<number>()
   const player = useRef<HTMLVideoElement>(null)
   const heading = useRef<HTMLHeadingElement>(null)
   const startedFocus = session.focus
@@ -59,7 +60,14 @@ export function ServiceVeeCase({
 
   const data = session.data
   const emergency = hasDirectAuth(item.events) || data?.decision.action === 'PAUSE'
-  const question = emergency || !askByDefault ? null : data?.question
+  const originalQuestion = data?.question
+  const editing = data?.answers.find((answer) => answer.issue === editIssue)
+  const editQuestion = editing?.edit_question
+  const question =
+    editQuestion ??
+    (originalQuestion && (!originalQuestion.active || (!emergency && askByDefault))
+      ? originalQuestion
+      : null)
   const technical = item.technical
   const earlyMessage =
     'Tạm dừng. Đừng cung cấp mã xác thực hoặc mật khẩu. Xác minh qua kênh bạn đã biết.'
@@ -203,6 +211,7 @@ export function ServiceVeeCase({
                     {data.state === 'FINALIZED' && <p>Đã chốt hướng dẫn.</p>}
                     {data.state === 'STOPPED' && <p>Đã dừng hỏi thêm.</p>}
                   </div>
+                  {data.source_hint && <p>{data.source_hint}</p>}
                   {data.knowledge?.simulated && (
                     <section className="vee-v2-decision" aria-label="Tri thức mô phỏng">
                       <h3>Tri thức mô phỏng</h3>
@@ -219,13 +228,38 @@ export function ServiceVeeCase({
                   )}
                   {question && (
                     <Question
-                      key={question.issue}
+                      key={editQuestion ? 'edit-' + question.issue : question.issue}
                       question={question}
                       disabled={disabled}
-                      answer={(selections) =>
-                        session.send({ op: 'answer', issue: question.issue, selections })
-                      }
+                      initial={editQuestion ? editing?.selections : undefined}
+                      cancel={editQuestion ? () => setEditIssue(undefined) : undefined}
+                      answer={(selections) => {
+                        setEditIssue(undefined)
+                        session.send({
+                          op: editQuestion ? 'replace' : 'answer',
+                          issue: question.issue,
+                          selections,
+                        })
+                      }}
                     />
+                  )}
+                  {!question && !!data.context_options?.length && (
+                    <details>
+                      <summary>Tự bổ sung ngữ cảnh</summary>
+                      <div className="actions">
+                        {data.context_options.map(({ label, ...option }) => (
+                          <button
+                            type="button"
+                            className="secondary"
+                            disabled={disabled}
+                            key={option.question_id + option.action_ref + option.operation}
+                            onClick={() => session.send({ op: 'open_context', ...option })}
+                          >
+                            {label}
+                          </button>
+                        ))}
+                      </div>
+                    </details>
                   )}
                   {data.answers.length > 0 && (
                     <section aria-label="Câu trả lời đã lưu">
@@ -234,6 +268,19 @@ export function ServiceVeeCase({
                         {data.answers.map((answer) => (
                           <li key={answer.issue}>
                             <span>{answer.question_id} · Đã ghi lựa chọn</span>
+                            {answer.edit_question && (
+                              <button
+                                type="button"
+                                className="link"
+                                disabled={disabled}
+                                onClick={() => {
+                                  setEditIssue(answer.issue)
+                                  heading.current?.focus()
+                                }}
+                              >
+                                Sửa câu trả lời {answer.question_id}
+                              </button>
+                            )}
                             {data.state !== 'FINALIZED' && (
                               <button
                                 className="link"
@@ -329,12 +376,16 @@ function Question({
   question,
   disabled,
   answer,
+  initial,
+  cancel,
 }: {
   question: VeeQuestion
   disabled: boolean
   answer: (codes: string[]) => void
+  initial?: string[]
+  cancel?: () => void
 }) {
-  const [codes, setCodes] = useState<string[]>([])
+  const [codes, setCodes] = useState<string[]>(initial ?? [])
   const single = question.max_choices === 1
   function change(code: string, checked: boolean) {
     if (!checked) {
@@ -381,15 +432,15 @@ function Question({
       </fieldset>
       <div className="actions">
         <button className="primary" disabled={disabled || codes.length < question.min_choices}>
-          Gửi câu trả lời
+          {cancel ? 'Lưu câu trả lời đã sửa' : 'Gửi câu trả lời'}
         </button>
         <button
           type="button"
           className="secondary"
           disabled={disabled}
-          onClick={() => answer(['SKIP'])}
+          onClick={cancel ?? (() => answer(['SKIP']))}
         >
-          Bỏ qua
+          {cancel ? 'Hủy sửa' : 'Bỏ qua'}
         </button>
       </div>
     </form>

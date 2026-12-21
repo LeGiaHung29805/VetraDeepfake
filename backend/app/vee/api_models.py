@@ -10,6 +10,7 @@ from ..inference.result import TechnicalWire
 
 Version = Annotated[int, Field(strict=True, ge=0, le=2**63 - 1)]
 Action = Literal["PAUSE", "VERIFY", "INSUFFICIENT", "NO_MATCH"]
+Operation = Literal["AUTH", "PAY", "FIRST", "INSTALL_REQUEST", "SCREEN_REQUEST"]
 Code = Annotated[str, Field(min_length=1, max_length=40, pattern=r"^[A-Z][A-Z0-9_]*$")]
 
 
@@ -29,9 +30,16 @@ class VeeCommand(VeeData):
 
 
 class VeeAnswerInput(VeeCommand):
-    op: Literal["answer"]
+    op: Literal["answer", "replace"]
     issue: Version
     selections: list[Code] = Field(min_length=1, max_length=5)
+
+
+class VeeContextInput(VeeCommand):
+    op: Literal["open_context"]
+    question_id: Literal["Q07", "Q11"]
+    action_ref: Code
+    operation: Operation | None = None
 
 
 class VeeRetractInput(VeeCommand):
@@ -44,7 +52,7 @@ class VeeStateInput(VeeCommand):
 
 
 VeeCommandInput = Annotated[
-    VeeAnswerInput | VeeRetractInput | VeeStateInput, Field(discriminator="op")
+    VeeAnswerInput | VeeContextInput | VeeRetractInput | VeeStateInput, Field(discriminator="op")
 ]
 
 
@@ -79,6 +87,7 @@ class VeeQuestion(VeeData):
     issue: Version
     action_ref: str
     question_id: str
+    active: bool
     prompt: str
     reason: str
     help: str
@@ -96,11 +105,19 @@ class VeeAdvice(VeeData):
     text: str
 
 
+class VeeContextOption(VeeData):
+    question_id: Literal["Q07", "Q11"]
+    action_ref: str
+    operation: Operation | None
+    label: str
+
+
 class VeeAcceptedAnswer(VeeData):
     issue: Version
     question_id: str
     action_ref: str
     selections: list[str]
+    edit_question: VeeQuestion | None
 
 
 class VeeKnowledgeCard(VeeData):
@@ -129,4 +146,6 @@ class VeeSessionView(VeeData):
     decision: VeeAdvice
     decisions: list[VeeAdvice]
     question: VeeQuestion | None
+    context_options: list[VeeContextOption]
+    source_hint: str | None = None
     answers: list[VeeAcceptedAnswer]

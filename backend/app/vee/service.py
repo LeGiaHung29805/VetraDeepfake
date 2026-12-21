@@ -11,6 +11,7 @@ from . import sample_knowledge
 from .api_inputs import initial_scopes, technical, with_current_evidence
 from .api_models import VeeSessionView
 from .bundle import PROFILE, load_bundle
+from .context_questions import OPERATIONS, SOURCE_HINTS, question_for_issue
 from .engine import Scope
 from .protocol import require_protocol
 from .session import Answer, Issue, Session
@@ -101,6 +102,30 @@ def _advice(hit):
     return {key: getattr(hit, key) for key in ("action_ref", "action", "rule", "template", "text")}
 
 
+def _question(questions, issue):
+    row = question_for_issue(questions, issue)
+    return {
+        "issue": issue.number,
+        "action_ref": issue.action_ref,
+        "question_id": issue.question_id,
+        "active": issue.active,
+        **{
+            key: row[key]
+            for key in (
+                "prompt",
+                "reason",
+                "help",
+                "min_choices",
+                "max_choices",
+                "exclusive",
+            )
+        },
+        "options": [
+            {"code": option["code"], "label": option["label"]} for option in row["options"]
+        ],
+    }
+
+
 def _view(c, case, bundle, state, *, accepted=None, sample_kb=False):
     current = with_current_evidence(c, case, state)
     hits = current.result(bundle)
@@ -120,27 +145,37 @@ def _view(c, case, bundle, state, *, accepted=None, sample_kb=False):
                     for card in cards
                 ],
             }
-    question = None
-    if state.open_issue and hits[0].action != "PAUSE":
-        issue = state.open_issue
-        row = next(q for q in bundle.questions if q["id"] == issue.question_id)
-        question = dict(
-            issue=issue.number,
-            action_ref=issue.action_ref,
-            question_id=issue.question_id,
-            **{
-                key: row[key]
-                for key in (
-                    "prompt",
-                    "reason",
-                    "help",
-                    "min_choices",
-                    "max_choices",
-                    "exclusive",
-                )
-            },
-            options=[{"code": o["code"], "label": o["label"]} for o in row["options"]],
-        )
+    active_visible = hits[0].action != "PAUSE"
+    questions = {row["id"]: row for row in bundle.questions}
+    issue = state.open_issue
+    question = (
+        _question(questions, issue) if issue and (active_visible or not issue.active) else None
+    )
+    scope_order = {scope.action_ref: i for i, scope in enumerate(current.project(bundle), 1)}
+    context = current.context_options(bundle, active_visible=active_visible)
+    repeated = {
+        operation
+        for _, _, operation in context
+        if operation and sum(item[2] == operation for item in context) > 1
+    }
+    options = [
+        {
+            "question_id": qid,
+            "action_ref": ref,
+            "operation": operation,
+            "label": (
+                "Kiểm tra nguồn video"
+                if operation is None
+                else "Cập nhật tiến độ "
+                + OPERATIONS[operation]
+                + (f" · Việc {scope_order[ref]}" if operation in repeated else "")
+            ),
+        }
+        for qid, ref, operation in context
+    ]
+    access = next(
+        (answer.codes[0] for answer in state.answers if answer.issue.question_id == "Q07"), None
+    )
     value = VeeSessionView(
         request_id=case.request_id,
         profile=PROFILE,
@@ -154,12 +189,15 @@ def _view(c, case, bundle, state, *, accepted=None, sample_kb=False):
         decision=_advice(hits[0]),
         decisions=[_advice(hit) for hit in hits],
         question=question,
+        context_options=options,
+        source_hint=SOURCE_HINTS.get(access),
         answers=[
             {
                 "issue": a.issue.number,
                 "question_id": a.issue.question_id,
                 "action_ref": a.issue.action_ref,
                 "selections": a.codes,
+                "edit_question": None if state.finalized else _question(questions, a.issue),
             }
             for a in state.answers
             if a.codes != ("SKIP",)
@@ -251,11 +289,27 @@ def _apply(body, state, bundle):
         return state.reopen(bundle, body.expected_version)
     if state.finalized:
         raise Problem(409, "VEE_FINALIZED", current=state.version)
+    if body.op == "open_context":
+        choice = (body.question_id, body.action_ref, body.operation)
+        try:
+            return state.open_context(
+                bundle,
+                body.expected_version,
+                choice,
+                active_visible=state.result(bundle)[0].action != "PAUSE",
+            )
+        except ValueError:
+            raise Problem(409, "VEE_CONTEXT_UNAVAILABLE", current=state.version) from None
+    if body.op == "replace":
+        try:
+            return state.edit_answer(bundle, body.expected_version, body.issue, body.selections)
+        except ValueError:
+            raise Problem(422, "VEE_INVALID_SELECTION") from None
     if body.op == "answer":
         if (
             not state.open_issue
             or state.open_issue.number != body.issue
-            or state.result(bundle)[0].action == "PAUSE"
+            or (state.open_issue.active and state.result(bundle)[0].action == "PAUSE")
         ):
             raise Problem(409, "VEE_ISSUE_CLOSED", current=state.version)
         try:
