@@ -1,6 +1,6 @@
 # Backend · Kế hoạch cho đề tài VetraDeepfake
 
-**Backend/010 US1** · [Kiểm gói và ghim phiên bản](010-inference-integration/integration.md): cấu hình riêng, schema sidecar, hash/dấu duyệt ngoài gói, registry CAS, m13 và frontend readiness. IN01–02 kiểm bằng dữ liệu dựng; thiếu báo cáo/gói được duyệt và loader/probe thật nên T003/T005 giữ mở phần thật. T006–T013 chưa triển khai. [Bằng chứng](../../reports/backend-010-us1.md).
+**Backend/010 US1–US2** · [Kiểm gói/ghim](010-inference-integration/integration.md), [kênh/Fusion/kết quả](010-inference-integration/us2.md): m13, schema sidecar, hash/dấu duyệt, registry CAS và frontend readiness/chi tiết tín hiệu. IN01–05 đã kiểm dựng; T007/T008 có mã và API đọc, T003/T005/T006/T009 giữ mở phần thật do thiếu báo cáo/gói duyệt/native transform. T010–T013 chưa triển khai. [Bằng chứng US2](../../reports/backend-010-us2.md).
 
 **Backend/009 T021–T024** · [Tích hợp](009-backend-foundation/integration.md): hợp đồng máy đọc API/web, thông báo hạn trước gửi, receipt xóa và diễn tập nâng m11/phục hồi cô lập. Frontend đọc cùng policy và trạng thái dọn. [Bằng chứng và giới hạn](../../reports/backend-009-completion.md). Chỉ dữ liệu tổng hợp; models/promote vẫn bị chặn theo điều kiện vận hành.
 

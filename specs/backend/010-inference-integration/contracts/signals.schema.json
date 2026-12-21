@@ -1,0 +1,168 @@
+{
+  "$defs": {
+    "SignalChannel": {
+      "additionalProperties": false,
+      "properties": {
+        "channel": {
+          "enum": [
+            "VISUAL",
+            "AUDIO"
+          ],
+          "title": "Channel",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "OK",
+            "DEGRADED",
+            "MISSING",
+            "NOT_RECORDED"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "model_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Model Version"
+        },
+        "quality": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Quality"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reason"
+        }
+      },
+      "required": [
+        "channel",
+        "status",
+        "model_version",
+        "quality",
+        "reason"
+      ],
+      "title": "SignalChannel",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "inference-signals/v1",
+      "default": "inference-signals/v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "request_id": {
+      "format": "uuid",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "source": {
+      "enum": [
+        "ILLUSTRATIVE",
+        "TEST_ONLY",
+        "MODEL"
+      ],
+      "title": "Source",
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "B1",
+        "B2",
+        "B3",
+        "NONE"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "OK",
+        "DEGRADED",
+        "ABSTAIN"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "p1": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "P1"
+    },
+    "channels": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/SignalChannel"
+        },
+        {
+          "$ref": "#/$defs/SignalChannel"
+        }
+      ],
+      "title": "Channels",
+      "type": "array"
+    },
+    "fusion_state": {
+      "enum": [
+        "NOT_RECORDED",
+        "NOT_APPLICABLE"
+      ],
+      "title": "Fusion State",
+      "type": "string"
+    },
+    "missing_reasons": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Missing Reasons",
+      "type": "object"
+    }
+  },
+  "required": [
+    "request_id",
+    "source",
+    "mode",
+    "status",
+    "p1",
+    "channels",
+    "fusion_state",
+    "missing_reasons"
+  ],
+  "title": "SignalSummary",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

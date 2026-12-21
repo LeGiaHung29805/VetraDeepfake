@@ -1,6 +1,8 @@
 # Nghiệm thu 010
 
-US1 đã có bộ kiểm dựng tại backend/tests/test_inference_bundle.py, xem [tích hợp](integration.md) và [biên bản](../../../reports/backend-010-us1.md). Dùng [môi trường thử riêng](../../../backend/RUNBOOK.md), kho tạm riêng và gói có phê duyệt nghiên cứu. Không dùng bộ test chính thức để điều chỉnh dung sai. Thiếu gói hoặc quyền thì báo BLOCKED cho kiểm thật. Kiểm bằng dữ liệu dựng ghi TESTED_SYNTHETIC riêng. IN03–07 chưa triển khai; không chạy lệnh đầy đủ cuối trang trước khi có các module tương ứng.
+US1 có bộ kiểm dựng tại backend/tests/test_inference_bundle.py; US2 có IN03–05 dựng tại test_inference_parity.py và test_inference_signals.py. Xem [US2](us2.md) và [biên bản](../../../reports/backend-010-us2.md). Dùng [môi trường thử riêng](../../../backend/RUNBOOK.md), kho tạm riêng và gói có phê duyệt nghiên cứu. Không điều chỉnh dung sai trên test chính thức. Thiếu gói/quyền thì BLOCKED kiểm thật. IN06–07 chưa triển khai; không chạy lệnh đầy đủ cuối trang trước khi có các module tương ứng.
+
+Kiểm phần hiện có từ gốc: `python -m pytest backend/tests/test_inference_bundle.py backend/tests/test_inference_parity.py backend/tests/test_inference_signals.py tests/contracts -q -p no:cacheprovider`. Frontend: `npm --prefix frontend run test:inference-signals`, `npm --prefix frontend run build`. Không cần thêm thư viện mô hình cho các ca dựng.
 
 | Ca | Thao tác | Kết quả bắt buộc |
 |---|---|---|

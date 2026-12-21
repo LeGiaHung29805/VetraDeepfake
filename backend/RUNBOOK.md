@@ -1,5 +1,7 @@
 # Vetra Backend 001–010 · Môi trường mẫu
 
+**010 US2** · [Kênh/Fusion/kết quả](../specs/backend/010-inference-integration/us2.md), [bằng chứng](../reports/backend-010-us2.md). T007/T008 có kiểm số/ánh xạ và API đọc signals cho owner; frontend tại Tùy chọn hồ sơ → Chi tiết kỹ thuật. Không thêm bảng/migration, vẫn m13/72 bảng. T006 native transform/loader và T009 clip/gói thật còn BLOCKED; T010 chưa nối worker. Không cài thư viện model hoặc mở nhận tệp riêng để chạy bộ kiểm dựng.
+
 **010 US1 · m13** · [Cấu hình, registry và trạng thái frontend](../specs/backend/010-inference-integration/integration.md), [biên bản](../reports/backend-010-us1.md). Không thêm bảng; ghim hash/môi trường bất biến và ngân sách lease vào bảng hiện có. Sao lưu/kiểm TOC trước nâng m12→m13, hai database vẫn 72 bảng public. Không bật config suy luận bằng fixture để thay gói thật. Đăng ký gói chỉ kiểm metadata/artifact; bộ chạy mô hình và nhận video riêng vẫn đóng. Operator xem điều kiện tại **Vận hành → Sức khỏe dịch vụ**.
 
 **009 T021–T024 · m11** · [Hợp đồng, hạn lưu và phục hồi](../specs/backend/009-backend-foundation/integration.md) · [Biên bản kiểm](../reports/backend-009-completion.md). m11 thêm `retention_policy_heads`, `recovery_state`, snapshot hạn và trạng thái biên nhận; tổng 70 bảng public gồm alembic_version. Sao lưu và kiểm TOC trước nâng, chạy backfill theo lô sau nâng. Hạn thử không phải phê duyệt nhận tệp cá nhân.

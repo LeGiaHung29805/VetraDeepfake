@@ -1,6 +1,6 @@
 # Công việc 010 · Tích hợp suy luận
 
-[Spec](spec.md) · [Plan](plan.md) · [IN01–07](quickstart.md) · [Triển khai US1](integration.md) · Đường dẫn tính từ gốc repo. US1 có mã và kiểm dựng; chưa nghiệm thu suy luận thật.
+[Spec](spec.md) · [Plan](plan.md) · [IN01–07](quickstart.md) · [US1](integration.md) · [US2](us2.md) · Đường dẫn tính từ gốc repo. US1/US2 có mã và kiểm dựng; chưa nghiệm thu suy luận thật.
 
 ## 1. Chuẩn bị
 - [x] T001 FR-01 · Kiểm biên bản training/004 T009 và quyền trong reports/fusion-evaluation.md. Ghi phạm vi và tình trạng thiếu gói vào reports/acceptance.md. **Đã audit: thiếu báo cáo/gói duyệt, BLOCKED kiểm thật; không xác nhận quyền từ dữ liệu dựng.**
@@ -17,9 +17,11 @@ T003 đã có schema/kiểm dữ liệu, hash artifact, dấu duyệt ngoài gó
 
 ## 4. US2 · Tái lập tín hiệu và P1
 - [ ] T006 [P] [US2] FR-03 · Tái lập biến đổi và điểm từng kênh trong backend/app/inference/channels.py theo [data-model.md](data-model.md) `Measurement.channels`.
-- [ ] T007 [P] [US2] FR-03, FR-04 · Ánh xạ M3/M4, hiệu chuẩn và thiếu kênh trong backend/app/inference/fusion.py theo [data-model.md](data-model.md) `Measurement.technical`. Kiểm bằng logit định trước.
-- [ ] T008 [US2] FR-05 · Liên kết kết quả và mã thiếu ở backend/app/inference/result.py theo [data-model.md](data-model.md) `Measurement.evidence` và hợp đồng 005. Kiểm schema v4.4 trước trả.
+- [x] T007 [P] [US2] FR-03, FR-04 · Ánh xạ M3/M4, hiệu chuẩn và thiếu kênh trong backend/app/inference/fusion.py theo [data-model.md](data-model.md) `Measurement.technical`. Kiểm bằng logit định trước. **TESTED_SYNTHETIC; không fit/chọn lại tham số.**
+- [x] T008 [US2] FR-05 · Liên kết kết quả và mã thiếu ở backend/app/inference/result.py theo [data-model.md](data-model.md) `Measurement.evidence` và hợp đồng 005. Kiểm schema v4.4 trước trả. **Đã có compose/resolve bằng chứng/API đọc/frontend; commit worker thuộc T010.**
 - [ ] T009 [US2] SC-03, SC-04, SC-05 · So tham chiếu và quyền bằng IN03–05 ở backend/tests/test_inference_parity.py. Kiểm riêng phần đã nối của 002, 005.
+
+T006 có adapter binding/chuẩn hóa/gộp/phân loại lỗi, nhưng thiếu native transform/loader thật để xác nhận FPS/PTS/crop/resample/thiết bị; không đánh dấu xong từ callback dựng. T009 có IN03–05 dựng, Decimal tham chiếu/tolerance khóa trước, kiểm quyền và bất biến P1; clip/gói thật còn BLOCKED. 002/005 với gói mới chưa hỗ trợ, đã kiểm và báo riêng. [Thiết kế US2](us2.md) · [Bằng chứng](../../../reports/backend-010-us2.md).
 
 ## 5. US3 · Hoàn tất và phục hồi
 - [ ] T010 [P] [US3] FR-05, FR-06 · Nối worker tại backend/app/jobs/runner.py và backend/app/jobs/leases.py, kiểm heartbeat, giao dịch ghi một lần và dọn tệp. Đồng triển khai với 001 T003.

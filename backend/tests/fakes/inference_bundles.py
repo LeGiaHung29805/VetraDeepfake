@@ -12,7 +12,7 @@ def canonical(value):
     ).encode()
 
 
-def fixture(tmp_path):
+def fixture(tmp_path, *, aggregation="aggregate-1"):
     root = tmp_path / "bundles"
     root.mkdir()
     report = tmp_path / "approval-report.md"
@@ -66,7 +66,7 @@ def fixture(tmp_path):
                     "fake_logit_sign": 1,
                     "transform_version": "transform-1",
                     "transform_sha256": "1" * 64,
-                    "aggregation_version": "aggregate-1",
+                    "aggregation_version": aggregation,
                 }
             )
         fusion = {

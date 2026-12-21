@@ -1,5 +1,31 @@
 # Tiếp tục train VetraDeepfake
 
+## 21/12/2026 · Merge010 US2 và sửa UI vào develop
+
+Merge no-ff fix/backend-010-signal-ui-review/262a14a vào develop/a7eb0d4 theo yêu cầu; gồm US2/fdf2007. [Biên bản](../../reports/merge-backend-010-signals-develop.md). Không xung đột, mã sản phẩm bằng cây nguồn.112/112 backend/contracts đạt111,69s;16/16 frontend, build/typecheck/42 checksum/diff qua. Chỉ push develop/đối chiếu remote và detached nhả branch, main165d326 giữ nguyên. Không migration/public DML/agent/training/CA hoặc đổi preview5194. Yêu cầu còn lại: làm tiếp specs010 US3 trên feature mới từ develop sau merge; gói/loader thật vẫn BLOCKED. Giữ cây E đang có thay đổi.
+
+## 21/12/2026 · Review010 US2 trực tiếp trong Codex
+
+Nhánh `fix/backend-010-signal-ui-review` từ feature/backend-010-channels-fusion-results/fdf2007; [biên bản](../../reports/backend-010-signal-ui-review.md). Browser iab đã nối được. Tab cũ trắng do Vite dừng, khởi động lại frontend5194/API8466 và resume đúng schema thử cũ, không DDL/reseed cũ hoặc CA/install. Tab lỗi cũ kẹt trang nội bộ nên dùng tab mới cùng browser Codex, không Chrome cá nhân.
+
+Đã sửa hai lỗi: ServiceCase thiếu nút Tùy chọn hồ sơ khi chưa có ctx/hết hạn; Verification diễn giải UNSUPPORTED_PIN thành xung đột dữ liệu. Nay vẫn đọc được Chi tiết kỹ thuật khi 002 chưa hỗ trợ, thông báo rõ nguyên nhân và chỗ xem kết quả. Chỉ hai tệp UI; không sửa agent/training/backend/API/schema hoặc bật model/upload thật.
+
+Đã thao tác UI B1/B2/B3/NONE, NOT_RECORDED, q0%, thiếu/giới hạn từng kênh, nhãn ILLUSTRATIVE/TEST_ONLY, Fusion metadata chưa lưu; tắt API→lỗi→resume/thử lại; logout/đổi chủ→không thấy hồ sơ cũ; Enter/Escape/focus/modal trong viewport mặc định. Thêm bốn ca render minh họa và một ca numeric compose TEST_ONLY ở schema thử, không native ML.13/13 backend/contracts đạt29,45s;16/16 frontend, build/typecheck/Prettier/42 checksum/diff qua;8 P1 trước/sau không đổi. Không cộng lại112 ca lượt triển khai hoặc nhận là nghiệm thu mô hình thật.
+
+Preview https://localhost:5194/ giữ tab mới ở Chi tiết kỹ thuật TEST_ONLY. Owner review-010-us2/only-a-test-password. API PID25688/exec1957, Vite PID1656/exec74189; kiểm listener/cmdline trước dừng. artifacts/010-us2/serve_resume.py và private-ui-cases.json/log/helper ignored; không sửa preview5193. Phần UI nay đã review, T006/T009 thật vẫn BLOCKED gói/quyền/tham chiếu; metadata Fusion ghi một lần thuộc T010. Push/đối chiếu remote/detached nhả nhánh theo Agent.md của worktree §5, không merge develop/main, giữ cây E của người dùng.
+
+## 21/12/2026 · Backend/010 US2 · Kênh, Fusion và kết quả
+
+Nhánh `feature/backend-010-channels-fusion-results` từ develop/a7eb0d4. [Biên bản](../../reports/backend-010-us2.md). Đã có channels binding theo hash trọng số/transform/quality/class/device/dtype, chuẩn hóa/gộp và lỗi tách thiếu tín hiệu; fusion M3/M4/T/bốn mode; compose/wire Technical v4.4, context ràng buộc request/digest/duration/bundle/hash, resolve bằng chứng trong DB; API owner GETsignals và frontend Chi tiết kỹ thuật. Không thêm migration/bảng, vẫn m13/72; không sửa agent/training, không cài thư viện model hoặc nạp checkpoint.
+
+T007/T008 có mã và TESTED_SYNTHETIC, đánh dấu xong phần thuật toán/ánh xạ. T006 chỉ cổng native adapter/chuẩn hóa, chưa transform/loader thật; T009 có IN03–05 dựng, chưa clip/gói thật; giữ hai task mở. Reports/fusion-evaluation.md vẫn thiếu. 002 với inference-test UNSUPPORTED_PIN, 005 NO_MANIFEST: đã kiểm và ghi BLOCKED riêng; T010–T013 chưa triển khai. Runtime/private upload và promotion vẫn đóng.
+
+112/112 backend/contracts đạt117,53s; frontend signals4/4, status4/4, API errors8/8, build/typecheck/Ruff/Prettier/42 checksum/diff qua. Có Decimal60 số/tolerance1e-5 khóa trước, threshold≥/không làm tròn, class/sign/weights-binding, lỗi memory/device/timeout, bốn mode, schema Technical/Assessment, hai chủ cùng byte, ID bằng chứng thật bị tráo, P1 bất biến qua chốt/mở sửa. Lượt108/108 và các lượt hẹp có trùng, không cộng số.
+
+Preview mới https://localhost:5194/ (API8466), schema UUID thử/kho TEST_ONLY riêng tại worktree backend-010-channels-fusion; helper/evidence ignored artifacts/010-us2. Owner review-010-us2/only-a-test-password; các tài khoản/schema/TOTP/case IDs trong private-*.json. API PID26284/exec93015; Vite PID25536/exec13674, kiểm listener/cmdline trước dừng.25 bước HTTPS thật system trust qua Vite: readsignals, same-key same-id, 01=.79,08 ABSTAIN/null, cùng byte khác chủ đọc chéo404, client score400/POSTsignals405, xóa404/logout401, không giả q/Fusion khi chưa lưu. Đây là fixture, không phải chạy model thật. Preview5193 cũ giữ nguyên.
+
+Open_in_codex queued, sau kernel reset getBrowser(iab) vẫn unavailable; chưa review DOM/ảnh/focus/modal mới, không Chrome cá nhân. Cần browser bridge hoạt động để review UI; cần gói duyệt/native adapter/clip tham chiếu để đóng T006/T009 thật. Kết thúc push/đối chiếu remote/detached nhả branch theo Agent.md §5, không merge develop/main; giữ cây E đang có thay đổi người dùng.
+
 ## 21/12/2026 · Merge010 vào develop theo yêu cầu
 
 Merge no-ff `fix/backend-010-local-review`/bb1d84b vào develop574729c trong worktree backend-010-develop-merge; gồm nền010/4ccb533 và sửa gửi mẫu88c17ec. [Biên bản](../../reports/merge-backend-010-develop.md). Không xung đột; mã sản phẩm khớp cây nguồn, chỉ thêm biên bản và hai tệp bàn giao/kinh nghiệm. Kiểm trên cây merge65/65 backend/contracts trong77,37s; frontend thông báo4/4, API errors8/8, config local4/4, build/typecheck/Ruff/42 checksum/diff qua.

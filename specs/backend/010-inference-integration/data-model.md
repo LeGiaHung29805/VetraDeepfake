@@ -14,3 +14,5 @@ Tái sử dụng [quan hệ 009](../009-backend-foundation/data-model.md). Các 
 | `Comparison.run` | Gói, tập ngoài train và hash, thiết bị, cấu hình, dung sai khóa trước, sai lệch từng đại lượng, số ca lệch trạng thái và kết luận. Báo cáo công khai chỉ chứa số tổng hợp và mã đã lược. |
 
 Bundle đã được phê duyệt có thể được chọn hoặc rút khỏi phục vụ. Đổi con trỏ chỉ áp dụng hồ sơ mới. Nếu gói cũ bị cấm sử dụng, dừng xử lý và báo lỗi, không tự đổi gói. Vòng đời job và xóa theo 009.
+
+US2 ánh xạ Measurement.channels thành hai Channel trong Measurement.predictions, có request/digest/duration/bundle/hash khi đo; context phải khớp trước compose. model_predictions lưu hàng kênh, p1_assessments lưu P1; evidence_items được resolve bằng khóa cùng hồ sơ. Không thêm bảng/migration. SignalSummary chỉ đọc các trường đã lưu, NOT_RECORDED khi thiếu; metadata Fusion/g chưa lưu thuộc bước commit T010. [Biên adapter và dữ liệu US2](us2.md).

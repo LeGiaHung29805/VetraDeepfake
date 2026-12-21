@@ -1,0 +1,97 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "enum": [
+        "M1",
+        "M2"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "model_version": {
+      "title": "Model Version",
+      "type": "string"
+    },
+    "weights_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Weights Sha256",
+      "type": "string"
+    },
+    "transform_version": {
+      "title": "Transform Version",
+      "type": "string"
+    },
+    "transform_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Transform Sha256",
+      "type": "string"
+    },
+    "aggregation_version": {
+      "title": "Aggregation Version",
+      "type": "string"
+    },
+    "quality_version": {
+      "title": "Quality Version",
+      "type": "string"
+    },
+    "class_order": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "enum": [
+            "REAL",
+            "FAKE"
+          ],
+          "type": "string"
+        },
+        {
+          "enum": [
+            "REAL",
+            "FAKE"
+          ],
+          "type": "string"
+        }
+      ],
+      "title": "Class Order",
+      "type": "array"
+    },
+    "device": {
+      "enum": [
+        "cpu",
+        "cuda"
+      ],
+      "title": "Device",
+      "type": "string"
+    },
+    "dtype": {
+      "enum": [
+        "float32",
+        "float16"
+      ],
+      "title": "Dtype",
+      "type": "string"
+    },
+    "synthetic": {
+      "title": "Synthetic",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "kind",
+    "model_version",
+    "weights_sha256",
+    "transform_version",
+    "transform_sha256",
+    "aggregation_version",
+    "quality_version",
+    "class_order",
+    "device",
+    "dtype",
+    "synthetic"
+  ],
+  "title": "AdapterBinding",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
