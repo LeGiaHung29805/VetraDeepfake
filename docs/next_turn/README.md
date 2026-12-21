@@ -1,5 +1,11 @@
 # Tiếp tục train VetraDeepfake
 
+## 22/12/2026 · Vee V2 · Tự bổ sung và sửa dữ kiện
+
+Nhánh `feature/agent-vee-local-session-and-evaluation` từ develop `4a7e1f6`. Vee cho tự mở Q07 và Q11, sửa lựa chọn của lần phát đã lưu, rút dữ kiện phụ thuộc và giữ P1. Q07 hướng dẫn theo nguồn còn truy cập được. Q11 gắn thao tác và cập nhật lời dẫn/thẻ sau khi thực hiện. Ví dụ Q15 Có dùng K35, Q11 xác nhận đã chia sẻ chuyển K39, sửa lại tiến độ về chưa bắt đầu khôi phục K35. Tự mở hai câu này không tính thêm vào ngân sách.
+
+[Bằng chứng đối chứng](../../specs/agent/007-agent-evaluation/local-regression.md) ghi 100 ca chính sách, 33 ca hỏi và 20 cặp tri thức. QB-B, chấm mù thật và số đo thực nghiệm vẫn mở. [Phiếu cần duyệt](https://github.com/LeGiaHung29805/VetraDeepfake/blob/docs/agent-vee-next-review/specs/agent/review-next.md) tách ba quyết định về phát hành tri thức, EXPLAIN và đội đánh giá. Phạm vi lượt này giữ ML/DL và luồng phân tích thật.
+
 ## 22/12/2026 · Agent 005 · K35 trên preview Vee V2
 
 Nhánh `feature/agent-005-vee-sample-kb` từ develop `93d64b3`. Preview chạy tại https://localhost:8443/ với cả hai cờ V2 và KB mẫu. Tạo hồ sơ mẫu mới, Q15 Có → R08 VERIFY + K35 v1 TEST_R8. Sau chốt và tải lại, P1 dựng còn 0,79 và thẻ hiện dưới nhãn tri thức mô phỏng. Dùng hồ sơ mới để thử vì phiên cũ giữ bộ ghim ban đầu. Tài khoản, mã hồ sơ và ảnh nằm ngoài repo.

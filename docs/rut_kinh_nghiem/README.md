@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 22/12/2026 · Vee V2 · Lưu đúng ngữ cảnh sau thao tác
+
+Câu Q11 dùng lần phát riêng, gắn đúng thao tác và ghi tín hiệu hoàn thành cho lời hướng dẫn. Sau khi sửa Q15, dẫn xuất từ Q11 cùng thao tác bị vô hiệu, còn nguồn truy cập từ Q07 được giữ. Chặn PARTIAL do preview chưa xác nhận thao tác có thể chia phần. Ca trình duyệt mô phỏng trạng thái kỹ thuật bằng bản phản hồi đã đọc để tránh fetch lại khi chuyển tab TLS trên Windows. Không gộp benchmark dữ liệu dựng với đánh giá trên tập độc lập.
+
 ## 22/12/2026 · Agent 005 · Giữ P1 khi rút thẻ mô phỏng
 
 Ghim hash bộ TEST_R8 ở phiên mới. Thẻ là dữ liệu hiển thị, không lưu trong biên nhận hay tính lại luật theo nó. API chỉ chiếu phần nội dung Vetra biên soạn khi hồ sơ mẫu có quyền và cờ được bật. Namespace thu hồi mẫu theo tổ chức độc lập kho đã phát hành. Đọc danh sách hiện hành mỗi lần trả và kiểm lại khi trang đang hiển thị thẻ. Chạy tuần tự các bộ kiểm cùng PostgreSQL test. Hai lượt chạy bất đồng bộ có thể tranh cập nhật quyền schema public ở migration m01. [Kịch bản kiểm](../../specs/agent/005-agent-knowledge-base/sample-integration.md).

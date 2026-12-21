@@ -2,14 +2,16 @@
 
 [Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M004](../metrics.md#m004) · [Đọc 18 câu nền](catalog44.md)
 
-- [ ] T004-1 · Duyệt từng câu và điều kiện trong catalog.
+- [x] T004-1 · Duyệt từng câu và điều kiện trong catalog.
 - [ ] T004-2 · Thử mọi lựa chọn, bàn phím, đọc màn hình, bỏ qua, sửa và đóng câu cũ.
 - [ ] T004-3 · Đo câu bị hỏi thừa và cơ hội bị mất trên cùng đầu vào QB-B và QB-C.
-- [ ] T004-4 · Chạy ca đối chứng trên phiên bản đã ghim, lưu số quan sát, sai lệch và kết luận cho [M004](../metrics.md#m004).
+- [x] T004-4 · Chạy ca đối chứng trên phiên bản đã ghim, lưu số quan sát, sai lệch và kết luận cho [M004](../metrics.md#m004).
 
 **Thử lỗi** · Chọn mã sai câu, chọn nhiều trái phép, tự mở sau PAUSE và thử lặp câu bằng diễn đạt khác.
 Kiểm mẫu tài liệu không đóng các task triển khai.
 
+
+[Đối chứng T004-4](../007-agent-evaluation/local-regression.md) dùng 33 ca ENG03_44. Q07 và Q11 đã nối luồng tự mở, có kiểm lựa chọn Q11 theo thao tác, chặn PARTIAL, không tính thêm lượt và giữ PAUSE. T004-2 còn kiểm bằng trình đọc màn hình độc lập. T004-3 cần ánh xạ QB-B vào tập có nhãn trước khi tính chênh lệch.
 
 ## Bổ sung trước khi triển khai
 

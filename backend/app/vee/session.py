@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass, replace
 
+from .context_questions import DONE_FLAGS, issue_key, offered_operations, question_for_issue
 from .engine import Scope, apply_choices, evaluate, next_question, no_cards, validate_selection
 
 
@@ -15,6 +16,7 @@ class Issue:
     action_ref: str
     question_id: str
     active: bool
+    operation: str | None = None
 
 
 @dataclass(frozen=True)
@@ -52,9 +54,17 @@ class Session:
         by_ref = {scope.action_ref: scope for scope in self.base}
         for answer in self.answers:
             issue = answer.issue
-            by_ref[issue.action_ref] = apply_choices(
-                by_ref[issue.action_ref], questions[issue.question_id], answer.codes
-            )
+            scope = by_ref.get(issue.action_ref)
+            if scope is None:
+                continue
+            question = question_for_issue(questions, issue)
+            if issue.operation and issue.operation not in (scope.direct | scope.confirmed):
+                # A later self-report cannot survive loss of its bound operation.
+                continue
+            scope = apply_choices(scope, question, answer.codes)
+            if issue.question_id == "Q11" and answer.codes == ("DONE",):
+                scope = replace(scope, flags=scope.flags | {DONE_FLAGS[issue.operation]})
+            by_ref[issue.action_ref] = scope
         return tuple(by_ref.values())
 
     def result(self, bundle, *, select_cards=no_cards):
@@ -95,34 +105,87 @@ class Session:
             raise ValueError("Finalized Vee session")
         return replace(self, version=self.version + 1)
 
+    def context_options(self, bundle, *, active_visible=True):
+        if self.finalized or (self.open_issue and (not self.open_issue.active or active_visible)):
+            return ()
+        result = []
+        if "Q07" not in self.seen:
+            result.append(("Q07", self.base[0].action_ref, None))
+        result.extend(
+            ("Q11", ref, operation)
+            for ref, operation in offered_operations(self.project(bundle))
+            if issue_key("Q11", ref, operation) not in self.seen
+        )
+        return tuple(result)
+
+    def open_context(self, bundle, expected_version, choice, *, active_visible=True):
+        updated = self._change(bundle, expected_version)
+        if choice not in self.context_options(bundle, active_visible=active_visible):
+            raise ValueError("Context question unavailable")
+        question_id, action_ref, operation = choice
+        key = issue_key(question_id, action_ref, operation)
+        return replace(
+            updated,
+            open_issue=Issue(updated.version, action_ref, question_id, False, operation),
+            seen=self.seen | {key},
+        )
+
     def answer(self, bundle, expected_version, issue_number, codes, *, select_cards=no_cards):
         updated = self._change(bundle, expected_version)
         issue = self.open_issue
         if issue is None or issue.number != issue_number:
             raise ValueError("Question issue is closed or stale")
-        row = self._questions(bundle)[issue.question_id]
+        row = question_for_issue(self._questions(bundle), issue)
         selected = validate_selection(row, codes)
         answer = Answer(issue, tuple(option["code"] for option in selected) or ("SKIP",))
-        return replace(updated, open_issue=None, answers=self.answers + (answer,))._offer(
-            bundle, select_cards
+        answered = replace(updated, open_issue=None, answers=self.answers + (answer,))
+        return answered._offer(bundle, select_cards) if issue.active else answered
+
+    def edit_answer(self, bundle, expected_version, issue_number, codes):
+        if "SKIP" in codes:
+            raise ValueError("Use retract to remove an answer")
+        prior = next(
+            (
+                item
+                for item in self.answers
+                if item.issue.number == issue_number and item.codes != ("SKIP",)
+            ),
+            None,
         )
+        if prior is None:
+            raise ValueError("No active answer at this issue")
+        row = question_for_issue(self._questions(bundle), prior.issue)
+        selected = validate_selection(row, codes)
+        changed = Answer(prior.issue, tuple(option["code"] for option in selected))
+        if changed == prior:
+            return self._change(bundle, expected_version)
+        return self._replace_answer(bundle, expected_version, prior, changed)
 
     def retract(self, bundle, expected_version, issue_number):
-        updated = self._change(bundle, expected_version)
         prior = next(
             (answer for answer in self.answers if answer.issue.number == issue_number), None
         )
         if prior is None or prior.codes == ("SKIP",):
             raise ValueError("No active answer at this issue")
-        # Conservative invalidation within this action. Later answers in another
-        # scope and all independent observations are left intact.
-        answers = tuple(
-            answer
-            for answer in self.answers
-            if answer.issue.action_ref != prior.issue.action_ref
-            or answer.issue.number < issue_number
-        )
-        return replace(updated, open_issue=None, answers=answers)
+        return self._replace_answer(bundle, expected_version, prior, None)
+
+    def _replace_answer(self, bundle, expected_version, prior, replacement):
+        updated = self._change(bundle, expected_version)
+        # A dependent answer in this action is invalidated. Self-opened source
+        # access is independent. It neither affects policy nor enables a later question.
+        answers = []
+        for answer in self.answers:
+            if answer == prior:
+                if replacement is not None:
+                    answers.append(replacement)
+            elif (
+                not prior.issue.active
+                or answer.issue.action_ref != prior.issue.action_ref
+                or answer.issue.number < prior.issue.number
+                or answer.issue.question_id == "Q07"
+            ):
+                answers.append(answer)
+        return replace(updated, open_issue=None, answers=tuple(answers))
 
     def reopen(self, bundle, expected_version):
         self._questions(bundle)

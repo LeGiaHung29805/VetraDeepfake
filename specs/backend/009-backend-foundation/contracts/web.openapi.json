@@ -7539,6 +7539,9 @@
                     "$ref": "#/components/schemas/VeeAnswerInput"
                   },
                   {
+                    "$ref": "#/components/schemas/VeeContextInput"
+                  },
+                  {
                     "$ref": "#/components/schemas/VeeRetractInput"
                   },
                   {
@@ -7552,7 +7555,9 @@
                     "retract": "#/components/schemas/VeeRetractInput",
                     "stop": "#/components/schemas/VeeStateInput",
                     "finalize": "#/components/schemas/VeeStateInput",
-                    "reopen": "#/components/schemas/VeeStateInput"
+                    "reopen": "#/components/schemas/VeeStateInput",
+                    "replace": "#/components/schemas/VeeAnswerInput",
+                    "open_context": "#/components/schemas/VeeContextInput"
                   }
                 },
                 "title": "Body"
@@ -14985,6 +14990,16 @@
             },
             "type": "array",
             "title": "Selections"
+          },
+          "edit_question": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VeeQuestion"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false,
@@ -14993,7 +15008,8 @@
           "issue",
           "question_id",
           "action_ref",
-          "selections"
+          "selections",
+          "edit_question"
         ],
         "title": "VeeAcceptedAnswer"
       },
@@ -15057,8 +15073,11 @@
           },
           "op": {
             "type": "string",
-            "const": "answer",
-            "title": "Op"
+            "title": "Op",
+            "enum": [
+              "answer",
+              "replace"
+            ]
           },
           "issue": {
             "type": "integer",
@@ -15249,6 +15268,10 @@
             },
             "type": "array",
             "title": "Options"
+          },
+          "active": {
+            "type": "boolean",
+            "title": "Active"
           }
         },
         "additionalProperties": false,
@@ -15257,6 +15280,7 @@
           "issue",
           "action_ref",
           "question_id",
+          "active",
           "prompt",
           "reason",
           "help",
@@ -15397,6 +15421,24 @@
                 "type": "null"
               }
             ]
+          },
+          "context_options": {
+            "items": {
+              "$ref": "#/components/schemas/VeeContextOption"
+            },
+            "type": "array",
+            "title": "Context Options"
+          },
+          "source_hint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Hint"
           }
         },
         "additionalProperties": false,
@@ -15413,6 +15455,7 @@
           "decision",
           "decisions",
           "question",
+          "context_options",
           "answers"
         ],
         "title": "VeeSessionView"
@@ -15631,6 +15674,122 @@
           "cards"
         ],
         "title": "VeeSampleKnowledge"
+      },
+      "VeeContextInput": {
+        "properties": {
+          "expected_version": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "minimum": 0.0,
+            "title": "Expected Version"
+          },
+          "client_event_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Client Event Id"
+          },
+          "bundle_digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Bundle Digest"
+          },
+          "op": {
+            "type": "string",
+            "const": "open_context",
+            "title": "Op"
+          },
+          "question_id": {
+            "type": "string",
+            "enum": [
+              "Q07",
+              "Q11"
+            ],
+            "title": "Question Id"
+          },
+          "action_ref": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1,
+            "pattern": "^[A-Z][A-Z0-9_]*$",
+            "title": "Action Ref"
+          },
+          "operation": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "AUTH",
+                  "PAY",
+                  "FIRST",
+                  "INSTALL_REQUEST",
+                  "SCREEN_REQUEST"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Operation"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expected_version",
+          "client_event_id",
+          "bundle_digest",
+          "op",
+          "question_id",
+          "action_ref"
+        ],
+        "title": "VeeContextInput"
+      },
+      "VeeContextOption": {
+        "properties": {
+          "question_id": {
+            "type": "string",
+            "enum": [
+              "Q07",
+              "Q11"
+            ],
+            "title": "Question Id"
+          },
+          "action_ref": {
+            "type": "string",
+            "title": "Action Ref"
+          },
+          "operation": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "AUTH",
+                  "PAY",
+                  "FIRST",
+                  "INSTALL_REQUEST",
+                  "SCREEN_REQUEST"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Operation"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "question_id",
+          "action_ref",
+          "operation",
+          "label"
+        ],
+        "title": "VeeContextOption"
       }
     },
     "securitySchemes": {
