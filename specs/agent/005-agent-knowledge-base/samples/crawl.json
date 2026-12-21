@@ -1,0 +1,88 @@
+{
+  "format": "vee-review/0.4",
+  "scope": "DRAFT_ONLY",
+  "kind": "crawl",
+  "locale": "vi",
+  "items": [
+    {
+      "id": "FETCH_0",
+      "source": "US01",
+      "status": "NEW",
+      "op": "QUARANTINE",
+      "previous": null,
+      "snapshot": "SYNTH_0",
+      "live_write": false,
+      "network_calls": 0
+    },
+    {
+      "id": "FETCH_1",
+      "source": "US01",
+      "status": "UNCHANGED",
+      "op": "NOOP",
+      "previous": "V1",
+      "snapshot": null,
+      "live_write": false,
+      "network_calls": 0
+    },
+    {
+      "id": "FETCH_2",
+      "source": "US01",
+      "status": "CHANGED",
+      "op": "REVIEW",
+      "previous": "V1",
+      "snapshot": "SYNTH_2",
+      "live_write": false,
+      "network_calls": 0
+    },
+    {
+      "id": "FETCH_3",
+      "source": "US01",
+      "status": "REMOVED",
+      "op": "HOLD",
+      "previous": "V1",
+      "snapshot": null,
+      "live_write": false,
+      "network_calls": 0
+    },
+    {
+      "id": "FETCH_4",
+      "source": "VN01",
+      "status": "DENIED",
+      "op": "SKIP",
+      "previous": "V1",
+      "snapshot": null,
+      "live_write": false,
+      "network_calls": 0
+    },
+    {
+      "id": "FETCH_5",
+      "source": "VN02",
+      "status": "INJECTION",
+      "op": "QUARANTINE",
+      "previous": "V1",
+      "snapshot": "SYNTH_5",
+      "live_write": false,
+      "network_calls": 0
+    },
+    {
+      "id": "FETCH_6",
+      "source": "HELP01",
+      "status": "TRANSIENT",
+      "op": "BACKOFF",
+      "previous": "V1",
+      "snapshot": null,
+      "live_write": false,
+      "network_calls": 0
+    },
+    {
+      "id": "FETCH_7",
+      "source": "HELP01",
+      "status": "REVOKED",
+      "op": "PURGE",
+      "previous": "V1",
+      "snapshot": null,
+      "live_write": false,
+      "network_calls": 0
+    }
+  ]
+}

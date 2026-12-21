@@ -1,196 +1,1557 @@
 {
-  "format": "vee-review/0.1",
-  "kind": "questions",
+  "format": "vee-review/0.4",
   "scope": "DRAFT_ONLY",
+  "kind": "questions",
   "locale": "vi",
   "items": [
     {
       "id": "Q01",
+      "mode": "ACTIVE",
       "rank": 1,
-      "intent": "AUTH",
-      "any": [
-        "AUTH_UNCLEAR"
+      "all": [
+        "AUTH_UNCLEAR",
+        "PERSONAL"
       ],
-      "all": [],
-      "parent_yes": null,
-      "prompt": "Có ai yêu cầu bạn gửi mã xác thực hoặc mật khẩu không?",
-      "alternate": "Bạn có được yêu cầu tiết lộ mã đăng nhập không?",
-      "reason": "Việc chia sẻ mã có thể làm lộ quyền truy cập. Chỉ chọn Có, Không hoặc Chưa rõ. Đừng nhập mã hay mật khẩu.",
-      "answers": {
-        "YES": "YES",
-        "NO": "NO",
-        "UNKNOWN": "UNKNOWN",
-        "SKIP": null
-      },
+      "any": [],
+      "target": "AUTH",
+      "context_key": "SECRET_USE",
+      "prompt": "Họ yêu cầu bạn sử dụng mã xác thực hoặc mật khẩu như thế nào?",
+      "reason": "Vee cần phân biệt tự nhập với chia sẻ.",
+      "selection": "SINGLE",
+      "options": [
+        {
+          "code": "READ",
+          "label": "Đọc cho họ nghe, kể cả khi họ cũng yêu cầu gửi",
+          "fact": {
+            "event": "AUTH",
+            "value": "YES"
+          },
+          "context": {
+            "key": "SECRET_USE",
+            "value": "READ"
+          },
+          "signal": null
+        },
+        {
+          "code": "SEND",
+          "label": "Chỉ gửi cho họ bằng tin nhắn hoặc hình ảnh",
+          "fact": {
+            "event": "AUTH",
+            "value": "YES"
+          },
+          "context": {
+            "key": "SECRET_USE",
+            "value": "SEND"
+          },
+          "signal": null
+        },
+        {
+          "code": "SELF",
+          "label": "Chỉ tự nhập, không chia sẻ",
+          "fact": {
+            "event": "AUTH",
+            "value": "NO"
+          },
+          "context": {
+            "key": "SECRET_USE",
+            "value": "SELF"
+          },
+          "signal": null
+        },
+        {
+          "code": "NONE",
+          "label": "Không có yêu cầu dùng mã hay mật khẩu",
+          "fact": {
+            "event": "AUTH",
+            "value": "NO"
+          },
+          "context": {
+            "key": "SECRET_USE",
+            "value": "NONE"
+          },
+          "signal": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "fact": {
+            "event": "AUTH",
+            "value": "UNKNOWN"
+          },
+          "context": null,
+          "signal": null
+        }
+      ],
       "sources": [
         "AU01",
         "HELP01"
-      ]
+      ],
+      "help": "Nếu vừa đọc vừa gửi, chọn đọc. Không nhập mã hoặc mật khẩu vào Vee.",
+      "min_choices": 1,
+      "max_choices": 1,
+      "exclusive": [],
+      "blocks": [],
+      "card_gates": []
     },
     {
       "id": "Q02",
-      "rank": 2,
-      "intent": "FIRST",
-      "any": [
-        "RECOVER"
+      "mode": "ACTIVE",
+      "rank": 8,
+      "all": [
+        "RECOVER",
+        "PERSONAL"
       ],
-      "all": [],
-      "parent_yes": null,
-      "prompt": "Họ có yêu cầu trả phí trước khi khôi phục tài khoản không?",
-      "alternate": "Bạn có phải nộp khoản nào trước khi được hỗ trợ lấy lại tài khoản không?",
-      "reason": "Điều kiện trả trước ảnh hưởng đến cách xác minh dịch vụ.",
-      "answers": {
-        "YES": "YES",
-        "NO": "NO",
-        "UNKNOWN": "UNKNOWN",
-        "SKIP": null
-      },
+      "any": [],
+      "target": "FIRST",
+      "context_key": null,
+      "prompt": "Họ nói bạn cần thanh toán vào lúc nào để được hỗ trợ lấy lại tài khoản?",
+      "reason": "Điều kiện trả trước khác với việc chỉ báo giá.",
+      "selection": "SINGLE",
+      "options": [
+        {
+          "code": "UPFRONT",
+          "label": "Trả phí trước, không có khoản cọc",
+          "fact": {
+            "event": "FIRST",
+            "value": "YES"
+          },
+          "context": null,
+          "signal": null
+        },
+        {
+          "code": "DEPOSIT",
+          "label": "Đặt cọc trước, có thể kèm phí",
+          "fact": {
+            "event": "FIRST",
+            "value": "YES"
+          },
+          "context": null,
+          "signal": null
+        },
+        {
+          "code": "AFTER",
+          "label": "Chỉ trả sau khi lấy lại được tài khoản",
+          "fact": {
+            "event": "FIRST",
+            "value": "NO"
+          },
+          "context": null,
+          "signal": null
+        },
+        {
+          "code": "FREE",
+          "label": "Họ nói rõ là miễn phí",
+          "fact": {
+            "event": "FIRST",
+            "value": "NO"
+          },
+          "context": null,
+          "signal": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "fact": {
+            "event": "FIRST",
+            "value": "UNKNOWN"
+          },
+          "context": null,
+          "signal": null
+        }
+      ],
       "sources": [
-        "VN01",
-        "HELP01"
-      ]
+        "HELP01",
+        "VN01"
+      ],
+      "help": "Nếu có cả phí và cọc, chọn đặt cọc. Chỉ mới báo giá thì chọn chưa rõ.",
+      "min_choices": 1,
+      "max_choices": 1,
+      "exclusive": [],
+      "blocks": [],
+      "card_gates": []
     },
     {
       "id": "Q03",
-      "rank": 3,
-      "intent": "PRESS",
+      "mode": "ACTIVE",
+      "rank": 5,
+      "all": [
+        "PERSONAL",
+        "PRESS_GAP"
+      ],
       "any": [
         "PAY",
         "APP",
         "FIRST"
       ],
-      "all": [],
-      "parent_yes": null,
-      "prompt": "Người gửi có thúc giục bạn làm ngay không?",
-      "alternate": "Bạn có bị gây áp lực phải làm ngay, không kịp kiểm tra không?",
-      "reason": "Áp lực thời gian có thể làm thay đổi khuyến nghị.",
-      "answers": {
-        "YES": "YES",
-        "NO": "NO",
-        "UNKNOWN": "UNKNOWN",
-        "SKIP": null
-      },
+      "target": "PRESS",
+      "context_key": "PRESSURE",
+      "prompt": "Họ nói gì về thời điểm bạn cần thực hiện yêu cầu này?",
+      "reason": "Vee cần phân biệt thúc ép với thời hạn đã thỏa thuận.",
+      "selection": "SINGLE",
+      "options": [
+        {
+          "code": "THREAT",
+          "label": "Đe dọa nếu tôi không làm ngay",
+          "fact": {
+            "event": "PRESS",
+            "value": "YES"
+          },
+          "context": {
+            "key": "PRESSURE",
+            "value": "THREAT"
+          },
+          "signal": null
+        },
+        {
+          "code": "RUSH",
+          "label": "Giục làm ngay, không cho kiểm tra, không đe dọa",
+          "fact": {
+            "event": "PRESS",
+            "value": "YES"
+          },
+          "context": {
+            "key": "PRESSURE",
+            "value": "RUSH"
+          },
+          "signal": null
+        },
+        {
+          "code": "DEADLINE",
+          "label": "Có hạn nhưng tôi vẫn được kiểm tra",
+          "fact": {
+            "event": "PRESS",
+            "value": "NO"
+          },
+          "context": {
+            "key": "PRESSURE",
+            "value": "DEADLINE"
+          },
+          "signal": null
+        },
+        {
+          "code": "FREE_TIME",
+          "label": "Tôi tự quyết định thời điểm",
+          "fact": {
+            "event": "PRESS",
+            "value": "NO"
+          },
+          "context": {
+            "key": "PRESSURE",
+            "value": "FREE_TIME"
+          },
+          "signal": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "fact": {
+            "event": "PRESS",
+            "value": "UNKNOWN"
+          },
+          "context": null,
+          "signal": null
+        }
+      ],
       "sources": [
         "US01",
-        "AU01"
-      ]
+        "VN02"
+      ],
+      "help": "Nếu có cả đe dọa và thúc giục, chọn mục đe dọa.",
+      "min_choices": 1,
+      "max_choices": 1,
+      "exclusive": [],
+      "blocks": [],
+      "card_gates": []
     },
     {
       "id": "Q04",
-      "rank": 4,
-      "intent": "MISMATCH",
-      "any": [
-        "PAY"
-      ],
+      "mode": "ACTIVE",
+      "rank": 6,
       "all": [
+        "PERSONAL",
+        "PAY",
         "RECIPIENT_PRESENT"
       ],
-      "parent_yes": null,
-      "prompt": "Tên người nhận có khác với người liên hệ không?",
-      "alternate": "Người nhận tiền và người đang liên hệ có tên khác nhau không?",
-      "reason": "Tên khác nhau là lý do để đối chiếu trước khi trả tiền. Bạn không cần nhập tên.",
-      "answers": {
-        "YES": "YES",
-        "NO": "NO",
-        "UNKNOWN": "UNKNOWN",
-        "SKIP": null
-      },
+      "any": [],
+      "target": "MISMATCH",
+      "context_key": "RECIPIENT",
+      "prompt": "Bạn đã đối chiếu được gì về bên nhận tiền?",
+      "reason": "Vee cần biết bên nhận có đúng với dự kiến của bạn hay không.",
+      "selection": "SINGLE",
+      "options": [
+        {
+          "code": "MATCH",
+          "label": "Đúng bên nhận và tên trùng với dự kiến",
+          "fact": {
+            "event": "MISMATCH",
+            "value": "NO"
+          },
+          "context": {
+            "key": "RECIPIENT",
+            "value": "MATCH"
+          },
+          "signal": "RECIPIENT_CHECKED"
+        },
+        {
+          "code": "VERIFIED",
+          "label": "Tên khác nhưng tôi đã xác minh đúng bên nhận",
+          "fact": {
+            "event": "MISMATCH",
+            "value": "NO"
+          },
+          "context": {
+            "key": "RECIPIENT",
+            "value": "VERIFIED"
+          },
+          "signal": "RECIPIENT_CHECKED"
+        },
+        {
+          "code": "UNEXPECTED",
+          "label": "Khác bên dự kiến và chưa xác minh được",
+          "fact": {
+            "event": "MISMATCH",
+            "value": "YES"
+          },
+          "context": {
+            "key": "RECIPIENT",
+            "value": "UNEXPECTED"
+          },
+          "signal": null
+        },
+        {
+          "code": "UNCHECKED",
+          "label": "Tôi chưa đối chiếu đủ để kết luận",
+          "fact": {
+            "event": "MISMATCH",
+            "value": "UNKNOWN"
+          },
+          "context": {
+            "key": "RECIPIENT",
+            "value": "UNCHECKED"
+          },
+          "signal": null
+        },
+        {
+          "code": "NOT_APPLICABLE",
+          "label": "Tôi không được yêu cầu chuyển tiền",
+          "fact": null,
+          "context": {
+            "key": "RECIPIENT",
+            "value": "NOT_APPLICABLE"
+          },
+          "signal": "REVIEW_SCOPE"
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "fact": {
+            "event": "MISMATCH",
+            "value": "UNKNOWN"
+          },
+          "context": null,
+          "signal": null
+        }
+      ],
       "sources": [
         "AU01",
         "US01"
-      ]
+      ],
+      "help": "Nếu bạn chỉ nhìn tên, chọn mục chưa đối chiếu. Không nhập tên hoặc số tài khoản.",
+      "min_choices": 1,
+      "max_choices": 1,
+      "exclusive": [],
+      "blocks": [],
+      "card_gates": []
     },
     {
       "id": "Q05",
-      "rank": 5,
-      "intent": "UNVERIFIED_ORIGIN",
-      "any": [
-        "ORIGIN_UNCLEAR"
+      "mode": "ACTIVE",
+      "rank": 14,
+      "all": [
+        "ORIGIN_GAP"
       ],
-      "all": [],
-      "parent_yes": null,
-      "prompt": "Có dấu hiệu cụ thể nào khiến bạn nghi ngờ nguồn liên hệ này không?",
-      "alternate": "Bạn có nhận thấy dấu hiệu bất thường ở tài khoản liên hệ không?",
-      "reason": "Thông tin về nguồn liên hệ giúp chọn cách đối chiếu.",
-      "answers": {
-        "YES": "YES",
-        "NO": "NO",
-        "UNKNOWN": "UNKNOWN",
-        "SKIP": null
-      },
+      "any": [],
+      "target": null,
+      "context_key": "CONTACT",
+      "prompt": "Bạn nhận yêu cầu này qua nguồn nào?",
+      "reason": "Cách nhận giúp chọn kênh kiểm tra phù hợp.",
+      "selection": "SINGLE",
+      "options": [
+        {
+          "code": "KNOWN",
+          "label": "Tài khoản cá nhân quen dùng gửi trực tiếp",
+          "fact": null,
+          "context": {
+            "key": "CONTACT",
+            "value": "KNOWN"
+          },
+          "signal": null
+        },
+        {
+          "code": "NEW",
+          "label": "Tài khoản mới tự nhận là người quen gửi trực tiếp",
+          "fact": null,
+          "context": {
+            "key": "CONTACT",
+            "value": "NEW"
+          },
+          "signal": null
+        },
+        {
+          "code": "ORG",
+          "label": "Người tự xưng đại diện tổ chức gửi trực tiếp",
+          "fact": null,
+          "context": {
+            "key": "CONTACT",
+            "value": "ORG"
+          },
+          "signal": "CONTACT_ORG"
+        },
+        {
+          "code": "FORWARDED",
+          "label": "Nội dung được chuyển tiếp trong tin riêng",
+          "fact": null,
+          "context": {
+            "key": "CONTACT",
+            "value": "FORWARDED"
+          },
+          "signal": null
+        },
+        {
+          "code": "PUBLIC",
+          "label": "Bài đăng công khai tôi tự xem",
+          "fact": null,
+          "context": {
+            "key": "CONTACT",
+            "value": "PUBLIC"
+          },
+          "signal": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "fact": null,
+          "context": null,
+          "signal": null
+        }
+      ],
       "sources": [
         "US01",
-        "AU01"
-      ]
-    },
-    {
-      "id": "Q06",
-      "rank": 6,
-      "intent": "DUBBED",
-      "any": [
-        "SYNC",
-        "DUB_CONTEXT"
-      ],
-      "all": [],
-      "parent_yes": null,
-      "prompt": "Bạn có biết đây là bản lồng tiếng hay bản dịch có thay giọng không?",
-      "alternate": "Bản bạn xem đã được lồng tiếng chưa?",
-      "reason": "Bản dịch có thể ảnh hưởng đến cách hiểu độ khớp giữa tiếng và hình.",
-      "answers": {
-        "YES": "YES",
-        "NO": "NO",
-        "UNKNOWN": "UNKNOWN",
-        "SKIP": null
-      },
-      "sources": [
-        "AV01",
         "PROV01"
-      ]
+      ],
+      "help": "Xét nơi bạn trực tiếp nhận. Với tin riêng được chuyển tiếp, chọn chuyển tiếp. Với tin nhắn trực tiếp khác, xét người gửi tự giới thiệu là ai.",
+      "min_choices": 1,
+      "max_choices": 1,
+      "exclusive": [],
+      "blocks": [],
+      "card_gates": []
     },
     {
       "id": "Q07",
-      "rank": 7,
-      "intent": "REPOST",
-      "any": [
-        "SOURCE_CHECK"
+      "mode": "ON_DEMAND",
+      "rank": 0,
+      "all": [
+        "OPEN_SOURCE"
       ],
-      "all": [],
-      "parent_yes": "DUBBED",
-      "prompt": "Bản lồng tiếng này có được đăng lại từ nơi khác không?",
-      "alternate": "Đây có phải bản chia sẻ lại từ một kênh khác không?",
-      "reason": "Biết nguồn đăng lại giúp tìm bản đối chiếu.",
-      "answers": {
-        "YES": "YES",
-        "NO": "NO",
-        "UNKNOWN": "UNKNOWN",
-        "SKIP": null
-      },
+      "any": [],
+      "target": null,
+      "context_key": "ACCESS",
+      "prompt": "Bạn còn xem được nguồn nào của video này?",
+      "reason": "Vee sẽ gợi ý cách đối chiếu dựa trên những gì bạn còn xem được.",
+      "selection": "SINGLE",
+      "options": [
+        {
+          "code": "POST",
+          "label": "Xem được bài đăng",
+          "fact": null,
+          "context": {
+            "key": "ACCESS",
+            "value": "POST"
+          },
+          "signal": null
+        },
+        {
+          "code": "CHAT",
+          "label": "Chỉ xem được cuộc trò chuyện kèm video",
+          "fact": null,
+          "context": {
+            "key": "ACCESS",
+            "value": "CHAT"
+          },
+          "signal": null
+        },
+        {
+          "code": "FILE",
+          "label": "Chỉ còn file video",
+          "fact": null,
+          "context": {
+            "key": "ACCESS",
+            "value": "FILE"
+          },
+          "signal": null
+        },
+        {
+          "code": "LOST",
+          "label": "Không còn xem được nguồn hoặc file",
+          "fact": null,
+          "context": {
+            "key": "ACCESS",
+            "value": "LOST"
+          },
+          "signal": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "fact": null,
+          "context": null,
+          "signal": null
+        }
+      ],
       "sources": [
         "PROV01",
-        "HAX02"
-      ]
+        "HAX01"
+      ],
+      "help": "Nếu còn nhiều nguồn, chọn mục đầu tiên phù hợp. Không cần biết ai đăng đầu tiên.",
+      "min_choices": 1,
+      "max_choices": 1,
+      "exclusive": [],
+      "blocks": [],
+      "card_gates": []
     },
     {
       "id": "Q08",
-      "rank": 8,
-      "intent": "DISCLOSE",
-      "any": [
-        "SOURCE_CHECK"
+      "mode": "ACTIVE",
+      "rank": 16,
+      "all": [
+        "POST_VISIBLE",
+        "DISCLOSURE_GAP"
       ],
-      "all": [],
-      "parent_yes": "REPOST",
-      "prompt": "Bản đăng lại có ghi rõ việc lồng tiếng hay dùng AI không?",
-      "alternate": "Người đăng lại có công bố việc thay giọng hoặc dùng AI không?",
-      "reason": "Thông tin công bố giúp phân biệt tự khai và điều quan sát được.",
-      "answers": {
-        "YES": "YES",
-        "NO": "NO",
-        "UNKNOWN": "UNKNOWN",
-        "SKIP": null
-      },
+      "any": [],
+      "target": "DISCLOSE",
+      "context_key": "DISCLOSURE",
+      "prompt": "Trong nhãn hoặc phần mô tả của video, bạn thấy ghi những thông tin nào?",
+      "reason": "Nhãn có thể do nền tảng tự gắn. Vee dùng thông tin này để giải thích phạm vi đánh giá.",
+      "selection": "MULTI",
+      "options": [
+        {
+          "code": "AI_IMAGE",
+          "label": "Hình ảnh tạo hoặc sửa bằng AI",
+          "fact": {
+            "event": "DISCLOSE",
+            "value": "YES"
+          },
+          "context": {
+            "key": "DISCLOSURE",
+            "value": "AI_IMAGE"
+          },
+          "signal": null
+        },
+        {
+          "code": "AI_VOICE",
+          "label": "Giọng nói tạo bằng AI",
+          "fact": {
+            "event": "DISCLOSE",
+            "value": "YES"
+          },
+          "context": {
+            "key": "DISCLOSURE",
+            "value": "AI_VOICE"
+          },
+          "signal": null
+        },
+        {
+          "code": "DUB",
+          "label": "Có lồng tiếng hoặc dịch",
+          "fact": {
+            "event": "DISCLOSE",
+            "value": "YES"
+          },
+          "context": {
+            "key": "DISCLOSURE",
+            "value": "DUB"
+          },
+          "signal": null
+        },
+        {
+          "code": "NARRATION",
+          "label": "Có thêm thuyết minh",
+          "fact": {
+            "event": "DISCLOSE",
+            "value": "YES"
+          },
+          "context": {
+            "key": "DISCLOSURE",
+            "value": "NARRATION"
+          },
+          "signal": null
+        },
+        {
+          "code": "STAGED",
+          "label": "Dựng lại hoặc minh họa",
+          "fact": {
+            "event": "DISCLOSE",
+            "value": "YES"
+          },
+          "context": {
+            "key": "DISCLOSURE",
+            "value": "STAGED"
+          },
+          "signal": null
+        },
+        {
+          "code": "NONE",
+          "label": "Tôi đã xem phần đang đối chiếu và không thấy những thông tin trên",
+          "fact": {
+            "event": "DISCLOSE",
+            "value": "NO"
+          },
+          "context": {
+            "key": "DISCLOSURE",
+            "value": "NONE"
+          },
+          "signal": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "fact": {
+            "event": "DISCLOSE",
+            "value": "UNKNOWN"
+          },
+          "context": null,
+          "signal": null
+        }
+      ],
       "sources": [
-        "PROV01",
-        "HAX02"
+        "YT01",
+        "YT02",
+        "PROV01"
+      ],
+      "help": "Chọn tất cả mục được ghi rõ. Không thấy công bố và chưa rõ chỉ được chọn riêng.",
+      "min_choices": 1,
+      "max_choices": 5,
+      "exclusive": [
+        "NONE",
+        "UNKNOWN"
+      ],
+      "blocks": [],
+      "card_gates": []
+    },
+    {
+      "id": "Q09",
+      "mode": "ACTIVE",
+      "rank": 13,
+      "all": [
+        "PERSONAL",
+        "PAY",
+        "AGREEMENT_GAP"
+      ],
+      "any": [],
+      "target": null,
+      "context_key": "AGREEMENT",
+      "prompt": "Trước khi nhận yêu cầu, bạn biết gì về khoản thanh toán này?",
+      "reason": "Giúp xác định cần đối chiếu giao dịch hay thay đổi mới phát sinh.",
+      "selection": "SINGLE",
+      "options": [
+        {
+          "code": "PLANNED",
+          "label": "Đã thống nhất và thông tin không đổi",
+          "fact": null,
+          "context": {
+            "key": "AGREEMENT",
+            "value": "PLANNED"
+          },
+          "signal": null
+        },
+        {
+          "code": "CHANGED",
+          "label": "Đã thống nhất nhưng thông tin đã thay đổi",
+          "fact": null,
+          "context": {
+            "key": "AGREEMENT",
+            "value": "CHANGED"
+          },
+          "signal": null
+        },
+        {
+          "code": "SURPRISE",
+          "label": "Có liên quan đến tôi nhưng yêu cầu bất ngờ",
+          "fact": null,
+          "context": {
+            "key": "AGREEMENT",
+            "value": "SURPRISE"
+          },
+          "signal": null
+        },
+        {
+          "code": "UNRELATED",
+          "label": "Tôi không liên quan đến giao dịch",
+          "fact": null,
+          "context": {
+            "key": "AGREEMENT",
+            "value": "UNRELATED"
+          },
+          "signal": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "fact": null,
+          "context": null,
+          "signal": null
+        }
+      ],
+      "sources": [
+        "AU01",
+        "US01"
+      ],
+      "help": "Xét đúng giao dịch đang được nhắc tới.",
+      "min_choices": 1,
+      "max_choices": 1,
+      "exclusive": [],
+      "blocks": [],
+      "card_gates": []
+    },
+    {
+      "id": "Q10",
+      "mode": "ACTIVE",
+      "rank": 9,
+      "all": [
+        "PERSONAL",
+        "CHECK_GAP"
+      ],
+      "any": [
+        "PAY",
+        "APP",
+        "FIRST",
+        "RECOVER",
+        "UNVERIFIED_ORIGIN"
+      ],
+      "target": null,
+      "context_key": "CHECK",
+      "prompt": "Bạn đã kiểm tra yêu cầu này qua kênh khác đến đâu?",
+      "reason": "Vee sẽ tránh đề xuất lại bước bạn đã làm.",
+      "selection": "SINGLE",
+      "options": [
+        {
+          "code": "CONFIRMED",
+          "label": "Đã liên hệ qua kênh quen thuộc và họ xác nhận",
+          "fact": null,
+          "context": {
+            "key": "CHECK",
+            "value": "CONFIRMED"
+          },
+          "signal": "CHECK_COMPLETE"
+        },
+        {
+          "code": "DENIED",
+          "label": "Đã liên hệ qua kênh quen thuộc và họ phủ nhận",
+          "fact": null,
+          "context": {
+            "key": "CHECK",
+            "value": "DENIED"
+          },
+          "signal": "CHECK_COMPLETE"
+        },
+        {
+          "code": "SAME",
+          "label": "Chỉ hỏi lại chính tài khoản đã gửi",
+          "fact": null,
+          "context": {
+            "key": "CHECK",
+            "value": "SAME"
+          },
+          "signal": "CHECK_SAME"
+        },
+        {
+          "code": "NOT_YET",
+          "label": "Chưa thử liên hệ",
+          "fact": null,
+          "context": {
+            "key": "CHECK",
+            "value": "NOT_YET"
+          },
+          "signal": null
+        },
+        {
+          "code": "UNREACHABLE",
+          "label": "Đã thử qua kênh quen thuộc nhưng không liên hệ được",
+          "fact": null,
+          "context": {
+            "key": "CHECK",
+            "value": "UNREACHABLE"
+          },
+          "signal": "CHECK_UNREACHABLE"
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "fact": null,
+          "context": null,
+          "signal": null
+        }
+      ],
+      "sources": [
+        "US01",
+        "AU01"
+      ],
+      "help": "Nếu đã thử liên hệ qua cách quen thuộc, chọn theo kết quả lần đó.",
+      "min_choices": 1,
+      "max_choices": 1,
+      "exclusive": [],
+      "blocks": [],
+      "card_gates": []
+    },
+    {
+      "id": "Q11",
+      "mode": "ON_DEMAND",
+      "rank": 0,
+      "all": [
+        "OPEN_HELP",
+        "ACTION_BOUND"
+      ],
+      "any": [
+        "PAY",
+        "AUTH",
+        "APP",
+        "FIRST"
+      ],
+      "target": null,
+      "context_key": "PROGRESS",
+      "prompt": "Bạn đã thực hiện yêu cầu này đến đâu?",
+      "reason": "Vee dùng thông tin này để tránh hướng dẫn lại bước bạn đã làm.",
+      "selection": "SINGLE",
+      "options": [
+        {
+          "code": "NOT_STARTED",
+          "label": "Tôi chưa bắt đầu chuẩn bị",
+          "fact": null,
+          "context": {
+            "key": "PROGRESS",
+            "value": "NOT_STARTED"
+          },
+          "signal": null
+        },
+        {
+          "code": "PREPARING",
+          "label": "Đang chuẩn bị, chưa thực hiện",
+          "fact": null,
+          "context": {
+            "key": "PROGRESS",
+            "value": "PREPARING"
+          },
+          "signal": null
+        },
+        {
+          "code": "PARTIAL",
+          "label": "Đã thực hiện một phần",
+          "fact": null,
+          "context": {
+            "key": "PROGRESS",
+            "value": "PARTIAL"
+          },
+          "signal": null
+        },
+        {
+          "code": "DONE",
+          "label": "Đã thực hiện xong",
+          "fact": null,
+          "context": {
+            "key": "PROGRESS",
+            "value": "DONE"
+          },
+          "signal": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "fact": null,
+          "context": null,
+          "signal": null
+        }
+      ],
+      "sources": [
+        "US02",
+        "HELP02"
+      ],
+      "help": "Chỉ xét thao tác đã chọn. Có thể bỏ qua nếu không muốn trả lời.",
+      "min_choices": 1,
+      "max_choices": 1,
+      "exclusive": [],
+      "blocks": [],
+      "card_gates": []
+    },
+    {
+      "id": "Q12",
+      "mode": "ACTIVE",
+      "rank": 2,
+      "all": [
+        "AUDIENCE_GAP",
+        "DELIVERY_PRESENT"
+      ],
+      "any": [],
+      "target": null,
+      "context_key": "AUDIENCE",
+      "prompt": "Khi gửi video, người gửi muốn bạn làm gì?",
+      "reason": "Vee cần biết lời trong video có liên quan trực tiếp đến bạn không.",
+      "selection": "SINGLE",
+      "options": [
+        {
+          "code": "FOR_ME",
+          "label": "Họ đề nghị chính tôi làm theo yêu cầu đi kèm video",
+          "fact": null,
+          "context": {
+            "key": "AUDIENCE",
+            "value": "FOR_ME"
+          },
+          "signal": "PERSONAL"
+        },
+        {
+          "code": "CHECK_ONLY",
+          "label": "Chỉ nhờ tôi kiểm tra nội dung",
+          "fact": null,
+          "context": {
+            "key": "AUDIENCE",
+            "value": "CHECK_ONLY"
+          },
+          "signal": "GENERAL"
+        },
+        {
+          "code": "SHARE_ONLY",
+          "label": "Chỉ chia sẻ cho tôi xem",
+          "fact": null,
+          "context": {
+            "key": "AUDIENCE",
+            "value": "SHARE_ONLY"
+          },
+          "signal": "GENERAL"
+        },
+        {
+          "code": "OTHER_PERSON",
+          "label": "Yêu cầu dành cho người khác",
+          "fact": null,
+          "context": {
+            "key": "AUDIENCE",
+            "value": "OTHER_PERSON"
+          },
+          "signal": "GENERAL"
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "fact": null,
+          "context": null,
+          "signal": null
+        }
+      ],
+      "sources": [
+        "NEWS10",
+        "POL03"
+      ],
+      "help": "Chỉ xét lời nhắn đi kèm lần gửi này. Không cần gửi lại tin nhắn.",
+      "min_choices": 1,
+      "max_choices": 1,
+      "exclusive": [],
+      "blocks": [
+        "PERSONAL",
+        "GENERAL",
+        "QUOTED_ONLY"
+      ],
+      "card_gates": []
+    },
+    {
+      "id": "Q13",
+      "mode": "ACTIVE",
+      "rank": 3,
+      "all": [
+        "PERSONAL",
+        "PAYMENT_GAP"
+      ],
+      "any": [],
+      "target": "PAY",
+      "context_key": "PAYMENT_REQUEST",
+      "prompt": "Trong phần trao đổi đi kèm, họ có đề nghị bạn trả tiền không?",
+      "reason": "Nhắc đến giá hoặc một khoản tiền chưa chắc là yêu cầu thanh toán.",
+      "selection": "SINGLE",
+      "options": [
+        {
+          "code": "TRANSFER",
+          "label": "Có, yêu cầu tôi chuyển tiền",
+          "fact": {
+            "event": "PAY",
+            "value": "YES"
+          },
+          "context": {
+            "key": "PAYMENT_REQUEST",
+            "value": "TRANSFER"
+          },
+          "signal": null
+        },
+        {
+          "code": "OTHER_PAY",
+          "label": "Có, yêu cầu tôi trả bằng cách khác",
+          "fact": {
+            "event": "PAY",
+            "value": "YES"
+          },
+          "context": {
+            "key": "PAYMENT_REQUEST",
+            "value": "OTHER_PAY"
+          },
+          "signal": null
+        },
+        {
+          "code": "PRICE_ONLY",
+          "label": "Chỉ báo giá, chưa yêu cầu trả",
+          "fact": {
+            "event": "PAY",
+            "value": "NO"
+          },
+          "context": {
+            "key": "PAYMENT_REQUEST",
+            "value": "PRICE_ONLY"
+          },
+          "signal": null
+        },
+        {
+          "code": "NO_REQUEST",
+          "label": "Không yêu cầu tôi trả tiền và cũng không báo giá",
+          "fact": {
+            "event": "PAY",
+            "value": "NO"
+          },
+          "context": {
+            "key": "PAYMENT_REQUEST",
+            "value": "NO_REQUEST"
+          },
+          "signal": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "fact": {
+            "event": "PAY",
+            "value": "UNKNOWN"
+          },
+          "context": null,
+          "signal": null
+        }
+      ],
+      "sources": [
+        "NEWS09",
+        "POL03",
+        "AU02"
+      ],
+      "help": "Chỉ xét việc họ yêu cầu chính bạn thực hiện. Không nhập số tiền hay thông tin tài khoản.",
+      "min_choices": 1,
+      "max_choices": 1,
+      "exclusive": [],
+      "blocks": [
+        "PAY",
+        "MONEY_SENT",
+        "GENERAL",
+        "QUOTED_ONLY"
+      ],
+      "card_gates": []
+    },
+    {
+      "id": "Q14",
+      "mode": "ACTIVE",
+      "rank": 4,
+      "all": [
+        "PERSONAL",
+        "DEVICE_GAP"
+      ],
+      "any": [],
+      "target": "APP",
+      "context_key": "DEVICE_REQUEST",
+      "prompt": "Họ có yêu cầu bạn mở liên kết hoặc cài ứng dụng không?",
+      "reason": "Vee cần phân biệt thao tác được yêu cầu với việc chỉ nghe giới thiệu ứng dụng.",
+      "selection": "SINGLE",
+      "options": [
+        {
+          "code": "BOTH",
+          "label": "Mở liên kết và cài ứng dụng",
+          "fact": {
+            "event": "APP",
+            "value": "YES"
+          },
+          "context": {
+            "key": "DEVICE_REQUEST",
+            "value": "BOTH"
+          },
+          "signal": null
+        },
+        {
+          "code": "OPEN",
+          "label": "Chỉ mở liên kết",
+          "fact": {
+            "event": "APP",
+            "value": "YES"
+          },
+          "context": {
+            "key": "DEVICE_REQUEST",
+            "value": "OPEN"
+          },
+          "signal": null
+        },
+        {
+          "code": "INSTALL",
+          "label": "Chỉ cài ứng dụng",
+          "fact": {
+            "event": "APP",
+            "value": "YES"
+          },
+          "context": {
+            "key": "DEVICE_REQUEST",
+            "value": "INSTALL"
+          },
+          "signal": null
+        },
+        {
+          "code": "NEITHER",
+          "label": "Không yêu cầu mở liên kết hay cài ứng dụng",
+          "fact": {
+            "event": "APP",
+            "value": "NO"
+          },
+          "context": {
+            "key": "DEVICE_REQUEST",
+            "value": "NEITHER"
+          },
+          "signal": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "fact": {
+            "event": "APP",
+            "value": "UNKNOWN"
+          },
+          "context": null,
+          "signal": null
+        }
+      ],
+      "sources": [
+        "POL03",
+        "NEWS04",
+        "PLAY01"
+      ],
+      "help": "Nếu họ yêu cầu cả mở liên kết và cài ứng dụng, chọn mục đầu. Không gửi đường dẫn.",
+      "min_choices": 1,
+      "max_choices": 1,
+      "exclusive": [],
+      "blocks": [
+        "APP",
+        "APP_INSTALLED",
+        "GENERAL",
+        "QUOTED_ONLY"
+      ],
+      "card_gates": []
+    },
+    {
+      "id": "Q15",
+      "mode": "ACTIVE",
+      "rank": 7,
+      "all": [
+        "PERSONAL",
+        "SUPPORT_UNVERIFIED",
+        "ACCESS_GAP"
+      ],
+      "any": [],
+      "target": null,
+      "context_key": "DEVICE_ACCESS",
+      "prompt": "Bên hỗ trợ có yêu cầu bạn chia sẻ màn hình hoặc cho họ điều khiển thiết bị không?",
+      "reason": "Cho xem màn hình và cho điều khiển thiết bị là hai quyền khác nhau.",
+      "selection": "SINGLE",
+      "options": [
+        {
+          "code": "CONTROL",
+          "label": "Cho họ điều khiển thiết bị, có thể kèm xem màn hình",
+          "fact": null,
+          "context": {
+            "key": "DEVICE_ACCESS",
+            "value": "CONTROL"
+          },
+          "signal": "REMOTE_CONTROL_REQUEST"
+        },
+        {
+          "code": "VIEW",
+          "label": "Chỉ chia sẻ màn hình để họ xem",
+          "fact": null,
+          "context": {
+            "key": "DEVICE_ACCESS",
+            "value": "VIEW"
+          },
+          "signal": "SCREEN_VIEW_REQUEST"
+        },
+        {
+          "code": "NEITHER",
+          "label": "Không yêu cầu hai quyền trên",
+          "fact": null,
+          "context": {
+            "key": "DEVICE_ACCESS",
+            "value": "NEITHER"
+          },
+          "signal": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "fact": null,
+          "context": null,
+          "signal": null
+        }
+      ],
+      "sources": [
+        "NEWS19",
+        "US06"
+      ],
+      "help": "Chỉ chọn điều họ đã yêu cầu. Bạn không cần mở máy, chia sẻ màn hình hay gửi ảnh để trả lời.",
+      "min_choices": 1,
+      "max_choices": 1,
+      "exclusive": [],
+      "blocks": [
+        "REMOTE_KNOWN",
+        "ACCESS_DONE",
+        "GENERAL",
+        "CHECK_COMPLETE",
+        "QUOTED_ONLY"
+      ],
+      "card_gates": []
+    },
+    {
+      "id": "Q16",
+      "mode": "ACTIVE",
+      "rank": 12,
+      "all": [
+        "PERSONAL",
+        "PAY",
+        "FAMILY_GAP"
+      ],
+      "any": [
+        "CHECK_UNREACHABLE",
+        "NAME_ONLY"
+      ],
+      "target": null,
+      "context_key": "CLAIMED_RELATION",
+      "prompt": "Người nhờ bạn chuyển tiền tự giới thiệu là ai?",
+      "reason": "Vee muốn chọn cách đối chiếu phù hợp khi bạn chưa xác nhận được yêu cầu.",
+      "selection": "SINGLE",
+      "options": [
+        {
+          "code": "FAMILY",
+          "label": "Người thân trong gia đình",
+          "fact": null,
+          "context": {
+            "key": "CLAIMED_RELATION",
+            "value": "FAMILY"
+          },
+          "signal": "FAMILY_REQUEST"
+        },
+        {
+          "code": "KNOWN_OTHER",
+          "label": "Người quen ngoài gia đình",
+          "fact": null,
+          "context": {
+            "key": "CLAIMED_RELATION",
+            "value": "KNOWN_OTHER"
+          },
+          "signal": null
+        },
+        {
+          "code": "ORG",
+          "label": "Đại diện một tổ chức",
+          "fact": null,
+          "context": {
+            "key": "CLAIMED_RELATION",
+            "value": "ORG"
+          },
+          "signal": null
+        },
+        {
+          "code": "UNSTATED",
+          "label": "Người khác hoặc không nêu quan hệ",
+          "fact": null,
+          "context": {
+            "key": "CLAIMED_RELATION",
+            "value": "UNSTATED"
+          },
+          "signal": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "fact": null,
+          "context": null,
+          "signal": null
+        }
+      ],
+      "sources": [
+        "US01",
+        "NEWS01",
+        "POL03"
+      ],
+      "help": "Chỉ xét vai trò họ tự nhận trong yêu cầu này. Không nhập tên, số điện thoại hay thông tin người thân.",
+      "min_choices": 1,
+      "max_choices": 1,
+      "exclusive": [],
+      "blocks": [
+        "FAMILY_REQUEST",
+        "MONEY_SENT",
+        "CHECK_COMPLETE",
+        "RECIPIENT_CHECKED",
+        "GENERAL",
+        "CONTACT_ORG"
+      ],
+      "card_gates": [
+        "K17",
+        "K22"
+      ]
+    },
+    {
+      "id": "Q17",
+      "mode": "ACTIVE",
+      "rank": 10,
+      "all": [
+        "PERSONAL",
+        "PAY",
+        "FEE_REASON_GAP"
+      ],
+      "any": [],
+      "target": null,
+      "context_key": "FEE_PURPOSE",
+      "prompt": "Họ nói khoản phí này dùng để làm gì?",
+      "reason": "Vee cần phân biệt phí đòi lại tiền đã mất với chi phí của một giao dịch khác.",
+      "selection": "SINGLE",
+      "options": [
+        {
+          "code": "CLAIM_BACK",
+          "label": "Trả trước để họ giúp lấy lại tiền đã bị lừa",
+          "fact": null,
+          "context": {
+            "key": "FEE_PURPOSE",
+            "value": "CLAIM_BACK"
+          },
+          "signal": "REFUND_FEE"
+        },
+        {
+          "code": "ORDER",
+          "label": "Thanh toán cho đơn hàng hoặc dịch vụ khác",
+          "fact": null,
+          "context": {
+            "key": "FEE_PURPOSE",
+            "value": "ORDER"
+          },
+          "signal": null
+        },
+        {
+          "code": "UNEXPLAINED",
+          "label": "Họ không nói phí dùng để làm gì",
+          "fact": null,
+          "context": {
+            "key": "FEE_PURPOSE",
+            "value": "UNEXPLAINED"
+          },
+          "signal": null
+        },
+        {
+          "code": "OTHER",
+          "label": "Họ nêu mục đích khác",
+          "fact": null,
+          "context": {
+            "key": "FEE_PURPOSE",
+            "value": "OTHER"
+          },
+          "signal": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "fact": null,
+          "context": null,
+          "signal": null
+        }
+      ],
+      "sources": [
+        "NEWS06",
+        "POL01",
+        "US03"
+      ],
+      "help": "Chỉ xét khoản phí mới đang được yêu cầu. Không tính khoản tiền đã chuyển trước đó.",
+      "min_choices": 1,
+      "max_choices": 1,
+      "exclusive": [],
+      "blocks": [
+        "REFUND_FEE",
+        "MONEY_SENT",
+        "RECOVER",
+        "GENERAL"
+      ],
+      "card_gates": [
+        "K21"
+      ]
+    },
+    {
+      "id": "Q18",
+      "mode": "ACTIVE",
+      "rank": 15,
+      "all": [
+        "COMPARISON_GAP",
+        "SECOND_COPY_SEEN"
+      ],
+      "any": [],
+      "target": null,
+      "context_key": "CLIP_COMPARE",
+      "prompt": "Ở đoạn bạn muốn kiểm tra, hai bản video khác nhau thế nào?",
+      "reason": "Vee có thể chỉ ra phần nên đối chiếu mà chưa cần xác định bản nào là gốc.",
+      "selection": "SINGLE",
+      "options": [
+        {
+          "code": "WORDS",
+          "label": "Lời nói về cùng sự việc khác nhau",
+          "fact": null,
+          "context": {
+            "key": "CLIP_COMPARE",
+            "value": "WORDS"
+          },
+          "signal": "COMPARE_WORDS"
+        },
+        {
+          "code": "CUT",
+          "label": "Lời giống nhau nhưng một bản thiếu đoạn trước hoặc sau",
+          "fact": null,
+          "context": {
+            "key": "CLIP_COMPARE",
+            "value": "CUT"
+          },
+          "signal": "COMPARE_CONTEXT"
+        },
+        {
+          "code": "CAPTION",
+          "label": "Tôi chỉ thấy tiêu đề hoặc chú thích khác",
+          "fact": null,
+          "context": {
+            "key": "CLIP_COMPARE",
+            "value": "CAPTION"
+          },
+          "signal": "COMPARE_CAPTION"
+        },
+        {
+          "code": "SAME",
+          "label": "Tôi không nhận thấy khác biệt ở phần đó",
+          "fact": null,
+          "context": {
+            "key": "CLIP_COMPARE",
+            "value": "SAME"
+          },
+          "signal": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "fact": null,
+          "context": null,
+          "signal": null
+        }
+      ],
+      "sources": [
+        "NEWS10",
+        "SEARCH01",
+        "PROV01"
+      ],
+      "help": "Chỉ chọn nếu bạn đã xem cả hai bản. Nếu có nhiều điểm khác, ưu tiên lời nói, sau đó đến đoạn mở đầu hoặc kết thúc.",
+      "min_choices": 1,
+      "max_choices": 1,
+      "exclusive": [],
+      "blocks": [
+        "NO_SECOND_COPY",
+        "COMPARED_ALREADY"
+      ],
+      "card_gates": []
+    },
+    {
+      "id": "Q19",
+      "mode": "ACTIVE",
+      "rank": 11,
+      "all": [
+        "PERSONAL",
+        "PAY",
+        "QR_PAYMENT_GAP"
+      ],
+      "any": [],
+      "target": null,
+      "context_key": "QR_CONTEXT",
+      "prompt": "Bạn được hướng dẫn dùng mã QR này trong trường hợp nào?",
+      "reason": "Cách đối chiếu người nhận tại điểm bán khác với việc mở một đường dẫn.",
+      "selection": "SINGLE",
+      "options": [
+        {
+          "code": "STORE",
+          "label": "Thanh toán ngay tại điểm bán",
+          "fact": null,
+          "context": {
+            "key": "QR_CONTEXT",
+            "value": "STORE"
+          },
+          "signal": "STORE_QR"
+        },
+        {
+          "code": "REMOTE",
+          "label": "Trả tiền từ xa, không ở điểm bán",
+          "fact": null,
+          "context": {
+            "key": "QR_CONTEXT",
+            "value": "REMOTE"
+          },
+          "signal": null
+        },
+        {
+          "code": "NONPAY",
+          "label": "Mã chỉ để xem thông tin, không dùng để trả tiền",
+          "fact": null,
+          "context": {
+            "key": "QR_CONTEXT",
+            "value": "NONPAY"
+          },
+          "signal": null
+        },
+        {
+          "code": "OTHER",
+          "label": "Dùng cho việc khác ngoài các mục trên",
+          "fact": null,
+          "context": {
+            "key": "QR_CONTEXT",
+            "value": "OTHER"
+          },
+          "signal": null
+        },
+        {
+          "code": "UNKNOWN",
+          "label": "Tôi chưa rõ",
+          "fact": null,
+          "context": null,
+          "signal": null
+        }
+      ],
+      "sources": [
+        "NEWS03",
+        "POL02"
+      ],
+      "help": "Chỉ dựa vào hướng dẫn bạn đã nhận. Không cần quét mã để trả lời.",
+      "min_choices": 1,
+      "max_choices": 1,
+      "exclusive": [],
+      "blocks": [
+        "STORE_QR",
+        "MONEY_SENT",
+        "RECIPIENT_CHECKED",
+        "MISMATCH",
+        "GENERAL"
+      ],
+      "card_gates": [
+        "K18"
       ]
     }
   ]

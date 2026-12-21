@@ -1,24 +1,16 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Nhãn minh họa do người soạn đề xuất, chưa qua hai người chấm",
+  "title": "Vee V4 · labels",
   "type": "object",
-  "additionalProperties": false,
-  "required": [
-    "format",
-    "kind",
-    "scope",
-    "locale",
-    "items"
-  ],
   "properties": {
     "format": {
-      "const": "vee-review/0.1"
-    },
-    "kind": {
-      "const": "labels"
+      "const": "vee-review/0.4"
     },
     "scope": {
       "const": "DRAFT_ONLY"
+    },
+    "kind": {
+      "const": "labels"
     },
     "locale": {
       "const": "vi"
@@ -27,33 +19,17 @@
       "type": "array",
       "items": {
         "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "id",
-          "case_id",
-          "step",
-          "action",
-          "acceptable",
-          "card",
-          "reason",
-          "basis",
-          "split",
-          "independent_review"
-        ],
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+            "pattern": "^[A-Z][A-Z0-9_]*$"
           },
           "case_id": {
             "type": "string",
-            "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+            "pattern": "^[A-Z][A-Z0-9_]*$"
           },
           "step": {
-            "enum": [
-              "INITIAL",
-              "AFTER"
-            ]
+            "const": "INITIAL"
           },
           "action": {
             "enum": [
@@ -66,29 +42,30 @@
           "acceptable": {
             "type": "array",
             "items": {
-              "type": "string",
-              "pattern": "^Q0[1-8]$"
+              "enum": [
+                "Q01",
+                "Q02",
+                "Q03",
+                "Q04",
+                "Q05",
+                "Q07",
+                "Q08",
+                "Q09",
+                "Q10",
+                "Q11",
+                "Q12",
+                "Q13",
+                "Q14",
+                "Q15",
+                "Q16",
+                "Q17",
+                "Q18",
+                "Q19"
+              ]
             },
+            "uniqueItems": true,
             "minItems": 0,
-            "maxItems": 8,
-            "uniqueItems": true
-          },
-          "card": {
-            "enum": [
-              null,
-              "K01",
-              "K02",
-              "K03",
-              "K05",
-              "K06",
-              "K07"
-            ]
-          },
-          "reason": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 280,
-            "pattern": "\\S"
+            "maxItems": 1000
           },
           "basis": {
             "const": "AUTHOR_EXAMPLE"
@@ -100,28 +77,29 @@
             "const": false
           }
         },
-        "allOf": [
-          {
-            "if": {
-              "properties": {
-                "action": {
-                  "const": "PAUSE"
-                }
-              }
-            },
-            "then": {
-              "properties": {
-                "acceptable": {
-                  "maxItems": 0
-                }
-              }
-            }
-          }
-        ]
+        "required": [
+          "id",
+          "case_id",
+          "step",
+          "action",
+          "acceptable",
+          "basis",
+          "split",
+          "independent_review"
+        ],
+        "additionalProperties": false
       },
+      "uniqueItems": true,
       "minItems": 1,
-      "maxItems": 500,
-      "uniqueItems": true
+      "maxItems": 2000
     }
-  }
+  },
+  "required": [
+    "format",
+    "scope",
+    "kind",
+    "locale",
+    "items"
+  ],
+  "additionalProperties": false
 }

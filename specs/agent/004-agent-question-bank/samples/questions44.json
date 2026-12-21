@@ -1,0 +1,97 @@
+{
+  "format": "vee-review/0.4",
+  "scope": "DRAFT_ONLY",
+  "kind": "questions44",
+  "locale": "vi",
+  "items": [
+    {
+      "id": "Q04",
+      "profile": "ENG03_44",
+      "rank": 6,
+      "prompt": "Tên người nhận tiền có khác tên người đang liên hệ với bạn không?",
+      "scope": "RECIPIENT_NAME",
+      "all": [
+        "PERSONAL",
+        "PAY",
+        "RECIPIENT_PRESENT"
+      ],
+      "blocks": [],
+      "options": [
+        "YES",
+        "NO",
+        "UNKNOWN"
+      ],
+      "yes": "MISMATCH",
+      "external_calls": 0,
+      "sources": [
+        "AU01",
+        "US01"
+      ],
+      "reason": "Tên khác nhau là một lý do để đối chiếu trước khi chuyển tiền.",
+      "help": "Chỉ so hai tên. Nếu chưa đối chiếu, chọn Chưa rõ. Không nhập tên hay số tài khoản."
+    },
+    {
+      "id": "Q14",
+      "profile": "ENG03_44",
+      "rank": 4,
+      "prompt": "Họ có yêu cầu bạn cài ứng dụng không?",
+      "scope": "INSTALL_REQUEST",
+      "all": [
+        "PERSONAL",
+        "DEVICE_GAP"
+      ],
+      "blocks": [
+        "APP",
+        "APP_INSTALLED",
+        "GENERAL",
+        "QUOTED_ONLY"
+      ],
+      "options": [
+        "YES",
+        "NO",
+        "UNKNOWN"
+      ],
+      "yes": "APP",
+      "external_calls": 0,
+      "sources": [
+        "POL03",
+        "NEWS04",
+        "PLAY01"
+      ],
+      "reason": "Vee cần phân biệt yêu cầu cài ứng dụng với việc chỉ mở liên kết.",
+      "help": "Chỉ xét yêu cầu cài đặt. Nếu chỉ được đề nghị mở liên kết, chọn Không. Nếu chưa biết thao tác, chọn Chưa rõ."
+    },
+    {
+      "id": "Q15",
+      "profile": "ENG03_44",
+      "rank": 7,
+      "prompt": "Họ có yêu cầu bạn chia sẻ màn hình không?",
+      "scope": "SCREEN_REQUEST",
+      "all": [
+        "PERSONAL",
+        "SUPPORT_UNVERIFIED",
+        "ACCESS_GAP"
+      ],
+      "blocks": [
+        "REMOTE_KNOWN",
+        "ACCESS_DONE",
+        "GENERAL",
+        "CHECK_COMPLETE",
+        "QUOTED_ONLY"
+      ],
+      "options": [
+        "YES",
+        "NO",
+        "UNKNOWN"
+      ],
+      "yes": "APP",
+      "external_calls": 0,
+      "sources": [
+        "NEWS19",
+        "US06"
+      ],
+      "reason": "Vee cần biết có yêu cầu cho người khác xem màn hình để hướng dẫn bạn bảo vệ thông tin riêng.",
+      "help": "Trả lời về việc chia sẻ màn hình. Nếu chỉ biết có hỗ trợ từ xa mà chưa rõ thao tác, chọn Chưa rõ."
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ENG03 v4.4 · budget",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "vee-review/0.4"
+    },
+    "scope": {
+      "const": "DRAFT_ONLY"
+    },
+    "kind": {
+      "const": "budget"
+    },
+    "locale": {
+      "const": "vi"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "request": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "op": {
+            "enum": [
+              "FINAL_LOCAL",
+              "RESERVE",
+              "DISPATCH",
+              "VALID",
+              "REPLAY",
+              "EDIT",
+              "REFINALIZE",
+              "REVOKE",
+              "DELETE",
+              "TIMEOUT",
+              "CRASH"
+            ]
+          },
+          "reserved": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "dispatches": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "view": {
+            "enum": [
+              "LOCAL",
+              "ENRICHED",
+              "TEMPLATE",
+              "DENY"
+            ]
+          },
+          "external_calls": {
+            "const": 0
+          },
+          "lookup": {
+            "enum": [
+              "MISS",
+              "MATCH",
+              "HINT",
+              "REVOKED",
+              "QUARANTINE",
+              "ERROR"
+            ]
+          },
+          "action": {
+            "enum": [
+              "VERIFY",
+              "PAUSE",
+              "INSUFFICIENT",
+              "NO_MATCH"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "request",
+          "revision",
+          "op",
+          "reserved",
+          "dispatches",
+          "view",
+          "external_calls",
+          "lookup",
+          "action"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "dispatches": {
+                  "const": 1
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "reserved": {
+                  "const": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "op": {
+                  "enum": [
+                    "RESERVE",
+                    "DISPATCH"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "lookup": {
+                  "const": "MISS"
+                },
+                "action": {
+                  "const": "VERIFY"
+                },
+                "reserved": {
+                  "const": 1
+                }
+              }
+            }
+          }
+        ]
+      },
+      "uniqueItems": true,
+      "minItems": 1,
+      "maxItems": 2000
+    }
+  },
+  "required": [
+    "format",
+    "scope",
+    "kind",
+    "locale",
+    "items"
+  ],
+  "additionalProperties": false
+}

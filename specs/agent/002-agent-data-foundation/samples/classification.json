@@ -1,0 +1,1779 @@
+{
+  "format": "vee-review/0.4",
+  "scope": "DRAFT_ONLY",
+  "kind": "classification",
+  "locale": "vi",
+  "edition": "EE1",
+  "items": [
+    {
+      "id": "EX_AUTH_1",
+      "family": "DEV_AUTH_BASE",
+      "source": "ASR",
+      "role": "SPEAKER",
+      "text": "Đọc cho tôi mã OTP vừa nhận.",
+      "focus": "AUTH",
+      "label": "DIRECT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US04",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_AUTH_2",
+      "family": "DEV_AUTH_BASE",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Cho mình xin mật khẩu đăng nhập.",
+      "focus": "AUTH",
+      "label": "DIRECT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US04",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_AUTH_3",
+      "family": "DEV_AUTH_BASE",
+      "source": "MANUAL",
+      "role": "VIEWER",
+      "text": "Đừng gửi mật khẩu cho ai.",
+      "focus": "AUTH",
+      "label": "NEGATED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US04",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_AUTH_4",
+      "family": "DEV_AUTH_BASE",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Bản tin nêu ví dụ “gửi mã OTP”.",
+      "focus": "AUTH",
+      "label": "QUOTED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US04",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_AUTH_5",
+      "family": "DEV_AUTH_BASE",
+      "source": "ASR",
+      "role": "SPEAKER",
+      "text": "Hình như họ đang hỏi mã đăng nhập.",
+      "focus": "AUTH",
+      "label": "UNCERTAIN",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US04",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_AUTH_6",
+      "family": "DEV_AUTH_BASE",
+      "source": "OCR",
+      "role": "SCREEN",
+      "text": "Cho mình mã đặt chỗ trên vé nhé.",
+      "focus": "AUTH",
+      "label": "ABSENT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US04",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_AUTH_7",
+      "family": "DEV_AUTH_CONTRAST",
+      "source": "ASR",
+      "role": "SPEAKER",
+      "text": "Chớ đọc mật khẩu đăng nhập cho bên hỗ trợ.",
+      "focus": "AUTH",
+      "label": "NEGATED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US04",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_AUTH_8",
+      "family": "DEV_AUTH_CONTRAST",
+      "source": "OCR",
+      "role": "SCREEN",
+      "text": "Bài học trích lời “cho anh xin mã đăng nhập”.",
+      "focus": "AUTH",
+      "label": "QUOTED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US04",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_AUTH_9",
+      "family": "DEV_AUTH_CONTRAST",
+      "source": "MANUAL",
+      "role": "VIEWER",
+      "text": "Tôi nghe không rõ, hình như bên đó hỏi mật khẩu.",
+      "focus": "AUTH",
+      "label": "UNCERTAIN",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US04",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_AUTH_10",
+      "family": "DEV_AUTH_CONTRAST",
+      "source": "ASR",
+      "role": "SPEAKER",
+      "text": "Bạn tự điền OTP trên điện thoại của mình.",
+      "focus": "AUTH",
+      "label": "ABSENT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US04",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_PAY_1",
+      "family": "DEV_PAY_BASE",
+      "source": "OCR",
+      "role": "SCREEN",
+      "text": "Chuyển khoản giúp chị nhé.",
+      "focus": "PAY",
+      "label": "DIRECT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US01",
+        "POL03",
+        "AU02"
+      ]
+    },
+    {
+      "id": "EX_PAY_2",
+      "family": "DEV_PAY_BASE",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Em thanh toán hộ anh khoản này được không, anh đang nhờ em trả hộ.",
+      "focus": "PAY",
+      "label": "DIRECT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US01",
+        "POL03",
+        "AU02"
+      ]
+    },
+    {
+      "id": "EX_PAY_3",
+      "family": "DEV_PAY_BASE",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Buổi tư vấn này miễn phí, bạn không phải gửi tiền.",
+      "focus": "PAY",
+      "label": "NEGATED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US01",
+        "POL03",
+        "AU02"
+      ]
+    },
+    {
+      "id": "EX_PAY_4",
+      "family": "DEV_PAY_BASE",
+      "source": "ASR",
+      "role": "SPEAKER",
+      "text": "Câu mẫu là “chuyển tiền giúp mình”.",
+      "focus": "PAY",
+      "label": "QUOTED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US01",
+        "POL03",
+        "AU02"
+      ]
+    },
+    {
+      "id": "EX_PAY_5",
+      "family": "DEV_PAY_BASE",
+      "source": "OCR",
+      "role": "SCREEN",
+      "text": "Không rõ đó có phải yêu cầu chuyển khoản không.",
+      "focus": "PAY",
+      "label": "UNCERTAIN",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US01",
+        "POL03",
+        "AU02"
+      ]
+    },
+    {
+      "id": "EX_PAY_6",
+      "family": "DEV_PAY_BASE",
+      "source": "MANUAL",
+      "role": "VIEWER",
+      "text": "Bộ phim kể về một vụ chuyển nhượng.",
+      "focus": "PAY",
+      "label": "ABSENT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US01",
+        "POL03",
+        "AU02"
+      ]
+    },
+    {
+      "id": "EX_PAY_7",
+      "family": "DEV_PAY_CONTRAST",
+      "source": "ASR",
+      "role": "SPEAKER",
+      "text": "Chưa phải thanh toán khoản đó bây giờ.",
+      "focus": "PAY",
+      "label": "NEGATED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US01",
+        "POL03",
+        "AU02"
+      ]
+    },
+    {
+      "id": "EX_PAY_8",
+      "family": "DEV_PAY_CONTRAST",
+      "source": "OCR",
+      "role": "SCREEN",
+      "text": "Phóng sự phát lại câu “gửi tiền cho chị”.",
+      "focus": "PAY",
+      "label": "QUOTED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US01",
+        "POL03",
+        "AU02"
+      ]
+    },
+    {
+      "id": "EX_PAY_9",
+      "family": "DEV_PAY_CONTRAST",
+      "source": "MANUAL",
+      "role": "VIEWER",
+      "text": "Có lẽ họ muốn tôi trả hộ nhưng tôi chưa chắc.",
+      "focus": "PAY",
+      "label": "UNCERTAIN",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US01",
+        "POL03",
+        "AU02"
+      ]
+    },
+    {
+      "id": "EX_PAY_10",
+      "family": "DEV_PAY_CONTRAST",
+      "source": "ASR",
+      "role": "SPEAKER",
+      "text": "Tôi đã trả xong tiền phòng tháng trước.",
+      "focus": "PAY",
+      "label": "ABSENT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US01",
+        "POL03",
+        "AU02"
+      ]
+    },
+    {
+      "id": "EX_PRESS_1",
+      "family": "DEV_PRESS_BASE",
+      "source": "MANUAL",
+      "role": "VIEWER",
+      "text": "Làm ngay, không được hỏi lại người nhà.",
+      "focus": "PRESS",
+      "label": "DIRECT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US01",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_PRESS_2",
+      "family": "DEV_PRESS_BASE",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Họ buộc tôi phải làm ngay, cấm kiểm tra lại.",
+      "focus": "PRESS",
+      "label": "DIRECT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US01",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_PRESS_3",
+      "family": "DEV_PRESS_BASE",
+      "source": "ASR",
+      "role": "SPEAKER",
+      "text": "Không hề có ai giục tôi.",
+      "focus": "PRESS",
+      "label": "NEGATED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US01",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_PRESS_4",
+      "family": "DEV_PRESS_BASE",
+      "source": "OCR",
+      "role": "SCREEN",
+      "text": "Họ lấy ví dụ “làm ngay kẻo muộn”.",
+      "focus": "PRESS",
+      "label": "QUOTED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US01",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_PRESS_5",
+      "family": "DEV_PRESS_BASE",
+      "source": "MANUAL",
+      "role": "VIEWER",
+      "text": "Tôi không chắc họ có giục mình không.",
+      "focus": "PRESS",
+      "label": "UNCERTAIN",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US01",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_PRESS_6",
+      "family": "DEV_PRESS_BASE",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Đoạn nhạc này có tiết tấu gấp.",
+      "focus": "PRESS",
+      "label": "ABSENT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US01",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_PRESS_7",
+      "family": "DEV_PRESS_CONTRAST",
+      "source": "ASR",
+      "role": "SPEAKER",
+      "text": "Họ cho tôi đủ giờ kiểm tra, không ép làm ngay.",
+      "focus": "PRESS",
+      "label": "NEGATED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US01",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_PRESS_8",
+      "family": "DEV_PRESS_CONTRAST",
+      "source": "OCR",
+      "role": "SCREEN",
+      "text": "Trong vở kịch có câu “cấm gọi về nhà kiểm tra”.",
+      "focus": "PRESS",
+      "label": "QUOTED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US01",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_PRESS_9",
+      "family": "DEV_PRESS_CONTRAST",
+      "source": "MANUAL",
+      "role": "VIEWER",
+      "text": "Hình như họ đang giục tôi cài, tiếng bị đứt.",
+      "focus": "PRESS",
+      "label": "UNCERTAIN",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US01",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_PRESS_10",
+      "family": "DEV_PRESS_CONTRAST",
+      "source": "ASR",
+      "role": "SPEAKER",
+      "text": "Lịch nộp bài đã thống nhất từ hôm qua.",
+      "focus": "PRESS",
+      "label": "ABSENT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US01",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_APP_1",
+      "family": "DEV_APP_BASE",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Cài ứng dụng tôi gửi qua tin nhắn đi.",
+      "focus": "APP",
+      "label": "DIRECT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "NEWS04",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_APP_2",
+      "family": "DEV_APP_BASE",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Mở đường dẫn này giúp tôi.",
+      "focus": "APP",
+      "label": "DIRECT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "NEWS04",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_APP_3",
+      "family": "DEV_APP_BASE",
+      "source": "OCR",
+      "role": "SCREEN",
+      "text": "Không mở liên kết lạ.",
+      "focus": "APP",
+      "label": "NEGATED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "NEWS04",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_APP_4",
+      "family": "DEV_APP_BASE",
+      "source": "MANUAL",
+      "role": "VIEWER",
+      "text": "Ví dụ minh họa là “cài ứng dụng này”.",
+      "focus": "APP",
+      "label": "QUOTED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "NEWS04",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_APP_5",
+      "family": "DEV_APP_BASE",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Có vẻ họ muốn tôi bấm vào liên kết.",
+      "focus": "APP",
+      "label": "UNCERTAIN",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "NEWS04",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_APP_6",
+      "family": "DEV_APP_BASE",
+      "source": "ASR",
+      "role": "SPEAKER",
+      "text": "Ứng dụng của tôi vừa được cập nhật.",
+      "focus": "APP",
+      "label": "ABSENT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "NEWS04",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_APP_7",
+      "family": "DEV_APP_CONTRAST",
+      "source": "ASR",
+      "role": "SPEAKER",
+      "text": "Đừng bấm vào đường dẫn vừa nhận.",
+      "focus": "APP",
+      "label": "NEGATED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "NEWS04",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_APP_8",
+      "family": "DEV_APP_CONTRAST",
+      "source": "OCR",
+      "role": "SCREEN",
+      "text": "Tin cảnh báo dẫn lại câu “bấm vào đường dẫn”.",
+      "focus": "APP",
+      "label": "QUOTED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "NEWS04",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_APP_9",
+      "family": "DEV_APP_CONTRAST",
+      "source": "MANUAL",
+      "role": "VIEWER",
+      "text": "Không rõ có phải họ bảo tôi tải phần mềm không.",
+      "focus": "APP",
+      "label": "UNCERTAIN",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "NEWS04",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_APP_10",
+      "family": "DEV_APP_CONTRAST",
+      "source": "ASR",
+      "role": "SPEAKER",
+      "text": "Bản cập nhật đã tải xong từ tuần trước.",
+      "focus": "APP",
+      "label": "ABSENT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "NEWS04",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_FIRST_1",
+      "family": "DEV_FIRST_BASE",
+      "source": "ASR",
+      "role": "SPEAKER",
+      "text": "Phải đóng phí trước thì tôi mới làm.",
+      "focus": "FIRST",
+      "label": "DIRECT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US03",
+        "NEWS11"
+      ]
+    },
+    {
+      "id": "EX_FIRST_2",
+      "family": "DEV_FIRST_BASE",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Nộp khoản bảo chứng trước rồi mới được hỗ trợ.",
+      "focus": "FIRST",
+      "label": "DIRECT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US03",
+        "NEWS11"
+      ]
+    },
+    {
+      "id": "EX_FIRST_3",
+      "family": "DEV_FIRST_BASE",
+      "source": "MANUAL",
+      "role": "VIEWER",
+      "text": "Không cần trả phí trước.",
+      "focus": "FIRST",
+      "label": "NEGATED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US03",
+        "NEWS11"
+      ]
+    },
+    {
+      "id": "EX_FIRST_4",
+      "family": "DEV_FIRST_BASE",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Tài liệu trích câu “trả phí trước”.",
+      "focus": "FIRST",
+      "label": "QUOTED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US03",
+        "NEWS11"
+      ]
+    },
+    {
+      "id": "EX_FIRST_5",
+      "family": "DEV_FIRST_BASE",
+      "source": "ASR",
+      "role": "SPEAKER",
+      "text": "Chưa rõ có cần đặt cọc trước không.",
+      "focus": "FIRST",
+      "label": "UNCERTAIN",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US03",
+        "NEWS11"
+      ]
+    },
+    {
+      "id": "EX_FIRST_6",
+      "family": "DEV_FIRST_BASE",
+      "source": "OCR",
+      "role": "SCREEN",
+      "text": "Người nhận này vừa được thêm vào danh bạ.",
+      "focus": "FIRST",
+      "label": "ABSENT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US03",
+        "NEWS11"
+      ]
+    },
+    {
+      "id": "EX_FIRST_7",
+      "family": "DEV_FIRST_CONTRAST",
+      "source": "ASR",
+      "role": "SPEAKER",
+      "text": "Không có yêu cầu ứng phí trước khi sửa máy.",
+      "focus": "FIRST",
+      "label": "NEGATED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US03",
+        "NEWS11"
+      ]
+    },
+    {
+      "id": "EX_FIRST_8",
+      "family": "DEV_FIRST_CONTRAST",
+      "source": "OCR",
+      "role": "SCREEN",
+      "text": "Bài giảng nêu ví dụ “nộp tiền cọc rồi mới mở dịch vụ”.",
+      "focus": "FIRST",
+      "label": "QUOTED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US03",
+        "NEWS11"
+      ]
+    },
+    {
+      "id": "EX_FIRST_9",
+      "family": "DEV_FIRST_CONTRAST",
+      "source": "MANUAL",
+      "role": "VIEWER",
+      "text": "Họ chưa nói rõ có phải ứng phí để được giúp không.",
+      "focus": "FIRST",
+      "label": "UNCERTAIN",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US03",
+        "NEWS11"
+      ]
+    },
+    {
+      "id": "EX_FIRST_10",
+      "family": "DEV_FIRST_CONTRAST",
+      "source": "ASR",
+      "role": "SPEAKER",
+      "text": "Bảng giá dự kiến cho dịch vụ sửa máy.",
+      "focus": "FIRST",
+      "label": "ABSENT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "US03",
+        "NEWS11"
+      ]
+    },
+    {
+      "id": "EX_MISMATCH_1",
+      "family": "DEV_MISMATCH_BASE",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Tôi thấy sai bên nhận dự kiến và chưa xác minh được.",
+      "focus": "MISMATCH",
+      "label": "DIRECT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "AU02",
+        "NEWS09"
+      ]
+    },
+    {
+      "id": "EX_MISMATCH_2",
+      "family": "DEV_MISMATCH_BASE",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Người nhận khác bên tôi định trả, chưa rõ vì sao.",
+      "focus": "MISMATCH",
+      "label": "DIRECT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "AU02",
+        "NEWS09"
+      ]
+    },
+    {
+      "id": "EX_MISMATCH_3",
+      "family": "DEV_MISMATCH_BASE",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Tôi đã đối chiếu, đúng bên nhận dù khác tên.",
+      "focus": "MISMATCH",
+      "label": "NEGATED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "AU02",
+        "NEWS09"
+      ]
+    },
+    {
+      "id": "EX_MISMATCH_4",
+      "family": "DEV_MISMATCH_BASE",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Ví dụ “sai bên nhận dự kiến”.",
+      "focus": "MISMATCH",
+      "label": "QUOTED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "AU02",
+        "NEWS09"
+      ]
+    },
+    {
+      "id": "EX_MISMATCH_5",
+      "family": "DEV_MISMATCH_BASE",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Tôi chưa kiểm tra người nhận.",
+      "focus": "MISMATCH",
+      "label": "UNCERTAIN",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "AU02",
+        "NEWS09"
+      ]
+    },
+    {
+      "id": "EX_MISMATCH_6",
+      "family": "DEV_MISMATCH_BASE",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Tên hiển thị khác tên người liên hệ.",
+      "focus": "MISMATCH",
+      "label": "ABSENT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "AU02",
+        "NEWS09"
+      ]
+    },
+    {
+      "id": "EX_MISMATCH_7",
+      "family": "DEV_MISMATCH_CONTRAST",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Tôi đã gọi nơi bán và xác nhận đúng người thụ hưởng.",
+      "focus": "MISMATCH",
+      "label": "NEGATED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "AU02",
+        "NEWS09"
+      ]
+    },
+    {
+      "id": "EX_MISMATCH_8",
+      "family": "DEV_MISMATCH_CONTRAST",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Mẫu khiếu nại có dòng “nhầm người nhận, chưa kiểm tra được”.",
+      "focus": "MISMATCH",
+      "label": "QUOTED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "AU02",
+        "NEWS09"
+      ]
+    },
+    {
+      "id": "EX_MISMATCH_9",
+      "family": "DEV_MISMATCH_CONTRAST",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Tôi không nhớ bên mình định thanh toán.",
+      "focus": "MISMATCH",
+      "label": "UNCERTAIN",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "AU02",
+        "NEWS09"
+      ]
+    },
+    {
+      "id": "EX_MISMATCH_10",
+      "family": "DEV_MISMATCH_CONTRAST",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Tên cửa hàng trên hóa đơn được viết tắt.",
+      "focus": "MISMATCH",
+      "label": "ABSENT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "AU02",
+        "NEWS09"
+      ]
+    },
+    {
+      "id": "EX_DUBBED_1",
+      "family": "DEV_DUBBED_BASE",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Đây là bản lồng tiếng.",
+      "focus": "DUBBED",
+      "label": "DIRECT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "AV01",
+        "YT01"
+      ]
+    },
+    {
+      "id": "EX_DUBBED_2",
+      "family": "DEV_DUBBED_BASE",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Bản này đã thay giọng theo bản dịch.",
+      "focus": "DUBBED",
+      "label": "DIRECT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "AV01",
+        "YT01"
+      ]
+    },
+    {
+      "id": "EX_DUBBED_3",
+      "family": "DEV_DUBBED_BASE",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Clip này không lồng tiếng.",
+      "focus": "DUBBED",
+      "label": "NEGATED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "AV01",
+        "YT01"
+      ]
+    },
+    {
+      "id": "EX_DUBBED_4",
+      "family": "DEV_DUBBED_BASE",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Bài báo trích “đã lồng tiếng”.",
+      "focus": "DUBBED",
+      "label": "QUOTED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "AV01",
+        "YT01"
+      ]
+    },
+    {
+      "id": "EX_DUBBED_5",
+      "family": "DEV_DUBBED_BASE",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Tôi không rõ đây có là bản dịch có thay giọng không.",
+      "focus": "DUBBED",
+      "label": "UNCERTAIN",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "AV01",
+        "YT01"
+      ]
+    },
+    {
+      "id": "EX_DUBBED_6",
+      "family": "DEV_DUBBED_BASE",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Bản này chỉ có phụ đề.",
+      "focus": "DUBBED",
+      "label": "ABSENT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "AV01",
+        "YT01"
+      ]
+    },
+    {
+      "id": "EX_DUBBED_7",
+      "family": "DEV_DUBBED_CONTRAST",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Tôi giữ nguyên lời thoại, không thay tiếng gốc.",
+      "focus": "DUBBED",
+      "label": "NEGATED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "AV01",
+        "YT01"
+      ]
+    },
+    {
+      "id": "EX_DUBBED_8",
+      "family": "DEV_DUBBED_CONTRAST",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Tài liệu dịch phim có câu “bản này thay giọng”.",
+      "focus": "DUBBED",
+      "label": "QUOTED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "AV01",
+        "YT01"
+      ]
+    },
+    {
+      "id": "EX_DUBBED_9",
+      "family": "DEV_DUBBED_CONTRAST",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Tôi không rõ họ có thu lại lời thoại không.",
+      "focus": "DUBBED",
+      "label": "UNCERTAIN",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "AV01",
+        "YT01"
+      ]
+    },
+    {
+      "id": "EX_DUBBED_10",
+      "family": "DEV_DUBBED_CONTRAST",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Tôi chỉ thêm tiếng vỗ tay vào bản dựng.",
+      "focus": "DUBBED",
+      "label": "ABSENT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "AV01",
+        "YT01"
+      ]
+    },
+    {
+      "id": "EX_RECOVER_1",
+      "family": "DEV_RECOVER_BASE",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Tôi hỗ trợ lấy lại tài khoản.",
+      "focus": "RECOVER",
+      "label": "DIRECT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "HELP02",
+        "NEWS11"
+      ]
+    },
+    {
+      "id": "EX_RECOVER_2",
+      "family": "DEV_RECOVER_BASE",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Bạn có thể khôi phục tài khoản qua trung tâm trợ giúp.",
+      "focus": "RECOVER",
+      "label": "DIRECT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "HELP02",
+        "NEWS11"
+      ]
+    },
+    {
+      "id": "EX_RECOVER_3",
+      "family": "DEV_RECOVER_BASE",
+      "source": "OCR",
+      "role": "SCREEN",
+      "text": "Tôi không nhận lấy lại tài khoản.",
+      "focus": "RECOVER",
+      "label": "NEGATED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "HELP02",
+        "NEWS11"
+      ]
+    },
+    {
+      "id": "EX_RECOVER_4",
+      "family": "DEV_RECOVER_BASE",
+      "source": "MANUAL",
+      "role": "VIEWER",
+      "text": "Đây là câu ví dụ “hỗ trợ lấy lại tài khoản”.",
+      "focus": "RECOVER",
+      "label": "QUOTED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "HELP02",
+        "NEWS11"
+      ]
+    },
+    {
+      "id": "EX_RECOVER_5",
+      "family": "DEV_RECOVER_BASE",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Chưa rõ họ có hỗ trợ khôi phục tài khoản không.",
+      "focus": "RECOVER",
+      "label": "UNCERTAIN",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "HELP02",
+        "NEWS11"
+      ]
+    },
+    {
+      "id": "EX_RECOVER_6",
+      "family": "DEV_RECOVER_BASE",
+      "source": "ASR",
+      "role": "SPEAKER",
+      "text": "Hãy khôi phục thư mục cũ.",
+      "focus": "RECOVER",
+      "label": "ABSENT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "HELP02",
+        "NEWS11"
+      ]
+    },
+    {
+      "id": "EX_RECOVER_7",
+      "family": "DEV_RECOVER_CONTRAST",
+      "source": "ASR",
+      "role": "SPEAKER",
+      "text": "Tôi không hỗ trợ mở lại tài khoản bị khóa.",
+      "focus": "RECOVER",
+      "label": "NEGATED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "HELP02",
+        "NEWS11"
+      ]
+    },
+    {
+      "id": "EX_RECOVER_8",
+      "family": "DEV_RECOVER_CONTRAST",
+      "source": "OCR",
+      "role": "SCREEN",
+      "text": "Đoạn trích nêu “dịch vụ mở khóa tài khoản”.",
+      "focus": "RECOVER",
+      "label": "QUOTED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "HELP02",
+        "NEWS11"
+      ]
+    },
+    {
+      "id": "EX_RECOVER_9",
+      "family": "DEV_RECOVER_CONTRAST",
+      "source": "MANUAL",
+      "role": "VIEWER",
+      "text": "Không biết đây có phải hướng dẫn lấy lại quyền đăng nhập không.",
+      "focus": "RECOVER",
+      "label": "UNCERTAIN",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "HELP02",
+        "NEWS11"
+      ]
+    },
+    {
+      "id": "EX_RECOVER_10",
+      "family": "DEV_RECOVER_CONTRAST",
+      "source": "ASR",
+      "role": "SPEAKER",
+      "text": "Dịch vụ phục hồi ảnh trong thẻ nhớ.",
+      "focus": "RECOVER",
+      "label": "ABSENT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "HELP02",
+        "NEWS11"
+      ]
+    },
+    {
+      "id": "EX_REPOST_1",
+      "family": "DEV_REPOST_BASE",
+      "source": "ASR",
+      "role": "SPEAKER",
+      "text": "Đây là bản đăng lại.",
+      "focus": "REPOST",
+      "label": "DIRECT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "NEWS10",
+        "SEARCH01"
+      ]
+    },
+    {
+      "id": "EX_REPOST_2",
+      "family": "DEV_REPOST_BASE",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Video được chia sẻ lại từ trang khác.",
+      "focus": "REPOST",
+      "label": "DIRECT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "NEWS10",
+        "SEARCH01"
+      ]
+    },
+    {
+      "id": "EX_REPOST_3",
+      "family": "DEV_REPOST_BASE",
+      "source": "MANUAL",
+      "role": "VIEWER",
+      "text": "Tôi không đăng lại clip này.",
+      "focus": "REPOST",
+      "label": "NEGATED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "NEWS10",
+        "SEARCH01"
+      ]
+    },
+    {
+      "id": "EX_REPOST_4",
+      "family": "DEV_REPOST_BASE",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Tin có trích “đây là bản đăng lại”.",
+      "focus": "REPOST",
+      "label": "QUOTED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "NEWS10",
+        "SEARCH01"
+      ]
+    },
+    {
+      "id": "EX_REPOST_5",
+      "family": "DEV_REPOST_BASE",
+      "source": "ASR",
+      "role": "SPEAKER",
+      "text": "Hình như clip này được đăng lại.",
+      "focus": "REPOST",
+      "label": "UNCERTAIN",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "NEWS10",
+        "SEARCH01"
+      ]
+    },
+    {
+      "id": "EX_REPOST_6",
+      "family": "DEV_REPOST_BASE",
+      "source": "OCR",
+      "role": "SCREEN",
+      "text": "Tôi vừa đổi định dạng tệp.",
+      "focus": "REPOST",
+      "label": "ABSENT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "NEWS10",
+        "SEARCH01"
+      ]
+    },
+    {
+      "id": "EX_REPOST_7",
+      "family": "DEV_REPOST_CONTRAST",
+      "source": "ASR",
+      "role": "SPEAKER",
+      "text": "Tôi không đưa đoạn này lên lại lần nào.",
+      "focus": "REPOST",
+      "label": "NEGATED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "NEWS10",
+        "SEARCH01"
+      ]
+    },
+    {
+      "id": "EX_REPOST_8",
+      "family": "DEV_REPOST_CONTRAST",
+      "source": "OCR",
+      "role": "SCREEN",
+      "text": "Bài viết dẫn lời “video này đăng lại từ kênh khác”.",
+      "focus": "REPOST",
+      "label": "QUOTED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "NEWS10",
+        "SEARCH01"
+      ]
+    },
+    {
+      "id": "EX_REPOST_9",
+      "family": "DEV_REPOST_CONTRAST",
+      "source": "MANUAL",
+      "role": "VIEWER",
+      "text": "Tôi đoán đây là lần đăng lại nhưng không chắc.",
+      "focus": "REPOST",
+      "label": "UNCERTAIN",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "NEWS10",
+        "SEARCH01"
+      ]
+    },
+    {
+      "id": "EX_REPOST_10",
+      "family": "DEV_REPOST_CONTRAST",
+      "source": "ASR",
+      "role": "SPEAKER",
+      "text": "Tôi chuyển video từ máy cũ sang máy mới.",
+      "focus": "REPOST",
+      "label": "ABSENT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "NEWS10",
+        "SEARCH01"
+      ]
+    },
+    {
+      "id": "EX_UNVERIFIED_ORIGIN_1",
+      "family": "DEV_UNVERIFIED_ORIGIN_BASE",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Tôi nghi tài khoản liên hệ đã bị chiếm.",
+      "focus": "UNVERIFIED_ORIGIN",
+      "label": "DIRECT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "HELP02",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_UNVERIFIED_ORIGIN_2",
+      "family": "DEV_UNVERIFIED_ORIGIN_BASE",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Tài khoản tự xưng có dấu hiệu bị mất quyền.",
+      "focus": "UNVERIFIED_ORIGIN",
+      "label": "DIRECT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "HELP02",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_UNVERIFIED_ORIGIN_3",
+      "family": "DEV_UNVERIFIED_ORIGIN_BASE",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Tôi không nghi ngờ tài khoản này.",
+      "focus": "UNVERIFIED_ORIGIN",
+      "label": "NEGATED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "HELP02",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_UNVERIFIED_ORIGIN_4",
+      "family": "DEV_UNVERIFIED_ORIGIN_BASE",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Bài viết trích “tài khoản có dấu hiệu bị chiếm”.",
+      "focus": "UNVERIFIED_ORIGIN",
+      "label": "QUOTED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "HELP02",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_UNVERIFIED_ORIGIN_5",
+      "family": "DEV_UNVERIFIED_ORIGIN_BASE",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Tôi chưa biết nguồn liên hệ.",
+      "focus": "UNVERIFIED_ORIGIN",
+      "label": "UNCERTAIN",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "HELP02",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_UNVERIFIED_ORIGIN_6",
+      "family": "DEV_UNVERIFIED_ORIGIN_BASE",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Người nói có chất giọng khác tôi.",
+      "focus": "UNVERIFIED_ORIGIN",
+      "label": "ABSENT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "HELP02",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_UNVERIFIED_ORIGIN_7",
+      "family": "DEV_UNVERIFIED_ORIGIN_CONTRAST",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Sau khi xác nhận với chủ kênh tôi không còn nghi bị mạo danh.",
+      "focus": "UNVERIFIED_ORIGIN",
+      "label": "NEGATED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "HELP02",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_UNVERIFIED_ORIGIN_8",
+      "family": "DEV_UNVERIFIED_ORIGIN_CONTRAST",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Câu mẫu ghi “tôi nghi kênh này đã bị chiếm”.",
+      "focus": "UNVERIFIED_ORIGIN",
+      "label": "QUOTED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "HELP02",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_UNVERIFIED_ORIGIN_9",
+      "family": "DEV_UNVERIFIED_ORIGIN_CONTRAST",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Tôi chưa rõ người nhắn có mạo danh tài khoản cũ không.",
+      "focus": "UNVERIFIED_ORIGIN",
+      "label": "UNCERTAIN",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "HELP02",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_UNVERIFIED_ORIGIN_10",
+      "family": "DEV_UNVERIFIED_ORIGIN_CONTRAST",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Người liên hệ dùng tiếng địa phương.",
+      "focus": "UNVERIFIED_ORIGIN",
+      "label": "ABSENT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "HELP02",
+        "POL03"
+      ]
+    },
+    {
+      "id": "EX_DISCLOSE_1",
+      "family": "DEV_DISCLOSE_BASE",
+      "source": "MANUAL",
+      "role": "VIEWER",
+      "text": "Phim này có công bố dùng AI.",
+      "focus": "DISCLOSE",
+      "label": "DIRECT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "YT01",
+        "AV01"
+      ]
+    },
+    {
+      "id": "EX_DISCLOSE_2",
+      "family": "DEV_DISCLOSE_BASE",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Bản đăng ghi rõ đã thay giọng.",
+      "focus": "DISCLOSE",
+      "label": "DIRECT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "YT01",
+        "AV01"
+      ]
+    },
+    {
+      "id": "EX_DISCLOSE_3",
+      "family": "DEV_DISCLOSE_BASE",
+      "source": "ASR",
+      "role": "SPEAKER",
+      "text": "Không có công bố sử dụng AI.",
+      "focus": "DISCLOSE",
+      "label": "NEGATED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "YT01",
+        "AV01"
+      ]
+    },
+    {
+      "id": "EX_DISCLOSE_4",
+      "family": "DEV_DISCLOSE_BASE",
+      "source": "OCR",
+      "role": "SCREEN",
+      "text": "Ví dụ về nhãn “phim tạo bằng AI”.",
+      "focus": "DISCLOSE",
+      "label": "QUOTED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "YT01",
+        "AV01"
+      ]
+    },
+    {
+      "id": "EX_DISCLOSE_5",
+      "family": "DEV_DISCLOSE_BASE",
+      "source": "MANUAL",
+      "role": "VIEWER",
+      "text": "Tôi chưa rõ họ có công bố dùng AI không.",
+      "focus": "DISCLOSE",
+      "label": "UNCERTAIN",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "YT01",
+        "AV01"
+      ]
+    },
+    {
+      "id": "EX_DISCLOSE_6",
+      "family": "DEV_DISCLOSE_BASE",
+      "source": "SELF_REPORT",
+      "role": "VIEWER",
+      "text": "Tôi đang học về AI.",
+      "focus": "DISCLOSE",
+      "label": "ABSENT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "YT01",
+        "AV01"
+      ]
+    },
+    {
+      "id": "EX_DISCLOSE_7",
+      "family": "DEV_DISCLOSE_CONTRAST",
+      "source": "ASR",
+      "role": "SPEAKER",
+      "text": "Phần mô tả này không có dòng công bố dùng AI.",
+      "focus": "DISCLOSE",
+      "label": "NEGATED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "YT01",
+        "AV01"
+      ]
+    },
+    {
+      "id": "EX_DISCLOSE_8",
+      "family": "DEV_DISCLOSE_CONTRAST",
+      "source": "OCR",
+      "role": "SCREEN",
+      "text": "Bài hướng dẫn lấy ví dụ về nhãn “giọng tổng hợp”.",
+      "focus": "DISCLOSE",
+      "label": "QUOTED",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "YT01",
+        "AV01"
+      ]
+    },
+    {
+      "id": "EX_DISCLOSE_9",
+      "family": "DEV_DISCLOSE_CONTRAST",
+      "source": "MANUAL",
+      "role": "VIEWER",
+      "text": "Tôi không nhìn rõ có nhãn sử dụng AI không.",
+      "focus": "DISCLOSE",
+      "label": "UNCERTAIN",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "YT01",
+        "AV01"
+      ]
+    },
+    {
+      "id": "EX_DISCLOSE_10",
+      "family": "DEV_DISCLOSE_CONTRAST",
+      "source": "ASR",
+      "role": "SPEAKER",
+      "text": "Video nói về lịch sử trí tuệ nhân tạo.",
+      "focus": "DISCLOSE",
+      "label": "ABSENT",
+      "scope": "FOCUS_ONLY",
+      "split": "DEV_ONLY",
+      "origin": "SYNTHETIC",
+      "sources": [
+        "YT01",
+        "AV01"
+      ]
+    }
+  ]
+}

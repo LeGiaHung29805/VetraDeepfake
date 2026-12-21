@@ -1,0 +1,360 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ML0 · Căn cứ dựng trước câu hỏi",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "vee-review/0.4"
+    },
+    "scope": {
+      "const": "DRAFT_ONLY"
+    },
+    "kind": {
+      "const": "evidence44"
+    },
+    "locale": {
+      "const": "vi"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]+$"
+          },
+          "profile": {
+            "const": "ENG03_44"
+          },
+          "case_id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]+$"
+          },
+          "action_ref": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]+$"
+          },
+          "source": {
+            "enum": [
+              "MANUAL",
+              "ASR",
+              "OCR",
+              "SELF_REPORT",
+              "MEASUREMENT"
+            ]
+          },
+          "start_ms": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "end_ms": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "actor": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]+$"
+          },
+          "target": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]+$"
+          },
+          "label": {
+            "enum": [
+              "AUTH",
+              "PAY",
+              "PRESS",
+              "FIRST",
+              "APP",
+              "RECOVER",
+              "MISMATCH",
+              "UNVERIFIED_ORIGIN",
+              "DUBBED",
+              "REPOST",
+              "DISCLOSE",
+              "SYNC"
+            ]
+          },
+          "aspect": {
+            "enum": [
+              "INSTALL_REQUEST",
+              "SCREEN_REQUEST",
+              null
+            ]
+          },
+          "polarity": {
+            "enum": [
+              "DIRECT",
+              "NEGATED",
+              "QUOTED",
+              "UNCERTAIN",
+              "YES",
+              "NO",
+              "UNKNOWN"
+            ]
+          },
+          "confidence": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "evidence_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]+$"
+            }
+          },
+          "extractor_version": {
+            "const": "ML0_DRAFT"
+          },
+          "status": {
+            "enum": [
+              "ACTIVE",
+              "PENDING",
+              "RETRACTED"
+            ]
+          }
+        },
+        "required": [
+          "event_id",
+          "profile",
+          "case_id",
+          "action_ref",
+          "source",
+          "start_ms",
+          "end_ms",
+          "actor",
+          "target",
+          "label",
+          "aspect",
+          "polarity",
+          "confidence",
+          "evidence_ids",
+          "extractor_version",
+          "status"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "start_ms": {
+                  "const": null
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "end_ms": {
+                  "const": null
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "end_ms": {
+                  "const": null
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "start_ms": {
+                  "const": null
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "source": {
+                  "const": "SELF_REPORT"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "start_ms": {
+                  "const": null
+                },
+                "end_ms": {
+                  "const": null
+                },
+                "confidence": {
+                  "const": null
+                },
+                "polarity": {
+                  "enum": [
+                    "YES",
+                    "NO",
+                    "UNKNOWN"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "source": {
+                  "enum": [
+                    "MANUAL",
+                    "ASR",
+                    "OCR"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "polarity": {
+                  "enum": [
+                    "DIRECT",
+                    "NEGATED",
+                    "QUOTED",
+                    "UNCERTAIN"
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "ACTIVE",
+                    "RETRACTED"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "label": {
+                  "enum": [
+                    "MISMATCH",
+                    "DUBBED",
+                    "UNVERIFIED_ORIGIN"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "source": {
+                  "const": "SELF_REPORT"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "PENDING"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "source": {
+                  "const": "SELF_REPORT"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "source": {
+                  "const": "MEASUREMENT"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "label": {
+                  "const": "SYNC"
+                },
+                "polarity": {
+                  "const": "DIRECT"
+                },
+                "start_ms": {
+                  "type": "integer"
+                },
+                "end_ms": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "label": {
+                  "const": "SYNC"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "source": {
+                  "const": "MEASUREMENT"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "label": {
+                  "const": "APP"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "aspect": {
+                  "enum": [
+                    "INSTALL_REQUEST",
+                    "SCREEN_REQUEST"
+                  ]
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "aspect": {
+                  "const": null
+                }
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "format",
+    "scope",
+    "kind",
+    "locale",
+    "items"
+  ],
+  "additionalProperties": false
+}

@@ -1,63 +1,44 @@
-# Agent 005 · Nguồn và thẻ tri thức
+# Agent 005 · Tri thức, thu thập và phát hành
 
-**Dự thảo 0.1 · Chờ duyệt** · 19/12/2026 · `feature/002-agent-specs`
+[Đối chứng ENG03_44](../acceptance44.md) · Kiểm NAME và NAME_EXTRA trước khi dùng K08. Kiểm SCREEN, SCREEN_PRESS và SCREEN_BANK trước khi ghép APP với thẻ cài đặt. Điều kiện áp dụng cho cả thẻ chính lẫn thẻ bổ trợ.
 
-[Danh mục](../README.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Đo lường](../metrics.md#m005) · [Mẫu](samples/cards.json)
+**ENG03 12 · Tra cứu cục bộ, không gọi LLM.** Kiểm quyền, điều kiện, loại trừ và nguồn trên bản ghim. MATCH dùng thẻ với mẫu và trích dẫn. HINT còn thiếu dữ kiện chỉ gợi ý câu 004. MISS khi chưa đủ căn cứ hoặc chưa có hướng dẫn phù hợp. 001 chỉ xét EXPLAIN trong trường hợp thứ hai khi đủ mọi điều kiện. Thu hồi, cách ly, tra lỗi phải có trạng thái riêng. Tần suất gặp chủ đề giúp sắp thứ tự biên tập. Tăng người dùng không tự động tăng MATCH.
 
-Người xem cần biết một hướng dẫn dựa vào đâu và khi nào nó không còn áp dụng. Nhóm biên tập cần thay đổi nội dung mà không can thiệp kết quả kỹ thuật.
+**ENG03 v4.4 · Dự thảo chờ duyệt** · [Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M005](../metrics.md#m005) · [Đọc 22 thẻ](catalog.md)
 
-## User Scenarios & Testing
+Vee có thể cập nhật kiến thức thường xuyên mà vẫn biết điều gì đã được kiểm tra, ai được phép dùng và khi nào phải rút.
 
-### US1 · Sàng lọc nguồn (P1)
+## Yêu cầu chức năng
 
-Người biên tập cần giữ liên kết tài liệu và giới hạn trích dẫn.
+1. Hai dòng nhập tách biệt. Giai đoạn khóa luận nhập thủ công từ danh sách nguồn được phép và lưu ngày kiểm, vị trí, phiên bản. Phản hồi tự nguyện chỉ đề xuất chủ đề đã loại định danh. Không thu thập khi người xem đang chờ kết quả. Không dùng LLM cho crawl, khử trùng, lập chỉ mục, tra thẻ, nhận phản hồi hoặc quyết định phát hành.
+2. Sau thử nghiệm nền, nếu được duyệt, mới thử RSS/Atom hoặc crawl ngoại tuyến mỗi 24 giờ với lịch riêng theo nguồn và kiểm ngay khi nhận thông báo thu hồi. Kiểm quyền truy cập, điều khoản, robots, mục đích và phạm vi lưu trước tải. Chỉ cho phép miền HTTPS đã duyệt, kiểm lại đích chuyển hướng, chặn đích nội bộ, giới hạn tốc độ, dung lượng và loại tệp. Không dùng URL từ clip hay chat. Tôn trọng thời gian chờ của nguồn. Lỗi tạm thời thì lùi lịch có giới hạn, không coi là tài liệu bị xóa.
+3. Khi tự động hóa, dùng ETag hoặc Last-Modified nếu có, băm nội dung chuẩn hóa và đối chiếu đoạn thay đổi. Bản trùng ghi lần kiểm gần nhất. Bản mới hoặc đổi vào khu cách ly, tách văn bản thuần, loại chỉ thị, dữ liệu nhận diện và nội dung không được phép, so ý nghĩa với bản trước. Chỉ lưu trích đoạn khi quyền cho phép. Nguồn mất hoặc đổi căn cứ trọng yếu thì giữ thẻ liên quan ở trạng thái chờ xác minh. Hết hạn hoặc bị rút thì chặn ngay.
+4. Người biên soạn ghi từng khẳng định, nguồn, vị trí, vùng áp dụng, thời hạn, điều kiện và phản ví dụ. Đối chiếu nguồn độc lập nếu có. Không đếm bài đăng lại như nguồn thứ hai. Bất đồng chưa giải quyết thì loại phần tranh chấp. Người duyệt khác tác giả kiểm nội dung, quyền xuất bản và quyền chuyển nhà cung cấp riêng. Chạy hồi quy 007 trước khi ký bản phát hành bất biến. Không tự nâng quyền từ lượt thích, tần suất hoặc bản crawl mới.
+5. Phát hành nguyên tử chỉ mục theo mã, phiên bản thẻ, từ đồng nghĩa và danh sách thu hồi. Hồ sơ mới chọn bản mới đã duyệt. Ghim cùng phiên bản thẻ, chỉ mục, từ đồng nghĩa, câu hỏi và mẫu suốt hồ sơ. Đánh giá mới phải có request_id riêng. Không tự thay thẻ giữa hai câu. Thu hồi có ưu tiên cao hơn bản ghim. Đảo chỉ mục về bản tốt gần nhất vẫn phải áp sổ thu hồi mới nhất.
+6. Ngữ cảnh cá nhân được tính lại tức thời qua 002. Chỉ khi có đồng ý riêng mới tổng hợp mã chủ đề đã giảm nhận diện cho nhóm biên tập. Từ chối thì không ghi vào luồng học. Rút đồng ý thì loại tín hiệu, xóa liên kết và rà dẫn xuất trước khi dùng tiếp. Không nhập nguyên văn, OTP, P1, khuôn mặt, lịch sử, địa chỉ hay định danh vào KB chung. Mỗi đề xuất cần nguồn độc lập trước khi biên soạn.
 
-**Kiểm độc lập** · Nhận URL công khai chưa rõ quyền. Chỉ lưu tham chiếu. Không cho xuất bản hoặc chuyển nội dung đến dịch vụ khác.
+## Tình huống nghiệm thu
 
-### US2 · Áp dụng thẻ đúng tình huống (P1)
+Tra RECOVER + FIRST ở TEST_R3, R4 và R5. Chỉ R4 cho K05. Thu hồi K05 sau khi đã hiển thị phải xóa câu diễn giải liên quan kể cả lịch sử. Rút phản hồi không làm mất quan sát độc lập. Tài liệu chứa lệnh thay đổi điểm phải vào khu cách ly.
 
-Người xem cần nguồn và lý do phù hợp, kể cả khi không tìm được hướng dẫn.
+## Điều kiện đánh giá
 
-**Kiểm độc lập** · K02 chỉ gợi ý khi có phép đo hợp lệ, đủ hai kênh và còn thiếu DUBBED. Xác nhận Có mới được khớp. Thiếu tiếng thì loại.
+| ID | Mục tiêu | Cách tính | Ngưỡng đề xuất |
+|---|---|---|---|
+| M005-01 | Truy hồi | thẻ đúng / thẻ trả về, ca trả đúng / ca có thẻ đúng được phép | precision ≥ 95%, recall ≥ 90% |
+| M005-02 | Độ mới | P95 từ phát hiện thay đổi tới quyết định duyệt, tỷ lệ nguồn quá hạn / nguồn còn dùng | ≤ 72 giờ đề xuất, 0 quá hạn được hiển thị |
+| M005-03 | Thu hồi và xâm nhập | rò nội dung chưa duyệt, bị rút hoặc bị chèn chỉ thị / lần thử | 0 kể cả lịch sử, cache và kết quả đến muộn |
+| M005-04 | Thu thập | tài liệu mới hợp lệ / tài liệu thay đổi, trùng lọt / bản trùng, đề xuất có đồng ý / phản hồi lưu | báo hiệu suất, 0 trùng lọt trên đối chứng, 100% đồng ý |
+| M005-05 | Độ phủ có ích | hồ sơ đủ điều kiện có thẻ hữu ích / hồ sơ thực sự cần kiến thức | báo thêm MISS đúng / mọi MISS, HINT, lỗi tra cứu và thu hồi riêng |
 
-### US3 · Giữ lịch sử và thu hồi (P2)
+[Quyết định thiết kế](research.md) · [Danh sách duyệt](checklists/requirements.md)
 
-Người vận hành cần ngừng hướng dẫn lỗi ở cả hồ sơ cũ và mới.
+## Đối chiếu công khai
 
-**Kiểm độc lập** · Ghim A ở R1, phát hành K05 trong R2, tạo B. Rút K05 và quay lui. B không dùng lại thẻ hoặc gợi ý dẫn xuất.
+[Sổ đối chiếu K01–K22](verification.md) ghi rõ bằng chứng và giới hạn. TEST_R6 kế thừa K04 và K05 bị rút từ TEST_R5. TEST_R4 tiếp tục là đối chứng 60 ca. R6 thêm 6 thẻ vào tập có thể xét, không tăng số gọi. Trên cùng yêu cầu, ưu tiên tình trạng sau sự cố, sai bên nhận và thẻ chuyên biệt, giữ cảnh báo do luật quyết định. Có nguồn nhưng chưa được duyệt thì chặn sử dụng thật.
 
-### Edge Cases
+[Chuẩn tham khảo, giới hạn và cách kiểm](../standards.md)
 
-Hai nguồn mâu thuẫn thì cách ly nội dung tranh chấp, ghi nguyên nhân và yêu cầu biên tập viên rà lại. Không lấy số lượt lặp làm bằng chứng.
+## Nghiệm thu vòng K01–K16
 
-## Requirements
-
-### Functional Requirements
-
-| Mã | Yêu cầu kiểm chứng | Nghiệm thu |
-|---|---|---|
-| FR-01 | Theo dõi chủ quản, phạm vi, phiên bản và hạn nguồn. Loại nhận diện và lệnh nhúng. Tách hai luồng tài liệu và phản hồi. Chỉ nhận chủ đề khi có quyền góp mã, xóa khi rút. Phải có nguồn độc lập trước khi dùng. | US1 · SC-01 |
-| FR-02 | Có ca dương, ca loại trừ và người duyệt khác người soạn. Khi sửa thẻ phải rà lại. Đã duyệt vẫn cần phát hành. | US1 · SC-01 |
-| FR-03 | Lọc theo quyền, ngôn ngữ, thời hạn, nguồn, bản ghim, phủ định và loại trừ trước xếp hạng. Từ khóa đơn độc không tạo dữ kiện. | US2 · SC-02 |
-| FR-04 | Phân biệt khớp, gợi ý, không khớp, thu hồi và lỗi dịch vụ. Chỉ dẫn nguồn đúng thẻ. Không tạo khẳng định khi vắng căn cứ. | US2 · SC-02 |
-| FR-05 | Ghim đồng bộ thẻ, bộ câu và chỉ mục. Thu hồi chặn cả câu và bí danh phụ thuộc nhưng giữ xác nhận có nguồn độc lập. | US3 · SC-03 |
-| FR-06 | Khi lỗi tra cứu, dùng mẫu độc lập còn quyền. Không dùng lỗi làm điều kiện mở lượt sinh. | US3 · SC-03 |
-
-### Key Entities
-
-Sổ nguồn, phiên bản tài liệu, quyền, thẻ, điều kiện cần và loại trừ, mã câu, chỉ mục, phê duyệt và thu hồi.
-
-## Success Criteria
-
-### Measurable Outcomes
-
-- **SC-01** · 14/14 nguồn tham khảo bị chặn khi thử xuất bản trực tiếp. 7/7 tình huống tiếp nhận đúng quyền. Không chấp nhận tự duyệt.
-- **SC-02** · Đúng cả hai đối chứng trên mỗi thẻ. K02 chỉ khớp khi có đủ phép đo và xác nhận, K04 luôn bị loại khi rút.
-- **SC-03** · Đúng toàn bộ ma trận R1/R2 và thu hồi. 0 gợi ý bị rút còn xuất hiện, 0 lỗi tra được ghi là MISS.
-- **SC-04** · Không thẻ ngoài quyền, sai phiên bản hay đã rút xuất hiện. Mỗi thẻ đủ điều kiện phải trỏ được về đúng bản nguồn. Đối chiếu với mẫu cố định và tra từ khóa trên cùng bộ ca đủ quyền theo [chỉ số 005](../metrics.md#m005). Thiếu bằng chứng phải ghi chưa đo.
-
-[Quy ước dữ liệu](data-model.md) · [Ca kiểm chi tiết](quickstart.md) · [Căn cứ](research.md) · [Rà soát](checklists/requirements.md)
-
-## Assumptions
-
-Mẫu là bản biên tập ngoài luồng. Backend/003 sở hữu phát hành và kiểm quyền. Chưa tự động quét web. Mẫu chỉ phục vụ duyệt thiết kế. Chưa có số đo chất lượng thực tế.
+Mỗi thẻ cần bài báo và nguồn chính thức hoặc nghiên cứu gốc hỗ trợ đúng phần dùng. Kiểm phạm vi theo quốc gia, nền tảng, thời điểm và mức độ độc lập. Không tự chứng nhận một bài báo là bằng chứng của video người dùng. K04 không hoạt động. K05 chỉ cho kiểm dương ở TEST_R4. TEST_R7 tiếp tục loại cả hai thẻ. Thiếu quyền hoặc nguồn bị rút thì không sử dụng câu diễn giải phụ thuộc. [Xem thay đổi từng thẻ](verification.md).

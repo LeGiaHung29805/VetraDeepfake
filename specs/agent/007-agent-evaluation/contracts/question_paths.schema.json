@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vee V4 · question_paths",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "vee-review/0.4"
+    },
+    "scope": {
+      "const": "DRAFT_ONLY"
+    },
+    "kind": {
+      "const": "question_paths"
+    },
+    "locale": {
+      "const": "vi"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "observed": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "AUTH",
+                "PAY",
+                "PRESS",
+                "APP",
+                "FIRST",
+                "MISMATCH",
+                "DUBBED",
+                "RECOVER",
+                "REPOST",
+                "UNVERIFIED_ORIGIN",
+                "DISCLOSE",
+                "SYNC"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]*$"
+            },
+            "uniqueItems": true
+          },
+          "known": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]*$"
+            },
+            "uniqueItems": true
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "release": {
+            "enum": [
+              "TEST_R4",
+              "TEST_R7"
+            ]
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "question": {
+                  "enum": [
+                    "Q01",
+                    "Q02",
+                    "Q03",
+                    "Q04",
+                    "Q05",
+                    "Q07",
+                    "Q08",
+                    "Q09",
+                    "Q10",
+                    "Q11",
+                    "Q12",
+                    "Q13",
+                    "Q14",
+                    "Q15",
+                    "Q16",
+                    "Q17",
+                    "Q18",
+                    "Q19"
+                  ]
+                },
+                "answer": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_]*$"
+                },
+                "after": {
+                  "enum": [
+                    "INSUFFICIENT",
+                    "PAUSE",
+                    "NO_MATCH",
+                    "VERIFY"
+                  ]
+                },
+                "signal": {
+                  "enum": [
+                    null,
+                    "RECIPIENT_CHECKED",
+                    "REVIEW_SCOPE",
+                    "CONTACT_ORG",
+                    "CHECK_COMPLETE",
+                    "CHECK_SAME",
+                    "CHECK_UNREACHABLE",
+                    "PERSONAL",
+                    "GENERAL",
+                    "REMOTE_CONTROL_REQUEST",
+                    "SCREEN_VIEW_REQUEST",
+                    "FAMILY_REQUEST",
+                    "REFUND_FEE",
+                    "COMPARE_WORDS",
+                    "COMPARE_CONTEXT",
+                    "COMPARE_CAPTION",
+                    "STORE_QR"
+                  ]
+                },
+                "fact": {
+                  "enum": [
+                    null,
+                    "PAY_YES",
+                    "PAY_NO",
+                    "PAY_UNKNOWN",
+                    "APP_YES",
+                    "APP_NO",
+                    "PRESS_NO",
+                    "PRESS_YES"
+                  ]
+                },
+                "card": {
+                  "enum": [
+                    null,
+                    "K01",
+                    "K02",
+                    "K03",
+                    "K04",
+                    "K05",
+                    "K06",
+                    "K07",
+                    "K08",
+                    "K09",
+                    "K10",
+                    "K11",
+                    "K12",
+                    "K13",
+                    "K14",
+                    "K15",
+                    "K16",
+                    "K17",
+                    "K18",
+                    "K19",
+                    "K20",
+                    "K21",
+                    "K22"
+                  ]
+                }
+              },
+              "required": [
+                "question",
+                "answer",
+                "after",
+                "signal",
+                "fact",
+                "card"
+              ],
+              "additionalProperties": false
+            },
+            "uniqueItems": true,
+            "maxItems": 3
+          },
+          "next": {
+            "const": null
+          }
+        },
+        "required": [
+          "id",
+          "observed",
+          "flags",
+          "known",
+          "count",
+          "release",
+          "steps",
+          "next"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    }
+  },
+  "required": [
+    "format",
+    "scope",
+    "kind",
+    "locale",
+    "items"
+  ],
+  "additionalProperties": false
+}

@@ -1,7 +1,7 @@
 {
-  "format": "vee-review/0.1",
-  "kind": "intake",
+  "format": "vee-review/0.4",
   "scope": "DRAFT_ONLY",
+  "kind": "intake",
   "locale": "vi",
   "items": [
     {

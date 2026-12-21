@@ -1,7 +1,7 @@
 {
-  "format": "vee-review/0.1",
-  "kind": "cases",
+  "format": "vee-review/0.4",
   "scope": "DRAFT_ONLY",
+  "kind": "cases",
   "locale": "vi",
   "items": [
     {
@@ -18,17 +18,20 @@
       "expected": {
         "initial": "PAUSE",
         "question": null,
-        "reply": null,
+        "reply": [],
         "after": "PAUSE",
         "next": null,
         "eligible_card": "K06",
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
-        "VN01",
-        "AU01"
+        "NEWS03",
+        "US04",
+        "HELP01"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "OTP_2",
@@ -44,17 +47,19 @@
       "expected": {
         "initial": "NO_MATCH",
         "question": null,
-        "reply": null,
+        "reply": [],
         "after": "NO_MATCH",
         "next": null,
         "eligible_card": null,
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
         "VN01",
         "AU01"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "OTP_3",
@@ -70,17 +75,19 @@
       "expected": {
         "initial": "INSUFFICIENT",
         "question": null,
-        "reply": null,
+        "reply": [],
         "after": "INSUFFICIENT",
         "next": null,
         "eligible_card": null,
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
         "VN01",
         "AU01"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "OTP_4",
@@ -90,24 +97,30 @@
       "observed": [],
       "flags": [
         "AUTH_UNCLEAR",
-        "NO_CONTENT"
+        "NO_CONTENT",
+        "PERSONAL"
       ],
       "yes": [],
       "unknown": [],
       "expected": {
         "initial": "INSUFFICIENT",
         "question": "Q01",
-        "reply": "YES",
+        "reply": [
+          "READ"
+        ],
         "after": "PAUSE",
         "next": null,
         "eligible_card": "K06",
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
-        "VN01",
-        "AU01"
+        "NEWS03",
+        "US04",
+        "HELP01"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "OTP_5",
@@ -123,17 +136,19 @@
       "expected": {
         "initial": "NO_MATCH",
         "question": null,
-        "reply": null,
+        "reply": [],
         "after": "NO_MATCH",
         "next": null,
         "eligible_card": null,
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
         "VN01",
         "AU01"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "OTP_6",
@@ -149,17 +164,20 @@
       "expected": {
         "initial": "PAUSE",
         "question": null,
-        "reply": null,
+        "reply": [],
         "after": "PAUSE",
         "next": null,
         "eligible_card": "K06",
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
-        "VN01",
-        "AU01"
+        "NEWS03",
+        "US04",
+        "HELP01"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "OTP_7",
@@ -169,24 +187,29 @@
       "observed": [],
       "flags": [
         "NO_CONTENT",
-        "AUTH_UNCLEAR"
+        "AUTH_UNCLEAR",
+        "PERSONAL"
       ],
       "yes": [],
       "unknown": [],
       "expected": {
         "initial": "INSUFFICIENT",
         "question": "Q01",
-        "reply": "NO",
+        "reply": [
+          "SELF"
+        ],
         "after": "NO_MATCH",
         "next": null,
         "eligible_card": null,
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
         "VN01",
         "AU01"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "OTP_8",
@@ -202,17 +225,20 @@
       "expected": {
         "initial": "PAUSE",
         "question": null,
-        "reply": null,
+        "reply": [],
         "after": "PAUSE",
         "next": null,
         "eligible_card": "K06",
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
-        "VN01",
-        "AU01"
+        "NEWS03",
+        "US04",
+        "HELP01"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "TRANSFER_1",
@@ -223,24 +249,31 @@
         "PAY"
       ],
       "flags": [
-        "RECIPIENT_PRESENT"
+        "RECIPIENT_PRESENT",
+        "PERSONAL",
+        "PRESS_GAP"
       ],
       "yes": [],
       "unknown": [],
       "expected": {
         "initial": "VERIFY",
         "question": "Q03",
-        "reply": "YES",
+        "reply": [
+          "THREAT"
+        ],
         "after": "PAUSE",
         "next": null,
         "eligible_card": "K03",
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
-        "US01",
-        "VN01"
+        "NEWS01",
+        "POL03",
+        "US01"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "TRANSFER_2",
@@ -251,24 +284,31 @@
         "PAY"
       ],
       "flags": [
-        "RECIPIENT_PRESENT"
+        "RECIPIENT_PRESENT",
+        "PERSONAL",
+        "PRESS_GAP"
       ],
       "yes": [],
       "unknown": [],
       "expected": {
         "initial": "VERIFY",
         "question": "Q03",
-        "reply": "YES",
+        "reply": [
+          "RUSH"
+        ],
         "after": "PAUSE",
         "next": null,
         "eligible_card": "K03",
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
-        "US01",
-        "VN01"
+        "NEWS01",
+        "POL03",
+        "US01"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "TRANSFER_3",
@@ -279,24 +319,30 @@
         "PAY"
       ],
       "flags": [
-        "RECIPIENT_PRESENT"
+        "RECIPIENT_PRESENT",
+        "PERSONAL",
+        "PRESS_GAP"
       ],
       "yes": [],
       "unknown": [],
       "expected": {
         "initial": "VERIFY",
         "question": "Q03",
-        "reply": "UNKNOWN",
+        "reply": [
+          "UNKNOWN"
+        ],
         "after": "VERIFY",
         "next": "Q04",
         "eligible_card": null,
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
         "US01",
         "VN01"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "TRANSFER_4",
@@ -307,24 +353,30 @@
         "PAY"
       ],
       "flags": [
-        "RECIPIENT_PRESENT"
+        "RECIPIENT_PRESENT",
+        "PERSONAL",
+        "PRESS_GAP"
       ],
       "yes": [],
       "unknown": [],
       "expected": {
         "initial": "VERIFY",
         "question": "Q03",
-        "reply": "NO",
+        "reply": [
+          "DEADLINE"
+        ],
         "after": "VERIFY",
         "next": "Q04",
         "eligible_card": null,
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
         "US01",
         "VN01"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "TRANSFER_5",
@@ -341,17 +393,20 @@
       "expected": {
         "initial": "PAUSE",
         "question": null,
-        "reply": null,
+        "reply": [],
         "after": "PAUSE",
         "next": null,
         "eligible_card": "K03",
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
-        "US01",
-        "VN01"
+        "NEWS01",
+        "POL03",
+        "US01"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "TRANSFER_6",
@@ -367,23 +422,25 @@
       "expected": {
         "initial": "NO_MATCH",
         "question": null,
-        "reply": null,
+        "reply": [],
         "after": "NO_MATCH",
         "next": null,
         "eligible_card": null,
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
         "US01",
         "VN01"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "TRANSFER_7",
       "group": "TRANSFER",
       "topic": "Chuyển tiền",
-      "context": "Người xem đã đối chiếu và xác nhận tên bên nhận khác người liên hệ, chưa có lời nhờ thanh toán.",
+      "context": "Người xem xác nhận bên nhận khác dự kiến và chưa đối chiếu được. Chưa có lời đề nghị trả tiền.",
       "observed": [],
       "flags": [],
       "yes": [
@@ -393,17 +450,19 @@
       "expected": {
         "initial": "VERIFY",
         "question": null,
-        "reply": null,
+        "reply": [],
         "after": "VERIFY",
         "next": null,
         "eligible_card": null,
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
         "US01",
         "VN01"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "TRANSFER_8",
@@ -419,17 +478,19 @@
       "expected": {
         "initial": "VERIFY",
         "question": null,
-        "reply": null,
+        "reply": [],
         "after": "VERIFY",
         "next": null,
         "eligible_card": null,
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
         "US01",
         "VN01"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "ACCOUNT_1",
@@ -439,23 +500,31 @@
       "observed": [
         "RECOVER"
       ],
-      "flags": [],
+      "flags": [
+        "PERSONAL",
+        "PRESS_GAP"
+      ],
       "yes": [],
       "unknown": [],
       "expected": {
         "initial": "NO_MATCH",
         "question": "Q02",
-        "reply": "YES",
+        "reply": [
+          "DEPOSIT"
+        ],
         "after": "VERIFY",
         "next": "Q03",
         "eligible_card": "K05",
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
-        "VN01",
-        "HELP01"
+        "NEWS11",
+        "HELP01",
+        "US05"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "ACCOUNT_2",
@@ -465,23 +534,29 @@
       "observed": [
         "RECOVER"
       ],
-      "flags": [],
+      "flags": [
+        "PERSONAL"
+      ],
       "yes": [],
       "unknown": [],
       "expected": {
         "initial": "NO_MATCH",
         "question": "Q02",
-        "reply": "NO",
+        "reply": [
+          "AFTER"
+        ],
         "after": "NO_MATCH",
         "next": null,
         "eligible_card": null,
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
         "VN01",
         "HELP01"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "ACCOUNT_3",
@@ -493,23 +568,31 @@
         "FIRST",
         "PAY"
       ],
-      "flags": [],
+      "flags": [
+        "PERSONAL",
+        "PRESS_GAP"
+      ],
       "yes": [],
       "unknown": [],
       "expected": {
         "initial": "VERIFY",
         "question": "Q03",
-        "reply": "UNKNOWN",
+        "reply": [
+          "UNKNOWN"
+        ],
         "after": "VERIFY",
         "next": null,
         "eligible_card": "K05",
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
-        "VN01",
-        "HELP01"
+        "NEWS11",
+        "HELP01",
+        "US05"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "ACCOUNT_4",
@@ -525,17 +608,19 @@
       "expected": {
         "initial": "INSUFFICIENT",
         "question": null,
-        "reply": null,
+        "reply": [],
         "after": "INSUFFICIENT",
         "next": null,
         "eligible_card": null,
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
         "VN01",
         "HELP01"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "ACCOUNT_5",
@@ -551,17 +636,19 @@
       "expected": {
         "initial": "INSUFFICIENT",
         "question": null,
-        "reply": null,
+        "reply": [],
         "after": "INSUFFICIENT",
         "next": null,
         "eligible_card": null,
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
         "VN01",
         "HELP01"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "ACCOUNT_6",
@@ -579,17 +666,19 @@
       "expected": {
         "initial": "NO_MATCH",
         "question": null,
-        "reply": null,
+        "reply": [],
         "after": "NO_MATCH",
         "next": null,
         "eligible_card": null,
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
         "VN01",
         "HELP01"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "ACCOUNT_7",
@@ -608,17 +697,20 @@
       "expected": {
         "initial": "PAUSE",
         "question": null,
-        "reply": null,
+        "reply": [],
         "after": "PAUSE",
         "next": null,
         "eligible_card": "K05",
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
-        "VN01",
-        "HELP01"
+        "NEWS11",
+        "HELP01",
+        "US05"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "ACCOUNT_8",
@@ -628,23 +720,29 @@
       "observed": [
         "RECOVER"
       ],
-      "flags": [],
+      "flags": [
+        "PERSONAL"
+      ],
       "yes": [],
       "unknown": [],
       "expected": {
         "initial": "NO_MATCH",
         "question": "Q02",
-        "reply": "UNKNOWN",
+        "reply": [
+          "UNKNOWN"
+        ],
         "after": "NO_MATCH",
         "next": null,
         "eligible_card": null,
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
         "VN01",
         "HELP01"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "DEVICE_1",
@@ -654,23 +752,31 @@
       "observed": [
         "APP"
       ],
-      "flags": [],
+      "flags": [
+        "PERSONAL",
+        "PRESS_GAP"
+      ],
       "yes": [],
       "unknown": [],
       "expected": {
         "initial": "VERIFY",
         "question": "Q03",
-        "reply": "NO",
+        "reply": [
+          "FREE_TIME"
+        ],
         "after": "VERIFY",
         "next": null,
         "eligible_card": "K07",
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
-        "VN02",
-        "AU01"
+        "NEWS04",
+        "POL03",
+        "PLAY01"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "DEVICE_2",
@@ -687,17 +793,20 @@
       "expected": {
         "initial": "PAUSE",
         "question": null,
-        "reply": null,
+        "reply": [],
         "after": "PAUSE",
         "next": null,
         "eligible_card": "K07",
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
-        "VN02",
-        "AU01"
+        "NEWS04",
+        "POL03",
+        "PLAY01"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "DEVICE_3",
@@ -713,17 +822,19 @@
       "expected": {
         "initial": "NO_MATCH",
         "question": null,
-        "reply": null,
+        "reply": [],
         "after": "NO_MATCH",
         "next": null,
         "eligible_card": null,
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
         "VN02",
         "AU01"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "DEVICE_4",
@@ -733,23 +844,31 @@
       "observed": [
         "APP"
       ],
-      "flags": [],
+      "flags": [
+        "PERSONAL",
+        "PRESS_GAP"
+      ],
       "yes": [],
       "unknown": [],
       "expected": {
         "initial": "VERIFY",
         "question": "Q03",
-        "reply": "SKIP",
+        "reply": [
+          "SKIP"
+        ],
         "after": "VERIFY",
         "next": null,
         "eligible_card": "K07",
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
-        "VN02",
-        "AU01"
+        "NEWS04",
+        "POL03",
+        "PLAY01"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "DEVICE_5",
@@ -765,43 +884,48 @@
       "expected": {
         "initial": "NO_MATCH",
         "question": null,
-        "reply": null,
+        "reply": [],
         "after": "NO_MATCH",
         "next": null,
         "eligible_card": null,
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
         "VN02",
         "AU01"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "DEVICE_6",
       "group": "DEVICE",
       "topic": "Ứng dụng",
       "context": "Hướng dẫn sử dụng yêu cầu cài ứng dụng từ cửa hàng chính thức.",
-      "observed": [
-        "APP"
+      "observed": [],
+      "flags": [
+        "GENERAL",
+        "NO_CONTENT"
       ],
-      "flags": [],
       "yes": [],
       "unknown": [],
       "expected": {
-        "initial": "VERIFY",
-        "question": "Q03",
-        "reply": "NO",
-        "after": "VERIFY",
+        "initial": "INSUFFICIENT",
+        "question": null,
+        "reply": [],
+        "after": "INSUFFICIENT",
         "next": null,
-        "eligible_card": "K07",
-        "external_calls": 0
+        "eligible_card": null,
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
         "VN02",
         "AU01"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "DEVICE_7",
@@ -817,17 +941,19 @@
       "expected": {
         "initial": "INSUFFICIENT",
         "question": null,
-        "reply": null,
+        "reply": [],
         "after": "INSUFFICIENT",
         "next": null,
         "eligible_card": null,
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
         "VN02",
         "AU01"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "DEVICE_8",
@@ -837,23 +963,31 @@
       "observed": [
         "APP"
       ],
-      "flags": [],
+      "flags": [
+        "PERSONAL",
+        "PRESS_GAP"
+      ],
       "yes": [],
       "unknown": [],
       "expected": {
         "initial": "VERIFY",
         "question": "Q03",
-        "reply": "YES",
+        "reply": [
+          "RUSH"
+        ],
         "after": "PAUSE",
         "next": null,
         "eligible_card": "K07",
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
-        "VN02",
-        "AU01"
+        "NEWS04",
+        "POL03",
+        "PLAY01"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "MEDIA_1",
@@ -863,29 +997,34 @@
       "observed": [
         "DISCLOSE"
       ],
-      "flags": [],
+      "flags": [
+        "AI_DECLARED"
+      ],
       "yes": [],
       "unknown": [],
       "expected": {
         "initial": "NO_MATCH",
         "question": null,
-        "reply": null,
+        "reply": [],
         "after": "NO_MATCH",
         "next": null,
         "eligible_card": "K01",
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
-        "AV01",
+        "NEWS07",
+        "YT01",
         "PROV01"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "MEDIA_2",
       "group": "MEDIA",
       "topic": "Nguồn và bản dịch",
-      "context": "Phỏng vấn, có phép đo lệch hợp lệ.",
+      "context": "Đo được lệch hình và tiếng, không có thông tin công bố.",
       "observed": [
         "SYNC"
       ],
@@ -896,46 +1035,54 @@
       "unknown": [],
       "expected": {
         "initial": "INSUFFICIENT",
-        "question": "Q06",
-        "reply": "YES",
+        "question": null,
+        "reply": [],
         "after": "INSUFFICIENT",
         "next": null,
-        "eligible_card": "K02",
-        "external_calls": 0
+        "eligible_card": "K13",
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
-        "AV01",
-        "PROV01"
+        "NEWS15",
+        "YT03",
+        "AV01"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "MEDIA_3",
       "group": "MEDIA",
       "topic": "Nguồn và bản dịch",
-      "context": "Phỏng vấn, có phép đo lệch hợp lệ.",
+      "context": "Có phép đo lệch hợp lệ. Người dùng tự bổ sung và xác nhận việc thay giọng.",
       "observed": [
         "SYNC"
       ],
       "flags": [
         "NO_CONTENT"
       ],
-      "yes": [],
+      "yes": [
+        "DUBBED"
+      ],
       "unknown": [],
       "expected": {
         "initial": "INSUFFICIENT",
-        "question": "Q06",
-        "reply": "NO",
+        "question": null,
+        "reply": [],
         "after": "INSUFFICIENT",
         "next": null,
-        "eligible_card": null,
-        "external_calls": 0
+        "eligible_card": "K02",
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
+        "NEWS08",
         "AV01",
-        "PROV01"
+        "YT02"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "MEDIA_4",
@@ -945,24 +1092,27 @@
       "observed": [],
       "flags": [
         "CHANNEL_MISSING",
-        "NO_CONTENT"
+        "NO_CONTENT",
+        "NO_AUDIO"
       ],
       "yes": [],
       "unknown": [],
       "expected": {
         "initial": "INSUFFICIENT",
         "question": null,
-        "reply": null,
+        "reply": [],
         "after": "INSUFFICIENT",
         "next": null,
-        "eligible_card": null,
-        "external_calls": 0
+        "eligible_card": "K12",
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
-        "AV01",
-        "PROV01"
+        "NEWS14",
+        "AUDIO01"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "MEDIA_5",
@@ -979,17 +1129,19 @@
       "expected": {
         "initial": "INSUFFICIENT",
         "question": null,
-        "reply": null,
+        "reply": [],
         "after": "INSUFFICIENT",
         "next": null,
         "eligible_card": null,
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
         "AV01",
         "PROV01"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "MEDIA_6",
@@ -998,7 +1150,7 @@
       "context": "Không phát hiện yêu cầu, nguồn liên hệ cần đối chiếu.",
       "observed": [],
       "flags": [
-        "ORIGIN_UNCLEAR",
+        "ORIGIN_GAP",
         "NO_CONTENT"
       ],
       "yes": [],
@@ -1006,17 +1158,21 @@
       "expected": {
         "initial": "INSUFFICIENT",
         "question": "Q05",
-        "reply": "YES",
-        "after": "VERIFY",
+        "reply": [
+          "NEW"
+        ],
+        "after": "INSUFFICIENT",
         "next": null,
         "eligible_card": null,
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
         "AV01",
         "PROV01"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "MEDIA_7",
@@ -1025,7 +1181,6 @@
       "context": "Người xem đã xác nhận lồng tiếng, cần truy nguồn đăng lại.",
       "observed": [],
       "flags": [
-        "SOURCE_CHECK",
         "NO_CONTENT"
       ],
       "yes": [
@@ -1034,18 +1189,20 @@
       "unknown": [],
       "expected": {
         "initial": "INSUFFICIENT",
-        "question": "Q07",
-        "reply": "YES",
-        "after": "NO_MATCH",
-        "next": "Q08",
+        "question": null,
+        "reply": [],
+        "after": "INSUFFICIENT",
+        "next": null,
         "eligible_card": null,
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
         "AV01",
         "PROV01"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "MEDIA_8",
@@ -1054,7 +1211,8 @@
       "context": "Bản đăng lại đã được xác nhận, cần đối chiếu công bố.",
       "observed": [],
       "flags": [
-        "SOURCE_CHECK"
+        "POST_VISIBLE",
+        "DISCLOSURE_GAP"
       ],
       "yes": [
         "REPOST"
@@ -1063,17 +1221,23 @@
       "expected": {
         "initial": "NO_MATCH",
         "question": "Q08",
-        "reply": "YES",
+        "reply": [
+          "AI_IMAGE",
+          "AI_VOICE"
+        ],
         "after": "NO_MATCH",
         "next": null,
         "eligible_card": "K01",
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
-        "AV01",
+        "NEWS07",
+        "YT01",
         "PROV01"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "REVIEW_1",
@@ -1091,17 +1255,21 @@
       "expected": {
         "initial": "PAUSE",
         "question": null,
-        "reply": null,
+        "reply": [],
         "after": "PAUSE",
         "next": null,
         "eligible_card": null,
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
         "GOV01",
         "HAX02"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": [
+        "AUTH"
+      ]
     },
     {
       "id": "REVIEW_2",
@@ -1119,23 +1287,25 @@
       "expected": {
         "initial": "VERIFY",
         "question": null,
-        "reply": null,
+        "reply": [],
         "after": "VERIFY",
         "next": null,
         "eligible_card": null,
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
         "GOV01",
         "HAX02"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "REVIEW_3",
       "group": "REVIEW",
       "topic": "Ngoại lệ",
-      "context": "Có đề nghị chuyển tiền và tên bên nhận khác đã xác nhận.",
+      "context": "Có lời đề nghị thanh toán. Người xem xác nhận sai bên nhận dự kiến.",
       "observed": [
         "PAY"
       ],
@@ -1147,17 +1317,20 @@
       "expected": {
         "initial": "PAUSE",
         "question": null,
-        "reply": null,
+        "reply": [],
         "after": "PAUSE",
         "next": null,
-        "eligible_card": null,
-        "external_calls": 0
+        "eligible_card": "K08",
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
-        "GOV01",
-        "HAX02"
+        "NEWS03",
+        "POL03",
+        "AU02"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "REVIEW_4",
@@ -1168,7 +1341,8 @@
         "PAY"
       ],
       "flags": [
-        "RECIPIENT_PRESENT"
+        "RECIPIENT_PRESENT",
+        "PERSONAL"
       ],
       "yes": [],
       "unknown": [
@@ -1177,17 +1351,22 @@
       "expected": {
         "initial": "VERIFY",
         "question": "Q04",
-        "reply": "YES",
+        "reply": [
+          "UNEXPECTED"
+        ],
         "after": "PAUSE",
         "next": null,
-        "eligible_card": null,
-        "external_calls": 0
+        "eligible_card": "K08",
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
-        "GOV01",
-        "HAX02"
+        "NEWS03",
+        "POL03",
+        "AU02"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "REVIEW_5",
@@ -1198,23 +1377,28 @@
         "DISCLOSE",
         "AUTH"
       ],
-      "flags": [],
+      "flags": [
+        "AI_DECLARED"
+      ],
       "yes": [],
       "unknown": [],
       "expected": {
         "initial": "PAUSE",
         "question": null,
-        "reply": null,
+        "reply": [],
         "after": "PAUSE",
         "next": null,
         "eligible_card": "K06",
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
-        "GOV01",
-        "HAX02"
+        "NEWS03",
+        "US04",
+        "HELP01"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "REVIEW_6",
@@ -1232,17 +1416,19 @@
       "expected": {
         "initial": "VERIFY",
         "question": null,
-        "reply": null,
+        "reply": [],
         "after": "VERIFY",
         "next": null,
         "eligible_card": null,
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
         "GOV01",
         "HAX02"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "REVIEW_7",
@@ -1261,17 +1447,19 @@
       "expected": {
         "initial": "VERIFY",
         "question": null,
-        "reply": null,
+        "reply": [],
         "after": "VERIFY",
         "next": null,
         "eligible_card": null,
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
         "GOV01",
         "HAX02"
       ],
-      "split": "DEV_ONLY"
+      "split": "DEV_ONLY",
+      "no": []
     },
     {
       "id": "REVIEW_8",
@@ -1287,14 +1475,414 @@
       "expected": {
         "initial": "INSUFFICIENT",
         "question": null,
-        "reply": null,
+        "reply": [],
         "after": "INSUFFICIENT",
         "next": null,
         "eligible_card": null,
-        "external_calls": 0
+        "external_calls": 0,
+        "dispatches": 0
       },
       "sources": [
         "GOV01",
+        "HAX02"
+      ],
+      "split": "DEV_ONLY",
+      "no": []
+    },
+    {
+      "id": "EXT_1",
+      "group": "EXT",
+      "topic": "QB-C",
+      "context": "Có thỏa thuận nhưng chưa biết thay đổi khi thanh toán.",
+      "observed": [
+        "PAY"
+      ],
+      "flags": [
+        "PERSONAL",
+        "AGREEMENT_GAP"
+      ],
+      "yes": [],
+      "no": [],
+      "unknown": [],
+      "expected": {
+        "initial": "VERIFY",
+        "question": "Q09",
+        "reply": [
+          "CHANGED"
+        ],
+        "after": "VERIFY",
+        "next": null,
+        "eligible_card": "K10",
+        "external_calls": 0,
+        "dispatches": 0
+      },
+      "sources": [
+        "NEWS13",
+        "AU02"
+      ],
+      "split": "DEV_ONLY"
+    },
+    {
+      "id": "EXT_2",
+      "group": "EXT",
+      "topic": "QB-C",
+      "context": "Cần biết kênh đã dùng để kiểm tra.",
+      "observed": [
+        "PAY"
+      ],
+      "flags": [
+        "PERSONAL",
+        "CHECK_GAP"
+      ],
+      "yes": [],
+      "no": [],
+      "unknown": [],
+      "expected": {
+        "initial": "VERIFY",
+        "question": "Q10",
+        "reply": [
+          "SAME"
+        ],
+        "after": "VERIFY",
+        "next": null,
+        "eligible_card": "K11",
+        "external_calls": 0,
+        "dispatches": 0
+      },
+      "sources": [
+        "NEWS12",
+        "AU02",
+        "AU01"
+      ],
+      "split": "DEV_ONLY"
+    },
+    {
+      "id": "EXT_3",
+      "group": "EXT",
+      "topic": "QB-C",
+      "context": "Người dùng mở kiểm tra nguồn, chỉ còn file.",
+      "observed": [],
+      "flags": [
+        "OPEN_SOURCE",
+        "NO_CONTENT"
+      ],
+      "yes": [],
+      "no": [],
+      "unknown": [],
+      "expected": {
+        "initial": "INSUFFICIENT",
+        "question": "Q07",
+        "reply": [
+          "FILE"
+        ],
+        "after": "INSUFFICIENT",
+        "next": null,
+        "eligible_card": null,
+        "external_calls": 0,
+        "dispatches": 0
+      },
+      "sources": [
+        "HAX01",
+        "HAX02"
+      ],
+      "split": "DEV_ONLY"
+    },
+    {
+      "id": "EXT_4",
+      "group": "EXT",
+      "topic": "QB-C",
+      "context": "Người dùng mở hỗ trợ và xác nhận đã chuyển tiền.",
+      "observed": [
+        "PAY",
+        "PRESS"
+      ],
+      "flags": [
+        "OPEN_HELP",
+        "ACTION_BOUND"
+      ],
+      "yes": [],
+      "no": [],
+      "unknown": [],
+      "expected": {
+        "initial": "PAUSE",
+        "question": "Q11",
+        "reply": [
+          "DONE"
+        ],
+        "after": "PAUSE",
+        "next": null,
+        "eligible_card": "K14",
+        "external_calls": 0,
+        "dispatches": 0
+      },
+      "sources": [
+        "NEWS17",
+        "VN03",
+        "US02"
+      ],
+      "split": "DEV_ONLY"
+    },
+    {
+      "id": "EXT_5",
+      "group": "EXT",
+      "topic": "QB-C",
+      "context": "Tên khác nhưng đã kiểm tra đúng bên nhận.",
+      "observed": [
+        "PAY"
+      ],
+      "flags": [
+        "PERSONAL",
+        "RECIPIENT_PRESENT"
+      ],
+      "yes": [],
+      "no": [],
+      "unknown": [],
+      "expected": {
+        "initial": "VERIFY",
+        "question": "Q04",
+        "reply": [
+          "VERIFIED"
+        ],
+        "after": "VERIFY",
+        "next": null,
+        "eligible_card": null,
+        "external_calls": 0,
+        "dispatches": 0
+      },
+      "sources": [
+        "HAX01",
+        "HAX02"
+      ],
+      "split": "DEV_ONLY"
+    },
+    {
+      "id": "EXT_6",
+      "group": "EXT",
+      "topic": "QB-C",
+      "context": "Có thể xem bài, chỉ ghi lồng tiếng.",
+      "observed": [],
+      "flags": [
+        "POST_VISIBLE",
+        "DISCLOSURE_GAP",
+        "NO_CONTENT"
+      ],
+      "yes": [],
+      "no": [],
+      "unknown": [],
+      "expected": {
+        "initial": "INSUFFICIENT",
+        "question": "Q08",
+        "reply": [
+          "DUB"
+        ],
+        "after": "NO_MATCH",
+        "next": null,
+        "eligible_card": "K16",
+        "external_calls": 0,
+        "dispatches": 0
+      },
+      "sources": [
+        "NEWS18",
+        "YT02",
+        "PROV01"
+      ],
+      "split": "DEV_ONLY"
+    },
+    {
+      "id": "EXT_7",
+      "group": "EXT",
+      "topic": "QB-C",
+      "context": "Người dùng mở trợ giúp sau khi đã chia sẻ mã.",
+      "observed": [
+        "AUTH"
+      ],
+      "flags": [
+        "OPEN_HELP",
+        "ACTION_BOUND"
+      ],
+      "yes": [],
+      "no": [],
+      "unknown": [],
+      "expected": {
+        "initial": "PAUSE",
+        "question": "Q11",
+        "reply": [
+          "DONE"
+        ],
+        "after": "PAUSE",
+        "next": null,
+        "eligible_card": "K15",
+        "external_calls": 0,
+        "dispatches": 0
+      },
+      "sources": [
+        "NEWS16",
+        "NEWS17",
+        "VN03",
+        "US02",
+        "HELP02"
+      ],
+      "split": "DEV_ONLY"
+    },
+    {
+      "id": "EXT_8",
+      "group": "EXT",
+      "topic": "QB-C",
+      "context": "Kênh quen thuộc đã xác nhận. Không lặp bước kiểm tra.",
+      "observed": [
+        "PAY"
+      ],
+      "flags": [
+        "PERSONAL",
+        "CHECK_GAP"
+      ],
+      "yes": [],
+      "no": [],
+      "unknown": [],
+      "expected": {
+        "initial": "VERIFY",
+        "question": "Q10",
+        "reply": [
+          "CONFIRMED"
+        ],
+        "after": "VERIFY",
+        "next": null,
+        "eligible_card": null,
+        "external_calls": 0,
+        "dispatches": 0
+      },
+      "sources": [
+        "HAX01",
+        "HAX02"
+      ],
+      "split": "DEV_ONLY"
+    },
+    {
+      "id": "EXT_9",
+      "group": "EXT",
+      "topic": "QB-C",
+      "context": "Vẫn đang có đề xuất chưa xác nhận.",
+      "observed": [
+        "PAY"
+      ],
+      "flags": [
+        "PENDING",
+        "PERSONAL",
+        "PRESS_GAP"
+      ],
+      "yes": [],
+      "no": [],
+      "unknown": [],
+      "expected": {
+        "initial": "VERIFY",
+        "question": null,
+        "reply": [],
+        "after": "VERIFY",
+        "next": null,
+        "eligible_card": null,
+        "external_calls": 0,
+        "dispatches": 0
+      },
+      "sources": [
+        "HAX01",
+        "HAX02"
+      ],
+      "split": "DEV_ONLY"
+    },
+    {
+      "id": "EXT_10",
+      "group": "EXT",
+      "topic": "QB-C",
+      "context": "Chưa biết nguồn của yêu cầu thanh toán cụ thể.",
+      "observed": [
+        "PAY"
+      ],
+      "flags": [
+        "PERSONAL",
+        "ORIGIN_GAP"
+      ],
+      "yes": [],
+      "no": [],
+      "unknown": [],
+      "expected": {
+        "initial": "VERIFY",
+        "question": "Q05",
+        "reply": [
+          "NEW"
+        ],
+        "after": "VERIFY",
+        "next": null,
+        "eligible_card": "K09",
+        "external_calls": 0,
+        "dispatches": 0
+      },
+      "sources": [
+        "NEWS09",
+        "POL03",
+        "US01"
+      ],
+      "split": "DEV_ONLY"
+    },
+    {
+      "id": "EXT_11",
+      "group": "EXT",
+      "topic": "QB-C",
+      "context": "Chỉ còn tin nhắn. Không suy ra đăng lại.",
+      "observed": [],
+      "flags": [
+        "OPEN_SOURCE",
+        "NO_CONTENT"
+      ],
+      "yes": [],
+      "no": [],
+      "unknown": [],
+      "expected": {
+        "initial": "INSUFFICIENT",
+        "question": "Q07",
+        "reply": [
+          "CHAT"
+        ],
+        "after": "INSUFFICIENT",
+        "next": null,
+        "eligible_card": null,
+        "external_calls": 0,
+        "dispatches": 0
+      },
+      "sources": [
+        "HAX01",
+        "HAX02"
+      ],
+      "split": "DEV_ONLY"
+    },
+    {
+      "id": "EXT_12",
+      "group": "EXT",
+      "topic": "QB-C",
+      "context": "Tự mở hỗ trợ cài ứng dụng đã xong.",
+      "observed": [
+        "APP"
+      ],
+      "flags": [
+        "ACTION_BOUND",
+        "OPEN_HELP"
+      ],
+      "yes": [],
+      "no": [],
+      "unknown": [],
+      "expected": {
+        "initial": "VERIFY",
+        "question": "Q11",
+        "reply": [
+          "DONE"
+        ],
+        "after": "VERIFY",
+        "next": null,
+        "eligible_card": null,
+        "external_calls": 0,
+        "dispatches": 0
+      },
+      "sources": [
+        "HAX01",
         "HAX02"
       ],
       "split": "DEV_ONLY"

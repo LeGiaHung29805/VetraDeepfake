@@ -1,5 +1,11 @@
 # Tiếp tục train VetraDeepfake
 
+## 21/12/2026 · Vee ENG03_44 · Chờ duyệt thiết kế
+
+`feature/vee44-spec-check` từ develop `2c64218`. Đã đưa bản dự thảo Vee v4 của chủ dự án vào nhánh riêng, giữ nguyên hai cây làm việc ổ E. Đọc [phiếu duyệt](../../specs/agent/review.md), [18 câu nền](../../specs/agent/004-agent-question-bank/catalog44.md), [đối chứng](../../specs/agent/acceptance44.md) và [biên bản kiểm](../../specs/agent/validation.md). Phạm vi gồm ML0, một Vee, V2 cục bộ. Tách 60 ca QB-C.2 và EE1. Trước tích hợp cần chốt bản ghim cho FIRST, APP, MISMATCH, kiểm quyền nguồn và tương thích API. Chưa triển khai, chưa đo 49 chỉ số, chưa bật V3, crawl hay dịch vụ ngoài. Không merge.
+
+`python -B specs/agent/validate_review.py` kiểm 36 cặp schema/mẫu, 944 dòng, 664 tập lựa chọn, 33 ca theo phạm vi và 20 bản ghi nguồn của 11 ca. Tám biến thể sai bị từ chối. Spec Kit nhận đủ 7 module. Ruff, liên kết nội bộ và 42 tệp gốc đã kiểm. 55 đầu việc trong tasks còn mở, gồm phần để sau.
+
 ## 21/12/2026 · Merge010 US3 và review vào develop
 
 Merge no-ff fix/backend-010-worker-ui-review/9592390 (gồm bd11455) vào develop/1a766e5 theo yêu cầu. [Biên bản](../../reports/merge-backend-010-worker-develop.md). Không xung đột, index bằng nguồn trước thêm biên bản;297/297 backend/contracts đạt729.82s,19/19 frontend, build/typecheck2,88s/Ruff/42 checksum/diff qua. Không chạy lại UI; dùng bằng chứng review nguồn cùng mã. Chỉ push develop, verify remote và detached nhả branch; main165d326 giữ nguyên, giữ nhánh nguồn/cây E.

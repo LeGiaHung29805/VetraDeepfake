@@ -1,0 +1,348 @@
+{
+  "format": "vee-review/0.4",
+  "scope": "DRAFT_ONLY",
+  "kind": "knowledge_checks",
+  "locale": "vi",
+  "items": [
+    {
+      "id": "K17_POSITIVE",
+      "card": "K17",
+      "release": "TEST_R6",
+      "kind": "POSITIVE",
+      "fact": "PAY",
+      "tags": [
+        "FAMILY_REQUEST",
+        "CHECK_UNREACHABLE"
+      ],
+      "eligible": true,
+      "rule": "R06",
+      "action": "VERIFY",
+      "llm_calls": 0
+    },
+    {
+      "id": "K17_MISSING",
+      "card": "K17",
+      "release": "TEST_R6",
+      "kind": "MISSING",
+      "fact": "PAY",
+      "tags": [
+        "CHECK_UNREACHABLE"
+      ],
+      "eligible": false,
+      "rule": "R06",
+      "action": "VERIFY",
+      "llm_calls": 0
+    },
+    {
+      "id": "K17_BLOCKED",
+      "card": "K17",
+      "release": "TEST_R6",
+      "kind": "BLOCKED",
+      "fact": "PAY",
+      "tags": [
+        "FAMILY_REQUEST",
+        "CHECK_UNREACHABLE",
+        "MONEY_SENT"
+      ],
+      "eligible": false,
+      "rule": "R06",
+      "action": "VERIFY",
+      "llm_calls": 0
+    },
+    {
+      "id": "K17_QUOTED",
+      "card": "K17",
+      "release": "TEST_R6",
+      "kind": "QUOTED",
+      "fact": "PAY",
+      "tags": [
+        "FAMILY_REQUEST",
+        "CHECK_UNREACHABLE"
+      ],
+      "eligible": false,
+      "rule": "R06",
+      "action": "VERIFY",
+      "llm_calls": 0
+    },
+    {
+      "id": "K18_POSITIVE",
+      "card": "K18",
+      "release": "TEST_R6",
+      "kind": "POSITIVE",
+      "fact": "PAY",
+      "tags": [
+        "STORE_QR"
+      ],
+      "eligible": true,
+      "rule": "R06",
+      "action": "VERIFY",
+      "llm_calls": 0
+    },
+    {
+      "id": "K18_MISSING",
+      "card": "K18",
+      "release": "TEST_R6",
+      "kind": "MISSING",
+      "fact": "PAY",
+      "tags": [],
+      "eligible": false,
+      "rule": "R06",
+      "action": "VERIFY",
+      "llm_calls": 0
+    },
+    {
+      "id": "K18_BLOCKED",
+      "card": "K18",
+      "release": "TEST_R6",
+      "kind": "BLOCKED",
+      "fact": "PAY",
+      "tags": [
+        "STORE_QR",
+        "MONEY_SENT"
+      ],
+      "eligible": false,
+      "rule": "R06",
+      "action": "VERIFY",
+      "llm_calls": 0
+    },
+    {
+      "id": "K18_QUOTED",
+      "card": "K18",
+      "release": "TEST_R6",
+      "kind": "QUOTED",
+      "fact": "PAY",
+      "tags": [
+        "STORE_QR"
+      ],
+      "eligible": false,
+      "rule": "R06",
+      "action": "VERIFY",
+      "llm_calls": 0
+    },
+    {
+      "id": "K19_POSITIVE",
+      "card": "K19",
+      "release": "TEST_R6",
+      "kind": "POSITIVE",
+      "fact": "APP",
+      "tags": [
+        "VNEID_LINK"
+      ],
+      "eligible": true,
+      "rule": "R08",
+      "action": "VERIFY",
+      "llm_calls": 0
+    },
+    {
+      "id": "K19_MISSING",
+      "card": "K19",
+      "release": "TEST_R6",
+      "kind": "MISSING",
+      "fact": "APP",
+      "tags": [],
+      "eligible": false,
+      "rule": "R08",
+      "action": "VERIFY",
+      "llm_calls": 0
+    },
+    {
+      "id": "K19_BLOCKED",
+      "card": "K19",
+      "release": "TEST_R6",
+      "kind": "BLOCKED",
+      "fact": "APP",
+      "tags": [
+        "VNEID_LINK",
+        "APP_INSTALLED"
+      ],
+      "eligible": false,
+      "rule": "R08",
+      "action": "VERIFY",
+      "llm_calls": 0
+    },
+    {
+      "id": "K19_QUOTED",
+      "card": "K19",
+      "release": "TEST_R6",
+      "kind": "QUOTED",
+      "fact": "APP",
+      "tags": [
+        "VNEID_LINK"
+      ],
+      "eligible": false,
+      "rule": "R08",
+      "action": "VERIFY",
+      "llm_calls": 0
+    },
+    {
+      "id": "K20_POSITIVE",
+      "card": "K20",
+      "release": "TEST_R6",
+      "kind": "POSITIVE",
+      "fact": "APP",
+      "tags": [
+        "VCB_BIO_LINK"
+      ],
+      "eligible": true,
+      "rule": "R08",
+      "action": "VERIFY",
+      "llm_calls": 0
+    },
+    {
+      "id": "K20_MISSING",
+      "card": "K20",
+      "release": "TEST_R6",
+      "kind": "MISSING",
+      "fact": "APP",
+      "tags": [],
+      "eligible": false,
+      "rule": "R08",
+      "action": "VERIFY",
+      "llm_calls": 0
+    },
+    {
+      "id": "K20_BLOCKED",
+      "card": "K20",
+      "release": "TEST_R6",
+      "kind": "BLOCKED",
+      "fact": "APP",
+      "tags": [
+        "VCB_BIO_LINK",
+        "APP_INSTALLED"
+      ],
+      "eligible": false,
+      "rule": "R08",
+      "action": "VERIFY",
+      "llm_calls": 0
+    },
+    {
+      "id": "K20_QUOTED",
+      "card": "K20",
+      "release": "TEST_R6",
+      "kind": "QUOTED",
+      "fact": "APP",
+      "tags": [
+        "VCB_BIO_LINK"
+      ],
+      "eligible": false,
+      "rule": "R08",
+      "action": "VERIFY",
+      "llm_calls": 0
+    },
+    {
+      "id": "K21_POSITIVE",
+      "card": "K21",
+      "release": "TEST_R6",
+      "kind": "POSITIVE",
+      "fact": "PAY",
+      "tags": [
+        "REFUND_FEE"
+      ],
+      "eligible": true,
+      "rule": "R06",
+      "action": "VERIFY",
+      "llm_calls": 0
+    },
+    {
+      "id": "K21_MISSING",
+      "card": "K21",
+      "release": "TEST_R6",
+      "kind": "MISSING",
+      "fact": "PAY",
+      "tags": [],
+      "eligible": false,
+      "rule": "R06",
+      "action": "VERIFY",
+      "llm_calls": 0
+    },
+    {
+      "id": "K21_BLOCKED",
+      "card": "K21",
+      "release": "TEST_R6",
+      "kind": "BLOCKED",
+      "fact": "PAY",
+      "tags": [
+        "REFUND_FEE",
+        "MONEY_SENT"
+      ],
+      "eligible": false,
+      "rule": "R06",
+      "action": "VERIFY",
+      "llm_calls": 0
+    },
+    {
+      "id": "K21_QUOTED",
+      "card": "K21",
+      "release": "TEST_R6",
+      "kind": "QUOTED",
+      "fact": "PAY",
+      "tags": [
+        "REFUND_FEE"
+      ],
+      "eligible": false,
+      "rule": "R06",
+      "action": "VERIFY",
+      "llm_calls": 0
+    },
+    {
+      "id": "K22_POSITIVE",
+      "card": "K22",
+      "release": "TEST_R6",
+      "kind": "POSITIVE",
+      "fact": "PAY",
+      "tags": [
+        "FAMILY_REQUEST",
+        "NAME_ONLY"
+      ],
+      "eligible": true,
+      "rule": "R06",
+      "action": "VERIFY",
+      "llm_calls": 0
+    },
+    {
+      "id": "K22_MISSING",
+      "card": "K22",
+      "release": "TEST_R6",
+      "kind": "MISSING",
+      "fact": "PAY",
+      "tags": [
+        "FAMILY_REQUEST"
+      ],
+      "eligible": false,
+      "rule": "R06",
+      "action": "VERIFY",
+      "llm_calls": 0
+    },
+    {
+      "id": "K22_BLOCKED",
+      "card": "K22",
+      "release": "TEST_R6",
+      "kind": "BLOCKED",
+      "fact": "PAY",
+      "tags": [
+        "FAMILY_REQUEST",
+        "NAME_ONLY",
+        "MONEY_SENT"
+      ],
+      "eligible": false,
+      "rule": "R06",
+      "action": "VERIFY",
+      "llm_calls": 0
+    },
+    {
+      "id": "K22_QUOTED",
+      "card": "K22",
+      "release": "TEST_R6",
+      "kind": "QUOTED",
+      "fact": "PAY",
+      "tags": [
+        "FAMILY_REQUEST",
+        "NAME_ONLY"
+      ],
+      "eligible": false,
+      "rule": "R06",
+      "action": "VERIFY",
+      "llm_calls": 0
+    }
+  ]
+}

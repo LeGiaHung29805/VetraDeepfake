@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ENG03 v4.4 · routes",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "vee-review/0.4"
+    },
+    "scope": {
+      "const": "DRAFT_ONLY"
+    },
+    "kind": {
+      "const": "routes"
+    },
+    "locale": {
+      "const": "vi"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "lookup": {
+            "enum": [
+              "MISS",
+              "MATCH",
+              "HINT",
+              "REVOKED",
+              "QUARANTINE",
+              "ERROR"
+            ]
+          },
+          "outcome": {
+            "enum": [
+              "NONE",
+              "DENIED_PROVIDER",
+              "VALID",
+              "UNSUPPORTED",
+              "TIMEOUT",
+              "RETRACTED",
+              "OWNER_LOST",
+              "BAD_REF",
+              "NETWORK"
+            ]
+          },
+          "dispatches": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "view": {
+            "enum": [
+              "TEMPLATE",
+              "LOCAL",
+              "ENRICHED",
+              "DENY"
+            ]
+          },
+          "external_calls": {
+            "const": 0
+          },
+          "gate": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "action": {
+            "enum": [
+              "VERIFY",
+              "PAUSE",
+              "INSUFFICIENT",
+              "NO_MATCH"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "lookup",
+          "outcome",
+          "dispatches",
+          "view",
+          "external_calls",
+          "gate",
+          "action"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "outcome": {
+                  "enum": [
+                    "NONE",
+                    "DENIED_PROVIDER"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "dispatches": {
+                  "const": 0
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "dispatches": {
+                  "const": 1
+                },
+                "gate": {
+                  "const": "ALLOW_VERIFY"
+                },
+                "lookup": {
+                  "const": "MISS"
+                },
+                "action": {
+                  "const": "VERIFY"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "outcome": {
+                  "const": "VALID"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "view": {
+                  "const": "ENRICHED"
+                }
+              }
+            },
+            "else": {
+              "if": {
+                "properties": {
+                  "outcome": {
+                    "const": "OWNER_LOST"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "view": {
+                    "const": "DENY"
+                  }
+                }
+              },
+              "else": {
+                "if": {
+                  "properties": {
+                    "lookup": {
+                      "const": "MATCH"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "view": {
+                      "const": "LOCAL"
+                    }
+                  }
+                },
+                "else": {
+                  "properties": {
+                    "view": {
+                      "const": "TEMPLATE"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "uniqueItems": true,
+      "minItems": 1,
+      "maxItems": 2000
+    }
+  },
+  "required": [
+    "format",
+    "scope",
+    "kind",
+    "locale",
+    "items"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vee V4 · question_hints",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "vee-review/0.4"
+    },
+    "scope": {
+      "const": "DRAFT_ONLY"
+    },
+    "kind": {
+      "const": "question_hints"
+    },
+    "locale": {
+      "const": "vi"
+    },
+    "items": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "properties": {
+          "signal": {
+            "enum": [
+              "REMOTE_CONTROL_REQUEST",
+              "SCREEN_VIEW_REQUEST",
+              "COMPARE_WORDS",
+              "COMPARE_CONTEXT",
+              "COMPARE_CAPTION"
+            ]
+          },
+          "question": {
+            "enum": [
+              "Q15",
+              "Q18"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "US06",
+                "NEWS19",
+                "NEWS10"
+              ]
+            }
+          },
+          "approved": {
+            "const": false
+          },
+          "provider_allowed": {
+            "const": false
+          }
+        },
+        "required": [
+          "signal",
+          "question",
+          "text",
+          "sources",
+          "approved",
+          "provider_allowed"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "format",
+    "scope",
+    "kind",
+    "locale",
+    "items"
+  ],
+  "additionalProperties": false
+}

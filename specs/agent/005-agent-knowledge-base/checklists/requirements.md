@@ -1,20 +1,10 @@
-# Rà soát đặc tả 005
+# 005 · Duyệt Tri thức, thu thập và phát hành
 
-[Đặc tả](../spec.md) · 19/12/2026 · Dấu kiểm dưới đây chỉ dành cho tài liệu.
+- [ ] Đồng ý với [yêu cầu](../spec.md) và ý nghĩa [dữ liệu](../data-model.md).
+- [ ] Xử lý được tình huống sau. Tra RECOVER + FIRST ở TEST_R3, R4 và R5. Chỉ R4 cho K05. Thu hồi K05 sau khi đã hiển thị phải xóa câu diễn giải liên quan kể cả lịch sử. Rút phản hồi không làm mất quan sát độc lập. Tài liệu chứa lệnh thay đổi điểm phải vào khu cách ly.
+- [ ] Kiểm phản ví dụ. Nguồn mới, trùng, đổi, từ chối, gián đoạn, thu hồi, nội dung có chỉ thị và phản hồi rút đồng ý.
+- [ ] Duyệt [ngưỡng đo](../../metrics.md#m005) trước khi mở tập độc lập.
 
-## Nội dung
+- [ ] Kiểm bản nhập thủ công, đồng ý chia sẻ chủ đề, nguồn độc lập và thu hồi trên bản ghim. Mô phỏng K21 trước và sau phát hành. Để tự động hóa thu thập sau thí điểm.
 
-- [x] Có mục tiêu, đối tượng sử dụng và ba tình huống độc lập.
-- [x] Tách yêu cầu nghiệp vụ khỏi thiết kế kỹ thuật và giới hạn mở rộng.
-
-## Độ đầy đủ
-
-- [x] Sáu yêu cầu có ca tương ứng, gồm phản ví dụ và điều kiện biên.
-- [x] Có đối chứng, mẫu số, ngưỡng đề xuất và điều kiện dừng ở [bảng đo](../../metrics.md#m005).
-- [x] Quyền và giới hạn của mẫu được nêu rõ. Không còn ô để trống trong đặc tả.
-
-## Sẵn sàng trình duyệt
-
-- [x] Đã phân biệt mẫu biên soạn với kết quả đo và dữ liệu được phát hành.
-
-Điểm cần duyệt trong mốc này là không thẻ ngoài quyền, sai phiên bản hay đã rút xuất hiện. Mỗi thẻ đủ điều kiện phải trỏ được về đúng bản nguồn.
+- [ ] Đối chiếu [ca nền ENG03_44](../../acceptance44.md) và [giới hạn kiểm tĩnh](../../validation.md). Ghi người duyệt, phiên bản và ngoại lệ của module.

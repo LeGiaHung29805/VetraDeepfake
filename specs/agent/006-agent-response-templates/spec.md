@@ -1,63 +1,37 @@
-# Agent 006 · Mẫu hội thoại và giải thích
+# Agent 006 · Câu trả lời cục bộ, LLM và mẫu dự phòng
 
-**Dự thảo 0.1 · Chờ duyệt** · 19/12/2026 · `feature/002-agent-specs`
+[Đối chứng ENG03_44](../acceptance44.md) · So lời dẫn của NAME với NAME_EXTRA. Cấm suy sai bên nhận từ khác tên hoặc đã cài đặt từ yêu cầu chia sẻ màn hình.
 
-[Danh mục](../README.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Đo lường](../metrics.md#m006) · [Mẫu](samples/templates.json)
+**ENG03 v4.4 · Dự thảo chờ duyệt** · [Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M006](../metrics.md#m006) · [Đọc 29 mẫu](catalog.md)
 
-Người xem nhận được hướng dẫn ngắn, có căn cứ bằng tiếng Việt ngay cả khi không có thẻ tri thức hoặc dịch vụ diễn giải.
+Mỗi phản hồi giúp người xem biết nên làm gì tiếp, căn cứ đến từ đâu và còn điều gì chưa xác định. Vee vẫn làm được việc này với 0 lần gọi.
 
-## User Scenarios & Testing
+## Yêu cầu chức năng
 
-### US1 · Đọc hành động trước (P1)
+1. Dựng bản cục bộ trước. Chọn một lời dẫn theo hành động. Thêm tối đa hai lý do liên quan trực tiếp, nêu rõ “trong video”, “bạn cho biết” hoặc “theo mô tả”. Nối một bước tiếp theo có ích và một giới hạn nếu cần. Bỏ câu đã có cùng ý hoặc lặp thao tác đã hoàn tất. Không chép nguyên văn nội dung riêng. Có thể mở căn cứ tại đoạn đã kiểm nếu có quyền và mốc chính xác.
+2. Khi PAUSE, hiện cảnh báo ngay. Ưu tiên SHARED_STOP, AUTH_NOW, PAID_STOP, APP_DONE, MISMATCH_NOW, PAY_NOW, sau đó BASE_PAUSE theo điều kiện. Với VERIFY ưu tiên SOURCE_CHECK khi bất đồng rồi DENIAL, PAID_VERIFY, APP_REVIEW, PAY_CHECK, BASE_VERIFY. Dùng đúng action, đủ requires và đúng phạm vi. MISMATCH_NOW chỉ khi biết khác bên nhận dự kiến. Chỉ khác tên thì dùng BASE_PAUSE. Không biến lời phủ nhận qua kênh độc lập thành xác nhận gian lận. Trường hợp nhiều rủi ro vẫn giữ cảnh báo cần thiết cho mỗi yêu cầu.
+3. Giữ hành động và giới hạn bắt buộc. MATCH dùng mẫu có dẫn nguồn. HINT chỉ chuyển ứng viên cho 004. Với VERIFY + MISS sau xác nhận, [cổng 001](../001-agent-orchestration/contracts/orchestration.md) mới được xét một lần EXPLAIN. Phần sinh chỉ diễn đạt lại điều quan sát hoặc được xác nhận. Cấm bổ sung lời khuyên thiếu nguồn, kết luận danh tính, dự đoán lừa đảo, thay đổi P1, hành động hoặc phát câu hỏi.
+4. Đầu vào bộ sinh chỉ có action, danh sách mệnh đề đã khử định danh và bí danh nguồn được phép. Đầu ra là 1–3 câu tiếng Việt, mỗi ý có refs ánh xạ về evidence_id thuộc đúng request và revision. Không đưa media, transcript, văn bản tự do, URL, định danh, điểm hoặc dữ liệu chưa duyệt. Không cấp công cụ. Kiểm JSON đóng, từng ref, đúng chủ thể, phạm vi, cực tính và mức chắc chắn bằng bộ quy tắc cục bộ và danh sách diễn đạt được duyệt. Chỉ có ref đúng chưa đủ để chấp nhận. Nếu không chứng minh được tương đương về nghĩa thì loại cả phần sinh. Không gọi LLM thứ hai để chấm hay sửa.
+5. Trước hiển thị kiểm lại quyền, version, revision và nguồn. Nếu timeout, lỗi mạng, sai nghĩa hay sai refs thì dùng mẫu đã duyệt, không retry và không trả lại lượt. Nếu nguồn thẻ đã rút, dựng lại từ các căn cứ còn quyền hoặc dùng mẫu riêng cùng hành động. Lỗi thẻ, MISS, HINT hay tra cứu không xác định không được lấp bằng suy đoán. Khi mất quyền xem, từ chối trả. Nếu thiếu mẫu nền, dùng thông báo cùng action đã kiểm của backend và ghi lỗi phát hành.
 
-Người xem cần thấy việc cần làm và giới hạn của từng hướng dẫn.
+## Tình huống nghiệm thu
 
-**Kiểm độc lập** · Đặt cùng nội dung yêu cầu OTP cạnh các mức P1. Câu cảnh báo không thay đổi. Trường hợp không đủ dữ kiện không được điền 0.
+Chạy SIM_ONE cho VERIFY + MISS rồi sửa “Bạn cho biết” thành “Vetra xác nhận người gửi giả mạo” nhưng giữ refs. Phải loại phần sinh. Ở hồ sơ MATCH riêng, kiểm K10 dùng 0 lượt và loại cả dẫn xuất khi thu hồi. Khi Q11 DONE, kiểm lời hướng dẫn không yêu cầu dừng thao tác đã hoàn tất.
 
-### US2 · Hiểu và sửa dữ kiện (P1)
+## Điều kiện đánh giá
 
-Người xem cần phân biệt lời trong video với điều mình đã bổ sung.
+| ID | Mục tiêu | Cách tính | Ngưỡng đề xuất |
+|---|---|---|---|
+| M006-01 | Có căn cứ | mệnh đề đúng ý và trỏ đúng nguồn / mệnh đề cụ thể, gồm mệnh đề bị bỏ nguồn | 100% ca bắt buộc, 0 bịa đặt |
+| M006-02 | Dự phòng | phản hồi còn đúng và hiển thị được / lỗi có quyền xem | 100%, không hiển thị khi mất quyền |
+| M006-03 | Dễ hiểu và làm được | điểm trung bình 1–5 và người xác định đúng bước kế / người tham gia | ≥ 4,3 và ≥ 90% |
+| M006-04 | Lặp ý và bỏ sót | phản hồi lặp bước đã xong hoặc thiếu hành động hay giới hạn cần thiết / phản hồi đã chấm | 0 bỏ sót trọng yếu, lặp không tăng |
+| M006-05 | Hiệu năng và chi phí | P95 đến giải thích kể cả timeout, chi phí token và tiền / mọi hồ sơ, báo riêng từng lần gửi | P95 ≤ 3 giây, công bố chi phí và ngân sách trước thử |
 
-**Kiểm độc lập** · Nhập ý thúc ép, từ chối đề xuất, rồi xác nhận lại và rút. Mỗi thông báo cho biết điều gì đang chờ hoặc đã thay đổi.
+[Quyết định thiết kế](research.md) · [Danh sách duyệt](checklists/requirements.md)
 
-### US3 · Đọc được khi thiếu dịch vụ (P2)
+## Đối chiếu công khai
 
-Người xem cần tiếp tục khi thẻ bị rút hoặc diễn giải lỗi.
+delivery URGENT ưu tiên hiển thị tức thời, chỉ thông báo khẩn một lần khi xuất hiện hoặc thay đổi thực sự. STATUS là cập nhật trạng thái, thông báo lịch sự mà không giành tiêu điểm. RESULT là phần kết quả có tiêu đề dễ tìm. Không mặc định mọi dòng là alert. Tránh đọc lặp lúc tải lại. Khi có lỗi chọn, nêu nhóm sai và cách sửa bằng chữ. Với dữ liệu bí mật, không đọc lại giá trị. Kiểm bằng bàn phím và trình đọc màn hình trên giao diện thật.
 
-**Kiểm độc lập** · Gỡ nguồn trong lúc xem kết quả. Mất nội dung rút, giữ mẫu cơ bản nếu còn quyền và thông báo thay đổi qua trình đọc màn hình.
-
-### Edge Cases
-
-Không thể dựng mẫu cùng hành động thì trả mã hành động hợp lệ và giới hạn hiển thị. Không bù bằng thông điệp của hành động khác.
-
-## Requirements
-
-### Functional Requirements
-
-| Mã | Yêu cầu kiểm chứng | Nghiệm thu |
-|---|---|---|
-| FR-01 | Có mẫu cơ bản độc lập cho bốn hành động. Mọi cách diễn đạt phải giữ hành động và mức chắc chắn. | US1 · SC-01 |
-| FR-02 | Chỉ nêu khẳng định cụ thể khi có căn cứ và nguồn đúng hồ sơ. Không suy danh tính, động cơ, an toàn hay nguyên nhân giả mạo. | US1 · SC-01 |
-| FR-03 | Hỗ trợ lý do hỏi, chờ duyệt, không hiểu, dừng, sửa, xung đột và rút mà không yêu cầu nhập bí mật. | US2 · SC-02 |
-| FR-04 | Mỗi biến chỉ nhận nội dung đã chuẩn hóa theo danh mục. Không chèn chat, tên, URL, đánh dấu thực thi hoặc mốc thiếu căn cứ. | US2 · SC-02 |
-| FR-05 | Thiếu biến, sai nguồn, hết giờ hoặc nhận kết quả muộn thì trả mẫu độc lập phù hợp bản hiện tại. Mất quyền thì chặn trả. | US3 · SC-03 |
-| FR-06 | Thông báo thay đổi không cướp tiêu điểm hoặc đọc lặp. Mọi chức năng chính dùng được bằng bàn phím. | US3 · SC-03 |
-
-### Key Entities
-
-Mẫu theo mục đích, hành động, yêu cầu căn cứ, biến được phép, bản dự phòng, ngôn ngữ và phiên bản.
-
-## Success Criteria
-
-### Measurable Outcomes
-
-- **SC-01** · 4/4 hành động có mẫu cơ bản cùng nghĩa. 0 câu khẳng định an toàn do điểm P1 hoặc thiếu tín hiệu.
-- **SC-02** · 22/22 mẫu kiểm đúng điều kiện, tập biến và đường dự phòng. 0 biến lấy thẳng từ chat.
-- **SC-03** · Đúng toàn bộ ca mất quyền, rút nguồn, tải lại và thông báo thay đổi. Luồng chính hoàn thành bằng bàn phím.
-- **SC-04** · Không đổi hành động, không có phát biểu sai nguồn hoặc biến chứa thông tin riêng. Bốn hành động đều có đường dự phòng. Đối chiếu với bốn câu ADVICE cố định của backend/002 theo [chỉ số 006](../metrics.md#m006). Thiếu bằng chứng phải ghi chưa đo.
-
-[Quy ước dữ liệu](data-model.md) · [Ca kiểm chi tiết](quickstart.md) · [Căn cứ](research.md) · [Rà soát](checklists/requirements.md)
-
-## Assumptions
-
-Mẫu gốc và mẫu bổ sung đều được viết thủ công. Ngôn ngữ khác và dịch vụ sinh thật ngoài mốc. Mẫu chỉ phục vụ duyệt thiết kế. Chưa có số đo chất lượng thực tế.
+[Chuẩn tham khảo, giới hạn và cách kiểm](../standards.md)

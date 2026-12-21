@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vee V4 · crawl",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "vee-review/0.4"
+    },
+    "scope": {
+      "const": "DRAFT_ONLY"
+    },
+    "kind": {
+      "const": "crawl"
+    },
+    "locale": {
+      "const": "vi"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "source": {
+            "enum": [
+              "VN01",
+              "NLP01",
+              "AV01",
+              "HAX01",
+              "HAX02",
+              "GOV01",
+              "A11Y01",
+              "HELP01",
+              "PROV01",
+              "AU01",
+              "VN02",
+              "US01",
+              "NLP02",
+              "A11Y02",
+              "US02",
+              "HELP02",
+              "RFC01",
+              "NEWS01",
+              "NEWS02",
+              "NEWS03",
+              "NEWS04",
+              "NEWS05",
+              "NEWS06",
+              "BANK01",
+              "BANK02",
+              "POL01",
+              "POL02",
+              "US03",
+              "NEWS07",
+              "NEWS08",
+              "NEWS09",
+              "NEWS10",
+              "NEWS11",
+              "NEWS12",
+              "NEWS13",
+              "NEWS14",
+              "NEWS15",
+              "NEWS16",
+              "NEWS17",
+              "NEWS18",
+              "YT01",
+              "YT02",
+              "POL03",
+              "US04",
+              "AU02",
+              "SEARCH01",
+              "AUDIO01",
+              "YT03",
+              "VN03",
+              "PLAY01",
+              "US05",
+              "NEWS19",
+              "US06"
+            ]
+          },
+          "status": {
+            "enum": [
+              "NEW",
+              "UNCHANGED",
+              "CHANGED",
+              "REMOVED",
+              "DENIED",
+              "INJECTION",
+              "TRANSIENT",
+              "REVOKED"
+            ]
+          },
+          "op": {
+            "enum": [
+              "QUARANTINE",
+              "NOOP",
+              "REVIEW",
+              "HOLD",
+              "SKIP",
+              "BACKOFF",
+              "PURGE"
+            ]
+          },
+          "previous": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              {
+                "const": null
+              }
+            ]
+          },
+          "snapshot": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              {
+                "const": null
+              }
+            ]
+          },
+          "live_write": {
+            "const": false
+          },
+          "network_calls": {
+            "const": 0
+          }
+        },
+        "required": [
+          "id",
+          "source",
+          "status",
+          "op",
+          "previous",
+          "snapshot",
+          "live_write",
+          "network_calls"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true,
+      "minItems": 1,
+      "maxItems": 2000
+    }
+  },
+  "required": [
+    "format",
+    "scope",
+    "kind",
+    "locale",
+    "items"
+  ],
+  "additionalProperties": false
+}

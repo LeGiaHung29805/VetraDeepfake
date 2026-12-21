@@ -1,32 +1,19 @@
-# Dữ liệu và vòng đời Agent 001
+# 001 · Dữ liệu và ràng buộc
 
-Bản chiếu nội bộ đề xuất, dùng lại [mô hình 009](../../backend/009-backend-foundation/data-model.md) và [ngữ cảnh](../../backend/009-backend-foundation/contracts/context.md). Không tạo hồ sơ Agent riêng. R là request_id, S là session_id, V là revision của hướng dẫn. Chỉ backend xác thực tổ chức, chủ, hạn và khóa bản ghi. Không cho Agent truy vấn trực tiếp.
+[Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M001](../metrics.md#m001) · [Hợp đồng điều phối](contracts/orchestration.md)
 
-| Đối tượng và trường | Ràng buộc |
-|---|---|
-| `Context.scope` | Một R, tối đa một S, kết quả kỹ thuật cuối, chính sách và bộ ghim được hỗ trợ. Chỉ cung cấp trạng thái kênh, mã sự kiện cùng nguồn, cực tính, tham chiếu đoạn hợp lệ, hành động và lý do. Không chuyển điểm P1 vào bộ chọn câu. |
-| `Context.version` | Phiên bắt đầu tại 0. Mỗi lệnh mới được nhận tăng một. Replay và đọc không tăng. Tách khỏi V và số lần chốt. |
-| `Context.facts` | Chỉ dữ kiện hiệu lực đúng S. YES, NO, UNKNOWN có nghĩa riêng. Mỗi mã có tối đa một giá trị hiệu lực. Chỉ YES làm căn cứ dương. Đóng cả hậu duệ phụ thuộc khi rút cha. |
-| `Context.pending` | Tối đa một đề xuất chưa xử lý. Chỉ lưu mã và giá trị hợp lệ theo phiên bản. Không có nguyên văn. Không tự chốt hoặc phát thêm câu khi còn đề xuất. |
-| `Gate.mode` | ASK, EXPLAIN_ONLY hoặc SKIP kèm mã lý do. Trạng thái hỗ trợ độc lập với hành động và trạng thái phiên. |
-| `Gate.question` | ASK tham chiếu một câu trong ngân hàng ghim, gồm ID, ý định, lý do, thứ tự 1–3. Chỉ một câu mở. Các chế độ khác không cấp câu. Không lặp ý kể cả khi đổi ID. |
-| `Decision.revision` | V bắt đầu tại 1. Tăng một khi tập căn cứ đổi hoặc mở sửa, kể cả khi hành động giữ nguyên. Chốt tối đa một lần mỗi (R,V). Lưu tham chiếu những gì đã dùng. |
-| `Knowledge.hit` | HINT, MATCH, MISS hoặc REVOKED từ bộ đã kiểm. Thiếu khả năng kiểm chứng thì không gán MISS. Lưu mã thẻ, nguồn, bản và quan hệ dẫn xuất khi có. |
-| `Explain.key` | Khóa duy nhất (R,EXPLAIN), tham chiếu (R,V) đã chốt. Tái dùng `explanation_calls` của m04. Xóa theo hồ sơ, không hoàn lại lượt khi sửa. |
-| `Explain.status` | Đề xuất RESERVED → SUCCEEDED, FAILED, TIMED_OUT hoặc DISCARDED. RESERVED bị bỏ dở vẫn chiếm lượt. Kết quả muộn không ghi đè trạng thái cuối. |
-| `Trace.fields` | Mã trace, attempt, hồ sơ nếu được phép, gate, loại sự kiện, chế độ, trạng thái kênh, V, bộ ghim, mã câu, mã dữ kiện được phép, trạng thái lượt, thời gian ms. Tách mã nhạy cảm theo quyền, không ghi văn bản, tệp hay định danh cá nhân. |
+Hồ sơ R có một kết quả kỹ thuật, nhiều revision hướng dẫn và một ngân sách dùng chung mọi phiên, thiết bị, lần chốt. Session.version kiểm ghi đồng thời, revision định danh hướng dẫn, technical_ref bất biến. explain_used là số chỗ đã đặt, dispatches là số lần giao yêu cầu cho bộ sinh. R0 minh họa một phiên hỏi. R1–R4 trong budget là bốn hồ sơ giả lập độc lập. R1 có một lời giải thích rồi sửa, R2 timeout, R3 MATCH và R4 mất tiến trình sau đặt chỗ.
 
-## Vòng đời
+## Cặp mẫu và JSON Schema 2020-12
 
-- ACTIVE cho phép hỏi. Chọn stop đưa về EARLY_STOPPED, giữ dữ kiện. Cả hai cho bổ sung và chốt. COMPLETED chỉ sửa sau reopen, giữ dấu dừng và số câu đã phát. EXPIRED chặn tiếp tục. Hết ngân sách câu hoặc PAUSE không tự ghi lệnh stop của người xem.
-- Gửi lại cùng sự kiện và ý định trả biên nhận cũ sau khi lọc quyền. Hai ý định khác nhau cùng phiên bản chỉ một lần ghi thành công. Mọi lần hiển thị kiểm lại thu hồi, kể cả câu chờ.
-- Phiên cá nhân chỉ dùng trong R. Hàng chờ chỉ nhận mã được phép sau chốt và đồng ý riêng của 004. Chỉ tri thức đã phát hành qua 003 được tái sử dụng. Không sao chép đề xuất, chat hoặc đoạn vào hàng chờ.
-- Áp dụng [hạn và xóa](../../backend/009-backend-foundation/lifecycle.md) cho vết, căn cứ và lượt. Khi phục hồi, đối chiếu sổ xóa và ngân sách trước khi cho phép xử lý. Không xác minh được lượt cũ thì cấm thử lại.
+| Tập | Số dòng | Hợp đồng |
+|---|---:|---|
+| [session](samples/session.json) | 7 | [session.schema.json](contracts/session.schema.json) |
+| [eligibility](samples/eligibility.json) | 30 | [eligibility.schema.json](contracts/eligibility.schema.json) |
+| [budget](samples/budget.json) | 18 | [budget.schema.json](contracts/budget.schema.json) |
 
-## Bản chiếu kiểm AG05
+Gói vee-review/0.4 chỉ dùng duyệt nội bộ. Không đưa trực tiếp vào API. Kiểm thêm điều kiện liên tệp, tính duy nhất và nguồn tại [bộ kiểm tĩnh](../validate_review.py).
 
-[Phiên dựng](samples/session.json) và [schema](contracts/session.schema.json) theo [quy ước chung](../README.md#du-lieu). Mỗi dòng là ảnh chụp ngay sau một lệnh thành công. Không dựng cơ sở dữ liệu mới hoặc bổ sung trường vào phiên công khai.
+## Điều kiện đặt chỗ
 
-`session.id`, `session.op`, `session.version`, `session.revision`, `session.action`, `session.mode`, `session.question`, `session.pending`, `session.yes`, `session.finalized`, `session.asked_count`, `session.observed`, `session.explain_used`, `session.technical_ref`, `session.sources`.
-
-`version` đi 0–6, `revision` đi 1, 1, 2, 2, 3, 4, 4. `technical_ref` là bí danh của cùng kết quả dựng P1=0,79. `observed` giữ PAY. `yes` chỉ gồm PRESS sau xác nhận đến trước khi rút. `pending` không làm đổi quyết định. `asked_count` giữ 1 khi PAUSE đóng Q03. `finalized` chỉ đúng ở hai bước chốt. `explain_used` đếm đặt chỗ, bằng 0 cho chuỗi này. `sources` là tài liệu tham khảo tình huống, độc lập với nguồn bằng chứng khi chạy thật.
+[Hợp đồng](contracts/orchestration.md) định nghĩa 30 ca gồm một ca cho phép, 14 ca tắt từng cờ, 3 hành động khác, 5 kết quả tra cứu khác, 2 luồng bị chặn và 5 thao tác khác. simulated_dispatches là kỳ vọng khi mô phỏng thành công đến bước gửi. reserved và dispatches là bộ đếm tích lũy theo request, external_calls luôn bằng 0 trong bộ mẫu. Một lượt đã giữ có thể kết thúc mà chưa gửi. Lần đọc lại không cộng bộ đếm.

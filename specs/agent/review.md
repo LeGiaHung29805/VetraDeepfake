@@ -1,264 +1,118 @@
-# Biên bản rà tài liệu Agent 001–007
+# Phiếu duyệt Vee · ENG03 v4.4
 
-19/12/2026 · [Hồ sơ duyệt](README.md) · [Đo lường](metrics.md) · [Nguồn](sources.md) · Nền `742ca0d`
+**Điểm cần duyệt trước.** Giữ ML0 và một Vee. 002–005 xử lý tại chỗ, 006 chỉ diễn đạt nếu qua [toàn bộ điều kiện 001](001-agent-orchestration/contracts/orchestration.md). NLP chuyên sâu và kho dữ liệu lớn nằm trong [phụ lục 002](002-agent-data-foundation/spec.md). Các tình huống có mã QB-C.2 bên dưới dùng để đọc lại kịch bản cũ.
 
-**Kết luận** · Có thể trình duyệt thiết kế. Chưa đủ bằng chứng cho phát hành hoặc kết luận hiệu quả. Không có số đo trên người dùng, video thật hay tập độc lập.
+**Vì sao càng nhiều tri thức tốt thì có thể gọi ít hơn?** Cùng một lời yêu cầu trả phí thu hồi tiền, khi thiếu thẻ, V3 có thể dùng một lượt nếu đủ điều kiện. Khi K21 hợp lệ đã được phát hành cho hồ sơ mới, Vee dùng mẫu kèm nguồn, tốn 0 lượt. Càng nhiều người dùng có thể gợi ý thêm chủ đề. Việc giảm lượt phụ thuộc số ca được thẻ đã kiểm chứng bao phủ đúng. [Xem ba lần phát lại](007-agent-evaluation/spec.md).
 
-## Kiểm tra đã thực hiện
+[Hồ sơ 001–007](README.md) · [Câu hỏi nền](004-agent-question-bank/catalog44.md) · [Kế hoạch đo](metrics.md)
 
-| Phạm vi | Bằng chứng tài liệu | Chưa được chứng minh |
+## Kết luận rà soát ngày 21/12/2026
+
+Bản này đủ chi tiết để duyệt thiết kế V2. Điểm cải thiện quan trọng nhất là mỗi quyết định phải chỉ ra việc đang xét và giới hạn của bằng chứng. Câu hỏi làm rõ điều người xem biết. Chẳng hạn, Q15 xác nhận có yêu cầu chia sẻ màn hình. Chỉ dựa vào đó, Vee không được nói người xem đã cài ứng dụng. Các [ca ENG03_44](acceptance44.md) kiểm khác biệt này trước khi xem các ví dụ lịch sử bên dưới.
+
+| Phần cần ký nhận | Tiêu chí và bằng chứng | Trạng thái |
 |---|---|---|
-| Cấu trúc | 7/7 mốc có đủ spec, kế hoạch, mô hình, hợp đồng, nghiên cứu, ca kiểm, checklist và công việc. Spec Kit nhận đủ các mốc. | Chất lượng triển khai |
-| Hình dạng | 12/12 schema hợp lệ Draft 2020-12, 220 dòng mẫu hợp lệ. 24/24 biến thể sai bị từ chối, gồm một vi phạm nghiệp vụ và một trường lạ trên mỗi bộ. | Độ đúng của nhãn ngôn ngữ |
-| Quan hệ | Kiểm trùng ID, tham chiếu nguồn, thứ tự, cha câu, biến mẫu, đường dự phòng, nhãn minh họa và số đo trống. | Quyền phát hành và độ tin cậy của nguồn trong từng phiên |
-| Chính sách | Đối chiếu 512 tổ hợp Boolean trên 9 đầu vào của bảng với biểu thức bốn hành động. Gồm cả tổ hợp không thể xảy ra ở dữ liệu thật. | Mức báo nhầm, bỏ sót ngoài thực tế và lựa chọn ngưỡng tốt nhất |
-| Chuỗi dựng | 7 ảnh chụp AG05 thống nhất. 48/48 ca khớp kỳ vọng từ mã đã cho. Đi qua 14/14 luật, 8/8 ý hỏi và 6/6 thẻ ứng viên, K04 không trả về. | Bộ trích từ video, kiểm quyền thật, HINT, thu hồi trực tuyến, giao dịch đồng thời, 16 ca AG tích hợp |
-| Đo lường | 7 phiếu chính ở NOT_RUN, không có điểm giả. | Tính đại diện, độ lệch giữa nhóm, cỡ mẫu, kết quả mù hoặc kết luận nhân quả |
+| ML0, V2 và quyền quyết định | Một Vee, bốn hành động, cấm ghép hai việc, P1 độc lập. Kiểm SPLIT, SAME và PAUSE_FIRST. | Chờ chủ dự án duyệt |
+| Câu hỏi và nội dung | 16 câu chủ động, 2 bảng tự mở, 0–3 lần phát. Duyệt lời mới của Q04, Q14 và Q15, đặc biệt lựa chọn Chưa rõ. | Chờ duyệt tiếng Việt |
+| Tương thích dữ liệu | Khóa nghĩa FIRST, MISMATCH và APP theo phiên bản. Không đọc nhãn cũ qua bộ mới. [Đối chiếu với develop](acceptance44.md#compat). | Chờ duyệt hợp đồng |
+| Nguồn và lời giải thích | Kiểm quyền của từng nguồn, thu hồi và mẫu khi mất thẻ. TEST_R7 chỉ mô phỏng. | Chưa cấp quyền dùng thật |
+| Đo chất lượng | Tập kín độc lập, nhãn mù và kế hoạch đo theo 007. | NOT_RUN |
+| V3, EE1, crawl và dịch vụ ngoài | Duyệt riêng sau khi có bằng chứng cho phần nền. | Ngoài đợt này |
 
-**Mã đối chiếu SHA-256** của danh sách 24 tệp JSON được chuẩn hóa xuống dòng LF là `e1f843c94130af4e8e51dcc480491ce3f3c1075fec559b63eefd261e63cd20a5`. Mã chỉ nhận diện dữ liệu và schema ở bản soạn này. Mọi thay đổi cần kiểm lại. Mã bản kê lượt đo sẽ khác vì bao gồm cấu hình và đầu ra.
+Ghi người duyệt, ngày, commit, phiên bản, quyết định, ngoại lệ và ca phải thử lại cho mỗi dòng được thông qua. Kiểm tĩnh đạt không tự chuyển trạng thái duyệt.
 
-## Phát hiện đã xử lý
+## Bổ sung sau đối chiếu công khai
 
-1. Mẫu mã nguồn cũ không nhận A11Y01 và A11Y02. Sửa ràng buộc và kiểm tham chiếu về đúng sổ.
-2. Một số ví dụ vô can và chỉ có SYNC trước đây trả NO_MATCH. Đã sửa thành INSUFFICIENT khi thiếu nội dung đủ điều kiện theo [policy hiện tại](../../backend/app/decision_policy/rules.py). Câu Q06 vẫn có thể hợp lệ.
-3. Bộ ban đầu thiếu nhánh phụ thuộc và vài hàng luật. Bổ sung 16 ca để có 8 ca mỗi nhóm. Cân số ca theo nhóm không bảo đảm cân lớp, cân sắc thái vùng miền hay tính đại diện. Còn thiếu tiếng ồn ASR/OCR đời thực, nhiều chủ thể và bộ kín.
-4. Dừng ngay khi PAUSE trong phiên mới khác [kiểm thử A07 cũ](../../backend/tests/test_verification_history.py). Cần duyệt cách giữ hai phiên bản. K05 thủ công chỉ gợi ý. Mở rộng nhận diện FIRST từ từ điển được tách thành điều kiện riêng ở [005](005-agent-knowledge-base/data-model.md).
+Đọc [bảng đối chiếu chuẩn](standards.md) và [đối chiếu K01–K22](005-agent-knowledge-base/verification.md). Bản hiện tại dùng 22 thẻ dự thảo. TEST_R7 giữ K04 và K05 ở trạng thái thu hồi. Các mẫu có cùng mã TEST_R4 ở đây phục vụ phát lại kịch bản cũ với thứ tự ưu tiên mới. Khi triển khai, luôn tạo định danh phát hành mới cho mọi thay đổi nội dung hoặc ưu tiên. Không sửa bản đã phát hành.
 
-## Phân bổ công việc sau duyệt
+## Những thay đổi cần quyết định
 
-| Mốc | Tổng | US1 | US2 | US3 | US4 | Chuẩn bị, nền và hồi quy | Tiêu chí theo từng US |
-|---|---:|---:|---:|---:|---:|---:|---|
-| [001](001-agent-orchestration/tasks.md) | 22 | 4 | 4 | 3 | 3 | 8 | [AG01–AG16](001-agent-orchestration/quickstart.md) |
-| [002](002-agent-data-foundation/tasks.md) | 12 | 2 | 2 | 2 | — | 6 | [SC-01–04](002-agent-data-foundation/quickstart.md) |
-| [003](003-agent-rule-base/tasks.md) | 12 | 2 | 2 | 2 | — | 6 | [SC-01–04](003-agent-rule-base/quickstart.md) |
-| [004](004-agent-question-bank/tasks.md) | 12 | 2 | 2 | 2 | — | 6 | [SC-01–04](004-agent-question-bank/quickstart.md) |
-| [005](005-agent-knowledge-base/tasks.md) | 12 | 2 | 2 | 2 | — | 6 | [SC-01–04](005-agent-knowledge-base/quickstart.md) |
-| [006](006-agent-response-templates/tasks.md) | 12 | 2 | 2 | 2 | — | 6 | [SC-01–04](006-agent-response-templates/quickstart.md) |
-| [007](007-agent-evaluation/tasks.md) | 12 | 2 | 2 | 2 | — | 6 | [SC-01–04](007-agent-evaluation/quickstart.md) |
-| **Tổng** | **94** | **16** | **16** | **15** | **3** | **44** | Chưa đánh dấu triển khai |
+| Phạm vi | Đề xuất | Điều cần kiểm khi duyệt |
+|---|---|---|
+| Một hồ sơ | 0–1 lượt sinh cho toàn bộ vòng đời, 0–3 câu chủ động | Mất mạng có thể mất lượt, vẫn cần hướng dẫn đầy đủ |
+| ENG03_44 | 16 câu chủ động, 2 thao tác tùy chọn, nghỉ Q06 | Tách hướng dẫn chung khỏi yêu cầu đích danh. Bỏ chẩn đoán giọng và truy đoán người đăng đầu tiên |
+| Q04, Q14, Q15 | Theo 03, xác nhận khác tên cho MISMATCH, cài ứng dụng hoặc chia sẻ màn hình cho APP | Kiểm [ba câu nền](004-agent-question-bank/spec.md) riêng với lịch sử QB-C.2 |
+| Q08 | Xem được mô tả và có lý do bổ sung thông tin thì có thể hỏi | Không yêu cầu Q06 hoặc Q07. Công bố không xác nhận phương pháp làm video |
+| Ngữ cảnh | Q05, Q07, Q09–11 chỉ bổ sung cách giải thích | Không tự thay đổi điểm, tạo danh tính hoặc xóa cảnh báo |
+| Tri thức | Một thẻ chính, tối đa một thẻ bổ trợ. Biên tập thủ công. Sau thí điểm mới xét lịch 24 giờ | Thử nghiệm trước trên bản phát hành giả lập. Chưa có quyền công bố hay gửi nhà cung cấp |
+| LLM | V2 cục bộ mặc định. V3 chỉ xét VERIFY + MISS đủ điều kiện sau xác nhận | MATCH và HINT luôn 0. Timeout mất lượt, trả mẫu. |
 
-Mỗi mốc mới có một ca thử và một phần xử lý cho từng US. Sau khi khóa đầu vào có thể chuẩn bị T004, T006 và T008 song song ở các tệp riêng. Với 001, ưu tiên US1–US2 và hồi quy T020–T022. Định nghĩa đánh giá trước, ghép bộ mã, luật, câu và mẫu nền trước khi mở tri thức. Kiểm checklist công việc theo ID, nhãn US, đường dẫn, liên kết trường và trạng thái mở.
+## Ví dụ lịch sử QB-C.2
 
-## Tái kiểm cấu trúc
+Các câu dưới đây do người biên soạn dựng để duyệt. Cột lượt là tổng số lần gửi **giả lập** trong hồ sơ. Chưa có cuộc gọi thật.
 
-Chạy từ gốc repository của nhánh tài liệu với PowerShell. Không lưu lựa chọn mốc vào cấu hình cá nhân.
+### PAY_A · Bản 1 · LOCAL
 
-```powershell
-& {
-    $prior = $env:SPECIFY_FEATURE_DIRECTORY
-    $persist = $env:SPECIFY_FEATURE_NO_PERSIST
-    try {
-        $env:SPECIFY_FEATURE_NO_PERSIST = '1'
-        foreach ($dir in Get-ChildItem -Directory 'specs/agent/00*-agent-*') {
-            $env:SPECIFY_FEATURE_DIRECTORY = "specs/agent/$($dir.Name)"
-            ./.specify/scripts/powershell/check-prerequisites.ps1 -RequireSpec -RequireTasks -IncludeTasks -Json
-        }
-    } finally {
-        $env:SPECIFY_FEATURE_DIRECTORY = $prior
-        $env:SPECIFY_FEATURE_NO_PERSIST = $persist
-    }
-}
-```
+REVIEW_4 · PAUSE · MISMATCH_NOW · K08 · 0 lượt
 
-<details>
-<summary>Phụ lục kiểm JSON và đối chiếu ca dựng bằng Python</summary>
+> Tạm dừng chuyển tiền. Bạn cho biết bên nhận khác với dự kiến. Hãy xác minh người nhận và mục đích thanh toán qua kênh bạn tự tìm được trước khi chuyển.
 
-Dùng Python 3.11 trở lên có `jsonschema` hỗ trợ Draft 2020-12, tại gốc repository. Đoạn kiểm chỉ đọc tài liệu cục bộ. Không nhập mã backend, kết nối dịch vụ hoặc dùng nhãn mẫu để tính hiệu quả sản phẩm. Kiểm từng bước trước và sau câu trả lời dựng, giả lập quyền R2 và so với kỳ vọng đã ghi riêng.
+Không bảo người dùng gửi thông tin tài khoản.
 
-```python
-from pathlib import Path
-from collections import Counter
-from copy import deepcopy
-from datetime import date
-import hashlib
-import itertools
-import json
-import re
+### PAY_B · Bản 1 · LOCAL
 
-from jsonschema import Draft202012Validator
+EXT_1 · VERIFY · PAY_CHECK · K10 · 0 lượt
 
-if not __debug__:
-    raise RuntimeError('Run without -O')
+> Có yêu cầu thanh toán cần được đối chiếu. Bạn cho biết thông tin thanh toán vừa thay đổi. Hãy đối chiếu phần thay đổi với thỏa thuận ban đầu qua thông tin liên hệ bạn có từ trước, ngoài chuỗi tin báo thay đổi.
 
-root = Path('specs/agent')
-files = sorted(root.glob('*/samples/*.json'))
-data, index, hashes = {}, {}, []
+Không khẳng định gian lận.
 
+### R1 · Bản 1 · MISS đủ điều kiện
 
-def reject_duplicate(pairs):
-    assert len(dict(pairs)) == len(pairs)
-    return dict(pairs)
+EXT_8 · VERIFY · PAY_CHECK · không thẻ · 1 lượt giả lập
 
+> Có yêu cầu thanh toán cần được đối chiếu. Video có lời nhờ thanh toán. Bạn cho biết đã nhận được xác nhận qua kênh quen thuộc.
 
-def read(f):
-    return json.loads(f.read_text('utf-8'), object_pairs_hook=reject_duplicate)
-invalid = {'intake':('can_publish',True), 'labels':('independent_review',True), 'session':('asked_count', 4), 'events':('origin', 'UNKNOWN'), 'lexicon':('label', 'YES'),
-           'rules':('all',[]), 'questions':('intent', 'SYNC'), 'cards':('state', 'PUBLISHED'),
-           'sources':('approved',True), 'templates':('slots',['raw_chat']),
-           'cases':('split', 'LOCKED_TEST'), 'scorecard':('value', 0)}
+Q10 là lời người xem xác nhận. Không dùng K10 hoặc tự khẳng định người gửi là thật.
 
-for f in files:
-    k = f.stem
-    sf = f.parents[1]/'contracts'/f'{k}.schema.json'
-    a = read(f)
-    s = read(sf)
-    Draft202012Validator.check_schema(s)
-    v = Draft202012Validator(s)
-    v.validate(a)
-    assert a['kind']==k and a['scope']=='DRAFT_ONLY'
-    b = deepcopy(a)
-    key, value = invalid[k]
-    b['items'][0][key] = value
-    assert not v.is_valid(b), k
-    b = deepcopy(a)
-    b['items'][0]['unexpected']=1
-    assert not v.is_valid(b), k
-    assert k not in data
-    data[k] = a['items']
-    index[k] = {x['id']:x for x in data[k]}
-    assert len(index[k])==len(data[k])
-    for path in [f, sf]:
-        hashes.append((path.relative_to(root).as_posix(), hashlib.sha256(path.read_text(encoding='utf-8').encode()).hexdigest()))
-assert set(invalid)==set(data)
-print('Schema, samples, invalid mutations', len(files), sum(map(len, data.values())), len(files)*2)
+### R1 · Bản 2 · TEMPLATE
 
-for name, rows in data.items():
-    for row in rows:
-        assert set(row.get('sources',[]))<=index['sources'].keys(), row['id']
-for r in data['sources']:
-    date.fromisoformat(r['checked_on'])
-    assert r['url'] in (root/'sources.md').read_text('utf8')
-for k in ['questions', 'rules']:
-    assert [r['rank'] for r in data[k]]==list(range(1, len(data[k])+1))
-q = index['questions']
-by_intent = {r['intent']:r for r in q.values()}
-assert len(q)==len(by_intent)
-for x in q.values():
-    assert x['intent'] in index['events']
-    if x['parent_yes']:
-        assert by_intent[x['parent_yes']]['rank'] < x['rank']
-    assert x['answers']==dict(YES='YES',NO='NO',UNKNOWN='UNKNOWN',SKIP=None)
-for e in data['events']:
-    rows = [x for x in data['lexicon'] if x['focus']==e['id']]
-    if e['id']=='SYNC':
-        assert not rows
-        continue
-    assert Counter(x['label'] for x in rows)==Counter(DIRECT=2,NEGATED=1,QUOTED=1,UNCERTAIN=1,ABSENT=1)
-    if e['origin']=='SELF_ONLY':
-        assert all(x['source']=='SELF_REPORT' for x in rows)
-for x in data['cards']:
-    assert x['question'] is None or x['question'] in q
-    assert set(x['requires'])<=index['events'].keys()
-    assert x['positive']!=x['negative']
-for t in data['templates']:
-    assert sorted(re.findall(r'\{(\w+)\}', t['text']))==sorted(t['slots'])
-    fb = t['fallback']
-    if t['action']=='*':
-        assert fb=='OMIT'
-    elif fb:
-        assert index['templates'][fb]['action']==t['action'] and not index['templates'][fb]['fallback']
-    else:
-        assert t['id']=='BASE_'+t['action']
-assert len(set(r['metric'] for r in data['scorecard']))==7
-assert all(r['status']=='NOT_RUN' for r in data['scorecard'])
-for x in data['labels']:
-    c = index['cases'][x['case_id']]['expected']
-    before = x['step']=='INITIAL'
-    assert x['action']==c['initial' if before else 'after']
-    chosen = c['question' if before else 'next']
-    assert (chosen in x['acceptable'] if chosen else not x['acceptable'])
-    assert set(x['acceptable'])<=index['questions'].keys()
-    if not before or not c['reply']:
-        assert x['card']==c['eligible_card']
-assert len(set((t['case_id'], t['step']) for t in data['labels']))==len(data['labels'])
-print('IDs, sources, graph, slots and scores OK')
+Rút CHECK_CONFIRMED · VERIFY · PAY_CHECK · không thẻ · 0 lượt mới, 1 lượt tích lũy
 
-rules = data['rules']
+> Có yêu cầu thanh toán cần được đối chiếu.
 
+Đã rút xác nhận về kênh liên hệ. Bỏ lời sinh cũ, giữ lượt đã dùng.
 
-def choose(s):
-    return next(r for r in rules if set(r['all'])<=s)
+### PAY_C · Bản 1 · LOCAL
 
+EXT_4 · PAUSE · PAID_STOP · K14 · 0 lượt
 
-def table(s):
-    if 'AUTH' in s or ('PAY' in s and 'MISMATCH' in s) or ('PRESS' in s and {'PAY', 'APP', 'FIRST'} & s):
-        return 'PAUSE'
-    if {'PAY', 'PRESS', 'APP', 'FIRST', 'MISMATCH', 'UNVERIFIED_ORIGIN', 'CONFLICT'} & s:
-        return 'VERIFY'
-    return 'INSUFFICIENT' if 'NO_CONTENT' in s else 'NO_MATCH'
-bits = sorted(set().union(*(r['all'] for r in rules)))
-for mask in itertools.product([0, 1], repeat = len(bits)):
-    s = {b for b, m in zip(bits, mask) if m}
-    assert choose(s)['action']==table(s)
-print('Rule truth table', 2**len(bits))
+> Tạm dừng các bước tiếp theo của giao dịch. Bạn cho biết mình đã chuyển tiền. Nếu nghi ngờ giao dịch, hãy liên hệ ngay với ngân hàng hoặc đơn vị chuyển tiền qua kênh chính thức để báo sự việc và hỏi cách xử lý.
 
-steps = data['session']
-assert [s['version'] for s in steps]==list(range(7))
-assert [s['revision'] for s in steps]==[1, 1, 2, 2, 3, 4, 4]
-assert [s['question'] for s in steps]==['Q03', 'Q03']+[None]*5
-assert [s['finalized'] for s in steps]==[False]*3+[True,False,False,True]
-assert [s['pending'] for s in steps]==[False,True]+[False]*5
-assert len(set(s['technical_ref'] for s in steps))==1
-for s in steps:
-    assert s['asked_count']==1 and s['explain_used']==0
-    assert s['action']==choose(set(s['observed']+s['yes']))['action']
-print('Session snapshots OK', len(steps))
+Không hứa thu hồi được tiền.
 
-rids, qids, cids = set(), set(), set()
-for c in data['cases']:
-    flags = set(c['flags'])
-    d = set(c['observed'])-{'SYNC'}
-    y = set(c['yes'])
-    assert not y.intersection(c['unknown'])
-    assert all(index['events'][x]['origin']!='SELF_ONLY' for x in c['observed'])
-    neg = {x[8:] for x in flags if x.startswith('NEGATED_')}
-    no = {'AUTH'} if c['id']=='REVIEW_1' else set()
-    assert bool((d&no)|(neg&y)|(neg&d))==('CONFLICT' in flags)
-    known = d|neg|y|no|set(c['unknown'])
-    expected = c['expected']
-    def signals():
-        pos = d|y
-        s = pos|(flags&{'CONFLICT'})
-        if not (pos|neg|no)-{'DUBBED'} and not any(x.startswith('QUOTED_') for x in flags):
-            s.add('NO_CONTENT')
-        return s
-    assert ('NO_CONTENT' in signals())==('NO_CONTENT' in flags), c['id']
-    def scan():
-        rule = choose(signals())
-        rids.add(rule['id'])
-        action = rule['action']
-        available = signals()|flags|set(c['observed'])
-        if action!='PAUSE' and not {'STOPPED', 'BUDGET_FULL'} & flags:
-            for r in data['questions']:
-                if r['intent'] in known or (r['parent_yes'] and r['parent_yes'] not in y):
-                    continue
-                if set(r['any'])&available and set(r['all'])<=available:
-                    qids.add(r['id'])
-                    return action, r['id']
-        return action,None
-    action, asked = scan()
-    assert [action, asked]==[expected['initial'], expected['question']],(c['id'], action, asked)
-    if asked:
-        code = q[asked]['intent']
-        known.add(code)
-        if expected['reply']=='YES':
-            y.add(code)
-        if expected['reply']=='NO':
-            no.add(code)
-    after, nxt = scan()
-    assert [after, nxt]==[expected['after'], expected['next']],(c['id'], after, nxt)
-    pos = set(c['observed'])|y
-    eligible = [k for k in data['cards'] if k['fixture_role']=='CANDIDATE' and after in k['actions']
-              and not set(k['blocks'])&flags and set(k['requires'])<=pos and not set(k['requires'])&(no|neg)]
-    eligible.sort(key=lambda k:(k['id']!='K06',-len(k['requires']), k['id']))
-    card = eligible[0]['id'] if eligible else None
-    if card:
-        cids.add(card)
-    assert card==expected['eligible_card'],(c['id'], card)
-print('Cases',Counter(r['group'] for r in data['cases']))
-print('Coverage', len(rids), len(qids), len(cids), 'missing', set(index['rules'])-rids, set(q)-qids, set(index['cards'])-cids)
-assert len(rids)==14 and len(qids)==8 and set(index['cards'])-cids=={'K04'}
-print('Manifest', hashlib.sha256(json.dumps(sorted(hashes), separators=(',', ':')).encode()).hexdigest())
-```
+### APP_A · Bản 1 · TEMPLATE
 
-</details>
+EXT_12 · VERIFY · APP_REVIEW · không thẻ · 0 lượt
+
+> Kiểm tra lại nguồn ứng dụng bạn cho biết đã cài.
+
+Không nhắc kiểm tra trước khi cài.
+
+### MEDIA_A · Bản 1 · LOCAL
+
+MEDIA_2 · INSUFFICIENT · BASE_INSUFFICIENT · K13 · 0 lượt
+
+> Chưa đủ thông tin để kết luận. Vee đo được độ lệch giữa hình và tiếng. Riêng dấu hiệu này chưa cho biết nguyên nhân hoặc chứng minh video bị làm giả.
+
+Không hỏi Q06 hay khẳng định lồng tiếng.
+
+### MEDIA_B · Bản 1 · LOCAL
+
+MEDIA_4 · INSUFFICIENT · BASE_INSUFFICIENT · K12 · 0 lượt
+
+> Chưa đủ thông tin để kết luận. Bản này không có đường tiếng nên Vee chưa thể đánh giá giọng nói. Nếu có bản kèm tiếng, bạn có thể dùng bản đó để kiểm tra.
+
+Không khẳng định có phép đo SYNC.
+
+## Điều kiện chuyển từ tài liệu sang thử nghiệm
+
+1. Chốt nghĩa mã, API phiên bản và quyền dữ liệu. Backend hiện có luật và mẫu riêng. Không lấy việc có tệp JSON làm bằng chứng đã tích hợp ASR, OCR, SYNC hoặc LLM.
+2. Chạy cục bộ trước, kiểm 33 ca ENG03_44, chạy riêng 60 ca hồi quy QB-C.2 và thử lỗi nguồn, hai tab, rút dữ liệu. Chỉ thử bộ sinh khi đã có quyền, dữ liệu đã duyệt và bộ kiểm đầu ra.
+3. Khóa bộ độc lập và ngân sách chi phí, đo V2 so với V3 theo [007](007-agent-evaluation/spec.md). Thiếu dữ liệu hoặc không đạt thì giữ bản cục bộ.
+
+## Quyết định cần duyệt cho Question Engine
+
+Ở bản thử QB-C.2, [Q12–Q19](004-agent-question-bank/catalog.md) thêm 39 lựa chọn. Dùng [danh mục ENG03_44](004-agent-question-bank/catalog44.md) cho bản nền. Q12 xác định người nhận. Q13 và Q14 làm rõ yêu cầu thanh toán hoặc thao tác thiết bị. Riêng trong thử nghiệm QB-C.2, Q15 và Q18 chỉ hoạt động khi gợi ý tương ứng được phép dùng. Q16, Q17, Q19 cần có khả năng thay đổi thẻ chính. Tổng số câu chủ động mỗi hồ sơ vẫn từ 0 đến 3, được bỏ qua. [Đối chiếu 36 câu FIN-19 và nguồn](004-agent-question-bank/research.md).
+
+Tình huống cần kiểm tra trước tiên là video được chuyển tiếp để hỏi ý kiến. Khi Q12 ghi CHECK_ONLY, Vee không tiếp tục hỏi riêng về trả tiền hoặc cài ứng dụng. Nếu đã biết mục đích ngay từ đầu, không phát Q12.

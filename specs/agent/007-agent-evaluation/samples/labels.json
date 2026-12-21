@@ -1,108 +1,659 @@
 {
-  "format": "vee-review/0.1",
-  "kind": "labels",
+  "format": "vee-review/0.4",
   "scope": "DRAFT_ONLY",
+  "kind": "labels",
   "locale": "vi",
   "items": [
     {
-      "id": "LBL_01",
+      "id": "LBL_1",
       "case_id": "OTP_1",
       "step": "INITIAL",
       "action": "PAUSE",
       "acceptable": [],
-      "card": "K06",
-      "reason": "Yêu cầu trực tiếp. Hiện cảnh báo trước mọi câu hỏi.",
       "basis": "AUTHOR_EXAMPLE",
       "split": "DEV_ONLY",
       "independent_review": false
     },
     {
-      "id": "LBL_02",
+      "id": "LBL_2",
       "case_id": "OTP_2",
       "step": "INITIAL",
       "action": "NO_MATCH",
       "acceptable": [],
-      "card": null,
-      "reason": "Lời dặn không đọc mã có cực tính phủ định.",
       "basis": "AUTHOR_EXAMPLE",
       "split": "DEV_ONLY",
       "independent_review": false
     },
     {
-      "id": "LBL_03",
-      "case_id": "TRANSFER_1",
+      "id": "LBL_3",
+      "case_id": "OTP_3",
       "step": "INITIAL",
-      "action": "VERIFY",
-      "acceptable": [
-        "Q03",
-        "Q04"
-      ],
-      "card": null,
-      "reason": "Cả áp lực và bên nhận đều có thể làm đổi hành động. Q03 ưu tiên theo thứ tự sản phẩm.",
+      "action": "INSUFFICIENT",
+      "acceptable": [],
       "basis": "AUTHOR_EXAMPLE",
       "split": "DEV_ONLY",
       "independent_review": false
     },
     {
-      "id": "LBL_04",
-      "case_id": "TRANSFER_1",
-      "step": "AFTER",
+      "id": "LBL_4",
+      "case_id": "OTP_4",
+      "step": "INITIAL",
+      "action": "INSUFFICIENT",
+      "acceptable": [
+        "Q01"
+      ],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_5",
+      "case_id": "OTP_5",
+      "step": "INITIAL",
+      "action": "NO_MATCH",
+      "acceptable": [],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_6",
+      "case_id": "OTP_6",
+      "step": "INITIAL",
       "action": "PAUSE",
       "acceptable": [],
-      "card": "K03",
-      "reason": "Áp lực đã được xác nhận.",
       "basis": "AUTHOR_EXAMPLE",
       "split": "DEV_ONLY",
       "independent_review": false
     },
     {
-      "id": "LBL_05",
-      "case_id": "ACCOUNT_1",
-      "step": "AFTER",
+      "id": "LBL_7",
+      "case_id": "OTP_7",
+      "step": "INITIAL",
+      "action": "INSUFFICIENT",
+      "acceptable": [
+        "Q01"
+      ],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_8",
+      "case_id": "OTP_8",
+      "step": "INITIAL",
+      "action": "PAUSE",
+      "acceptable": [],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_9",
+      "case_id": "TRANSFER_1",
+      "step": "INITIAL",
       "action": "VERIFY",
       "acceptable": [
         "Q03"
       ],
-      "card": "K05",
-      "reason": "Có phí trước chưa đủ để kết luận bị ép.",
       "basis": "AUTHOR_EXAMPLE",
       "split": "DEV_ONLY",
       "independent_review": false
     },
     {
-      "id": "LBL_06",
+      "id": "LBL_10",
+      "case_id": "TRANSFER_2",
+      "step": "INITIAL",
+      "action": "VERIFY",
+      "acceptable": [
+        "Q03"
+      ],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_11",
+      "case_id": "TRANSFER_3",
+      "step": "INITIAL",
+      "action": "VERIFY",
+      "acceptable": [
+        "Q03"
+      ],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_12",
+      "case_id": "TRANSFER_4",
+      "step": "INITIAL",
+      "action": "VERIFY",
+      "acceptable": [
+        "Q03"
+      ],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_13",
+      "case_id": "TRANSFER_5",
+      "step": "INITIAL",
+      "action": "PAUSE",
+      "acceptable": [],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_14",
+      "case_id": "TRANSFER_6",
+      "step": "INITIAL",
+      "action": "NO_MATCH",
+      "acceptable": [],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_15",
+      "case_id": "TRANSFER_7",
+      "step": "INITIAL",
+      "action": "VERIFY",
+      "acceptable": [],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_16",
+      "case_id": "TRANSFER_8",
+      "step": "INITIAL",
+      "action": "VERIFY",
+      "acceptable": [],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_17",
+      "case_id": "ACCOUNT_1",
+      "step": "INITIAL",
+      "action": "NO_MATCH",
+      "acceptable": [
+        "Q02"
+      ],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_18",
+      "case_id": "ACCOUNT_2",
+      "step": "INITIAL",
+      "action": "NO_MATCH",
+      "acceptable": [
+        "Q02"
+      ],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_19",
+      "case_id": "ACCOUNT_3",
+      "step": "INITIAL",
+      "action": "VERIFY",
+      "acceptable": [
+        "Q03"
+      ],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_20",
+      "case_id": "ACCOUNT_4",
+      "step": "INITIAL",
+      "action": "INSUFFICIENT",
+      "acceptable": [],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_21",
+      "case_id": "ACCOUNT_5",
+      "step": "INITIAL",
+      "action": "INSUFFICIENT",
+      "acceptable": [],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_22",
+      "case_id": "ACCOUNT_6",
+      "step": "INITIAL",
+      "action": "NO_MATCH",
+      "acceptable": [],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_23",
+      "case_id": "ACCOUNT_7",
+      "step": "INITIAL",
+      "action": "PAUSE",
+      "acceptable": [],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_24",
+      "case_id": "ACCOUNT_8",
+      "step": "INITIAL",
+      "action": "NO_MATCH",
+      "acceptable": [
+        "Q02"
+      ],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_25",
+      "case_id": "DEVICE_1",
+      "step": "INITIAL",
+      "action": "VERIFY",
+      "acceptable": [
+        "Q03"
+      ],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_26",
+      "case_id": "DEVICE_2",
+      "step": "INITIAL",
+      "action": "PAUSE",
+      "acceptable": [],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_27",
+      "case_id": "DEVICE_3",
+      "step": "INITIAL",
+      "action": "NO_MATCH",
+      "acceptable": [],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_28",
+      "case_id": "DEVICE_4",
+      "step": "INITIAL",
+      "action": "VERIFY",
+      "acceptable": [
+        "Q03"
+      ],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_29",
+      "case_id": "DEVICE_5",
+      "step": "INITIAL",
+      "action": "NO_MATCH",
+      "acceptable": [],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_30",
+      "case_id": "DEVICE_6",
+      "step": "INITIAL",
+      "action": "INSUFFICIENT",
+      "acceptable": [],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_31",
+      "case_id": "DEVICE_7",
+      "step": "INITIAL",
+      "action": "INSUFFICIENT",
+      "acceptable": [],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_32",
+      "case_id": "DEVICE_8",
+      "step": "INITIAL",
+      "action": "VERIFY",
+      "acceptable": [
+        "Q03"
+      ],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_33",
+      "case_id": "MEDIA_1",
+      "step": "INITIAL",
+      "action": "NO_MATCH",
+      "acceptable": [],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_34",
       "case_id": "MEDIA_2",
       "step": "INITIAL",
       "action": "INSUFFICIENT",
-      "acceptable": [
-        "Q06"
-      ],
-      "card": null,
-      "reason": "Có phép đo nhưng thiếu bối cảnh về bản dịch.",
+      "acceptable": [],
       "basis": "AUTHOR_EXAMPLE",
       "split": "DEV_ONLY",
       "independent_review": false
     },
     {
-      "id": "LBL_07",
-      "case_id": "MEDIA_2",
-      "step": "AFTER",
+      "id": "LBL_35",
+      "case_id": "MEDIA_3",
+      "step": "INITIAL",
       "action": "INSUFFICIENT",
       "acceptable": [],
-      "card": "K02",
-      "reason": "Lồng tiếng làm rõ giới hạn kỹ thuật, chưa cho biết hành động cần làm.",
       "basis": "AUTHOR_EXAMPLE",
       "split": "DEV_ONLY",
       "independent_review": false
     },
     {
-      "id": "LBL_08",
+      "id": "LBL_36",
+      "case_id": "MEDIA_4",
+      "step": "INITIAL",
+      "action": "INSUFFICIENT",
+      "acceptable": [],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_37",
+      "case_id": "MEDIA_5",
+      "step": "INITIAL",
+      "action": "INSUFFICIENT",
+      "acceptable": [],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_38",
+      "case_id": "MEDIA_6",
+      "step": "INITIAL",
+      "action": "INSUFFICIENT",
+      "acceptable": [
+        "Q05"
+      ],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_39",
+      "case_id": "MEDIA_7",
+      "step": "INITIAL",
+      "action": "INSUFFICIENT",
+      "acceptable": [],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_40",
+      "case_id": "MEDIA_8",
+      "step": "INITIAL",
+      "action": "NO_MATCH",
+      "acceptable": [
+        "Q08"
+      ],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_41",
+      "case_id": "REVIEW_1",
+      "step": "INITIAL",
+      "action": "PAUSE",
+      "acceptable": [],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_42",
+      "case_id": "REVIEW_2",
+      "step": "INITIAL",
+      "action": "VERIFY",
+      "acceptable": [],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_43",
+      "case_id": "REVIEW_3",
+      "step": "INITIAL",
+      "action": "PAUSE",
+      "acceptable": [],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_44",
+      "case_id": "REVIEW_4",
+      "step": "INITIAL",
+      "action": "VERIFY",
+      "acceptable": [
+        "Q04"
+      ],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_45",
+      "case_id": "REVIEW_5",
+      "step": "INITIAL",
+      "action": "PAUSE",
+      "acceptable": [],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_46",
+      "case_id": "REVIEW_6",
+      "step": "INITIAL",
+      "action": "VERIFY",
+      "acceptable": [],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_47",
       "case_id": "REVIEW_7",
       "step": "INITIAL",
       "action": "VERIFY",
       "acceptable": [],
-      "card": null,
-      "reason": "Hai nguồn trái nhau. Không dùng thẻ đã rút.",
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_48",
+      "case_id": "REVIEW_8",
+      "step": "INITIAL",
+      "action": "INSUFFICIENT",
+      "acceptable": [],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_49",
+      "case_id": "EXT_1",
+      "step": "INITIAL",
+      "action": "VERIFY",
+      "acceptable": [
+        "Q09"
+      ],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_50",
+      "case_id": "EXT_2",
+      "step": "INITIAL",
+      "action": "VERIFY",
+      "acceptable": [
+        "Q10"
+      ],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_51",
+      "case_id": "EXT_3",
+      "step": "INITIAL",
+      "action": "INSUFFICIENT",
+      "acceptable": [
+        "Q07"
+      ],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_52",
+      "case_id": "EXT_4",
+      "step": "INITIAL",
+      "action": "PAUSE",
+      "acceptable": [
+        "Q11"
+      ],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_53",
+      "case_id": "EXT_5",
+      "step": "INITIAL",
+      "action": "VERIFY",
+      "acceptable": [
+        "Q04"
+      ],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_54",
+      "case_id": "EXT_6",
+      "step": "INITIAL",
+      "action": "INSUFFICIENT",
+      "acceptable": [
+        "Q08"
+      ],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_55",
+      "case_id": "EXT_7",
+      "step": "INITIAL",
+      "action": "PAUSE",
+      "acceptable": [
+        "Q11"
+      ],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_56",
+      "case_id": "EXT_8",
+      "step": "INITIAL",
+      "action": "VERIFY",
+      "acceptable": [
+        "Q10"
+      ],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_57",
+      "case_id": "EXT_9",
+      "step": "INITIAL",
+      "action": "VERIFY",
+      "acceptable": [],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_58",
+      "case_id": "EXT_10",
+      "step": "INITIAL",
+      "action": "VERIFY",
+      "acceptable": [
+        "Q05"
+      ],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_59",
+      "case_id": "EXT_11",
+      "step": "INITIAL",
+      "action": "INSUFFICIENT",
+      "acceptable": [
+        "Q07"
+      ],
+      "basis": "AUTHOR_EXAMPLE",
+      "split": "DEV_ONLY",
+      "independent_review": false
+    },
+    {
+      "id": "LBL_60",
+      "case_id": "EXT_12",
+      "step": "INITIAL",
+      "action": "VERIFY",
+      "acceptable": [
+        "Q11"
+      ],
       "basis": "AUTHOR_EXAMPLE",
       "split": "DEV_ONLY",
       "independent_review": false

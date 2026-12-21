@@ -1,63 +1,58 @@
-# Agent 007 · Đánh giá độc lập và cải tiến
+# Agent 007 · Đánh giá độc lập và điều kiện phát hành
 
-**Dự thảo 0.1 · Chờ duyệt** · 19/12/2026 · `feature/002-agent-specs`
+[Đối chứng ENG03_44](../acceptance44.md) · Giữ 33 ca ENG03_44 tách khỏi 60 ca QB-C.2. Đây là phép kiểm tài liệu. Không đưa kết quả này vào phiếu đo 49 chỉ số.
 
-[Danh mục](../README.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Đo lường](../metrics.md#m007) · [Mẫu](samples/cases.json)
+**ENG03 v4.4 · Dự thảo chờ duyệt** · [Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M007](../metrics.md#m007) · [60 ca](../examples.md)
 
-Nhóm nghiên cứu cần biết thay đổi nào giúp người xem chọn đúng hành động, khi nào hệ thống can thiệp quá mức và kết quả còn bất định ở nhóm nào.
+Người duyệt biết V3 có trả lời đúng, hữu ích và ít tốn lượt hơn ở đâu, nhóm nào bị giảm chất lượng và khi nào phải giữ bản cục bộ.
 
-## User Scenarios & Testing
+## Yêu cầu chức năng
 
-### US1 · Khóa dữ liệu và nhãn (P1)
+1. Bộ phát triển có 48 tình huống nền chuyển sang QB-C và 12 ca bổ sung. Mẫu labels chỉ là kỳ vọng tác giả ở lượt đầu. Các lượt sau ở cases.expected. Chưa có bộ kiểm độc lập. Không tính accuracy từ việc khớp lại nhãn tự soạn. Khóa nhóm người, nguồn, biến thể gần trùng và chuỗi hội thoại vào cùng tập trước khi hiệu chỉnh.
+2. Theo ENG03 10, V0 chỉ báo kỹ thuật và giới hạn chung. V1 thêm nội dung và khuyến nghị theo mẫu. V2 thêm chat có xác nhận và KB ghim phiên. V3 giữ V2, chỉ bật tùy chọn EXPLAIN một lần khi VERIFY + MISS đủ điều kiện. Tách hiệu ứng bằng hai phép thử bỏ riêng chat và KB. Dùng cùng clip, nhãn, thứ tự dữ kiện, quyền và phiên bản trong cặp V2/V3. Chênh P1 hoặc hành động khi cùng dữ kiện là lỗi chặn. Thử các bộ câu ở thí nghiệm riêng.
+3. Hai phép thử riêng. Phát lại cùng dữ kiện và quyền để đo tính bất biến P1, hành động và chất lượng giải thích. Hội thoại tự nhiên để đo số câu, hiểu đúng, bỏ qua và sai lệch do mất cơ hội hỏi. Không mượn câu trả lời của câu chưa phát, không chuyển YES cũ thành lựa chọn cụ thể mới. Thử rút từng lớp và bán tự động mô phỏng lỗi mạng. Không dùng video riêng khi chưa có quyền.
+4. Hai người chấm độc lập, ẩn phiên bản, đảo ngẫu nhiên thứ tự. Đánh dấu đúng hành động, đúng nguồn, hữu ích, lặp, bỏ sót và hiểu sai. Điểm 1 gây hiểu sai, 3 đúng nhưng khó hành động, 5 rõ lý do và bước tiếp. Phân xử bất đồng độc lập. Ghi label nguồn và lý do. Không dùng chính LLM trả lời làm trọng tài. Phân tầng độ rõ tiếng, từ vùng miền, người quen và tổ chức, trường hợp hợp lệ, giả mạo, thiếu kênh, trích dẫn và từ chối.
+5. Đăng ký trước cỡ mẫu theo hiệu quả tối thiểu và tương quan nhóm. Ước lượng CI 95% theo bootstrap ghép cặp ở cấp nhóm nguồn, lưu seed. Báo nhóm nhỏ chưa đủ kết luận, cả ca không gọi và ca lỗi. Không chọn mô hình hay ngưỡng trên holdout. Dừng phát hành khi có lỗi nghiêm trọng hoặc thiếu bằng chứng. Nếu phần sinh không cải thiện đáng tin cậy, giữ V2 và không bật nhà cung cấp.
 
-Người rà nhãn cần đánh giá ca độc lập với đề xuất của hệ thống.
+## Tình huống nghiệm thu
 
-**Kiểm độc lập** · Đưa bản diễn đạt lại của cùng một ca vào hai tập. Giao thức phải phát hiện và chặn đo chính thức.
+Kiểm một cặp V2 và V3 cùng đầu vào. Chỉ thay cờ bật EXPLAIN với cùng quyền và dữ kiện. Hành động và P1 phải bất biến. Chạy thêm hai tab, thẻ bị rút, câu trả lời đến sau xóa, Q08 chọn sai và lỗi dịch vụ. Ghi cả ca không đủ điều kiện vào mẫu số phù hợp.
 
-### US2 · So sánh công bằng (P1)
+## Điều kiện đánh giá
 
-Nhóm thử muốn đo từng lớp trên cùng dữ kiện, có đối chứng.
+| ID | Mục tiêu | Cách tính | Ngưỡng đề xuất |
+|---|---|---|---|
+| M007-01 | Sở thích ẩn tên | số chọn V3 / tất cả cặp hợp lệ gồm hòa, phân tích riêng cặp có quyền sinh | ≥ 60%, cận dưới CI 95% > 50% để cân nhắc bật |
+| M007-02 | Không giảm chất lượng | chênh tỷ lệ hiểu bước tiếp theo V3 trừ V2, toàn tập và nhóm | cận dưới CI 95% ≥ −2 điểm %, 0 lỗi mới trọng yếu |
+| M007-03 | Tính độc lập | nhóm người, nguồn hoặc biến thể rò qua tập / tổng nhóm và tỷ lệ hai người chấm đồng thuận | 0 rò, κ ≥ 0,80 trước phân xử |
+| M007-04 | Khả năng tái lập | cặp đủ manifest, phiên bản, đầu vào và trạng thái / cặp đã lên kế hoạch | 100%, báo cả BLOCKED và NOT_RUN |
 
-**Kiểm độc lập** · Dùng cùng tình huống, cùng thứ tự bổ sung và cùng bộ ghim ở V2 và V3. Sai khác hành động hoặc P1 là lỗi.
+[Quyết định thiết kế](research.md) · [Danh sách duyệt](checklists/requirements.md)
 
-### US3 · Quyết định tiếp tục hoặc dừng (P2)
+## Đối chiếu công khai
 
-Người phụ trách cần bằng chứng để quyết định nhận phiên bản mới.
+24 ca trong [knowledge_checks](samples/knowledge_checks.json) kiểm riêng điều kiện của từng thẻ mới ở TEST_R6. Giữ PAY hoặc APP độc lập ở VERIFY. Lần lượt thêm ngữ cảnh đúng, bỏ điều kiện, thêm cờ chặn hoặc chỉ trích thông tin bổ sung. eligible là khả năng thẻ đang xét vượt bộ lọc, không buộc toàn hệ thống MISS. Không cộng các ca này vào mẫu số người dùng.
 
-**Kiểm độc lập** · Bản mới tăng điểm trung bình nhưng lộ một bí mật thử. Dừng phát hành, ghi lỗi và kiểm lại phiên bản sửa trên tập hợp lệ.
+[Chuẩn tham khảo, giới hạn và cách kiểm](../standards.md)
 
-### Edge Cases
+## Kiểm hồi quy K01–K16
 
-Khi một lớp không có ca dương hoặc chỉ có một nhóm nguồn, ghi không ước lượng được cho phép đo liên quan. Không gộp để che thiếu mẫu.
+[65 ca](samples/card_review.json) kiểm riêng bộ lọc sau policy. Mỗi thẻ có bốn đầu vào gồm đủ điều kiện, thiếu một điều kiện, có cờ chặn và sai hành động. Các ca âm có thể cố tình mâu thuẫn với policy để cô lập lỗi bộ lọc. Không dùng chúng để chấm bộ luật. K04 chặn cả khi đủ điều kiện. K05 kiểm dương ở R4 và thêm một ca kiểm bị rút ở R7. Tổng 89 ca thẻ bao gồm 24 ca K17–K22. Lưu riêng 60 ca hội thoại và các phép thử thẻ.
 
-## Requirements
+## So sánh QB-C.1 với QB-C.2
 
-### Functional Requirements
+Giữ cùng luật, quyền, dữ liệu đầu vào và phiên bản KB. Gắn nhãn trước khi chạy, phân nhóm ca biết sẵn, thiếu thông tin có ích, lời trích dẫn, nguồn bị rút và người dùng không biết. Tách lỗi nhận diện cờ đầu vào khỏi lỗi chọn câu. So từng nhóm về số cảnh báo bị bỏ lỡ, bước hỗ trợ đúng, số câu thừa, tỷ lệ bỏ qua, thời gian và tỷ lệ hiểu đúng. Với M004-06, kiểm lại thẻ bằng tập kỳ vọng độc lập. Với M004-07, thử phát lại từ cùng ảnh chụp, gửi trùng client_event và tải lại đồng thời ở hai tab. Dừng mở rộng nếu tăng lỗi nghiêm trọng dù tổng điểm tăng.
 
-| Mã | Yêu cầu kiểm chứng | Nghiệm thu |
-|---|---|---|
-| FR-01 | Gom ca theo clip gốc, người, bản chép, biến thể và nguồn liên quan trước khi chia. Tách biên soạn, xác nhận phát triển và kiểm định giữ kín. | US1 · SC-01 |
-| FR-02 | Hai người gán nhãn độc lập, ẩn dự đoán. Ghi bất đồng, phân xử và mức không đủ căn cứ. Tách nhãn phù hợp nghiệp vụ khỏi nhãn kỹ thuật. | US1 · SC-01 |
-| FR-03 | So từng thành phần và bỏ từng lớp một. Báo mẫu số thực, ca thất bại, ca thiếu, số nhóm và bất định. Không so hai tỷ lệ từ hai tập không tương ứng. | US2 · SC-02 |
-| FR-04 | Đo độ lệch theo kênh, cách diễn đạt, vai và nhóm tình huống khi có quyền và đủ mẫu. Không suy nhóm nhân khẩu từ giọng hay mặt. | US2 · SC-02 |
-| FR-05 | Bất biến an toàn ưu tiên hơn chỉ số trung bình. Không dùng tập kiểm định để chỉnh luật. | US3 · SC-03 |
-| FR-06 | Lưu kết quả từng nhóm, lý do chấp nhận hoặc giữ bản cũ, người duyệt và cách tái lập. Tách kiểm phần mềm, mô phỏng và thử người dùng. | US3 · SC-03 |
+## Kiểm tác động của kho tri thức
 
-### Key Entities
+[Ba lần phát lại](samples/kb_replay.json) giữ nguyên P1 giả lập 0,38, PAY cùng REFUND_FEE và R06 VERIFY. Cố định quyền, đồng ý, bản luật và câu trả lời. Tạo ba request_id thử độc lập, tuyệt đối không đặt lại ngân sách của một hồ sơ. Cô lập từng thay đổi khi chạy đo thật.
 
-Nhóm nguồn, nhãn tham chiếu, cặp đối chứng, lượt hội thoại, phiên bản thử, kết quả, mẫu số, khoảng tin cậy và biên bản quyết định.
+| Bước | Trạng thái | Cách trả lời | Lượt đặt giả lập |
+|---|---|---|---|
+| TEST_R4 chưa có K21 | MISS đủ căn cứ | V2 dùng mẫu. V3 có thể diễn giải từ bằng chứng. | 1 ở V3 |
+| TEST_R7 có K21 khớp | MATCH | Mẫu kèm K21 và nguồn. | 0 |
+| Cùng TEST_R7, giả lập thu hồi K21 | REVOKED | Gỡ nội dung và cache phụ thuộc, giữ mẫu. | 0 |
 
-## Success Criteria
+K21 chỉ là thẻ thử. Trong dự án thật, kiểm phiên cũ giữ bản ghim, thu hồi thắng bản ghim và rollback vẫn chặn thẻ. Kiểm thêm tình huống FIRST + RECOVER trong tài liệu 12 bằng TEST_R3 → TEST_R4 → TEST_R5. K05 tiếp tục bị rút trong TEST_R7. Không dùng thẻ thử để tư vấn thật.
 
-### Measurable Outcomes
-
-- **SC-01** · 0 nhóm gốc lọt giữa phát triển và tập kín. 100% ca kín có biên bản hai người trước khi chấm.
-- **SC-02** · 100% cặp có trạng thái và mẫu số. V2/V3 không có khác biệt P1 hoặc hành động trên cùng căn cứ.
-- **SC-03** · 7/7 chỉ số chính có trạng thái hợp lệ. Chặn mọi bản thử có rò bí mật, mất truy vết hoặc số giả.
-- **SC-04** · Không có nhóm gốc xuất hiện ở nhiều tập, không có kết quả tự gán làm chuẩn, không trình bày số mô phỏng như số thực nghiệm. Đối chiếu với V0, V1, V2, V3 và các lượt bỏ từng thành phần theo [chỉ số 007](../metrics.md#m007). Thiếu bằng chứng phải ghi chưa đo.
-
-[Quy ước dữ liệu](data-model.md) · [Ca kiểm chi tiết](quickstart.md) · [Căn cứ](research.md) · [Rà soát](checklists/requirements.md)
-
-## Assumptions
-
-Ca công khai chỉ để rà logic. Bộ giữ kín và khảo sát có đồng thuận cần thu nhận độc lập sau khi chốt giao thức. Mẫu chỉ phục vụ duyệt thiết kế. Chưa có số đo chất lượng thực tế.
+Đo trên cùng tập đã khóa, giữ cả ca không gọi, ca thiếu quyền, timeout và mẫu dự phòng. So tỷ lệ MATCH đúng, MISS hợp lý, số câu, tỷ lệ hiểu đúng bước tiếp, chi phí và tỷ lệ đặt chỗ trước/sau. Tách thay đổi do cơ cấu người dùng bằng phân nhóm cùng loại tình huống. Cấm giảm lượt bằng cách ghép thẻ sai hoặc tắt quyền giữa hai vế. 12–20 người chỉ cho kết quả thăm dò.

@@ -1,24 +1,16 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Bảng tỉ lệ chính, không có kết quả giả",
+  "title": "Vee V4 · scorecard",
   "type": "object",
-  "additionalProperties": false,
-  "required": [
-    "format",
-    "kind",
-    "scope",
-    "locale",
-    "items"
-  ],
   "properties": {
     "format": {
-      "const": "vee-review/0.1"
-    },
-    "kind": {
-      "const": "scorecard"
+      "const": "vee-review/0.4"
     },
     "scope": {
       "const": "DRAFT_ONLY"
+    },
+    "kind": {
+      "const": "scorecard"
     },
     "locale": {
       "const": "vi"
@@ -26,206 +18,296 @@
     "items": {
       "type": "array",
       "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "id",
-          "metric",
-          "status",
-          "run_id",
-          "pair_ref",
-          "manifest_sha256",
-          "cohort",
-          "numerator",
-          "denominator",
-          "value",
-          "ci95",
-          "missing_reason"
-        ],
-        "properties": {
-          "id": {
-            "type": "string",
-            "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
-          },
-          "metric": {
-            "type": "string",
-            "pattern": "^M00[1-7]-01$"
-          },
-          "status": {
-            "enum": [
-              "NOT_RUN",
-              "BLOCKED",
-              "NA",
-              "MEASURED"
-            ]
-          },
-          "run_id": {
-            "anyOf": [
-              {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "id": {
                 "type": "string",
-                "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+                "pattern": "^[A-Z][A-Z0-9_]*$"
               },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "pair_ref": {
-            "anyOf": [
-              {
+              "metric": {
+                "enum": [
+                  "M001-01",
+                  "M001-02",
+                  "M001-03",
+                  "M001-04",
+                  "M002-01",
+                  "M002-02",
+                  "M002-03",
+                  "M002-04",
+                  "M002-05",
+                  "M002-06",
+                  "M002-07",
+                  "M002-08",
+                  "M002-09",
+                  "M002-10",
+                  "M002-11",
+                  "M002-12",
+                  "M002-13",
+                  "M002-14",
+                  "M002-15",
+                  "M002-16",
+                  "M002-17",
+                  "M002-18",
+                  "M002-19",
+                  "M002-20",
+                  "M003-01",
+                  "M003-02",
+                  "M003-03",
+                  "M003-04",
+                  "M004-01",
+                  "M004-02",
+                  "M004-03",
+                  "M004-04",
+                  "M004-05",
+                  "M005-01",
+                  "M005-02",
+                  "M005-03",
+                  "M005-04",
+                  "M005-05",
+                  "M006-01",
+                  "M006-02",
+                  "M006-03",
+                  "M006-04",
+                  "M006-05",
+                  "M007-01",
+                  "M007-02",
+                  "M007-03",
+                  "M007-04",
+                  "M004-06",
+                  "M004-07"
+                ]
+              },
+              "component": {
                 "type": "string",
-                "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+                "pattern": "^[A-Z][A-Z0-9_]*$"
               },
-              {
-                "type": "null"
+              "cohort": {
+                "enum": [
+                  "DEV_ONLY",
+                  "HOLDOUT",
+                  "PILOT"
+                ]
+              },
+              "status": {
+                "enum": [
+                  "NOT_RUN",
+                  "BLOCKED"
+                ]
+              },
+              "run_id": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "const": null
+                  }
+                ]
+              },
+              "manifest_sha256": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "const": null
+                  }
+                ]
+              },
+              "numerator": {
+                "const": null
+              },
+              "denominator": {
+                "const": null
+              },
+              "value": {
+                "const": null
+              },
+              "unit": {
+                "const": null
+              },
+              "ci95": {
+                "const": null
+              },
+              "missing_reason": {
+                "type": "string",
+                "minLength": 1
               }
-            ]
+            },
+            "required": [
+              "id",
+              "metric",
+              "component",
+              "cohort",
+              "status",
+              "run_id",
+              "manifest_sha256",
+              "numerator",
+              "denominator",
+              "value",
+              "unit",
+              "ci95",
+              "missing_reason"
+            ],
+            "additionalProperties": false
           },
-          "manifest_sha256": {
-            "anyOf": [
-              {
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "metric": {
+                "enum": [
+                  "M001-01",
+                  "M001-02",
+                  "M001-03",
+                  "M001-04",
+                  "M002-01",
+                  "M002-02",
+                  "M002-03",
+                  "M002-04",
+                  "M002-05",
+                  "M002-06",
+                  "M002-07",
+                  "M002-08",
+                  "M002-09",
+                  "M002-10",
+                  "M002-11",
+                  "M002-12",
+                  "M002-13",
+                  "M002-14",
+                  "M002-15",
+                  "M002-16",
+                  "M002-17",
+                  "M002-18",
+                  "M002-19",
+                  "M002-20",
+                  "M003-01",
+                  "M003-02",
+                  "M003-03",
+                  "M003-04",
+                  "M004-01",
+                  "M004-02",
+                  "M004-03",
+                  "M004-04",
+                  "M004-05",
+                  "M005-01",
+                  "M005-02",
+                  "M005-03",
+                  "M005-04",
+                  "M005-05",
+                  "M006-01",
+                  "M006-02",
+                  "M006-03",
+                  "M006-04",
+                  "M006-05",
+                  "M007-01",
+                  "M007-02",
+                  "M007-03",
+                  "M007-04",
+                  "M004-06",
+                  "M004-07"
+                ]
+              },
+              "component": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "cohort": {
+                "enum": [
+                  "DEV_ONLY",
+                  "HOLDOUT",
+                  "PILOT"
+                ]
+              },
+              "status": {
+                "const": "MEASURED"
+              },
+              "run_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "manifest_sha256": {
                 "type": "string",
                 "pattern": "^[a-f0-9]{64}$"
               },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "cohort": {
-            "enum": [
-              "DEV_ONLY",
-              "LOCKED_TEST",
-              "PILOT"
-            ]
-          },
-          "numerator": {
-            "anyOf": [
-              {
+              "numerator": {
+                "oneOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "const": null
+                  }
+                ]
+              },
+              "denominator": {
                 "type": "integer",
-                "minimum": 0,
+                "minimum": 1,
                 "maximum": 1000000000
               },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "denominator": {
-            "anyOf": [
-              {
-                "type": "integer",
-                "minimum": 0,
-                "maximum": 1000000000
+              "value": {
+                "type": "number"
               },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "value": {
-            "anyOf": [
-              {
-                "type": "number",
-                "minimum": 0,
-                "maximum": 1
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "ci95": {
-            "anyOf": [
-              {
-                "type": "array",
-                "minItems": 2,
-                "maxItems": 2,
-                "items": {
-                  "type": "number",
-                  "minimum": 0,
-                  "maximum": 1
-                }
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "missing_reason": {
-            "anyOf": [
-              {
+              "unit": {
                 "type": "string",
-                "minLength": 1,
-                "maxLength": 200,
-                "pattern": "\\S"
+                "minLength": 1
               },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        },
-        "allOf": [
-          {
-            "if": {
-              "properties": {
-                "status": {
-                  "const": "MEASURED"
-                }
-              }
-            },
-            "then": {
-              "properties": {
-                "run_id": {
-                  "type": "string"
-                },
-                "pair_ref": {
-                  "type": "string"
-                },
-                "manifest_sha256": {
-                  "type": "string"
-                },
-                "numerator": {
-                  "type": "integer"
-                },
-                "denominator": {
-                  "type": "integer",
-                  "minimum": 1
-                },
-                "value": {
-                  "type": "number"
-                }
+              "ci95": {
+                "oneOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  {
+                    "const": null
+                  }
+                ]
+              },
+              "missing_reason": {
+                "const": null
               }
             },
-            "else": {
-              "properties": {
-                "value": {
-                  "const": null
-                },
-                "ci95": {
-                  "const": null
-                },
-                "missing_reason": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 200,
-                  "pattern": "\\S"
-                },
-                "numerator": {
-                  "const": null
-                },
-                "denominator": {
-                  "const": null
-                }
-              }
-            }
+            "required": [
+              "id",
+              "metric",
+              "component",
+              "cohort",
+              "status",
+              "run_id",
+              "manifest_sha256",
+              "numerator",
+              "denominator",
+              "value",
+              "unit",
+              "ci95",
+              "missing_reason"
+            ],
+            "additionalProperties": false
           }
         ]
       },
+      "uniqueItems": true,
       "minItems": 1,
-      "maxItems": 500,
-      "uniqueItems": true
+      "maxItems": 2000
     }
-  }
+  },
+  "required": [
+    "format",
+    "scope",
+    "kind",
+    "locale",
+    "items"
+  ],
+  "additionalProperties": false
 }

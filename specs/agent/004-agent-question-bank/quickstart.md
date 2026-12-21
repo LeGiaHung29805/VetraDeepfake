@@ -1,35 +1,20 @@
-# Kiểm thử Agent 004 · Ngân hàng câu hỏi xác minh
+# 004 · Ca duyệt
 
-[Đặc tả](spec.md) · [Kế hoạch](plan.md) · [Dữ liệu](data-model.md) · [Công việc](tasks.md) · [Đo lường](../metrics.md#m004)
+[Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M004](../metrics.md#m004) · [Đọc 18 câu nền](catalog44.md)
 
-**Chưa chạy sản phẩm.** Để duyệt tài liệu, mở [questions · 8 dòng](samples/questions.json) · [Schema](contracts/questions.schema.json). Đọc song song [ca xuyên lớp](../007-agent-evaluation/samples/cases.json) và [luồng 001](../001-agent-orchestration/quickstart.md). Dữ liệu dựng dùng bộ đề xuất vi-2. Không gửi mạng.
+TRANSFER_3 trả UNKNOWN ở Q03 vẫn cho phép Q04. DEVICE_6 không hỏi trong hướng dẫn chung. MEDIA_2 không mở Q06. EXT_6 chọn DUB ở Q08 chỉ ghi lời công bố. Sau Q07 FILE không suy REPOST. Chọn NONE cùng AI_VOICE phải bị từ chối.
 
-## US1 · Hỏi đúng lúc
+**Phản ví dụ cần chạy thêm** · Chọn mã sai câu, chọn nhiều trái phép, tự mở sau PAUSE và thử lặp câu bằng diễn đạt khác.
 
-Đã có PAY và có người nhận. Hỏi về áp lực trước, không hỏi lại có giao dịch hay không. Khi nguồn rõ và không còn ứng viên, không phát câu.
+[Tra tình huống](../examples.md) · Chạy `python specs/agent/validate_review.py` từ gốc dự án để kiểm tra mẫu. Ghi kết quả quan sát riêng sau khi có triển khai.
 
-**Thao tác đối chứng** · TRANSFER_3 cần Q03, UNKNOWN mở Q04. Đổi prompt thành alternate không đổi thứ tự. OTP_1 không phát Q01.
 
-**SC-01** · 8/8 ý chỉ mở khi đủ điều kiện. 16/16 cách viết gắn đúng ý. Q03 trước Q04 nếu cùng thỏa.
+## Đọc thử ba luồng
 
-## US2 · Giữ quyền kiểm soát
+- **TO_PAUSE** · Có tin riêng kèm video, chưa rõ người nhận. Q12 xác nhận nhờ chính người xem. Q13 xác nhận chuyển tiền. Q03 xác nhận bị giục ngay. R02 cho PAUSE và K03 có thể được chọn. Không hỏi thêm về QR.
+- **FAMILY_CONTACT** · Đã rõ PAY. Q10 ghi không liên lạc được. Q16 ghi người gửi tự nhận là người thân. K17 có thể được chọn trong TEST_R7. Nếu đã biết quan hệ thì bỏ qua Q16.
+- **QR_INFO** · Đã rõ yêu cầu trả tiền nhưng mã đi kèm chỉ để xem thông tin. Q19 không cấp STORE_QR. PAY vẫn giữ, không chọn K18.
 
-Chọn Chưa rõ ở PRESS, còn MISMATCH hợp lệ. Bỏ qua MISMATCH rồi tải lại. Không lặp hai ý và không sinh câu trả lời phủ định.
+Xem [đầu vào và kết quả mong đợi](../007-agent-evaluation/samples/question_paths.json).
 
-**Thao tác đối chứng** · DEVICE_4 bỏ Q03, tải lại không hỏi PRESS. REVIEW_2 và REVIEW_6 không phát câu mới. Thử bốn ứng viên cùng hợp lệ.
-
-**SC-02** · 0 câu thứ tư, 0 ý lặp, 0 lựa chọn Chưa rõ hoặc bỏ qua bị ghi thành Không.
-
-## US3 · Xử lý phụ thuộc
-
-Rút DUBBED đã xác nhận thì đóng các câu chỉ dựa vào DUBBED. Giữ quan sát công bố độc lập.
-
-**Thao tác đối chứng** · Dựng SYNC + SOURCE_CHECK. YES ở Q06, Q07 mở Q08. Rút DUBBED đóng nhánh, DISCLOSE quan sát độc lập vẫn còn.
-
-**SC-03** · 100% chuỗi rút cha đóng đúng nhánh. 0 dữ kiện độc lập bị mất trong ca sửa và thử đồng thời.
-
-## Kiểm lỗi và hồ sơ nghiệm thu
-
-Khi còn đề xuất chờ, không mở ý khác. Nếu chốt ngay với câu đang chờ, đóng câu như bỏ qua. Hết lượt không tự ghi người dùng đã dừng. Không có câu thứ tư, câu lặp ý hoặc câu mới khi đã PAUSE. Tất cả câu có lý do, ba lựa chọn trả lời và thao tác bỏ qua.
-
-Sau khi có bản triển khai, chạy lại cùng đầu vào với SCRIPTS mặc định trên sáu ca dựng. Ghi mã ca, dự kiến, quan sát, bản ghim, phạm vi quyền, lý do sai lệch, số đạt/tổng và bằng chứng đã lược. Dùng M004 để chấm SC-04. Ghi BLOCKED khi chưa có điều kiện chạy, không thay số đo bằng kết quả kiểm tệp.
+Với Q15 của bản nền, câu trả lời Có xác nhận yêu cầu chia sẻ màn hình. Nếu còn PRESS cùng hành động, R04 cho PAUSE. Kiểm không có APP_INSTALLED, không đề xuất kiểm nguồn cài đặt, không phát câu tiếp.

@@ -1,49 +1,39 @@
-# Công việc Agent 002 · Từ điển sự kiện và tiếng Việt
+# 002 · Công việc sau khi duyệt thiết kế
 
-[Đặc tả](spec.md) · [Kế hoạch](plan.md) · [Ca kiểm](quickstart.md) · [Chỉ số](../metrics.md#m002)
+> **Sau phần nền · Tài liệu chờ duyệt.** [ML0 của ENG03 v4.4](spec.md) là phạm vi thực hiện trước. Giữ EE1, kế hoạch dữ liệu và NLP chuyên sâu để duyệt riêng. Các chỉ tiêu quy mô, mô hình và mốc nghiên cứu dưới đây không chặn việc hoàn thành phần nền.
 
-Dự kiến sau duyệt. Đường dẫn tính từ gốc repository. [P] chỉ phần có thể làm song song trên tệp khác. Không nạp bộ DRAFT_ONLY làm dữ liệu thật.
+## Công việc nền
 
-## Phase 1 · Chuẩn bị
+- [ ] N1 · Kiểm nguồn, mốc rỗng, bằng chứng trùng, xung đột và dữ kiện chờ xác nhận.
+- [ ] N2 · Chạy cặp yêu cầu trực tiếp với phủ định, trích dẫn và khác người nhận. Kiểm APP, MISMATCH theo 003.
+- [ ] N3 · Đối chiếu hành động sau xác nhận và rút. Không gọi LLM tại 002, không đổi P1. Báo lỗi theo nguồn với 007.
 
-- [ ] T001 Khóa phiên bản đối chiếu PATTERNS trên 742ca0d, phạm vi và quyền vào `reports/agent/002.md`. Đối chiếu `specs/agent/002-agent-data-foundation/research.md` và 001 T003–T004 và backend/005 trước khi nối thật.
+## Kế hoạch mở rộng lưu để duyệt
 
-## Phase 2 · Nền dữ liệu
+[Tổng quan](spec.md) · [Danh mục dễ đọc](catalog.md) · [Năm kho](data-model.md) · [Nguồn](research.md) · [Tình huống](quickstart.md) · [Đánh giá](evaluation.md)
 
-- [ ] T002 Xây bộ kiểm ngoại tuyến ở `backend/tests/validate_events.py` theo [data-model.md](data-model.md) `events.id`, `events.name`, `events.boundary`, `events.origin`, `events.sources`, `lexicon.id`, `lexicon.group`, `lexicon.source`, `lexicon.text`, `lexicon.focus`, `lexicon.label`, `lexicon.sources`. Kiểm schema ở `specs/agent/002-agent-data-foundation/contracts/`, tham chiếu chéo, mẫu sai và phiên bản trước khi cho phép thử.
-- [ ] T003 [P] Chuẩn bị đầu vào dựng độc lập tại `backend/tests/fixtures_events.py` theo `specs/agent/002-agent-data-foundation/quickstart.md`. Ẩn nhãn khi chạy và lưu riêng trường hợp thiếu quyền.
+Giữ T002-1 đến T002-4 của bản cũ. Các mục dưới đây chưa hoàn thành bằng việc có dữ liệu mẫu.
 
-## Phase 3 · US1 · Phân biệt ý nghĩa gần nhau (P1)
+- [ ] T002-1 · Gắn nhãn độc lập vai, cực tính, nguồn, bằng chứng và phạm vi. Đo nhất trí và phân xử.
+- [ ] T002-2 · Kiểm SET, REPLACE, RETRACT và xóa dẫn xuất. Không đổi bằng chứng độc lập hoặc P1.
+- [ ] T002-3 · Đo kết quả trích thực với nhãn chuẩn, báo độ phủ từng kênh.
+- [ ] T002-4 · Chạy đối chứng đã ghim, lưu số quan sát và nguyên nhân sai theo M002-01 đến M002-20.
+- [ ] T002-5 · Duyệt 12 định nghĩa và kiểm chuyển FIRST, AUTH, PAY, DUBBED cùng ba mã SELF_ONLY từ bộ mẫu cũ.
+- [ ] T002-6 · Kiểm quyền, danh sách người nói, dữ liệu gần trùng, nhóm nguồn và ranh giới các tập. Đóng băng tập kiểm trước khi chỉnh ngưỡng.
+- [ ] T002-7 · Chọn ASR và OCR tiếng Việt. Đo lỗi mất phủ định, số tiền, chữ chạy, dấu và phụ đề. Kiểm thông báo thiếu kênh.
+- [ ] T002-8 · Kiểm E1 với từ điển, mẫu, tách mệnh đề, vai, lời trích, phủ định và nhiều hành động.
+- [ ] T002-9 · So E2 với E1 trên cùng cấu hình. Duyệt hay loại bộ mã hóa theo độ phủ, lỗi quan trọng và tài nguyên.
+- [ ] T002-10 · Hiệu chỉnh hoặc vô hiệu nhánh chưa đủ dữ liệu. Tách đánh giá SYNC khỏi quyết định 003.
+- [ ] T002-11 · Kiểm luồng video → 002 → 003 → 004 → 006, lỗi mạng, quyền và giới hạn lượt. Kiểm số lần sinh văn bản tại 002 bằng 0.
+- [ ] T002-12 · Duyệt vận hành, kiểm quay lui, khóa phiên bản và công bố cả nhóm thất bại. Không tự duyệt bằng các ca đã công khai.
 
-- [ ] T004 [P] [US1] FR-01, FR-02 · Viết đối chứng trước tại `backend/tests/test_events_clauses.py`. EX_AUTH_1 và EX_AUTH_6 lần lượt cần DIRECT và ABSENT cho AUTH. EX_PRESS_6 không tạo yêu cầu gấp.
-- [ ] T005 [US1] FR-01, FR-02 · Rà vai nói, phủ định và đường biên mệnh đề tại `backend/app/content_events/clauses.py`. Dùng danh mục 11 ý và tín hiệu đo SYNC riêng. Mỗi ý có định nghĩa, điều kiện hợp lệ, trường hợp loại và nguồn. Ghi riêng yêu cầu trực tiếp, phủ định, trích dẫn, chưa chắc. Câu vô hại có thể không sinh mã. Giữ nhiều ý cùng xuất hiện.
+### Công việc quản trị KLTN
 
-**Kiểm độc lập SC-01** · 11/11 ý có cặp trực tiếp và phản ví dụ. Không gán AUTH cho mã ưu đãi hoặc FIRST cho “lần đầu”.
+- [ ] T002-13 · Duyệt [mục tiêu và người chịu trách nhiệm](governance/DATASET_CARD.md). Chốt biểu mẫu, ngày lưu, người nhận yêu cầu rút và phạm vi cấp quyền.
+- [ ] T002-14 · Lập [sổ nguồn và lịch tuyển](governance/DATA_COLLECTION_PROTOCOL.md). Dành người, họ kịch bản và nguồn riêng cho từng vùng trước khi thu. Lưu số đủ quyền, bị loại và thiếu.
+- [ ] T002-15 · Chạy pilot 55 ô với [hướng dẫn nhãn](governance/ANNOTATION_GUIDELINES.md), bổ sung ca SYNC, khóa phiên bản và hoàn thành gắn đôi, phân xử.
+- [ ] T002-16 · Lập [manifest và tách theo nhóm](governance/DATA_SPLIT_PROTOCOL.md). Bàn giao đầu vào riêng, khóa đáp án và ghi lịch sử truy cập.
+- [ ] T002-17 · Ký [biên bản L01–L08 và kiểm theo nhóm](governance/BIAS_LEAKAGE_AUDIT.md). Kiểm cả M1/M2, dữ liệu tham khảo cũ và các bản dẫn xuất.
+- [ ] T002-18 · Chốt G0–G4, [bốn bộ kiểm độc lập](governance/EVALUATION_PROTOCOL.md) và báo cáo từng M002 theo phiên bản. Ghi BLOCKED nếu chưa đủ cơ sở.
 
-## Phase 4 · US2 · Ghi nhận đúng nguồn (P1)
-
-- [ ] T006 [P] [US2] FR-03, FR-04 · Viết đối chứng trước tại `backend/tests/test_events_provenance.py`. Đổi cùng câu từ bản chép có nguồn sang tự khai. Giữ nhãn ngôn ngữ, chỉ bản chép được đi đường quan sát. Tự khai SYNC bị loại.
-- [ ] T007 [US2] FR-03, FR-04 · Ánh xạ các loại nguồn sang sự kiện hoặc đề xuất chờ, chặn tự khai tín hiệu đo tại `backend/app/content_events/provenance.py`. Phân biệt lời trong clip, chữ trên khung hình, bản chép tay và tự khai. Mất từ phủ định, không rõ vai hoặc hai nguồn trái nhau phải hạ mức chắc chắn hoặc đánh dấu xung đột. Chỉ phép đo đã kiểm mới cấp SYNC. Cấm suy kỹ thuật từ giọng địa phương, chức danh hoặc lời tự nhận.
-
-**Kiểm độc lập SC-02** · 0 tự khai chưa xác nhận biến thành quan sát, 0 SYNC thiếu phép đo. Báo đúng cực tính trên từng nguồn thử.
-
-## Phase 5 · US3 · Đọc đúng phiên bản (P2)
-
-- [ ] T008 [P] [US3] FR-05, FR-06 · Viết đối chứng trước tại `backend/tests/test_events_vocabulary.py`. EX_FIRST_1 có điều kiện nộp trước. EX_FIRST_6 chỉ là lần đầu. Đổi riêng bộ câu trong ghim cũ phải thất bại.
-- [ ] T009 [US3] FR-05, FR-06 · So sánh bộ đọc FIRST cũ và mới, kiểm ghim khi khôi phục tại `backend/app/content_events/vocabulary.py`. Khóa nghĩa FIRST theo phiên bản. Cấm dùng lẫn từ điển, câu hỏi và nhãn hiển thị giữa hai nghĩa. Truy vết biến thể về nhóm gốc, quyền và cách tạo. Chỉ nhận ví dụ không chứa thông tin nhận diện.
-
-**Kiểm độc lập SC-03** · 100% hồ sơ cũ mở đúng nghĩa cũ. Ngăn mọi bộ ghim trộn hai nghĩa FIRST.
-
-## Phase 6 · Hồi quy và bàn giao
-
-- [ ] T010 [P] SC-04 · Đo M002-01 đến M002-05 trên cùng cặp tại `tests/agent/measure_events.py`. Tách ca lỗi và lát thiếu mẫu, đối chiếu ngưỡng và biến thể theo [giao thức](../metrics.md#m002).
-- [ ] T011 FR-01–06 · Kiểm lại ca âm và quay lui ở `backend/tests/test_events_rollback.py`. Tất cả cặp quan trọng về bí mật, phủ định và FIRST qua kiểm duyệt hai người. Không có SYNC do người dùng tự khai.
-- [ ] T012 SC-01 đến SC-04 · Ghi mã bản, số đo, giới hạn, lỗi còn mở và quyết định của người duyệt ở `reports/agent/002.md`. Cập nhật `docs/next_turn/README.md` và `docs/rut_kinh_nghiem/README.md`.
-
-## Dependencies & Execution Order
-
-T001 → T002 và T003 → US1 → US2 → US3 → T010 và T011 → T012. Viết ca thử trước xử lý của cùng US. Sau khi khóa đầu vào có thể soạn T004, T006 và T008 song song trên ba tệp riêng. Chỉ nghiệm thu tích hợp khi đủ phụ thuộc ở [plan.md](plan.md).
-
-## Implementation Strategy
-
-Bước nhỏ nhất có thể kiểm riêng là T001–T005 cho US1. Mở từng phần tiếp theo sau khi qua kiểm độc lập. Chuẩn bị bộ định nghĩa và ví dụ có phiên bản trong phạm vi thử, chặn mở rộng khi vi phạm điều kiện an toàn. Người rà là biên tập ngôn ngữ và người rà nhãn độc lập.
+T002-13 đến T002-18 là các sản phẩm quản trị đi kèm T002-1 đến T002-12. Thứ tự thực hiện theo G0–G4, không theo số thứ tự công việc.

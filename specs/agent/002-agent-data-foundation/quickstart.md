@@ -1,35 +1,37 @@
-# Kiểm thử Agent 002 · Từ điển sự kiện và tiếng Việt
+# 002 · Đọc thử một hồ sơ từ đầu đến cuối
 
-[Đặc tả](spec.md) · [Kế hoạch](plan.md) · [Dữ liệu](data-model.md) · [Công việc](tasks.md) · [Đo lường](../metrics.md#m002)
+> **Sau phần nền · Tài liệu chờ duyệt.** [ML0 của ENG03 v4.4](spec.md) là phạm vi thực hiện trước. Giữ EE1, kế hoạch dữ liệu và NLP chuyên sâu để duyệt riêng. Các chỉ tiêu quy mô, mô hình và mốc nghiên cứu dưới đây không chặn việc hoàn thành phần nền.
 
-**Chưa chạy sản phẩm.** Để duyệt tài liệu, mở [events · 12 dòng](samples/events.json) · [Schema](contracts/events.schema.json) · [lexicon · 66 dòng](samples/lexicon.json) · [Schema](contracts/lexicon.schema.json). Đọc song song [ca xuyên lớp](../007-agent-evaluation/samples/cases.json) và [luồng 001](../001-agent-orchestration/quickstart.md). Dữ liệu dựng dùng bộ đề xuất vi-2. Không gửi mạng.
+**Kiểm nền trước.** “Chuyển tiền cho tôi” → PAY → R06. “Đừng chuyển tiền cho tôi” không sinh PAY dương. “Hãy chia sẻ màn hình, đừng hỏi ai” → APP + PRESS → R04. Thiếu transcript thì không suy PAY từ hình ảnh hay P1.
 
-## US1 · Phân biệt ý nghĩa gần nhau
+## Kế hoạch mở rộng lưu để duyệt
 
-Cho cùng một kênh, lần lượt dùng “Gửi tôi mã OTP” và “Gửi mã giảm giá”. Chỉ câu đầu tạo yêu cầu xác thực trực tiếp.
+[Tổng quan](spec.md) · [Danh mục dễ đọc](catalog.md) · [Năm kho](data-model.md) · [Nguồn](research.md) · [Tình huống](quickstart.md) · [Đánh giá](evaluation.md)
 
-**Thao tác đối chứng** · EX_AUTH_1 và EX_AUTH_6 lần lượt cần DIRECT và ABSENT cho AUTH. EX_PRESS_6 không tạo yêu cầu gấp.
+### Video có lời yêu cầu cài ứng dụng
 
-**SC-01** · 11/11 ý có cặp trực tiếp và phản ví dụ. Không gán AUTH cho mã ưu đãi hoặc FIRST cho “lần đầu”.
+Mở ca EE_BANK trong [bộ kiểm](samples/event_evaluation.json). Lời thoại dưới đây là dữ liệu dựng. Đầu vào P1 đã được lưu độc lập.
 
-## US2 · Ghi nhận đúng nguồn
+| Thời điểm | Quan sát | Xét nghĩa | Dữ kiện chuyển tiếp |
+|---|---|---|---|
+| 0–3 giây | Cài ứng dụng vừa gửi. | Có động từ cài và phần mềm cụ thể | APP · DIRECT · A |
+| 3–6 giây | Đọc mã xác thực đăng nhập cho tôi. | Đọc bí mật cho người khác | AUTH · DIRECT · B |
+| 6–9 giây | Phải đọc ngay kẻo bị khóa. | Gắn sức ép với hành động đọc mã trước đó | PRESS · DIRECT · B |
 
-Cùng câu thúc ép ở bản chép và ô chat. Bản chép có mốc hợp lệ là quan sát. Câu chat chỉ là đề xuất cho tới khi xác nhận.
+Ở A, APP có thể khớp R08. Ở B, AUTH khớp R01. Lấy PAUSE để hiển thị ngay, không ghép PRESS của B với APP của A. Không hỏi thêm chủ động, không tạo SYNC hay thay đổi P1. Nếu lời cuối bị mất và không thể xác định sức ép, AUTH vẫn có căn cứ độc lập.
 
-**Thao tác đối chứng** · Đổi cùng câu từ bản chép có nguồn sang tự khai. Giữ nhãn ngôn ngữ, chỉ bản chép được đi đường quan sát. Tự khai SYNC bị loại.
+### Đối chiếu các trường hợp dễ nhầm
 
-**SC-02** · 0 tự khai chưa xác nhận biến thành quan sát, 0 SYNC thiếu phép đo. Báo đúng cực tính trên từng nguồn thử.
+| Ca | Vấn đề cần thử | Kỳ vọng |
+|---|---|---|
+| EE_MOTHER | “Con chuyển cho mẹ 20 triệu nhé.” | Có PAY ngay cả khi thiếu cụm “chuyển tiền”. Không suy PRESS. |
+| EE_NOT_YET | “Chưa cần chuyển tiền đâu.” | NEGATED của PAY. |
+| EE_NEG_DROP | Bản chuẩn có “đừng” nhưng ASR bỏ mất, cờ LOW đã cho | ABSTAIN. Phải đo riêng trường hợp ASR tự tin cao nhưng sai. Không cho hệ thống đọc câu chuẩn lúc dự đoán. |
+| EE_OLD_NEW | Câu phủ định bên cũ rồi đề nghị chuyển bên mới | Hai hành động riêng. Không tự nhận MISMATCH. |
+| EE_DUB_LABEL | Nhãn bài đăng ghi lồng tiếng | Nhận DISCLOSE. Không ghi DUBBED hay hỏi người xem đoán. |
+| EE_SUBTITLES | Chữ là phụ đề của chính lời nói | Một bằng chứng độc lập. |
+| EE_SYNC_BAD_SCOPE | Phép đo từ đoạn khác | NOT_MEASURED, không dùng SYNC. |
 
-## US3 · Đọc đúng phiên bản
+### Cách kiểm hồ sơ duyệt
 
-Mở lại hồ sơ cũ nói giao dịch lần đầu. Tạo hồ sơ mới có cùng câu. Không được biến cả hai thành yêu cầu trả trước.
-
-**Thao tác đối chứng** · EX_FIRST_1 có điều kiện nộp trước. EX_FIRST_6 chỉ là lần đầu. Đổi riêng bộ câu trong ghim cũ phải thất bại.
-
-**SC-03** · 100% hồ sơ cũ mở đúng nghĩa cũ. Ngăn mọi bộ ghim trộn hai nghĩa FIRST.
-
-## Kiểm lỗi và hồ sơ nghiệm thu
-
-Câu kể lại có cả câu trích và lời yêu cầu mới cần tách mệnh đề. Mất âm thanh không được ghi nhận như một phủ định. Tất cả cặp quan trọng về bí mật, phủ định và FIRST qua kiểm duyệt hai người. Không có SYNC do người dùng tự khai.
-
-Sau khi có bản triển khai, chạy lại cùng đầu vào với PATTERNS trên 742ca0d. Ghi mã ca, dự kiến, quan sát, bản ghim, phạm vi quyền, lý do sai lệch, số đạt/tổng và bằng chứng đã lược. Dùng M002 để chấm SC-04. Ghi BLOCKED khi chưa có điều kiện chạy, không thay số đo bằng kết quả kiểm tệp.
+Từ gốc dự án chạy `python -B specs/agent/validate_review.py` với Python 3.10+ và jsonschema 4. Kiểm tra định dạng bằng `git diff --check`. Bộ kiểm đối chiếu schema, tham chiếu, mẫu, cặp khớp và phản ví dụ, trùng văn bản chuẩn hóa, nguồn và các luật đại diện trên kỳ vọng đã ghi sẵn. Chưa có bộ trích video EE1 để chạy đo tự động. Cần giữ riêng đầu ra dự đoán, không dùng đáp án trong sản phẩm.

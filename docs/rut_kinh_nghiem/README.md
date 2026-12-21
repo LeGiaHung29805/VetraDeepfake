@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 21/12/2026 · Duyệt Vee theo đúng bộ ghim
+
+Khi mã câu giữ nguyên nhưng nghĩa thay đổi, kiểm tra hợp lệ của JSON chưa đủ để chọn thẻ và lời dẫn. Tách [danh mục ENG03_44](../../specs/agent/004-agent-question-bank/catalog44.md) và QB-C.2. Ở [bộ đối chứng](../../specs/agent/acceptance44.md), tách cài đặt với chia sẻ màn hình trước khi chiếu sang APP, tách khác tên với sai người nhận trước K08. Đối chiếu thẻ và lời dẫn sau khi chọn luật. Kiểm được lỗi ghép chéo bằng cách đổi action_ref trên bản sao trong bộ nhớ. Nhãn dựng chỉ dùng rà tài liệu. Giữ nguyên ca lịch sử để đối chiếu, không suy kết quả vận hành từ số ví dụ khớp.
+
 ## 21/12/2026 · Merge010 US3 và phạm vi backend
 
 Merge reviewed9592390 vào develop phải kiểm cây/index bằng nguồn rồi mới thêm biên bản;297/297 trên cây merge đạt729.82s. Không cộng71 ca review vào297, không nhận đã chạy lại browser. Người dùng chưa làm mô hình/agent: chốt báo cáo backend với phụ thuộc tương lai, không hỏi hoặc tự triển khai mô hình để lấp task. T013 yêu cầu báo đủ cả ca còn chặn; hoàn thành báo cáo không đồng nghĩa nghiệm thu suy luận thật.

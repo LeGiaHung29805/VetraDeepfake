@@ -1,0 +1,1031 @@
+{
+  "format": "vee-review/0.4",
+  "scope": "DRAFT_ONLY",
+  "kind": "question_paths",
+  "locale": "vi",
+  "items": [
+    {
+      "id": "TO_PAUSE",
+      "observed": [],
+      "flags": [
+        "AUDIENCE_GAP",
+        "DELIVERY_PRESENT",
+        "PAYMENT_GAP",
+        "PRESS_GAP",
+        "QR_PAYMENT_GAP"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [
+        {
+          "question": "Q12",
+          "answer": "FOR_ME",
+          "after": "INSUFFICIENT",
+          "signal": "PERSONAL",
+          "fact": null,
+          "card": null
+        },
+        {
+          "question": "Q13",
+          "answer": "TRANSFER",
+          "after": "VERIFY",
+          "signal": null,
+          "fact": "PAY_YES",
+          "card": null
+        },
+        {
+          "question": "Q03",
+          "answer": "RUSH",
+          "after": "PAUSE",
+          "signal": null,
+          "fact": "PRESS_YES",
+          "card": "K03"
+        }
+      ],
+      "next": null
+    },
+    {
+      "id": "AUD_CHECK_ONLY",
+      "observed": [],
+      "flags": [
+        "AUDIENCE_GAP",
+        "DELIVERY_PRESENT",
+        "PAYMENT_GAP"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [
+        {
+          "question": "Q12",
+          "answer": "CHECK_ONLY",
+          "after": "INSUFFICIENT",
+          "signal": "GENERAL",
+          "fact": null,
+          "card": null
+        }
+      ],
+      "next": null
+    },
+    {
+      "id": "AUD_SHARE_ONLY",
+      "observed": [],
+      "flags": [
+        "AUDIENCE_GAP",
+        "DELIVERY_PRESENT",
+        "PAYMENT_GAP"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [
+        {
+          "question": "Q12",
+          "answer": "SHARE_ONLY",
+          "after": "INSUFFICIENT",
+          "signal": "GENERAL",
+          "fact": null,
+          "card": null
+        }
+      ],
+      "next": null
+    },
+    {
+      "id": "AUD_OTHER_PERSON",
+      "observed": [],
+      "flags": [
+        "AUDIENCE_GAP",
+        "DELIVERY_PRESENT",
+        "PAYMENT_GAP"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [
+        {
+          "question": "Q12",
+          "answer": "OTHER_PERSON",
+          "after": "INSUFFICIENT",
+          "signal": "GENERAL",
+          "fact": null,
+          "card": null
+        }
+      ],
+      "next": null
+    },
+    {
+      "id": "AUD_UNKNOWN",
+      "observed": [],
+      "flags": [
+        "AUDIENCE_GAP",
+        "DELIVERY_PRESENT",
+        "PAYMENT_GAP"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [
+        {
+          "question": "Q12",
+          "answer": "UNKNOWN",
+          "after": "INSUFFICIENT",
+          "signal": null,
+          "fact": null,
+          "card": null
+        }
+      ],
+      "next": null
+    },
+    {
+      "id": "AUD_SKIP",
+      "observed": [],
+      "flags": [
+        "AUDIENCE_GAP",
+        "DELIVERY_PRESENT",
+        "PAYMENT_GAP"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [
+        {
+          "question": "Q12",
+          "answer": "SKIP",
+          "after": "INSUFFICIENT",
+          "signal": null,
+          "fact": null,
+          "card": null
+        }
+      ],
+      "next": null
+    },
+    {
+      "id": "NO_DELIVERY",
+      "observed": [],
+      "flags": [
+        "AUDIENCE_GAP"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [],
+      "next": null
+    },
+    {
+      "id": "NO_REQ",
+      "observed": [],
+      "flags": [
+        "PERSONAL",
+        "PAYMENT_GAP"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [
+        {
+          "question": "Q13",
+          "answer": "PRICE_ONLY",
+          "after": "NO_MATCH",
+          "signal": null,
+          "fact": "PAY_NO",
+          "card": null
+        }
+      ],
+      "next": null
+    },
+    {
+      "id": "OTHER_REQ",
+      "observed": [
+        "PRESS"
+      ],
+      "flags": [
+        "PERSONAL",
+        "PAYMENT_GAP"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [
+        {
+          "question": "Q13",
+          "answer": "OTHER_PAY",
+          "after": "PAUSE",
+          "signal": null,
+          "fact": "PAY_YES",
+          "card": "K03"
+        }
+      ],
+      "next": null
+    },
+    {
+      "id": "NEGATED",
+      "observed": [],
+      "flags": [
+        "PERSONAL",
+        "PAYMENT_GAP"
+      ],
+      "known": [
+        "PAY"
+      ],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [],
+      "next": null
+    },
+    {
+      "id": "NOT_KNOWN",
+      "observed": [],
+      "flags": [
+        "PERSONAL",
+        "PAYMENT_GAP"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [
+        {
+          "question": "Q13",
+          "answer": "UNKNOWN",
+          "after": "INSUFFICIENT",
+          "signal": null,
+          "fact": "PAY_UNKNOWN",
+          "card": null
+        }
+      ],
+      "next": null
+    },
+    {
+      "id": "INSTALL",
+      "observed": [
+        "PRESS"
+      ],
+      "flags": [
+        "PERSONAL",
+        "DEVICE_GAP"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [
+        {
+          "question": "Q14",
+          "answer": "INSTALL",
+          "after": "PAUSE",
+          "signal": null,
+          "fact": "APP_YES",
+          "card": "K07"
+        }
+      ],
+      "next": null
+    },
+    {
+      "id": "NEITHER",
+      "observed": [],
+      "flags": [
+        "PERSONAL",
+        "DEVICE_GAP"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [
+        {
+          "question": "Q14",
+          "answer": "NEITHER",
+          "after": "NO_MATCH",
+          "signal": null,
+          "fact": "APP_NO",
+          "card": null
+        }
+      ],
+      "next": null
+    },
+    {
+      "id": "APP_KNOWN",
+      "observed": [
+        "APP"
+      ],
+      "flags": [
+        "PERSONAL",
+        "DEVICE_GAP"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [],
+      "next": null
+    },
+    {
+      "id": "DEVICE_ONLY",
+      "observed": [],
+      "flags": [
+        "PERSONAL",
+        "ACCESS_GAP"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [],
+      "next": null
+    },
+    {
+      "id": "ACCESS_CONTROL",
+      "observed": [],
+      "flags": [
+        "PERSONAL",
+        "SUPPORT_UNVERIFIED",
+        "ACCESS_GAP"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [
+        {
+          "question": "Q15",
+          "answer": "CONTROL",
+          "after": "INSUFFICIENT",
+          "signal": "REMOTE_CONTROL_REQUEST",
+          "fact": null,
+          "card": null
+        }
+      ],
+      "next": null
+    },
+    {
+      "id": "ACCESS_VIEW",
+      "observed": [],
+      "flags": [
+        "PERSONAL",
+        "SUPPORT_UNVERIFIED",
+        "ACCESS_GAP"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [
+        {
+          "question": "Q15",
+          "answer": "VIEW",
+          "after": "INSUFFICIENT",
+          "signal": "SCREEN_VIEW_REQUEST",
+          "fact": null,
+          "card": null
+        }
+      ],
+      "next": null
+    },
+    {
+      "id": "ACCESS_NEITHER",
+      "observed": [],
+      "flags": [
+        "PERSONAL",
+        "SUPPORT_UNVERIFIED",
+        "ACCESS_GAP"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [
+        {
+          "question": "Q15",
+          "answer": "NEITHER",
+          "after": "INSUFFICIENT",
+          "signal": null,
+          "fact": null,
+          "card": null
+        }
+      ],
+      "next": null
+    },
+    {
+      "id": "ACCESS_DONE",
+      "observed": [],
+      "flags": [
+        "PERSONAL",
+        "SUPPORT_UNVERIFIED",
+        "ACCESS_GAP",
+        "ACCESS_DONE"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [],
+      "next": null
+    },
+    {
+      "id": "FAMILY_CONTACT",
+      "observed": [
+        "PAY"
+      ],
+      "flags": [
+        "PERSONAL",
+        "FAMILY_GAP",
+        "CHECK_GAP"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [
+        {
+          "question": "Q10",
+          "answer": "UNREACHABLE",
+          "after": "VERIFY",
+          "signal": "CHECK_UNREACHABLE",
+          "fact": null,
+          "card": null
+        },
+        {
+          "question": "Q16",
+          "answer": "FAMILY",
+          "after": "VERIFY",
+          "signal": "FAMILY_REQUEST",
+          "fact": null,
+          "card": "K17"
+        }
+      ],
+      "next": null
+    },
+    {
+      "id": "FAMILY_NAME",
+      "observed": [
+        "PAY"
+      ],
+      "flags": [
+        "PERSONAL",
+        "FAMILY_GAP",
+        "NAME_ONLY"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [
+        {
+          "question": "Q16",
+          "answer": "FAMILY",
+          "after": "VERIFY",
+          "signal": "FAMILY_REQUEST",
+          "fact": null,
+          "card": "K22"
+        }
+      ],
+      "next": null
+    },
+    {
+      "id": "FAMILY_OTHER",
+      "observed": [
+        "PAY"
+      ],
+      "flags": [
+        "PERSONAL",
+        "FAMILY_GAP",
+        "NAME_ONLY"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [
+        {
+          "question": "Q16",
+          "answer": "ORG",
+          "after": "VERIFY",
+          "signal": null,
+          "fact": null,
+          "card": null
+        }
+      ],
+      "next": null
+    },
+    {
+      "id": "FAMILY_OLD",
+      "observed": [
+        "PAY"
+      ],
+      "flags": [
+        "PERSONAL",
+        "FAMILY_GAP",
+        "NAME_ONLY"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R4",
+      "steps": [],
+      "next": null
+    },
+    {
+      "id": "FAMILY_KNOWN",
+      "observed": [
+        "PAY"
+      ],
+      "flags": [
+        "PERSONAL",
+        "FAMILY_GAP",
+        "NAME_ONLY",
+        "CHECK_COMPLETE"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [],
+      "next": null
+    },
+    {
+      "id": "FEE",
+      "observed": [
+        "PAY"
+      ],
+      "flags": [
+        "PERSONAL",
+        "FEE_REASON_GAP"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [
+        {
+          "question": "Q17",
+          "answer": "CLAIM_BACK",
+          "after": "VERIFY",
+          "signal": "REFUND_FEE",
+          "fact": null,
+          "card": "K21"
+        }
+      ],
+      "next": null
+    },
+    {
+      "id": "FEE_OTHER",
+      "observed": [
+        "PAY"
+      ],
+      "flags": [
+        "PERSONAL",
+        "FEE_REASON_GAP"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [
+        {
+          "question": "Q17",
+          "answer": "ORDER",
+          "after": "VERIFY",
+          "signal": null,
+          "fact": null,
+          "card": null
+        }
+      ],
+      "next": null
+    },
+    {
+      "id": "FEE_SENT",
+      "observed": [
+        "PAY"
+      ],
+      "flags": [
+        "PERSONAL",
+        "FEE_REASON_GAP",
+        "MONEY_SENT"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [],
+      "next": null
+    },
+    {
+      "id": "CLIP_CUT",
+      "observed": [],
+      "flags": [
+        "SECOND_COPY_SEEN",
+        "COMPARISON_GAP"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [
+        {
+          "question": "Q18",
+          "answer": "CUT",
+          "after": "INSUFFICIENT",
+          "signal": "COMPARE_CONTEXT",
+          "fact": null,
+          "card": null
+        }
+      ],
+      "next": null
+    },
+    {
+      "id": "CLIP_CAPTION",
+      "observed": [],
+      "flags": [
+        "SECOND_COPY_SEEN",
+        "COMPARISON_GAP"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [
+        {
+          "question": "Q18",
+          "answer": "CAPTION",
+          "after": "INSUFFICIENT",
+          "signal": "COMPARE_CAPTION",
+          "fact": null,
+          "card": null
+        }
+      ],
+      "next": null
+    },
+    {
+      "id": "CLIP_WORDS",
+      "observed": [],
+      "flags": [
+        "SECOND_COPY_SEEN",
+        "COMPARISON_GAP"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [
+        {
+          "question": "Q18",
+          "answer": "WORDS",
+          "after": "INSUFFICIENT",
+          "signal": "COMPARE_WORDS",
+          "fact": null,
+          "card": null
+        }
+      ],
+      "next": null
+    },
+    {
+      "id": "CLIP_SAME",
+      "observed": [],
+      "flags": [
+        "SECOND_COPY_SEEN",
+        "COMPARISON_GAP"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [
+        {
+          "question": "Q18",
+          "answer": "SAME",
+          "after": "INSUFFICIENT",
+          "signal": null,
+          "fact": null,
+          "card": null
+        }
+      ],
+      "next": null
+    },
+    {
+      "id": "REPOST_ONLY",
+      "observed": [
+        "REPOST"
+      ],
+      "flags": [
+        "COMPARISON_GAP"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [],
+      "next": null
+    },
+    {
+      "id": "QR_LOCAL",
+      "observed": [
+        "PAY"
+      ],
+      "flags": [
+        "PERSONAL",
+        "QR_PAYMENT_GAP"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [
+        {
+          "question": "Q19",
+          "answer": "STORE",
+          "after": "VERIFY",
+          "signal": "STORE_QR",
+          "fact": null,
+          "card": "K18"
+        }
+      ],
+      "next": null
+    },
+    {
+      "id": "QR_REMOTE",
+      "observed": [
+        "PAY"
+      ],
+      "flags": [
+        "PERSONAL",
+        "QR_PAYMENT_GAP"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [
+        {
+          "question": "Q19",
+          "answer": "REMOTE",
+          "after": "VERIFY",
+          "signal": null,
+          "fact": null,
+          "card": null
+        }
+      ],
+      "next": null
+    },
+    {
+      "id": "QR_INFO",
+      "observed": [
+        "PAY"
+      ],
+      "flags": [
+        "PERSONAL",
+        "QR_PAYMENT_GAP"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [
+        {
+          "question": "Q19",
+          "answer": "NONPAY",
+          "after": "VERIFY",
+          "signal": null,
+          "fact": null,
+          "card": null
+        }
+      ],
+      "next": null
+    },
+    {
+      "id": "QR_CHECKED",
+      "observed": [
+        "PAY"
+      ],
+      "flags": [
+        "PERSONAL",
+        "QR_PAYMENT_GAP",
+        "RECIPIENT_CHECKED"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [],
+      "next": null
+    },
+    {
+      "id": "QR_NO_PAY",
+      "observed": [],
+      "flags": [
+        "PERSONAL",
+        "QR_PAYMENT_GAP"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [],
+      "next": null
+    },
+    {
+      "id": "FEE_PRIORITY",
+      "observed": [
+        "PAY"
+      ],
+      "flags": [
+        "PERSONAL",
+        "FEE_REASON_GAP",
+        "QR_PAYMENT_GAP",
+        "FAMILY_GAP",
+        "NAME_ONLY"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [
+        {
+          "question": "Q17",
+          "answer": "CLAIM_BACK",
+          "after": "VERIFY",
+          "signal": "REFUND_FEE",
+          "fact": null,
+          "card": "K21"
+        }
+      ],
+      "next": null
+    },
+    {
+      "id": "THREE_MAX",
+      "observed": [],
+      "flags": [
+        "AUDIENCE_GAP",
+        "DELIVERY_PRESENT",
+        "PAYMENT_GAP",
+        "PRESS_GAP",
+        "QR_PAYMENT_GAP"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [
+        {
+          "question": "Q12",
+          "answer": "FOR_ME",
+          "after": "INSUFFICIENT",
+          "signal": "PERSONAL",
+          "fact": null,
+          "card": null
+        },
+        {
+          "question": "Q13",
+          "answer": "TRANSFER",
+          "after": "VERIFY",
+          "signal": null,
+          "fact": "PAY_YES",
+          "card": null
+        },
+        {
+          "question": "Q03",
+          "answer": "FREE_TIME",
+          "after": "VERIFY",
+          "signal": null,
+          "fact": "PRESS_NO",
+          "card": null
+        }
+      ],
+      "next": null
+    },
+    {
+      "id": "SKIP_COUNTS",
+      "observed": [],
+      "flags": [
+        "PERSONAL",
+        "PAYMENT_GAP",
+        "DEVICE_GAP"
+      ],
+      "known": [],
+      "count": 2,
+      "release": "TEST_R7",
+      "steps": [
+        {
+          "question": "Q13",
+          "answer": "SKIP",
+          "after": "INSUFFICIENT",
+          "signal": null,
+          "fact": null,
+          "card": null
+        }
+      ],
+      "next": null
+    },
+    {
+      "id": "NO_AFTER_PAUSE",
+      "observed": [
+        "AUTH"
+      ],
+      "flags": [
+        "PERSONAL",
+        "PAYMENT_GAP"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [],
+      "next": null
+    },
+    {
+      "id": "WAIT_REVIEW",
+      "observed": [],
+      "flags": [
+        "PERSONAL",
+        "PAYMENT_GAP",
+        "PENDING"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [],
+      "next": null
+    },
+    {
+      "id": "CONFLICT_STOP",
+      "observed": [
+        "PAY"
+      ],
+      "flags": [
+        "PERSONAL",
+        "QR_PAYMENT_GAP",
+        "CONFLICT"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [],
+      "next": null
+    },
+    {
+      "id": "SCOPE_REVIEW",
+      "observed": [
+        "PAY"
+      ],
+      "flags": [
+        "PERSONAL",
+        "QR_PAYMENT_GAP",
+        "RECIPIENT_PRESENT"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [
+        {
+          "question": "Q04",
+          "answer": "NOT_APPLICABLE",
+          "after": "VERIFY",
+          "signal": "REVIEW_SCOPE",
+          "fact": null,
+          "card": null
+        }
+      ],
+      "next": null
+    },
+    {
+      "id": "NO_QUESTION",
+      "observed": [],
+      "flags": [
+        "SECOND_COPY_SEEN",
+        "COMPARISON_GAP",
+        "NO_RIGHTS"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [],
+      "next": null
+    },
+    {
+      "id": "MEDIA_NO_HINT",
+      "observed": [],
+      "flags": [
+        "SECOND_COPY_SEEN",
+        "COMPARISON_GAP",
+        "HINTS_OFF"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [],
+      "next": null
+    },
+    {
+      "id": "REMOTE_NO_HINT",
+      "observed": [],
+      "flags": [
+        "PERSONAL",
+        "SUPPORT_UNVERIFIED",
+        "ACCESS_GAP",
+        "HINTS_OFF"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [],
+      "next": null
+    },
+    {
+      "id": "NOT_APPLICABLE",
+      "observed": [],
+      "flags": [
+        "PERSONAL",
+        "PAYMENT_GAP",
+        "QUOTED_ONLY"
+      ],
+      "known": [],
+      "count": 0,
+      "release": "TEST_R7",
+      "steps": [],
+      "next": null
+    },
+    {
+      "id": "NO_BUDGET",
+      "observed": [],
+      "flags": [
+        "PERSONAL",
+        "DEVICE_GAP"
+      ],
+      "known": [],
+      "count": 3,
+      "release": "TEST_R7",
+      "steps": [],
+      "next": null
+    }
+  ]
+}
