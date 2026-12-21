@@ -147,6 +147,13 @@ def test_ct01_ct02_ct08():
             "schema"
         ] == {"$ref": "#/components/schemas/InferenceReadiness"}
     extras -= inference
+    signal_path = "/api/v1/deepfake/assessments/{request_id}/signals"
+    assert signal_path in extras and set(paths[signal_path]) == {"get"}
+    assert paths[signal_path]["get"]["security"] == [{"bearerAuth": []}]
+    assert paths[signal_path]["get"]["responses"]["200"]["content"]["application/json"][
+        "schema"
+    ] == {"$ref": "#/components/schemas/SignalSummary"}
+    extras.remove(signal_path)
     assert len(extras) == 14
     assert {
         p.rsplit("/", 1)[1]

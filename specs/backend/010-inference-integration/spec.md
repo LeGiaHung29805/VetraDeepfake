@@ -1,6 +1,6 @@
 # Backend 010 · Suy luận trên video bằng gói mô hình đã kiểm
 
-18/12/2026 · P0 · IN_PROGRESS: US1 TESTED_SYNTHETIC, suy luận thật BLOCKED · [Mục lục](../README.md) · [Kế hoạch](plan.md) · [Task](tasks.md) · [Tích hợp](integration.md)
+18/12/2026 · P0 · IN_PROGRESS: US1/US2 TESTED_SYNTHETIC, suy luận thật BLOCKED · [Mục lục](../README.md) · [Kế hoạch](plan.md) · [Task](tasks.md) · [Tích hợp](integration.md) · [US2](us2.md)
 
 ## User Scenarios & Testing
 

@@ -8,6 +8,7 @@ from ..access import auth
 from ..access.scope import owner
 from ..history.queries import history
 from ..http_models import CaseRetention, Deletions, DeletionStatus, RetentionNotice
+from ..inference.result import SignalSummary, signals
 from ..monitoring import telemetry
 from ..storage import retention
 from ..storage.purge import receipt, receipts, remove
@@ -19,6 +20,11 @@ from .store import accept
 
 
 def mount(router, db, test, prefix, Token, runtime, inference_config=None):
+    @router.get("/assessments/{request_id}/signals", response_model=SignalSummary)
+    def signal_details(request_id: UUID, token: Token):
+        with db.begin() as c:
+            return signals(c, auth.bearer(c, token, test), request_id)
+
     @router.get("/retention", response_model=RetentionNotice)
     def retention_notice(token: Token):
         with db.begin() as c:

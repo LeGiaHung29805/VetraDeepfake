@@ -1,0 +1,120 @@
+{
+  "$defs": {
+    "Window": {
+      "additionalProperties": false,
+      "properties": {
+        "start_ms": {
+          "exclusiveMaximum": 30000,
+          "minimum": 0,
+          "title": "Start Ms",
+          "type": "integer"
+        },
+        "end_ms": {
+          "exclusiveMinimum": 0,
+          "maximum": 30000,
+          "title": "End Ms",
+          "type": "integer"
+        },
+        "logits": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Logits",
+          "type": "array"
+        }
+      },
+      "required": [
+        "start_ms",
+        "end_ms",
+        "logits"
+      ],
+      "title": "Window",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "class_order": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "enum": [
+            "REAL",
+            "FAKE"
+          ],
+          "type": "string"
+        },
+        {
+          "enum": [
+            "REAL",
+            "FAKE"
+          ],
+          "type": "string"
+        }
+      ],
+      "title": "Class Order",
+      "type": "array"
+    },
+    "windows": {
+      "items": {
+        "$ref": "#/$defs/Window"
+      },
+      "maxItems": 900,
+      "title": "Windows",
+      "type": "array"
+    },
+    "quality": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Quality"
+    },
+    "reason": {
+      "anyOf": [
+        {
+          "enum": [
+            "NO_FACE",
+            "NO_FRAMES",
+            "NO_TRACK",
+            "NO_VOICE",
+            "LOW_QUALITY"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reason"
+    },
+    "degraded": {
+      "default": false,
+      "title": "Degraded",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "class_order",
+    "windows",
+    "quality"
+  ],
+  "title": "Observation",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

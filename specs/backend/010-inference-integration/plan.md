@@ -12,7 +12,7 @@ Dùng nền Python, PostgreSQL m12 và migration cộng thêm m13 cho US1, FastA
 
 ## Constitution Check
 
-Trước tích hợp kiểm quyền nguồn, không đưa clip, trọng số hoặc cache vào Git. Sau thiết kế kiểm IN01–IN07 về tái lập, P1 bất biến, quyền, hợp đồng và bằng chứng riêng từng bước. Chỉ thay đổi giao diện qua hợp đồng và ca tương thích. US1 có bộ kiểm IN01–02 dựng; kiểm loader/gói thật và IN03–07 vẫn chờ.
+Trước tích hợp kiểm quyền nguồn, không đưa clip, trọng số hoặc cache vào Git. Sau thiết kế kiểm IN01–IN07 về tái lập, P1 bất biến, quyền, hợp đồng và bằng chứng riêng từng bước. Chỉ thay đổi giao diện qua hợp đồng và ca tương thích. US1/US2 có bộ kiểm IN01–05 dựng; [US2](us2.md) có cổng native adapter, numeric Fusion, compose và đọc chi tiết. Loader/transform/gói thật và IN06–07 vẫn chờ.
 
 ## Project Structure
 

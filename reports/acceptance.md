@@ -1,3 +1,9 @@
+## 21/12/2026 · Backend/010 T006–T009 · US2 dựng
+
+[Biên bản](backend-010-us2.md): T007/T008 có numeric Fusion/hiệu chuẩn/ánh xạ/bằng chứng/API đọc/frontend, TESTED_SYNTHETIC. T006 chỉ adapter/chuẩn hóa, native transform/loader thật BLOCKED; T009 có IN03–05 dựng nhưng clip/gói thật BLOCKED. Không có reports/fusion-evaluation.md, không nạp hoặc lấy checkpoint đang train làm gói duyệt. 112/112 backend/contracts, frontend16/16/build,25 request HTTPS fixture qua; UI trực quan chưa kiểm do browser unavailable. Không migration/public DML/agent/training; T010–T013 và runtime/private upload chưa mở.
+
+---
+
 ## 21/12/2026 · Backend/010 T001–T005, chuẩn bị US1
 
 [Biên bản](backend-010-us1.md) · [Tích hợp](../specs/backend/010-inference-integration/integration.md). Đã audit training/004 T009: chưa có reports/fusion-evaluation.md hoặc gói cuối/quyền/bản duyệt để đối chiếu. Không thay đổi hoặc chạy agent/training. Không xác nhận quyền thật từ byte dựng.

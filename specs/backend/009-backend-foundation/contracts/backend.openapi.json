@@ -4900,6 +4900,121 @@
         ]
       }
     },
+    "/api/v1/deepfake/assessments/{request_id}/signals": {
+      "get": {
+        "summary": "Signal Details",
+        "operationId": "signal_details_api_v1_deepfake_assessments__request_id__signals_get",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Request Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignalSummary"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/deepfake/retention": {
       "get": {
         "summary": "Retention Notice",
@@ -10159,6 +10274,171 @@
         ],
         "title": "Revision",
         "type": "object"
+      },
+      "SignalChannel": {
+        "properties": {
+          "channel": {
+            "type": "string",
+            "enum": [
+              "VISUAL",
+              "AUDIO"
+            ],
+            "title": "Channel"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "DEGRADED",
+              "MISSING",
+              "NOT_RECORDED"
+            ],
+            "title": "Status"
+          },
+          "model_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Version"
+          },
+          "quality": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quality"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "channel",
+          "status",
+          "model_version",
+          "quality",
+          "reason"
+        ],
+        "title": "SignalChannel"
+      },
+      "SignalSummary": {
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "const": "inference-signals/v1",
+            "title": "Schema Version",
+            "default": "inference-signals/v1"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Request Id"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "ILLUSTRATIVE",
+              "TEST_ONLY",
+              "MODEL"
+            ],
+            "title": "Source"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "B1",
+              "B2",
+              "B3",
+              "NONE"
+            ],
+            "title": "Mode"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "DEGRADED",
+              "ABSTAIN"
+            ],
+            "title": "Status"
+          },
+          "p1": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P1"
+          },
+          "channels": {
+            "prefixItems": [
+              {
+                "$ref": "#/components/schemas/SignalChannel"
+              },
+              {
+                "$ref": "#/components/schemas/SignalChannel"
+              }
+            ],
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Channels"
+          },
+          "fusion_state": {
+            "type": "string",
+            "enum": [
+              "NOT_RECORDED",
+              "NOT_APPLICABLE"
+            ],
+            "title": "Fusion State"
+          },
+          "missing_reasons": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Missing Reasons"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "request_id",
+          "source",
+          "mode",
+          "status",
+          "p1",
+          "channels",
+          "fusion_state",
+          "missing_reasons"
+        ],
+        "title": "SignalSummary"
       },
       "Skip": {
         "type": "object",

@@ -22,6 +22,7 @@ import Verification, {
 import { hasDirectAuth } from '../history/server'
 import { scenarios } from '../scenarios/Scenarios'
 import { ServicePlayer } from '../evidence/ServicePlayer'
+import { InferenceSignals } from '../evidence/InferenceSignals'
 import { Vee, useEvidenceFocus } from './Vee'
 import { knownVeeState, resultState, veeStates, type VeeState } from './veeStates'
 import { scopes } from './Consent'
@@ -725,17 +726,15 @@ function CaseOptions({
     <>
       <details>
         <summary>Chi tiết kỹ thuật</summary>
-        <p>
-          {item.technical?.p1 === null || !item.technical
-            ? 'Chưa đủ tín hiệu để đánh giá.'
-            : 'Điểm kỹ thuật mẫu ' + item.technical.p1.toLocaleString('vi-VN')}
-        </p>
-        <p>
-          {item.technical?.mode} · {item.technical?.model_version}
-        </p>
-        <small>
-          Điểm này mô tả tín hiệu kỹ thuật của mẫu, không xác minh danh tính hay mức an toàn.
-        </small>
+        {item.state === 'COMPLETED' && workspace.user ? (
+          <InferenceSignals
+            user={workspace.user}
+            requestId={item.request_id}
+            lost={() => void workspace.refresh()}
+          />
+        ) : (
+          <p>Chưa có kết quả kỹ thuật đã lưu.</p>
+        )}
         <p>Mã hồ sơ · {item.request_id}</p>
       </details>
       <h3>Quyền riêng tư của hồ sơ</h3>
