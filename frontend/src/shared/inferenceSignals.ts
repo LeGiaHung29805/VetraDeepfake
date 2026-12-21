@@ -12,7 +12,13 @@ export type SignalReport = {
     quality: number | null
     reason: string | null
   }[]
-  fusion_state: 'NOT_RECORDED' | 'NOT_APPLICABLE'
+  fusion_state: 'AVAILABLE' | 'NOT_RECORDED' | 'NOT_APPLICABLE'
+  fusion?: {
+    variant: 'LOGISTIC' | 'GATED'
+    g: number | null
+    temperature: number
+    sync_valid: false
+  } | null
   missing_reasons: Record<string, string>
 }
 
@@ -42,6 +48,14 @@ const finiteQuality = (value: unknown) =>
   typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 1
 const reason = (code: string | null) =>
   code && Object.hasOwn(reasons, code) ? reasons[code] : 'Thông tin kỹ thuật này chưa sẵn sàng.'
+const number = (value: number) =>
+  value.toLocaleString('vi-VN', {
+    maximumSignificantDigits: 6,
+    notation:
+      value !== 0 && (Math.abs(value) < 0.0001 || Math.abs(value) >= 100000)
+        ? 'scientific'
+        : 'standard',
+  })
 
 export function signalPresentation(input: SignalReport) {
   if (
@@ -53,6 +67,21 @@ export function signalPresentation(input: SignalReport) {
     (input.p1 !== null && !finiteQuality(input.p1)) ||
     (input.mode !== 'B3' && input.p1 !== null) ||
     (input.status === 'ABSTAIN' && input.p1 !== null) ||
+    (input.mode === 'NONE' ? input.status !== 'ABSTAIN' : input.status === 'ABSTAIN') ||
+    (['B1', 'B2'].includes(input.mode) && input.status !== 'DEGRADED') ||
+    (input.mode === 'B3' && input.p1 === null) ||
+    !['AVAILABLE', 'NOT_RECORDED', 'NOT_APPLICABLE'].includes(input.fusion_state) ||
+    (input.mode === 'B3') === (input.fusion_state === 'NOT_APPLICABLE') ||
+    (input.fusion_state === 'AVAILABLE'
+      ? !input.fusion ||
+        !['LOGISTIC', 'GATED'].includes(input.fusion.variant) ||
+        !Number.isFinite(input.fusion.temperature) ||
+        input.fusion.temperature <= 0 ||
+        input.fusion.sync_valid !== false ||
+        (input.fusion.variant === 'LOGISTIC'
+          ? input.fusion.g !== null
+          : !finiteQuality(input.fusion.g))
+      : input.fusion != null) ||
     !Array.isArray(input.channels) ||
     input.channels.length !== 2 ||
     new Set(input.channels.map((c) => c?.channel)).size !== 2 ||
@@ -70,6 +99,18 @@ export function signalPresentation(input: SignalReport) {
     Array.isArray(input.missing_reasons)
   )
     throw new Error('Invalid stored signal summary')
+  if (input.channels.every((c) => c.status !== 'NOT_RECORDED')) {
+    const present = input.channels.filter((c) => c.status !== 'MISSING').map((c) => c.channel)
+    const expected =
+      present.length === 2
+        ? 'B3'
+        : present.length === 0
+          ? 'NONE'
+          : present[0] === 'VISUAL'
+            ? 'B1'
+            : 'B2'
+    if (input.mode !== expected) throw new Error('Stored mode does not match channels')
+  }
   const prefix =
     input.source === 'ILLUSTRATIVE'
       ? 'Điểm kỹ thuật mẫu '
@@ -95,10 +136,31 @@ export function signalPresentation(input: SignalReport) {
       quality: c.quality === null ? null : 'Chất lượng ' + Math.round(c.quality * 100) + '%',
       reason: c.reason === null ? null : reason(c.reason),
     })),
+    fusion:
+      input.fusion_state === 'AVAILABLE' && input.fusion
+        ? {
+            label:
+              input.fusion.variant === 'LOGISTIC'
+                ? 'Fusion M3 · Logistic'
+                : 'Fusion M4 · Cổng chất lượng',
+            temperature: 'Nhiệt độ hiệu chuẩn · ' + number(input.fusion.temperature),
+            gate:
+              input.fusion.g === null ? null : 'Hệ số g của hình ảnh · ' + number(input.fusion.g),
+          }
+        : null,
     notes: [
+      ...(input.fusion_state === 'NOT_RECORDED'
+        ? [reasons.FUSION_METADATA_NOT_RECORDED]
+        : input.fusion_state === 'NOT_APPLICABLE'
+          ? [
+              input.mode === 'NONE'
+                ? 'Không áp dụng Fusion vì không có tín hiệu dùng được.'
+                : 'Không áp dụng Fusion khi chỉ có một kênh.',
+            ]
+          : []),
       ...new Set(
         Object.entries(input.missing_reasons)
-          .filter(([key]) => !['visual', 'audio'].includes(key))
+          .filter(([key]) => !['visual', 'audio', 'fusion'].includes(key))
           .map(([, code]) => reason(code)),
       ),
     ],

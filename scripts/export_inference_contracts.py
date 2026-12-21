@@ -6,6 +6,7 @@ from pathlib import Path
 from backend.app.inference.bundle import Catalog, Manifest
 from backend.app.inference.channels import AdapterBinding, Observation
 from backend.app.inference.config import InferenceConfig
+from backend.app.inference.execution import Output
 from backend.app.inference.result import Context, SignalSummary
 
 
@@ -22,6 +23,7 @@ def main():
         ("observation", Observation),
         ("context", Context),
         ("signals", SignalSummary),
+        ("worker-output", Output),
     ):
         document = model.model_json_schema()
         document["$schema"] = "https://json-schema.org/draft/2020-12/schema"

@@ -9,11 +9,7 @@ import {
   type Assessment,
   type Grants,
 } from '../features/history/server'
-import {
-  knownVeeState,
-  serviceErrorState,
-  type VeeState,
-} from '../features/verification/veeStates'
+import { knownVeeState, serviceErrorState, type VeeState } from '../features/verification/veeStates'
 import { mediaPath, readManifest, type OwnerManifest } from '../features/evidence/manifest'
 import type { CaseRetention, DeletionReceipt, DeletionPage, RetentionNotice } from './retention'
 import { submissionError } from './submissionErrors'
@@ -28,7 +24,8 @@ type EraseReceipt = DeletionReceipt
 export function useWorkspace(requestId?: string) {
   const [user, setUser] = useState<User>()
   const [page, setPage] = useState<Page>({ items: [] })
-  const [item, setItem] = useState<WorkspaceCase>()
+  const [storedItem, setItem] = useState<WorkspaceCase>()
+  const item = storedItem?.request_id === requestId ? storedItem : undefined
   const [busy, setBusy] = useState(false)
   const [checking, setChecking] = useState(true)
   const [error, setError] = useState('')
@@ -132,15 +129,7 @@ export function useWorkspace(requestId?: string) {
         undefined,
         signal,
       ),
-      call<Page>(
-        W + '/assessments?limit=100',
-        'GET',
-        undefined,
-        u,
-        undefined,
-        undefined,
-        signal,
-      ),
+      call<Page>(W + '/assessments?limit=100', 'GET', undefined, u, undefined, undefined, signal),
       call<CaseRetention>(
         W + '/assessments/' + rid + '/retention',
         'GET',
@@ -176,11 +165,7 @@ export function useWorkspace(requestId?: string) {
       try {
         current.manifest = await readManifest(u, rid)
       } catch (e) {
-        if (
-          e instanceof ApiError &&
-          [401, 403, 404].includes(e.status) &&
-          e.code !== 'NO_MANIFEST'
-        )
+        if (e instanceof ApiError && [401, 403, 404].includes(e.status) && e.code !== 'NO_MANIFEST')
           throw e
       }
     }
@@ -330,9 +315,7 @@ export function useWorkspace(requestId?: string) {
         // Preserve the accepted request through temporary outages; never resubmit it.
         setError('Tạm chưa cập nhật được hồ sơ. Hệ thống sẽ kiểm tra lại mã hồ sơ hiện tại.')
         delay =
-          e instanceof ApiError && e.retryAfterS
-            ? e.retryAfterS * 1000
-            : Math.min(delay * 2, 30000)
+          e instanceof ApiError && e.retryAfterS ? e.retryAfterS * 1000 : Math.min(delay * 2, 30000)
         timer = setTimeout(() => void poll(), delay)
       }
     }
@@ -364,9 +347,7 @@ export function useWorkspace(requestId?: string) {
         setDeletion(receipt)
         setDeletions((page) => ({
           ...page,
-          items: page.items.map((item) =>
-            item.event_id === receipt.event_id ? receipt : item,
-          ),
+          items: page.items.map((item) => (item.event_id === receipt.event_id ? receipt : item)),
         }))
         if (['VERIFIED', 'BLOCKED'].includes(receipt.status)) return
       } catch (e) {
@@ -548,9 +529,7 @@ export function useWorkspace(requestId?: string) {
           setDeletion(latest)
           setDeletions((page) => ({
             ...page,
-            items: page.items.map((item) =>
-              item.event_id === latest.event_id ? latest : item,
-            ),
+            items: page.items.map((item) => (item.event_id === latest.event_id ? latest : item)),
           }))
         }
       } catch (e) {

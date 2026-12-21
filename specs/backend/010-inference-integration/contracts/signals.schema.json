@@ -1,5 +1,49 @@
 {
   "$defs": {
+    "FusionWire": {
+      "additionalProperties": false,
+      "properties": {
+        "variant": {
+          "enum": [
+            "LOGISTIC",
+            "GATED"
+          ],
+          "title": "Variant",
+          "type": "string"
+        },
+        "g": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "G"
+        },
+        "sync_valid": {
+          "const": false,
+          "default": false,
+          "title": "Sync Valid",
+          "type": "boolean"
+        },
+        "temperature": {
+          "exclusiveMinimum": 0,
+          "title": "Temperature",
+          "type": "number"
+        }
+      },
+      "required": [
+        "variant",
+        "g",
+        "temperature"
+      ],
+      "title": "FusionWire",
+      "type": "object"
+    },
     "SignalChannel": {
       "additionalProperties": false,
       "properties": {
@@ -138,11 +182,23 @@
     },
     "fusion_state": {
       "enum": [
+        "AVAILABLE",
         "NOT_RECORDED",
         "NOT_APPLICABLE"
       ],
       "title": "Fusion State",
       "type": "string"
+    },
+    "fusion": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FusionWire"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     },
     "missing_reasons": {
       "additionalProperties": {

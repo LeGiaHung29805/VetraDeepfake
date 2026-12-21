@@ -39,7 +39,7 @@ def lock(c, name):
     execute(c, "SELECT pg_advisory_xact_lock(hashtextextended(:key,0))", key=name)
 
 
-def emit(c, r, event, ref=None, *, received_at=None):
+def emit(c, r, event, ref=None, *, received_at=None, resources=None):
     event_id = execute(
         c,
         "INSERT INTO outbox_events(aggregate_id,type,payload_ref) VALUES (:r,:e,:p) RETURNING event_id",
@@ -49,7 +49,7 @@ def emit(c, r, event, ref=None, *, received_at=None):
     ).scalar_one()
     from ..monitoring.telemetry import outbox_event
 
-    outbox_event(c, r, event, event_id, ref, received_at=received_at)
+    outbox_event(c, r, event, event_id, ref, received_at=received_at, resources=resources)
     return event_id
 
 

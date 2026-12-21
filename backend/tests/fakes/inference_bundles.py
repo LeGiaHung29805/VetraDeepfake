@@ -12,7 +12,7 @@ def canonical(value):
     ).encode()
 
 
-def fixture(tmp_path, *, aggregation="aggregate-1"):
+def fixture(tmp_path, *, aggregation="aggregate-1", strategy="M3"):
     root = tmp_path / "bundles"
     root.mkdir()
     report = tmp_path / "approval-report.md"
@@ -70,12 +70,14 @@ def fixture(tmp_path, *, aggregation="aggregate-1"):
                 }
             )
         fusion = {
-            "strategy": "M3",
+            "strategy": strategy,
             "target": "OR",
             "temperature": 1.2,
             "calibration_version": "cal-1",
             "quality_version": "quality-1",
-            "parameters": {"visual": 1.0, "audio": 1.0, "bias": 0.0},
+            "parameters": {"visual": 1.0, "audio": 1.0, "bias": 0.0}
+            if strategy == "M3"
+            else {"gate_bias": 0.0, "gate_visual": 1.0, "gate_audio": -1.0, "bias": 0.0},
             "threshold": None,
         }
         pipeline = "test-pipeline-" + tag

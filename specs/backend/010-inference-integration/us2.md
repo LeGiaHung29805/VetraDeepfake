@@ -2,7 +2,7 @@
 
 [Tasks](tasks.md) · [Hợp đồng worker](contracts/inference.md) · [Biên bản](../../../reports/backend-010-us2.md)
 
-T006 có lớp adapter/chuẩn hóa đã kiểm dựng, **chưa có native transform hoặc loader thật**. T007 và phần ánh xạ/đọc kết quả T008 đã triển khai. T009 có IN03–05 dựng; kiểm thật còn BLOCKED vì thiếu báo cáo/gói duyệt. Chưa triển khai worker thật T010–T012 hoặc mở upload riêng.
+T006 có lớp adapter/chuẩn hóa đã kiểm dựng, **chưa có native transform hoặc loader thật**. T007 và phần ánh xạ/đọc kết quả T008 đã triển khai. T009 có IN03–05 dựng; kiểm thật còn BLOCKED vì thiếu báo cáo/gói duyệt. Phần tiếp nối [US3](us3.md) đã thêm worker TEST_ONLY, snapshot m14 và bộ đối chiếu; [biên bản](../../../reports/backend-010-us3.md). Không mở upload riêng hoặc coi callback dựng là suy luận mô hình thật.
 
 ## Biên xử lý kênh
 
@@ -14,7 +14,7 @@ T006 có lớp adapter/chuẩn hóa đã kiểm dựng, **chưa có native trans
 
 Margin `z = fake_logit_sign * (logits[1] - logits[0])`; dấu phải +1 cho REAL,FAKE, −1 cho FAKE,REAL; thứ tự output phải khớp gói. Hỗ trợ `mean-logit/v1` và `duration-weighted-logit/v1`; phiên bản khác bị chặn, không tự chọn. Adapter gộp các crop cùng cửa sổ theo quy trình đã khóa trước khi trả observation v1.
 
-Kết quả kênh gắn request_id, digest, thời lượng và bundle_id/hash. Không dùng lại kết quả hồ sơ khác chỉ vì byte giống nhau. [Context](contracts/context.schema.json) khớp bộ ghim và còn hạn trước compose; T010 vẫn phải kiểm DB/generation/xóa/hạn trước commit.
+Kết quả kênh gắn request_id, digest, thời lượng và bundle_id/hash. Không dùng lại kết quả hồ sơ khác chỉ vì byte giống nhau. [Context](contracts/context.schema.json) khớp bộ ghim và còn hạn trước compose; worker T010 kiểm DB/generation/xóa/hạn trước commit như [US3](us3.md).
 
 ## Hợp nhất không huấn luyện
 
@@ -34,13 +34,13 @@ Kết quả kênh gắn request_id, digest, thời lượng và bundle_id/hash. 
 
 `resolve_evidence` đọc ID thật từ evidence_items dưới đúng request_id/digest/thời lượng, kiểm xóa/hạn/tài sản LIVE; không tin metadata gán lại cho ID của hồ sơ khác. Compose kiểm interval/extractor_version/trùng ID/hạn; tối đa 1.000 tham chiếu. Tham chiếu thời gian không chứng minh XAI: ghi XAI_NOT_AVAILABLE, không sinh heatmap/sóng âm giả.
 
-Không thêm bảng/migration: tái dùng model_predictions, p1_assessments, evidence_items và ku_pins m13. `prediction_rows()` không tạo điểm kênh đã hiệu chuẩn; `p1_row()` là ánh xạ cho worker sau. T010 phải kiểm Measurement.context với job rồi ghi predictions/P1/tham chiếu/trạng thái/outbox trong một giao dịch. Chưa nối vòng worker này. Cần lưu metadata Fusion/g riêng ở thời điểm commit khi làm T010; hiện không suy g từ P1 hoặc dùng xai_json sai mục đích.
+US2 tái dùng model_predictions, p1_assessments, evidence_items và ku_pins m13. `prediction_rows()` không tạo điểm kênh đã hiệu chuẩn; `p1_row()` cung cấp ánh xạ cho worker. US3 tiếp tục với snapshot inference_results m14, kiểm Measurement.context và ghi predictions/P1/snapshot/tham chiếu/trạng thái/outbox cùng giao dịch. Metadata Fusion/g được lưu một lần trong snapshot; không suy g từ P1 hoặc dùng xai_json sai mục đích.
 
 ## API đọc và frontend
 
 GET `/api/v1/deepfake/assessments/{request_id}/signals` và lớp `/web`, chỉ USER là chủ/còn hạn/chưa xóa. Chưa hoàn tất 409; người khác/xóa/hết hạn 404; thiếu đăng nhập 401. Không có POST hoặc chọn điểm/gói. [SignalSummary](contracts/signals.schema.json) không trả logit/ngưỡng/hash manifest/quyền/đường kho. OpenAPI additive 009 được export lại; 26 thao tác ENG03 giữ nguyên.
 
-Tách ILLUSTRATIVE cho fixture, TEST_ONLY cho inference-test, MODEL cho research không synthetic. Không có model_predictions thì NOT_RECORDED/q null; không nội suy từ P1/nhãn mẫu. Nhiều phiên bản/nguồn/mode không khớp thì lỗi có kiểm soát. Metadata Fusion chưa lưu báo NOT_RECORDED, không tính lại. API đọc không ghi P1.
+Tách ILLUSTRATIVE cho fixture, TEST_ONLY cho inference-test, MODEL cho research không synthetic. Không có model_predictions thì NOT_RECORDED/q null; không nội suy từ P1/nhãn mẫu. Nhiều phiên bản/nguồn/mode không khớp thì lỗi có kiểm soát. B3 có snapshot m14 trả AVAILABLE/Fusion đã lưu; ca cũ thiếu metadata giữ NOT_RECORDED, không tính lại. API đọc không ghi P1.
 
 Frontend tại **Tùy chọn hồ sơ → Chi tiết kỹ thuật**: ghi rõ nguồn mẫu/dựng, giới hạn B1/B2/NONE; không hiện số giả. Có đọc lại, hủy request và chặn phản hồi cũ theo tài khoản/CSRF/request_id. Formatter kiểm schema/số hữu hạn và không echo mã lạ. Kiểm trực quan còn cần browser Codex hoạt động.
 

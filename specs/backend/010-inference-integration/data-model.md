@@ -16,3 +16,9 @@ Tái sử dụng [quan hệ 009](../009-backend-foundation/data-model.md). Các 
 Bundle đã được phê duyệt có thể được chọn hoặc rút khỏi phục vụ. Đổi con trỏ chỉ áp dụng hồ sơ mới. Nếu gói cũ bị cấm sử dụng, dừng xử lý và báo lỗi, không tự đổi gói. Vòng đời job và xóa theo 009.
 
 US2 ánh xạ Measurement.channels thành hai Channel trong Measurement.predictions, có request/digest/duration/bundle/hash khi đo; context phải khớp trước compose. model_predictions lưu hàng kênh, p1_assessments lưu P1; evidence_items được resolve bằng khóa cùng hồ sơ. Không thêm bảng/migration. SignalSummary chỉ đọc các trường đã lưu, NOT_RECORDED khi thiếu; metadata Fusion/g chưa lưu thuộc bước commit T010. [Biên adapter và dữ liệu US2](us2.md).
+
+## US3 · m14
+
+[Worker/snapshot](us3.md) thêm inference_results (một hàng cho một P1), khóa ngoại ghép tới ku_pins và nguồn của analysis_requests; chứa Technical JSON đóng, thiếu căn cứ, ID bằng chứng, generation, duration, thiết bị/kiểu số khi biết, phía ngưỡng nội bộ, thời gian/hạn và loại/đỉnh memory. model_predictions thêm inference_generation; trigger chỉ cho đúng generation còn chạy, cùng model/version/channel đã ghim trên đường non-fixture. Snapshot không cập nhật; hai predictions/P1/snapshot/state/outbox cùng transaction, cascade khi xóa hồ sơ. Tổng schema m14 là73 bảng; không tạo điểm/metadata cho hàng cũ. Device/dtype/memory thiếu giữ null/NOT_MEASURED.
+
+signals/v1 thêm AVAILABLE/fusion; Assessment đọc đúng snapshot v4.4. Không tính lại P1/g từ dữ liệu cũ. Bảng monitoring_events và service_heartbeats nhận môi trường inference-test/research riêng với fixture/production; memory_kind phân biệt JOB_COMMIT với PROCESS_HIGH_WATER, không đổi nghĩa RSS cũ. Public database local chưa nâng m14 trong lượt triển khai nhánh; chỉ schema thử cô lập.

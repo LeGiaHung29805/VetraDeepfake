@@ -334,11 +334,27 @@ export function Monitoring({ user, lost }: { user: User; lost: () => void }) {
             {data.groups.map((group, i) => (
               <article className="ops-group" key={i}>
                 <strong>
-                  {group.environment === 'fixture' ? 'Mẫu tổng hợp' : 'Nguồn thực'} ·{' '}
-                  {group.device.toUpperCase()} · {group.workers} worker
+                  {group.environment === 'fixture'
+                    ? 'Mẫu tổng hợp'
+                    : group.environment === 'inference-test'
+                      ? 'Kiểm thử dựng'
+                      : group.environment === 'research'
+                        ? 'Nghiên cứu'
+                        : group.environment === 'production'
+                          ? 'Nguồn thực'
+                          : 'Chưa xác định nguồn'}{' '}
+                  · {group.device.toUpperCase()} · {group.workers} worker
                 </strong>
                 <p>Gói · {group.model_id ?? 'Chưa gắn gói'}</p>
-                <p>RAM đỉnh tiến trình · {memory(group.ram_peak_bytes)}</p>
+                <p>
+                  {group.ram_reason === 'JOB_COMMIT'
+                    ? 'Bộ nhớ cam kết đỉnh của job'
+                    : group.ram_reason === 'MIXED_MEASUREMENTS'
+                      ? 'Bộ nhớ đỉnh · nhiều cách đo'
+                      : 'RAM đỉnh tiến trình'}
+                  {' · '}
+                  {memory(group.ram_peak_bytes)}
+                </p>
                 <p>
                   VRAM ·{' '}
                   {group.vram_reason === 'CPU_ONLY' ? 'Đo trên CPU' : memory(group.vram_peak_bytes)}

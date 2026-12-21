@@ -1,5 +1,35 @@
 # Tiếp tục train VetraDeepfake
 
+## 21/12/2026 · Merge010 US3 và review vào develop
+
+Merge no-ff fix/backend-010-worker-ui-review/9592390 (gồm bd11455) vào develop/1a766e5 theo yêu cầu. [Biên bản](../../reports/merge-backend-010-worker-develop.md). Không xung đột, index bằng nguồn trước thêm biên bản;297/297 backend/contracts đạt729.82s,19/19 frontend, build/typecheck2,88s/Ruff/42 checksum/diff qua. Không chạy lại UI; dùng bằng chứng review nguồn cùng mã. Chỉ push develop, verify remote và detached nhả branch; main165d326 giữ nguyên, giữ nhánh nguồn/cây E.
+
+Người dùng làm rõ chỉ hoàn thiện backend, chưa agent/mô hình. Bước tiếp theo đồng bộ public local m13→m14 sau backup/rehearsal và pytest kết thúc; chốt T013 báo cáo, để các ca mô hình thật chờ giai đoạn sau. Bước merge chưa DDL/DML public hoặc đổi preview5195/API8467. Backup chỉ đọc ngoài Git tại local postgres/backups/m14-*; helper artifacts/010-worker-merge/local_m14.py trong worktree merge, không chạy rehearsal/apply khi pytest chưa kết thúc. Preview vẫn từ worktree backend-010-worker-recovery/9592390, cùng mã sản phẩm.
+
+## 21/12/2026 · Review010 US3 trực tiếp trong Codex
+
+Nhánh fix/backend-010-worker-ui-review từ feature/backend-010-worker-recovery/bd11455. [Biên bản](../../reports/backend-010-worker-ui-review.md). CUA iab đã nối được; tab cũ trắng vì frontend/API dừng. Resume đúng schema m14 cũ, không reseed/public DDL/CA/install, không Chrome cá nhân hoặc agent/training. Đã thao tác Fusion M3/M4 đã lưu, B1/B2/NONE, refresh/offline/chuyển hồ sơ, ngắt API/worker RUNNING, phục hồi cùng mã và dashboard/trace/bộ nhớ.
+
+Sửa hai lỗi: workspace giữ item hồ sơ trước khi route đổi, nay item chỉ khớp requestId hiện tại nên cả UI/poll/lệnh đều không dùng ca cũ; NONE non-fixture đã đo nhưng bỏ monitoring_channels, nay ghi false/false cho hai kênh. Ca TDD NONE thất bại trước sửa, bốn mode đạt sau. Không backfill ca cũ; lọc hai ca mới từ17:10 để thấy1/2 kênh dùng được/0 chưa quan sát. Không đổi hợp đồng, schema hoặc Fusion math.
+
+71/71 backend/contracts đạt191,17s, gồm worker/comparison/signals/monitoring/lifecycle/load1/2/4 và contracts;19/19 frontend, build/typecheck2,99s, Ruff/Prettier/42 checksum/diff qua.41 bước HTTPS trên8 ca đạt, Decimal60/404/405/401/0 P1 thay đổi. Sáu snapshot trước review giữ nguyên byte. Ca ngắt thực phục hồi generation2/attempt2, đúng1 P1/1 snapshot/2 predictions/1 COMPLETED; tổng8 P1/8 snapshot,0 attempt. Cohort2 mới có1 retry, peak37,21MiB JOB_COMMIT, P95 total42.466ms gồm thời gian cố ý ngắt, không phải ML/A20/SLO. Public vetra/vetra_test vẫn m13/72. T012/T013 thật và001 T003 giữ mở gói/quyền/native/tham chiếu; 002/005 vẫn giới hạn.
+
+Preview https://localhost:5195/, owner review-010-worker/only-a-test-password; giữ tab owner ở Fusion ca đã phục hồi và tab operator lọc hai ca mới. API PID38568/session43396, Vite PID14212/session17159; kiểm listener/cmdline trước dừng. Worktree backend-010-worker-recovery, helper artifacts/010-us3/serve_worker_ui_review.py resume private-fixture.json; private-ui-controls.json đã về{} và worker chạy bình thường. private-ui-recovery/none.json giữ hai mã mới; metadata/tài khoản operator/TOTP ignored. Không reseed hoặc sửa P1 cũ để review lại.
+
+Commit/push đúng nhánh sửa, xác minh remote và detached nhả nhánh theo Agent.md worktree §5; giữ local/remote để người dùng review, không merge develop/main. Giữ cây E trên feature/003-six-phase-training và mọi thay đổi dở; chỉ thêm bàn giao/kinh nghiệm. Tiếp theo người dùng review bản sửa; suy luận thật vẫn cần gói và native adapter được duyệt, không suy nghiệm thu từ UI TEST_ONLY.
+
+## 21/12/2026 · Backend/010 US3 · Worker và phục hồi
+
+Đã merge/push fix/backend-010-signal-ui-review/262a14a vào develop/1a766e5 theo yêu cầu; main165d326 giữ nguyên. Tiếp tục trên feature/backend-010-worker-recovery từ develop, [biên bản US3](../../reports/backend-010-us3.md). T010/T011 có mã và TESTED_SYNTHETIC Windows CPU float32/một worker: runtime do backend đăng ký, heartbeat/generation, ghi predictions/P1/snapshot/state/outbox nguyên tử, dọn scratch/crash/reaper, comparison khóa trước và frontend đọc Fusion đã lưu/008 đúng nguồn và loại bộ nhớ. Không có native adapter mặc định, không sửa/chạy agent/training hoặc mở research/upload.
+
+Migration m14 thêm inference_results và generation guard: 73 bảng trên schema thử. Kiểm lại hai public vetra/vetra_test vẫn m13/72, không migrate public. API mới trả503/SCHEMA_UPGRADE_REQUIRED nếu schema cũ; nâng public cần quy trình backup/restore009 riêng. P1 cũ không backfill metadata. T012/T013 và001 T003 giữ mở phần thật; thiếu report/gói/quyền/native transform/tham chiếu. 002 UNSUPPORTED_PIN và005 NO_MANIFEST cho gói mới còn BLOCKED riêng.
+
+Lượt rộng296/296 đạt683,08s; sau sửa đọc đỉnh bộ nhớ cuối, kiểm lại worker/comparison/signals/giám sát/contracts50/50 đạt118,96s, không cộng các ca trùng. Frontend19/19, build/typecheck/Ruff/Prettier/42 checksum/diff qua.32 bước HTTPS cuối Vite→API đạt trên6 hồ sơ worker TEST_ONLY, M3/M4 Decimal60, bốn mode, quyền404 và0 P1 thay đổi;6 snapshot/0 attempt. P95 tổng6.987ms/n6 chỉ đo orchestration dựng, không phải ML/A20.
+
+Preview https://localhost:5195/ và /staff/#van-hanh, API8467; owner review-010-worker/only-a-test-password. API PID21692/session8917; Vite PID17936/session26378. Kiểm listener/cmdline trước dừng. Helper/metadata/tài khoản operator/TOTP ở artifacts/010-us3 ignored trong worktree backend-010-worker-recovery; resume private-fixture.json giữ schema hiện tại, bản trước refresh được lưu riêng. Chứng chỉ localhost sẵn có/kiểm trust và hostname, không CA/install; không dùng127.0.0.1 làm origin vì SAN không khớp. Preview5194 cũ giữ nguyên.
+
+getBrowser(iab) vẫn Local browser access is unavailable for this chat; inventory browsers rỗng, open_in_codex queued. UI trực quan US3 còn BLOCKED, không nhận HTTP là review DOM/ảnh/focus và không mở Chrome cá nhân. Tiếp theo nối browser, review Chi tiết kỹ thuật/Fusion và dashboard; nhận gói duyệt để hoàn thiện native và nghiệm thu thật. Commit/push đúng nhánh US3, xác minh remote rồi detached nhả nhánh theo Agent.md của worktree §5; để người dùng review, không merge US3 vào develop/main. Giữ cây E và mọi thay đổi dở của người dùng.
+
 ## 21/12/2026 · Merge010 US2 và sửa UI vào develop
 
 Merge no-ff fix/backend-010-signal-ui-review/262a14a vào develop/a7eb0d4 theo yêu cầu; gồm US2/fdf2007. [Biên bản](../../reports/merge-backend-010-signals-develop.md). Không xung đột, mã sản phẩm bằng cây nguồn.112/112 backend/contracts đạt111,69s;16/16 frontend, build/typecheck/42 checksum/diff qua. Chỉ push develop/đối chiếu remote và detached nhả branch, main165d326 giữ nguyên. Không migration/public DML/agent/training/CA hoặc đổi preview5194. Yêu cầu còn lại: làm tiếp specs010 US3 trên feature mới từ develop sau merge; gói/loader thật vẫn BLOCKED. Giữ cây E đang có thay đổi.

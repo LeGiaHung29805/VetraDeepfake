@@ -10,6 +10,7 @@ T001–T002 mở đường kiểm bằng mẫu cho T004–T007. T003 phụ thu�
   - Kiểm tra · Gửi fixture hợp lệ nhận request_id; tệp bị từ chối không vào hàng đợi.
 - [ ] T003 [US1] FR-03 · SC-03 · Trong backend/app/jobs/runner.py nối worker với bộ suy luận [010](../010-inference-integration/plan.md); lưu kết quả và snapshot phiên bản trong một giao dịch; xử lý hủy và thu hồi tệp.
   - Kiểm tra · Poll job thấy trạng thái cuối; retry sau sự cố không nhân bản kết quả; DELETE 202 không cho worker hồi sinh hồ sơ.
+  - Tiến độ 010 US3: đã nối run_inference_once, snapshot m14, heartbeat/generation/ghi nguyên tử/dọn crash; IN05–07 dựng và HTTPS thử đã đạt. Chỉ Windows CPU/một worker TEST_ONLY; không có native adapter mặc định. Giữ T003 mở tới khi 010 T012 được kiểm trên gói/clip được duyệt. [Bằng chứng](../../../reports/backend-010-us3.md).
 - [x] T004 [US1] FR-04 · SC-04 · Kiểm lịch sử phân trang và ánh xạ lỗi tại tests/contracts/test_analysis_api.py.
   - Kiểm tra · Response khớp Assessment/Page/Error và phân biệt trạng thái job với technical.status.
 

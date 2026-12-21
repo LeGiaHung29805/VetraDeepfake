@@ -8,11 +8,11 @@ Tích hợp trong môi trường nghiên cứu cô lập, dùng video ngoài tra
 
 ## Technical Context
 
-Dùng nền Python, PostgreSQL m12 và migration cộng thêm m13 cho US1, FastAPI và worker của 001. [Tích hợp US1](integration.md) ghi phần đã kiểm bằng dữ liệu dựng và phần thật còn chặn. Khóa phiên bản môi trường suy luận riêng, gồm decoder và thư viện mô hình. Một worker trên thiết bị đích ban đầu. Cấu hình rõ CPU hoặc GPU, kiểu số, thời hạn job, hạn lease, nhịp gia hạn, số lần thử, RAM, VRAM và dung lượng tạm trước chạy. Không tự đổi thiết bị hay giảm FPS khi hết bộ nhớ.
+Dùng nền Python, PostgreSQL m12→m13 cho US1 và m14 cho snapshot/worker US3, FastAPI và worker của001. [Tích hợp US1](integration.md), [US2](us2.md) và [US3](us3.md) ghi rõ kiểm dựng và phần thật còn chặn. Khóa phiên bản môi trường suy luận riêng, gồm decoder và thư viện mô hình. Một worker trên thiết bị đích ban đầu. Cấu hình rõ CPU hoặc GPU, kiểu số, thời hạn job, hạn lease, nhịp gia hạn, số lần thử, RAM, VRAM và dung lượng tạm trước chạy. Không tự đổi thiết bị hay giảm FPS khi hết bộ nhớ. US3 hiện chỉ có executor CPU Windows cho TEST_ONLY; GPU/nền tảng khác và gói thật chưa mở.
 
 ## Constitution Check
 
-Trước tích hợp kiểm quyền nguồn, không đưa clip, trọng số hoặc cache vào Git. Sau thiết kế kiểm IN01–IN07 về tái lập, P1 bất biến, quyền, hợp đồng và bằng chứng riêng từng bước. Chỉ thay đổi giao diện qua hợp đồng và ca tương thích. US1/US2 có bộ kiểm IN01–05 dựng; [US2](us2.md) có cổng native adapter, numeric Fusion, compose và đọc chi tiết. Loader/transform/gói thật và IN06–07 vẫn chờ.
+Trước tích hợp kiểm quyền nguồn, không đưa clip, trọng số hoặc cache vào Git. Sau thiết kế kiểm IN01–IN07 về tái lập, P1 bất biến, quyền, hợp đồng và bằng chứng riêng từng bước. Chỉ thay đổi giao diện qua hợp đồng và ca tương thích. US1/US2 có IN01–05 dựng; US3 bổ sung kiểm worker/IN06, bộ đối chiếu/008 cho IN07 bằng số dựng. Native loader/transform, clip tham chiếu và nghiệm thu thật vẫn chờ; không thay phần thật bằng thành công của mẫu.
 
 ## Project Structure
 

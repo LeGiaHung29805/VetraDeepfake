@@ -93,9 +93,15 @@ def create_app(
         if req.url.path.startswith(("/api/", "/web/api/")) and not req.url.path.endswith("/health"):
             try:
                 with db.connect() as connection:
-                    gate = one(connection, "SELECT state FROM recovery_state WHERE singleton")
+                    gate = one(
+                        connection,
+                        """SELECT state,to_regclass('inference_results') IS NOT NULL
+                        AS inference_schema FROM recovery_state WHERE singleton""",
+                    )
                 if not gate or gate.state != "READY":
                     return error(Problem(503, "RECOVERY_PENDING"))
+                if not gate.inference_schema:
+                    return error(Problem(503, "SCHEMA_UPGRADE_REQUIRED"))
             except SQLAlchemyError:
                 return error(Problem(503, "STORAGE"))
         if req.method in ("PUT", "POST", "DELETE"):
