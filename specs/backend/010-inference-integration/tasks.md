@@ -1,17 +1,19 @@
 # Công việc 010 · Tích hợp suy luận
 
-[Spec](spec.md) · [Plan](plan.md) · [IN01–07](quickstart.md) · Đường dẫn tính từ gốc repo. Chưa triển khai.
+[Spec](spec.md) · [Plan](plan.md) · [IN01–07](quickstart.md) · [Triển khai US1](integration.md) · Đường dẫn tính từ gốc repo. US1 có mã và kiểm dựng; chưa nghiệm thu suy luận thật.
 
 ## 1. Chuẩn bị
-- [ ] T001 FR-01 · Kiểm biên bản training/004 T009 và quyền trong reports/fusion-evaluation.md. Ghi phạm vi và tình trạng thiếu gói vào reports/acceptance.md.
+- [x] T001 FR-01 · Kiểm biên bản training/004 T009 và quyền trong reports/fusion-evaluation.md. Ghi phạm vi và tình trạng thiếu gói vào reports/acceptance.md. **Đã audit: thiếu báo cáo/gói duyệt, BLOCKED kiểm thật; không xác nhận quyền từ dữ liệu dựng.**
 
 ## 2. Điều kiện chung
-- [ ] T002 FR-01, FR-06 · Tách cấu hình thử, kho và giới hạn tài nguyên ở backend/app/inference/config.py. Từ chối cấu hình thiếu hoặc lẫn fixture.
+- [x] T002 FR-01, FR-06 · Tách cấu hình thử, kho và giới hạn tài nguyên ở backend/app/inference/config.py. Từ chối cấu hình thiếu hoặc lẫn fixture. **Đã kiểm cấu hình/I/O kho; thực thi hạn RAM/VRAM và probe thiết bị khi chạy mô hình thuộc T006/T010.**
 
 ## 3. US1 · Chỉ nhận đúng gói
 - [ ] T003 [P] [US1] FR-01 · Kiểm đầu vào tại backend/app/inference/bundle.py theo [data-model.md](data-model.md) `Bundle.identity`, `Bundle.branches` và `Bundle.fusion`. Kiểm hash trước nạp và probe khi ready.
-- [ ] T004 [P] [US1] FR-02 · Ghim và lọc đúng môi trường tại backend/app/analysis/store.py và backend/app/jobs/leases.py theo [data-model.md](data-model.md) `Job.pin`. Giữ bản cũ qua đổi con trỏ.
+- [x] T004 [P] [US1] FR-02 · Ghim và lọc đúng môi trường tại backend/app/analysis/store.py và backend/app/jobs/leases.py theo [data-model.md](data-model.md) `Job.pin`. Giữ bản cũ qua đổi con trỏ. **TESTED_SYNTHETIC; chưa mở nhận hoặc chạy media thật.**
 - [ ] T005 [US1] SC-01, SC-02 · Chạy IN01–02 tại backend/tests/test_inference_bundle.py, gồm gói sai và job khác môi trường.
+
+T003 đã có schema/kiểm dữ liệu, hash artifact, dấu duyệt ngoài gói và probe kho/registry ở ready; không nạp mô hình. T005 đã có IN01–02 TESTED_SYNTHETIC, gồm A→B→A, revoke, tranh chấp bản ghim và cách ly môi trường. Giữ hai checkbox mở vì chưa có gói được duyệt để kiểm loader/probe ready thật. Không thay phần thật bằng fixture. [Bằng chứng và giới hạn](../../../reports/backend-010-us1.md).
 
 ## 4. US2 · Tái lập tín hiệu và P1
 - [ ] T006 [P] [US2] FR-03 · Tái lập biến đổi và điểm từng kênh trong backend/app/inference/channels.py theo [data-model.md](data-model.md) `Measurement.channels`.

@@ -1,3 +1,18 @@
+## 21/12/2026 · Backend/010 T001–T005, chuẩn bị US1
+
+[Biên bản](backend-010-us1.md) · [Tích hợp](../specs/backend/010-inference-integration/integration.md). Đã audit training/004 T009: chưa có reports/fusion-evaluation.md hoặc gói cuối/quyền/bản duyệt để đối chiếu. Không thay đổi hoặc chạy agent/training. Không xác nhận quyền thật từ byte dựng.
+
+| Phạm vi | Tình trạng |
+|---|---|
+| T001 audit, T002 cấu hình/kho, T004 pin/hash/môi trường/lease | Đã triển khai; kiểm bằng dữ liệu dựng |
+| T003 kiểm schema/hash/quyền ngoài gói, T005 IN01–02 và frontend | Có mã và kiểm TESTED_SYNTHETIC; giữ mở nghiệm thu loader/probe/gói thật |
+| T003/T005 trên gói được duyệt | BLOCKED: thiếu báo cáo/quyền/gói, chưa có bộ nạp mô hình thật |
+| T006–T013, IN03–07 | NOT_RUN, ngoài yêu cầu lượt này |
+
+m13 không thêm bảng, không đổi P1/bản chốt. Metadata/artifact VERIFIED không mở suy luận hoặc video riêng; runtime_ready/private_media_enabled luôn false. Kết quả kiểm, migration và review giao diện được ghi riêng trong biên bản, không suy nghiệm thu toàn bộ từ fixture.
+
+---
+
 # Nghiệm thu Vetra
 
 ## 20/12/2026 · Backend001 · TESTED_UI trong Codex

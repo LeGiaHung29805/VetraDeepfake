@@ -118,6 +118,11 @@ test('known pre-admission errors preserve their reason and retry interval', () =
     [503, 'MISSING_BUNDLE', 12],
     [503, 'POLICY_UNAVAILABLE', 7],
     [503, 'PRIVATE_STORAGE_UNAVAILABLE', 2],
+    [503, 'INFERENCE_CONFIG_MISSING', 10],
+    [503, 'INFERENCE_RUNTIME_NOT_INTEGRATED', 10],
+    [503, 'BUNDLE_REVOKED', 10],
+    [503, 'BUNDLE_HASH_MISMATCH', 10],
+    [503, 'HANDOFF_REPORT_MISMATCH', 10],
     [409, 'CONFLICT', undefined],
     [401, 'AUTH', undefined],
   ]) {

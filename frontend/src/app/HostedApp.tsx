@@ -13,6 +13,7 @@ import { Status } from '../shared/Status'
 import { UserHelp, useVeePreferences } from './UserHelp'
 import { RetentionDialog, DeletionStatus, DeletionHistory } from '../shared/retention'
 import './hosted.css'
+import { InferenceReadiness } from '../shared/InferenceReadiness'
 const labels: Record<string, string> = {
   QUEUED: 'Đang chờ',
   RUNNING: 'Đang phân tích',
@@ -170,6 +171,7 @@ export default function HostedApp() {
                 ? 'Chọn một tình huống để mở hồ sơ của bạn.'
                 : 'Đăng nhập để lưu và tiếp tục hồ sơ.'}
             </p>
+            {user && <InferenceReadiness user={user} />}
             {busy && (
               <div className="vee-service-status" role="status">
                 {workspace.veeState && <Vee state={workspace.veeState} />}
@@ -218,9 +220,7 @@ export default function HostedApp() {
             open={(receipt) => void workspace.openReceipt(receipt)}
             more={() => void workspace.moreReceipts()}
           />
-          <p>
-            Tiếp tục xác minh hoặc xem lại hướng dẫn đã chốt. Hồ sơ thử được giữ tối đa 7 ngày.
-          </p>
+          <p>Tiếp tục xác minh hoặc xem lại hướng dẫn đã chốt. Hồ sơ thử được giữ tối đa 7 ngày.</p>
           {workspace.busy && !workspace.page.items.length ? (
             <Status message="Đang tải lịch sử…" />
           ) : !workspace.page.items.length ? (
@@ -300,9 +300,9 @@ export default function HostedApp() {
                   <em>trước khi tin.</em>
                 </h1>
                 <p>
-                  Cùng Vee xem lại lời nhắn, bổ sung ngữ cảnh và tìm hành động phù hợp. Bắt đầu
-                  với sáu tình huống mẫu. Kết quả giúp bạn chọn bước xác minh tiếp theo. Danh
-                  tính người gửi cần được xác minh riêng.
+                  Cùng Vee xem lại lời nhắn, bổ sung ngữ cảnh và tìm hành động phù hợp. Bắt đầu với
+                  sáu tình huống mẫu. Kết quả giúp bạn chọn bước xác minh tiếp theo. Danh tính người
+                  gửi cần được xác minh riêng.
                 </p>
                 <a href="#mau" className="primary">
                   Cùng Vee kiểm chứng

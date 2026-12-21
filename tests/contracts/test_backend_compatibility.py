@@ -135,6 +135,18 @@ def test_ct01_ct02_ct08():
         assert set(paths[path]) == {"get"}
         assert paths[path]["get"]["security"] == [{"bearerAuth": []}]
     extras -= foundation
+    inference = {
+        "/api/v1/deepfake/inference/readiness",
+        "/api/v1/admin/inference/readiness",
+    }
+    assert inference <= extras
+    for path in inference:
+        assert set(paths[path]) == {"get"}
+        assert paths[path]["get"]["security"] == [{"bearerAuth": []}]
+        assert paths[path]["get"]["responses"]["200"]["content"]["application/json"][
+            "schema"
+        ] == {"$ref": "#/components/schemas/InferenceReadiness"}
+    extras -= inference
     assert len(extras) == 14
     assert {
         p.rsplit("/", 1)[1]

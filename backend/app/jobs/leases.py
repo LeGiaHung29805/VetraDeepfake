@@ -5,29 +5,57 @@ from ..storage.db import execute, one
 from ..storage.transactions import Problem, emit, now
 
 
-def claim(c, worker, *, at=None, synthetic_only=False):
+def claim(c, worker, *, at=None, synthetic_only=True, environment="fixture", verify_bundle=None):
     at = at or now()
+    if environment not in ("fixture", "inference-test", "research"):
+        raise Problem(503, "INFERENCE_ENVIRONMENT_INVALID")
+    if environment != "fixture" and verify_bundle is None:
+        raise Problem(503, "INFERENCE_BUNDLE_CHECK_REQUIRED")
     if not one(c, "SELECT 1 FROM recovery_state WHERE singleton AND state='READY'"):
         return None
-    while True:
+    query = """SELECT r.request_id,r.deadline,l.attempt,l.attempt_limit,l.lease_seconds,l.heartbeat_seconds,p.bundle_id,p.environment,
+         p.bundle_manifest_hash,r.synthetic FROM analysis_requests r
+         JOIN job_leases l USING(request_id) JOIN ku_pins p USING(request_id)
+         JOIN model_bundles b ON b.bundle_id=p.bundle_id AND b.manifest_hash=p.bundle_manifest_hash
+         WHERE r.synthetic=:synthetic_only AND b.synthetic=r.synthetic AND p.environment=:env
+         AND r.deleted_at IS NULL AND r.expires_at>:at AND l.available_at<=:at
+         AND (CAST(:id AS uuid) IS NULL OR r.request_id=:id)
+         AND (r.state='QUEUED' OR (r.state='RUNNING' AND l.lease_until<=:at))
+         ORDER BY r.created_at,r.request_id LIMIT 1"""
+    # Bound verification/row locks per poll even when a whole bundle is withdrawn.
+    for _ in range(32):
+        candidate = one(c, query, at=at, env=environment, synthetic_only=synthetic_only, id=None)
+        if not candidate:
+            return None
+        unavailable = False
+        # File integrity checks happen before acquiring the case row lock.
+        if (
+            verify_bundle
+            and candidate.deadline > at
+            and candidate.attempt < candidate.attempt_limit
+        ):
+            try:
+                verify_bundle(c, candidate.bundle_id)
+            except Problem:
+                unavailable = True
         job = one(
             c,
-            """SELECT r.request_id,r.deadline,l.attempt,p.bundle_id FROM analysis_requests r
-         JOIN job_leases l USING(request_id) JOIN ku_pins p USING(request_id)
-         WHERE (NOT :synthetic_only OR r.synthetic) AND r.deleted_at IS NULL AND r.expires_at>:at AND l.available_at<=:at
-         AND (r.state='QUEUED' OR (r.state='RUNNING' AND l.lease_until<=:at))
-         ORDER BY r.created_at,r.request_id LIMIT 1 FOR UPDATE OF r SKIP LOCKED""",
+            query + " FOR UPDATE OF r SKIP LOCKED",
             at=at,
+            env=environment,
             synthetic_only=synthetic_only,
+            id=candidate.request_id,
         )
         if not job:
+            # Another worker won this candidate; retry on the next bounded poll.
             return None
         r = job.request_id
-        if job.deadline <= at or job.attempt >= 3:
+        if job.deadline <= at or job.attempt >= job.attempt_limit or unavailable:
             execute(
                 c,
-                "UPDATE analysis_requests SET state='FAILED',reason_code='TIMEOUT' WHERE request_id=:r",
+                "UPDATE analysis_requests SET state='FAILED',reason_code=:reason WHERE request_id=:r",
                 r=r,
+                reason="BUNDLE_UNAVAILABLE" if unavailable else "TIMEOUT",
             )
             emit(c, r, "FAILED")
             continue
@@ -39,13 +67,19 @@ def claim(c, worker, *, at=None, synthetic_only=False):
         lease = one(
             c,
             """UPDATE job_leases SET generation=generation+1,attempt=attempt+1,
-        worker_id=:w,lease_until=:end,heartbeat_at=:at WHERE request_id=:r
-        RETURNING request_id,generation,worker_id,:b AS bundle_id""",
+            worker_id=:w,lease_until=:end,heartbeat_at=:at WHERE request_id=:r
+            RETURNING request_id,generation,worker_id,:b AS bundle_id,:env AS environment,
+            :hash AS bundle_manifest_hash,:syn AS synthetic,:lease AS lease_seconds,:heartbeat AS heartbeat_seconds""",
             w=worker,
             r=r,
             at=at,
-            end=min(job.deadline, at + timedelta(seconds=30)),
+            end=min(job.deadline, at + timedelta(seconds=job.lease_seconds)),
             b=job.bundle_id,
+            env=job.environment,
+            hash=job.bundle_manifest_hash,
+            syn=job.synthetic,
+            lease=job.lease_seconds,
+            heartbeat=job.heartbeat_seconds,
         )
         telemetry.optional(
             c,
@@ -62,42 +96,50 @@ def claim(c, worker, *, at=None, synthetic_only=False):
         return lease
 
 
-def check(c, job, at):
+def check(c, job, at, verify_bundle=None):
     if not one(c, "SELECT 1 FROM recovery_state WHERE singleton AND state='READY'"):
         raise Problem(503, "RECOVERY_PENDING")
+    if job.environment != "fixture":
+        if verify_bundle is None:
+            raise Problem(503, "INFERENCE_BUNDLE_CHECK_REQUIRED")
+        verify_bundle(c, job.bundle_id)
     pin = one(
         c,
-        """SELECT r.deadline,b.calibration_version FROM analysis_requests r JOIN job_leases l USING(request_id)
+        """SELECT r.deadline,b.calibration_version,l.lease_seconds FROM analysis_requests r JOIN job_leases l USING(request_id)
     JOIN ku_pins p USING(request_id) JOIN model_bundles b USING(bundle_id)
     WHERE request_id=:r AND r.deleted_at IS NULL AND r.expires_at>:at AND r.deadline>:at
     AND state='RUNNING' AND generation=:g AND worker_id=:w AND lease_until>:at AND p.bundle_id=:b
+    AND p.environment=:env AND p.bundle_manifest_hash=:hash AND b.manifest_hash=:hash AND r.synthetic=:syn AND b.synthetic=:syn
     FOR UPDATE OF r,l""",
         r=job.request_id,
         at=at,
         g=job.generation,
         w=job.worker_id,
         b=job.bundle_id,
+        env=job.environment,
+        hash=job.bundle_manifest_hash,
+        syn=job.synthetic,
     )
     if not pin:
         raise Problem(409, "LEASE_LOST")
     return pin
 
 
-def heartbeat(c, job, *, at=None):
+def heartbeat(c, job, *, at=None, verify_bundle=None):
     at = at or now()
-    pin = check(c, job, at)
+    pin = check(c, job, at, verify_bundle)
     execute(
         c,
         "UPDATE job_leases SET heartbeat_at=:at,lease_until=:end WHERE request_id=:r",
         at=at,
-        end=min(pin.deadline, at + timedelta(seconds=30)),
+        end=min(pin.deadline, at + timedelta(seconds=pin.lease_seconds)),
         r=job.request_id,
     )
 
 
-def complete(c, job, measurement, *, at=None, failure="INFERENCE_FAILED"):
+def complete(c, job, measurement, *, at=None, failure="INFERENCE_FAILED", verify_bundle=None):
     at = at or now()
-    pin = check(c, job, at)
+    pin = check(c, job, at, verify_bundle)
     r = job.request_id
     if measurement is not None:
         if measurement.get("score") is not None and (

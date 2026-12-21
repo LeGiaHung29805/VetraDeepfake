@@ -1,5 +1,15 @@
 # Tiếp tục train VetraDeepfake
 
+## 21/12/2026 · Backend/010 US1 · Cổng gói và pin
+
+Nhánh `feature/backend-010-model-bundle-gates` từ `fix/backend-001-codex-live-review`/88c17ec, giữ UI gửi mẫu mới nhất; chưa merge develop/main. [Biên bản](../../reports/backend-010-us1.md). Đã có config/kho riêng, sidecar/hash/dấu duyệt ngoài gói, registry CAS, pin request/bundle/hash/env/nguồn bất biến, m13/lease budget, readiness owner/operator và frontend. T001 audit thiếu reports/fusion-evaluation.md; T002/T004 kiểm dựng đạt. T003/T005 có cổng kiểm và IN01–02 TESTED_SYNTHETIC, giữ mở loader/probe/gói thật. T006–T013 chưa làm; không đổi agent/training hoặc mở private upload/models/promote.
+
+Kiểm rộng225 đạt/2 lỗi/9 browser opt-in bỏ qua trong589,34s; sửa fixture DB06 và inventory hai route. Kiểm lại58 backend (36 ca010) đạt, contracts8/8 đạt8,66s ở tiến trình mới.232 ca riêng biệt đạt qua các lượt, không phải một lượt232/232. Build/typecheck, API frontend8/8, config local4/4, Ruff/Prettier/42 checksum/diff qua.16 bước HTTPS Vite→API gồm login/ready/gửi mẫu/retry cùng mã/COMPLETED/logout/operator VERIFIED nhưng runtime/private=false. CUA iab lại unavailable, browsers rỗng; open_in_codex queued, chưa kiểm UI trực quan, không Chrome cá nhân.
+
+Đã dump/kiểm TOC551 mục mỗi DB trước nâng hai public schema m13/72 bảng/READY; vetra giữ3 hồ sơ/3 P1, vetra_test giữ0/0. Backup ngoài Git tại `%LOCALAPPDATA%/VetraDeepfake/postgres/backups/m13-20261221T035740Z/`, SHA trong biên bản. Không restore. Preview https://localhost:5193/ và /staff/#van-hanh qua API8465 ở worktree backend-010-bundle-readiness; schema thử riêng, helper/metadata ignored artifacts/010-review. Owner review-010/only-a-test-password; operator/TOTP chỉ file private-fixture.json. API exec49649/PID36360, Vite exec38247/PID3488; kiểm listener/cmdline trước dừng, giữ preview cũ khác cổng.
+
+Kết thúc commit/push đúng phạm vi, xác minh remote và detached worktree Codex nhả nhánh theo Agent.md §5; chờ review, không merge. Cây E: có training người dùng đang dở, chỉ thêm bàn giao/kinh nghiệm, không switch/stash/reset/stage cây đó. Tiếp theo nối lại tab Codex kiểm bố cục/focus, nhận gói duyệt để đóng phần thật T003/T005 và tiếp tục T006 khi được yêu cầu.
+
 ## 20/12/2026 · Đã review001 trực tiếp trong Codex
 
 Nhánh `fix/backend-001-codex-live-review` từ develop574729c, [báo cáo](../../reports/backend-001-codex-live-review.md). Browser iab đã nối được sau restart. Bật lại Postgres/API/Vite cũ trên schema thử, tạo tab mới cùng browser để thoát trang preview lỗi cũ; không Chrome cá nhân/CA/migration public. Đã thao tác UI gửi01, giữ02 để03 bị429/countdown, lỗi giữ qua30giây,503→retry, Escape busy/idle, hai lần dừng API sau commit202 và retry đúng mã, đóng/mở lại modal vẫn cùng mã, polling giữ ca và tự phục hồi.0 hồ sơ thừa do retry,1 P1;08 ABSTAIN/14 COMPLETED. Adapter frontend mới chỉ tại POST phân biệt chưa rõ tiếp nhận, giữ key/Retry-After hoặc chờ5giây; nút lỗi đổi Đóng thông báo để không hiểu nhầm đã hủy job. Không đổi backend/DB/agent/training.

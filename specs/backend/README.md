@@ -1,5 +1,7 @@
 # Backend · Kế hoạch cho đề tài VetraDeepfake
 
+**Backend/010 US1** · [Kiểm gói và ghim phiên bản](010-inference-integration/integration.md): cấu hình riêng, schema sidecar, hash/dấu duyệt ngoài gói, registry CAS, m13 và frontend readiness. IN01–02 kiểm bằng dữ liệu dựng; thiếu báo cáo/gói được duyệt và loader/probe thật nên T003/T005 giữ mở phần thật. T006–T013 chưa triển khai. [Bằng chứng](../../reports/backend-010-us1.md).
+
 **Backend/009 T021–T024** · [Tích hợp](009-backend-foundation/integration.md): hợp đồng máy đọc API/web, thông báo hạn trước gửi, receipt xóa và diễn tập nâng m11/phục hồi cô lập. Frontend đọc cùng policy và trạng thái dọn. [Bằng chứng và giới hạn](../../reports/backend-009-completion.md). Chỉ dữ liệu tổng hợp; models/promote vẫn bị chặn theo điều kiện vận hành.
 
 **Backend/003 T001–T008** · [Quy trình quản trị tri thức](003-knowledge-release/workflow.md), m10: nguồn, scan, biên tập/riêng tư/test/duyệt, build/publish/revoke/rollback và frontend. Giữ reader/CLI US3 và pin cũ. [Bằng chứng](../../reports/knowledge-management-workflow.md); nguồn tổng hợp, connector thật và tải lớn chưa nghiệm thu.
@@ -26,7 +28,7 @@ Mục tiêu vòng đầu là tái lập kết quả hình và tiếng trên vide
 
 ## Bằng chứng và điều kiện chuyển bước
 
-- **Hiện có** · 009 m11, 004, 001, 002, phần xem tại máy của 005 và [điều tra/phân trang trong tổ chức của 006 m12](006-case-investigation/tasks.md) đã có kiểm thử cục bộ với PostgreSQL và Chromium, chỉ sáu MP4 tổng hợp, điểm theo kịch bản và câu hỏi cố định. Nhãn ASR/OCR trên mẫu là minh họa. 007 và 008 đã kiểm dịch vụ trên mẫu; phần media từ xa, tải và vận hành đầy đủ vẫn chưa nghiệm thu. 010 mới là kế hoạch. Xem [trạng thái từng nhóm ca](contract-tests.md).
+- **Hiện có** · 009 m11, 004, 001, 002, phần xem tại máy của 005 và [điều tra/phân trang trong tổ chức của 006 m12](006-case-investigation/tasks.md) đã có kiểm thử cục bộ với PostgreSQL và Chromium, chỉ sáu MP4 tổng hợp, điểm theo kịch bản và câu hỏi cố định. Nhãn ASR/OCR trên mẫu là minh họa. 007 và 008 đã kiểm dịch vụ trên mẫu; phần media từ xa, tải và vận hành đầy đủ vẫn chưa nghiệm thu. 010 US1 đã có cổng kiểm gói/ghim và IN01–02 dựng, chưa nghiệm thu suy luận thật. Xem [trạng thái từng nhóm ca](contract-tests.md).
 - **Đối chiếu nội bộ** · Chỉ dùng clip ngoài train có quyền, kho cô lập và thời hạn được phép cho lần đo. Kiểm [IN01–07](010-inference-integration/quickstart.md). Ghi riêng phần 002/005 chưa nối. Không dùng kết quả mẫu hay phép tái lập để khẳng định chất lượng cảnh báo.
 - **Trước nhận tệp cá nhân** · Cần quyết định bằng văn bản về [hạn và xóa](009-backend-foundation/lifecycle.md), thông báo trước gửi, kiểm quyền, kho riêng, dọn và phục hồi, gói đã duyệt và kiểm tải A20. Chỉ bật đọc từ xa sau EV01–04. Quyền xem không kéo dài hạn lưu. Thiếu điều kiện thì vẫn đóng đường tương ứng.
 - **Thí điểm** · [Operations/001](../operations/001-operations-acceptance/spec.md) quyết định theo G2/G5, chất lượng, tải, quyền, rollback và hồi quy 26 thao tác. Các phần hoãn vẫn phải báo NOT_RUN hoặc BLOCKED khi đánh giá toàn bộ ENG03.

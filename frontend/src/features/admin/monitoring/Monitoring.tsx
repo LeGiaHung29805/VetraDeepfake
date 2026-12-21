@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { call, ApiError, accept, monitoring, type User, type Overview, type Trace } from './api'
 import './monitoring.css'
+import { InferenceReadiness } from '../../../shared/InferenceReadiness'
 
 const initial = 'synthetic=true'
 const sources: Record<string, string> = {
@@ -167,6 +168,7 @@ export function Monitoring({ user, lost }: { user: User; lost: () => void }) {
         </button>
       </div>
       <p>Chỉ số của hồ sơ còn thời hạn trong tổ chức. Ca mẫu và ca thực được theo dõi riêng.</p>
+      <InferenceReadiness user={user} operator lost={lost} />
       <form className="ops-filters" onSubmit={submit}>
         <label>
           Nguồn dữ liệu

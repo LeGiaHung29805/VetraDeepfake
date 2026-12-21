@@ -3064,6 +3064,218 @@
         ]
       }
     },
+    "/web/api/v1/deepfake/inference/readiness": {
+      "get": {
+        "tags": [
+          "Inference readiness"
+        ],
+        "summary": "Status",
+        "operationId": "web_status_api_v1_deepfake_inference_readiness_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InferenceReadiness"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "userSession": []
+          }
+        ]
+      }
+    },
+    "/web/api/v1/admin/inference/readiness": {
+      "get": {
+        "tags": [
+          "Inference readiness"
+        ],
+        "summary": "Status",
+        "operationId": "web_status_api_v1_admin_inference_readiness_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InferenceReadiness"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "staffSession": []
+          }
+        ]
+      }
+    },
     "/web/api/v1/deepfake/assessments/{request_id}/knowledge": {
       "get": {
         "tags": [
@@ -8465,6 +8677,122 @@
           "media"
         ],
         "title": "HumanReviewSources"
+      },
+      "InferenceReadiness": {
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "const": "inference-readiness/v1",
+            "title": "Schema Version",
+            "default": "inference-readiness/v1"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "fixture",
+              "real"
+            ],
+            "title": "Mode"
+          },
+          "state": {
+            "type": "string",
+            "const": "BLOCKED",
+            "title": "State",
+            "default": "BLOCKED"
+          },
+          "sample_mode": {
+            "type": "boolean",
+            "title": "Sample Mode"
+          },
+          "private_media_enabled": {
+            "type": "boolean",
+            "const": false,
+            "title": "Private Media Enabled",
+            "default": false
+          },
+          "runtime_ready": {
+            "type": "boolean",
+            "const": false,
+            "title": "Runtime Ready",
+            "default": false
+          },
+          "config_state": {
+            "type": "string",
+            "enum": [
+              "MISSING",
+              "INVALID",
+              "VALID"
+            ],
+            "title": "Config State",
+            "default": "MISSING"
+          },
+          "handoff_state": {
+            "type": "string",
+            "enum": [
+              "MISSING",
+              "PRESENT",
+              "VERIFIED"
+            ],
+            "title": "Handoff State",
+            "default": "MISSING"
+          },
+          "bundle_state": {
+            "type": "string",
+            "enum": [
+              "MISSING",
+              "REGISTERED",
+              "VERIFIED",
+              "INVALID"
+            ],
+            "title": "Bundle State",
+            "default": "MISSING"
+          },
+          "environment": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "research",
+                  "inference-test"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Environment"
+          },
+          "device": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "cpu",
+                  "cuda"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mode",
+          "sample_mode",
+          "reasons"
+        ],
+        "title": "InferenceReadiness"
       },
       "Login": {
         "properties": {
