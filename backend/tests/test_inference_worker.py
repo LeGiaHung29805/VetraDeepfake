@@ -219,6 +219,15 @@ def test_snapshot_preserves_all_modes_and_has_database_guards(env, tmp_path, mod
         commit(c, job, ctx, s.bundle, channels)
     with env.app.connect() as c:
         data = signals(c, env.a, r)
+        observed = dict(
+            execute(
+                c, "SELECT channel,usable FROM monitoring_channels WHERE request_id=:r", r=r
+            ).all()
+        )
+    assert observed == {
+        "visual": mode in {"B1", "B3"},
+        "audio": mode in {"B2", "B3"},
+    }
     assert data.mode == mode and data.source == "TEST_ONLY"
     assert data.fusion_state == ("AVAILABLE" if mode == "B3" else "NOT_APPLICABLE")
     assert (data.fusion is not None) == (mode == "B3")

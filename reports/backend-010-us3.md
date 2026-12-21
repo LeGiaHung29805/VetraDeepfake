@@ -1,5 +1,7 @@
 # Backend/010 US3 · Worker và phục hồi
 
+**Review tiếp nối:** [Đã review trực tiếp trong Codex](backend-010-worker-ui-review.md), sửa chuyển hồ sơ khi mất kết nối và cách ghi quan sát NONE. Nội dung dưới giữ bằng chứng và giới hạn của lượt triển khai ban đầu.
+
 21/12/2026 · Nhánh `feature/backend-010-worker-recovery` từ develop/1a766e5, sau khi merge fix/backend-010-signal-ui-review/262a14a theo yêu cầu. [Biên bản merge](merge-backend-010-signals-develop.md). Phần US3 được bàn giao riêng để review, không merge vào develop/main. [Thiết kế và giới hạn](../specs/backend/010-inference-integration/us3.md).
 
 T010/T011 đã triển khai và kiểm **TESTED_SYNTHETIC**. T012 có phần kiểm dựng, T013 có báo cáo tạm; giữ hai task mở cho phần thật. Không sửa hoặc chạy agent/training, không cài thư viện/model/CA, không nạp checkpoint và không mở research/upload cá nhân. Thiếu reports/fusion-evaluation.md, gói/quyền/tham chiếu được duyệt và native transform/loader; không lấy checkpoint đang train làm gói bàn giao.

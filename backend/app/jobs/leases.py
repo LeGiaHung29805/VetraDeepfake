@@ -157,7 +157,9 @@ def complete(
             **measurement,
         )
         state, reason = "COMPLETED", None
-        if measurement["mode"] in ("B1", "B2", "B3"):
+        if measurement["mode"] in ("B1", "B2", "B3") or (
+            job.environment != "fixture" and measurement["mode"] == "NONE"
+        ):
 
             def channels():
                 for channel, usable in [

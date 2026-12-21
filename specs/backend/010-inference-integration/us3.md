@@ -1,5 +1,7 @@
 # US3 · Worker, kết quả bất biến và đối chiếu
 
+[Review trong Codex](../../../reports/backend-010-worker-ui-review.md) đã kiểm phục hồi/Fusion/bộ nhớ, sửa item cũ khi chuyển hồ sơ và cách ghi kênh NONE. NONE non-fixture đã đo hai kênh thiếu phải ghi usable=false cho cả hai; thiếu phép đo lịch sử vẫn giữ thiếu, không backfill từ P1.
+
 Tiếp tục T010–T012 và phần báo cáo T013 sau US2. Không thay agent/training, không tự mở tiếp nhận research/upload cá nhân. Runtime mặc định vẫn không có native adapter; gói/tham chiếu thật còn BLOCKED. Checklist yêu cầu5/5 PASS; không có extension hook.
 
 1. Worker riêng chỉ nhận inference-test trên database thử khi có source provider và executor tin cậy do backend đăng ký. Không nhận đường dẫn, callback hoặc điểm từ HTTP. Kiểm gói ngoài khóa hồ sơ, ghim lại cùng bundle/hash ở claim/heartbeat/commit. Phiên bản con trỏ mới không thay bản ghim.

@@ -1,5 +1,15 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 21/12/2026 · Review010 US3: route, NONE và crash
+
+Key React theo route không tự xóa item từ hook ở component cha. Khi requestId đổi, item cũ phải bị lọc ngay trong render; chỉ set undefined trong effect vẫn có một frame dùng sai hồ sơ. Đã tái hiện URL M3 nhưng modal/mã/quyền/nút xóa vẫn là B2 khi offline. Dùng storedItem.request_id===requestId cho item của hook giúp phần hiển thị, polling và lệnh cùng tuân theo phạm vi. Kiểm chuyển nhanh online và chuyển khi API dừng; lỗi phải không còn màn hình/thao tác cũ.
+
+Hai kênh đã đo MISSING khác không có quan sát. NONE inference-test/research phải ghi monitoring_channels visual=false/audio=false, còn sync chưa đo giữ thiếu. Ca trước sửa thất bại vì{}, sau sửa đủ bốn mode. Không tự backfill các ca cũ từ P1; lọc thời điểm để đối chiếu riêng hai ca mới có độ phủ1/2 và0 thiếu quan sát.
+
+Ngắt đúng API/worker riêng theo listener+cmdline lúc RUNNING, giữ schema và không reset deadline/generation. UI phải giữ mã, tự poll lại sau restart; DB phải đúng1 P1/snapshot/COMPLETED dù attempt/generation thành2. Dọn scratch và so snapshot cũ trước/sau. Bộ nhớ Job Object/MiB của attempt đã đo khác RSS toàn máy; crash có thể mất số đo attempt cũ. P95 gồm thời gian cố ý giữ/ngắt không dùng làm SLO/benchmark ML.
+
+Kiểm metadata Alembic bằng migrate role riêng; app cố ý không SELECT alembic_version, không cấp thêm quyền để tiện helper. CUA AX gọi summary là button nhưng Playwright role button có thể không khớp HTML summary; xem lại state và dùng text đã thấy. Không lặp click theo index đã biến mất khi UI tự phục hồi. Chỉ dùng CUA cho browser, không dùng runner ngoài để nhận là đã review trong Codex. [Bằng chứng](../../reports/backend-010-worker-ui-review.md).
+
 ## 21/12/2026 · Worker010: deadline, bộ nhớ và phạm vi bằng chứng
 
 Heartbeat có thể đi qua deadline giữa kiểm đồng hồ và truy vấn DB. LEASE_LOST sau đó không được làm job treo: TIMEOUT chỉ được chốt lỗi khi worker/generation/pin còn sở hữu dưới khóa, không công bố P1 hoặc ghi đè worker mới. Ca timeout và xóa/rút gói/crash kiểm tiến trình thật. Lỗi bước cuối snapshot phải rollback predictions/P1/state/outbox bằng savepoint, không chỉ bắt exception ngoài transaction.

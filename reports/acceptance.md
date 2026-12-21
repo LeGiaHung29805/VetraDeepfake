@@ -1,3 +1,9 @@
+## 21/12/2026 · Review010 US3 trực tiếp trong Codex
+
+[Biên bản](backend-010-worker-ui-review.md): đã review Fusion M3/M4 đã lưu, B1/B2/NONE, chuyển hồ sơ, ngắt API/worker lúc RUNNING, phục hồi cùng mã, trace retry và số đo bộ nhớ/độ phủ. Sửa hook workspace chỉ dùng item khớp request hiện tại, sửa NONE non-fixture ghi hai kênh không dùng được thay vì thiếu quan sát. Một ca phục hồi generation2/attempt2 có đúng1 P1/1 snapshot/1 COMPLETED; NONE mới kiểm độ phủ. Sáu snapshot cũ không đổi, tổng8 P1/8 snapshot,0 attempt còn lại; public vẫn m13/72. Chỉ TEST_ONLY, chưa có native model; T012/T013/001 T003 giữ mở phần thật. Chi tiết hồi quy/HTTPS và giới hạn đo trong biên bản, không cộng số ca trùng của lượt trước. Chưa merge nhánh sửa vào develop/main.
+
+---
+
 ## 21/12/2026 · Backend/010 T010–T012 · US3 dựng
 
 [Biên bản](backend-010-us3.md) · [Thiết kế](../specs/backend/010-inference-integration/us3.md). T010/T011 có mã và TESTED_SYNTHETIC Windows CPU/một worker: lease/heartbeat/ghi nguyên tử/snapshot m14/dọn crash, bộ đối chiếu khóa trước và frontend Fusion đã lưu/008 đúng loại bộ nhớ. T012 có kiểm dựng, T013 có báo cáo tạm, giữ mở phần thật. Không thay agent/training hoặc mở research/upload. Public vẫn m13/72; m14/73 chỉ schema thử.
