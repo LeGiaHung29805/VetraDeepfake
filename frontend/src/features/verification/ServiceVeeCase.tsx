@@ -203,6 +203,20 @@ export function ServiceVeeCase({
                     {data.state === 'FINALIZED' && <p>Đã chốt hướng dẫn.</p>}
                     {data.state === 'STOPPED' && <p>Đã dừng hỏi thêm.</p>}
                   </div>
+                  {data.knowledge?.simulated && (
+                    <section className="vee-v2-decision" aria-label="Tri thức mô phỏng">
+                      <h3>Tri thức mô phỏng</h3>
+                      {data.knowledge.cards.map((card) => (
+                        <div key={card.id}>
+                          <strong>{card.title}</strong>
+                          <p>{card.guidance}</p>
+                          <small>
+                            {card.id} · Bản {card.version} · {data.knowledge?.release}
+                          </small>
+                        </div>
+                      ))}
+                    </section>
+                  )}
                   {question && (
                     <Question
                       key={question.issue}

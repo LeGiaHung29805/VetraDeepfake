@@ -1,5 +1,11 @@
 # Tiếp tục train VetraDeepfake
 
+## 22/12/2026 · Agent 005 · K35 trên preview Vee V2
+
+Nhánh `feature/agent-005-vee-sample-kb` từ develop `93d64b3`. Preview chạy tại https://localhost:8443/ với cả hai cờ V2 và KB mẫu. Tạo hồ sơ mẫu mới, Q15 Có → R08 VERIFY + K35 v1 TEST_R8. Sau chốt và tải lại, P1 dựng còn 0,79 và thẻ hiện dưới nhãn tri thức mô phỏng. Dùng hồ sơ mới để thử vì phiên cũ giữ bộ ghim ban đầu. Tài khoản, mã hồ sơ và ảnh nằm ngoài repo.
+
+[Hợp đồng và cách thu hồi](../../specs/agent/005-agent-knowledge-base/sample-integration.md). Không thêm migration. Kiểm quyền chủ hồ sơ, khác tổ chức, phạm vi fixture và thu hồi thẻ, nguồn, release trên schema test. Sau thu hồi, đọc lại và gửi lại lệnh đều bỏ thẻ, giữ nguyên quyết định, P1 và số lần hỏi. Phát hành thẻ thật và các mô-đun ML/DL ở phạm vi riêng.
+
 ## 22/12/2026 · Preview Vee v2 chạy trên localhost
 
 Chạy cây develop `062656c` ở https://localhost:8443/ với `VETRA_VEE_V2_SAMPLES=1`. Đã sao lưu hai schema public ngoài Git, kiểm TOC và đọc lại dump, nâng `vetra_test` rồi `vetra` m14 → m15. Hồ sơ và P1 cũ khớp trước và sau. App đọc/thêm phiên, không cập nhật P1. Giữ cụm PostgreSQL và TLS dùng chung với môi trường mẫu.

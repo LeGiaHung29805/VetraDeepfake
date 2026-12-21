@@ -7,6 +7,7 @@ from dataclasses import asdict, replace
 from ..access.scope import owner
 from ..storage.db import execute, one
 from ..storage.transactions import Intent, Problem, mac, now
+from . import sample_knowledge
 from .api_inputs import initial_scopes, technical, with_current_evidence
 from .api_models import VeeSessionView
 from .bundle import PROFILE, load_bundle
@@ -19,6 +20,8 @@ SCOPE_SETS = ("direct", "negated", "confirmed", "denied", "flags")
 
 def _encode(state):
     result = asdict(state)
+    if state.sample_kb_digest is None:
+        result.pop("sample_kb_digest")
     for scope in result["base"]:
         for name in (*SCOPE_SETS, "contexts"):
             scope[name] = sorted(scope[name])
@@ -98,9 +101,25 @@ def _advice(hit):
     return {key: getattr(hit, key) for key in ("action_ref", "action", "rule", "template", "text")}
 
 
-def _view(c, case, bundle, state, *, accepted=None):
+def _view(c, case, bundle, state, *, accepted=None, sample_kb=False):
     current = with_current_evidence(c, case, state)
     hits = current.result(bundle)
+    kb, revoked = sample_knowledge.projection(c, case, sample_kb, state.sample_kb_digest)
+    knowledge = None
+    if kb:
+        winner = hits[0]
+        scope = next(
+            item for item in current.project(bundle) if item.action_ref == winner.action_ref
+        )
+        cards = kb.select(scope, winner.action, revoked)
+        if cards:
+            knowledge = {
+                "release": kb.release,
+                "cards": [
+                    {key: card[key] for key in ("id", "version", "title", "guidance")}
+                    for card in cards
+                ],
+            }
     question = None
     if state.open_issue and hits[0].action != "PAUSE":
         issue = state.open_issue
@@ -131,6 +150,7 @@ def _view(c, case, bundle, state, *, accepted=None):
         state="FINALIZED" if state.finalized else "STOPPED" if state.stopped else "ACTIVE",
         asked_count=state.asked,
         technical=technical(c, case),
+        knowledge=knowledge,
         decision=_advice(hits[0]),
         decisions=[_advice(hit) for hit in hits],
         question=question,
@@ -150,16 +170,16 @@ def _view(c, case, bundle, state, *, accepted=None):
     return value
 
 
-def read(c, actor, request_id):
+def read(c, actor, request_id, *, sample_kb=False):
     case = _owner(c, actor, request_id, write=False)
     row = _latest(c, request_id)
     if row is None:
         raise Problem(404, "VEE_SESSION_NOT_FOUND")
     bundle = load_bundle()
-    return _view(c, case, bundle, _decode(row, bundle))
+    return _view(c, case, bundle, _decode(row, bundle), sample_kb=sample_kb)
 
 
-def start(c, actor, request_id, key, topic):
+def start(c, actor, request_id, key, topic, *, sample_kb=False):
     case = _owner(c, actor, request_id, write=True)
     require_protocol(c, request_id, v2=True)
     intent = Intent(c, actor, "POST", "vee/v2/start", key, [request_id, topic])
@@ -169,7 +189,11 @@ def start(c, actor, request_id, key, topic):
     if row is None:
         seed = Session(bundle.digest, base)
         observed = with_current_evidence(c, case, seed)
-        state = replace(Session.start(bundle, observed.base), base=base)
+        state = replace(
+            Session.start(bundle, observed.base),
+            base=base,
+            sample_kb_digest=sample_knowledge.new_pin(c, case, sample_kb),
+        )
         _save(c, request_id, state)
     else:
         state = _decode(row, bundle)
@@ -177,10 +201,10 @@ def start(c, actor, request_id, key, topic):
             raise Problem(409, "VEE_SESSION_ALREADY_STARTED", current=state.version)
     if not intent.old:
         intent.save("VEE_SESSION", request_id, 0, request_id)
-    return _view(c, case, bundle, state, accepted=0)
+    return _view(c, case, bundle, state, accepted=0, sample_kb=sample_kb)
 
 
-def command(c, actor, request_id, key, body):
+def command(c, actor, request_id, key, body, *, sample_kb=False):
     case = _owner(c, actor, request_id, write=True)
     row = _latest(c, request_id)
     if row is None:
@@ -205,7 +229,7 @@ def command(c, actor, request_id, key, body):
             raise Problem(409, "VEE_EVENT_CONFLICT", current=state.version)
         if not intent.old:
             intent.save("VEE_SESSION", request_id, prior.version, request_id)
-        return _view(c, case, bundle, state, accepted=prior.version)
+        return _view(c, case, bundle, state, accepted=prior.version, sample_kb=sample_kb)
     if intent.old:
         raise Problem(503, "VEE_SESSION_INVALID")
     if body.bundle_digest != state.bundle_digest:
@@ -217,7 +241,7 @@ def command(c, actor, request_id, key, body):
     updated = replace(updated, base=state.base)
     _save(c, request_id, updated, event=body.client_event_id, fingerprint=fingerprint)
     intent.save("VEE_SESSION", request_id, updated.version, request_id)
-    return _view(c, case, bundle, updated, accepted=updated.version)
+    return _view(c, case, bundle, updated, accepted=updated.version, sample_kb=sample_kb)
 
 
 def _apply(body, state, bundle):

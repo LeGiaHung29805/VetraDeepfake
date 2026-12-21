@@ -7,6 +7,8 @@
 - [ ] T005-3 · Diễn tập phát hành, đổi bản, xóa cache phụ thuộc và rollback không hồi sinh thẻ.
 - [ ] T005-4 · Chạy ca đối chứng trên phiên bản đã ghim, lưu số quan sát, sai lệch và kết luận cho [M005](../metrics.md#m005).
 
+Phần mô phỏng đã nối qua [API Vee V2](sample-integration.md). Ca mẫu kiểm Q15, chủ hồ sơ, tách tổ chức, tắt cờ, mất quyền nguồn, rút thẻ hoặc release, phát lại lệnh và đọc lại sau khởi động. Các task phát hành và đánh giá thực nghiệm vẫn mở.
+
 **Thử lỗi** · Nguồn mới, trùng, đổi, từ chối, gián đoạn, thu hồi, nội dung có chỉ thị và phản hồi rút đồng ý.
 Kiểm mẫu tài liệu không đóng các task triển khai.
 

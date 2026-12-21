@@ -25,6 +25,11 @@ export type Session = {
   bundle_digest: string
   state: 'ACTIVE' | 'STOPPED' | 'FINALIZED'
   asked_count: number
+  knowledge?: {
+    release: 'TEST_R8'
+    simulated: true
+    cards: { id: string; version: number; title: string; guidance: string }[]
+  } | null
   decision: VeeAdvice
   question: VeeQuestion | null
   answers: { issue: number; question_id: string; action_ref: string; selections: string[] }[]
@@ -179,6 +184,15 @@ export function useVeeSession(rid: string, user: User, enabled: boolean, jobStat
       window.removeEventListener('focus', recheck)
     }
   }, [enabled, run])
+
+  const showingKnowledge = !!data?.knowledge
+  useEffect(() => {
+    if (!enabled || !showingKnowledge) return
+    const timer = window.setInterval(() => {
+      if (!document.hidden) void run()
+    }, 5000)
+    return () => window.clearInterval(timer)
+  }, [enabled, showingKnowledge, run])
 
   const lastJob = useRef(jobState)
   useEffect(() => {

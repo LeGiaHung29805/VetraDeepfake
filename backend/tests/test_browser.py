@@ -75,14 +75,40 @@ def test_website(env, tmp_path):
 
 
 def test_vee_v2_website(env, tmp_path, monkeypatch):
+    from threading import Event
+
+    from backend.app.vee.sample_knowledge import revoke
+
+    from .conftest import person
+
     monkeypatch.setenv("VETRA_VEE_V2_SAMPLES", "1")
-    with serve_site(env, tmp_path) as (frontend, origin):
-        subprocess.run(
-            ["node", "tests/vee-v2.mjs", origin],
-            check=True,
-            cwd=frontend,
-            timeout=160,
-        )
+    monkeypatch.setenv("VETRA_VEE_V2_SAMPLE_KB", "1")
+    marker = tmp_path / "revoke-k35"
+    stop = Event()
+    with env.migrate.begin() as c:
+        publisher = person(c, "publisher")
+
+    def withdraw():
+        while not stop.wait(0.05):
+            if marker.exists():
+                with env.app.begin() as c:
+                    revoke(c, publisher, "CARD", "K35", "SOURCE_WITHDRAWN")
+                return
+
+    watcher = Thread(target=withdraw, daemon=True)
+    watcher.start()
+    try:
+        with serve_site(env, tmp_path) as (frontend, origin):
+            subprocess.run(
+                ["node", "tests/vee-v2.mjs", origin, str(marker)],
+                check=True,
+                cwd=frontend,
+                timeout=170,
+            )
+    finally:
+        stop.set()
+        watcher.join(10)
+        assert not watcher.is_alive()
 
 
 def test_operator_website(env, tmp_path):

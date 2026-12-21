@@ -119,11 +119,14 @@ Backend cần migration m15. Đặt biến ở phiên shell chạy backend, rồ
 
 ```powershell
 $env:VETRA_VEE_V2_SAMPLES = '1'
+$env:VETRA_VEE_V2_SAMPLE_KB = '1'
 $env:VETRA_WEB_ORIGIN = 'https://localhost:8443'
 python -m backend.serve
 ```
 
 Mở **Tình huống mẫu**, gửi một video mẫu rồi bấm **Bắt đầu cùng Vee**. Hồ sơ đã dùng phiên xác minh cũ tiếp tục ở giao thức cũ. Khi bỏ hoặc đặt biến bằng 0 rồi khởi động lại, hồ sơ đã mở Vee v2 còn xem được phần kỹ thuật và dữ liệu phiên vẫn lưu. [Hành vi và ca nghiệm thu](../specs/frontend/007-vee-v2-session/spec.md).
+
+Kho `TEST_R8` là chế độ mô phỏng riêng. Chỉ phiên V2 mới của video mẫu trong danh sách cho phép mới ghim kho khi đặt cả hai cờ. Phiên cũ giữ cấu hình lúc mở. Tắt `VETRA_VEE_V2_SAMPLE_KB` rồi khởi động lại để ẩn thẻ và giữ nguyên hướng dẫn. Thu hồi là thao tác riêng theo tổ chức dành cho publisher, không gỡ bằng cách khởi động lại hoặc bật lại cờ. [Hợp đồng và cách kiểm](../specs/agent/005-agent-knowledge-base/sample-integration.md).
 
 ## Hợp đồng 004 đang hoạt động
 

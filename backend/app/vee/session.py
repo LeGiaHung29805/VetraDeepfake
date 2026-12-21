@@ -35,6 +35,7 @@ class Session:
     answers: tuple[Answer, ...] = ()
     stopped: bool = False
     finalized: bool = False
+    sample_kb_digest: str | None = None
 
     @classmethod
     def start(cls, bundle, scopes, *, select_cards=no_cards):
