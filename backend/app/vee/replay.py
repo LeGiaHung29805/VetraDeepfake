@@ -6,41 +6,15 @@ from dataclasses import asdict
 
 from .bundle import load_bundle, read_rows
 from .engine import Scope, apply_choices, evaluate, next_question
+from .sample_catalog import load_sample_kb
 from .session import Session
 
 
 def demo_selector(release_id):
-    """DRAFT cards can participate in synthetic replays only."""
-    if release_id not in {"TEST_R7", "TEST_R8"}:
-        raise ValueError("Only R7 and R8 are supported in this replay")
-    module = "005-agent-knowledge-base"
-    release = next(row for row in read_rows(module, "release") if row["id"] == release_id)
-    if not release["simulation"] or release["provider_allowed"]:
-        raise ValueError("Expected a synthetic-only release")
-    allowed = set(release["active"]) - set(release["withdrawn"])
-    cards = [row for row in read_rows(module, "cards") if row["id"] in allowed]
-    if any(row["state"] != "DRAFT" or row["provider_allowed"] for row in cards):
-        raise ValueError("Expected draft-only cards")
-    cards.sort(key=lambda row: (row["priority"], row["id"]))
+    kb = load_sample_kb(release_id)
 
     def select(scope, action):
-        facts = scope.guidance_signals
-        matches = [
-            row["id"]
-            for row in cards
-            if action in row["actions"]
-            and set(row["requires"]) <= facts
-            and not facts.intersection(row["blocks"])
-            and (row["id"] not in {"K07", "K19", "K20", "K40"} or "INSTALL_REQUEST" in facts)
-            and (row["id"] != "K08" or "EXPECTED_RECIPIENT_DIFF" in facts)
-        ]
-        for specific, generic in (("K23", "K01"), ("K34", "K16")):
-            if specific in matches and generic in matches:
-                matches.remove(generic)
-        pair = tuple(matches[:2])
-        if pair in {("K06", "K24"), ("K15", "K24"), ("K25", "K26")}:
-            return pair
-        return tuple(matches[:1])
+        return tuple(row["id"] for row in kb.select(scope, action))
 
     return select
 

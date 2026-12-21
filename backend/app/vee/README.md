@@ -28,7 +28,7 @@ python -B specs/agent/validate_review.py
 | 002 | Chiếu quan sát đã gắn nhãn và đủ điều kiện theo từng việc. Tách cài đặt khỏi chia sẻ màn hình. | Adapter nguồn thật, chất lượng ASR/OCR và căn cứ theo đoạn |
 | 003 | 14 luật theo việc. So 128 tổ hợp đơn phạm vi với chính sách backend, kiểm 33 ca phạm vi và 100 ca đối chứng | Đo trên dữ liệu độc lập |
 | 004 | 18 câu, 88 lựa chọn, kiểm 664 tập lựa chọn. Lõi điều phối hỏi chủ động, tối đa ba câu | Hợp đồng HTTP cho lần phát, sửa câu trả lời, hai thao tác tự mở và giao diện |
-| 005 | Kiểm chọn thẻ mô phỏng trên 20 cặp R7/R8. Lời dẫn mặc định có thể trả dù thiếu thẻ | Ghép kho tri thức đã cấp quyền, bản ghim và thu hồi khi đọc. Kho đề xuất thiếu tri thức để sau MVP. |
+| 005 | Chọn thẻ TEST_R8 trong Vee V2 mẫu, ghim phiên và áp thu hồi ở mỗi lần đọc. Đối chiếu 20 cặp R7/R8. | Phát hành tri thức được cấp quyền cho hồ sơ thật. Kho đề xuất thiếu tri thức để sau MVP. |
 | 006 | Lời dẫn cục bộ theo hành động và căn cứ. Với VERIFY có xung đột, dùng SOURCE_CHECK theo spec 006. | Tích hợp giao diện trình bày căn cứ và kiểm quyền tại lúc trả |
 | 007 | Chạy hồi quy trên mẫu công khai. Mọi kết quả đo thực nghiệm giữ NOT_RUN. | Thu tập kín có quyền và chạy đánh giá thực nghiệm |
 

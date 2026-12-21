@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 22/12/2026 · Agent 005 · Giữ P1 khi rút thẻ mô phỏng
+
+Ghim hash bộ TEST_R8 ở phiên mới. Thẻ là dữ liệu hiển thị, không lưu trong biên nhận hay tính lại luật theo nó. API chỉ chiếu phần nội dung Vetra biên soạn khi hồ sơ mẫu có quyền và cờ được bật. Namespace thu hồi mẫu theo tổ chức độc lập kho đã phát hành. Đọc danh sách hiện hành mỗi lần trả và kiểm lại khi trang đang hiển thị thẻ. Chạy tuần tự các bộ kiểm cùng PostgreSQL test. Hai lượt chạy bất đồng bộ có thể tranh cập nhật quyền schema public ở migration m01. [Kịch bản kiểm](../../specs/agent/005-agent-knowledge-base/sample-integration.md).
+
 ## 22/12/2026 · Mở preview Vee v2 trên m15
 
 Dùng https://localhost:8443/ với chứng chỉ hiện tại và cấu hình Origin cùng hostname. `127.0.0.1` là địa chỉ bind, chứng chỉ local qua kiểm hostname `localhost`. Xác minh TLS, migration, quyền app và P1 trước khi chạy giao diện. Sau khi chốt bằng trình duyệt, đăng nhập lại để kiểm dữ liệu được lưu. Giữ bản ghi tài khoản và ảnh mẫu ngoài repo.

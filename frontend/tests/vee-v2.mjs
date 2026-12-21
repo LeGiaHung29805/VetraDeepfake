@@ -116,6 +116,17 @@ try {
       if (!(await finalized.isVisible())) throw error
     })
   await finalized.waitFor()
+  const revocation = process.argv[3]
+  if (revocation) {
+    const knowledge = page.getByRole('region', { name: 'Tri thức mô phỏng' })
+    await knowledge.getByText('K35 · Bản 1 · TEST_R8', { exact: true }).waitFor()
+    await knowledge.getByText('Hãy hoãn chia sẻ màn hình', { exact: false }).waitFor()
+    await page.screenshot({ path: path.join(shots, 'desktop-knowledge-k35.png'), fullPage: true })
+    fs.writeFileSync(revocation, '')
+    await knowledge.waitFor({ state: 'hidden' })
+    await finalized.waitFor()
+    await technical.getByText('79%', { exact: true }).waitFor()
+  }
   await button('Mở lại để chỉnh sửa').click()
   await advice().getByText('Đã dừng hỏi thêm.', { exact: true }).waitFor()
   await button('Rút câu trả lời Q15').click()

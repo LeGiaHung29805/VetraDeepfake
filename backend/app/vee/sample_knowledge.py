@@ -1,0 +1,87 @@
+"""Gate the simulated catalog by case and apply current revocations at read time."""
+
+from sqlalchemy.exc import SQLAlchemyError
+
+from ..access.scope import staff
+from ..analysis.service import FIXTURES
+from ..storage.db import execute, one, rows
+from ..storage.transactions import Problem, lock
+from .sample_catalog import CURRENT, load_sample_kb
+
+REASONS = {"SOURCE_WITHDRAWN", "INCORRECT_CONTENT", "EXPIRED"}
+
+
+def allowed(c, case, enabled):
+    return (
+        enabled
+        and case.synthetic
+        and case.source_sha256.hex() in FIXTURES
+        and one(
+            c,
+            """SELECT 1 FROM ku_pins
+            WHERE request_id=:r AND environment='fixture' AND locale='vi'""",
+            r=case.request_id,
+        )
+        is not None
+    )
+
+
+def new_pin(c, case, enabled):
+    if not allowed(c, case, enabled):
+        return None
+    try:
+        return load_sample_kb(CURRENT).digest
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def namespace(org):
+    return f"vee-sample:{org}:"
+
+
+def projection(c, case, enabled, pin):
+    if pin is None or not allowed(c, case, enabled):
+        return None, frozenset()
+    try:
+        kb = load_sample_kb(CURRENT)
+        if kb.digest != pin:
+            return None, frozenset()
+        prefix = namespace(case.org_id)
+        targets = [
+            prefix + code for code in (*kb.source_ids, *(row["id"] for row in kb.cards), kb.release)
+        ]
+        with c.begin_nested():
+            execute(c, "SELECT pg_advisory_xact_lock_shared(hashtextextended(:key,0))", key=prefix)
+            revoked = frozenset(
+                (row.target_kind, row.target_id.removeprefix(prefix))
+                for row in rows(
+                    c,
+                    """SELECT target_kind,target_id FROM ku_revocations
+                    WHERE target_id=ANY(CAST(:ids AS text[])) AND effective_at<=clock_timestamp()""",
+                    ids=targets,
+                )
+            )
+        if ("RELEASE", kb.release) not in revoked:
+            return kb, revoked
+    except (SQLAlchemyError, OSError, ValueError, KeyError, TypeError):
+        # Case access was checked before projection; KB failure preserves local advice.
+        pass
+    return None, frozenset()
+
+
+def revoke(c, actor, kind, target, reason):
+    staff(c, actor, "publisher")
+    kb = load_sample_kb(CURRENT)
+    if reason not in REASONS or not kb.knows(kind, target):
+        raise Problem(422, "INVALID_SAMPLE_REVOCATION")
+    prefix = namespace(actor.org)
+    lock(c, prefix)
+    execute(
+        c,
+        """INSERT INTO ku_revocations(target_kind,target_id,reason,effective_at,actor_id)
+        VALUES(:kind,:target,:reason,clock_timestamp(),:actor)""",
+        kind=kind,
+        target=prefix + target,
+        reason=reason,
+        actor=actor.id,
+    )

@@ -14735,6 +14735,16 @@
             },
             "type": "array",
             "title": "Answers"
+          },
+          "knowledge": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VeeSampleKnowledge"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false,
@@ -14907,6 +14917,68 @@
           "result"
         ],
         "title": "VeeTechnical"
+      },
+      "VeeKnowledgeCard": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^K[0-9]{2}$",
+            "title": "Id"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Version"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "guidance": {
+            "type": "string",
+            "title": "Guidance"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "version",
+          "title",
+          "guidance"
+        ],
+        "title": "VeeKnowledgeCard"
+      },
+      "VeeSampleKnowledge": {
+        "properties": {
+          "release": {
+            "type": "string",
+            "const": "TEST_R8",
+            "title": "Release"
+          },
+          "simulated": {
+            "type": "boolean",
+            "const": true,
+            "title": "Simulated",
+            "default": true
+          },
+          "cards": {
+            "items": {
+              "$ref": "#/components/schemas/VeeKnowledgeCard"
+            },
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 1,
+            "title": "Cards"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "release",
+          "cards"
+        ],
+        "title": "VeeSampleKnowledge"
       }
     },
     "securitySchemes": {

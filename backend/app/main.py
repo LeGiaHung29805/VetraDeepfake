@@ -255,7 +255,13 @@ def create_app(
     )
     media.mount(user_api, db, test, token)
     verification.mount(user_api, db, test, token)
-    vee.mount(user_api, db, test, token)
+    vee.mount(
+        user_api,
+        db,
+        test,
+        token,
+        sample_kb=vee_v2_samples and os.environ.get("VETRA_VEE_V2_SAMPLE_KB") == "1",
+    )
     api.include_router(user_api)
     http_contracts.include_web(api, user_api)
 

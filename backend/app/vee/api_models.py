@@ -103,6 +103,19 @@ class VeeAcceptedAnswer(VeeData):
     selections: list[str]
 
 
+class VeeKnowledgeCard(VeeData):
+    id: Annotated[str, Field(pattern=r"^K[0-9]{2}$")]
+    version: Annotated[int, Field(ge=1)]
+    title: str
+    guidance: str
+
+
+class VeeSampleKnowledge(VeeData):
+    release: Literal["TEST_R8"]
+    simulated: Literal[True] = True
+    cards: list[VeeKnowledgeCard] = Field(min_length=1, max_length=2)
+
+
 class VeeSessionView(VeeData):
     request_id: UUID
     profile: Literal["ENG03_44"]
@@ -112,6 +125,7 @@ class VeeSessionView(VeeData):
     state: Literal["ACTIVE", "STOPPED", "FINALIZED"]
     asked_count: Annotated[int, Field(ge=0, le=3)]
     technical: VeeTechnical
+    knowledge: VeeSampleKnowledge | None = None
     decision: VeeAdvice
     decisions: list[VeeAdvice]
     question: VeeQuestion | None
