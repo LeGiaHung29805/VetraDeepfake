@@ -1,5 +1,11 @@
 # Tiếp tục train VetraDeepfake
 
+## 21/12/2026 · Agent 001 · API phiên và kết quả phân tích
+
+Nhánh `feature/001-vee-session-api` từ `feature/vee44-implementation` tại `d96bd55`. [Hợp đồng API](../../specs/agent/001-agent-orchestration/contracts/session-api.md) · [Các ca kiểm thật trên PostgreSQL](../../backend/tests/test_vee_session_api.py). Migration m15 lưu phiên theo hồ sơ và phiên bản. Lệnh dùng khóa chống lặp, giữ nguyên ngân sách khi tải lại hoặc sửa và xác thực chủ hồ sơ ở mỗi lượt. P1 đọc qua snapshot của job, có trạng thái chờ/thiếu và giữ kết quả qua các lần chốt, mở lại, rút lựa chọn.
+
+102 bài kiểm HTTP, PostgreSQL, lõi Vee và hợp đồng đạt trong 159,83 giây. Đã đối chiếu OpenAPI và giữ toàn bộ đường dẫn, schema hiện hữu. Ruff, bộ kiểm specs và kiểm checksum 42 tài liệu gốc đều đạt. Mới chạy migration trong schema test riêng. Khi nối frontend, dùng đường `/web/api/v1/deepfake/vee/v2/sessions/{request_id}` cùng cookie của người dùng. Chuẩn bị contract adapter ASR/OCR và KB có quyền trước khi mở rộng nội dung tự động. Các cổng EXPLAIN và chỉ số thực nghiệm còn mở.
+
 ## 21/12/2026 · Lõi triển khai Vee R8
 
 Nhánh `feature/vee44-implementation` xuất phát từ develop `72ba63d`. Snapshot specs Agent theo bản đã duyệt `db815e4`. [Cách chạy và bảng tiến độ](../../backend/app/vee/README.md). Luồng cục bộ chiếu quan sát đã gắn nhãn, chạy 14 luật theo từng việc, chọn câu có điều kiện, giữ ngân sách và dựng lời dẫn. Ca SCREEN với Q15 YES chạy từ INSUFFICIENT sang VERIFY và minh họa K35 trên TEST_R8. 42 bài kiểm lõi đạt, bao phủ 33 ca phạm vi, 100 dòng kiểm cảnh báo nhầm và bỏ sót, cùng 20 cặp R7/R8. Chạy chung với bộ kiểm hợp đồng đạt 50/50.

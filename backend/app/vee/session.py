@@ -123,6 +123,14 @@ class Session:
         )
         return replace(updated, open_issue=None, answers=answers)
 
+    def reopen(self, bundle, expected_version):
+        self._questions(bundle)
+        if self.version != expected_version:
+            raise StaleVersion("Reload the current Vee session")
+        if not self.finalized:
+            raise ValueError("Only a finalized session can reopen")
+        return replace(self, version=self.version + 1, finalized=False, stopped=True)
+
     def stop(self, bundle, expected_version):
         return replace(self._change(bundle, expected_version), stopped=True, open_issue=None)
 

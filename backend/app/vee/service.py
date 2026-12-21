@@ -1,0 +1,246 @@
+"""Transactional Vee v2 session persistence for an authorized analysis case."""
+
+import hmac
+import json
+from dataclasses import asdict, replace
+
+from ..access.scope import owner
+from ..storage.db import execute, one
+from ..storage.transactions import Intent, Problem, mac, now
+from .api_inputs import initial_scopes, technical, with_current_evidence
+from .api_models import VeeSessionView
+from .bundle import PROFILE, load_bundle
+from .engine import Scope
+from .session import Answer, Issue, Session
+
+SCOPE_SETS = ("direct", "negated", "confirmed", "denied", "flags")
+
+
+def _encode(state):
+    result = asdict(state)
+    for scope in result["base"]:
+        for name in (*SCOPE_SETS, "contexts"):
+            scope[name] = sorted(scope[name])
+    result["seen"] = sorted(state.seen)
+    return json.dumps(result, ensure_ascii=False)
+
+
+def _decode(row, bundle):
+    if row.bundle_digest != bundle.digest:
+        raise Problem(409, "VEE_BUNDLE_UNAVAILABLE")
+    raw = row.state
+    try:
+        base = tuple(
+            Scope(
+                **(
+                    dict(item)
+                    | {name: frozenset(item[name]) for name in SCOPE_SETS}
+                    | {"contexts": frozenset(map(tuple, item["contexts"]))}
+                )
+            )
+            for item in raw["base"]
+        )
+        if raw["version"] != row.version or raw["bundle_digest"] != row.bundle_digest:
+            raise ValueError("Inconsistent session row")
+        return Session(
+            **(
+                raw
+                | {
+                    "base": base,
+                    "seen": frozenset(raw["seen"]),
+                    "open_issue": Issue(**raw["open_issue"]) if raw["open_issue"] else None,
+                    "answers": tuple(
+                        Answer(Issue(**item["issue"]), tuple(item["codes"]))
+                        for item in raw["answers"]
+                    ),
+                }
+            )
+        )
+    except (ValueError, KeyError, TypeError):
+        raise Problem(503, "VEE_SESSION_INVALID") from None
+
+
+def _latest(c, request_id):
+    return one(
+        c,
+        """SELECT * FROM vee_session_versions WHERE request_id=:r
+        ORDER BY version DESC LIMIT 1""",
+        r=request_id,
+    )
+
+
+def _save(c, request_id, state, *, event=None, fingerprint=None):
+    execute(
+        c,
+        """INSERT INTO vee_session_versions(request_id,version,bundle_digest,state,client_event_id,payload_mac)
+        VALUES(:r,:v,:bundle,CAST(:state AS jsonb),:event,:fingerprint)""",
+        r=request_id,
+        v=state.version,
+        bundle=state.bundle_digest,
+        state=_encode(state),
+        event=event,
+        fingerprint=fingerprint,
+    )
+
+
+def _owner(c, actor, request_id, *, write):
+    case = owner(c, actor, request_id, write=write)
+    # The case may have expired during a lock wait.
+    if not case or case.expires_at <= now():
+        raise Problem(404, "NOT_FOUND")
+    if not one(c, "SELECT to_regclass('vee_session_versions') AS relation").relation:
+        raise Problem(503, "VEE_SCHEMA_UPGRADE_REQUIRED")
+    return case
+
+
+def _advice(hit):
+    return {key: getattr(hit, key) for key in ("action_ref", "action", "rule", "template", "text")}
+
+
+def _view(c, case, bundle, state, *, accepted=None):
+    current = with_current_evidence(c, case, state)
+    hits = current.result(bundle)
+    question = None
+    if state.open_issue and hits[0].action != "PAUSE":
+        issue = state.open_issue
+        row = next(q for q in bundle.questions if q["id"] == issue.question_id)
+        question = dict(
+            issue=issue.number,
+            action_ref=issue.action_ref,
+            question_id=issue.question_id,
+            **{
+                key: row[key]
+                for key in (
+                    "prompt",
+                    "reason",
+                    "help",
+                    "min_choices",
+                    "max_choices",
+                    "exclusive",
+                )
+            },
+            options=[{"code": o["code"], "label": o["label"]} for o in row["options"]],
+        )
+    value = VeeSessionView(
+        request_id=case.request_id,
+        profile=PROFILE,
+        bundle_digest=bundle.digest,
+        version=state.version,
+        accepted_version=accepted,
+        state="FINALIZED" if state.finalized else "STOPPED" if state.stopped else "ACTIVE",
+        asked_count=state.asked,
+        technical=technical(c, case),
+        decision=_advice(hits[0]),
+        decisions=[_advice(hit) for hit in hits],
+        question=question,
+        answers=[
+            {
+                "issue": a.issue.number,
+                "question_id": a.issue.question_id,
+                "action_ref": a.issue.action_ref,
+                "selections": a.codes,
+            }
+            for a in state.answers
+            if a.codes != ("SKIP",)
+        ],
+    )
+    if case.expires_at <= now():
+        raise Problem(404, "NOT_FOUND")
+    return value
+
+
+def read(c, actor, request_id):
+    case = _owner(c, actor, request_id, write=False)
+    row = _latest(c, request_id)
+    if row is None:
+        raise Problem(404, "VEE_SESSION_NOT_FOUND")
+    bundle = load_bundle()
+    return _view(c, case, bundle, _decode(row, bundle))
+
+
+def start(c, actor, request_id, key, topic):
+    case = _owner(c, actor, request_id, write=True)
+    intent = Intent(c, actor, "POST", "vee/v2/start", key, [request_id, topic])
+    bundle = load_bundle()
+    base = initial_scopes(topic) or (Scope("ACT_UNKNOWN"),)
+    row = _latest(c, request_id)
+    if row is None:
+        seed = Session(bundle.digest, base)
+        observed = with_current_evidence(c, case, seed)
+        state = replace(Session.start(bundle, observed.base), base=base)
+        _save(c, request_id, state)
+    else:
+        state = _decode(row, bundle)
+        if state.base != base:
+            raise Problem(409, "VEE_SESSION_ALREADY_STARTED", current=state.version)
+    if not intent.old:
+        intent.save("VEE_SESSION", request_id, 0, request_id)
+    return _view(c, case, bundle, state, accepted=0)
+
+
+def command(c, actor, request_id, key, body):
+    case = _owner(c, actor, request_id, write=True)
+    row = _latest(c, request_id)
+    if row is None:
+        raise Problem(404, "VEE_SESSION_NOT_FOUND")
+    bundle = load_bundle()
+    state = _decode(row, bundle)
+    payload = body.model_dump(mode="json")
+    if "selections" in payload:
+        # Preserve repeated choices for validation. Only selection order is immaterial.
+        payload["selections"] = sorted(payload["selections"])
+    intent = Intent(c, actor, "POST", "vee/v2/commands", key, [request_id, payload])
+    fingerprint = mac(payload, actor.test)
+    prior = one(
+        c,
+        """SELECT version,payload_mac FROM vee_session_versions
+        WHERE request_id=:r AND client_event_id=:e""",
+        r=request_id,
+        e=body.client_event_id,
+    )
+    if prior:
+        if not hmac.compare_digest(prior.payload_mac, fingerprint):
+            raise Problem(409, "VEE_EVENT_CONFLICT", current=state.version)
+        if not intent.old:
+            intent.save("VEE_SESSION", request_id, prior.version, request_id)
+        return _view(c, case, bundle, state, accepted=prior.version)
+    if intent.old:
+        raise Problem(503, "VEE_SESSION_INVALID")
+    if body.bundle_digest != state.bundle_digest:
+        raise Problem(409, "VEE_BUNDLE_MISMATCH", current=state.version)
+    if body.expected_version != state.version:
+        raise Problem(409, "VEE_STALE_VERSION", current=state.version)
+    current = with_current_evidence(c, case, state)
+    updated = _apply(body, current, bundle)
+    updated = replace(updated, base=state.base)
+    _save(c, request_id, updated, event=body.client_event_id, fingerprint=fingerprint)
+    intent.save("VEE_SESSION", request_id, updated.version, request_id)
+    return _view(c, case, bundle, updated, accepted=updated.version)
+
+
+def _apply(body, state, bundle):
+    if body.op == "reopen":
+        if not state.finalized:
+            raise Problem(409, "VEE_NOT_FINALIZED", current=state.version)
+        return state.reopen(bundle, body.expected_version)
+    if state.finalized:
+        raise Problem(409, "VEE_FINALIZED", current=state.version)
+    if body.op == "answer":
+        if (
+            not state.open_issue
+            or state.open_issue.number != body.issue
+            or state.result(bundle)[0].action == "PAUSE"
+        ):
+            raise Problem(409, "VEE_ISSUE_CLOSED", current=state.version)
+        try:
+            return state.answer(bundle, body.expected_version, body.issue, body.selections)
+        except ValueError:
+            raise Problem(422, "VEE_INVALID_SELECTION") from None
+    if body.op == "retract":
+        try:
+            return state.retract(bundle, body.expected_version, body.issue)
+        except ValueError:
+            raise Problem(409, "VEE_ANSWER_NOT_ACTIVE", current=state.version) from None
+    if body.op == "stop":
+        return state.stop(bundle, body.expected_version)
+    return state.finalize(bundle, body.expected_version)

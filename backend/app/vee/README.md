@@ -1,6 +1,6 @@
 # Vee ENG03 4.4 · Lõi xử lý cục bộ
 
-[Bản R8 đã duyệt](../../../specs/agent/review-r8.md) · [Nghiệm thu nền](../../../specs/agent/acceptance44.md) · [Kiểm thử mã](../../tests/test_vee44_core.py)
+[API phiên, lưu trữ và quyền truy cập](../../../specs/agent/001-agent-orchestration/contracts/session-api.md) · [Bản R8 đã duyệt](../../../specs/agent/review-r8.md) · [Nghiệm thu nền](../../../specs/agent/acceptance44.md) · [Kiểm thử mã](../../tests/test_vee44_core.py)
 
 Lõi Python nhận dữ kiện ML0 đã gắn phạm vi. Mỗi việc có một action_ref. Policy xét bốn hành động theo thứ tự PAUSE, VERIFY, INSUFFICIENT và NO_MATCH, rồi giữ lý do riêng của từng việc. Câu hỏi và lời dẫn dùng chung bộ đã ghim bằng mã SHA-256. Phản hồi đến từ mẫu tiếng Việt. Phần thử tri thức dùng TEST_R7 hoặc TEST_R8.
 
@@ -24,7 +24,7 @@ python -B specs/agent/validate_review.py
 
 | Mô-đun | Phần có mã và bộ kiểm | Việc tiếp theo |
 |---|---|---|
-| 001 | Phiên trong bộ nhớ, kiểm phiên bản bộ cấu hình và lần phát, dừng, chốt và rút dữ kiện | Giao dịch bền vững phía server, xác thực quyền, chống lặp qua nhiều tab, gắn snapshot P1 |
+| 001 | API Vee v2 lưu phiên qua m15, kiểm chủ hồ sơ, chống lặp lệnh và gắn P1 đã lưu | Tích hợp giao diện, giữ nhiều bản cấu hình khi nâng cấp và nghiệm thu cổng EXPLAIN |
 | 002 | Chiếu quan sát đã gắn nhãn và đủ điều kiện theo từng việc. Tách cài đặt khỏi chia sẻ màn hình. | Adapter nguồn thật, chất lượng ASR/OCR và căn cứ theo đoạn |
 | 003 | 14 luật theo việc. So 128 tổ hợp đơn phạm vi với chính sách backend, kiểm 33 ca phạm vi và 100 ca đối chứng | Đo trên dữ liệu độc lập |
 | 004 | 18 câu, 88 lựa chọn, kiểm 664 tập lựa chọn. Lõi điều phối hỏi chủ động, tối đa ba câu | Hợp đồng HTTP cho lần phát, sửa câu trả lời, hai thao tác tự mở và giao diện |
@@ -32,4 +32,4 @@ python -B specs/agent/validate_review.py
 | 006 | Lời dẫn cục bộ theo hành động và căn cứ. Với VERIFY có xung đột, dùng SOURCE_CHECK theo spec 006. | Tích hợp giao diện trình bày căn cứ và kiểm quyền tại lúc trả |
 | 007 | Chạy hồi quy trên mẫu công khai. Mọi kết quả đo thực nghiệm giữ NOT_RUN. | Thu tập kín có quyền và chạy đánh giá thực nghiệm |
 
-API xác minh hiện tại vẫn phục vụ luồng cũ. Bản thử chạy qua CLI với câu đã gắn dữ kiện. Phiên bộ nhớ giữ bộ câu và mã lần phát trong một tiến trình. Khi rút một câu, bản này vô hiệu cả các câu đến sau trong cùng việc để tránh giữ dẫn xuất đã mất căn cứ. Tích hợp lưu trữ cần thu hẹp việc vô hiệu theo phụ thuộc thực tế. CLI chỉ hiển thị mã thẻ mô phỏng. Quyền cấp cho thẻ và dữ liệu thật đi qua quy trình phát hành riêng.
+API Vee v2 dùng chung lõi với CLI. API lưu phiên theo hồ sơ, còn CLI dùng bản diễn tập trong bộ nhớ. Khi rút một câu, bản này vô hiệu cả các câu đến sau trong cùng việc để tránh giữ dẫn xuất đã mất căn cứ. Khi triển khai đồ thị phụ thuộc, cần thu hẹp việc vô hiệu theo căn cứ thực tế. CLI chỉ hiển thị mã thẻ mô phỏng. Quyền cấp cho thẻ và dữ liệu thật đi qua quy trình phát hành riêng.

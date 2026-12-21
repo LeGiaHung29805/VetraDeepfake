@@ -154,6 +154,16 @@ def test_ct01_ct02_ct08():
         "schema"
     ] == {"$ref": "#/components/schemas/SignalSummary"}
     extras.remove(signal_path)
+    vee_paths = {
+        "/api/v1/deepfake/vee/v2/sessions/{request_id}": {"get", "post"},
+        "/api/v1/deepfake/vee/v2/sessions/{request_id}/commands": {"post"},
+    }
+    assert set(vee_paths) <= extras
+    for path, methods in vee_paths.items():
+        assert set(paths[path]) == methods
+        for method in methods:
+            assert paths[path][method]["security"] == [{"bearerAuth": []}]
+    extras -= set(vee_paths)
     assert len(extras) == 14
     assert {
         p.rsplit("/", 1)[1]

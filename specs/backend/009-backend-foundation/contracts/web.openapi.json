@@ -7215,6 +7215,444 @@
           }
         ]
       }
+    },
+    "/web/api/v1/deepfake/vee/v2/sessions/{request_id}": {
+      "post": {
+        "summary": "Start Vee Session",
+        "operationId": "web_start_vee_session_api_v1_deepfake_vee_v2_sessions__request_id__post",
+        "security": [
+          {
+            "userSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Request Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VeeStart"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VeeSessionView"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "Read Vee Session",
+        "operationId": "web_read_vee_session_api_v1_deepfake_vee_v2_sessions__request_id__get",
+        "security": [
+          {
+            "userSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Request Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VeeSessionView"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/web/api/v1/deepfake/vee/v2/sessions/{request_id}/commands": {
+      "post": {
+        "summary": "Command Vee Session",
+        "operationId": "web_command_vee_session_api_v1_deepfake_vee_v2_sessions__request_id__commands_post",
+        "security": [
+          {
+            "userSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Request Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/VeeAnswerInput"
+                  },
+                  {
+                    "$ref": "#/components/schemas/VeeRetractInput"
+                  },
+                  {
+                    "$ref": "#/components/schemas/VeeStateInput"
+                  }
+                ],
+                "discriminator": {
+                  "propertyName": "op",
+                  "mapping": {
+                    "answer": "#/components/schemas/VeeAnswerInput",
+                    "retract": "#/components/schemas/VeeRetractInput",
+                    "stop": "#/components/schemas/VeeStateInput",
+                    "finalize": "#/components/schemas/VeeStateInput",
+                    "reopen": "#/components/schemas/VeeStateInput"
+                  }
+                },
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VeeSessionView"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -14333,6 +14771,788 @@
             ]
           }
         }
+      },
+      "BranchWire": {
+        "properties": {
+          "channel": {
+            "type": "string",
+            "enum": [
+              "VISUAL",
+              "AUDIO"
+            ],
+            "title": "Channel"
+          },
+          "model_version": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Model Version"
+          },
+          "quality": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quality"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "DEGRADED",
+              "MISSING"
+            ],
+            "title": "Status"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "channel",
+          "model_version",
+          "quality",
+          "status",
+          "reason"
+        ],
+        "title": "BranchWire"
+      },
+      "TechnicalWire": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "B1",
+              "B2",
+              "B3",
+              "NONE"
+            ],
+            "title": "Mode"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "DEGRADED",
+              "ABSTAIN"
+            ],
+            "title": "Status"
+          },
+          "strategy": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "M1",
+                  "M2",
+                  "M3",
+                  "M4"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Strategy"
+          },
+          "p1": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P1"
+          },
+          "category": {
+            "type": "null",
+            "title": "Category"
+          },
+          "model_version": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Model Version"
+          },
+          "preprocess_version": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Preprocess Version"
+          },
+          "calibration_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Calibration Version"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "branches": {
+            "prefixItems": [
+              {
+                "$ref": "#/components/schemas/BranchWire"
+              },
+              {
+                "$ref": "#/components/schemas/BranchWire"
+              }
+            ],
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Branches"
+          },
+          "fusion": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FusionWire"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mode",
+          "status",
+          "strategy",
+          "p1",
+          "model_version",
+          "preprocess_version",
+          "branches"
+        ],
+        "title": "TechnicalWire"
+      },
+      "VeeAcceptedAnswer": {
+        "properties": {
+          "issue": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "minimum": 0.0,
+            "title": "Issue"
+          },
+          "question_id": {
+            "type": "string",
+            "title": "Question Id"
+          },
+          "action_ref": {
+            "type": "string",
+            "title": "Action Ref"
+          },
+          "selections": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Selections"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "issue",
+          "question_id",
+          "action_ref",
+          "selections"
+        ],
+        "title": "VeeAcceptedAnswer"
+      },
+      "VeeAdvice": {
+        "properties": {
+          "action_ref": {
+            "type": "string",
+            "title": "Action Ref"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "PAUSE",
+              "VERIFY",
+              "INSUFFICIENT",
+              "NO_MATCH"
+            ],
+            "title": "Action"
+          },
+          "rule": {
+            "type": "string",
+            "title": "Rule"
+          },
+          "template": {
+            "type": "string",
+            "title": "Template"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "action_ref",
+          "action",
+          "rule",
+          "template",
+          "text"
+        ],
+        "title": "VeeAdvice"
+      },
+      "VeeAnswerInput": {
+        "properties": {
+          "expected_version": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "minimum": 0.0,
+            "title": "Expected Version"
+          },
+          "client_event_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Client Event Id"
+          },
+          "bundle_digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Bundle Digest"
+          },
+          "op": {
+            "type": "string",
+            "const": "answer",
+            "title": "Op"
+          },
+          "issue": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "minimum": 0.0,
+            "title": "Issue"
+          },
+          "selections": {
+            "items": {
+              "type": "string",
+              "maxLength": 40,
+              "minLength": 1,
+              "pattern": "^[A-Z][A-Z0-9_]*$"
+            },
+            "type": "array",
+            "maxItems": 5,
+            "minItems": 1,
+            "title": "Selections"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expected_version",
+          "client_event_id",
+          "bundle_digest",
+          "op",
+          "issue",
+          "selections"
+        ],
+        "title": "VeeAnswerInput"
+      },
+      "VeeLegacyTechnical": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "B1",
+              "B2",
+              "B3",
+              "NONE"
+            ],
+            "title": "Mode"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "DEGRADED",
+              "ABSTAIN"
+            ],
+            "title": "Status"
+          },
+          "p1": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P1"
+          },
+          "strategy": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Strategy"
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          },
+          "preprocess_version": {
+            "type": "string",
+            "title": "Preprocess Version"
+          },
+          "calibration_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Calibration Version"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mode",
+          "status",
+          "p1",
+          "strategy",
+          "model_version",
+          "preprocess_version",
+          "calibration_version",
+          "reason"
+        ],
+        "title": "VeeLegacyTechnical"
+      },
+      "VeeOption": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "label"
+        ],
+        "title": "VeeOption"
+      },
+      "VeeQuestion": {
+        "properties": {
+          "issue": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "minimum": 0.0,
+            "title": "Issue"
+          },
+          "action_ref": {
+            "type": "string",
+            "title": "Action Ref"
+          },
+          "question_id": {
+            "type": "string",
+            "title": "Question Id"
+          },
+          "prompt": {
+            "type": "string",
+            "title": "Prompt"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "help": {
+            "type": "string",
+            "title": "Help"
+          },
+          "min_choices": {
+            "type": "integer",
+            "title": "Min Choices"
+          },
+          "max_choices": {
+            "type": "integer",
+            "title": "Max Choices"
+          },
+          "exclusive": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Exclusive"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/VeeOption"
+            },
+            "type": "array",
+            "title": "Options"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "issue",
+          "action_ref",
+          "question_id",
+          "prompt",
+          "reason",
+          "help",
+          "min_choices",
+          "max_choices",
+          "exclusive",
+          "options"
+        ],
+        "title": "VeeQuestion"
+      },
+      "VeeRetractInput": {
+        "properties": {
+          "expected_version": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "minimum": 0.0,
+            "title": "Expected Version"
+          },
+          "client_event_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Client Event Id"
+          },
+          "bundle_digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Bundle Digest"
+          },
+          "op": {
+            "type": "string",
+            "const": "retract",
+            "title": "Op"
+          },
+          "issue": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "minimum": 0.0,
+            "title": "Issue"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expected_version",
+          "client_event_id",
+          "bundle_digest",
+          "op",
+          "issue"
+        ],
+        "title": "VeeRetractInput"
+      },
+      "VeeSessionView": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Request Id"
+          },
+          "profile": {
+            "type": "string",
+            "const": "ENG03_44",
+            "title": "Profile"
+          },
+          "bundle_digest": {
+            "type": "string",
+            "title": "Bundle Digest"
+          },
+          "version": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "minimum": 0.0,
+            "title": "Version"
+          },
+          "accepted_version": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 9.223372036854776e+18,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accepted Version"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "STOPPED",
+              "FINALIZED"
+            ],
+            "title": "State"
+          },
+          "asked_count": {
+            "type": "integer",
+            "maximum": 3.0,
+            "minimum": 0.0,
+            "title": "Asked Count"
+          },
+          "technical": {
+            "$ref": "#/components/schemas/VeeTechnical"
+          },
+          "decision": {
+            "$ref": "#/components/schemas/VeeAdvice"
+          },
+          "decisions": {
+            "items": {
+              "$ref": "#/components/schemas/VeeAdvice"
+            },
+            "type": "array",
+            "title": "Decisions"
+          },
+          "question": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VeeQuestion"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "answers": {
+            "items": {
+              "$ref": "#/components/schemas/VeeAcceptedAnswer"
+            },
+            "type": "array",
+            "title": "Answers"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "request_id",
+          "profile",
+          "bundle_digest",
+          "version",
+          "accepted_version",
+          "state",
+          "asked_count",
+          "technical",
+          "decision",
+          "decisions",
+          "question",
+          "answers"
+        ],
+        "title": "VeeSessionView"
+      },
+      "VeeStart": {
+        "properties": {
+          "topic": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "AUTH",
+                  "PAYMENT",
+                  "INSTALL",
+                  "SCREEN"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Topic"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "VeeStart"
+      },
+      "VeeStateInput": {
+        "properties": {
+          "expected_version": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "minimum": 0.0,
+            "title": "Expected Version"
+          },
+          "client_event_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Client Event Id"
+          },
+          "bundle_digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Bundle Digest"
+          },
+          "op": {
+            "type": "string",
+            "enum": [
+              "stop",
+              "finalize",
+              "reopen"
+            ],
+            "title": "Op"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expected_version",
+          "client_event_id",
+          "bundle_digest",
+          "op"
+        ],
+        "title": "VeeStateInput"
+      },
+      "VeeTechnical": {
+        "properties": {
+          "attachment": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "UNAVAILABLE",
+              "ATTACHED"
+            ],
+            "title": "Attachment"
+          },
+          "job_state": {
+            "type": "string",
+            "title": "Job State"
+          },
+          "simulated": {
+            "type": "boolean",
+            "title": "Simulated"
+          },
+          "bundle_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Bundle Id"
+          },
+          "committed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Committed At"
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "SNAPSHOT",
+                  "LEGACY"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TechnicalWire"
+              },
+              {
+                "$ref": "#/components/schemas/VeeLegacyTechnical"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "attachment",
+          "job_state",
+          "simulated",
+          "bundle_id",
+          "committed_at",
+          "detail",
+          "reason",
+          "result"
+        ],
+        "title": "VeeTechnical"
       }
     },
     "securitySchemes": {

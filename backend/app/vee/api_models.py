@@ -1,0 +1,118 @@
+"""Closed contracts for Vee v2; separate from the frozen ENG03 verification API."""
+
+from datetime import datetime
+from typing import Annotated, Literal
+from uuid import UUID
+
+from pydantic import BaseModel, ConfigDict, Field, FiniteFloat
+
+from ..inference.result import TechnicalWire
+
+Version = Annotated[int, Field(strict=True, ge=0, le=2**63 - 1)]
+Action = Literal["PAUSE", "VERIFY", "INSUFFICIENT", "NO_MATCH"]
+Code = Annotated[str, Field(min_length=1, max_length=40, pattern=r"^[A-Z][A-Z0-9_]*$")]
+
+
+class VeeData(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class VeeStart(VeeData):
+    # Opens a question about a user's concern. The topic itself asserts no positive fact.
+    topic: Literal["AUTH", "PAYMENT", "INSTALL", "SCREEN"] | None = None
+
+
+class VeeCommand(VeeData):
+    expected_version: Version
+    client_event_id: UUID
+    bundle_digest: Annotated[str, Field(pattern="^[a-f0-9]{64}$")]
+
+
+class VeeAnswerInput(VeeCommand):
+    op: Literal["answer"]
+    issue: Version
+    selections: list[Code] = Field(min_length=1, max_length=5)
+
+
+class VeeRetractInput(VeeCommand):
+    op: Literal["retract"]
+    issue: Version
+
+
+class VeeStateInput(VeeCommand):
+    op: Literal["stop", "finalize", "reopen"]
+
+
+VeeCommandInput = Annotated[
+    VeeAnswerInput | VeeRetractInput | VeeStateInput, Field(discriminator="op")
+]
+
+
+class VeeLegacyTechnical(VeeData):
+    mode: Literal["B1", "B2", "B3", "NONE"]
+    status: Literal["OK", "DEGRADED", "ABSTAIN"]
+    p1: FiniteFloat | None = Field(ge=0, le=1)
+    strategy: str | None
+    model_version: str
+    preprocess_version: str
+    calibration_version: str | None
+    reason: str | None
+
+
+class VeeTechnical(VeeData):
+    attachment: Literal["PENDING", "UNAVAILABLE", "ATTACHED"]
+    job_state: str
+    simulated: bool
+    bundle_id: UUID
+    committed_at: datetime | None
+    detail: Literal["SNAPSHOT", "LEGACY"] | None
+    reason: str | None
+    result: TechnicalWire | VeeLegacyTechnical | None
+
+
+class VeeOption(VeeData):
+    code: str
+    label: str
+
+
+class VeeQuestion(VeeData):
+    issue: Version
+    action_ref: str
+    question_id: str
+    prompt: str
+    reason: str
+    help: str
+    min_choices: int
+    max_choices: int
+    exclusive: list[str]
+    options: list[VeeOption]
+
+
+class VeeAdvice(VeeData):
+    action_ref: str
+    action: Action
+    rule: str
+    template: str
+    text: str
+
+
+class VeeAcceptedAnswer(VeeData):
+    issue: Version
+    question_id: str
+    action_ref: str
+    selections: list[str]
+
+
+class VeeSessionView(VeeData):
+    request_id: UUID
+    profile: Literal["ENG03_44"]
+    bundle_digest: str
+    version: Version
+    accepted_version: Version | None
+    state: Literal["ACTIVE", "STOPPED", "FINALIZED"]
+    asked_count: Annotated[int, Field(ge=0, le=3)]
+    technical: VeeTechnical
+    decision: VeeAdvice
+    decisions: list[VeeAdvice]
+    question: VeeQuestion | None
+    answers: list[VeeAcceptedAnswer]
