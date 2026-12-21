@@ -1,5 +1,23 @@
 # Tiếp tục train VetraDeepfake
 
+## 21/12/2026 · Merge bàn giao backend010 vào develop
++
++Theo yêu cầu merge feature/backend-010-local-database-handoff/d162cdb vào develop/2c64218. [Biên bản](../../reports/merge-backend-010-handoff-develop.md). Chỉ11 tệp Markdown, không xung đột; index bằng nguồn trước thêm biên bản. Kiểm links/placeholder/42 checksum/diff; không chạy lại pytest/build vì mã ứng dụng/frontend/migration/contracts không đổi.297/297 và19/19 vẫn là bằng chứng lượt mã trước.
++
++Chỉ push develop, verify remote và detached nhả nhánh theo Agent.md worktree §5; main giữ nguyên, giữ nhánh nguồn và cây E đang có thay đổi. Lượt này không DDL/DML, đổi preview, CA, agent/training hoặc mở mô hình/upload. T013/bàn giao local m14 đã vào develop; các task mô hình/media vẫn chờ giai đoạn sau. Trạng thái database/backup/preview chi tiết nằm trong mục bàn giao trước và báo cáo, không apply migration lại.
++
++## 21/12/2026 · Backend bàn giao, local database m14
+
+Đã merge/push fix/backend-010-worker-ui-review/9592390 vào develop/2c64218 theo yêu cầu, main165d326 giữ nguyên. [Biên bản merge](../../reports/merge-backend-010-worker-develop.md).297/297 backend/contracts đạt729,82s trên cây merge,19/19 frontend/build2,88s/Ruff/42 checksum/diff qua; không cộng71 ca review cũ hoặc nhận đã chạy lại UI.
+
+Theo người dùng làm rõ: chỉ hoàn thiện backend, chưa agent/mô hình. Nhánh feature/backend-010-local-database-handoff từ develop/2c64218 chốt T013/báo cáo và đồng bộ tài liệu. [Bàn giao backend](../../reports/backend-010-backend-handoff.md) có IN01–07, môi trường, quyết định phạm vi và các task tương lai. T013 xong đầu ra báo cáo;010 T003/T005/T006/T009/T012 và các ca mô hình/media tương ứng vẫn mở, không bật research/upload/promote. Không thay/chạy agent/training.
+
+Hai public schema vetra/vetra_test đã nâng m13/72→m14/73, READY. Backup custom/TOC560 mục mỗi DB, đọc toàn archive và rehearsal schema-only riêng trước nâng; không sao dữ liệu cá nhân sang test, không restore live/downgrade.71 bảng nghiệp vụ mỗi DB được so mọi cột cũ/count/hash, không đổi: vetra3 hồ sơ/3 P1, vetra_test0/0. ACL snapshot app SELECT/không INSERT, worker INSERT/không UPDATE, purge DELETE qua. Ready trước503 SCHEMA_UPGRADE_REQUIRED, sau401 khi thiếu phiên, không bỏ auth. Backup/verification ngoài Git: %LOCALAPPDATA%/VetraDeepfake/postgres/backups/m14-20261221T104838Z-7225411c/. Helper/proof ở artifacts/010-worker-merge trong worktree backend-010-develop-merge; không chạy lại apply trên m14. Namespace rehearsal đã dọn, dump giữ lại.
+
+Preview5195/API8467 trong worktree backend-010-worker-recovery giữ8 P1/8 snapshot riêng, không reseed hoặc mở browser lại trong lượt này. API PID38568/session43396, Vite PID14212/session17159; kiểm listener/cmdline trước dừng. Owner review-010-worker/only-a-test-password. Chứng chỉ/cấu hình dev giữ nguyên, không CA/install.
+
+Commit/push nhánh bàn giao riêng theo Agent.md worktree §5, verify remote rồi detached nhả nhánh; chờ review, không merge feature mới vào develop/main. Mã ứng dụng feature bằng develop/2c64218, chỉ tài liệu/task thay đổi; database local đã đồng bộ bằng migration đã duyệt. Giữ cây E trên feature/003-six-phase-training cùng mọi thay đổi dở, chỉ thêm bàn giao/kinh nghiệm.
+
 ## 21/12/2026 · Merge010 US3 và review vào develop
 
 Merge no-ff fix/backend-010-worker-ui-review/9592390 (gồm bd11455) vào develop/1a766e5 theo yêu cầu. [Biên bản](../../reports/merge-backend-010-worker-develop.md). Không xung đột, index bằng nguồn trước thêm biên bản;297/297 backend/contracts đạt729.82s,19/19 frontend, build/typecheck2,88s/Ruff/42 checksum/diff qua. Không chạy lại UI; dùng bằng chứng review nguồn cùng mã. Chỉ push develop, verify remote và detached nhả branch; main165d326 giữ nguyên, giữ nhánh nguồn/cây E.

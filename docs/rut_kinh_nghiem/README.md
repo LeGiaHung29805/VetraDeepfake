@@ -1,5 +1,19 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 21/12/2026 · Merge tài liệu bàn giao backend010
++
++Nhánh d162cdb chỉ có11 Markdown, mã ứng dụng bằng develop/2c64218. Chứng minh phạm vi bằng git diff và index bằng cây nguồn; kiểm links/placeholder/42 checksum/diff rồi merge. Không chạy lại297 ca hoặc build cho tài liệu, không ghi kết quả cũ thành mới. Không chạy migration lại khi chỉ merge báo cáo m14 đã áp dụng. Chỉ push develop, xác minh remote và detached nhả branch; giữ nguồn/main/cây người dùng. [Biên bản](../../reports/merge-backend-010-handoff-develop.md).
++
++## 21/12/2026 · Chốt backend trước mô hình và nâng m14 local
+
+Khi người dùng nói chỉ làm backend, không đòi đầu vào mô hình như điều kiện để hoàn tất phần nền. Báo cáo T013 phải ghi đủ ca đã kiểm/ca chờ và quyết định phạm vi; hoàn thành báo cáo không đánh dấu T012 hoặc cấp phép suy luận thật. Để nguyên task tích hợp cho giai đoạn sau, không tạo gói duyệt giả hoặc sửa training/agent. Giữ riêng native/Range/promotion với các phần backend đã kiểm bằng mẫu.
+
+Merge9592390 vào develop phải kiểm index bằng nguồn trước thêm biên bản;297/297 đạt729,82s, không cộng các lượt71/41 cũ. Chỉ push develop theo yêu cầu rồi detached; phần bàn giao mới ở feature riêng. Mã ứng dụng không thay trong nhánh bàn giao nên không chạy lại hồi quy lớn cho sửa tài liệu; post-migration kiểm schema/ACL/row hashes/API auth riêng.
+
+Script rehearsal đầu tiên dừng vì ghi tệp schema SQL ở chế độ text làm đổi newline trên Windows, hash đọc lại không khớp. Chưa có DDL ở thời điểm đó. Archive bản text, xuất lại schema-only bằng bytes và kiểm SHA của đúng bytes trước rewrite namespace. Không thay hash để bỏ qua lỗi, không đổi dump đầy đủ. Sau sửa, pg_restore đọc toàn archive, rehearsal cả hai DB thành công rồi mới apply tuần tự.
+
+Không chạy Alembic/rehearsal khi pytest còn DDL. Copy cấu trúc vào namespace UUID cùng DB, kiểm FK không trỏ sang public và0 hàng dữ liệu; không đưa live rows sang test. Xóa duy nhất namespace đã tạo và còn đúng owner. Backup đầy đủ giữ ngoài Git với ACL chỉ user Windows. Sau nâng so mọi cột cũ trên71 bảng, không backfill điểm hoặc xóa ca cũ.503 thiếu schema thành401 thiếu đăng nhập chỉ chứng minh schema gate đã qua và auth vẫn giữ; không gọi đó là đã sẵn sàng mô hình. [Bằng chứng](../../reports/backend-010-backend-handoff.md).
+
 ## 21/12/2026 · Merge010 US3 và phạm vi backend
 
 Merge reviewed9592390 vào develop phải kiểm cây/index bằng nguồn rồi mới thêm biên bản;297/297 trên cây merge đạt729.82s. Không cộng71 ca review vào297, không nhận đã chạy lại browser. Người dùng chưa làm mô hình/agent: chốt báo cáo backend với phụ thuộc tương lai, không hỏi hoặc tự triển khai mô hình để lấp task. T013 yêu cầu báo đủ cả ca còn chặn; hoàn thành báo cáo không đồng nghĩa nghiệm thu suy luận thật.
