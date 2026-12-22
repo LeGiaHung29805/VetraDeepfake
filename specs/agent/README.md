@@ -6,6 +6,8 @@
 
 [Duyệt EXPLAIN của Agent 001 và 006](review-explain.md) · Bản giả lập local đề xuất, có ca từ chốt đến diễn giải và fallback.
 
+[Duyệt đặc tả hoàn thiện Orchestrator](001-agent-orchestration/orchestrator.md) · Bốn nhóm việc triển khai được đề xuất cho local sau khi chủ dự án duyệt.
+
 **ENG03 v4.4 · Một Agent Vee · Dự thảo chờ duyệt · Chưa triển khai**
 
 **Đề nghị duyệt thiết kế V2 cục bộ.** Một Vee dùng bảy module. Backend quyết định hành động. Người xem có thể bỏ qua toàn bộ câu hỏi. Chưa phê duyệt phát hành, gọi nhà cung cấp hay thu thập dữ liệu thật.

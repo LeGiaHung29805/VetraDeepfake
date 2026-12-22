@@ -20,6 +20,10 @@ Người xem nhận được hướng dẫn ngay cả khi không trả lời câ
 
 [Điều phối EXPLAIN](explain.md) chi tiết điều kiện VERIFY + MISS, quyền chọn ở lần chốt đầu, ngân sách của hồ sơ, thời hạn, dữ liệu được phép và xử lý phiên cũ. [Phiếu duyệt](../review-explain.md) có ca chạy giả lập và các quyết định cần chốt.
 
+## Hoàn thiện Orchestrator · Dự thảo chờ duyệt
+
+[Đọc đề xuất Orchestrator](orchestrator.md) để duyệt cách điều phối trong một phiên Vee, các ví dụ từ upload đến chốt và kế hoạch nghiệm thu. [Hợp đồng nội bộ và ma trận ca](contracts/orchestrator-local.md) mô tả phiên bản, trạng thái và hành vi khi sai quyền hoặc dữ kiện về muộn.
+
 ## Tình huống nghiệm thu
 
 Hai tab cùng chốt một hồ sơ. Tab đến sau đọc bản cục bộ, không được phát lượt thứ hai. Tắt mạng sau khi đặt chỗ, sửa PRESS rồi tải lại. Kỳ vọng hành động mới đúng nguồn, không hiển thị lời giải thích cũ.

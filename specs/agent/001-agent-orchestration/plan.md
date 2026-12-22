@@ -8,6 +8,8 @@
 
 Sau khi chủ dự án duyệt [điều phối EXPLAIN](explain.md), triển khai cổng và lượt giả lập local trước. Kiểm đường chốt, dự phòng và thu hồi qua ca EX-01–EX-14, sau đó ghép kiểm đầu ra của 006. Dùng giao thức và cơ chế kiểm quyền của phiên Vee, với phần EXPLAIN có hợp đồng riêng.
 
+[Đợt hoàn thiện Orchestrator](orchestrator.md#lộ-trình-sau-khi-duyệt) có bốn nhóm việc. Nhóm mới chờ chủ dự án duyệt trước triển khai. [Bằng chứng EXPLAIN trên local](../../../reports/vee-explain-acceptance.md) giữ làm đối chứng.
+
 ## Trước khi mở thử nghiệm
 
 Bấm chốt hai lần, đổi thiết bị, tắt trợ lý, rút nguồn khi đang sinh, hết quyền khi xem lịch sử. Nếu xuất hiện vi phạm quyền, đổi điểm kỹ thuật hoặc không qua [M001](../metrics.md#m001), chặn bản mới và phục hồi bộ tương thích đã duyệt. Luôn áp dụng sổ thu hồi mới nhất. Chưa có bộ được duyệt thì chỉ chạy ngoại tuyến.
