@@ -14,6 +14,10 @@ Mỗi phản hồi giúp người xem biết nên làm gì tiếp, căn cứ đ�
 4. Đầu vào bộ sinh chỉ có action, danh sách mệnh đề đã khử định danh và bí danh nguồn được phép. Đầu ra là 1–3 câu tiếng Việt, mỗi ý có refs ánh xạ về evidence_id thuộc đúng request và revision. Không đưa media, transcript, văn bản tự do, URL, định danh, điểm hoặc dữ liệu chưa duyệt. Không cấp công cụ. Kiểm JSON đóng, từng ref, đúng chủ thể, phạm vi, cực tính và mức chắc chắn bằng bộ quy tắc cục bộ và danh sách diễn đạt được duyệt. Chỉ có ref đúng chưa đủ để chấp nhận. Nếu không chứng minh được tương đương về nghĩa thì loại cả phần sinh. Không gọi LLM thứ hai để chấm hay sửa.
 5. Trước hiển thị kiểm lại quyền, version, revision và nguồn. Nếu timeout, lỗi mạng, sai nghĩa hay sai refs thì dùng mẫu đã duyệt, không retry và không trả lại lượt. Nếu nguồn thẻ đã rút, dựng lại từ các căn cứ còn quyền hoặc dùng mẫu riêng cùng hành động. Lỗi thẻ, MISS, HINT hay tra cứu không xác định không được lấp bằng suy đoán. Khi mất quyền xem, từ chối trả. Nếu thiếu mẫu nền, dùng thông báo cùng action đã kiểm của backend và ghi lỗi phát hành.
 
+## EXPLAIN · Dự thảo bổ sung
+
+[Đặc tả lời giải thích](explain.md) đề xuất bộ giả lập chọn mã câu do Vetra viết, kiểm nghĩa và căn cứ tại backend, sau đó hiển thị tối đa ba câu. [Phiếu duyệt](../review-explain.md) ghi kết quả người dùng thấy và các ca fallback.
+
 ## Tình huống nghiệm thu
 
 Chạy SIM_ONE cho VERIFY + MISS rồi sửa “Bạn cho biết” thành “Vetra xác nhận người gửi giả mạo” nhưng giữ refs. Phải loại phần sinh. Ở hồ sơ MATCH riêng, kiểm K10 dùng 0 lượt và loại cả dẫn xuất khi thu hồi. Khi Q11 DONE, kiểm lời hướng dẫn không yêu cầu dừng thao tác đã hoàn tất.

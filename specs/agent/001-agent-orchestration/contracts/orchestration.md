@@ -41,6 +41,8 @@ Chỉ backend quản lý quyền EXPLAIN. [Ma trận điều kiện](../samples/
 2. Đã chốt, có ngữ cảnh đã xác nhận và đủ bằng chứng cho lời giải thích. Không còn câu chờ, đề xuất chờ, bất đồng hoặc lệnh dừng. Đúng chủ, phiên, revision và bản ghim còn hiệu lực.
 3. EXPLAIN được bật, người dùng yêu cầu và cho phép diễn giải, có quyền xử lý từng mệnh đề, còn chi phí và chưa đặt lượt. Mặc định tắt. Không dùng số người truy cập làm điều kiện. Dữ liệu thử không có quyền gửi thật.
 
+[Dự thảo triển khai EXPLAIN giả lập](../explain.md) quy định điểm chốt, nguyên nhân không đủ điều kiện và cập nhật quyền trong từng trạng thái.
+
 ## 4. Giới hạn cứng
 
 Ghi bản cục bộ và bản chốt trước. Dùng khóa duy nhất (tenant, request_id gốc, EXPLAIN) ở máy chủ trên mọi revision, phiên, thiết bị, worker và phiên bản mô hình. Đặt chỗ nguyên tử UNUSED → RESERVED. Chỉ tiến trình thắng được chuyển RESERVED → DISPATCHED một lần bằng so sánh trạng thái. Kiểm lại quyền và phiên ngay trước bước này. Ghi DISPATCHED trước khi gửi. Mất tiến trình hoặc không rõ kết quả thì đóng lượt. Tách số đặt chỗ, lần chuyển giao, số lần thực sự ra mạng và lần văn bản được dùng. Không reset sau khi chốt lại.

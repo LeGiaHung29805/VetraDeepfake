@@ -44,6 +44,8 @@ Gửi tới đường `/commands`. Lấy `bundle_digest`, `expected_version` và
 
 Đường đọc dùng P1 của đúng request, bao gồm chất lượng và lý do từng kênh nếu backend có snapshot. Bản cũ trả `detail=LEGACY` và chỉ có các trường đã lưu. B1, B2 hoặc ABSTAIN từ luồng m14 giữ `p1=null`. `decision` được tính riêng từ dữ kiện ngữ cảnh và câu trả lời có cấu trúc. API phiên không ghi vào bảng P1.
 
+Đặc tả [điều phối EXPLAIN](../explain.md) đang chờ duyệt. Lượt này mô tả thao tác chốt và tùy chọn giải thích theo hợp đồng phiên bản riêng.
+
 ## Điều kiện chạy thử
 
 Migration `m15` tạo kho phiên. [Runbook backend](../../../../backend/RUNBOOK.md) có lệnh Alembic cho môi trường test. Bộ kiểm tạo schema riêng, thử tải lại phiên, hai tab ghi cùng lúc, lệnh lỗi trước khi commit, P1 về muộn và thu hồi quyền. Đường Vee yêu cầu m15, các đường ENG03 v4.4 hiện có vẫn chạy theo hợp đồng cũ.
