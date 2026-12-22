@@ -8,7 +8,7 @@
 
 Sau khi chủ dự án duyệt [điều phối EXPLAIN](explain.md), triển khai cổng và lượt giả lập local trước. Kiểm đường chốt, dự phòng và thu hồi qua ca EX-01–EX-14, sau đó ghép kiểm đầu ra của 006. Dùng giao thức và cơ chế kiểm quyền của phiên Vee, với phần EXPLAIN có hợp đồng riêng.
 
-[Đợt hoàn thiện Orchestrator](orchestrator.md#lộ-trình-sau-khi-duyệt) có bốn nhóm việc. Sau duyệt, tạo hai hồ sơ mẫu cùng video, một bản kho có K35 và một bản thiếu K35. Kiểm AUTO_MISS tại thời điểm trả lời Q15, kiểm với P1 đến trước hoặc sau, đối chiếu pilot chọn khi chốt và V2. Báo riêng lượt tra, đặt, giao, hiển thị và thời gian từng luồng. [Bằng chứng EXPLAIN trên local](../../../reports/vee-explain-acceptance.md) giữ làm đối chứng.
+[Đợt hoàn thiện Orchestrator](orchestrator.md#lộ-trình-sau-khi-duyệt) có bốn nhóm việc. Sau duyệt, kiểm thứ tự P1 và nội dung, dùng 24 tình huống theo nhóm. Đối chiếu nhãn hành động và hiệu lực cảnh báo với 003. So sánh V2, pilot mã câu và AUTO_MISS ghim FLEX_V1. Rà khả năng lưu bản chữ đã kiểm và vô hiệu theo phiên trước khi thay đổi tầng lưu trữ. Báo riêng lượt tra, đặt, giao, hiển thị và thời gian từng luồng. [Bằng chứng EXPLAIN trên local](../../../reports/vee-explain-acceptance.md) giữ làm đối chứng.
 
 ## Trước khi mở thử nghiệm
 

@@ -1,8 +1,16 @@
-# Agent 001 · Điều phối EXPLAIN sau khi chốt
+# Agent 001 · Điều phối EXPLAIN
 
-**Đã duyệt 22/12/2026 · Lượt đầu dùng bộ sinh giả lập local**
+## AUTO_MISS với FLEX_V1 · Chờ duyệt
 
-> [Đề xuất AUTO_MISS chờ duyệt](contracts/orchestrator-local.md) áp dụng cho phiên thử mới. Vee tự diễn giải khi đủ căn cứ và thiếu thẻ. [Ca Q15](contracts/orchestrator-local.md#ca-q15-thiếu-k35) đề xuất thêm hai mã câu cho 006. Các điều kiện pilot bên dưới dùng làm đối chứng.
+Tại cập nhật đầu tiên thỏa [điều kiện Orchestrator](orchestrator.md#điều-kiện-tự-động), 001 tự giữ một lượt cho hồ sơ mà người dùng chưa cần chốt. 003 đã chọn VERIFY. 005 đã trả MISS/NO_CARD. Nếu còn thiếu căn cứ ảnh hưởng hướng dẫn, 004 hỏi trước theo ngân sách. Khi đã khớp thẻ thì chỉ dùng hướng dẫn có sẵn. Khi PAUSE phải cảnh báo ngay.
+
+001 khóa revision và tập 2–6 căn cứ cùng việc, ít nhất một CONFIRMED. Dữ kiện người dùng nhập tự do chỉ có hiệu lực sau xác nhận. 001 chuyển các bí danh và mã nghĩa cho [006 sinh lời giải thích linh hoạt](../006-agent-response-templates/explain.md#diễn-giải-linh-hoạt). Chỉ xét điều quan sát trực tiếp đã kiểm trong video và lời người dùng xác nhận. Một tín hiệu dẫn xuất từ chính câu trả lời không được đếm hai lần. Nếu toàn bộ hành vi mới chưa có cách biểu diễn tin cậy, trả V2 và nêu giới hạn.
+
+Khóa dùng chung mọi chế độ. Hợp đồng mới thay mốc chốt, lựa chọn thủ công và cách lưu mã câu trong pilot. Tự chuyển giao sau commit, giữ hạn 3 giây từ đặt lượt, 2,5 giây từ giao, dùng hạn đến trước. Chốt không tạo thêm lượt. Mở sửa, rút hoặc thay căn cứ cần thiết làm mất hiệu lực phần sinh. [Giao dịch, lỗi và tương thích](contracts/orchestrator-local.md) · [24 ví dụ](scenarios.md) · [Cảnh báo theo Rule](risk-score.md)
+
+## Đối chứng EXPLAIN sau khi chốt
+
+**Pilot đã duyệt ngày 22/12/2026.** Các mục sau mô tả hành vi m17.
 
 [Phiếu duyệt và ca nghiệm thu](../review-explain.md) · [Hợp đồng điều phối hiện có](contracts/orchestration.md) · [Kiểm lời giải thích của Agent 006](../006-agent-response-templates/explain.md)
 

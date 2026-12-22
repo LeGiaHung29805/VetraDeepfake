@@ -17,3 +17,13 @@ Gói vee-review/0.4 chỉ dùng duyệt nội bộ. Không đưa trực tiếp v
 ## Điều kiện đặt chỗ
 
 [Hợp đồng](contracts/orchestration.md) định nghĩa 30 ca gồm một ca cho phép, 14 ca tắt từng cờ, 3 hành động khác, 5 kết quả tra cứu khác, 2 luồng bị chặn và 5 thao tác khác. simulated_dispatches là kỳ vọng khi mô phỏng thành công đến bước gửi. reserved và dispatches là bộ đếm tích lũy theo request, external_calls luôn bằng 0 trong bộ mẫu. Một lượt đã giữ có thể kết thúc mà chưa gửi. Lần đọc lại không cộng bộ đếm.
+
+## Ràng buộc điều phối lần 3
+
+| Trường | Nguồn chuẩn và miền giá trị |
+|---|---|
+| Session.explain_mode, Session.explain_format | Ghim AUTO_MISS và FLEX_V1 cùng nhau cho phiên thử mới. Pilot cũ và phiên tắt đọc theo bản cũ. [Quy tắc tương thích](contracts/orchestrator-local.md#phiên-bản-và-tương-thích). |
+| Session.asked_count | Số nguyên 0–3 theo câu chủ động đã phát. |
+| Decision.action | PAUSE, VERIFY, INSUFFICIENT, NO_MATCH từ [003](../003-agent-rule-base/data-model.md), theo action_ref. |
+| Lookup.status, Lookup.reason | [Trạng thái tra cứu KB](contracts/orchestrator-local.md#trạng-thái-tra-cứu-kb). Chỉ MISS với NO_CARD có thể đặt tự động. |
+| Attempt.state, Attempt.guidance_revision, Attempt.evidence_revision | Trạng thái theo [vòng đời 001](explain.md#thao-tác-của-người-dùng-và-vòng-đời-lượt) với thời điểm kích hoạt mới. Tại tối đa một lần RESERVED, ghim hai revision từ cùng giao dịch. Khi đổi căn cứ liên quan, kết quả cũ mất hiệu lực. |

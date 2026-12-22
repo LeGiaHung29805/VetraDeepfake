@@ -18,11 +18,15 @@ Người xem nhận được hướng dẫn ngay cả khi không trả lời câ
 
 ## EXPLAIN · Bản giả lập đã duyệt
 
-[Điều phối EXPLAIN](explain.md) chi tiết điều kiện VERIFY + MISS, quyền chọn ở lần chốt đầu, ngân sách của hồ sơ, thời hạn, dữ liệu được phép và xử lý phiên cũ. [Phiếu duyệt](../review-explain.md) có ca chạy giả lập và các quyết định cần chốt.
+[Pilot EXPLAIN](explain.md#đối-chứng-explain-sau-khi-chốt) mô tả quyền chọn ở lần chốt đầu cho phiên m17. Phiên mới áp dụng dự thảo bên dưới sau duyệt. [Phiếu duyệt](../review-explain.md) có ca chạy giả lập và các quyết định cần chốt.
 
 ## Hoàn thiện Orchestrator · Dự thảo chờ duyệt
 
 [Đề xuất Orchestrator lần 2](orchestrator.md) cho phiên mới ghim AUTO_MISS. Sau upload, hai luồng dữ kiện nội dung và phân tích kỹ thuật độc lập. Vee hỏi khi thiếu dữ kiện có ích. Với VERIFY và kho thiếu thẻ thật sự, tự diễn giải ngay khi cập nhật đủ căn cứ lần đầu, tối đa một lượt cho hồ sơ. [Ví dụ Q15 thiếu K35](orchestrator.md#q15-khi-kho-thiếu-k35) minh họa thời điểm giao trước khi chốt. [Hợp đồng nội bộ và ma trận ca](contracts/orchestrator-local.md) mô tả phiên bản, trạng thái và hành vi khi sai quyền hoặc dữ kiện về muộn.
+
+### Phạm vi lần 3
+
+[EXPLAIN của 001](explain.md) dùng FLEX_V1 để diễn giải khi thiếu thẻ. Rule 003 giữ toàn quyền cảnh báo. [Nghiên cứu điểm rủi ro](risk-score.md) đề nghị nhãn hành động và lý do có nguồn. [24 tình huống](scenarios.md) là các ca duyệt thiết kế. Đối chiếu OR-01–12 và FX-01–05 trước triển khai.
 
 ## Tình huống nghiệm thu
 

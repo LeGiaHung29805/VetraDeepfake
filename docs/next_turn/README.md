@@ -1,5 +1,11 @@
 # Tiếp tục train VetraDeepfake
 
+## 23/12/2026 · Orchestrator và EXPLAIN lần 3 chờ duyệt
+
+Nhánh docs/agent-orchestrator-review tiếp tục sau 7af583c. [Orchestrator](../../specs/agent/001-agent-orchestration/orchestrator.md), [EXPLAIN có căn cứ](../../specs/agent/006-agent-response-templates/explain.md), [24 ca theo nhóm](../../specs/agent/001-agent-orchestration/scenarios.md) và [nghiên cứu điểm cảnh báo](../../specs/agent/001-agent-orchestration/risk-score.md). Đề xuất thử FLEX_V1 bằng phản hồi dựng sẵn. Chờ duyệt trước OR-T1–4, FX-T1–3 và tích hợp develop.
+
+Đã kiểm tĩnh 45 cặp schema và 1.427 dòng hiện hành. Đối chiếu 24 ví dụ với bảng 14 luật, 8 khối JSON, 17 yêu cầu mới, 7 nhóm việc và 28 nhóm nghiệm thu. Kiểm 42 tệp gốc, compileall và build frontend đạt. Chưa chạy nghiệm thu phiên bản mới, thử mô hình thật hoặc hiệu chuẩn điểm hành vi.
+
 ## 23/12/2026 · Agent 001 · Orchestrator lần 2 chờ duyệt
 
 Tiếp tục nhánh docs/agent-orchestrator-review từ 3b3f261. [Đề xuất mới](../../specs/agent/001-agent-orchestration/orchestrator.md) xét tự động ngay khi đủ căn cứ trước khi chốt. [Hợp đồng và 22 ca](../../specs/agent/001-agent-orchestration/contracts/orchestrator-local.md) có đối chứng K35 và kho thiếu thẻ. Kiểm tĩnh đạt 45 cặp schema, 1.427 dòng mẫu, bốn khối JSON minh họa và liên kết từ 10 yêu cầu đến 22 ca. Kiểm 42 tệp gốc, compileall training và build frontend đạt. Chờ chủ dự án duyệt trước OR-T1–T4 và tích hợp develop. Các ca OR-A chưa chạy trên ứng dụng.

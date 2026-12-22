@@ -38,10 +38,26 @@ Năm gợi ý này nằm dưới câu vừa trả lời, tách khỏi 29 mẫu k
 
 ## Nguồn hiển thị và điều kiện theo phạm vi
 
-Ở [hợp đồng EXPLAIN giả lập đề xuất](explain.md#dữ-liệu-trao-đổi-đề-xuất), bộ sinh chọn mã câu và bí danh. Backend ghép câu đã biên tập, đối chiếu ngữ nghĩa và kiểm quyền tại lần trả. Mẫu explanation hiện có tiếp tục dùng làm đối chứng tĩnh.
+Ở [pilot EXPLAIN m17](explain.md#dữ-liệu-trao-đổi-đề-xuất), bộ sinh chọn mã câu và bí danh. Backend ghép câu đã biên tập, đối chiếu ngữ nghĩa và kiểm quyền tại lần trả. Mẫu explanation hiện có tiếp tục dùng làm đối chứng tĩnh.
 
 Với MATCH, citations chứa mã nguồn của thẻ để giao diện hiển thị tên và liên kết đã duyệt từ sổ nguồn. Với MISS, danh sách này rỗng. refs của EXPLAIN chỉ trỏ tới bằng chứng cục bộ của hồ sơ. Mẫu MISMATCH_NOW cũ đi với K08 khi thực sự có xác nhận khác bên nhận dự kiến. Nếu mới biết khác tên, dùng BASE_PAUSE và giải thích đúng sự kiện khác tên. APP chỉ do chia sẻ màn hình không dùng APP_DONE hoặc APP_REVIEW. Các gợi ý Q15 của QB-C.2 được giữ để đối chiếu, không tự phát theo đáp án của bản nền.
 
 ### Giới hạn lời dẫn ENG03_44
 
 [NAME và NAME_EXTRA](../acceptance44.md) dùng cùng R03 nhưng chỉ ca thứ hai đủ bằng chứng cho MISMATCH_NOW. Khi chỉ có SCREEN_REQUEST, dùng BASE_VERIFY hoặc BASE_PAUSE theo luật. Cấm mô tả đã cài đặt. Câu giải thích phải nêu đúng người cung cấp dữ kiện. Khi thiếu thẻ hoặc quyền, dùng mẫu nền còn quyền. Đo riêng người đọc có hiểu “yêu cầu” khác “đã thực hiện” và “khác tên” khác “sai người nhận” hay không.
+
+## FLEX_V1
+
+Hợp đồng nội bộ mới của [EXPLAIN linh hoạt](explain.md#diễn-giải-linh-hoạt). Đối tượng JSON UTF-8 đóng, tối đa 8 KiB mỗi chiều. Từ chối giá trị null, khóa trùng, kiểu sai và trường lạ.
+
+| Trường | Ràng buộc |
+|---|---|
+| FlexInput.format, FlexOutput.format | Chuỗi cố định FLEX_V1. |
+| FlexInput.action | Chỉ VERIFY. |
+| FlexInput.clauses | 2–6 mệnh đề khác nghĩa theo nguồn, thao tác và thời điểm, cùng việc, ít nhất một CONFIRMED. Không đếm lặp một sự kiện qua nhiều kênh. |
+| Clause.ref, Clause.kind | Bí danh duy nhất E1–E6 cho OBSERVED hoặc U1–U6 cho CONFIRMED. Mỗi bí danh trỏ tới một phiên bản căn cứ duy nhất. |
+| Clause.meaning, Clause.required | Mã trong [bảng nghĩa](explain.md#phạm-vi-nghĩa-cho-bộ-ví-dụ), boolean đánh dấu ý thiết yếu. Tối thiểu hai ý thiết yếu gồm căn cứ hành động và xác nhận độc lập. |
+| FlexOutput.sentences | 1–3 câu đủ nghĩa, hoặc mảng rỗng báo từ chối để chuyển V2. |
+| Sentence.text, Sentence.refs | Một câu tiếng Việt thuần, 1–200 điểm mã Unicode sau chuẩn hóa NFC và bỏ khoảng trắng hai đầu. Mảng 1–3 bí danh khác nhau có trong đầu vào, phạm vi đúng từng vế. |
+
+Phiên mới ghim phiên bản từ điển nghĩa, ngữ pháp kiểm và giao thức cùng bản mẫu. Với AUTO_MISS, chỉ lưu phần chữ đã kiểm, ràng buộc nguồn và phiên bản trong hồ sơ để phục vụ kiểm lại. Pilot chỉ lưu mã câu. Không ghi câu hay bí danh vào log vận hành.

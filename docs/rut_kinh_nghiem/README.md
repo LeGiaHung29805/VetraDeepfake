@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 23/12/2026 · Lời diễn giải linh hoạt
+
+Giữ nguyên refs trong ca sai nghĩa để kiểm phần nội dung. Hỏi lại cùng tài khoản khác với xác minh độc lập. So sánh cả câu đúng bị loại và câu sai lọt qua. [Các cặp đối chứng](../../specs/agent/001-agent-orchestration/scenarios.md#đối-chứng-cho-bộ-kiểm-nghĩa) dùng cùng căn cứ cho hai cách viết. Khi kiểm liên kết nội bộ, tính cả neo HTML khai báo trực tiếp như r8 trong metrics.md để tránh báo lỗi nhầm.
+
 ## 23/12/2026 · Phân biệt yêu cầu chia sẻ và căn cứ diễn giải
 
 Q15 Có và APP suy ra từ câu này chỉ đóng góp một mệnh đề. [Ca kiểm thiếu K35](../../specs/agent/001-agent-orchestration/contracts/orchestrator-local.md#ca-q15-thiếu-k35) cần thêm một quan sát độc lập có nhãn. Dùng kho hợp lệ thiếu thẻ từ đầu cho ca dương, dùng thu hồi làm đối chứng chặn lượt. Đối chiếu cặp bí danh E1 và U1 giữa JSON yêu cầu và phản hồi trước khi duyệt.

@@ -19,3 +19,9 @@ Kiểm mẫu tài liệu không đóng các task triển khai.
 - [ ] ENG03 v4.4 · Kiểm 21 nhánh phản hồi. MATCH có trích dẫn và 0 lượt mới. VERIFY + MISS trả mẫu khi tắt EXPLAIN. Timeout hoặc sai căn cứ mất lượt. Mất quyền thì từ chối.
 
 [Biên bản chạy thử EXPLAIN](../../../reports/vee-explain-local.md) ghi bốn ca yêu cầu và các ca hồi quy đã chạy. [Đối chiếu đủ 14 nhóm ca và số đo local](../../../reports/vee-explain-acceptance.md) ghi rõ ca kiểm qua runtime, ca tiêm lỗi và ca mới có ở hợp đồng. Mở rộng dữ liệu hoặc chế độ thật cần vòng duyệt riêng.
+
+## FLEX_V1 · Chờ duyệt
+
+- [ ] FX-T1 · FX-01/02. Khóa [FlexInput.format, FlexInput.action, FlexInput.clauses, Clause.ref, Clause.kind, Clause.meaning, Clause.required](data-model.md#flex_v1) theo phiên. Kiểm rút gọn, bí danh và nguồn.
+- [ ] FX-T2 · FX-02/03/04. Kiểm [FlexOutput.format, FlexOutput.sentences, Sentence.text, Sentence.refs](data-model.md#flex_v1), từng vế và tương thích pilot. Trả V2 khi không chứng minh được nghĩa.
+- [ ] FX-T3 · FX-04/05. Kiểm lưu, đọc lại, thu hồi và xóa cùng OR-T3. Chạy OR-A23–28 cùng OR-T4 và công bố mẫu số, sai lệch, M006 cùng giới hạn bằng chứng.
