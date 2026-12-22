@@ -13,12 +13,14 @@ from .api_models import VeeCommandInput, VeeSessionView, VeeStart
 PATH = "/vee/v2/sessions/{request_id}"
 
 
-def mount(router, db, test, Token, *, sample_kb=False):
+def mount(router, db, test, Token, *, sample_kb=False, published_kb=False):
     def run(token, operation, request_id, *args):
         try:
             with db.begin() as c:
                 actor = bearer(c, token, test)
-                return operation(c, actor, request_id, *args, sample_kb=sample_kb)
+                return operation(
+                    c, actor, request_id, *args, sample_kb=sample_kb, published_kb=published_kb
+                )
         except ValidationError:
             raise Problem(503, "RESPONSE_UNAVAILABLE") from None
 

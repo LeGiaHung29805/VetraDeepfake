@@ -3,7 +3,9 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 
-const origin = process.argv[2]
+const [origin, revocation, mode] = process.argv.slice(2)
+const authorized = mode === 'authorized'
+const cardLabel = (id) => `${id} · Bản 1${authorized ? '' : ' · TEST_R8'}`
 assert.match(origin, /^https:\/\/127\.0\.0\.1:\d+$/)
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
 const shots = path.resolve('../artifacts/frontend-007')
@@ -101,7 +103,7 @@ try {
   await page.reload()
   await advice().getByText('Q15 · Đã ghi lựa chọn', { exact: true }).waitFor()
   await technical.getByText('79%', { exact: true }).waitFor()
-  if (process.argv[3]) {
+  if (revocation) {
     await advice().getByText('Tự bổ sung ngữ cảnh', { exact: true }).click()
     await button('Cập nhật tiến độ chia sẻ màn hình').click()
     const progress = page.getByRole('group', {
@@ -110,12 +112,12 @@ try {
     await progress.getByRole('radio', { name: 'Đã thực hiện xong', exact: true }).check()
     assert.equal(await progress.getByText('Đã thực hiện một phần', { exact: true }).count(), 0)
     await keyButton('Gửi câu trả lời')
-    await advice().getByText('K39 · Bản 1 · TEST_R8', { exact: true }).waitFor()
+    await advice().getByText(cardLabel('K39'), { exact: true }).waitFor()
     await advice().getByText('Đã hỏi 1/3 câu', { exact: true }).waitFor()
     await button('Sửa câu trả lời Q11').click()
     await progress.getByRole('radio', { name: 'Tôi chưa bắt đầu chuẩn bị', exact: true }).check()
     await keyButton('Lưu câu trả lời đã sửa')
-    await advice().getByText('K35 · Bản 1 · TEST_R8', { exact: true }).waitFor()
+    await advice().getByText(cardLabel('K35'), { exact: true }).waitFor()
     await technical.getByText('79%', { exact: true }).waitFor()
   }
   const second = await context.newPage()
@@ -133,10 +135,16 @@ try {
       if (!(await finalized.isVisible())) throw error
     })
   await finalized.waitFor()
-  const revocation = process.argv[3]
   if (revocation) {
-    const knowledge = page.getByRole('region', { name: 'Tri thức mô phỏng' })
-    await knowledge.getByText('K35 · Bản 1 · TEST_R8', { exact: true }).waitFor()
+    const knowledge = page.getByRole('region', {
+      name: authorized ? 'Tri thức đã duyệt' : 'Tri thức mô phỏng',
+    })
+    await knowledge.getByText(cardLabel('K35'), { exact: true }).waitFor()
+    if (authorized) {
+      const citations = knowledge.getByRole('list', { name: 'Nguồn tham khảo' })
+      assert.equal(await citations.getByRole('listitem').count(), 3)
+      assert.equal(await knowledge.getByText('TEST-ONLY', { exact: false }).count(), 0)
+    }
     await knowledge.getByText('Hãy hoãn chia sẻ màn hình', { exact: false }).waitFor()
     await page.screenshot({ path: path.join(shots, 'desktop-knowledge-k35.png'), fullPage: true })
     fs.writeFileSync(revocation, '')

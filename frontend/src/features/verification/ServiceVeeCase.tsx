@@ -212,16 +212,28 @@ export function ServiceVeeCase({
                     {data.state === 'STOPPED' && <p>Đã dừng hỏi thêm.</p>}
                   </div>
                   {data.source_hint && <p>{data.source_hint}</p>}
-                  {data.knowledge?.simulated && (
-                    <section className="vee-v2-decision" aria-label="Tri thức mô phỏng">
-                      <h3>Tri thức mô phỏng</h3>
+                  {data.knowledge && (
+                    <section className="vee-v2-decision" aria-labelledby="vee-knowledge-heading">
+                      <h3 id="vee-knowledge-heading">
+                        {data.knowledge.simulated ? 'Tri thức mô phỏng' : 'Tri thức đã duyệt'}
+                      </h3>
                       {data.knowledge.cards.map((card) => (
                         <div key={card.id}>
                           <strong>{card.title}</strong>
                           <p>{card.guidance}</p>
                           <small>
-                            {card.id} · Bản {card.version} · {data.knowledge?.release}
+                            {card.id} · Bản {card.version}
+                            {data.knowledge?.simulated && ` · ${data.knowledge.release}`}
                           </small>
+                          {'citations' in card && (
+                            <ul aria-label="Nguồn tham khảo">
+                              {card.citations.map((source) => (
+                                <li key={source.id}>
+                                  {source.publisher} · {source.title} · {source.locator}
+                                </li>
+                              ))}
+                            </ul>
+                          )}
                         </div>
                       ))}
                     </section>

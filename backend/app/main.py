@@ -23,6 +23,7 @@ from .monitoring import routes as investigation
 from .storage.db import engine, one
 from .storage.transactions import Problem, now
 from .vee import api as vee
+from .vee import published_routes as vee_knowledge
 from .verification import routes as verification
 
 USER = "/api/v1/deepfake"
@@ -215,6 +216,7 @@ def create_app(
     inference_routes.mount(api, db, test, runtime, inference_config)
     manual_knowledge.mount(api, db, test, USER, ADMIN)
     knowledge_workflow.mount(api, db, test, ADMIN)
+    vee_knowledge.mount(api, db, test, ADMIN)
     model_registry.mount(api, db, test, ADMIN)
 
     @api.get(USER + "/assessments/{request_id}/consents", response_model=http_models.Consents)
@@ -261,6 +263,7 @@ def create_app(
         test,
         token,
         sample_kb=vee_v2_samples and os.environ.get("VETRA_VEE_V2_SAMPLE_KB") == "1",
+        published_kb=os.environ.get("VETRA_VEE_PUBLISHED_KB") == "1",
     )
     api.include_router(user_api)
     http_contracts.include_web(api, user_api)

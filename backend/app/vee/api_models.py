@@ -133,6 +133,24 @@ class VeeSampleKnowledge(VeeData):
     cards: list[VeeKnowledgeCard] = Field(min_length=1, max_length=2)
 
 
+class VeeKnowledgeCitation(VeeData):
+    id: Code
+    version: Annotated[int, Field(ge=1)]
+    publisher: str
+    title: str
+    locator: str
+
+
+class VeePublishedCard(VeeKnowledgeCard):
+    citations: list[VeeKnowledgeCitation] = Field(min_length=2, max_length=12)
+
+
+class VeePublishedKnowledge(VeeData):
+    release: UUID
+    simulated: Literal[False]
+    cards: list[VeePublishedCard] = Field(min_length=1, max_length=1)
+
+
 class VeeSessionView(VeeData):
     request_id: UUID
     profile: Literal["ENG03_44"]
@@ -142,7 +160,7 @@ class VeeSessionView(VeeData):
     state: Literal["ACTIVE", "STOPPED", "FINALIZED"]
     asked_count: Annotated[int, Field(ge=0, le=3)]
     technical: VeeTechnical
-    knowledge: VeeSampleKnowledge | None = None
+    knowledge: VeeSampleKnowledge | VeePublishedKnowledge | None = None
     decision: VeeAdvice
     decisions: list[VeeAdvice]
     question: VeeQuestion | None

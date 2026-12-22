@@ -7,7 +7,7 @@ from dataclasses import asdict, replace
 from ..access.scope import owner
 from ..storage.db import execute, one
 from ..storage.transactions import Intent, Problem, mac, now
-from . import sample_knowledge
+from . import published_knowledge, sample_knowledge
 from .api_inputs import initial_scopes, technical, with_current_evidence
 from .api_models import VeeSessionView
 from .bundle import PROFILE, load_bundle
@@ -21,8 +21,9 @@ SCOPE_SETS = ("direct", "negated", "confirmed", "denied", "flags")
 
 def _encode(state):
     result = asdict(state)
-    if state.sample_kb_digest is None:
-        result.pop("sample_kb_digest")
+    for key in ("sample_kb_digest", "published_kb_id"):
+        if result[key] is None:
+            result.pop(key)
     for scope in result["base"]:
         for name in (*SCOPE_SETS, "contexts"):
             scope[name] = sorted(scope[name])
@@ -126,17 +127,22 @@ def _question(questions, issue):
     }
 
 
-def _view(c, case, bundle, state, *, accepted=None, sample_kb=False):
+def _view(c, case, bundle, state, *, accepted=None, sample_kb=False, published_kb=False):
     current = with_current_evidence(c, case, state)
     hits = current.result(bundle)
-    kb, revoked = sample_knowledge.projection(c, case, sample_kb, state.sample_kb_digest)
+    winner = hits[0]
+    scopes = current.project(bundle)
+    scope = next(item for item in scopes if item.action_ref == winner.action_ref)
     knowledge = None
-    if kb:
-        winner = hits[0]
-        scope = next(
-            item for item in current.project(bundle) if item.action_ref == winner.action_ref
+    if state.published_kb_id is not None:
+        knowledge = published_knowledge.projection(
+            c, case, published_kb, state.published_kb_id, scope, winner.action
         )
-        cards = kb.select(scope, winner.action, revoked)
+    else:
+        kb, revoked = sample_knowledge.projection(
+            c, case, sample_kb and not published_kb, state.sample_kb_digest
+        )
+        cards = kb.select(scope, winner.action, revoked) if kb else []
         if cards:
             knowledge = {
                 "release": kb.release,
@@ -151,7 +157,7 @@ def _view(c, case, bundle, state, *, accepted=None, sample_kb=False):
     question = (
         _question(questions, issue) if issue and (active_visible or not issue.active) else None
     )
-    scope_order = {scope.action_ref: i for i, scope in enumerate(current.project(bundle), 1)}
+    scope_order = {scope.action_ref: i for i, scope in enumerate(scopes, 1)}
     context = current.context_options(bundle, active_visible=active_visible)
     repeated = {
         operation
@@ -208,16 +214,18 @@ def _view(c, case, bundle, state, *, accepted=None, sample_kb=False):
     return value
 
 
-def read(c, actor, request_id, *, sample_kb=False):
+def read(c, actor, request_id, *, sample_kb=False, published_kb=False):
     case = _owner(c, actor, request_id, write=False)
     row = _latest(c, request_id)
     if row is None:
         raise Problem(404, "VEE_SESSION_NOT_FOUND")
     bundle = load_bundle()
-    return _view(c, case, bundle, _decode(row, bundle), sample_kb=sample_kb)
+    return _view(
+        c, case, bundle, _decode(row, bundle), sample_kb=sample_kb, published_kb=published_kb
+    )
 
 
-def start(c, actor, request_id, key, topic, *, sample_kb=False):
+def start(c, actor, request_id, key, topic, *, sample_kb=False, published_kb=False):
     case = _owner(c, actor, request_id, write=True)
     require_protocol(c, request_id, v2=True)
     intent = Intent(c, actor, "POST", "vee/v2/start", key, [request_id, topic])
@@ -230,7 +238,8 @@ def start(c, actor, request_id, key, topic, *, sample_kb=False):
         state = replace(
             Session.start(bundle, observed.base),
             base=base,
-            sample_kb_digest=sample_knowledge.new_pin(c, case, sample_kb),
+            sample_kb_digest=sample_knowledge.new_pin(c, case, sample_kb and not published_kb),
+            published_kb_id=published_knowledge.new_pin(c, case, published_kb),
         )
         _save(c, request_id, state)
     else:
@@ -239,10 +248,10 @@ def start(c, actor, request_id, key, topic, *, sample_kb=False):
             raise Problem(409, "VEE_SESSION_ALREADY_STARTED", current=state.version)
     if not intent.old:
         intent.save("VEE_SESSION", request_id, 0, request_id)
-    return _view(c, case, bundle, state, accepted=0, sample_kb=sample_kb)
+    return _view(c, case, bundle, state, accepted=0, sample_kb=sample_kb, published_kb=published_kb)
 
 
-def command(c, actor, request_id, key, body, *, sample_kb=False):
+def command(c, actor, request_id, key, body, *, sample_kb=False, published_kb=False):
     case = _owner(c, actor, request_id, write=True)
     row = _latest(c, request_id)
     if row is None:
@@ -267,7 +276,15 @@ def command(c, actor, request_id, key, body, *, sample_kb=False):
             raise Problem(409, "VEE_EVENT_CONFLICT", current=state.version)
         if not intent.old:
             intent.save("VEE_SESSION", request_id, prior.version, request_id)
-        return _view(c, case, bundle, state, accepted=prior.version, sample_kb=sample_kb)
+        return _view(
+            c,
+            case,
+            bundle,
+            state,
+            accepted=prior.version,
+            sample_kb=sample_kb,
+            published_kb=published_kb,
+        )
     if intent.old:
         raise Problem(503, "VEE_SESSION_INVALID")
     if body.bundle_digest != state.bundle_digest:
@@ -279,7 +296,15 @@ def command(c, actor, request_id, key, body, *, sample_kb=False):
     updated = replace(updated, base=state.base)
     _save(c, request_id, updated, event=body.client_event_id, fingerprint=fingerprint)
     intent.save("VEE_SESSION", request_id, updated.version, request_id)
-    return _view(c, case, bundle, updated, accepted=updated.version, sample_kb=sample_kb)
+    return _view(
+        c,
+        case,
+        bundle,
+        updated,
+        accepted=updated.version,
+        sample_kb=sample_kb,
+        published_kb=published_kb,
+    )
 
 
 def _apply(body, state, bundle):

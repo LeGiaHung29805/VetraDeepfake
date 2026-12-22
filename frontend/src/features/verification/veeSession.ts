@@ -27,17 +27,29 @@ export type VeeQuestion = {
   exclusive: string[]
   options: { code: string; label: string }[]
 }
+type KnowledgeCard = { id: string; version: number; title: string; guidance: string }
+type KnowledgeCitation = {
+  id: string
+  version: number
+  publisher: string
+  title: string
+  locator: string
+}
+type Knowledge =
+  | { release: 'TEST_R8'; simulated: true; cards: KnowledgeCard[] }
+  | {
+      release: string
+      simulated: false
+      cards: (KnowledgeCard & { citations: KnowledgeCitation[] })[]
+    }
+
 export type Session = {
   request_id: string
   version: number
   bundle_digest: string
   state: 'ACTIVE' | 'STOPPED' | 'FINALIZED'
   asked_count: number
-  knowledge?: {
-    release: 'TEST_R8'
-    simulated: true
-    cards: { id: string; version: number; title: string; guidance: string }[]
-  } | null
+  knowledge?: Knowledge | null
   decision: VeeAdvice
   question: VeeQuestion | null
   context_options?: ContextOption[]
