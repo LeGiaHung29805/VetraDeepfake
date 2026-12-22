@@ -1,5 +1,9 @@
 # Tiếp tục train VetraDeepfake
 
+## 22/12/2026 · Agent 005 · Đối chiếu quyền K35/K39
+
+Nhánh `docs/agent-005-source-rights` từ develop `7d0f6dc`. D02 chờ văn bản FCA cho phạm vi KB mẫu và là nguồn chung chặn cả hai thẻ. D03 có căn cứ CC BY 4.0, US02/US06 có căn cứ từ chính sách FTC. Các nguồn vẫn chờ xác nhận nội bộ theo từng phiên bản. Môi trường mẫu cục bộ còn m15. Đã chạy lại 6/6 ca API và Chromium bằng biên nhận giả lập trên schema m16 riêng. [Biên bản đối chiếu](../../reports/agent-005-source-rights.md).
+
 ## 22/12/2026 · Agent 005 · Phát hành nhóm thẻ có quyền
 
 Nhóm đầu K35/K39 dùng luồng editor → reviewer → publisher với m16, biên nhận từng nguồn và pin theo phiên. Ca API và trình duyệt kiểm Q15, Q11, quyền theo hồ sơ, thu hồi trên phiên đã chốt và quay lui. Quyền thật cần đối chiếu chứng từ cho D02, D03, US02 và US06 rồi phê duyệt bằng tài khoản đúng vai trò. Cờ mặc định tắt. [Hợp đồng và bộ kiểm](../../specs/agent/005-agent-knowledge-base/authorized-release.md).

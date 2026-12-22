@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 22/12/2026 · Agent 005 · Tách điều khoản nguồn và quyết định phát hành
+
+Phân biệt chính sách tái sử dụng công khai, điều kiện ghi công và biên nhận hiển thị được reviewer xác nhận tại Vetra. Rà mục dẫn theo bài nguồn đang đăng. Giữ quyền áp dụng theo tổ chức, phiên bản và môi trường. Dùng cơ sở dữ liệu thử cho ca thu hồi vì thu hồi theo mã nguồn có hiệu lực trên nhiều release trong cùng tổ chức. [Biên bản đối chiếu](../../reports/agent-005-source-rights.md).
+
 ## 22/12/2026 · Agent 005 · Đọc quyền mỗi lần hiển thị
 
 Snapshot phát hành chỉ ghi một lần. Thu hồi là dữ liệu bổ sung áp dụng khi chiếu thẻ từ snapshot, kể cả replay lệnh. Khóa theo tổ chức đồng bộ ghi thu hồi với đầu phát hành và lượt đọc. Kiểm thử biên nhận trên PostgreSQL dùng schema riêng, tách bằng chứng kỹ thuật khỏi sổ quyền thật. [Quy trình](../../specs/agent/005-agent-knowledge-base/authorized-release.md).
