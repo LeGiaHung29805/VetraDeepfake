@@ -16751,37 +16751,6 @@
         ],
         "title": "VeeTechnical"
       },
-      "VeeKnowledgeCard": {
-        "properties": {
-          "id": {
-            "type": "string",
-            "pattern": "^K[0-9]{2}$",
-            "title": "Id"
-          },
-          "version": {
-            "type": "integer",
-            "minimum": 1.0,
-            "title": "Version"
-          },
-          "title": {
-            "type": "string",
-            "title": "Title"
-          },
-          "guidance": {
-            "type": "string",
-            "title": "Guidance"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "id",
-          "version",
-          "title",
-          "guidance"
-        ],
-        "title": "VeeKnowledgeCard"
-      },
       "VeeSampleKnowledge": {
         "properties": {
           "release": {
@@ -16797,7 +16766,7 @@
           },
           "cards": {
             "items": {
-              "$ref": "#/components/schemas/VeeKnowledgeCard"
+              "$ref": "#/components/schemas/VeeSampleCard"
             },
             "type": "array",
             "maxItems": 2,
@@ -16928,6 +16897,79 @@
           "label"
         ],
         "title": "VeeContextOption"
+      },
+      "VeeSampleCard": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^K[0-9]{2}$",
+            "title": "Id"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Version"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "guidance": {
+            "type": "string",
+            "title": "Guidance"
+          },
+          "references": {
+            "items": {
+              "$ref": "#/components/schemas/VeeSampleReference"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "References"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "version",
+          "title",
+          "guidance",
+          "references"
+        ],
+        "title": "VeeSampleCard"
+      },
+      "VeeSampleReference": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1,
+            "pattern": "^[A-Z][A-Z0-9_]*$",
+            "title": "Id"
+          },
+          "publisher": {
+            "type": "string",
+            "title": "Publisher"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://[A-Za-z0-9.-]+(?:[/?#][^\\s\\\\]*)?$",
+            "title": "Url"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "publisher",
+          "title",
+          "url"
+        ],
+        "title": "VeeSampleReference"
       }
     },
     "securitySchemes": {

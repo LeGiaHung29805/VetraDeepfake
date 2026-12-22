@@ -4,6 +4,10 @@
 
 Dự thảo EXPLAIN yêu cầu kết quả tra KB có lý do rõ tại lần chốt. Một trường knowledge rỗng có thể do thiếu điều kiện, lỗi kho hoặc thu hồi nên thiếu căn cứ để đặt lượt. Kiểm nguồn và nghĩa khi nhận kết quả, rồi kiểm lại snapshot và quyền khi trả. Đếm riêng giữ lượt, chuyển giao giả lập, ra mạng và dùng kết quả. [Phiếu duyệt](../../specs/agent/review-explain.md).
 
+## 22/12/2026 · Agent 005 · Link đối chiếu trong demo local
+
+Đưa ID, đơn vị, tên bài và link HTTPS gốc vào phần hiển thị của thẻ mẫu từ chính phiên bản ghim. Cho người dùng tự mở link khi cần. Thu hồi ẩn cùng lúc thẻ và toàn bộ link. Diễn tập riêng để giữ hai thẻ sẵn cho người xem trên localhost. [Hướng dẫn kiểm](../../specs/agent/005-agent-knowledge-base/sample-integration.md).
+
 ## 22/12/2026 · Agent 005 · Đọc quyền mỗi lần hiển thị
 
 Snapshot phát hành chỉ ghi một lần. Thu hồi là dữ liệu bổ sung áp dụng khi chiếu thẻ từ snapshot, kể cả replay lệnh. Khóa theo tổ chức đồng bộ ghi thu hồi với đầu phát hành và lượt đọc. Kiểm thử biên nhận trên PostgreSQL dùng schema riêng, tách bằng chứng kỹ thuật khỏi sổ quyền thật. [Quy trình](../../specs/agent/005-agent-knowledge-base/authorized-release.md).

@@ -49,7 +49,11 @@ def test_q15_owner_finalize_retry_after_revocation(env, enable, kind, target):
     (card,) = knowledge["cards"]
     assert card["id"] == "K35" and card["version"] == 1
     assert "hoãn chia sẻ màn hình" in card["guidance"]
-    assert set(card) == {"id", "version", "title", "guidance"}
+    assert set(card) == {"id", "version", "title", "guidance", "references"}
+    assert {ref["id"] for ref in card["references"]} == {"D02", "D03", "US06"}
+    fca = next(ref for ref in card["references"] if ref["id"] == "D02")
+    assert fca["url"] == "https://www.fca.org.uk/consumers/screen-sharing-scams"
+    assert all(set(ref) == {"id", "publisher", "title", "url"} for ref in card["references"])
     payload = cmd_payload(confirmed, "finalize")
     headers = auth_headers(user, "finalize")
     final_response = web.post(path + "/commands", json=payload, headers=headers)
@@ -61,6 +65,7 @@ def test_q15_owner_finalize_retry_after_revocation(env, enable, kind, target):
     stranger = signup(other, "other-owner")
     unauthorized = other.get(path)
     assert unauthorized.status_code == 404 and "K35" not in unauthorized.text
+    assert fca["url"] not in unauthorized.text
     assert (
         other.post(path + "/commands", json=payload, headers=auth_headers(stranger)).status_code
         == 404

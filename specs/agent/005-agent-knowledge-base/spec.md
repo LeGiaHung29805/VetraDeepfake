@@ -8,7 +8,15 @@
 
 Vee có thể cập nhật kiến thức thường xuyên mà vẫn biết điều gì đã được kiểm tra, ai được phép dùng và khi nào phải rút.
 
-## Yêu cầu chức năng
+## Chế độ thử local · TEST_R8
+
+1. Tình huống và lời hướng dẫn bằng tiếng Việt do Vetra tự biên soạn. Mỗi thẻ hiện tên và link HTTPS của các bài gốc trong sổ nguồn để người xem tự đối chiếu. Thẻ hiển thị thông tin nguồn gồm mã, đơn vị, tiêu đề và URL. Link mở khi người xem bấm.
+2. Chạy thử trên localhost bằng hồ sơ video mẫu, chế độ fixture và hai cờ Vee V2. Thẻ mang nhãn **Tri thức mô phỏng**. Chế độ này dùng ngay danh mục TEST_R8, không cần nhập biên nhận cấp quyền nguồn hay qua các bước ký và kích hoạt. Quyền truy cập hồ sơ vẫn được kiểm tra.
+3. Q15 Có trên mẫu 01 dùng K35. Q11 xác nhận đã chia sẻ đúng thao tác chuyển sang K39. Khi thu hồi thẻ, nguồn hoặc bản mẫu, ẩn thẻ và toàn bộ link đi kèm ở lần kiểm tra tiếp theo, kể cả hồ sơ đã chốt. Quyết định và P1 lấy từ hồ sơ.
+
+[Hướng dẫn chạy, link nguồn của hai thẻ và ca nghiệm thu](sample-integration.md).
+
+## Yêu cầu chức năng cho phát hành và thu thập nguồn
 
 1. Hai dòng nhập tách biệt. Giai đoạn khóa luận nhập thủ công từ danh sách nguồn được phép và lưu ngày kiểm, vị trí, phiên bản. Phản hồi tự nguyện chỉ đề xuất chủ đề đã loại định danh. Không thu thập khi người xem đang chờ kết quả. Không dùng LLM cho crawl, khử trùng, lập chỉ mục, tra thẻ, nhận phản hồi hoặc quyết định phát hành.
 2. Sau thử nghiệm nền, nếu được duyệt, mới thử RSS/Atom hoặc crawl ngoại tuyến mỗi 24 giờ với lịch riêng theo nguồn và kiểm ngay khi nhận thông báo thu hồi. Kiểm quyền truy cập, điều khoản, robots, mục đích và phạm vi lưu trước tải. Chỉ cho phép miền HTTPS đã duyệt, kiểm lại đích chuyển hướng, chặn đích nội bộ, giới hạn tốc độ, dung lượng và loại tệp. Không dùng URL từ clip hay chat. Tôn trọng thời gian chờ của nguồn. Lỗi tạm thời thì lùi lịch có giới hạn, không coi là tài liệu bị xóa.

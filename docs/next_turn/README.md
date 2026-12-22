@@ -4,6 +4,10 @@
 
 Nhánh docs/agent-vee-explain từ develop 7d0f6dc. Đã viết [phiếu duyệt EXPLAIN](../../specs/agent/review-explain.md), với cổng ở lần chốt đầu, lời dẫn V2 hiện trước, mã câu kèm căn cứ và 14 nhóm nghiệm thu. Phạm vi đề xuất chỉ giả lập local, còn chờ duyệt trước khi triển khai. Đánh giá độc lập và ML/DL theo mốc riêng.
 
+## 22/12/2026 · Agent 005 · Chạy thử local với link đối chiếu
+
+Nhánh feature/agent-005-local-references từ develop 7d0f6dc. Local dùng lời hướng dẫn Vetra viết và link HTTPS ghi sẵn trong TEST_R8. Preview ở https://localhost:8443/ dùng m15. Q15 → K35, Q11 → K39, 6/6 link đúng. 18 ca hồi quy đạt. Thu hồi thử trên schema riêng làm ẩn thẻ và link, giữ R08 và P1 mẫu 79%. [Đặc tả và nghiệm thu](../../specs/agent/005-agent-knowledge-base/sample-integration.md).
+
 ## 22/12/2026 · Agent 005 · Phát hành nhóm thẻ có quyền
 
 Nhóm đầu K35/K39 dùng luồng editor → reviewer → publisher với m16, biên nhận từng nguồn và pin theo phiên. Ca API và trình duyệt kiểm Q15, Q11, quyền theo hồ sơ, thu hồi trên phiên đã chốt và quay lui. Quyền thật cần đối chiếu chứng từ cho D02, D03, US02 và US06 rồi phê duyệt bằng tài khoản đúng vai trò. Cờ mặc định tắt. [Hợp đồng và bộ kiểm](../../specs/agent/005-agent-knowledge-base/authorized-release.md).

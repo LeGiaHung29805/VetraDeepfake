@@ -1,6 +1,6 @@
 # 005 · Phát hành nhóm thẻ có quyền trên Vee V2
 
-Chủ dự án duyệt phần phát hành trong [phiếu mở rộng Vee V2](https://github.com/LeGiaHung29805/VetraDeepfake/blob/docs/agent-vee-next-review/specs/agent/review-next.md). Nhóm đầu tiên gồm K35 và K39 của [R8](release-r8.md). Hai thẻ dùng cùng chủ đề để kiểm trước và sau khi người dùng thực hiện thao tác.
+Chủ dự án duyệt phần phát hành trong [phiếu mở rộng Vee V2](https://github.com/LeGiaHung29805/VetraDeepfake/blob/docs/agent-vee-next-review/specs/agent/review-next.md). Với preview localhost, dùng [chế độ TEST_R8](sample-integration.md) để kiểm tình huống Vetra tự viết và link gốc. Nhóm đầu tiên của quy trình phát hành gồm K35 và K39 của [R8](release-r8.md). Hai thẻ dùng cùng chủ đề để kiểm trước và sau khi người dùng thực hiện thao tác.
 
 | Thẻ | Tình huống đủ điều kiện | Nguồn cần đủ quyền |
 |---|---|---|

@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+from collections.abc import Mapping
 from dataclasses import dataclass
 from functools import lru_cache
 
@@ -20,7 +21,7 @@ class SampleKB:
     digest: str
     cards: tuple
     withdrawn: frozenset
-    source_ids: frozenset
+    references: Mapping[str, Mapping[str, str]]
 
     def select(self, scope, action, revoked=frozenset()):
         facts = scope.guidance_signals
@@ -49,7 +50,7 @@ class SampleKB:
         if kind == "CARD":
             return target in self.withdrawn or any(row["id"] == target for row in self.cards)
         if kind == "SOURCE":
-            return target in self.source_ids
+            return target in self.references
         return kind == "RELEASE" and target in SUPPORTED
 
 
@@ -115,5 +116,10 @@ def load_sample_kb(release_id):
             )
         ),
         withdrawn,
-        frozenset(by_source),
+        freeze(
+            {
+                key: {field: row[field] for field in ("id", "publisher", "title", "url")}
+                for key, row in by_source.items()
+            }
+        ),
     )

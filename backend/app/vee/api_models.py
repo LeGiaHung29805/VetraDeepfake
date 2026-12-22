@@ -127,10 +127,21 @@ class VeeKnowledgeCard(VeeData):
     guidance: str
 
 
+class VeeSampleReference(VeeData):
+    id: Code
+    publisher: str
+    title: str
+    url: Annotated[str, Field(pattern=r"^https://[A-Za-z0-9.-]+(?:[/?#][^\s\\]*)?$")]
+
+
+class VeeSampleCard(VeeKnowledgeCard):
+    references: list[VeeSampleReference] = Field(min_length=1)
+
+
 class VeeSampleKnowledge(VeeData):
     release: Literal["TEST_R8"]
     simulated: Literal[True] = True
-    cards: list[VeeKnowledgeCard] = Field(min_length=1, max_length=2)
+    cards: list[VeeSampleCard] = Field(min_length=1, max_length=2)
 
 
 class VeeKnowledgeCitation(VeeData):

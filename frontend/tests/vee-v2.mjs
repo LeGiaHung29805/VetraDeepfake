@@ -103,6 +103,17 @@ try {
   await page.reload()
   await advice().getByText('Q15 · Đã ghi lựa chọn', { exact: true }).waitFor()
   await technical.getByText('79%', { exact: true }).waitFor()
+  const sampleKnowledge = page.getByRole('region', { name: 'Tri thức mô phỏng' })
+  if (revocation && !authorized) {
+    await sampleKnowledge.getByText(cardLabel('K35'), { exact: true }).waitFor()
+    const links = sampleKnowledge.getByRole('list', { name: 'Nguồn để đối chiếu' })
+    assert.equal(await links.getByRole('link').count(), 3)
+    assert.equal(
+      await links.getByRole('link', { name: /Financial Conduct Authority/ }).getAttribute('href'),
+      'https://www.fca.org.uk/consumers/screen-sharing-scams',
+    )
+    await sampleKnowledge.screenshot({ path: path.join(shots, 'local-q15-k35.png') })
+  }
   if (revocation) {
     await advice().getByText('Tự bổ sung ngữ cảnh', { exact: true }).click()
     await button('Cập nhật tiến độ chia sẻ màn hình').click()
@@ -113,6 +124,15 @@ try {
     assert.equal(await progress.getByText('Đã thực hiện một phần', { exact: true }).count(), 0)
     await keyButton('Gửi câu trả lời')
     await advice().getByText(cardLabel('K39'), { exact: true }).waitFor()
+    if (!authorized) {
+      const links = sampleKnowledge.getByRole('list', { name: 'Nguồn để đối chiếu' })
+      assert.equal(await links.getByRole('link').count(), 3)
+      assert.equal(
+        await links.getByRole('link', { name: /What To Do if You Were Scammed/ }).getAttribute('href'),
+        'https://consumer.ftc.gov/articles/what-do-if-you-were-scammed',
+      )
+      await sampleKnowledge.screenshot({ path: path.join(shots, 'local-q11-k39.png') })
+    }
     await advice().getByText('Đã hỏi 1/3 câu', { exact: true }).waitFor()
     await button('Sửa câu trả lời Q11').click()
     await progress.getByRole('radio', { name: 'Tôi chưa bắt đầu chuẩn bị', exact: true }).check()
@@ -149,6 +169,10 @@ try {
     await page.screenshot({ path: path.join(shots, 'desktop-knowledge-k35.png'), fullPage: true })
     fs.writeFileSync(revocation, '')
     await knowledge.waitFor({ state: 'hidden' })
+    if (!authorized) {
+      assert.equal(await advice().getByRole('list', { name: 'Nguồn để đối chiếu' }).count(), 0)
+      await advice().screenshot({ path: path.join(shots, 'local-after-revocation.png') })
+    }
     await finalized.waitFor()
     await technical.getByText('79%', { exact: true }).waitFor()
   }

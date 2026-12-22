@@ -6,7 +6,11 @@
 2. Thử nhập chênh lệch, trùng, bất đồng, chỉ thị độc và rút quyền. Lưu đầu vào tổng hợp, kết quả thực tế, kỳ vọng và nguyên nhân sai khác.
 3. Diễn tập phát hành, đổi bản, xóa cache phụ thuộc và rollback không hồi sinh thẻ. Đánh giá trên bản cố định, báo riêng lỗi mới và nhóm chưa đủ bằng chứng.
 
-## Trước khi mở thử nghiệm
+## Chạy thử local
+
+Dùng TEST_R8 và m15. Kiểm Q15 và Q11 trên hồ sơ mới, mở danh sách link đối chiếu ở mỗi thẻ, tải lại sau chốt và diễn tập thu hồi trên schema riêng. Kết quả ghi theo [ca nghiệm thu local](sample-integration.md#nghiệm-thu).
+
+## Trước khi mở thử nghiệm phát hành
 
 Nguồn mới, trùng, đổi, từ chối, gián đoạn, thu hồi, nội dung có chỉ thị và phản hồi rút đồng ý. Nếu xuất hiện vi phạm quyền, đổi điểm kỹ thuật hoặc không qua [M005](../metrics.md#m005), chặn bản mới và phục hồi bộ tương thích đã duyệt. Luôn áp dụng sổ thu hồi mới nhất. Chưa có bộ được duyệt thì chỉ chạy ngoại tuyến.
 
