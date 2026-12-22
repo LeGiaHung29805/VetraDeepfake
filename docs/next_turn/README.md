@@ -1,5 +1,9 @@
 # Tiếp tục train VetraDeepfake
 
+## 22/12/2026 · Agent 001 và 006 · Nghiệm thu EXPLAIN local
+
+Nhánh test/agent-explain-acceptance từ develop c88ce06. Đã đối chiếu EX-01 đến EX-14. Bộ tổng hợp có 48 ca đạt trên hai lượt, Chromium đạt bốn ca. Ở cùng fixture, P95 phản hồi hành động VERIFY là 229,529 ms với V2 và 229,252 ms khi bật EXPLAIN. P95 backend hoàn tất EXPLAIN là 2.710,393 ms. HINT trước khi chốt, MFI-01, SKIP cấp luồng và hạn mức tiền thật được ghi phạm vi hợp đồng. [Biên bản và cách chạy](../../reports/vee-explain-acceptance.md).
+
 ## 22/12/2026 · Agent 001 và 006 · EXPLAIN trên localhost
 
 Nhánh feature/agent-001-006-explain-local từ bản duyệt edf22ac và preview KB địa phương ab8da45. Preview https://localhost:8446/#mau dùng schema thử m17. Fixture 01 + Thanh toán + Q10 CONFIRMED mở nhánh EXPLAIN khi chốt lần đầu. Chromium đã kiểm thành công, sai căn cứ, timeout và thu hồi sau chốt, giữ R06 và P1 79%. [Bằng chứng và cách đo](../../reports/vee-explain-local.md).

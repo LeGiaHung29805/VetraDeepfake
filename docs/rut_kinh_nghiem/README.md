@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 22/12/2026 · Agent 001 và 006 · Phép thử phiên hết hạn
+
+Mô phỏng thời điểm vượt hạn tại lớp kiểm quyền thay cho sửa cột lưu trữ được ràng buộc bởi PostgreSQL. Đo gói V2 bằng dấu thời gian ASGI gửi body đầu tiên vì TestClient có thể chờ background task trước khi trả kết quả test. [Biên bản](../../reports/vee-explain-acceptance.md).
+
 ## 22/12/2026 · Agent 001 và 006 · Giữ V2 khi EXPLAIN lỗi
 
 Lưu chốt và giữ lượt trước khi giao bộ sinh giả lập. Dựng lại câu từ mã đã duyệt. Đo mất thời gian ở adapter và UI riêng. Preview 8446 dùng schema thử riêng để giữ dữ liệu 8443 và tránh nâng migration của database chính. [Bằng chứng](../../reports/vee-explain-local.md).
