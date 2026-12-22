@@ -49,7 +49,9 @@ def test_q11_switches_to_after_screen_share_and_edit_hides_it(env, monkeypatch):
     send(web, user, path, opened, "answer", expected=422, issue=q["issue"], selections=["PARTIAL"])
     done = send(web, user, path, opened, "answer", issue=q["issue"], selections=["DONE"])
     assert done["asked_count"] == 1 and done["question"] is None
-    assert done["knowledge"]["cards"][0]["id"] == "K39"
+    (card,) = done["knowledge"]["cards"]
+    assert card["id"] == "K39"
+    assert {ref["id"] for ref in card["references"]} == {"D02", "US02", "US06"}
     assert done["decision"] == before["decision"] and done["technical"] == before["technical"]
     final = send(web, user, path, done, "finalize")
     assert all(x["edit_question"] is None for x in final["answers"])

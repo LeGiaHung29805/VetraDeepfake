@@ -148,6 +148,7 @@ def _view(c, case, bundle, state, *, accepted=None, sample_kb=False, published_k
                 "release": kb.release,
                 "cards": [
                     {key: card[key] for key in ("id", "version", "title", "guidance")}
+                    | {"references": [dict(kb.references[sid]) for sid in card["sources"]]}
                     for card in cards
                 ],
             }

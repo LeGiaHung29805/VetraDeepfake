@@ -35,8 +35,14 @@ type KnowledgeCitation = {
   title: string
   locator: string
 }
+type SampleReference = { id: string; publisher: string; title: string; url: string }
+
 type Knowledge =
-  | { release: 'TEST_R8'; simulated: true; cards: KnowledgeCard[] }
+  | {
+      release: 'TEST_R8'
+      simulated: true
+      cards: (KnowledgeCard & { references: SampleReference[] })[]
+    }
   | {
       release: string
       simulated: false

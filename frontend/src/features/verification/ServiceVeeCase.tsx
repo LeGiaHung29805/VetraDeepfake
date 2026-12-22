@@ -225,6 +225,20 @@ export function ServiceVeeCase({
                             {card.id} · Bản {card.version}
                             {data.knowledge?.simulated && ` · ${data.knowledge.release}`}
                           </small>
+                          {'references' in card && card.references.length > 0 && (
+                            <div className="vee-v2-references">
+                              <p id={`vee-references-${card.id}`}>Nguồn để đối chiếu</p>
+                              <ul aria-labelledby={`vee-references-${card.id}`}>
+                                {card.references.map((source) => (
+                                  <li key={source.id}>
+                                    <a href={source.url} target="_blank" rel="noopener noreferrer">
+                                      {source.publisher} · {source.title}
+                                    </a>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
                           {'citations' in card && (
                             <ul aria-label="Nguồn tham khảo">
                               {card.citations.map((source) => (

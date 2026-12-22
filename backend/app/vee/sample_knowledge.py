@@ -48,7 +48,7 @@ def projection(c, case, enabled, pin):
             return None, frozenset()
         prefix = namespace(case.org_id)
         targets = [
-            prefix + code for code in (*kb.source_ids, *(row["id"] for row in kb.cards), kb.release)
+            prefix + code for code in (*kb.references, *(row["id"] for row in kb.cards), kb.release)
         ]
         with c.begin_nested():
             execute(c, "SELECT pg_advisory_xact_lock_shared(hashtextextended(:key,0))", key=prefix)

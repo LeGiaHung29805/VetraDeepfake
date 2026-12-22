@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 22/12/2026 · Agent 005 · Link đối chiếu trong demo local
+
+Đưa ID, đơn vị, tên bài và link HTTPS gốc vào phần hiển thị của thẻ mẫu từ chính phiên bản ghim. Cho người dùng tự mở link khi cần. Thu hồi ẩn cùng lúc thẻ và toàn bộ link. Diễn tập riêng để giữ hai thẻ sẵn cho người xem trên localhost. [Hướng dẫn kiểm](../../specs/agent/005-agent-knowledge-base/sample-integration.md).
+
 ## 22/12/2026 · Agent 005 · Đọc quyền mỗi lần hiển thị
 
 Snapshot phát hành chỉ ghi một lần. Thu hồi là dữ liệu bổ sung áp dụng khi chiếu thẻ từ snapshot, kể cả replay lệnh. Khóa theo tổ chức đồng bộ ghi thu hồi với đầu phát hành và lượt đọc. Kiểm thử biên nhận trên PostgreSQL dùng schema riêng, tách bằng chứng kỹ thuật khỏi sổ quyền thật. [Quy trình](../../specs/agent/005-agent-knowledge-base/authorized-release.md).
