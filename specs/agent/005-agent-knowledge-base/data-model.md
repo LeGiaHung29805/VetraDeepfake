@@ -8,6 +8,10 @@ CONTACT_NEW, AGREEMENT_CHANGED, CHECK_SAME, CHECK_DENIED lấy từ cặp key/va
 
 Mẫu crawl dành cho giai đoạn sau thử nghiệm nền, chỉ ghi kỳ vọng theo sự kiện tổng hợp, không chạy mạng. Khi triển khai phải ghi source, URL chuẩn, thời gian kiểm, HTTP status, hash và ref trước/sau, phiên bản parser, quyền và lý do chuyển trạng thái. TEST_R3–R7 chỉ mô phỏng quyền nội bộ. Tất cả nguồn ở đây là REFERENCE_ONLY, mọi thẻ DRAFT, không chuyển nhà cung cấp.
 
+## Thẻ trả về khi chạy local
+
+API chiếu `id`, `version`, `title`, `guidance` và `references[]` từ chính bản TEST_R8 đã ghim. Mỗi phần tử `references` có `id`, `publisher`, `title` và `url` HTTPS của bài gốc. Khi một nguồn mẫu bị thu hồi, các thẻ phụ thuộc và toàn bộ link của chúng bị ẩn. [Hợp đồng và ví dụ](sample-integration.md).
+
 ## Cặp mẫu và JSON Schema 2020-12
 
 | Tập | Số dòng | Hợp đồng |

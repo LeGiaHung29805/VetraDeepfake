@@ -2,7 +2,7 @@
 
 from uuid import UUID
 
-from fastapi import Request
+from fastapi import BackgroundTasks, Request
 from pydantic import ValidationError
 
 from ..access.auth import bearer
@@ -13,13 +13,20 @@ from .api_models import VeeCommandInput, VeeSessionView, VeeStart
 PATH = "/vee/v2/sessions/{request_id}"
 
 
-def mount(router, db, test, Token, *, sample_kb=False, published_kb=False):
-    def run(token, operation, request_id, *args):
+def mount(router, db, test, Token, *, sample_kb=False, published_kb=False, explain_enabled=False):
+    def run(token, operation, request_id, *args, **options):
         try:
             with db.begin() as c:
                 actor = bearer(c, token, test)
                 return operation(
-                    c, actor, request_id, *args, sample_kb=sample_kb, published_kb=published_kb
+                    c,
+                    actor,
+                    request_id,
+                    *args,
+                    sample_kb=sample_kb,
+                    published_kb=published_kb,
+                    explain_enabled=explain_enabled,
+                    **options,
                 )
         except ValidationError:
             raise Problem(503, "RESPONSE_UNAVAILABLE") from None
@@ -34,6 +41,24 @@ def mount(router, db, test, Token, *, sample_kb=False, published_kb=False):
 
     @router.post(PATH + "/commands", response_model=VeeSessionView)
     def command_vee_session(
-        request_id: UUID, body: VeeCommandInput, request: Request, token: Token
+        request_id: UUID,
+        body: VeeCommandInput,
+        request: Request,
+        token: Token,
+        background: BackgroundTasks,
     ):
-        return run(token, service.command, request_id, request.headers["idempotency-key"], body)
+        def defer():
+            background.add_task(service.dispatch_explain, db, token, test, request_id)
+
+        return run(
+            token,
+            service.command,
+            request_id,
+            request.headers["idempotency-key"],
+            body,
+            defer=defer,
+        )
+
+    @router.post(PATH + "/explanation/withdraw", response_model=VeeSessionView)
+    def withdraw_vee_explanation(request_id: UUID, token: Token):
+        return run(token, service.withdraw_explain, request_id)

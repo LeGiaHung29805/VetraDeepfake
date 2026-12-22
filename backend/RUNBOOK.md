@@ -126,7 +126,7 @@ python -m backend.serve
 
 Mở **Tình huống mẫu**, gửi một video mẫu rồi bấm **Bắt đầu cùng Vee**. Hồ sơ đã dùng phiên xác minh cũ tiếp tục ở giao thức cũ. Khi bỏ hoặc đặt biến bằng 0 rồi khởi động lại, hồ sơ đã mở Vee v2 còn xem được phần kỹ thuật và dữ liệu phiên vẫn lưu. [Hành vi và ca nghiệm thu](../specs/frontend/007-vee-v2-session/spec.md).
 
-Kho `TEST_R8` là chế độ mô phỏng riêng. Chỉ phiên V2 mới của video mẫu trong danh sách cho phép mới ghim kho khi đặt cả hai cờ. Phiên cũ giữ cấu hình lúc mở. Tắt `VETRA_VEE_V2_SAMPLE_KB` rồi khởi động lại để ẩn thẻ và giữ nguyên hướng dẫn. Thu hồi là thao tác riêng theo tổ chức dành cho publisher, không gỡ bằng cách khởi động lại hoặc bật lại cờ. [Hợp đồng và cách kiểm](../specs/agent/005-agent-knowledge-base/sample-integration.md).
+Kho `TEST_R8` là chế độ mô phỏng riêng. Chỉ phiên V2 mới của video mẫu trong danh sách cho phép mới ghim kho khi đặt cả hai cờ. Demo local hiển thị lời hướng dẫn Vetra tự biên soạn và link gốc để đối chiếu. Không cần nhập chứng từ quyền nguồn hay kích hoạt bản phát hành. Phiên cũ giữ cấu hình lúc mở. Tắt `VETRA_VEE_V2_SAMPLE_KB` rồi khởi động lại để ẩn thẻ và giữ nguyên hướng dẫn. Thu hồi là thao tác riêng theo tổ chức dành cho publisher, không gỡ bằng cách khởi động lại hoặc bật lại cờ. [Hợp đồng và cách kiểm](../specs/agent/005-agent-knowledge-base/sample-integration.md).
 
 ## Hợp đồng 004 đang hoạt động
 
@@ -203,3 +203,11 @@ Người dùng xem Nguồn hướng dẫn ở kết quả; operator xem Vận h�
 [Hợp đồng phát hành và ca kiểm](../specs/agent/005-agent-knowledge-base/authorized-release.md). Dùng migration m16 trên môi trường mục tiêu theo quy trình sao lưu và Alembic ở trên. Xác nhận nhóm K35/K39 có đủ biên nhận nguồn, reviewer đã duyệt và publisher đã kích hoạt release trong đúng tổ chức và môi trường. Đặt `VETRA_VEE_PUBLISHED_KB=1` khi khởi động phiên bản đã kiểm. Chế độ hồ sơ mẫu còn cần `VETRA_VEE_V2_SAMPLES=1`.
 
 Thử trên hồ sơ mới để ghim release. Với fixture 01, kiểm Q15 Có hiện K35 và Q11 Đã thực hiện chuyển K39. Sau khi chốt phiên, dùng tài khoản publisher thu hồi trên môi trường thử rồi kiểm GET, replay và giao diện đang mở. Quyền có hiệu lực tới thời hạn ghi trong biên nhận. Tắt cờ rồi khởi động lại để dừng hiển thị thẻ đã phát hành. Giữ các thao tác thu hồi trong audit.
+
+## Agent 001 và 006 · Thử EXPLAIN local
+
+Preview diễn tập tại https://localhost:8446/#mau. Phiên này chạy SSL loopback và schema m17 riêng trong vetra_test. Preview 8443 dùng cho luồng trước. Cấu hình local dùng VETRA_VEE_V2_SAMPLES=1 và VETRA_VEE_EXPLAIN_SIMULATION=1. Các phép thử dùng duy nhất fixture 01 và snapshot trống EXPLAIN_PAY_V1 có trạng thái MISS rõ ràng.
+
+Đăng ký tài khoản trên preview thử, gửi mẫu Nhờ chuyển tiền và chọn Thanh toán hoặc chuyển tiền. Trong Q10 chọn Đã liên hệ qua kênh quen thuộc và họ xác nhận. Bật Giải thích thêm khi chốt, chọn Thành công, Sai căn cứ hoặc Hết thời gian, rồi bấm Chốt hướng dẫn. Tạo hồ sơ mới cho mỗi ca. Với ca thành công, có thể chọn Rút căn cứ giải thích rồi tải lại để xem kết quả.
+
+Các ảnh do Chromium ghi trong artifacts/vee-explain. Bộ kiểm UI chạy từ frontend bằng node tests/vee-explain.mjs https://localhost:8446. [Phiếu duyệt và các ca](../specs/agent/review-explain.md).

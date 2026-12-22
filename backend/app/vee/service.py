@@ -1,13 +1,15 @@
 """Transactional Vee v2 session persistence for an authorized analysis case."""
 
+import asyncio
 import hmac
 import json
 from dataclasses import asdict, replace
 
+from ..access.auth import bearer
 from ..access.scope import owner
 from ..storage.db import execute, one
 from ..storage.transactions import Intent, Problem, mac, now
-from . import published_knowledge, sample_knowledge
+from . import explain, explain_response, published_knowledge, sample_knowledge
 from .api_inputs import initial_scopes, technical, with_current_evidence
 from .api_models import VeeSessionView
 from .bundle import PROFILE, load_bundle
@@ -21,7 +23,7 @@ SCOPE_SETS = ("direct", "negated", "confirmed", "denied", "flags")
 
 def _encode(state):
     result = asdict(state)
-    for key in ("sample_kb_digest", "published_kb_id"):
+    for key in ("sample_kb_digest", "published_kb_id", "explain_profile"):
         if result[key] is None:
             result.pop(key)
     for scope in result["base"]:
@@ -127,7 +129,17 @@ def _question(questions, issue):
     }
 
 
-def _view(c, case, bundle, state, *, accepted=None, sample_kb=False, published_kb=False):
+def _view(
+    c,
+    case,
+    bundle,
+    state,
+    *,
+    accepted=None,
+    sample_kb=False,
+    published_kb=False,
+    explain_enabled=False,
+):
     current = with_current_evidence(c, case, state)
     hits = current.result(bundle)
     winner = hits[0]
@@ -148,6 +160,7 @@ def _view(c, case, bundle, state, *, accepted=None, sample_kb=False, published_k
                 "release": kb.release,
                 "cards": [
                     {key: card[key] for key in ("id", "version", "title", "guidance")}
+                    | {"references": [dict(kb.references[sid]) for sid in card["sources"]]}
                     for card in cards
                 ],
             }
@@ -192,6 +205,7 @@ def _view(c, case, bundle, state, *, accepted=None, sample_kb=False, published_k
         asked_count=state.asked,
         technical=technical(c, case),
         knowledge=knowledge,
+        explanation=explain.project(c, case, current, bundle, explain_enabled),
         decision=_advice(hits[0]),
         decisions=[_advice(hit) for hit in hits],
         question=question,
@@ -214,18 +228,34 @@ def _view(c, case, bundle, state, *, accepted=None, sample_kb=False, published_k
     return value
 
 
-def read(c, actor, request_id, *, sample_kb=False, published_kb=False):
+def read(c, actor, request_id, *, sample_kb=False, published_kb=False, explain_enabled=False):
     case = _owner(c, actor, request_id, write=False)
     row = _latest(c, request_id)
     if row is None:
         raise Problem(404, "VEE_SESSION_NOT_FOUND")
     bundle = load_bundle()
     return _view(
-        c, case, bundle, _decode(row, bundle), sample_kb=sample_kb, published_kb=published_kb
+        c,
+        case,
+        bundle,
+        _decode(row, bundle),
+        sample_kb=sample_kb,
+        published_kb=published_kb,
+        explain_enabled=explain_enabled,
     )
 
 
-def start(c, actor, request_id, key, topic, *, sample_kb=False, published_kb=False):
+def start(
+    c,
+    actor,
+    request_id,
+    key,
+    topic,
+    *,
+    sample_kb=False,
+    published_kb=False,
+    explain_enabled=False,
+):
     case = _owner(c, actor, request_id, write=True)
     require_protocol(c, request_id, v2=True)
     intent = Intent(c, actor, "POST", "vee/v2/start", key, [request_id, topic])
@@ -233,12 +263,21 @@ def start(c, actor, request_id, key, topic, *, sample_kb=False, published_kb=Fal
     base = initial_scopes(topic) or (Scope("ACT_UNKNOWN"),)
     row = _latest(c, request_id)
     if row is None:
-        seed = Session(bundle.digest, base)
+        pilot = (
+            explain_enabled
+            and topic == "PAYMENT"
+            and explain.ready(c)
+            and explain.payment_fixture(c, case)
+        )
+        seed = Session(bundle.digest, base, explain_profile=explain.PROFILE if pilot else None)
         observed = with_current_evidence(c, case, seed)
         state = replace(
             Session.start(bundle, observed.base),
             base=base,
-            sample_kb_digest=sample_knowledge.new_pin(c, case, sample_kb and not published_kb),
+            explain_profile=seed.explain_profile,
+            sample_kb_digest=sample_knowledge.new_pin(
+                c, case, sample_kb and not published_kb and not pilot
+            ),
             published_kb_id=published_knowledge.new_pin(c, case, published_kb),
         )
         _save(c, request_id, state)
@@ -248,10 +287,30 @@ def start(c, actor, request_id, key, topic, *, sample_kb=False, published_kb=Fal
             raise Problem(409, "VEE_SESSION_ALREADY_STARTED", current=state.version)
     if not intent.old:
         intent.save("VEE_SESSION", request_id, 0, request_id)
-    return _view(c, case, bundle, state, accepted=0, sample_kb=sample_kb, published_kb=published_kb)
+    return _view(
+        c,
+        case,
+        bundle,
+        state,
+        accepted=0,
+        sample_kb=sample_kb,
+        published_kb=published_kb,
+        explain_enabled=explain_enabled,
+    )
 
 
-def command(c, actor, request_id, key, body, *, sample_kb=False, published_kb=False):
+def command(
+    c,
+    actor,
+    request_id,
+    key,
+    body,
+    *,
+    sample_kb=False,
+    published_kb=False,
+    explain_enabled=False,
+    defer=None,
+):
     case = _owner(c, actor, request_id, write=True)
     row = _latest(c, request_id)
     if row is None:
@@ -259,6 +318,9 @@ def command(c, actor, request_id, key, body, *, sample_kb=False, published_kb=Fa
     bundle = load_bundle()
     state = _decode(row, bundle)
     payload = body.model_dump(mode="json")
+    if body.op == "finalize" and body.explain is None:
+        # An older V2 client can replay an already recorded FINALIZE.
+        payload.pop("explain")
     if "selections" in payload:
         # Preserve repeated choices for validation. Only selection order is immaterial.
         payload["selections"] = sorted(payload["selections"])
@@ -284,6 +346,7 @@ def command(c, actor, request_id, key, body, *, sample_kb=False, published_kb=Fa
             accepted=prior.version,
             sample_kb=sample_kb,
             published_kb=published_kb,
+            explain_enabled=explain_enabled,
         )
     if intent.old:
         raise Problem(503, "VEE_SESSION_INVALID")
@@ -292,10 +355,20 @@ def command(c, actor, request_id, key, body, *, sample_kb=False, published_kb=Fa
     if body.expected_version != state.version:
         raise Problem(409, "VEE_STALE_VERSION", current=state.version)
     current = with_current_evidence(c, case, state)
+    pilot = (
+        body.op == "finalize"
+        and body.explain is not None
+        and defer is not None
+        and explain.can_reserve(c, case, current, bundle, explain_enabled)
+    )
     updated = _apply(body, current, bundle)
     updated = replace(updated, base=state.base)
     _save(c, request_id, updated, event=body.client_event_id, fingerprint=fingerprint)
     intent.save("VEE_SESSION", request_id, updated.version, request_id)
+    if pilot and explain.reserve(
+        c, case, updated, explain.evidence_issue(current, bundle), body.explain
+    ):
+        defer()
     return _view(
         c,
         case,
@@ -304,6 +377,66 @@ def command(c, actor, request_id, key, body, *, sample_kb=False, published_kb=Fa
         accepted=updated.version,
         sample_kb=sample_kb,
         published_kb=published_kb,
+        explain_enabled=explain_enabled,
+    )
+
+
+def _dispatch_context(c, token, test, request_id):
+    actor = bearer(c, token, test)
+    case = _owner(c, actor, request_id, write=False)
+    row = _latest(c, request_id)
+    if row is None:
+        raise Problem(404, "VEE_SESSION_NOT_FOUND")
+    bundle = load_bundle()
+    return case, with_current_evidence(c, case, _decode(row, bundle)), bundle
+
+
+def dispatch_explain(db, token, test, request_id):
+    try:
+        with db.begin() as c:
+            row = explain.claim(c, *_dispatch_context(c, token, test, request_id))
+        if row is None:
+            return
+        data = explain_response.payload()
+
+        async def run_fixture():
+            return await asyncio.wait_for(
+                explain_response.generate(data, row.scenario), timeout=explain.remaining(row)
+            )
+
+        try:
+            variants, reason = explain_response.validate(data, asyncio.run(run_fixture()))
+        except TimeoutError:
+            variants, reason = None, "TIMEOUT"
+        except (TypeError, ValueError):
+            variants, reason = None, "ADAPTER_ERROR"
+        with db.begin() as c:
+            explain.finish(c, *_dispatch_context(c, token, test, request_id), variants, reason)
+    except Problem:
+        # A closed authorization context cannot publish. The stored attempt expires.
+        return
+
+
+def withdraw_explain(
+    c, actor, request_id, *, sample_kb=False, published_kb=False, explain_enabled=False
+):
+    case = _owner(c, actor, request_id, write=True)
+    row = _latest(c, request_id)
+    if row is None or not explain_enabled:
+        raise Problem(404, "NOT_FOUND")
+    bundle = load_bundle()
+    state = _decode(row, bundle)
+    if state.explain_profile != explain.PROFILE or not explain.ready(c):
+        raise Problem(404, "NOT_FOUND")
+    explain.withdraw(c, case)
+    return _view(
+        c,
+        case,
+        bundle,
+        state,
+        sample_kb=sample_kb,
+        published_kb=published_kb,
+        explain_enabled=explain_enabled,
     )
 
 

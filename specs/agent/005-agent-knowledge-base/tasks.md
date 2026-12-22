@@ -7,7 +7,9 @@
 - [ ] T005-3 · Diễn tập phát hành, đổi bản, xóa cache phụ thuộc và rollback không hồi sinh thẻ.
 - [ ] T005-4 · Chạy ca đối chứng trên phiên bản đã ghim, lưu số quan sát, sai lệch và kết luận cho [M005](../metrics.md#m005).
 
-Phần mô phỏng đã nối qua [API Vee V2](sample-integration.md). Ca mẫu kiểm Q15, chủ hồ sơ, tách tổ chức, tắt cờ, mất quyền nguồn, rút thẻ hoặc release, phát lại lệnh và đọc lại sau khởi động.
+- [x] T005-LOCAL · Kiểm Q15, Q11, link gốc trên TEST_R8 và ẩn cả thẻ lẫn link khi thu hồi trên phiên đã chốt.
+
+Phần mô phỏng đã nối qua [API Vee V2](sample-integration.md). Ca mẫu kiểm Q15, chủ hồ sơ, tách tổ chức, tắt cờ, thu hồi nguồn mẫu, thẻ hoặc release, phát lại lệnh và đọc lại sau khởi động.
 
 [Phát hành có quyền](authorized-release.md) đã có quy trình nhập, duyệt, kích hoạt, ghim, rút và quay lui cho nhóm K35/K39. Bộ kiểm dùng biên nhận giả lập. T005-1 và T005-R8-1 còn phần đối chiếu chứng từ thật và ký duyệt nguồn. T005-3 đã diễn tập nhóm đầu trên schema thử. Đánh giá thực nghiệm M005 tiếp tục theo kế hoạch.
 

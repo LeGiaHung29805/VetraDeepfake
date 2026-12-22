@@ -69,6 +69,28 @@
   min-height: 44px;
   white-space: normal;
 }
+.vee-v2-explain-options {
+  width: 100%;
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.65rem;
+  border: 1px solid var(--line, #d7e4df);
+  border-radius: 0.65rem;
+}
+.vee-v2-explain-options label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.vee-v2-references {
+  margin-top: 0.75rem;
+}
+.vee-v2-references a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  overflow-wrap: anywhere;
+}
 .vee-v2-answers {
   padding-inline-start: 20px;
 }
