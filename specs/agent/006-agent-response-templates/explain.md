@@ -1,6 +1,6 @@
 # Agent 006 · Soạn và kiểm lời giải thích EXPLAIN
 
-**Dự thảo chờ duyệt · Lượt đầu dùng bộ sinh giả lập local**
+**Đã duyệt 22/12/2026 · Lượt đầu dùng bộ sinh giả lập local**
 
 [Phiếu duyệt và tình huống](../review-explain.md) · [Điều phối và hạn mức của Agent 001](../001-agent-orchestration/explain.md) · [Mẫu phản hồi hiện có](catalog.md)
 
@@ -92,4 +92,4 @@ Với ca dương, phần **Cần xác minh** và bước tiếp theo được re
 | M006-04 | Số ca mất bước bắt buộc, đổi P1/hành động, lặp bước đã hoàn tất hoặc bỏ giới hạn. Mục tiêu 0 lỗi trọng yếu và tỷ lệ lặp không tăng so V2. |
 | M006-05 | Đo P50/P95 kết thúc phần bổ sung hoặc fallback từ lúc chốt. P95 mục tiêu ≤ 3 giây. Báo riêng thời gian chờ, xử lý và số lần bị timeout. Lượt giả lập ghi 0 chi phí bên ngoài, chưa đo chi phí thật. |
 
-Đây là tiêu chí của ca kiểm kỹ thuật trên dữ liệu mẫu. Mỗi báo cáo ghi số ca, mẫu số, phiên bản fixture và nguyên nhân từng fallback. Nếu mẫu số bằng 0, ghi `NOT_RUN`.
+Bản local khớp hai mã câu trong mẫu SIM_ONE. Nhánh sai căn cứ gắn mã câu quan sát với bí danh của lời người dùng để kiểm từ chối. Đây là tiêu chí của ca kiểm kỹ thuật trên dữ liệu mẫu. Mỗi báo cáo ghi số ca, mẫu số, phiên bản fixture và nguyên nhân từng fallback. Nếu mẫu số bằng 0, ghi `NOT_RUN`.

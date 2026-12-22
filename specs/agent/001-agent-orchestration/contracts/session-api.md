@@ -44,10 +44,10 @@ Gửi tới đường `/commands`. Lấy `bundle_digest`, `expected_version` và
 
 Đường đọc dùng P1 của đúng request, bao gồm chất lượng và lý do từng kênh nếu backend có snapshot. Bản cũ trả `detail=LEGACY` và chỉ có các trường đã lưu. B1, B2 hoặc ABSTAIN từ luồng m14 giữ `p1=null`. `decision` được tính riêng từ dữ kiện ngữ cảnh và câu trả lời có cấu trúc. API phiên không ghi vào bảng P1.
 
-Đặc tả [điều phối EXPLAIN](../explain.md) đang chờ duyệt. Lượt này mô tả thao tác chốt và tùy chọn giải thích theo hợp đồng phiên bản riêng.
+Bản giả lập [EXPLAIN](../explain.md) dùng m17 và cờ local. POST finalize chấp nhận thêm trường tùy chọn `explain` có giá trị `SUCCESS`, `BAD_GROUNDING` hoặc `TIMEOUT`. Thả trống trường để chốt V2 như cũ. Kết quả phiên có `explanation` với trạng thái AVAILABLE, PENDING, READY và danh sách câu, hoặc FALLBACK và mã lý do. Đọc lại qua GET phiên. POST `/explanation/withdraw` trên đường dẫn của phiên thu hồi phần giải thích mô phỏng của chính hồ sơ. Lệnh này tuân quyền chủ hồ sơ và CSRF trên web. Hợp đồng ENG03 đóng giữ riêng.
 
 ## Điều kiện chạy thử
 
 Migration `m15` tạo kho phiên. [Runbook backend](../../../../backend/RUNBOOK.md) có lệnh Alembic cho môi trường test. Bộ kiểm tạo schema riêng, thử tải lại phiên, hai tab ghi cùng lúc, lệnh lỗi trước khi commit, P1 về muộn và thu hồi quyền. Đường Vee yêu cầu m15, các đường ENG03 v4.4 hiện có vẫn chạy theo hợp đồng cũ.
 
-Bản này chạy lời dẫn cục bộ. Căn cứ tự động trong API chỉ hỗ trợ đoạn OTP đã gắn nhãn của clip minh họa 03. Adapter ASR/OCR thật, liên kết thẻ đã cấp quyền, UI trang upload và cổng EXPLAIN thuộc các phần tích hợp sau.
+Bản này chạy lời dẫn cục bộ. Căn cứ tự động trong API chỉ hỗ trợ đoạn OTP đã gắn nhãn của clip minh họa 03. EXPLAIN giả lập có nguồn fixture riêng cho clip thanh toán. Adapter ASR/OCR và kết nối EXPLAIN thật thuộc các bước tích hợp sau.

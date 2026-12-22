@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 22/12/2026 · Agent 001 và 006 · Giữ V2 khi EXPLAIN lỗi
+
+Lưu chốt và giữ lượt trước khi giao bộ sinh giả lập. Dựng lại câu từ mã đã duyệt. Đo mất thời gian ở adapter và UI riêng. Preview 8446 dùng schema thử riêng để giữ dữ liệu 8443 và tránh nâng migration của database chính. [Bằng chứng](../../reports/vee-explain-local.md).
+
 ## 22/12/2026 · Agent 001 và 006 · Phân biệt MISS, thiếu quyền và lỗi kho
 
 Dự thảo EXPLAIN yêu cầu kết quả tra KB có lý do rõ tại lần chốt. Một trường knowledge rỗng có thể do thiếu điều kiện, lỗi kho hoặc thu hồi nên thiếu căn cứ để đặt lượt. Kiểm nguồn và nghĩa khi nhận kết quả, rồi kiểm lại snapshot và quyền khi trả. Đếm riêng giữ lượt, chuyển giao giả lập, ra mạng và dùng kết quả. [Phiếu duyệt](../../specs/agent/review-explain.md).

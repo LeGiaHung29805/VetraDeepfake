@@ -7,8 +7,8 @@
 - [ ] T001-3 · Đối chiếu API và duyệt riêng khả năng sinh trước khi nối nhà cung cấp.
 - [ ] T001-4 · Chạy ca đối chứng trên phiên bản đã ghim, lưu số quan sát, sai lệch và kết luận cho [M001](../metrics.md#m001).
 
-- [ ] T001-EX-1 · Sau duyệt, đặc tả cổng từ snapshot lần chốt đầu, trạng thái tra KB, quyền và lý do từ chối theo [EX001-01–05](explain.md#điều-kiện-xét-lượt).
-- [ ] T001-EX-2 · Hiện thực lưu V2 trước, đặt chỗ một lần, giao giả lập, thời hạn, đọc lại và thu hồi theo [vòng đời EXPLAIN](explain.md#thao-tác-của-người-dùng-và-vòng-đời-lượt).
+- [x] T001-EX-1 · Sau duyệt, đặc tả cổng từ snapshot lần chốt đầu, trạng thái tra KB, quyền và lý do từ chối theo [EX001-01–05](explain.md#điều-kiện-xét-lượt).
+- [x] T001-EX-2 · Hiện thực lưu V2 trước, đặt chỗ một lần, giao giả lập, thời hạn, đọc lại và thu hồi theo [vòng đời EXPLAIN](explain.md#thao-tác-của-người-dùng-và-vòng-đời-lượt).
 - [ ] T001-EX-3 · Chạy [ca nghiệm thu](../review-explain.md#ca-nghiệm-thu), báo M001 theo mẫu số và phiên bản fixture. Ghi 0 lượt ra mạng trong cấu hình local.
 
 T001-1 và T001-2 đã có [API phiên Vee v2](contracts/session-api.md) và [bộ kiểm HTTP/PostgreSQL](../../../backend/tests/test_vee_session_api.py) cho luồng cục bộ. Đã kiểm P1 đến muộn, phiên bản lệnh, hai tab, phản hồi gửi lại và mất quyền. Lượt hồi quy chung ngày 21/12/2026 đạt 102/102. Phần gọi dịch vụ ngoài và chỉ số thực nghiệm theo T001-3 và T001-4 vẫn chờ.
@@ -17,3 +17,5 @@ T001-1 và T001-2 đã có [API phiên Vee v2](contracts/session-api.md) và [b�
 Kiểm mẫu tài liệu không đóng các task triển khai.
 
 - [ ] ENG03 v4.4 · Kiểm đủ 30 cấu hình. Chỉ VERIFY + MISS sau xác nhận đủ điều kiện mới có thể đặt chỗ. Thử timeout, hai tab và lỗi sau khi đặt. Không cấp lại lượt khi sửa hoặc chốt lại.
+
+[Biên bản chạy thử EXPLAIN](../../../reports/vee-explain-local.md) ghi bốn ca yêu cầu và các ca hồi quy đã chạy. Mục EX-3 tiếp tục theo ma trận đầy đủ trước bước mở rộng.

@@ -39,6 +39,7 @@ class Session:
     finalized: bool = False
     sample_kb_digest: str | None = None
     published_kb_id: str | None = None
+    explain_profile: str | None = None
 
     @classmethod
     def start(cls, bundle, scopes, *, select_cards=no_cards):

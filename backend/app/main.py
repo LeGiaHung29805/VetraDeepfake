@@ -264,6 +264,12 @@ def create_app(
         token,
         sample_kb=vee_v2_samples and os.environ.get("VETRA_VEE_V2_SAMPLE_KB") == "1",
         published_kb=os.environ.get("VETRA_VEE_PUBLISHED_KB") == "1",
+        explain_enabled=(
+            vee_v2_samples
+            and os.environ.get("VETRA_VEE_EXPLAIN_SIMULATION") == "1"
+            and os.environ.get("VETRA_VEE_PUBLISHED_KB") != "1"
+            and (test or origin.partition("://")[2].split(":")[0] in {"localhost", "127.0.0.1"})
+        ),
     )
     api.include_router(user_api)
     http_contracts.include_web(api, user_api)

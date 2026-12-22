@@ -157,6 +157,7 @@ def test_ct01_ct02_ct08():
     vee_paths = {
         "/api/v1/deepfake/vee/v2/sessions/{request_id}": {"get", "post"},
         "/api/v1/deepfake/vee/v2/sessions/{request_id}/commands": {"post"},
+        "/api/v1/deepfake/vee/v2/sessions/{request_id}/explanation/withdraw": {"post"},
     }
     assert set(vee_paths) <= extras
     for path, methods in vee_paths.items():

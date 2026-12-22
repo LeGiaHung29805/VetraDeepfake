@@ -1,6 +1,6 @@
 # Phiếu duyệt EXPLAIN · Agent 001 và 006
 
-**Dự thảo ngày 22/12/2026 · Chờ chủ dự án duyệt trước khi triển khai**
+**Đã duyệt 22/12/2026 · Phạm vi triển khai là bản giả lập localhost**
 
 [Agent 001 · Cổng, trạng thái, quyền và hạn mức](001-agent-orchestration/explain.md) · [Agent 006 · Hợp đồng dữ liệu và kiểm câu](006-agent-response-templates/explain.md)
 
@@ -62,4 +62,4 @@ Các ca dưới đây là tiêu chí cần đạt sau khi triển khai bản gi�
 | Dạng lời giải thích | Chọn mã câu từ thư viện Vetra, tối đa ba câu, hiển thị dưới lời dẫn V2. Dùng khóa một lượt/hồ sơ và mốc 2,5 giây cho bộ sinh, 3 giây cho toàn phần bổ sung. |
 | Lượt duyệt riêng sau này | Chỉ xem xét kết nối thật sau khi chốt đơn vị, phiên bản, dữ liệu, lưu trữ, chi phí, vận hành và quyền thu hồi. |
 
-**Thứ tự sau duyệt:** 001 triển khai kiểm cổng và vòng đời lượt mô phỏng → 006 triển khai chọn câu và kiểm căn cứ → chạy bộ nghiệm thu trên fixture cố định → báo kết quả để quyết định bước sau. Bản này là đặc tả để duyệt.
+**Thứ tự sau duyệt:** 001 triển khai kiểm cổng và vòng đời lượt mô phỏng → 006 triển khai chọn câu và kiểm căn cứ → chạy bộ nghiệm thu trên fixture cố định → báo kết quả để quyết định bước sau. [Cách chạy bản local và kết quả](../../backend/RUNBOOK.md#agent-001-và-006--thử-explain-local).

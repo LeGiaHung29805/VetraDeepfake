@@ -49,6 +49,12 @@ type Knowledge =
       cards: (KnowledgeCard & { citations: KnowledgeCitation[] })[]
     }
 
+export type ExplainScenario = 'SUCCESS' | 'BAD_GROUNDING' | 'TIMEOUT'
+type Explanation =
+  | { status: 'AVAILABLE' | 'PENDING' }
+  | { status: 'READY'; sentences: string[] }
+  | { status: 'FALLBACK'; reason: string }
+
 export type Session = {
   request_id: string
   version: number
@@ -56,6 +62,7 @@ export type Session = {
   state: 'ACTIVE' | 'STOPPED' | 'FINALIZED'
   asked_count: number
   knowledge?: Knowledge | null
+  explanation?: Explanation | null
   decision: VeeAdvice
   question: VeeQuestion | null
   context_options?: ContextOption[]
@@ -72,7 +79,8 @@ type Command =
   | { op: 'answer' | 'replace'; issue: number; selections: string[] }
   | ({ op: 'open_context' } & Omit<ContextOption, 'label'>)
   | { op: 'retract'; issue: number }
-  | { op: 'stop' | 'finalize' | 'reopen' }
+  | { op: 'stop' | 'reopen' }
+  | { op: 'finalize'; explain?: ExplainScenario }
 type Intent = { path: string; body: object; key: string }
 type Phase = 'loading' | 'new' | 'ready' | 'error' | 'denied'
 
@@ -221,13 +229,15 @@ export function useVeeSession(rid: string, user: User, enabled: boolean, jobStat
   }, [enabled, run])
 
   const showingKnowledge = !!data?.knowledge
+  const explainStatus = data?.explanation?.status
   useEffect(() => {
-    if (!enabled || !showingKnowledge) return
+    if (!enabled || (!showingKnowledge && explainStatus !== 'PENDING' && explainStatus !== 'READY')) return
+    const interval = explainStatus === 'PENDING' ? 250 : 5000
     const timer = window.setInterval(() => {
       if (!document.hidden) void run()
-    }, 5000)
+    }, interval)
     return () => window.clearInterval(timer)
-  }, [enabled, showingKnowledge, run])
+  }, [enabled, showingKnowledge, explainStatus, run])
 
   const lastJob = useRef(jobState)
   useEffect(() => {
@@ -250,6 +260,10 @@ export function useVeeSession(rid: string, user: User, enabled: boolean, jobStat
     start: (topic: VeeTopic | null) => {
       if (phase === 'new' && !current.current)
         void run({ path, body: { topic }, key: crypto.randomUUID() }, true)
+    },
+    withdrawExplanation: () => {
+      if (current.current?.explanation?.status !== 'READY') return
+      void run({ path: path + '/explanation/withdraw', key: crypto.randomUUID(), body: {} }, true)
     },
     send: (command: Command) => {
       const session = current.current

@@ -1,5 +1,9 @@
 # Tiếp tục train VetraDeepfake
 
+## 22/12/2026 · Agent 001 và 006 · EXPLAIN trên localhost
+
+Nhánh feature/agent-001-006-explain-local từ bản duyệt edf22ac và preview KB địa phương ab8da45. Preview https://localhost:8446/#mau dùng schema thử m17. Fixture 01 + Thanh toán + Q10 CONFIRMED mở nhánh EXPLAIN khi chốt lần đầu. Chromium đã kiểm thành công, sai căn cứ, timeout và thu hồi sau chốt, giữ R06 và P1 79%. [Bằng chứng và cách đo](../../reports/vee-explain-local.md).
+
 ## 22/12/2026 · Agent 001 và 006 · Dự thảo EXPLAIN
 
 Nhánh docs/agent-vee-explain từ develop 7d0f6dc. Đã viết [phiếu duyệt EXPLAIN](../../specs/agent/review-explain.md), với cổng ở lần chốt đầu, lời dẫn V2 hiện trước, mã câu kèm căn cứ và 14 nhóm nghiệm thu. Phạm vi đề xuất chỉ giả lập local, còn chờ duyệt trước khi triển khai. Đánh giá độc lập và ML/DL theo mốc riêng.

@@ -8,7 +8,7 @@ import { hasDirectAuth } from '../history/server'
 import { scopes } from './Consent'
 import { Vee } from './Vee'
 import { resultState } from './veeStates'
-import { useVeeSession, type VeeQuestion, type VeeTopic } from './veeSession'
+import { useVeeSession, type ExplainScenario, type VeeQuestion, type VeeTopic } from './veeSession'
 import './service-vee.css'
 
 const actionLabel = {
@@ -17,6 +17,14 @@ const actionLabel = {
   INSUFFICIENT: 'Chưa đủ dữ kiện',
   NO_MATCH: 'Chưa thấy dấu hiệu thuộc quy tắc cảnh báo',
 }
+const explainFallback: Record<string, string> = {
+  INVALID_GROUNDING: 'Lời giải thích không khớp căn cứ. Vee giữ hướng dẫn hiện tại.',
+  SCHEMA_INVALID: 'Lời giải thích không đúng định dạng. Vee giữ hướng dẫn hiện tại.',
+  TIMEOUT: 'Đã hết thời gian chờ giải thích thêm. Vee giữ hướng dẫn hiện tại.',
+  SOURCE_REVOKED: 'Căn cứ giải thích đã được thu hồi. Vee giữ hướng dẫn hiện tại.',
+  STALE_REVISION: 'Dữ kiện đã thay đổi. Vee giữ hướng dẫn hiện tại.',
+}
+
 const topics: [VeeTopic | '', string][] = [
   ['', 'Tiếp tục với dữ kiện hiện có'],
   ['AUTH', 'Mã xác thực hoặc mật khẩu'],
@@ -38,6 +46,9 @@ export function ServiceVeeCase({
   const session = useVeeSession(item.request_id, workspace.user!, enabled, item.state)
   const [topic, setTopic] = useState<VeeTopic | ''>('')
   const [erase, setErase] = useState(false)
+  const [explainFor, setExplainFor] = useState<string>()
+  const [explainScenario, setExplainScenario] = useState<ExplainScenario>('SUCCESS')
+  const wantsExplain = explainFor === item.request_id
   const [editIssue, setEditIssue] = useState<number>()
   const player = useRef<HTMLVideoElement>(null)
   const heading = useRef<HTMLHeadingElement>(null)
@@ -59,6 +70,7 @@ export function ServiceVeeCase({
     )
 
   const data = session.data
+  const explanation = data?.explanation
   const emergency = hasDirectAuth(item.events) || data?.decision.action === 'PAUSE'
   const originalQuestion = data?.question
   const editing = data?.answers.find((answer) => answer.issue === editIssue)
@@ -211,6 +223,28 @@ export function ServiceVeeCase({
                     {data.state === 'FINALIZED' && <p>Đã chốt hướng dẫn.</p>}
                     {data.state === 'STOPPED' && <p>Đã dừng hỏi thêm.</p>}
                   </div>
+                  {explanation?.status === 'PENDING' && (
+                    <p role="status">Đang chuẩn bị giải thích thêm.</p>
+                  )}
+                  {explanation?.status === 'READY' && (
+                    <section className="vee-v2-decision" aria-labelledby="vee-explain-heading">
+                      <h3 id="vee-explain-heading">Vì sao Vee đề nghị xác minh?</h3>
+                      <p>Giải thích mô phỏng</p>
+                      {explanation.sentences.map((line) => <p key={line}>{line}</p>)}
+                      <button
+                        className="secondary"
+                        disabled={disabled}
+                        onClick={session.withdrawExplanation}
+                      >
+                        Rút căn cứ giải thích
+                      </button>
+                    </section>
+                  )}
+                  {explanation?.status === 'FALLBACK' && (
+                    <p role="status">
+                      {explainFallback[explanation.reason] ?? 'Vee dùng hướng dẫn hiện tại.'}
+                    </p>
+                  )}
                   {data.source_hint && <p>{data.source_hint}</p>}
                   {data.knowledge && (
                     <section className="vee-v2-decision" aria-labelledby="vee-knowledge-heading">
@@ -331,6 +365,35 @@ export function ServiceVeeCase({
                         Dừng hỏi
                       </button>
                     )}
+                    {explanation?.status === 'AVAILABLE' && (
+                      <fieldset className="vee-v2-explain-options" disabled={disabled}>
+                        <legend>Giải thích thêm · mô phỏng local</legend>
+                        <label>
+                          <input
+                            type="checkbox"
+                            checked={wantsExplain}
+                            onChange={(event) => {
+                              setExplainFor(event.target.checked ? item.request_id : undefined)
+                              setExplainScenario('SUCCESS')
+                            }}
+                          />
+                          Giải thích thêm khi chốt
+                        </label>
+                        {wantsExplain && (
+                          <label>
+                            Ca thử EXPLAIN
+                            <select
+                              value={explainScenario}
+                              onChange={(event) => setExplainScenario(event.target.value as ExplainScenario)}
+                            >
+                              <option value="SUCCESS">Thành công</option>
+                              <option value="BAD_GROUNDING">Sai căn cứ</option>
+                              <option value="TIMEOUT">Hết thời gian</option>
+                            </select>
+                          </label>
+                        )}
+                      </fieldset>
+                    )}
                     {data.state === 'FINALIZED' ? (
                       <button
                         className="secondary"
@@ -343,7 +406,14 @@ export function ServiceVeeCase({
                       <button
                         className="primary"
                         disabled={disabled}
-                        onClick={() => session.send({ op: 'finalize' })}
+                        onClick={() =>
+                          session.send({
+                            op: 'finalize',
+                            ...(explanation?.status === 'AVAILABLE' && wantsExplain
+                              ? { explain: explainScenario }
+                              : {}),
+                          })
+                        }
                       >
                         Chốt hướng dẫn
                       </button>

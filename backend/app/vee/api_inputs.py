@@ -7,6 +7,7 @@ from ..evidence.timeline import segments_for
 from ..inference.records import recorded
 from ..storage.db import one
 from ..storage.transactions import Problem
+from . import explain
 from .engine import Scope
 
 TOPICS = {
@@ -25,6 +26,18 @@ def initial_scopes(topic):
 
 
 def with_current_evidence(c, case, session):
+    if session.explain_profile == explain.PROFILE and explain.payment_fixture(c, case):
+        # A checked label from the exact local clip. It never runs ASR/OCR.
+        return replace(
+            session,
+            base=(
+                Scope(
+                    "ACT_CONTEXT",
+                    direct=frozenset({"PAY"}),
+                    flags=frozenset({"PERSONAL", "CHECK_GAP"}),
+                ),
+            ),
+        )
     # This project currently exposes only a tightly bounded canonical illustrative
     # OTP segment with validated provenance here. Legacy events lack ENG03_44 scope.
     if not case.synthetic or scenario(case.source_sha256) != "03":

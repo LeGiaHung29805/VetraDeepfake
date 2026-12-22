@@ -1,6 +1,6 @@
 # Agent 001 · Điều phối EXPLAIN sau khi chốt
 
-**Dự thảo chờ duyệt · Lượt đầu dùng bộ sinh giả lập local**
+**Đã duyệt 22/12/2026 · Lượt đầu dùng bộ sinh giả lập local**
 
 [Phiếu duyệt và ca nghiệm thu](../review-explain.md) · [Hợp đồng điều phối hiện có](contracts/orchestration.md) · [Kiểm lời giải thích của Agent 006](../006-agent-response-templates/explain.md)
 
@@ -52,5 +52,7 @@ V2 vẫn hiển thị trong lúc chờ. Giao diện có thể hiện dòng **Đa
 - Đề xuất chốt xử lý trong **3 giây kể từ khi bản V2 đã chốt**, gồm chờ, chuyển giao và kiểm đầu ra. Từng lượt bộ sinh tối đa **2,5 giây**, dùng mốc đến trước. Phản hồi tại hoặc sau hạn bị loại. Giới hạn **180 token đầu ra** dành cho adapter có bộ đếm token trong giai đoạn được duyệt. Lượt giả lập kiểm giới hạn câu, ký tự và thời gian theo hợp đồng 006.
 - Đối chiếu M001-01–04. Báo số hồ sơ sai cổng, trùng đặt, trùng giao hoặc gửi mạng trên toàn bộ ca và nhóm đủ điều kiện. Mục tiêu 0 cho từng lỗi. Báo riêng số hồ sơ đủ điều kiện, đã đặt, đã giao, ra mạng, được dùng, fallback và từ chối quyền. P95 tới hành động đầu so V2 đề xuất không tăng quá 10%, PAUSE không chờ EXPLAIN.
 - Bộ kiểm có thể dựng cờ quyền mô phỏng để đi qua cả nhánh cho phép và từ chối. Các cờ đó thuộc fixture, không phải giấy chấp thuận gửi thật. Giả lập local chỉ dùng dữ kiện mẫu, mọi lượt ra mạng và chi phí bên ngoài bằng 0. Nếu đề xuất gọi thật ở lượt duyệt khác, cần chốt nhà cung cấp và phiên bản mô hình, điều khoản lưu và dùng lại dữ liệu, vùng xử lý, chi phí/lượt, trần tổng, chính sách dừng, vai trò phụ trách, xóa và quy trình sự cố. Trạng thái mở mặc định tắt. Không tự động nâng từ chế độ giả lập.
+
+Phiên local đang chạy dùng hồ sơ mẫu 01 với chủ đề Thanh toán, snapshot KB rỗng EXPLAIN_PAY_V1 và lời khai Q10. Điểm lưu trên clip này là 79%. Ví dụ 38% trong phiếu duyệt là fixture thiết kế riêng. Lượt hiện tại lưu bảng EXPLAIN riêng trên m17 của cơ sở dữ liệu thử.
 
 [Ca nghiệm thu cụ thể](../review-explain.md#ca-nghiệm-thu) · [M001 hiện hành](../metrics.md#m001)

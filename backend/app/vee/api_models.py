@@ -48,11 +48,20 @@ class VeeRetractInput(VeeCommand):
 
 
 class VeeStateInput(VeeCommand):
-    op: Literal["stop", "finalize", "reopen"]
+    op: Literal["stop", "reopen"]
+
+
+ExplainScenario = Literal["SUCCESS", "BAD_GROUNDING", "TIMEOUT"]
+
+
+class VeeFinalizeInput(VeeCommand):
+    op: Literal["finalize"]
+    explain: ExplainScenario | None = None
 
 
 VeeCommandInput = Annotated[
-    VeeAnswerInput | VeeContextInput | VeeRetractInput | VeeStateInput, Field(discriminator="op")
+    VeeAnswerInput | VeeContextInput | VeeRetractInput | VeeStateInput | VeeFinalizeInput,
+    Field(discriminator="op"),
 ]
 
 
@@ -162,6 +171,40 @@ class VeePublishedKnowledge(VeeData):
     cards: list[VeePublishedCard] = Field(min_length=1, max_length=1)
 
 
+class VeeExplainAvailable(VeeData):
+    status: Literal["AVAILABLE"]
+
+
+class VeeExplainPending(VeeData):
+    status: Literal["PENDING"]
+
+
+class VeeExplainReady(VeeData):
+    status: Literal["READY"]
+    sentences: list[Annotated[str, Field(min_length=1, max_length=200)]] = Field(
+        min_length=1, max_length=3
+    )
+
+
+class VeeExplainFallback(VeeData):
+    status: Literal["FALLBACK"]
+    reason: Literal[
+        "TIMEOUT",
+        "SCHEMA_INVALID",
+        "INVALID_GROUNDING",
+        "SOURCE_REVOKED",
+        "STALE_REVISION",
+        "DISABLED",
+        "ADAPTER_ERROR",
+    ]
+
+
+VeeExplain = Annotated[
+    VeeExplainAvailable | VeeExplainPending | VeeExplainReady | VeeExplainFallback,
+    Field(discriminator="status"),
+]
+
+
 class VeeSessionView(VeeData):
     request_id: UUID
     profile: Literal["ENG03_44"]
@@ -172,6 +215,7 @@ class VeeSessionView(VeeData):
     asked_count: Annotated[int, Field(ge=0, le=3)]
     technical: VeeTechnical
     knowledge: VeeSampleKnowledge | VeePublishedKnowledge | None = None
+    explanation: VeeExplain | None = None
     decision: VeeAdvice
     decisions: list[VeeAdvice]
     question: VeeQuestion | None

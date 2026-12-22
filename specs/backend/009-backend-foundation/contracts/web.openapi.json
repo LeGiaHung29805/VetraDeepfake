@@ -7546,6 +7546,9 @@
                   },
                   {
                     "$ref": "#/components/schemas/VeeStateInput"
+                  },
+                  {
+                    "$ref": "#/components/schemas/VeeFinalizeInput"
                   }
                 ],
                 "discriminator": {
@@ -7554,7 +7557,7 @@
                     "answer": "#/components/schemas/VeeAnswerInput",
                     "retract": "#/components/schemas/VeeRetractInput",
                     "stop": "#/components/schemas/VeeStateInput",
-                    "finalize": "#/components/schemas/VeeStateInput",
+                    "finalize": "#/components/schemas/VeeFinalizeInput",
                     "reopen": "#/components/schemas/VeeStateInput",
                     "replace": "#/components/schemas/VeeAnswerInput",
                     "open_context": "#/components/schemas/VeeContextInput"
@@ -8355,6 +8358,148 @@
             }
           }
         ]
+      }
+    },
+    "/web/api/v1/deepfake/vee/v2/sessions/{request_id}/explanation/withdraw": {
+      "post": {
+        "summary": "Withdraw Vee Explanation",
+        "operationId": "web_withdraw_vee_explanation_api_v1_deepfake_vee_v2_sessions__request_id__explanation_withdraw_post",
+        "security": [
+          {
+            "userSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Request Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VeeSessionView"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
       }
     }
   },
@@ -16577,6 +16722,39 @@
               }
             ],
             "title": "Source Hint"
+          },
+          "explanation": {
+            "anyOf": [
+              {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/VeeExplainAvailable"
+                  },
+                  {
+                    "$ref": "#/components/schemas/VeeExplainPending"
+                  },
+                  {
+                    "$ref": "#/components/schemas/VeeExplainReady"
+                  },
+                  {
+                    "$ref": "#/components/schemas/VeeExplainFallback"
+                  }
+                ],
+                "discriminator": {
+                  "propertyName": "status",
+                  "mapping": {
+                    "AVAILABLE": "#/components/schemas/VeeExplainAvailable",
+                    "FALLBACK": "#/components/schemas/VeeExplainFallback",
+                    "PENDING": "#/components/schemas/VeeExplainPending",
+                    "READY": "#/components/schemas/VeeExplainReady"
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Explanation"
           }
         },
         "additionalProperties": false,
@@ -16644,7 +16822,6 @@
             "type": "string",
             "enum": [
               "stop",
-              "finalize",
               "reopen"
             ],
             "title": "Op"
@@ -16970,6 +17147,142 @@
           "url"
         ],
         "title": "VeeSampleReference"
+      },
+      "VeeExplainAvailable": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "AVAILABLE",
+            "title": "Status"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "VeeExplainAvailable"
+      },
+      "VeeExplainFallback": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "FALLBACK",
+            "title": "Status"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "TIMEOUT",
+              "SCHEMA_INVALID",
+              "INVALID_GROUNDING",
+              "SOURCE_REVOKED",
+              "STALE_REVISION",
+              "DISABLED",
+              "ADAPTER_ERROR"
+            ],
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "reason"
+        ],
+        "title": "VeeExplainFallback"
+      },
+      "VeeExplainPending": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "PENDING",
+            "title": "Status"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "VeeExplainPending"
+      },
+      "VeeExplainReady": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "READY",
+            "title": "Status"
+          },
+          "sentences": {
+            "items": {
+              "type": "string",
+              "maxLength": 200,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 3,
+            "minItems": 1,
+            "title": "Sentences"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "sentences"
+        ],
+        "title": "VeeExplainReady"
+      },
+      "VeeFinalizeInput": {
+        "properties": {
+          "expected_version": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "minimum": 0.0,
+            "title": "Expected Version"
+          },
+          "client_event_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Client Event Id"
+          },
+          "bundle_digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Bundle Digest"
+          },
+          "op": {
+            "type": "string",
+            "const": "finalize",
+            "title": "Op"
+          },
+          "explain": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "SUCCESS",
+                  "BAD_GROUNDING",
+                  "TIMEOUT"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Explain"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expected_version",
+          "client_event_id",
+          "bundle_digest",
+          "op"
+        ],
+        "title": "VeeFinalizeInput"
       }
     },
     "securitySchemes": {
