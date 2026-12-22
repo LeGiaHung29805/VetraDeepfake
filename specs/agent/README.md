@@ -6,7 +6,7 @@
 
 [Duyệt EXPLAIN của Agent 001 và 006](review-explain.md) · Bản giả lập local đề xuất, có ca từ chốt đến diễn giải và fallback.
 
-**[Duyệt Orchestrator lần 3](001-agent-orchestration/orchestrator.md)** · [24 tình huống](001-agent-orchestration/scenarios.md) · [EXPLAIN linh hoạt](006-agent-response-templates/explain.md) · [Nghiên cứu risk score](001-agent-orchestration/risk-score.md) · [28 nhóm nghiệm thu](001-agent-orchestration/contracts/orchestrator-local.md#ma-trận-nghiệm-thu-được-đề-xuất).
+**[Duyệt Orchestrator lần 3](001-agent-orchestration/orchestrator.md)** · [24 tình huống](001-agent-orchestration/scenarios.md) · [EXPLAIN linh hoạt](006-agent-response-templates/explain.md) · [Risk Score từ FIN19 và 12 ca đối chiếu](001-agent-orchestration/risk-score.md) · [28 nhóm nghiệm thu](001-agent-orchestration/contracts/orchestrator-local.md#ma-trận-nghiệm-thu-được-đề-xuất).
 
 **ENG03 v4.4 · Một Agent Vee · Dự thảo chờ duyệt · Chưa triển khai**
 

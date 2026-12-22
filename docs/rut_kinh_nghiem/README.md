@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 23/12/2026 · Điểm hậu quả và mức cảnh báo
+
+Đối chiếu mã và sổ quyết định FIN19 cùng phiên bản. Phân biệt phê duyệt hướng chính sách với cấu hình thực thi. [H04 và H06](../../specs/agent/001-agent-orchestration/risk-score.md#ca-đối-chiếu-cho-or-a26) giúp phát hiện việc dùng nhầm mức tiếp xúc làm mức khẩn. Giữ tiến độ chưa rõ thành khoảng, tránh suy đã thiệt hại chỉ từ Q11.
+
 ## 23/12/2026 · Lời diễn giải linh hoạt
 
 Giữ nguyên refs trong ca sai nghĩa để kiểm phần nội dung. Hỏi lại cùng tài khoản khác với xác minh độc lập. So sánh cả câu đúng bị loại và câu sai lọt qua. [Các cặp đối chứng](../../specs/agent/001-agent-orchestration/scenarios.md#đối-chứng-cho-bộ-kiểm-nghĩa) dùng cùng căn cứ cho hai cách viết. Khi kiểm liên kết nội bộ, tính cả neo HTML khai báo trực tiếp như r8 trong metrics.md để tránh báo lỗi nhầm.

@@ -26,7 +26,7 @@ Người xem nhận được hướng dẫn ngay cả khi không trả lời câ
 
 ### Phạm vi lần 3
 
-[EXPLAIN của 001](explain.md) dùng FLEX_V1 để diễn giải khi thiếu thẻ. Rule 003 giữ toàn quyền cảnh báo. [Nghiên cứu điểm rủi ro](risk-score.md) đề nghị nhãn hành động và lý do có nguồn. [24 tình huống](scenarios.md) là các ca duyệt thiết kế. Đối chiếu OR-01–12 và FX-01–05 trước triển khai.
+[EXPLAIN của 001](explain.md) dùng FLEX_V1 để diễn giải khi thiếu thẻ. Rule 003 giữ toàn quyền cảnh báo. [Nghiên cứu điểm rủi ro](risk-score.md) đề nghị nhãn hành động và lý do có nguồn, kèm thử nghiệm ngoại tuyến thang hậu quả theo loại thao tác và tiến độ. Thử nghiệm chỉ đọc tình huống mẫu. [24 tình huống](scenarios.md) là các ca duyệt thiết kế. Đối chiếu OR-01–12 và FX-01–05 trước triển khai.
 
 ## Tình huống nghiệm thu
 

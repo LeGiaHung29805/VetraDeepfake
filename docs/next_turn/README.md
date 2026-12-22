@@ -1,5 +1,9 @@
 # Tiếp tục train VetraDeepfake
 
+## 23/12/2026 · Đối chiếu FIN19 và thang hậu quả của Vetra
+
+Tiếp tục docs/agent-orchestrator-review từ 4736492. [Đề xuất hậu quả](../../specs/agent/001-agent-orchestration/risk-score.md) dẫn mã FIN19 d6c4926f, bổ sung H01–H12 cho OR-A26. Chờ duyệt thử ngoại tuyến. Kiểm tĩnh tham chiếu FIN19, 12 ca mới, 24 ca cũ, 14 luật, 45 cặp schema cùng 1.427 dòng, 42 tệp gốc, compileall và build frontend đạt. Chưa có kết quả thử điểm trên dữ liệu thật hoặc thẩm định trọng số cho Vetra.
+
 ## 23/12/2026 · Orchestrator và EXPLAIN lần 3 chờ duyệt
 
 Nhánh docs/agent-orchestrator-review tiếp tục sau 7af583c. [Orchestrator](../../specs/agent/001-agent-orchestration/orchestrator.md), [EXPLAIN có căn cứ](../../specs/agent/006-agent-response-templates/explain.md), [24 ca theo nhóm](../../specs/agent/001-agent-orchestration/scenarios.md) và [nghiên cứu điểm cảnh báo](../../specs/agent/001-agent-orchestration/risk-score.md). Đề xuất thử FLEX_V1 bằng phản hồi dựng sẵn. Chờ duyệt trước OR-T1–4, FX-T1–3 và tích hợp develop.

@@ -215,7 +215,7 @@ Không coi ô `knowledge: null` là một trạng thái tra cứu. Nếu cả vi
 | OR-A23 | [24 ca theo nhóm](../scenarios.md), chạy ở tầng phù hợp. | Đối chiếu tín hiệu, Rule, mức, tra kho, số lượt, lý do từ chối. Tách ca kiểm 003 khỏi phiên qua API. | OR-03/04/05/06/11 |
 | OR-A24 | Với C1–D4, mỗi ca hai lời đúng khác nhau và hai lỗi giữ nguyên refs. | Nhận đủ 16 bản đúng, loại 16 bản sai. Đo thêm tập chữ lạ. Một biến thể trên một hồ sơ thử. | OR-06/10/12 |
 | OR-A25 | Chèn số liệu, lời khuyên, tên riêng, URL, câu mơ hồ, ref thừa, sai loại, văn bản quá hạn mức hoặc mảng rỗng. | Về V2, không ghi đầu ra thô. Thu hồi khi đang mở hồ sơ và thử đọc lại. | OR-01/08/12 |
-| OR-A26 | [Bốn đối chứng cảnh báo](../risk-score.md#bốn-đối-chứng-bắt-buộc), đổi P1, thẻ, đầu ra LLM và đọc lại. | 0 đổi mức khi cùng dữ kiện. 0 phát khẩn lặp. Rút PRESS đúng phạm vi làm đổi hướng dẫn. | OR-02/03/11 |
+| OR-A26 | [Bốn đối chứng cảnh báo](../risk-score.md#bốn-đối-chứng-bắt-buộc), đổi P1, thẻ, đầu ra LLM và đọc lại. Kiểm riêng [H01–H12 ngoại tuyến](../risk-score.md#ca-đối-chiếu-cho-or-a26). | 0 đổi mức khi cùng dữ kiện. 0 phát khẩn lặp. Rút PRESS đúng phạm vi làm đổi hướng dẫn. 12/12 ca hậu quả đúng, 0 ảnh hưởng điều phối do điểm thử. | OR-02/03/11 |
 | OR-A27 | Hai tiến trình tranh quyền giao. Đổi định dạng cũ và mới, mất từ điển kiểm hoặc nguồn trước trả lời. | Tối đa một giao. Từ chối định dạng lạ. Chỉ chiếu nội dung đã kiểm còn quyền. | OR-07/08/09/12 |
 | OR-A28 | So cùng ca giữa V2, pilot mã câu và FLEX_V1. | Tách số liệu local khỏi đánh giá người dùng. Báo đủ mẫu số, tỷ lệ đúng, fallback, thời gian và lượt dùng. | OR-10/12 |
 

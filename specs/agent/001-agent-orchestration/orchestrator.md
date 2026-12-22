@@ -10,7 +10,7 @@
 
 Phiên mới ghim AUTO_MISS dùng [FLEX_V1 của 006](../006-agent-response-templates/explain.md#diễn-giải-linh-hoạt). LLM viết lời giải thích bằng tiếng Việt, được nối ý và đổi cách diễn đạt theo ngữ cảnh. Mọi ý phải truy về đúng nguồn. Rule 003 quyết định cảnh báo và V2 cung cấp bước tiếp theo. Phiên m17 dùng [pilot chọn mã khi chốt](explain.md#đối-chứng-explain-sau-khi-chốt). Đợt đầu chỉ kiểm bằng phản hồi giả lập trên localhost.
 
-**Đọc để duyệt** · [24 tình huống thuộc sáu nhóm](scenarios.md) · [Nghiên cứu risk score](risk-score.md) · [Hợp đồng EXPLAIN](../006-agent-response-templates/explain.md) · [Ma trận nghiệm thu](contracts/orchestrator-local.md#ma-trận-nghiệm-thu-được-đề-xuất)
+**Đọc để duyệt** · [24 tình huống thuộc sáu nhóm](scenarios.md) · [Thang hậu quả điều chỉnh từ FIN19](risk-score.md#từ-fin19-sang-vetra) · [Hợp đồng EXPLAIN](../006-agent-response-templates/explain.md) · [Ma trận nghiệm thu](contracts/orchestrator-local.md#ma-trận-nghiệm-thu-được-đề-xuất)
 
 Ví dụ người xem cho biết chỉ hỏi lại chính tài khoản gửi yêu cầu thanh toán. Vee có thể giải thích “Trong video có lời đề nghị thanh toán. Bạn cho biết mình mới hỏi lại chính tài khoản đã gửi yêu cầu.” Khi cùng yêu cầu có thêm thúc ép, R02 chuyển sang PAUSE, phần giải thích cũ hết hiệu lực.
 
@@ -66,7 +66,7 @@ Một Vee điều phối cả phiên. 004 chọn câu từ ngân hàng câu hỏ
 | OR-08 | Mở sửa giữ lịch sử lượt hỏi, ngân sách và P1. Rút dữ kiện chỉ giữ các suy dẫn còn căn cứ, tối thiểu áp dụng quy tắc hiện hành vô hiệu nội dung phụ thuộc trong cùng việc. Bản được ghim không tự đổi trong phiên. Dữ kiện hoặc quyền đổi làm vô hiệu câu giải thích phụ thuộc, kể cả phản hồi đến muộn, replay và lịch sử. |
 | OR-09 | Hỗ trợ tắt tính năng và quay lui mà phiên cũ vẫn đọc đúng bản tương thích. Chế độ EXPLAIN mặc định tắt. Trong mốc này chỉ mở trên loopback, bằng fixture, schema test riêng. Log chỉ lưu mã sự kiện, trạng thái và thời gian. |
 | OR-10 | Ghi bằng chứng kỹ thuật theo phiên bản fixture và điểm bắt đầu/kết thúc đo. Ghi riêng khoảng trống của phần chưa có đường chạy, số đo backend và số đo giao diện. Chỉ gọi tính năng hoàn tất khi ca bắt buộc, nguyên tắc P1, quyền, ngân sách và khả năng tương thích đều đạt. |
-| OR-11 | Chỉ 003 quyết định mức. Hiện nhãn và lý do theo [bảng cảnh báo](risk-score.md#hiển-thị-và-thứ-tự). Tách P1, tránh phát lặp khi đọc lại. |
+| OR-11 | Chỉ 003 quyết định mức. Hiện nhãn và lý do theo [bảng cảnh báo](risk-score.md#hiển-thị-và-thứ-tự). Tách P1, tránh phát lặp khi đọc lại. [Thang hậu quả 1–3](risk-score.md#thang-hậu-quả-thử-nghiệm) chỉ được đối chiếu ngoại tuyến, không tham gia luồng điều phối. |
 | OR-12 | Ghim FLEX_V1, lưu phần giải thích đã kiểm cùng tham chiếu có hiệu lực. Chặn mọi thay đổi hành động, lời khuyên mới, câu thiếu nguồn hoặc diễn đạt sai trạng thái. |
 
 ## Thứ tự điều phối
@@ -180,5 +180,5 @@ Sau khi chốt, việc góp chủ đề thiếu chỉ được xét khi người
 2. Trả cảnh báo PAUSE ưu tiên ngay. Phần bổ trợ có thể đến sau trên cùng hồ sơ đã kiểm quyền.
 3. Hỏi trước khi thiếu dữ kiện. Tự gọi EXPLAIN tại cập nhật đủ cổng đầu tiên, tối đa một lượt cho hồ sơ. Dùng mẫu khi có thẻ.
 4. Áp một hợp đồng nội bộ có mã trạng thái cho KB và snapshot. Giữ đường dẫn và hợp đồng ENG03 v4.4, rà tương thích V2 trước khi đề xuất trường hiển thị mới.
-5. Duyệt FLEX_V1 với lời Việt linh hoạt có kiểm nghĩa. Hiện nhãn cảnh báo theo Rule. Điểm số bổ sung chỉ thuộc đề cương nghiên cứu.
+5. Duyệt FLEX_V1 với lời Việt linh hoạt có kiểm nghĩa. Hiện nhãn cảnh báo theo Rule. Duyệt riêng đề xuất thử thang hậu quả của Vetra với 12 tình huống mô phỏng theo FIN19.
 6. Hoàn tất bốn nhóm việc OR-T1 đến OR-T4 và dùng các ngưỡng nghiệm thu ở trên. [Ma trận và ví dụ JSON chi tiết](contracts/orchestrator-local.md).
