@@ -164,6 +164,18 @@ def test_ct01_ct02_ct08():
         for method in methods:
             assert paths[path][method]["security"] == [{"bearerAuth": []}]
     extras -= set(vee_paths)
+    kb = "/api/v1/admin/knowledge/vee"
+    kb_paths = {
+        **{
+            f"{kb}/{path}": "post" for path in ("stage", "review", "activate", "revoke")
+        },
+        kb + "/releases/{release_id}": "get",
+    }
+    assert set(kb_paths) <= extras
+    for path, method in kb_paths.items():
+        assert set(paths[path]) == {method}
+        assert paths[path][method]["security"] == [{"bearerAuth": []}]
+    extras -= set(kb_paths)
     assert len(extras) == 14
     assert {
         p.rsplit("/", 1)[1]

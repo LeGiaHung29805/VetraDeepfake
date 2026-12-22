@@ -1,5 +1,9 @@
 # Tiếp tục train VetraDeepfake
 
+## 22/12/2026 · Agent 005 · Phát hành nhóm thẻ có quyền
+
+Nhóm đầu K35/K39 dùng luồng editor → reviewer → publisher với m16, biên nhận từng nguồn và pin theo phiên. Ca API và trình duyệt kiểm Q15, Q11, quyền theo hồ sơ, thu hồi trên phiên đã chốt và quay lui. Quyền thật cần đối chiếu chứng từ cho D02, D03, US02 và US06 rồi phê duyệt bằng tài khoản đúng vai trò. Cờ mặc định tắt. [Hợp đồng và bộ kiểm](../../specs/agent/005-agent-knowledge-base/authorized-release.md).
+
 ## 22/12/2026 · Vee V2 · Tự bổ sung và sửa dữ kiện
 
 Nhánh `feature/agent-vee-local-session-and-evaluation` từ develop `4a7e1f6`. Vee cho tự mở Q07 và Q11, sửa lựa chọn của lần phát đã lưu, rút dữ kiện phụ thuộc và giữ P1. Q07 hướng dẫn theo nguồn còn truy cập được. Q11 gắn thao tác và cập nhật lời dẫn/thẻ sau khi thực hiện. Ví dụ Q15 Có dùng K35, Q11 xác nhận đã chia sẻ chuyển K39, sửa lại tiến độ về chưa bắt đầu khôi phục K35. Tự mở hai câu này không tính thêm vào ngân sách.

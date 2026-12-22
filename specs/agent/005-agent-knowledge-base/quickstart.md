@@ -14,4 +14,4 @@ PAY và REFUND_FEE giữ nguyên R06. Mở ba hồ sơ mô phỏng theo [kb_repl
 
 Mở [điều kiện thẻ](release-r8.md). Thử chia sẻ màn hình trước và sau khi thực hiện. Phải phân biệt K35 với K39 và không hiển thị K07. Mở [hàng chờ](gaps.md), kiểm rút một đóng góp làm chủ đề dịch từ 5 còn 4 và ẩn khỏi danh sách biên tập.
 
-[Tái kiểm từ thư mục gốc](../validation.md).
+[Tái kiểm từ thư mục gốc](../validation.md). · [Nghiệm thu nhóm có quyền K35/K39](authorized-release.md).

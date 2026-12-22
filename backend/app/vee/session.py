@@ -38,6 +38,7 @@ class Session:
     stopped: bool = False
     finalized: bool = False
     sample_kb_digest: str | None = None
+    published_kb_id: str | None = None
 
     @classmethod
     def start(cls, bundle, scopes, *, select_cards=no_cards):

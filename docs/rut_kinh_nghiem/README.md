@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 22/12/2026 · Agent 005 · Đọc quyền mỗi lần hiển thị
+
+Snapshot phát hành chỉ ghi một lần. Thu hồi là dữ liệu bổ sung áp dụng khi chiếu thẻ từ snapshot, kể cả replay lệnh. Khóa theo tổ chức đồng bộ ghi thu hồi với đầu phát hành và lượt đọc. Kiểm thử biên nhận trên PostgreSQL dùng schema riêng, tách bằng chứng kỹ thuật khỏi sổ quyền thật. [Quy trình](../../specs/agent/005-agent-knowledge-base/authorized-release.md).
+
 ## 22/12/2026 · Vee V2 · Lưu đúng ngữ cảnh sau thao tác
 
 Câu Q11 dùng lần phát riêng, gắn đúng thao tác và ghi tín hiệu hoàn thành cho lời hướng dẫn. Sau khi sửa Q15, dẫn xuất từ Q11 cùng thao tác bị vô hiệu, còn nguồn truy cập từ Q07 được giữ. Chặn PARTIAL do preview chưa xác nhận thao tác có thể chia phần. Ca trình duyệt mô phỏng trạng thái kỹ thuật bằng bản phản hồi đã đọc để tránh fetch lại khi chuyển tab TLS trên Windows. Không gộp benchmark dữ liệu dựng với đánh giá trên tập độc lập.
