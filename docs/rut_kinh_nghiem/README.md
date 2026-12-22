@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 23/12/2026 · Phân biệt yêu cầu chia sẻ và căn cứ diễn giải
+
+Q15 Có và APP suy ra từ câu này chỉ đóng góp một mệnh đề. [Ca kiểm thiếu K35](../../specs/agent/001-agent-orchestration/contracts/orchestrator-local.md#ca-q15-thiếu-k35) cần thêm một quan sát độc lập có nhãn. Dùng kho hợp lệ thiếu thẻ từ đầu cho ca dương, dùng thu hồi làm đối chứng chặn lượt. Đối chiếu cặp bí danh E1 và U1 giữa JSON yêu cầu và phản hồi trước khi duyệt.
+
 ## 22/12/2026 · Agent 001 và 006 · Phép thử phiên hết hạn
 
 Mô phỏng thời điểm vượt hạn tại lớp kiểm quyền thay cho sửa cột lưu trữ được ràng buộc bởi PostgreSQL. Đo gói V2 bằng dấu thời gian ASGI gửi body đầu tiên vì TestClient có thể chờ background task trước khi trả kết quả test. [Biên bản](../../reports/vee-explain-acceptance.md).

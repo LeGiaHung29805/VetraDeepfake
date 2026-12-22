@@ -46,6 +46,8 @@ Gửi tới đường `/commands`. Lấy `bundle_digest`, `expected_version` và
 
 Bản giả lập [EXPLAIN](../explain.md) dùng m17 và cờ local. POST finalize chấp nhận thêm trường tùy chọn `explain` có giá trị `SUCCESS`, `BAD_GROUNDING` hoặc `TIMEOUT`. Thả trống trường để chốt V2 như cũ. Kết quả phiên có `explanation` với trạng thái AVAILABLE, PENDING, READY và danh sách câu, hoặc FALLBACK và mã lý do. Đọc lại qua GET phiên. POST `/explanation/withdraw` trên đường dẫn của phiên thu hồi phần giải thích mô phỏng của chính hồ sơ. Lệnh này tuân quyền chủ hồ sơ và CSRF trên web. Hợp đồng ENG03 đóng giữ riêng.
 
+[Thay đổi đang chờ duyệt cho AUTO_MISS](orchestrator-local.md#phiên-bản-và-tương-thích) mô tả trạng thái diễn giải sau câu trả lời, cách xử lý lệnh chốt và tương thích với m17.
+
 ## Điều kiện chạy thử
 
 Migration `m15` tạo kho phiên. [Runbook backend](../../../../backend/RUNBOOK.md) có lệnh Alembic cho môi trường test. Bộ kiểm tạo schema riêng, thử tải lại phiên, hai tab ghi cùng lúc, lệnh lỗi trước khi commit, P1 về muộn và thu hồi quyền. Đường Vee yêu cầu m15, các đường ENG03 v4.4 hiện có vẫn chạy theo hợp đồng cũ.

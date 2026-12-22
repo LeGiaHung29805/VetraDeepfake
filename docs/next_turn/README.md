@@ -1,5 +1,9 @@
 # Tiếp tục train VetraDeepfake
 
+## 23/12/2026 · Agent 001 · Orchestrator lần 2 chờ duyệt
+
+Tiếp tục nhánh docs/agent-orchestrator-review từ 3b3f261. [Đề xuất mới](../../specs/agent/001-agent-orchestration/orchestrator.md) xét tự động ngay khi đủ căn cứ trước khi chốt. [Hợp đồng và 22 ca](../../specs/agent/001-agent-orchestration/contracts/orchestrator-local.md) có đối chứng K35 và kho thiếu thẻ. Kiểm tĩnh đạt 45 cặp schema, 1.427 dòng mẫu, bốn khối JSON minh họa và liên kết từ 10 yêu cầu đến 22 ca. Kiểm 42 tệp gốc, compileall training và build frontend đạt. Chờ chủ dự án duyệt trước OR-T1–T4 và tích hợp develop. Các ca OR-A chưa chạy trên ứng dụng.
+
 ## 22/12/2026 · Agent 001 · Đặc tả Orchestrator cần duyệt
 
 Nhánh docs/agent-orchestrator-review dựa trên biên bản EXPLAIN e6a5d7b. [Đặc tả Orchestrator](../../specs/agent/001-agent-orchestration/orchestrator.md) có OR-01–10, ví dụ người dùng và bốn nhóm việc. [Hợp đồng và ma trận](../../specs/agent/001-agent-orchestration/contracts/orchestrator-local.md) ghi 12 ca cần chạy sau khi duyệt. Phần mới là tài liệu đề xuất. Tiếp tục một Vee với fixture local.

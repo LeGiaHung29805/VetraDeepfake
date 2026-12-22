@@ -25,6 +25,8 @@ Kiểm chủ, tổ chức, phiên bản kỳ vọng và khóa chống lặp trư
 
 ## 3. Lựa chọn diễn giải theo FR-18
 
+> Mục 3–4 mô tả luồng chốt có lựa chọn. [Dự thảo AUTO_MISS](orchestrator-local.md#phiên-bản-và-tương-thích) thay mốc chốt bằng lần cập nhật đủ điều kiện đầu tiên và tự đặt lượt cho phiên thử mới. Đề xuất dùng chung khóa ngân sách với pilot. Sửa câu trả lời trước lần chốt đầu mà chưa từng đặt lượt cũng được xét trong chế độ này.
+
 Cổng 1 chọn nhánh kỹ thuật B1/B2/B3 hoặc ABSTAIN theo độ phủ. Backend chạy policy riêng và trả hành động trước khi xét hỏi. Cổng 2 chỉ định cách tương tác. EXPLAIN_ONLY vẫn có thể hoàn toàn cục bộ. Khi chốt, tra lại đúng bản ghim sau khi áp dụng ngữ cảnh được xác nhận. Dựng mẫu đủ dùng trước khi xét EXPLAIN. Trong mọi trường hợp kiểm quyền trước khi trả dữ liệu.
 
 | Kết quả tra cứu | Cách trả lời | Lượt mới |

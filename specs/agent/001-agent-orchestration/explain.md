@@ -2,6 +2,8 @@
 
 **Đã duyệt 22/12/2026 · Lượt đầu dùng bộ sinh giả lập local**
 
+> [Đề xuất AUTO_MISS chờ duyệt](contracts/orchestrator-local.md) áp dụng cho phiên thử mới. Vee tự diễn giải khi đủ căn cứ và thiếu thẻ. [Ca Q15](contracts/orchestrator-local.md#ca-q15-thiếu-k35) đề xuất thêm hai mã câu cho 006. Các điều kiện pilot bên dưới dùng làm đối chứng.
+
 [Phiếu duyệt và ca nghiệm thu](../review-explain.md) · [Hợp đồng điều phối hiện có](contracts/orchestration.md) · [Kiểm lời giải thích của Agent 006](../006-agent-response-templates/explain.md)
 
 ## Kết quả người dùng nhận được

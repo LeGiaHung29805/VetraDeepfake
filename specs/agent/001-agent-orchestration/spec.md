@@ -16,13 +16,13 @@ Người xem nhận được hướng dẫn ngay cả khi không trả lời câ
 4. Tra 005, dựng 006 cục bộ. MATCH trả mẫu có nguồn, HINT chỉ hỗ trợ chọn câu. Chỉ VERIFY + MISS đủ căn cứ sau xác nhận mới xét EXPLAIN theo [hợp đồng](contracts/orchestration.md). Tối đa một lần đặt chỗ cho request_id suốt vòng đời. Timeout, tiến trình chết hoặc sai nguồn đều mất lượt. Không tự thử lại.
 5. Khi mở lại, trình bày điều thay đổi và điều giữ nguyên. Sau chỉnh sửa dùng câu trả lời cục bộ mới. Người dùng có thể dừng hỏi mà vẫn nhận hướng dẫn. Không tự mở lại câu đã đóng.
 
-## EXPLAIN · Dự thảo bổ sung
+## EXPLAIN · Bản giả lập đã duyệt
 
 [Điều phối EXPLAIN](explain.md) chi tiết điều kiện VERIFY + MISS, quyền chọn ở lần chốt đầu, ngân sách của hồ sơ, thời hạn, dữ liệu được phép và xử lý phiên cũ. [Phiếu duyệt](../review-explain.md) có ca chạy giả lập và các quyết định cần chốt.
 
 ## Hoàn thiện Orchestrator · Dự thảo chờ duyệt
 
-[Đọc đề xuất Orchestrator](orchestrator.md) để duyệt cách điều phối trong một phiên Vee, các ví dụ từ upload đến chốt và kế hoạch nghiệm thu. [Hợp đồng nội bộ và ma trận ca](contracts/orchestrator-local.md) mô tả phiên bản, trạng thái và hành vi khi sai quyền hoặc dữ kiện về muộn.
+[Đề xuất Orchestrator lần 2](orchestrator.md) cho phiên mới ghim AUTO_MISS. Sau upload, hai luồng dữ kiện nội dung và phân tích kỹ thuật độc lập. Vee hỏi khi thiếu dữ kiện có ích. Với VERIFY và kho thiếu thẻ thật sự, tự diễn giải ngay khi cập nhật đủ căn cứ lần đầu, tối đa một lượt cho hồ sơ. [Ví dụ Q15 thiếu K35](orchestrator.md#q15-khi-kho-thiếu-k35) minh họa thời điểm giao trước khi chốt. [Hợp đồng nội bộ và ma trận ca](contracts/orchestrator-local.md) mô tả phiên bản, trạng thái và hành vi khi sai quyền hoặc dữ kiện về muộn.
 
 ## Tình huống nghiệm thu
 

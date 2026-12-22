@@ -6,7 +6,7 @@
 
 [Duyệt EXPLAIN của Agent 001 và 006](review-explain.md) · Bản giả lập local đề xuất, có ca từ chốt đến diễn giải và fallback.
 
-[Duyệt đặc tả hoàn thiện Orchestrator](001-agent-orchestration/orchestrator.md) · Bốn nhóm việc triển khai được đề xuất cho local sau khi chủ dự án duyệt.
+**[Duyệt Orchestrator lần 2](001-agent-orchestration/orchestrator.md)** · [Q15 khi thiếu K35](001-agent-orchestration/orchestrator.md#q15-khi-kho-thiếu-k35) · Hỏi khi thiếu dữ kiện, tự diễn giải khi thiếu thẻ và đủ căn cứ. [22 ca dự kiến](001-agent-orchestration/contracts/orchestrator-local.md#ma-trận-nghiệm-thu-được-đề-xuất).
 
 **ENG03 v4.4 · Một Agent Vee · Dự thảo chờ duyệt · Chưa triển khai**
 

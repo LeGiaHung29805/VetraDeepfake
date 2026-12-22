@@ -1,8 +1,20 @@
 # Agent 001 · Hợp đồng nội bộ Orchestrator local
 
-**Dự thảo chờ duyệt · OR-T1 đến OR-T4**
+**Dự thảo lần 2 · AUTO_MISS · OR-T1 đến OR-T4 · Chờ duyệt**
 
 [Đặc tả và phiếu quyết định](../orchestrator.md) · [API Vee v2 hiện hành](session-api.md) · [Cổng EXPLAIN](../explain.md) · [Kiểm đầu ra 006](../../006-agent-response-templates/explain.md)
+
+## Phiên bản và tương thích
+
+| Chế độ ghim khi tạo phiên | Sự kiện được cấp lượt | Trải nghiệm |
+|---|---|---|
+| Tắt | Không có | Dùng V2. Mặc định ngoài phạm vi thử. |
+| Pilot m17 | FINALIZE đầu có lựa chọn, theo [EX001-01–05](../explain.md) | Phiên cũ tiếp tục dùng lựa chọn và fixture hiện hành. |
+| `AUTO_MISS` | ANSWER, REPLACE trước lần chốt đầu hoặc EVIDENCE_UPDATE bổ sung căn cứ mới khi phiên còn mở và chưa từng chốt | Hiện V2 và trạng thái chờ ngay sau ghi. Tự bổ sung lời giải thích khi hợp lệ. |
+
+Chế độ do backend ghim cho hồ sơ thử mới, có công tắc dừng. Với phiên cũ thiếu trường chế độ, đọc theo cấu hình pilot đã lưu hoặc V2 nếu không bật. Không chuyển phiên cũ sang tự động. Đề xuất thay mốc xét của EX001-02 và EX001-05, lựa chọn của EX001-04 và điều kiện giữ lượt trước chốt của FR-18 riêng cho AUTO_MISS. Các kiểm tra quyền, điều kiện nội dung và ngân sách vẫn áp dụng.
+
+Giao diện AUTO_MISS dùng lệnh trả lời và chốt thông thường, bỏ lựa chọn giải thích lúc chốt. Dùng `explanation` hiện có để đọc PENDING, READY hoặc FALLBACK kể cả trước chốt. Khi chưa đặt lượt, trả trạng thái trống theo V2. Nếu tắt chế độ trong lúc chờ, hủy giao hoặc loại kết quả đến muộn. Khi bật lại, chỉ xét sự kiện mới đủ điều kiện và còn ngân sách. GET chỉ đọc. Trường `explain` của client cũ không được cấp lượt hoặc chọn kết quả trong AUTO_MISS. Thử lỗi bằng fixture phía máy chủ. Giữ đường thu hồi, quyền chủ hồ sơ và CSRF. Giới hạn localhost, 0 gửi mạng. Cấu hình thật cần duyệt riêng cả quyền gửi và hạn mức.
 
 ## Giao diện dữ liệu
 
@@ -20,9 +32,10 @@
 | `evidence[]` | Mã căn cứ, cùng hồ sơ, phiên bản, phạm vi, kiểu quan sát hoặc tự khai, cực tính, thời điểm và tình trạng nguồn. Không đưa chuỗi người dùng hoặc đường dẫn tự do vào ngữ cảnh của bộ sinh. |
 | `question`, `asked_count` | Một câu đang mở hoặc rỗng. Câu theo mã issue, action_ref, bộ câu hỏi và lựa chọn có kiểu. Bộ đếm 0–3 là số câu chủ động đã phát, cả lần bị bỏ qua. |
 | `lookup` | Trạng thái và mã lý do trong bảng tra cứu. Chỉ MATCH có thể kèm thẻ. Danh sách thẻ và trích dẫn cùng phạm vi với hành động tương ứng. |
-| `explain_attempt` | Khóa `(org_id, request_id, EXPLAIN)`. Giữ lượt đã đặt và snapshot lần chốt đầu, thời hạn và kết quả dạng mã. Không giữ phần bổ sung nếu đã thu hồi hoặc mất quyền. |
+| `pins.explain_mode` | Backend ghim chế độ theo hồ sơ thử. POST không nhận tên chế độ do client chỉ định. |
+| `explain_attempt` | Khóa `(org_id, request_id, EXPLAIN)`. Giữ lượt đã đặt và ảnh chụp tại sự kiện kích hoạt theo chế độ, thời hạn và kết quả dạng mã. Không giữ phần bổ sung nếu đã thu hồi hoặc mất quyền. |
 
-### Ví dụ ảnh chụp sau khi Q15 Có
+### Đối chứng sau Q15 Có với K35 hợp lệ
 
 ```json
 {
@@ -34,7 +47,8 @@
   "session_state": "ACTIVE",
   "pins": {
     "policy": "ENG03_44",
-    "questions": "QB-C.2",
+    "questions": "ENG03_44",
+    "explain_mode": "AUTO_MISS",
     "templates": "V2",
     "knowledge": "TEST_R8"
   },
@@ -70,18 +84,78 @@
 
 Đây là dữ liệu minh họa cho hợp đồng nội bộ. API vẫn trả kết quả kỹ thuật từ P1 đã lưu và quyền của hồ sơ hiện hành. Orchestrator không chuyển ID người dùng hoặc dữ liệu kỹ thuật vào payload của bộ sinh.
 
+### Ca Q15 thiếu K35
+
+Đề xuất bộ dữ kiện mẫu mới `SCREEN_MISS_V1` cho [ca Q15](../orchestrator.md#q15-khi-kho-thiếu-k35). Hai lần chạy dùng hai hồ sơ độc lập, cùng video và cùng câu trả lời. Hồ sơ đối chứng cũng có quan sát E1 khi so chi phí. Ảnh chụp MATCH ở trên chỉ liệt kê căn cứ cần cho Rule. Bản thử thiếu K35 có danh mục được kiểm hợp lệ ngay từ đầu, không có thẻ thay thế đủ điều kiện. Không rút K35 khỏi phiên đang chạy để tạo MISS.
+
+Phần dưới minh họa các trường khác của hồ sơ thứ hai tại commit ANSWER. `evidence` là căn cứ nội bộ. E1 cần đoạn có nhãn riêng vì hai cờ chủ đề SCREEN chỉ đủ để đề xuất Q15.
+
+```json
+{
+  "pins": {
+    "policy": "ENG03_44",
+    "questions": "ENG03_44",
+    "templates": "V2_SCREEN_V1",
+    "knowledge": "SCREEN_MISS_V1",
+    "explain_mode": "AUTO_MISS"
+  },
+  "session_state": "ACTIVE",
+  "actions": [
+    {"action_ref": "ACT_CONTEXT", "action": "VERIFY", "rule": "R08", "fact_refs": ["Q15_0"]}
+  ],
+  "evidence": [
+    {"ref": "SEG_01", "action_ref": "ACT_CONTEXT", "kind": "OBSERVED", "meaning": "SUPPORT_INTRO", "polarity": "POSITIVE", "version": 1, "effective": true},
+    {"ref": "Q15_0", "action_ref": "ACT_CONTEXT", "kind": "CONFIRMED", "meaning": "SCREEN_REQUEST", "polarity": "POSITIVE", "version": 1, "effective": true}
+  ],
+  "question": null,
+  "asked_count": 1,
+  "lookup": {"action_ref": "ACT_CONTEXT", "status": "MISS", "reason": "NO_CARD", "card_ids": []},
+  "explain_attempt": {"trigger": "ANSWER", "state": "RESERVED", "guidance_revision": "G1", "evidence_revision": "EV1"}
+}
+```
+
+**Bổ sung đề nghị duyệt cho thư viện câu 006.** `SUPPORT_INTRO` chỉ mô tả lời tự giới thiệu có căn cứ từ đoạn mẫu, không phải tín hiệu rủi ro mới. Backend giữ ánh xạ E1 → SEG_01, U1 → Q15_0 và kiểm chủ thể, đoạn, cùng việc, hiệu lực và quyền trên cả hai. Chỉ chuyển dữ liệu sau cho bộ sinh theo [hợp đồng 006](../../006-agent-response-templates/explain.md).
+
+```json
+{
+  "action": "VERIFY",
+  "clauses": [
+    {"ref": "E1", "kind": "OBSERVED", "meaning": "SUPPORT_INTRO", "allowed_variants": ["SUPPORT_INTRO_IN_VIDEO"]},
+    {"ref": "U1", "kind": "CONFIRMED", "meaning": "SCREEN_REQUEST", "allowed_variants": ["USER_SCREEN_REQUEST"]}
+  ]
+}
+```
+
+Kết quả hợp lệ cho ca này gồm đúng hai mã câu theo thứ tự dưới đây. Hai mã chỉ bổ sung vào bản mẫu V2_SCREEN_V1 sau duyệt. 006 dựng hai câu trong bước 4 của ví dụ Q15. Mọi kết luận về danh tính, đã chia sẻ, quyền điều khiển, cài ứng dụng hoặc lừa đảo đều vượt căn cứ.
+
+```json
+{
+  "sentences": [
+    {"variant_id": "SUPPORT_INTRO_IN_VIDEO", "refs": ["E1"]},
+    {"variant_id": "USER_SCREEN_REQUEST", "refs": ["U1"]}
+  ]
+}
+```
+
 ## Trạng thái tra cứu KB
 
 | Trạng thái | Điều kiện | Bước tiếp theo |
 |---|---|---|
+| `NOT_RUN` | Chưa cần tra, còn chờ câu trả lời hoặc đã PAUSE. | Hiện mẫu và câu hợp lệ nếu có. 0 lượt. |
 | `MATCH` | Bản ghim đọc được, có thẻ phù hợp, còn quyền và còn hiệu lực. | V2 kèm thẻ đúng phạm vi và nguồn. 0 lượt EXPLAIN. |
 | `HINT` | Kho chỉ có gợi ý câu hợp lệ, hiện thiếu đúng căn cứ mà câu có thể giải quyết. | 004 xem xét nếu còn cửa hỏi. Trên phiên đã chốt không phát câu mới. 0 lượt. |
-| `MISS` với `NO_CARD` | Đọc hết tập phù hợp của bản ghim thành công, không có thẻ thích hợp và không vướng thu hồi hoặc lỗi. | Có thể kiểm tiếp cổng EXPLAIN nếu đủ căn cứ. |
+| `MISS` với `NO_CARD` | Đọc hết tập phù hợp của bản ghim thành công, không có thẻ thích hợp và không vướng thu hồi hoặc lỗi. | Tự đặt lượt khi thỏa đủ [điều kiện](../orchestrator.md#điều-kiện-tự-động). |
 | `MISS` với `NEEDS_EVIDENCE` | Thiếu căn cứ để đưa ra hướng dẫn phù hợp. | Dùng V2 nêu giới hạn, hoặc hỏi nếu hợp lệ. 0 lượt. |
-| `REVOKED`, `QUARANTINE` | Căn cứ phát hành bị rút hoặc cách ly. | Ẩn nội dung phụ thuộc, giữ V2 còn quyền. 0 lượt. |
+| `REVOKED`, `QUARANTINE`, `EXPIRED` | Căn cứ phát hành bị rút, cách ly hoặc hết hạn. | Ẩn nội dung phụ thuộc, giữ V2 còn quyền. 0 lượt. |
 | `UNAVAILABLE`, `ERROR` | Kho tắt, sai bản/môi trường, thiếu quyền hiển thị, hoặc lỗi tải/kiểm kho. | V2 còn quyền, ghi mã lỗi. 0 lượt. |
 
 Không coi ô `knowledge: null` là một trạng thái tra cứu. Nếu cả việc kiểm bản ghim và áp danh sách thu hồi chưa hoàn thành thì không có kết quả đủ tin cậy để mở EXPLAIN.
+
+### Khi nhận thêm ngữ cảnh
+
+1. Xác thực, kiểm khóa trùng và phiên bản. Lời nhập tự do chỉ đề xuất dữ kiện chờ xác nhận. Dùng mã đã xác nhận để tính lại 003 trên các việc liên quan rồi xét lại ưu tiên toàn hồ sơ. Chặn EXPLAIN nếu còn chờ trả lời, đề xuất, xung đột hoặc thiếu mệnh đề. Nếu thiếu thông tin ảnh hưởng hướng dẫn, ưu tiên 004. UNKNOWN và SKIP không tạo khẳng định.
+2. Khi cần thẻ, so khóa gồm tổ chức, hồ sơ, action_ref, hành động, phiên bản luật và KB, tập tín hiệu liên quan đã chuẩn hóa, trạng thái thực hiện và hiệu lực nguồn. Dùng lại MATCH, HINT hoặc MISS còn đúng khi khóa trùng và kiểm quyền, thu hồi, thời hạn đều thành công. Khóa đổi thì tra lại đúng việc. Nếu có thay đổi thu hồi, kiểm lý do chặn trước khi kết luận MISS. Không dùng chung kết quả giữa hồ sơ.
+3. Chỉ ANSWER, REPLACE hoặc EVIDENCE_UPDATE làm thay đổi căn cứ trong phiên chưa từng chốt mới xét đặt tự động. Ví dụ sửa Q15 từ Chưa rõ sang Có trước khi chốt được xét lần đầu nếu đủ cổng. Kiểm lại tất cả điều kiện kể cả khi dùng lại kết quả tra. Căn cứ của lời giải thích đổi thì bỏ kết quả cũ, kể cả phản hồi đến muộn. Thay đổi P1 riêng lẻ không làm đổi khóa tra hay căn cứ diễn giải.
 
 ## Ma trận chuyển trạng thái
 
@@ -89,21 +163,23 @@ Không coi ô `knowledge: null` là một trạng thái tra cứu. Nếu cả vi
 |---|---|---|
 | `START` | Hồ sơ hợp lệ, giao thức và bundle tương thích. | Tạo phiên một lần. Gắn trạng thái kỹ thuật, dựng hành động ban đầu, xét một câu nếu có ích. Mở lại phiên có sẵn chỉ đọc theo quyền. |
 | `READ` và replay lệnh | Quyền hiện thời và phiên ghim còn đọc được. | Dựng bản chiếu hiện hành, giữ biên nhận lệnh đã ghi. Không cấp câu hoặc giữ lượt mới. Có thể ghi dấu sử dụng khi trả phần giải thích lần đầu. |
-| `ANSWER` hoặc `SKIP_QUESTION` | Cùng issue, phạm vi và phiên bản. Câu còn mở, chưa bị PAUSE đóng. | Lưu lựa chọn, cập nhật căn cứ. SKIP chỉ đóng câu hiện tại. Giữ số lần phát đã tính và chọn câu khác nếu luật cho phép. |
+| `ANSWER` hoặc `SKIP_QUESTION` | Cùng issue, phạm vi và phiên bản. Câu còn mở, chưa bị PAUSE đóng. | Lưu lựa chọn, cập nhật căn cứ. ANSWER hợp lệ xét AUTO_MISS sau bước hỏi. SKIP chỉ đóng câu hiện tại. Giữ số lần phát đã tính và chọn câu khác nếu luật cho phép. |
 | `OPEN_CONTEXT` | Q07 hoặc Q11 được server liệt kê cho đúng việc. | Lưu lần phát tự mở cùng action_ref. Giữ ngân sách câu chủ động. Điểm và cảnh báo vẫn đọc được. |
-| `STOP` | Phiên đang tương tác. | Đóng câu chủ động và duy trì V2. Không giữ lượt EXPLAIN khi phiên ở trạng thái dừng. |
-| `FINALIZE` | Lệnh theo phiên bản hiện hành. Chỉ xét phần bổ sung nếu đúng điều kiện lần đầu. | Lưu bản chốt và V2 trước. Chỉ duy nhất bản ghi giữ lượt thành công mới xếp EXPLAIN. Mọi tab thấy V2 ở thời điểm chờ. |
-| `REOPEN`, `REPLACE`, `RETRACT` | Chủ hồ sơ và phiên bản khớp. Sửa được chọn trên lần phát đã lưu. | Tính lại căn cứ theo phạm vi. Vô hiệu dẫn xuất phụ thuộc. Phiên mở sửa giữ chế độ dừng hỏi chủ động, lịch sử, P1 và ngân sách. |
-| `EVIDENCE_UPDATE` | Adapter fixture nhận cập nhật có nguồn và phiên bản mới hơn. | Chiếu lại chính sách. Có PAUSE mới thì ưu tiên cảnh báo, đóng câu chủ động và loại phần bổ sung cũ không còn khớp. Không ghi thêm câu từ lượt đọc. |
+| `STOP` hoặc rút diễn giải | Kiểm quyền và điều kiện của từng lệnh. | STOP đóng câu chủ động. Rút diễn giải khóa phần bổ sung. Cả hai ngăn giao mới và vô hiệu phần đang chờ, giữ V2 và ngân sách đã dùng. |
+| `FINALIZE` | Lệnh theo phiên bản hiện hành. | Lưu chốt và đóng câu. AUTO_MISS chỉ giữ kết quả hoặc lượt chờ cùng căn cứ. Pilot xét lựa chọn lần đầu theo m17. |
+| `REOPEN`, `REPLACE`, `RETRACT` | Chủ hồ sơ và phiên bản khớp. Sửa được chọn trên lần phát đã lưu. | Tính lại căn cứ theo phạm vi. Vô hiệu dẫn xuất phụ thuộc. Chỉ REPLACE trước lần chốt đầu có thể kích hoạt nếu chưa đặt. Phiên mở sửa giữ chế độ dừng hỏi chủ động, lịch sử, P1 và ngân sách. |
+| `EVIDENCE_UPDATE` | Adapter fixture nhận cập nhật có nguồn và phiên bản mới hơn. | Chiếu lại chính sách và xét AUTO_MISS khi đủ điều kiện. Có PAUSE mới thì ưu tiên cảnh báo, đóng câu chủ động và loại phần bổ sung cũ không còn khớp. Không ghi thêm câu từ lượt đọc. |
 | `TECHNICAL_READY` | Kết quả thuộc đúng request và phiên bản bundle. | Gắn phần kỹ thuật cho hiển thị. Giữ nguyên hướng dẫn nếu căn cứ quyết định không đổi. Không sinh câu hay EXPLAIN chỉ vì P1 về. |
 | `REVOKE`, `EXPLAIN_RESULT` | Kiểm quyền, nguồn, thời hạn, revision và trạng thái trong giao dịch đọc/ghi thích hợp. | Thu hồi ẩn nội dung phụ thuộc. Kết quả muộn chỉ gắn nếu cả snapshot, trạng thái và quyền hiện tại đều đúng. Hết quyền xem trả lỗi, không trả mẫu của hồ sơ. |
 
 ## Điểm kiểm giao dịch
 
 1. Máy chủ lấy khóa hồ sơ theo quyền và phiên bản trước khi thay đổi dữ kiện. Ghi một lần cho mỗi ý định tương đương. Kiểm trùng mã lựa chọn trước chuẩn hóa thứ tự. Không ghi dữ liệu thô nhạy cảm trong nhật ký hay biên nhận.
-2. Ghim snapshot cần thiết trước khi xếp EXPLAIN. Công việc chạy ngoài thời gian giữ khóa lệnh chốt. Trước khi giao và trước khi hiển thị, đọc lại quyền và trạng thái. Khi không biết có giao hay chưa, đóng lượt bằng V2 và giữ ngân sách đã dùng.
+2. Ghi cập nhật, V2 và lượt RESERVED đủ điều kiện trong cùng giao dịch với khóa duy nhất theo tổ chức, hồ sơ gốc và EXPLAIN dùng chung mọi chế độ. Rollback thì không có lượt. Sau commit, trả V2 ngay và chỉ tiến trình thắng chuyển RESERVED → DISPATCHED được giao một lần. Khóa lệnh không bao trùm thời gian chờ bộ sinh. Trước khi giao và trước khi hiển thị, đọc lại quyền và trạng thái. Khi không biết có giao hay chưa, đóng lượt bằng V2 và giữ ngân sách đã dùng.
 3. Kiểm thu hồi trên mỗi lần chiếu câu có nguồn. Trên tab đang mở có thẻ hoặc lời giải thích, giữ cơ chế kiểm lại theo định kỳ và khi quay về tab. Phản hồi V2 đủ dùng ở mọi trường hợp lỗi còn quyền.
 4. Khi trả từ chối, dùng ngữ nghĩa xác thực và HTTP hiện có. Khi xung đột ghi, trả phiên bản hiện hành để đồng bộ. Khi bundle đã ghim không còn tương thích, mã lỗi chỉ mô tả điều kiện đọc, không chọn bản mới thay cho chủ hồ sơ.
+5. Khi chốt trong lúc chờ, đối chiếu action_ref, bản ghim, căn cứ, revision hướng dẫn, quyền và trạng thái rút. Chỉ tăng phiên bản lệnh do chốt không làm mất kết quả. Nếu chốt thắng trước lệnh trả lời, lệnh cũ xung đột và không được giữ lượt. Mở sửa làm mất hiệu lực diễn giải.
+6. Đến hạn sớm hơn giữa 2,5 giây từ giao và 3 giây từ giữ lượt, loại kết quả kể cả khi đúng bằng hạn. Timeout, sai mã, sai nguồn, mất phụ thuộc hoặc không chắc đã giao đều đóng lượt về FALLBACK nếu còn quyền. Không thử lại, không hiện nút gửi lại. Chỉ lưu mã và tham chiếu cần thiết, tránh log văn bản và dữ liệu cá nhân.
 
 ## Ma trận nghiệm thu được đề xuất
 
@@ -115,11 +191,21 @@ Không coi ô `knowledge: null` là một trạng thái tra cứu. Nếu cả vi
 | OR-A04 | Mở, bỏ qua và thử gửi lại nhiều câu. | Một issue mở, tối đa ba lần phát. Lần đọc lại giữ nguyên lịch sử và bộ đếm. | OR-04/07 |
 | OR-A05 | Q15 Có → K35, Q11 DONE → K39. Mở sửa và rút Q15. | K39 mất điều kiện khi rút, Q07 độc lập còn nếu hợp lệ. P1 giữ bản cũ. | OR-04/05/08 |
 | OR-A06 | MATCH, HINT, MISS thiếu dữ kiện, MISS thật, lỗi kho, thu hồi, cách ly. | Đúng mã trạng thái và nhánh, chỉ MISS thật có thể vào cổng giải thích. HINT sau chốt không phát câu. | OR-05/06 |
-| OR-A07 | VERIFY + MISS có Q10 và opt-in ở lần chốt đầu. | V2 trả trước, tối đa một lần giao giả lập. Kết quả đúng căn cứ. | OR-06/07 |
+| OR-A07 | Pilot m17 có Q10, VERIFY + MISS và chọn diễn giải khi chốt lần đầu. | V2 trả trước, tối đa một lần giao giả lập. Kết quả đúng căn cứ. | OR-06/07 |
 | OR-A08 | Hai tab, replay sau sửa, thu hồi hay kết quả muộn. | Một lệnh thắng, lời cũ mất hiệu lực đúng quyền, không tăng ngân sách. | OR-01/07/08 |
 | OR-A09 | Người khác, sai tổ chức, hết hạn hoặc đã xóa. | API từ chối, không kèm bất kỳ dữ liệu nào của hồ sơ. | OR-01/09 |
 | OR-A10 | Tắt cờ, chuyển bản ghim tương thích và bundle không tương thích. | Không đổi phiên cũ sang bản mới. Mặc định dùng V2, có mã lỗi khi không có bản đọc phù hợp. | OR-07/09 |
 | OR-A11 | So thời gian và số gọi với V2 trên cùng fixture. | Báo mẫu số và thời điểm đo. PAUSE không đợi kho/adapter, 0 kết nối ra ngoài, không vượt ngân sách. | OR-03/06/10 |
 | OR-A12 | Hành vi HTTP cũ trên web và bearer, cùng dữ liệu mẫu. | Đường và semantics ENG03 vẫn dùng được. Trường DTO nội bộ không rò ra API ngoài phạm vi đã duyệt. | OR-01/07/09/10 |
+| OR-A13 | SCREEN_MISS_V1, E1 hợp lệ. Q15 Có, chưa chốt. | Trước Q15 có 0 lượt tra và 0 lượt sinh. Sau trả lời, R08, một tra MISS/NO_CARD, V2 ngay và một lượt tự động. Hai câu đúng E1/U1. Từ chối góp chủ đề vẫn có diễn giải, 0 phiếu góp chủ đề. | OR-03/04/05/06 |
+| OR-A14 | Q15 Có chỉ có U1, hoặc E1 khác việc. Thử đếm APP lần hai. | Có thể VERIFY bằng U1. 0 lượt đặt. Hỏi nếu còn câu có ích. Nếu E1 đúng việc đến sau khi vẫn đang mở và đủ cổng thì tự đặt đúng một lượt. | OR-03/04/06 |
+| OR-A15 | Q15 Không, Chưa rõ, bỏ qua, dừng, hết lượt hoặc chốt khi câu còn mở. | Không gán SCREEN_REQUEST từ các lựa chọn này. 0 lượt sinh. Không lặp Q15 hoặc phát quá ngân sách. Sửa Chưa rõ thành Có trước chốt với đủ E1 và thiếu K35 thì giao một lượt, sửa sau chốt thì 0 lượt. | OR-04/06 |
+| OR-A16 | Q15 Có với K35, lặp cùng dữ kiện, sau đó Q11 DONE cùng việc. | Một tra đầu, 0 tra lại do lặp và một tra mới khi đổi trạng thái. K35 → K39. 0 lượt sinh. | OR-05/07 |
+| OR-A17 | Cùng đầu vào A13 nhưng K35 bị thu hồi, hết hạn, cách ly, kho tắt hoặc thiếu quyền. | Từng biến thể có lý do chặn, 0 lượt đặt và 0 phiếu góp chủ đề. Không dùng kết quả đã lưu để vượt thu hồi. | OR-01/05/08 |
+| OR-A18 | Hai tab đồng thời trả lời. Chốt trong lúc chờ, đảo thứ tự, phát lại hoặc tải lại. | Nếu ANSWER thắng, chốt hợp lệ cùng căn cứ giữ lượt. Nếu chốt thắng trước, 0 lượt. Không quá một lần giao cho hồ sơ. | OR-06/07 |
+| OR-A19 | Đang chờ thì thêm PRESS cùng việc, báo đã chia sẻ, rút Q15, rút diễn giải hoặc mất quyền. | R04 PAUSE với PRESS, K39 khi đủ điều kiện, loại kết quả cũ theo từng biến thể. Mất quyền bị từ chối. 0 lần sinh lại nếu đã đặt lượt. | OR-01/03/08 |
+| OR-A20 | Đảo E1/U1, thêm kết luận đã chia sẻ, trễ đúng hạn hoặc tiến trình chết sau đặt. | Loại toàn bộ phần bổ sung. Giữ V2 nếu còn quyền, không hoàn lượt. | OR-06/08/10 |
+| OR-A21 | P1 đến trước nội dung, sau cảnh báo hoặc trong lúc EXPLAIN. | Cùng hướng dẫn với cùng dữ kiện. Đo riêng hai mốc. 0 lần tra, hỏi, sinh hoặc chấm lại chỉ vì P1. | OR-02/03/10 |
+| OR-A22 | Q10 trong AUTO_MISS, đối chứng pilot không chọn giải thích, tắt cờ, MFI-01, SKIP và phiên cũ. | Chỉ ca AUTO_MISS đủ cổng tự đặt. Phiên cũ giữ hợp đồng trước. 0 lượt gọi mạng cho mọi ca. | OR-06/07/09/10 |
 
-Ma trận OR-A01–OR-A12 là ca sẽ chạy sau khi duyệt Orchestrator. Kết quả EX-01–EX-14 hiện có thuộc pilot giả lập và tiếp tục dùng làm kiểm hồi quy.
+Ma trận OR-A01–OR-A22 là ca sẽ chạy sau khi duyệt Orchestrator. Kết quả EX-01–EX-14 hiện có thuộc pilot giả lập và tiếp tục dùng làm kiểm hồi quy.

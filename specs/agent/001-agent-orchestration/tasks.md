@@ -11,7 +11,12 @@
 - [x] T001-EX-2 · Hiện thực lưu V2 trước, đặt chỗ một lần, giao giả lập, thời hạn, đọc lại và thu hồi theo [vòng đời EXPLAIN](explain.md#thao-tác-của-người-dùng-và-vòng-đời-lượt).
 - [x] T001-EX-3 · Chạy [ca nghiệm thu](../review-explain.md#ca-nghiệm-thu), báo M001 theo mẫu số và phiên bản fixture. Ghi 0 lượt ra mạng trong cấu hình local.
 
-[OR-T1 đến OR-T4](orchestrator.md#lộ-trình-sau-khi-duyệt) là kế hoạch đề xuất để duyệt. [OR-A01 đến OR-A12](contracts/orchestrator-local.md#ma-trận-nghiệm-thu-được-đề-xuất) là ma trận kiểm mới.
+[OR-T1 đến OR-T4](orchestrator.md#lộ-trình-sau-khi-duyệt) là kế hoạch đề xuất để duyệt. [OR-A01 đến OR-A22](contracts/orchestrator-local.md#ma-trận-nghiệm-thu-được-đề-xuất) là ma trận kiểm mới.
+
+- [ ] OR-T1 · Ghim chế độ và căn cứ, đối chiếu API m17, quyền và hành vi phiên cũ.
+- [ ] OR-T2 · Xử lý hai thứ tự P1 và nội dung, ưu tiên cảnh báo và hỏi trước khi thiếu dữ kiện.
+- [ ] OR-T3 · Tích hợp AUTO_MISS, kiểm hiệu lực khi dùng lại thẻ, dựng SCREEN_MISS_V1 và hai mã câu 006. Kiểm ngân sách xuyên suốt cả trước và sau chốt.
+- [ ] OR-T4 · Chạy 22 nhóm ca, hồi quy pilot, đối chiếu chỉ số chất lượng, độ trễ và số lượt theo chế độ.
 
 T001-1 và T001-2 đã có [API phiên Vee v2](contracts/session-api.md) và [bộ kiểm HTTP/PostgreSQL](../../../backend/tests/test_vee_session_api.py) cho luồng cục bộ. Đã kiểm P1 đến muộn, phiên bản lệnh, hai tab, phản hồi gửi lại và mất quyền. Lượt hồi quy chung ngày 21/12/2026 đạt 102/102. Phần gọi dịch vụ ngoài và chỉ số thực nghiệm theo T001-3 và T001-4 vẫn chờ.
 
