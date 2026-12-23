@@ -261,7 +261,6 @@ def create_app(
         user_api,
         db,
         test,
-        token,
         sample_kb=vee_v2_samples and os.environ.get("VETRA_VEE_V2_SAMPLE_KB") == "1",
         published_kb=os.environ.get("VETRA_VEE_PUBLISHED_KB") == "1",
         risk_local=vee_v2_samples

@@ -3,6 +3,7 @@
 import json
 import os
 from pathlib import Path
+from time import perf_counter_ns
 
 import pytest
 from fastapi.testclient import TestClient
@@ -39,16 +40,32 @@ def use_local_pools(env, monkeypatch, request):
 @pytest.mark.skipif(os.getenv("VETRA_RISK_BENCH") != "1", reason="opt-in paired latency")
 def test_pending_pause(env, monkeypatch, request):
     pooled = os.getenv("VETRA_RISK_POOL") == "1"
-    if pooled:
-        use_local_pools(env, monkeypatch, request)
+    # The timed app (including its background jobs) uses the selected engine.
+    # Keep unrelated provisioning and cleanup outside it and outside the timer.
+    fresh = env.app
+    use_local_pools(env, monkeypatch, request)
+    db = env.app if pooled else fresh
+    n = int(os.getenv("VETRA_RISK_PAIRS", "160"))
+    assert n >= 40
     monkeypatch.setenv("VETRA_VEE_V2_SAMPLES", "1")
     monkeypatch.setenv("VETRA_VEE_V2_SAMPLE_KB", "1")
     enrollment = client(env)
     user = signup(enrollment, "risk-timing")
-    timer = ResponseTimer(create_app(env.app, test=True))
+    timer = ResponseTimer(create_app(db, test=True))
+    connect = db.connect
+    costs = []
+
+    def measured_connect(*args, **kwargs):
+        start = perf_counter_ns()
+        connection = connect(*args, **kwargs)
+        if timer.last_ms is None:
+            costs.append((perf_counter_ns() - start) / 1_000_000)
+        return connection
+
+    monkeypatch.setattr(db, "connect", measured_connect)
     web = TestClient(timer, base_url="https://testserver")
     web.cookies.update(enrollment.cookies)
-    times = {"V2": [], "SHADOW": []}
+    samples = {"V2": [], "SHADOW": []}
     calls = []
     original = sample_knowledge.projection
 
@@ -62,7 +79,7 @@ def test_pending_pause(env, monkeypatch, request):
 
     monkeypatch.setattr(sample_knowledge, "projection", observe)
     monkeypatch.setattr(explain_response, "generate", unexpected)
-    for i in range(105 if pooled else 45):
+    for i in range(n + 5):
         pair = []
         for mode in ("V2", "SHADOW") if i % 2 else ("SHADOW", "V2"):
             monkeypatch.setenv(FLAG, "1" if mode == "SHADOW" else "0")
@@ -75,11 +92,20 @@ def test_pending_pause(env, monkeypatch, request):
                 )
                 evidence(c, rid, digest.source_sha256)
             calls.clear()
+            costs.clear()
+            timer.last_ms = None
             data = open_session(web, user, "/web" + API + rid)
             assert data["decision"]["action"] == "PAUSE"
             assert data["technical"]["attachment"] == "PENDING"
             assert data["question"] is None and data["asked_count"] == 0
             assert calls == ["KB"]
+            assert timer.last_ms is not None and costs
+            measurement = {
+                "response": timer.last_ms,
+                "connections": len(costs),
+                "checkout": sum(costs),
+                "other": timer.last_ms - sum(costs),
+            }
             data.pop("request_id")
             pair.append(data)
             assert len(history(env, rid)) == int(mode == "SHADOW")
@@ -87,9 +113,16 @@ def test_pending_pause(env, monkeypatch, request):
             with env.purge.begin() as c:
                 execute(c, "DELETE FROM analysis_requests WHERE request_id=:r", r=rid)
             if i >= 5:
-                times[mode].append(timer.last_ms)
+                samples[mode].append(measurement)
         assert pair[0] == pair[1]
-    result = {k: summary(v) for k, v in times.items()}
+    result = {}
+    for mode, data in samples.items():
+        result[mode] = summary([r["response"] for r in data])
+        result[mode]["checkout"] = summary([r["checkout"] for r in data])
+        result[mode]["other"] = summary([r["other"] for r in data])
+        counts = {r["connections"] for r in data}
+        assert counts == {2}  # recovery gate, then authenticated Vee operation
+        result[mode]["connections"] = counts.pop()
     path = (
         Path(__file__).parents[2]
         / "artifacts/vee-risk"
@@ -97,14 +130,17 @@ def test_pending_pause(env, monkeypatch, request):
     )
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf8")
+    path.with_suffix(".samples.json").write_text(
+        json.dumps(samples, indent=2) + "\n", encoding="utf8"
+    )
     print(result)
-    print("M001-04 P95 delta %", 100 * (result["SHADOW"]["p95_ms"] / result["V2"]["p95_ms"] - 1))
+    delta = 100 * (result["SHADOW"]["p95_ms"] / result["V2"]["p95_ms"] - 1)
+    print("M001-04 P95 delta %", delta)
+    assert delta <= 10, result
 
 
 def test_scoped_rp_http_storage(env, monkeypatch, request):
     """Inject pre-labelled facts only. Use real POSTs for the session and Q11."""
-    from time import perf_counter_ns
-
     from backend.app.vee import risk, service
 
     from .test_vee_local_context import send

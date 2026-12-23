@@ -1,5 +1,11 @@
 # Tiếp tục train VetraDeepfake
 
+## 23/12/2026 · Vee M001-04 sau tối ưu
+
+`fix/agent-001-risk-p95` từ `feature/agent-001-risk-shadow` (7e6a672), đích tích hợp `develop`. [Kết quả và cách kiểm](../../reports/vee-risk-p95.md) · [Phiếu 007](../../reports/vee-risk-p95-scorecard.json) · [Số đo từng cặp](../../reports/vee-risk-p95.csv). Cổng phục hồi vẫn riêng, xác thực và xử lý Vee dùng chung giao dịch. Từ ba lần lấy kết nối xuống hai trước khi trả lời. Kiểm lại quyền riêng trong tác vụ nền.
+
+Cả hai cấu hình đạt ngưỡng M001-04 trên 160 cặp mỗi nhóm. P95 mở mới −1,74%, dùng pool +1,09%. RP01–36 đạt, P95 bộ tính trong tác vụ nền 0,022 ms, 189 bài hồi quy đạt. Không nâng public schema, mặc định tắt Shadow. Chưa chạy đánh giá độc lập hay thay đổi ML/DL. Chưa đo tải nhiều người hoặc kho ngoài tiến trình.
+
 ## 23/12/2026 · Vee Shadow v1.0 · OR-A26
 
 Nhánh `feature/agent-001-risk-shadow` từ `docs/agent-orchestrator-review` tại e39f876. [Biên bản](../../reports/vee-risk-shadow.md) · [Phiếu 007](../../reports/vee-risk-scorecard.json) · [Cách chạy trên mẫu](../../backend/app/vee/README.md#risk-policy-v10-trên-localhost). Không merge develop. Cờ mặc định tắt. Chỉ thử m18 bằng schema riêng của pytest, không nâng public schema.

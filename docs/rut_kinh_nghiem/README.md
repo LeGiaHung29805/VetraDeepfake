@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 23/12/2026 · Tách chi phí kết nối khi đo M001-04
+
+Đo riêng tổng thời gian lấy kết nối mỗi POST và phần còn lại trước khi tính P95. Không cộng hoặc trừ trực tiếp các phân vị. Lượt 40 cặp tái hiện mức tăng +24,11%. Sau khi hợp nhất xác thực và xử lý phiên, kiểm đủ 160 cặp mỗi cấu hình và kiểm commit lỗi phải trả 503, cho phép thử lại và không chạy Shadow. [Kết quả](../../reports/vee-risk-p95.md) ghi cả lượt vượt trần và giới hạn suy rộng.
+
 ## 23/12/2026 · Đo Shadow khi P1 còn chờ
 
 Giữ mọi hồ sơ OTP ở QUEUED suốt phép đo làm đầy hàng đợi và trả 429. Dọn đúng hồ sơ tổng hợp vừa đo trong schema tạm trước cặp mới. Không tăng sức chứa. TestClient chờ cả tác vụ sau phản hồi, nên ghi mốc gói thân ASGI đầu tiên. [Hai phép đo](../../reports/vee-risk-shadow.md) cho P95 +16,47% khi mỗi lượt mở kết nối mới và −4,87% khi dùng lại kết nối. Giữ cả hai kết quả và tách độ trễ bộ tính khỏi độ trễ API. Chưa đủ căn cứ để gán chênh lệch cho một nguyên nhân.

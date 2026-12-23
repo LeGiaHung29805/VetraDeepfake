@@ -2,6 +2,8 @@
 
 Ngày 23/12/2026 · `feature/agent-001-risk-shadow` · [Công thức](../specs/agent/001-agent-orchestration/risk-score.md) · [Chỉ số](../specs/agent/metrics.md#risk-policy-v10) · [Phiếu JSON](vee-risk-scorecard.json) · [Chạy lại](../backend/app/vee/README.md#risk-policy-v10-trên-localhost)
 
+**Đã đo lại sau khi tối ưu kết nối.** Xem [biên bản mới](vee-risk-p95.md) và [phiếu kết quả](vee-risk-p95-scorecard.json). Số đo bên dưới giữ làm đối chứng trước khi sửa.
+
 ## Phạm vi
 
 Vee V2 chọn hành động bằng Rule 003. Chỉ phiên mới của mẫu cục bộ có bật cờ mới ghim VETRA_RISK_1.0. Tác vụ [Shadow](../backend/app/vee/risk_shadow.py) chạy sau khi API gửi phản hồi. [m18](../backend/migrations/versions/m18_vee_risk_shadow.py) lưu số liệu nội bộ theo hồ sơ và revision. Các phép thử dùng schema tạm trong vetra_test. Không nâng schema public, thay mô hình, bật dịch vụ ngoài hay đưa điểm lên giao diện. Điểm là mức ưu tiên cảnh báo. Đợt này chưa đánh giá xác suất gian lận hay thiệt hại thực tế.

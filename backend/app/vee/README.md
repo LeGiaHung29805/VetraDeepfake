@@ -36,7 +36,7 @@ API Vee v2 dùng chung lõi với CLI. API lưu phiên theo hồ sơ, còn CLI d
 
 ## Risk Policy v1.0 trên localhost
 
-[Điểm và ngưỡng](../../../specs/agent/001-agent-orchestration/risk-score.md) · [Số đo DEV_ONLY](../../../reports/vee-risk-shadow.md) · [Hợp đồng nội bộ](../../../specs/agent/001-agent-orchestration/contracts/orchestrator-local.md#bản-chiếu-shadow)
+[Điểm và ngưỡng](../../../specs/agent/001-agent-orchestration/risk-score.md) · [Số đo DEV_ONLY](../../../reports/vee-risk-p95.md) · [Hợp đồng nội bộ](../../../specs/agent/001-agent-orchestration/contracts/orchestrator-local.md#bản-chiếu-shadow)
 
 Để chạy trên một môi trường mẫu đã có [migration m18](../../migrations/versions/m18_vee_risk_shadow.py), đặt hai cờ trong tiến trình khởi động backend local. Mặc định Shadow tắt. Giữ quy trình sao lưu và nâng schema của [runbook](../../RUNBOOK.md) nếu quản trị một database lâu dài. Bộ kiểm bên dưới tự tạo schema tạm trong vetra_test, không cần nâng database public để xem kết quả thử.
 
@@ -55,8 +55,15 @@ Chạy từ gốc repo với backend đã đồng bộ phụ thuộc. Các bài 
 $py = 'backend/.venv/Scripts/python.exe'
 & $py -m pytest -q -s backend/tests/test_vee_risk.py backend/tests/test_vee_risk_shadow.py
 $env:VETRA_RISK_BENCH = '1'
+$env:VETRA_RISK_PAIRS = '160'
 $env:VETRA_RISK_POOL = '0'
 & $py -m pytest -q -s backend/tests/test_vee_risk_benchmark.py::test_pending_pause
 $env:VETRA_RISK_POOL = '1'
 & $py -m pytest -q -s backend/tests/test_vee_risk_benchmark.py
 ```
+
+### Đo độ trễ trả PAUSE
+
+[Các phép đo theo cặp](../../../reports/vee-risk-p95.md) tách thời gian lấy kết nối khỏi phần còn lại của POST. Bài đo mặc định 160 cặp mỗi cấu hình, ít nhất 40, bỏ năm cặp làm nóng. Đầu ra cục bộ trong `artifacts/vee-risk` gồm pause.json, pooled.json và hai tệp .samples.json. Mỗi cặp đổi thứ tự bật và tắt. Bài kiểm dừng với lỗi nếu P95 tăng quá 10%, số lần lấy kết nối trên đường phản hồi khác hai, hoặc kết quả trả về khác nhau sau khi bỏ mã hồ sơ.
+
+Cổng phục hồi dùng một kết nối riêng. Xác thực và xử lý lệnh Vee dùng chung giao dịch với khóa phiên và người dùng đến lúc kết thúc lệnh. FastAPI đóng giao dịch trước phản hồi bằng `Depends(scope="function")`. Tác vụ Shadow và EXPLAIN phải tự xác thực lại và dùng kết nối mới. Chỉ giữ token ngắn hạn cho tác vụ, không truyền kết nối hay quyền đã kiểm từ lệnh trước.

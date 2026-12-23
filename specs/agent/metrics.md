@@ -17,7 +17,7 @@ Mọi ngưỡng chờ duyệt trước khi khóa tập. Mỗi phép đo có nhó
 
 ## Risk Policy v1.0
 
-**Trạng thái** · Mục tiêu đã duyệt cho [Shadow 70/30](001-agent-orchestration/risk-score.md). Phiếu mẫu giữ trống. [Biên bản DEV_ONLY](../../reports/vee-risk-shadow.md) và [phiếu kết quả](../../reports/vee-risk-scorecard.json) tách khỏi nhãn độc lập. [Bộ kiểm tài liệu](check_risk_policy.py) đối chiếu số học ngoại tuyến. Chạy đạt bộ kiểm này chưa đủ để điền kết quả đo của ứng dụng.
+**Trạng thái** · Mục tiêu đã duyệt cho [Shadow 70/30](001-agent-orchestration/risk-score.md). Phiếu mẫu giữ trống. [Biên bản DEV_ONLY sau tối ưu](../../reports/vee-risk-p95.md) và [phiếu kết quả](../../reports/vee-risk-p95-scorecard.json) tách khỏi nhãn độc lập. [Bộ kiểm tài liệu](check_risk_policy.py) đối chiếu số học ngoại tuyến. Chạy đạt bộ kiểm này chưa đủ để điền kết quả đo của ứng dụng.
 
 | ID | Phép đo | Tử số, mẫu số hoặc giao thức | Ngưỡng |
 |---|---|---|---|

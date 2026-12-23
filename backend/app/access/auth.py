@@ -187,9 +187,14 @@ def login(c, realm, body, previous, test):
 
 
 def web_bearer(c, request, test, realm="USER"):
+    return web_identity(c, request, test, realm)[1]
+
+
+def web_identity(c, request, test, realm="USER"):
+    """Return the locked actor for this transaction and a short-lived token for later work."""
     token = request.cookies.get(COOKIE[realm])
-    authenticate(c, request, realm, test, write=request.method != "GET")
-    return (
+    actor, _ = authenticate(c, request, realm, test, write=request.method != "GET")
+    return actor, (
         Fernet(setting("KEY", test))
         .encrypt(realm.lower().encode() + b":" + mac(token, test))
         .decode()

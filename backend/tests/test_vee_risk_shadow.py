@@ -247,3 +247,71 @@ def test_no_shadow_table_keeps_v2_available(env):
     assert started["question"]["question_id"] == "Q01"
     updated = send(web, user, path, started, "answer", issue=0, selections=["READ"])
     assert updated["decision"]["action"] == "PAUSE"
+
+
+def test_web_transaction_is_released_before_shadow(env, monkeypatch):
+    from backend.app.access import auth
+    from backend.app.vee import service
+
+    web, user, rid, path = new_uploaded_case(env)
+    headers = auth_headers(user)
+    mixed = web.post(path, json={}, headers=headers | {"Authorization": "Bearer invalid"})
+    assert mixed.status_code == 403 and mixed.json()["code"] == "WEB_AUTH"
+    bad = web.post(path, json={}, headers=headers | {"X-CSRF-Token": "invalid"})
+    assert bad.status_code == 403 and bad.json()["code"] == "CSRF"
+
+    opened = []
+    connect = env.app.connect
+    identity = auth.web_identity
+    start = service.start
+    dispatch = risk_shadow.dispatch
+
+    def checkout(*args, **kwargs):
+        connection = connect(*args, **kwargs)
+        opened.append(connection)
+        return connection
+
+    def authenticate(c, *args):
+        assert len(opened) == 2 and opened[0].closed and c is opened[1]
+        return identity(c, *args)
+
+    def apply(c, *args, **kwargs):
+        assert c is opened[1] and c.in_transaction()
+        return start(c, *args, **kwargs)
+
+    def background(*args):
+        assert len(opened) == 2 and opened[1].closed
+        dispatch(*args)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(env.app, "connect", checkout)
+        patch.setattr(auth, "web_identity", authenticate)
+        patch.setattr(service, "start", apply)
+        patch.setattr(risk_shadow, "dispatch", background)
+        open_session(web, user, path, "SCREEN")
+
+    assert len(opened) == 3 and all(c.closed for c in opened)
+    assert len(history(env, rid)) == 1
+
+
+def test_commit_failure_never_publishes_success_or_schedules_shadow(env, monkeypatch):
+    from sqlalchemy import event
+    from sqlalchemy.exc import SQLAlchemyError
+
+    web, user, rid, path = new_uploaded_case(env)
+    dispatched = []
+    monkeypatch.setattr(risk_shadow, "dispatch", lambda *args: dispatched.append(True))
+
+    def fail_commit(connection):
+        raise SQLAlchemyError("simulated failure")
+
+    event.listen(env.app, "commit", fail_commit)
+    try:
+        failed = web.post(path, json={"topic": "SCREEN"}, headers=auth_headers(user, "retry"))
+    finally:
+        event.remove(env.app, "commit", fail_commit)
+    assert failed.status_code == 503
+    assert not dispatched and not history(env, rid)
+    assert web.get(path).status_code == 404
+    assert open_session(web, user, path, "SCREEN", key="retry")["version"] == 0
+    assert dispatched == [True]

@@ -5,7 +5,7 @@ from uuid import UUID
 from fastapi import BackgroundTasks, Request
 from pydantic import ValidationError
 
-from ..access.auth import bearer
+from ..access.http import user_transaction
 from ..storage.transactions import Problem
 from . import risk_shadow, service
 from .api_models import VeeCommandInput, VeeSessionView, VeeStart
@@ -17,13 +17,14 @@ def mount(
     router,
     db,
     test,
-    Token,
     *,
     sample_kb=False,
     published_kb=False,
     explain_enabled=False,
     risk_local=False,
 ):
+    Access = user_transaction(db, test)
+
     def after_response(background, token, request_id):
         if not risk_local or not risk_shadow.enabled():
             return None
@@ -35,20 +36,18 @@ def mount(
 
         return defer
 
-    def run(token, operation, request_id, *args, **options):
+    def run(access, operation, request_id, *args, **options):
         try:
-            with db.begin() as c:
-                actor = bearer(c, token, test)
-                return operation(
-                    c,
-                    actor,
-                    request_id,
-                    *args,
-                    sample_kb=sample_kb,
-                    published_kb=published_kb,
-                    explain_enabled=explain_enabled,
-                    **options,
-                )
+            return operation(
+                access.connection,
+                access.actor,
+                request_id,
+                *args,
+                sample_kb=sample_kb,
+                published_kb=published_kb,
+                explain_enabled=explain_enabled,
+                **options,
+            )
         except ValidationError:
             raise Problem(503, "RESPONSE_UNAVAILABLE") from None
 
@@ -57,43 +56,45 @@ def mount(
         request_id: UUID,
         body: VeeStart,
         request: Request,
-        token: Token,
+        access: Access,
         background: BackgroundTasks,
     ):
         return run(
-            token,
+            access,
             service.start,
             request_id,
             request.headers["idempotency-key"],
             body.topic,
-            defer_risk=after_response(background, token, request_id),
+            defer_risk=after_response(background, access.token, request_id),
         )
 
     @router.get(PATH, response_model=VeeSessionView)
-    def read_vee_session(request_id: UUID, token: Token):
-        return run(token, service.read, request_id)
+    def read_vee_session(request_id: UUID, access: Access):
+        return run(access, service.read, request_id)
 
     @router.post(PATH + "/commands", response_model=VeeSessionView)
     def command_vee_session(
         request_id: UUID,
         body: VeeCommandInput,
         request: Request,
-        token: Token,
+        access: Access,
         background: BackgroundTasks,
     ):
+        token = access.token
+
         def defer():
             background.add_task(service.dispatch_explain, db, token, test, request_id)
 
         return run(
-            token,
+            access,
             service.command,
             request_id,
             request.headers["idempotency-key"],
             body,
             defer=defer,
-            defer_risk=after_response(background, token, request_id),
+            defer_risk=after_response(background, access.token, request_id),
         )
 
     @router.post(PATH + "/explanation/withdraw", response_model=VeeSessionView)
-    def withdraw_vee_explanation(request_id: UUID, token: Token):
-        return run(token, service.withdraw_explain, request_id)
+    def withdraw_vee_explanation(request_id: UUID, access: Access):
+        return run(access, service.withdraw_explain, request_id)
