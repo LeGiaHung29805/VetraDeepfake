@@ -9,6 +9,7 @@ from pathlib import Path
 
 from check_eng03 import check_profile
 from check_r8 import run_review
+from check_risk_policy import check_risk_policy
 from jsonschema import Draft202012Validator, FormatChecker
 
 ROOT = Path(__file__).resolve().parent
@@ -929,9 +930,10 @@ def validate_ee_samples():
 validate_ee_samples()
 check_profile(ROOT, db, index, choose, answer_valid, rule, rejects)
 run_review(db, index, rule, rejects)
-assert len(db["scorecard"]) == len({r["metric"] for r in db["scorecard"]}) == 65
+check_risk_policy(ROOT, db["risk_policy"], rule, validators["risk_policy"])
+assert len(db["scorecard"]) == len({r["metric"] for r in db["scorecard"]}) == 73
 assert all(r["status"] == "NOT_RUN" and r["value"] is None for r in db["scorecard"])
-assert (len(db), sum(map(len, db.values()))) == (45, 1427)
+assert (len(db), sum(map(len, db.values()))) == (46, 1471)
 metrics = (ROOT / "metrics.md").read_text("utf8")
 assert sorted(re.findall(r"\| (M\d{3}-\d\d) \|", metrics)) == sorted(
     r["metric"] for r in db["scorecard"]

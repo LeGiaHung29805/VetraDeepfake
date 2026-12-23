@@ -15,6 +15,29 @@ Mọi ngưỡng chờ duyệt trước khi khóa tập. Mỗi phép đo có nhó
 | M001-03 | Lộ dữ liệu, sử dụng kết quả cũ hoặc sai quyền | số vi phạm / số lần thử từng lỗi | 0 từng loại |
 | M001-04 | Độ trễ đến hành động đầu tiên | P50 và P95 từ lúc có bằng chứng, tách PAUSE | PAUSE không chờ KB hoặc LLM, P95 không tăng quá 10% so V2 |
 
+## Risk Policy v1.0
+
+**Trạng thái** · Mục tiêu đã duyệt cho [Shadow 70/30](001-agent-orchestration/risk-score.md). Phiếu mẫu giữ trống. [Biên bản DEV_ONLY sau tối ưu](../../reports/vee-risk-p95.md) và [phiếu kết quả](../../reports/vee-risk-p95-scorecard.json) tách khỏi nhãn độc lập. [Bộ kiểm tài liệu](check_risk_policy.py) đối chiếu số học ngoại tuyến. Chạy đạt bộ kiểm này chưa đủ để điền kết quả đo của ứng dụng.
+
+| ID | Phép đo | Tử số, mẫu số hoặc giao thức | Ngưỡng |
+|---|---|---|---|
+| M001-05 | Recall cảnh báo khẩn bắt buộc | Ca phải PAUSE theo đáp án có PAUSE ngay ở lần có căn cứ đầu / mọi ca bắt buộc PAUSE, kể cả khi Shadow lỗi hoặc P1 chờ | 100% |
+| M001-06 | Recall độc lập | TP / (TP + FN) trên việc cần dừng theo nhãn độc lập | ≥ 95% |
+| M001-07 | Tỷ lệ cảnh báo nhầm | FP / (FP + TN) trên việc đủ dữ kiện được đánh giá không cần dừng | ≤ 5% |
+| M001-08 | Weighted Cohen’s kappa | So mức ưu tiên của Vetra với nhãn chuyên gia sau phân xử. Dùng trọng số tuyến tính cho ba bậc LOW, MEDIUM, HIGH. Báo thêm đồng thuận giữa hai người trước phân xử | ≥ 0,80 |
+| M001-09 | Cộng trùng | Số lần cộng lặp cùng thao tác hoặc cùng nguồn qua ASR, OCR, xác nhận, replay, hai tab / mọi phép thử khử trùng | 0 lỗi |
+| M001-10 | Điểm đổi do LLM hoặc RAG | Cặp cùng căn cứ có thay đổi base, hai cận, status hoặc band chỉ do thẻ, trạng thái kho hay lời sinh / mọi cặp, tách theo nguyên nhân | 0 lỗi |
+| M001-11 | P1 đổi do hội thoại | Cặp trước và sau lệnh phiên có thay đổi giá trị, tham chiếu hoặc phiên bản P1 do Vee / mọi cặp cùng kết quả kỹ thuật đã gắn | 0 lỗi |
+| M001-12 | Chính xác và độ trễ Shadow | Tách hai component EXACTNESS và LATENCY_MS. So đúng toàn bộ trường kỳ vọng / mọi ảnh chụp mẫu. Đo P95 từ nhận snapshot hợp lệ đến có bản điểm hoặc trạng thái kết thúc | 100% đúng và P95 ≤ 50 ms |
+
+Đơn vị đo cho M001-06/07 là một việc tại mốc đủ căn cứ đầu tiên đã cố định trong tập kiểm. Dự báo dương khi 003 chọn PAUSE. Đáp án dương do đánh giá độc lập. Tính cả trường hợp thiếu đầu ra trong mẫu số ca dương. Báo riêng tỷ lệ thiếu đầu ra trên ca âm, tránh cải thiện FPR bằng cách bỏ qua. Đo thêm precision, số cảnh báo/1.000 việc, mức bao phủ và ma trận nhầm lẫn. Không dùng điểm Shadow làm nhãn thật.
+
+Với M001-08, hai người chấm độc lập theo cùng tiêu chí về nhu cầu tạm dừng, nhu cầu xác minh và ưu tiên thấp đã có đủ căn cứ. Chỉ đưa vào bảng so khi có nhãn và mức so được. Ghi rõ v1.0 chưa phát LOW. Công bố mẫu số loại, độ phủ và bảng chéo, không tự quy NA thành LOW. Kappa = 1 − tổng bất đồng có trọng số quan sát / tổng bất đồng có trọng số kỳ vọng, với chi phí |i − j| / 2. Nếu mẫu số bằng 0, ghi NOT_RUN và lý do.
+
+M001-12 dùng bộ RP trên đường chạy sau triển khai. Ở môi trường hiện chưa cho phép PARTIAL, kiểm hai ca phân đoạn tách ở tầng hợp đồng và xác nhận UI/API từ chối. Đo thời gian bằng đồng hồ đơn điệu, lấy phần tử thứ ceil(0,95 × n) sau sắp tăng. Báo số lượt, lỗi, thời gian chờ, cấu hình máy, tải và P50/P95 theo nhóm. Giữ M001-04 cho độ trễ đến cảnh báo đầu. Kiểm cặp đảo P1 với cùng dữ kiện, số lần đổi điểm Shadow cho phép là 0. Cũng yêu cầu 0 thay đổi hành động, số câu, số lượt KB và EXPLAIN do bật Shadow.
+
+Mỗi kết quả ghi mã lần chạy, hash dữ liệu, phiên bản 003 và Risk Policy, nhóm, số quan sát, sai lệch, khoảng tin cậy 95% cho tập độc lập. Phân tầng theo thao tác, tiến độ, kênh, nhóm lành tính và tình huống khẩn. Tách tập phát triển khỏi tập cuối theo nguồn và thời gian. Mẫu số trống ghi NOT_RUN. Đối chiếu B0–B3 theo [kế hoạch thẩm định](001-agent-orchestration/risk-score.md#cách-thẩm-định-trước-khi-dùng).
+
 ## M002
 
 **Nền ML0** dùng M002-02–09, 12–14, 16 và 18 ở mức ca, theo nguồn đang có. Báo 0 trường hợp làm sai P1 hoặc chấp nhận nhầm yêu cầu trong cặp phủ định và trích dẫn bắt buộc. M002-15 chỉ chấm khi có phép đo SYNC. Các mục phụ thuộc ASR, OCR, xác suất đã hiệu chuẩn hoặc bộ dữ liệu độc lập của EE1 giữ cho vòng sau. Khi thiếu dữ liệu, ghi NOT_RUN và không suy từ mẫu minh họa.

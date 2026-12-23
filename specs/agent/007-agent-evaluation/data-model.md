@@ -4,7 +4,7 @@
 
 Mỗi run cần định danh, nhóm và split, hash manifest, bundle luật, sự kiện, ngân hàng, release, template, provider, model, prompt, seed, quyền, version bộ chấm, thời điểm, chi phí và nguyên nhân thiếu. Ghép cặp theo tình huống, bước và snapshot nguồn. Giữ số hành động, câu hỏi và lần gọi quan sát tách khỏi expected.
 
-Scorecard có 65 mã. Mỗi dòng là một component trong một cohort. MEASURED phải có mẫu số dương, giá trị, đơn vị, run và hash. Chỉ số tỷ lệ cần tử số. Với độ trễ, mẫu số là số quan sát. Tách tỷ lệ chọn, timeout, bị loại, đặt chỗ và gửi thật. Báo riêng chi phí bằng 0 do không gọi và chưa đo được. Không điền số giả cho ca BLOCKED.
+Scorecard có 73 mã, gồm [tám chỉ số Risk Policy v1.0](../metrics.md#risk-policy-v10). Mỗi dòng là một component trong một cohort. MEASURED phải có mẫu số dương, giá trị, đơn vị, run và hash. Chỉ số tỷ lệ cần tử số. Với độ trễ, mẫu số là số quan sát. Tách tỷ lệ chọn, timeout, bị loại, đặt chỗ và gửi thật. Báo riêng chi phí bằng 0 do không gọi và chưa đo được. Không điền số giả cho ca BLOCKED.
 
 ## Cặp mẫu và JSON Schema 2020-12
 
@@ -15,7 +15,7 @@ Scorecard có 65 mã. Mỗi dòng là một component trong một cohort. MEASUR
 | [question_paths](samples/question_paths.json) | 49 | [question_paths.schema.json](contracts/question_paths.schema.json) |
 | [cases](samples/cases.json) | 60 | [cases.schema.json](contracts/cases.schema.json) |
 | [labels](samples/labels.json) | 60 | [labels.schema.json](contracts/labels.schema.json) |
-| [scorecard](samples/scorecard.json) | 65 | [scorecard.schema.json](contracts/scorecard.schema.json) |
+| [scorecard](samples/scorecard.json) | 73 | [scorecard.schema.json](contracts/scorecard.schema.json) |
 | [benign](samples/benign.json) | 100 | [benign.schema.json](contracts/benign.schema.json) |
 | [card_probes](samples/card_probes.json) | 162 | [card_probes.schema.json](contracts/card_probes.schema.json) |
 | [kb_pairs](samples/kb_pairs.json) | 20 | [kb_pairs.schema.json](contracts/kb_pairs.schema.json) |

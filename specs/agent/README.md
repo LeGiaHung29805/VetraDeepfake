@@ -6,6 +6,8 @@
 
 [Duyệt EXPLAIN của Agent 001 và 006](review-explain.md) · Bản giả lập local đề xuất, có ca từ chốt đến diễn giải và fallback.
 
+**[Duyệt Orchestrator lần 3](001-agent-orchestration/orchestrator.md)** · [24 tình huống](001-agent-orchestration/scenarios.md) · [EXPLAIN linh hoạt](006-agent-response-templates/explain.md) · [Risk Policy v1.0 · 36 ca và 12 đối chứng](001-agent-orchestration/risk-score.md) · [28 nhóm nghiệm thu](001-agent-orchestration/contracts/orchestrator-local.md#ma-trận-nghiệm-thu-được-đề-xuất).
+
 **ENG03 v4.4 · Một Agent Vee · Dự thảo chờ duyệt · Chưa triển khai**
 
 **Đề nghị duyệt thiết kế V2 cục bộ.** Một Vee dùng bảy module. Backend quyết định hành động. Người xem có thể bỏ qua toàn bộ câu hỏi. Chưa phê duyệt phát hành, gọi nhà cung cấp hay thu thập dữ liệu thật.
@@ -15,7 +17,7 @@
 | Chủ dự án | [Phiếu duyệt](review.md) · [33 ca đối chứng](acceptance44.md) | Chốt nghĩa của hành động, phạm vi và lời khuyên |
 | Thiết kế hội thoại | [18 câu và 88 lựa chọn](004-agent-question-bank/catalog44.md) | Duyệt lời hỏi, lý do, đáp án và các trường hợp cần im lặng |
 | Backend và dữ liệu | [Hợp đồng phiên](001-agent-orchestration/contracts/orchestration.md) · [ML0](002-agent-data-foundation/spec.md) | Phân phiên bản và kiểm tra bằng chứng trước khi ghép |
-| QA và nghiên cứu | [Bộ kiểm](validation.md) · [65 chỉ số](metrics.md) · [Căn cứ tham chiếu](standards.md) | Tách kiểm mẫu khỏi kết quả thực nghiệm |
+| QA và nghiên cứu | [Bộ kiểm](validation.md) · [73 chỉ số](metrics.md) · [Căn cứ tham chiếu](standards.md) | Tách kiểm mẫu khỏi kết quả thực nghiệm |
 
 Đọc [phiếu duyệt và ví dụ](review.md), [điều kiện EXPLAIN](001-agent-orchestration/contracts/orchestration.md) và [đối chiếu tài liệu gốc 01–12](sources.md) trước. 001–007 là bảy phần của cùng một quy trình.
 
@@ -33,7 +35,7 @@
 
 Rà soát 21/12/2026 · 80 nguồn trong sổ tham khảo, 40 thẻ dự thảo, 89 phép thử điều kiện nền và 162 phép thử bổ sung bên cạnh 60 ca hội thoại. Không cấp quyền xuất bản hay gửi nhà cung cấp.
 
-[Quyết định và ví dụ trước/sau](review.md) · [18 câu nền](004-agent-question-bank/spec.md) · [Bộ cũ](004-agent-question-bank/catalog.md) · [40 thẻ](005-agent-knowledge-base/catalog.md) · [29 mẫu](006-agent-response-templates/catalog.md) · [60 ca](examples.md) · [65 chỉ số](metrics.md) · [Kiểm tra](validation.md)
+[Quyết định và ví dụ trước/sau](review.md) · [18 câu nền](004-agent-question-bank/spec.md) · [Bộ cũ](004-agent-question-bank/catalog.md) · [40 thẻ](005-agent-knowledge-base/catalog.md) · [29 mẫu](006-agent-response-templates/catalog.md) · [60 ca](examples.md) · [73 chỉ số](metrics.md) · [Kiểm tra](validation.md)
 
 Video → kiểm tra kỹ thuật và nội dung → hiển thị hành động sớm → hỏi 0–3 câu nếu hữu ích → áp dụng xác nhận → tra lại kho đã ghim → chốt mẫu → kiểm điều kiện EXPLAIN.
 

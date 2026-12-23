@@ -8,6 +8,8 @@
 
 Sau khi chủ dự án duyệt [điều phối EXPLAIN](explain.md), triển khai cổng và lượt giả lập local trước. Kiểm đường chốt, dự phòng và thu hồi qua ca EX-01–EX-14, sau đó ghép kiểm đầu ra của 006. Dùng giao thức và cơ chế kiểm quyền của phiên Vee, với phần EXPLAIN có hợp đồng riêng.
 
+[Đợt hoàn thiện Orchestrator](orchestrator.md#lộ-trình-sau-khi-duyệt) có bốn nhóm việc. Sau duyệt, kiểm thứ tự P1 và nội dung, dùng 24 tình huống theo nhóm. Đối chiếu nhãn hành động và hiệu lực cảnh báo với 003. Đối chiếu [Risk Policy v1.0](risk-score.md#cách-thẩm-định-trước-khi-dùng) bằng RP01–36. Sau duyệt triển khai, dùng cùng snapshot cho B0–B3, tách đường Shadow khỏi luồng người dùng và kiểm H01–12, thu hồi, tắt, replay và phiên cũ tại OR-A26. Kiểm không có đường ghi điểm vào phiên và không đổi quyết định của 003. Thẩm định chuyên gia thuộc mốc sau. So sánh V2, pilot mã câu và AUTO_MISS ghim FLEX_V1. Rà khả năng lưu bản chữ đã kiểm và vô hiệu theo phiên trước khi thay đổi tầng lưu trữ. Báo riêng lượt tra, đặt, giao, hiển thị và thời gian từng luồng. [Bằng chứng EXPLAIN trên local](../../../reports/vee-explain-acceptance.md) giữ làm đối chứng.
+
 ## Trước khi mở thử nghiệm
 
 Bấm chốt hai lần, đổi thiết bị, tắt trợ lý, rút nguồn khi đang sinh, hết quyền khi xem lịch sử. Nếu xuất hiện vi phạm quyền, đổi điểm kỹ thuật hoặc không qua [M001](../metrics.md#m001), chặn bản mới và phục hồi bộ tương thích đã duyệt. Luôn áp dụng sổ thu hồi mới nhất. Chưa có bộ được duyệt thì chỉ chạy ngoại tuyến.

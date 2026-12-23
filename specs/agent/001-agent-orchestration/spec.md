@@ -16,9 +16,17 @@ Người xem nhận được hướng dẫn ngay cả khi không trả lời câ
 4. Tra 005, dựng 006 cục bộ. MATCH trả mẫu có nguồn, HINT chỉ hỗ trợ chọn câu. Chỉ VERIFY + MISS đủ căn cứ sau xác nhận mới xét EXPLAIN theo [hợp đồng](contracts/orchestration.md). Tối đa một lần đặt chỗ cho request_id suốt vòng đời. Timeout, tiến trình chết hoặc sai nguồn đều mất lượt. Không tự thử lại.
 5. Khi mở lại, trình bày điều thay đổi và điều giữ nguyên. Sau chỉnh sửa dùng câu trả lời cục bộ mới. Người dùng có thể dừng hỏi mà vẫn nhận hướng dẫn. Không tự mở lại câu đã đóng.
 
-## EXPLAIN · Dự thảo bổ sung
+## EXPLAIN · Bản giả lập đã duyệt
 
-[Điều phối EXPLAIN](explain.md) chi tiết điều kiện VERIFY + MISS, quyền chọn ở lần chốt đầu, ngân sách của hồ sơ, thời hạn, dữ liệu được phép và xử lý phiên cũ. [Phiếu duyệt](../review-explain.md) có ca chạy giả lập và các quyết định cần chốt.
+[Pilot EXPLAIN](explain.md#đối-chứng-explain-sau-khi-chốt) mô tả quyền chọn ở lần chốt đầu cho phiên m17. Phiên mới áp dụng dự thảo bên dưới sau duyệt. [Phiếu duyệt](../review-explain.md) có ca chạy giả lập và các quyết định cần chốt.
+
+## Hoàn thiện Orchestrator · Dự thảo chờ duyệt
+
+[Đề xuất Orchestrator lần 2](orchestrator.md) cho phiên mới ghim AUTO_MISS. Sau upload, hai luồng dữ kiện nội dung và phân tích kỹ thuật độc lập. Vee hỏi khi thiếu dữ kiện có ích. Với VERIFY và kho thiếu thẻ thật sự, tự diễn giải ngay khi cập nhật đủ căn cứ lần đầu, tối đa một lượt cho hồ sơ. [Ví dụ Q15 thiếu K35](orchestrator.md#q15-khi-kho-thiếu-k35) minh họa thời điểm giao trước khi chốt. [Hợp đồng nội bộ và ma trận ca](contracts/orchestrator-local.md) mô tả phiên bản, trạng thái và hành vi khi sai quyền hoặc dữ kiện về muộn.
+
+### Phạm vi lần 3
+
+[EXPLAIN của 001](explain.md) dùng FLEX_V1 để diễn giải khi thiếu thẻ. Rule 003 giữ toàn quyền cảnh báo. [Risk Policy v1.0](risk-score.md) đã duyệt công thức 70/30 trên thang 100, thử Shadow với snapshot sau quyết định. [Hợp đồng và trạng thái](data-model.md#risk-policy-v10) tách điểm theo thao tác và phiên bản khỏi hành động của 003. [24 tình huống](scenarios.md) là các ca duyệt thiết kế. Đối chiếu OR-01–12 và FX-01–05 trước triển khai.
 
 ## Tình huống nghiệm thu
 
@@ -32,6 +40,8 @@ Hai tab cùng chốt một hồ sơ. Tab đến sau đọc bản cục bộ, kh�
 | M001-02 | Phân bố số lần gọi | request_id có 0 hoặc 1 lần gửi / toàn bộ request_id, tách đủ điều kiện, đặt chỗ, gửi và kết quả được dùng | báo cả hai, ưu tiên 0 nếu chất lượng tương đương |
 | M001-03 | Lộ dữ liệu, sử dụng kết quả cũ hoặc sai quyền | số vi phạm / số lần thử từng lỗi | 0 từng loại |
 | M001-04 | Độ trễ đến hành động đầu tiên | P50 và P95 từ lúc có bằng chứng, tách PAUSE | PAUSE không chờ KB hoặc LLM, P95 không tăng quá 10% so V2 |
+
+[M001-05–12](../metrics.md#risk-policy-v10) bổ sung tám chỉ số cho Risk Policy, bao gồm độ chính xác, độ trễ Shadow, bất biến và đánh giá chuyên gia.
 
 [Quyết định thiết kế](research.md) · [Danh sách duyệt](checklists/requirements.md)
 

@@ -1,5 +1,41 @@
 # Tiếp tục train VetraDeepfake
 
+## 23/12/2026 · Vee M001-04 sau tối ưu
+
+`fix/agent-001-risk-p95` từ `feature/agent-001-risk-shadow` (7e6a672), đích tích hợp `develop`. [Kết quả và cách kiểm](../../reports/vee-risk-p95.md) · [Phiếu 007](../../reports/vee-risk-p95-scorecard.json) · [Số đo từng cặp](../../reports/vee-risk-p95.csv). Cổng phục hồi vẫn riêng, xác thực và xử lý Vee dùng chung giao dịch. Từ ba lần lấy kết nối xuống hai trước khi trả lời. Kiểm lại quyền riêng trong tác vụ nền.
+
+Cả hai cấu hình đạt ngưỡng M001-04 trên 160 cặp mỗi nhóm. P95 mở mới −1,74%, dùng pool +1,09%. RP01–36 đạt, P95 bộ tính trong tác vụ nền 0,022 ms, 189 bài hồi quy đạt. Không nâng public schema, mặc định tắt Shadow. Chưa chạy đánh giá độc lập hay thay đổi ML/DL. Chưa đo tải nhiều người hoặc kho ngoài tiến trình.
+
+## 23/12/2026 · Vee Shadow v1.0 · OR-A26
+
+Nhánh `feature/agent-001-risk-shadow` từ `docs/agent-orchestrator-review` tại e39f876. [Biên bản](../../reports/vee-risk-shadow.md) · [Phiếu 007](../../reports/vee-risk-scorecard.json) · [Cách chạy trên mẫu](../../backend/app/vee/README.md#risk-policy-v10-trên-localhost). Không merge develop. Cờ mặc định tắt. Chỉ thử m18 bằng schema riêng của pytest, không nâng public schema.
+
+RP đạt 34 ca HTTP có nhãn mẫu và 2 ca hợp đồng. H01–H12 kiểm ở lõi và API. P95 tính điểm trong tác vụ là 0,020 ms trên 57 lần. P95 đến PAUSE trong 100 cặp dùng pool đạt trần, nhóm 40 cặp NullPool vượt trần. Kiểm thêm độ trễ trước khi mở rộng. M001-06–08 chờ đánh giá độc lập. Không đổi ML/DL, EXPLAIN hoặc triển khai AUTO_MISS.
+
+## 23/12/2026 · Risk Policy v1.0 đã duyệt công thức
+
+Tiếp tục docs/agent-orchestrator-review từ 03da21d. [Risk Score 70/30](../../specs/agent/001-agent-orchestration/risk-score.md) và [Orchestrator](../../specs/agent/001-agent-orchestration/orchestrator.md) đã ghi chế độ Shadow, nhãn mức do 003 chọn và tám chỉ số M001-05–12. Chờ xem bản đặc tả trước khi nối vào ứng dụng. Chưa merge develop.
+
+Kiểm tài liệu đạt 36 ca RP, 14 luật, 6 điểm biên, 11 đối chứng âm và dải B0–B3. Bộ tổng hợp đạt 46 cặp schema, 1.471 dòng và 73 mã chỉ số. Đối chiếu 12 đáp án H và liên kết, kiểm 42 tệp gốc, compileall training và build frontend đạt. Kiểm tích hợp H01–12, độ trễ và đánh giá độc lập vẫn chờ.
+
+## 23/12/2026 · Đối chiếu FIN19 và thang hậu quả của Vetra
+
+Tiếp tục docs/agent-orchestrator-review từ 4736492. [Đề xuất hậu quả](../../specs/agent/001-agent-orchestration/risk-score.md) dẫn mã FIN19 d6c4926f, bổ sung H01–H12 cho OR-A26. Chờ duyệt thử ngoại tuyến. Kiểm tĩnh tham chiếu FIN19, 12 ca mới, 24 ca cũ, 14 luật, 45 cặp schema cùng 1.427 dòng, 42 tệp gốc, compileall và build frontend đạt. Chưa có kết quả thử điểm trên dữ liệu thật hoặc thẩm định trọng số cho Vetra.
+
+## 23/12/2026 · Orchestrator và EXPLAIN lần 3 chờ duyệt
+
+Nhánh docs/agent-orchestrator-review tiếp tục sau 7af583c. [Orchestrator](../../specs/agent/001-agent-orchestration/orchestrator.md), [EXPLAIN có căn cứ](../../specs/agent/006-agent-response-templates/explain.md), [24 ca theo nhóm](../../specs/agent/001-agent-orchestration/scenarios.md) và [nghiên cứu điểm cảnh báo](../../specs/agent/001-agent-orchestration/risk-score.md). Đề xuất thử FLEX_V1 bằng phản hồi dựng sẵn. Chờ duyệt trước OR-T1–4, FX-T1–3 và tích hợp develop.
+
+Đã kiểm tĩnh 45 cặp schema và 1.427 dòng hiện hành. Đối chiếu 24 ví dụ với bảng 14 luật, 8 khối JSON, 17 yêu cầu mới, 7 nhóm việc và 28 nhóm nghiệm thu. Kiểm 42 tệp gốc, compileall và build frontend đạt. Chưa chạy nghiệm thu phiên bản mới, thử mô hình thật hoặc hiệu chuẩn điểm hành vi.
+
+## 23/12/2026 · Agent 001 · Orchestrator lần 2 chờ duyệt
+
+Tiếp tục nhánh docs/agent-orchestrator-review từ 3b3f261. [Đề xuất mới](../../specs/agent/001-agent-orchestration/orchestrator.md) xét tự động ngay khi đủ căn cứ trước khi chốt. [Hợp đồng và 22 ca](../../specs/agent/001-agent-orchestration/contracts/orchestrator-local.md) có đối chứng K35 và kho thiếu thẻ. Kiểm tĩnh đạt 45 cặp schema, 1.427 dòng mẫu, bốn khối JSON minh họa và liên kết từ 10 yêu cầu đến 22 ca. Kiểm 42 tệp gốc, compileall training và build frontend đạt. Chờ chủ dự án duyệt trước OR-T1–T4 và tích hợp develop. Các ca OR-A chưa chạy trên ứng dụng.
+
+## 22/12/2026 · Agent 001 · Đặc tả Orchestrator cần duyệt
+
+Nhánh docs/agent-orchestrator-review dựa trên biên bản EXPLAIN e6a5d7b. [Đặc tả Orchestrator](../../specs/agent/001-agent-orchestration/orchestrator.md) có OR-01–10, ví dụ người dùng và bốn nhóm việc. [Hợp đồng và ma trận](../../specs/agent/001-agent-orchestration/contracts/orchestrator-local.md) ghi 12 ca cần chạy sau khi duyệt. Phần mới là tài liệu đề xuất. Tiếp tục một Vee với fixture local.
+
 ## 22/12/2026 · Agent 001 và 006 · Nghiệm thu EXPLAIN local
 
 Nhánh test/agent-explain-acceptance từ develop c88ce06. Đã đối chiếu EX-01 đến EX-14. Bộ tổng hợp có 48 ca đạt trên hai lượt, Chromium đạt bốn ca. Ở cùng fixture, P95 phản hồi hành động VERIFY là 229,529 ms với V2 và 229,252 ms khi bật EXPLAIN. P95 backend hoàn tất EXPLAIN là 2.710,393 ms. HINT trước khi chốt, MFI-01, SKIP cấp luồng và hạn mức tiền thật được ghi phạm vi hợp đồng. [Biên bản và cách chạy](../../reports/vee-explain-acceptance.md).

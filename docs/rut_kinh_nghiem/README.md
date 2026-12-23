@@ -1,5 +1,29 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 23/12/2026 · Tách chi phí kết nối khi đo M001-04
+
+Đo riêng tổng thời gian lấy kết nối mỗi POST và phần còn lại trước khi tính P95. Không cộng hoặc trừ trực tiếp các phân vị. Lượt 40 cặp tái hiện mức tăng +24,11%. Sau khi hợp nhất xác thực và xử lý phiên, kiểm đủ 160 cặp mỗi cấu hình và kiểm commit lỗi phải trả 503, cho phép thử lại và không chạy Shadow. [Kết quả](../../reports/vee-risk-p95.md) ghi cả lượt vượt trần và giới hạn suy rộng.
+
+## 23/12/2026 · Đo Shadow khi P1 còn chờ
+
+Giữ mọi hồ sơ OTP ở QUEUED suốt phép đo làm đầy hàng đợi và trả 429. Dọn đúng hồ sơ tổng hợp vừa đo trong schema tạm trước cặp mới. Không tăng sức chứa. TestClient chờ cả tác vụ sau phản hồi, nên ghi mốc gói thân ASGI đầu tiên. [Hai phép đo](../../reports/vee-risk-shadow.md) cho P95 +16,47% khi mỗi lượt mở kết nối mới và −4,87% khi dùng lại kết nối. Giữ cả hai kết quả và tách độ trễ bộ tính khỏi độ trễ API. Chưa đủ căn cứ để gán chênh lệch cho một nguyên nhân.
+
+## 23/12/2026 · Phân biệt điểm nền và điểm đủ thành phần
+
+Khi so B0–B3, phải tính cả mức tối thiểu của loại thao tác. Với 60/40, VERIFY tối đa 70 và PAUSE đủ loại tối thiểu 73⅓. Dùng ngưỡng 70 của v1.0 cho 60/40 sẽ xếp sai một số ca VERIFY. [Bộ kiểm](../../specs/agent/check_risk_policy.py) so các cận bằng số nguyên. Điểm nền thiếu thành phần, khoảng và NA được kiểm riêng. Đối chiếu tài liệu không thay thế đo ứng dụng.
+
+## 23/12/2026 · Điểm hậu quả và mức cảnh báo
+
+Đối chiếu mã và sổ quyết định FIN19 cùng phiên bản. Phân biệt phê duyệt hướng chính sách với cấu hình thực thi. [H04 và H06](../../specs/agent/001-agent-orchestration/risk-score.md#ca-đối-chiếu-cho-or-a26) giúp phát hiện việc dùng nhầm mức tiếp xúc làm mức khẩn. Giữ tiến độ chưa rõ thành khoảng, tránh suy đã thiệt hại chỉ từ Q11.
+
+## 23/12/2026 · Lời diễn giải linh hoạt
+
+Giữ nguyên refs trong ca sai nghĩa để kiểm phần nội dung. Hỏi lại cùng tài khoản khác với xác minh độc lập. So sánh cả câu đúng bị loại và câu sai lọt qua. [Các cặp đối chứng](../../specs/agent/001-agent-orchestration/scenarios.md#đối-chứng-cho-bộ-kiểm-nghĩa) dùng cùng căn cứ cho hai cách viết. Khi kiểm liên kết nội bộ, tính cả neo HTML khai báo trực tiếp như r8 trong metrics.md để tránh báo lỗi nhầm.
+
+## 23/12/2026 · Phân biệt yêu cầu chia sẻ và căn cứ diễn giải
+
+Q15 Có và APP suy ra từ câu này chỉ đóng góp một mệnh đề. [Ca kiểm thiếu K35](../../specs/agent/001-agent-orchestration/contracts/orchestrator-local.md#ca-q15-thiếu-k35) cần thêm một quan sát độc lập có nhãn. Dùng kho hợp lệ thiếu thẻ từ đầu cho ca dương, dùng thu hồi làm đối chứng chặn lượt. Đối chiếu cặp bí danh E1 và U1 giữa JSON yêu cầu và phản hồi trước khi duyệt.
+
 ## 22/12/2026 · Agent 001 và 006 · Phép thử phiên hết hạn
 
 Mô phỏng thời điểm vượt hạn tại lớp kiểm quyền thay cho sửa cột lưu trữ được ràng buộc bởi PostgreSQL. Đo gói V2 bằng dấu thời gian ASGI gửi body đầu tiên vì TestClient có thể chờ background task trước khi trả kết quả test. [Biên bản](../../reports/vee-explain-acceptance.md).
