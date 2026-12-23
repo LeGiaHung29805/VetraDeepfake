@@ -1,5 +1,9 @@
 # Tiếp tục train VetraDeepfake
 
+## Vee V2 · Chọn câu hỏi theo thẻ có thể dùng
+
+Nhánh `fix/agent-004-kb-question-gates` từ `develop` tại `2948279`. [Biên bản kiểm Agent 004 và 005](../../reports/vee-question-card-gates.md). API mở phiên và nhận câu trả lời nay dùng bộ chọn KB mẫu trên bản ghim. Q16/Q17/Q19 chỉ phát khi có đáp án có thể đổi thẻ chính. Kiểm cả trường hợp rút K18 sau khi mở Q19, từ chối lượt trả lời cũ và vẫn cho tự mở Q07. M004-06 đạt 6/6 trên mẫu R7 và R8. Không dùng điểm này thay cho M004-02 đo người xem. ASR/OCR và ML/DL thật vẫn theo mốc riêng.
+
 ## Vee V2 · Ngữ cảnh và nghiệm thu Agent 005
 
 Nhánh `test/agent-005-context-metrics` từ `develop` tại `0986d67`. [Biên bản theo M005 và tổng quan 73 chỉ số](../../reports/vee-kb-context.md). Đối chiếu 20 cặp cùng đầu vào và chạy 126/126 ca qua bộ chọn dùng chung với API. Bốn tình huống không có thẻ trên R8 đều giữ đúng trạng thái. R8 đạt 19/19 thẻ đúng và 16/16 ca đủ điều kiện trả đúng thẻ. Thêm ca Q07, Q11 và đổi bản/thu hồi chéo bản trên luồng phát hành K35/K39. Các hồ sơ mẫu và bản kiểm cục bộ dùng dữ liệu dựng.

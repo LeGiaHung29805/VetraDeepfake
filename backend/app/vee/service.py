@@ -4,6 +4,7 @@ import asyncio
 import hmac
 import json
 from dataclasses import asdict, replace
+from functools import cache, partial
 
 from ..access.auth import bearer
 from ..access.scope import owner
@@ -14,7 +15,7 @@ from .api_inputs import initial_scopes, technical, with_current_evidence
 from .api_models import VeeSessionView
 from .bundle import PROFILE, load_bundle
 from .context_questions import OPERATIONS, SOURCE_HINTS, question_for_issue
-from .engine import Scope
+from .engine import Scope, changes_primary_card
 from .protocol import require_protocol
 from .session import Answer, Issue, Session
 
@@ -137,6 +138,25 @@ def _question(questions, issue):
     }
 
 
+def _sample_reader(c, case, state, enabled):
+    # Use one rights snapshot for both the hypothetical choices and the rendered cards.
+    return cache(partial(sample_knowledge.projection, c, case, enabled, state.sample_kb_digest))
+
+
+def _sample_card_ids(sample_reader, scope, action):
+    kb, revoked = sample_reader()
+    return tuple(card["id"] for card in kb.select(scope, action, revoked)) if kb else ()
+
+
+def _active_question_visible(issue, question, winner, scope, select_cards):
+    if winner.action == "PAUSE":
+        return False
+    return not (issue and issue.active and question["card_gates"]) or (
+        issue.action_ref == winner.action_ref
+        and changes_primary_card(scope, winner.action, question, select_cards)
+    )
+
+
 def _view(
     c,
     case,
@@ -148,21 +168,22 @@ def _view(
     sample_kb=False,
     published_kb=False,
     explain_enabled=False,
+    sample_reader=None,
 ):
     current = with_current_evidence(c, case, state)
     hits = current.result(bundle)
     winner = hits[0]
     scopes = current.project(bundle)
     scope = next(item for item in scopes if item.action_ref == winner.action_ref)
+    if sample_reader is None:
+        sample_reader = _sample_reader(c, case, state, sample_kb and not published_kb)
     knowledge = None
     if state.published_kb_id is not None:
         knowledge = published_knowledge.projection(
             c, case, published_kb, state.published_kb_id, scope, winner.action
         )
     else:
-        kb, revoked = sample_knowledge.projection(
-            c, case, sample_kb and not published_kb, state.sample_kb_digest
-        )
+        kb, revoked = sample_reader()
         cards = kb.select(scope, winner.action, revoked) if kb else []
         if cards:
             knowledge = {
@@ -173,9 +194,12 @@ def _view(
                     for card in cards
                 ],
             }
-    active_visible = hits[0].action != "PAUSE"
     questions = {row["id"]: row for row in bundle.questions}
     issue = state.open_issue
+    active_visible = _active_question_visible(
+        issue, questions[issue.question_id] if issue else None, winner, scope,
+        partial(_sample_card_ids, sample_reader),
+    )
     question = (
         _question(questions, issue) if issue and (active_visible or not issue.active) else None
     )
@@ -274,6 +298,7 @@ def start(
     bundle = load_bundle()
     base = initial_scopes(topic) or (Scope("ACT_UNKNOWN"),)
     row = _latest(c, request_id)
+    sample_reader = None
     if row is None:
         pin_risk = defer_risk is not None and case.synthetic
         pilot = (
@@ -282,12 +307,10 @@ def start(
             and explain.ready(c)
             and explain.payment_fixture(c, case)
         )
-        seed = Session(bundle.digest, base, explain_profile=explain.PROFILE if pilot else None)
-        observed = with_current_evidence(c, case, seed)
-        state = replace(
-            Session.start(bundle, observed.base),
-            base=base,
-            explain_profile=seed.explain_profile,
+        seed = Session(
+            bundle.digest,
+            base,
+            explain_profile=explain.PROFILE if pilot else None,
             risk_policy=risk.POLICY if pin_risk else None,
             risk_revision=0 if pin_risk else None,
             sample_kb_digest=sample_knowledge.new_pin(
@@ -295,6 +318,12 @@ def start(
             ),
             published_kb_id=published_knowledge.new_pin(c, case, published_kb),
         )
+        sample_reader = _sample_reader(c, case, seed, sample_kb and not published_kb)
+        observed = with_current_evidence(c, case, seed)
+        opened = Session.start(
+            bundle, observed.base, select_cards=partial(_sample_card_ids, sample_reader)
+        )
+        state = replace(seed, open_issue=opened.open_issue, asked=opened.asked, seen=opened.seen)
         _save(c, request_id, state)
     else:
         state = _decode(row, bundle)
@@ -312,6 +341,7 @@ def start(
         sample_kb=sample_kb,
         published_kb=published_kb,
         explain_enabled=explain_enabled,
+        sample_reader=sample_reader,
     )
 
 
@@ -378,7 +408,8 @@ def command(
         and defer is not None
         and explain.can_reserve(c, case, current, bundle, explain_enabled)
     )
-    updated = _apply(body, current, bundle)
+    sample_reader = _sample_reader(c, case, state, sample_kb and not published_kb)
+    updated = _apply(body, current, bundle, partial(_sample_card_ids, sample_reader))
     updated = replace(updated, base=state.base)
     changed = state.risk_policy == risk.POLICY and risk.evidence_answers(
         state
@@ -402,6 +433,7 @@ def command(
         sample_kb=sample_kb,
         published_kb=published_kb,
         explain_enabled=explain_enabled,
+        sample_reader=sample_reader,
     )
 
 
@@ -464,13 +496,20 @@ def withdraw_explain(
     )
 
 
-def _apply(body, state, bundle):
+def _apply(body, state, bundle, select_cards):
     if body.op == "reopen":
         if not state.finalized:
             raise Problem(409, "VEE_NOT_FINALIZED", current=state.version)
         return state.reopen(bundle, body.expected_version)
     if state.finalized:
         raise Problem(409, "VEE_FINALIZED", current=state.version)
+    issue = state.open_issue
+    active_visible = True
+    if body.op in ("open_context", "answer") and issue and issue.active:
+        question = next(row for row in bundle.questions if row["id"] == issue.question_id)
+        winner = state.result(bundle)[0]
+        scope = next(item for item in state.project(bundle) if item.action_ref == winner.action_ref)
+        active_visible = _active_question_visible(issue, question, winner, scope, select_cards)
     if body.op == "open_context":
         choice = (body.question_id, body.action_ref, body.operation)
         try:
@@ -478,7 +517,7 @@ def _apply(body, state, bundle):
                 bundle,
                 body.expected_version,
                 choice,
-                active_visible=state.result(bundle)[0].action != "PAUSE",
+                active_visible=active_visible,
             )
         except ValueError:
             raise Problem(409, "VEE_CONTEXT_UNAVAILABLE", current=state.version) from None
@@ -489,13 +528,15 @@ def _apply(body, state, bundle):
             raise Problem(422, "VEE_INVALID_SELECTION") from None
     if body.op == "answer":
         if (
-            not state.open_issue
-            or state.open_issue.number != body.issue
-            or (state.open_issue.active and state.result(bundle)[0].action == "PAUSE")
+            not issue
+            or issue.number != body.issue
+            or not active_visible
         ):
             raise Problem(409, "VEE_ISSUE_CLOSED", current=state.version)
         try:
-            return state.answer(bundle, body.expected_version, body.issue, body.selections)
+            return state.answer(
+                bundle, body.expected_version, body.issue, body.selections, select_cards=select_cards
+            )
         except ValueError:
             raise Problem(422, "VEE_INVALID_SELECTION") from None
     if body.op == "retract":

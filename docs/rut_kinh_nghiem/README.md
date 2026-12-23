@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## Vee · Kiểm chung bộ chọn câu và kho tri thức
+
+Phát lại lõi có bộ chọn thẻ nhưng API từng gọi bộ chọn rỗng ở bước mở phiên và trả lời. Dùng ca HTTP đặt nhãn ở lớp dữ kiện và kiểm quyền lúc mở câu, đọc lại và trả lời. Dùng cùng lần đọc kho trong giao dịch để thử đáp án và dựng phản hồi. Khi thu hồi thẻ làm mất lý do hỏi, giữ số câu đã phát và đóng đường gửi đáp án đến muộn. [Biên bản](../../reports/vee-question-card-gates.md).
+
 ## Vee · Đối chiếu ngữ cảnh với bản ghim
 
 Kiểm đổi bản trong lúc Q11 đang mở. Rút nguồn riêng của K35, xác nhận K39 còn hợp lệ, sửa và rút Q11 để phát hiện hồi sinh thẻ cũ, rồi rút nguồn chung trên hồ sơ đã chốt. Đếm precision theo thẻ và recall theo ca đủ điều kiện. Ghi riêng 36 ca quyền mô hình hóa ở hợp đồng vì TEST_R8 cục bộ dùng thẻ dựng và API có quyền hiện chỉ thử nhóm đầu. [Mẫu số và giới hạn](../../reports/vee-kb-context.md).
