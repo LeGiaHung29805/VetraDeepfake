@@ -98,7 +98,7 @@ def test_pending_pause(env, monkeypatch, request):
             assert data["decision"]["action"] == "PAUSE"
             assert data["technical"]["attachment"] == "PENDING"
             assert data["question"] is None and data["asked_count"] == 0
-            assert calls == ["KB"]
+            assert calls == [] and data["knowledge"] is None and data["knowledge_deferred"]
             assert timer.last_ms is not None and costs
             measurement = {
                 "response": timer.last_ms,

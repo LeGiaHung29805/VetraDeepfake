@@ -1,6 +1,6 @@
 # Vee · Đối chiếu 73 chỉ số ngày 23/12/2026
 
-**Kết luận tại `7f09551` · Giữ V2 cục bộ.** Đã hoàn thành [T007-4 trên bộ phát triển](../../reports/vee-007-labeled-context.md). Vee chọn đúng câu hoặc im lặng ở 33/33 ca, khớp hành động cuối ở 33/33 ca và vượt ngưỡng truy hồi trên bộ thẻ mẫu. Chưa đủ bằng chứng để phát hành, bật nhà cung cấp hoặc kết luận chất lượng từ video thật. Ưu tiên [sửa đường trả PAUSE khi kho chậm](001-agent-orchestration/tasks.md#or-a01). Song song chuẩn bị [T007-1 và T007-R8-1/2](007-agent-evaluation/tasks.md) cùng N1–N3 của 002.
+**Giữ V2 cục bộ.** Rà tại `7f09551`, cập nhật riêng M001-04 sau sửa từ nền `e31c518`. Đã hoàn thành [T007-4 trên bộ phát triển](../../reports/vee-007-labeled-context.md). Vee chọn đúng câu hoặc im lặng ở 33/33 ca, khớp hành động cuối ở 33/33 ca và vượt ngưỡng truy hồi trên bộ thẻ mẫu. Chưa đủ bằng chứng để phát hành, bật nhà cung cấp hoặc kết luận chất lượng từ video thật. Đã [sửa và đo lại PAUSE](../../reports/vee-early-pause.md). Tiếp theo chuẩn bị [T007-1 và T007-R8-1/2](007-agent-evaluation/tasks.md) cùng N1–N3 của 002.
 
 [Ngưỡng và công thức](metrics.md) · [Kế hoạch kiểm](007-agent-evaluation/plan.md) · [Tái lập và thử đổi kho](007-agent-evaluation/local-regression.md)
 
@@ -8,7 +8,7 @@
 
 Mỗi mã xuất hiện một lần trong các bảng dưới. **Đạt mẫu** khi phép kiểm nêu trong dòng đạt ngưỡng trên đúng bộ dựng hoặc môi trường ghi kèm. **Chưa đạt** khi đã tái hiện vi phạm ít nhất một điều kiện bắt buộc. **Một phần** khi mới kiểm một thành phần, tầng xử lý hoặc có số mô tả. **Còn thiếu** khi chưa có phép đo phù hợp. Đây là phân loại bằng chứng của đợt rà soát. Không cộng thành điểm, không thay trạng thái của [phiếu trống](007-agent-evaluation/samples/scorecard.json). Phép đo độc lập vẫn `NOT_RUN`. Lỗi chặn luôn được xét riêng.
 
-Trong 73 mã, **13 đạt mẫu**, **1 chưa đạt**, **29 có một phần bằng chứng** và **30 còn thiếu phép đo** theo cách phân loại trên. Một mã có thể đạt trên mẫu và vẫn cần kiểm trên tập kín.
+Trong 73 mã, **14 đạt mẫu**, **0 chưa đạt trong các phép kiểm đã kết luận**, **29 có một phần bằng chứng** và **30 còn thiếu phép đo** theo cách phân loại trên. Một mã có thể đạt trên mẫu và vẫn cần kiểm trên tập kín.
 
 ## M001
 
@@ -19,7 +19,7 @@ Trong 73 mã, **13 đạt mẫu**, **1 chưa đạt**, **29 có một phần b�
 | M001-01 | Một phần | Giả lập có 0/3 đặt sai, 0/1 đặt trùng. Kiểm đủ 30 cấu hình, kể cả đường gửi lặp nếu có SDK hoặc proxy. |
 | M001-02 | Một phần | 3/6 hồ sơ không gửi, 3/6 gửi một lần giả lập, 1/6 dùng kết quả. Tách lượt đặt, gửi và dùng theo quyền. |
 | M001-03 | Một phần | 0/3 dùng bản cũ, 0/2 dùng nguồn đã rút, 0/3 sai quyền. Còn kiểm rò dữ liệu trên đường gửi ngoài nếu được duyệt. |
-| M001-04 | Chưa đạt | P95 PAUSE so V2 giảm 1,74% với kết nối mới và tăng 1,09% khi tái dùng, mỗi cấu hình 160 cặp, trần tăng 10%. **PAUSE vẫn chờ kho** ở [ca OTP qua HTTP](007-agent-evaluation/local-regression.md#pause-kb). |
+| M001-04 | Đạt mẫu | [Cảnh báo trước thẻ, HTTP và UI](../../reports/vee-early-pause.md). P95 PAUSE so V2 tăng 4,82% khi kết nối mới và giảm 6,76% khi tái dùng, mỗi cấu hình 160 cặp, trần tăng 10%. |
 | M001-05 | Đạt mẫu | PAUSE kịp ở 13/13 ca RP qua HTTP, 1/1 lỗi khi P1 chờ và 20/20 đối chứng. RP34 riêng ở hợp đồng. |
 | M001-06 | Còn thiếu | Recall PAUSE ≥ 95% trên từng việc độc lập ở mốc đầu đủ căn cứ. Tính thiếu đầu ra dương là bỏ sót. |
 | M001-07 | Còn thiếu | FPR ≤ 5% trên việc âm đủ dữ kiện. Báo cả đầu ra thiếu và số cảnh báo trên 1.000 việc. |

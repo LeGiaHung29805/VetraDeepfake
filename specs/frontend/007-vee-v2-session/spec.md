@@ -16,7 +16,7 @@ Trên trang chi tiết video, người xem có thể mở phiên xác minh Vee �
 
 Là chủ hồ sơ, tôi muốn xem tình trạng phân tích và hướng dẫn xác minh riêng để biết bước tiếp theo.
 
-1. Khi video đang chạy, trang hiển thị trạng thái chờ. Nếu có căn cứ khẩn, ưu tiên hiển thị PAUSE.
+1. Khi video đang chạy, trang hiển thị trạng thái chờ. Nếu có căn cứ khẩn, ưu tiên hiển thị PAUSE. Khi [API báo knowledge_deferred](../../agent/001-agent-orchestration/contracts/session-api.md#cảnh-báo-pause-trước-khi-đọc-thẻ), hiển thị ngay cảnh báo rồi đọc thẻ ở nền. Lỗi tra thẻ không được gỡ cảnh báo. Lệnh mới hủy đọc nền và mất quyền thì ẩn toàn bộ hồ sơ.
 2. Khi P1 sẵn sàng, giao diện hiện kết quả và phiên bản mô hình theo phản hồi server. Với kết quả thiếu kênh hoặc ABSTAIN, trường điểm còn thiếu hiển thị giải thích theo dữ kiện sẵn có.
 3. Trước khi tạo phiên, người xem có thể chọn chủ đề mã xác thực, thanh toán, cài ứng dụng, yêu cầu chia sẻ màn hình trong tình huống hỗ trợ chưa xác minh, hoặc tiếp tục với dữ kiện hiện có. Chọn chủ đề chỉ mở câu nếu đủ điều kiện. Tải lại một phiên đã tạo sẽ mở phiên đó.
 

@@ -116,11 +116,12 @@ def reserve(c, case, state, issue, scenario):
 def _stale(c, case, state, bundle, row):
     if row.version != state.version or not state.finalized:
         return "STALE_REVISION"
+    # A new PAUSE invalidates the explanation without waiting on the KB lock.
+    if state.explain_profile != row.fixture or evidence_issue(state, bundle) != row.source_issue:
+        return "STALE_REVISION"
     result = lookup(c, case, state)
     if result != "MISS":
         return "SOURCE_REVOKED" if result == "REVOKED" else "STALE_REVISION"
-    if state.explain_profile != row.fixture or evidence_issue(state, bundle) != row.source_issue:
-        return "STALE_REVISION"
     return None
 
 

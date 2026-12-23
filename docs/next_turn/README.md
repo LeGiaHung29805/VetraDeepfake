@@ -1,5 +1,13 @@
 # Tiếp tục train VetraDeepfake
 
+## 23/12/2026 · Vee · M001-04 đạt trên mẫu
+
+Đã tích hợp `docs/agent-metric-review` vào develop tại `e31c518`. Nhánh `fix/agent-001-early-pause` từ mốc này hoàn tất [T001-5/6](../../specs/agent/001-agent-orchestration/tasks.md#or-a01). [Báo cáo và phiếu đo](../../reports/vee-early-pause.md) · [Tổng quan 73 mã](../../specs/agent/metric-review.md). Trả PAUSE trước, tra thẻ trên bản ghim bằng GET bổ sung. Khi cập nhật client, dùng hai hợp đồng OpenAPI mới và giữ đường đọc không chờ kho.
+
+P95 Shadow so với V2 tăng 4,82% khi kết nối mới, giảm 6,76% khi dùng lại, 160 cặp mỗi loại. Đọc lại với cờ EXPLAIN giả lập tăng 3,64% trên 100 cặp. Đều dưới trần tăng 10%. Hồi quy Vee, HTTP nền và hợp đồng đạt 327 ca, ba phép đo tách riêng đều đã chạy đạt. Pydantic cảnh báo alias source_id ở ca EXPLAIN, không làm hỏng kiểm thử. Ca mới phát PAUSE từ câu trả lời được kiểm riêng. Chromium qua HTTPS 2/2, node 23/23, npm test, build, Ruff, 42 tệp gốc và kiểm tĩnh 46 schema qua. Chưa có đo ngoài mẫu.
+
+Tiếp theo N1–N3 của 002, kiểm quyền ở 005 và T007-1 cùng T007-R8-1/2. Không dùng kết quả cục bộ để đóng những phần này. Không đổi cấu hình máy chủ đang chạy, cơ sở dữ liệu thật hay ngưỡng.
+
 ## 23/12/2026 · Vee 001–007 · Rà metric
 
 Nhánh `docs/agent-metric-review` từ `origin/develop` tại `7f09551`. [Bảng 73 mã](../../specs/agent/metric-review.md) ghi 13 đạt trên mẫu, 1 chưa đạt, 29 một phần và 30 thiếu phép đo. T007-4 chỉ hoàn thành trên bộ phát triển. Đã phát lại hai lần cùng kết quả, 223/223 kiểm thử liên quan đạt, 46 cặp schema và 1.471 dòng kiểm tĩnh qua, 42 tệp gốc khớp. Không sửa mã chạy, dữ liệu, ngưỡng hoặc phiếu mẫu.

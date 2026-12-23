@@ -214,6 +214,7 @@ class VeeSessionView(VeeData):
     state: Literal["ACTIVE", "STOPPED", "FINALIZED"]
     asked_count: Annotated[int, Field(ge=0, le=3)]
     technical: VeeTechnical
+    knowledge_deferred: bool = False
     knowledge: VeeSampleKnowledge | VeePublishedKnowledge | None = None
     explanation: VeeExplain | None = None
     decision: VeeAdvice

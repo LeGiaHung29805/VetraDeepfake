@@ -10,7 +10,7 @@
 
 **[Vee V2 · Tiến độ và đánh giá 73 chỉ số ngày 23/12](metric-review.md)**
 
-Đã chạy phiên cục bộ, kiểm 14 luật, ngân hàng câu hỏi, kho mẫu và EXPLAIN giả lập. [T007-4](007-agent-evaluation/tasks.md) có kết quả trên mẫu. [Kế hoạch tiếp theo](007-agent-evaluation/plan.md) ưu tiên kiểm ML0, nhãn độc lập, quyền nguồn và trải nghiệm người xem. **Ưu tiên sửa [PAUSE chờ kho trên ca OTP](007-agent-evaluation/local-regression.md#pause-kb)** trước khi nghiệm thu. Chưa đủ bằng chứng phát hành.
+Đã chạy phiên cục bộ, kiểm 14 luật, ngân hàng câu hỏi, kho mẫu và EXPLAIN giả lập. [T007-4](007-agent-evaluation/tasks.md) có kết quả trên mẫu. [Kế hoạch tiếp theo](007-agent-evaluation/plan.md) ưu tiên kiểm ML0, nhãn độc lập, quyền nguồn và trải nghiệm người xem. [M001-04 đạt trên mẫu sau sửa](../../reports/vee-early-pause.md). Chưa đủ bằng chứng phát hành.
 
 **Phạm vi V2 cục bộ.** Một Vee dùng bảy module. Backend quyết định hành động. Người xem có thể bỏ qua toàn bộ câu hỏi. Chưa phê duyệt phát hành, gọi nhà cung cấp hay thu thập dữ liệu thật.
 

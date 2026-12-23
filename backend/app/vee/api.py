@@ -69,8 +69,10 @@ def mount(
         )
 
     @router.get(PATH, response_model=VeeSessionView)
-    def read_vee_session(request_id: UUID, access: Access):
-        return run(access, service.read, request_id)
+    def read_vee_session(request_id: UUID, access: Access, include_pause_knowledge: bool = False):
+        return run(
+            access, service.read, request_id, include_pause_knowledge=include_pause_knowledge
+        )
 
     @router.post(PATH + "/commands", response_model=VeeSessionView)
     def command_vee_session(

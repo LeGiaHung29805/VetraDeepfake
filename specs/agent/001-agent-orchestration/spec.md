@@ -1,6 +1,6 @@
 # Agent 001 · Điều phối một phiên Vee
 
-**[Tiến độ 23/12 và bằng chứng M001](../metric-review.md#m001)** · API phiên, EXPLAIN giả lập và Shadow đã chạy cục bộ. PAUSE còn chờ kho ở ca OTP. Cần sửa trước khi nghiệm thu M001-04.
+**[Tiến độ 23/12 và bằng chứng M001](../metric-review.md#m001)** · API phiên, EXPLAIN giả lập và Shadow đã chạy cục bộ. M001-04 đạt trên mẫu sau khi tách lượt đọc thẻ khỏi PAUSE.
 
 [Đối chứng ENG03_44](../acceptance44.md) · Kiểm trạng thái chờ, hết lượt, đã chốt và PAUSE trước phát câu. Không dùng trạng thái kiểm tĩnh để mở phiên thật.
 

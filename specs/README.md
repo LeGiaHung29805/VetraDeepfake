@@ -15,7 +15,7 @@ Sau workspace/001 có thể làm song song frontend/001 bằng mẫu và trainin
 
 | Mốc | Đặc tả | Kế hoạch | Công việc | Đầu ra |
 |---|---|---|---|---|
-| 001 | [Vee hỗ trợ xác minh video](agent/001-agent-orchestration/spec.md) | [Plan](agent/001-agent-orchestration/plan.md) | [Tasks](agent/001-agent-orchestration/tasks.md) | [M001](agent/metric-review.md#m001) · API phiên, EXPLAIN giả lập và Shadow đã chạy cục bộ. PAUSE còn chờ kho ở ca OTP. Cần sửa trước khi nghiệm thu M001-04. |
+| 001 | [Vee hỗ trợ xác minh video](agent/001-agent-orchestration/spec.md) | [Plan](agent/001-agent-orchestration/plan.md) | [Tasks](agent/001-agent-orchestration/tasks.md) | [M001](agent/metric-review.md#m001) · API phiên, EXPLAIN giả lập và Shadow đã chạy cục bộ. M001-04 đạt trên mẫu sau khi tách lượt đọc thẻ khỏi PAUSE. |
 | 002 | [Từ điển sự kiện và tiếng Việt](agent/002-agent-data-foundation/spec.md) | [Plan](agent/002-agent-data-foundation/plan.md) | [Tasks](agent/002-agent-data-foundation/tasks.md) | [M002](agent/metric-review.md#m002) · ML0 đã nhận dữ kiện gắn nhãn. Còn N1–N3 và phép đo trích xuất từ đầu vào thực. |
 | 003 | [Luật khuyến nghị và điều kiện dừng](agent/003-agent-rule-base/spec.md) | [Plan](agent/003-agent-rule-base/plan.md) | [Tasks](agent/003-agent-rule-base/tasks.md) | [M003](agent/metric-review.md#m003) · 14 luật khớp 100 ca đối chứng dựng. Cần chấm riêng cảnh báo thừa và thời điểm phải dừng. |
 | 004 | [Ngân hàng câu hỏi xác minh](agent/004-agent-question-bank/spec.md) | [Plan](agent/004-agent-question-bank/plan.md) | [Tasks](agent/004-agent-question-bank/tasks.md) | [M004](agent/metric-review.md#m004) · 18 câu nền, khớp 33/33 quyết định ở bước đầu. Còn so QB-B, thử trình đọc màn hình và hội thoại tự nhiên. |

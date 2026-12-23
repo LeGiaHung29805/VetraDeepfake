@@ -62,6 +62,7 @@ export type Session = {
   state: 'ACTIVE' | 'STOPPED' | 'FINALIZED'
   asked_count: number
   knowledge?: Knowledge | null
+  knowledge_deferred?: boolean
   explanation?: Explanation | null
   decision: VeeAdvice
   question: VeeQuestion | null
@@ -104,10 +105,10 @@ export function useVeeSession(rid: string, user: User, enabled: boolean, jobStat
     setCanRetry(false)
   }, [])
   const read = useCallback(
-    async (signal: AbortSignal) => {
+    async (signal: AbortSignal, includePauseKnowledge = false) => {
       try {
         const session = await call<Session>(
-          path,
+          includePauseKnowledge ? path + '?include_pause_knowledge=true' : path,
           'GET',
           undefined,
           user,
@@ -130,8 +131,10 @@ export function useVeeSession(rid: string, user: User, enabled: boolean, jobStat
       moveFocus?: boolean
       discardPending?: boolean
       background?: boolean
+      includePauseKnowledge?: boolean
     } = {}) => {
       const { intent, moveFocus, discardPending, background = false } = options
+      const supplement = background && options.includePauseKnowledge === true
       if (!enabled || lostAccess.current) return
       if (active.current) {
         if (!active.current.background || background) return
@@ -142,7 +145,7 @@ export function useVeeSession(rid: string, user: User, enabled: boolean, jobStat
       active.current = { controller, background }
       const signal = controller.signal
       if (!background) setBusy(true)
-      setError('')
+      if (!supplement) setError('')
       if (!intent && !current.current) setPhase('loading')
       try {
         const session = intent
@@ -155,7 +158,7 @@ export function useVeeSession(rid: string, user: User, enabled: boolean, jobStat
               undefined,
               signal,
             )
-          : await read(signal)
+          : await read(signal, supplement)
         if (session && session.request_id !== rid) throw new Error('Mã hồ sơ phiên không khớp')
         if (signal.aborted) return
         // Rechecking access on tab return does not settle an interrupted write.
@@ -199,6 +202,12 @@ export function useVeeSession(rid: string, user: User, enabled: boolean, jobStat
           setCanRetry(false)
           setError('Vee chưa ghi lựa chọn này. Hãy kiểm tra lại các mục bạn chọn.')
           if (moveFocus) setFocus((value) => value + 1)
+          return
+        }
+        // A failed optional refresh must never remove the local warning or
+        // keep a card whose current display rights could not be verified.
+        if (supplement && current.current?.decision.action === 'PAUSE') {
+          accept({ ...current.current, knowledge: null, knowledge_deferred: false })
           return
         }
         // For an ambiguous write, keep the exact body and key in memory.
@@ -254,16 +263,24 @@ export function useVeeSession(rid: string, user: User, enabled: boolean, jobStat
     }
   }, [enabled, run])
 
+  // Start the optional read only after React commits the warning. A write,
+  // tab change or loss of access still cancels it via the shared controller.
+  useEffect(() => {
+    if (data?.knowledge_deferred && data.decision.action === 'PAUSE' && !document.hidden)
+      void run({ background: true, includePauseKnowledge: true })
+  }, [data, run])
+
+  const paused = data?.decision.action === 'PAUSE'
   const showingKnowledge = !!data?.knowledge
   const explainStatus = data?.explanation?.status
   useEffect(() => {
     if (!enabled || (!showingKnowledge && explainStatus !== 'PENDING' && explainStatus !== 'READY')) return
     const interval = explainStatus === 'PENDING' ? 250 : 5000
     const timer = window.setInterval(() => {
-      if (!document.hidden) void run({ background: true })
+      if (!document.hidden) void run({ background: true, includePauseKnowledge: paused })
     }, interval)
     return () => window.clearInterval(timer)
-  }, [enabled, showingKnowledge, explainStatus, run])
+  }, [enabled, showingKnowledge, explainStatus, paused, run])
 
   const lastJob = useRef(jobState)
   useEffect(() => {

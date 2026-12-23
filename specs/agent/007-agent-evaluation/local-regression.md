@@ -41,7 +41,9 @@ Các phép đo đọc hiểu với người dùng, so V3, ASR/OCR và đánh gi�
 
 <a id="pause-kb"></a>
 
-## 23/12/2026 · M001-04 và OR-A01 chưa đạt điều kiện không chờ kho
+## 23/12/2026 · M001-04 và OR-A01 trước khi sửa
+
+**[Đã sửa và kiểm lại trên mẫu](../../../reports/vee-early-pause.md)**. Giữ ca dưới đây để đối chiếu mã cũ.
 
 Trên `7f09551`, [đường tạo phản hồi](../../../backend/app/vee/service.py) trong `_view` đã có quyết định từ `current.result` nhưng còn gọi `sample_reader()` trước khi dựng `VeeSessionView`. [Phép đo P95](../../../reports/vee-risk-p95.md) đạt mức tăng tối đa cho phép trên hai cấu hình. Cả hai vế của phép đo đó đều có thể chờ cùng một lần tra kho.
 

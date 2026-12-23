@@ -1,5 +1,11 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 23/12/2026 · OR-A01 sau sửa
+
+Ca mới trên mã cũ dừng ở `PAUSE waited for the card reader`. Dùng sự kiện đồng bộ để phân biệt phản hồi hoàn tất và thời điểm bắt đầu tra kho, tránh ngưỡng mili giây tùy máy. Tách cả việc nạp danh mục mẫu và khóa thu hồi khỏi đường trả cảnh báo. Phiên kho phát hành chỉ ghim ID của bản đã commit. Lần đọc nội dung luôn kiểm lại quyền và thu hồi. Khi cập nhật danh mục mẫu, đối chiếu SAMPLE_DIGEST với TEST_R8 bằng test_pinned_sample_metadata_matches_catalog.
+
+Cảnh báo từ sự kiện OTP của job có thể hiện trước kết quả phiên. [Bài Chromium](../../frontend/tests/vee-v2.mjs) tắt sự kiện trong phản hồi job kiểm soát và đối chiếu chính lời dẫn phiên cùng số câu. Bốn ca local-https lỗi khi gọi Python hệ thống thiếu SQLAlchemy. Đặt thư mục Scripts của môi trường backend lên đầu PATH riêng tiến trình chạy node, kiểm lại 23/23 đạt. [Số đo và các điều kiện](../../reports/vee-early-pause.md).
+
 ## 23/12/2026 · Vee · P95 và thời điểm trả PAUSE
 
 Chênh P95 thấp giữa V2 và Shadow có thể che việc cả hai chờ tra kho. Khi thử mẫu 03-voice chỉ upload thì chưa có căn cứ và trả INSUFFICIENT. Ghi căn cứ OTP từ fixture trước khi worker gắn P1, giữ hàm đọc kho bằng sự kiện rồi quan sát HTTP. Hai lần đều chỉ nhận PAUSE sau khi nhả kho. [Ca tái hiện](../../specs/agent/007-agent-evaluation/local-regression.md#pause-kb) dùng schema thử riêng. Không lấy thời gian giữ giả lập làm SLO.

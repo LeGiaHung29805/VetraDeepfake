@@ -64,6 +64,6 @@ $env:VETRA_RISK_POOL = '1'
 
 ### Đo độ trễ trả PAUSE
 
-[Các phép đo theo cặp](../../../reports/vee-risk-p95.md) tách thời gian lấy kết nối khỏi phần còn lại của POST. Bài đo mặc định 160 cặp mỗi cấu hình, ít nhất 40, bỏ năm cặp làm nóng. Đầu ra cục bộ trong `artifacts/vee-risk` gồm pause.json, pooled.json và hai tệp .samples.json. Mỗi cặp đổi thứ tự bật và tắt. Bài kiểm dừng với lỗi nếu P95 tăng quá 10%, số lần lấy kết nối trên đường phản hồi khác hai, hoặc kết quả trả về khác nhau sau khi bỏ mã hồ sơ.
+[Đo lại sau khi tách lượt đọc thẻ](../../../reports/vee-early-pause.md) · [Các phép đo theo cặp trước đó](../../../reports/vee-risk-p95.md) tách thời gian lấy kết nối khỏi phần còn lại của POST. Bài đo mặc định 160 cặp mỗi cấu hình, ít nhất 40, bỏ năm cặp làm nóng. Đầu ra cục bộ trong `artifacts/vee-risk` gồm pause.json, pooled.json và hai tệp .samples.json. Mỗi cặp đổi thứ tự bật và tắt. Bài kiểm dừng với lỗi nếu P95 tăng quá 10%, số lần lấy kết nối trên đường phản hồi khác hai, hoặc kết quả trả về khác nhau sau khi bỏ mã hồ sơ.
 
 Cổng phục hồi dùng một kết nối riêng. Xác thực và xử lý lệnh Vee dùng chung giao dịch với khóa phiên và người dùng đến lúc kết thúc lệnh. FastAPI đóng giao dịch trước phản hồi bằng `Depends(scope="function")`. Tác vụ Shadow và EXPLAIN phải tự xác thực lại và dùng kết nối mới. Chỉ giữ token ngắn hạn cho tác vụ, không truyền kết nối hay quyền đã kiểm từ lệnh trước.

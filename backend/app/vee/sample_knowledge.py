@@ -8,6 +8,7 @@ from ..storage.db import execute, one, rows
 from ..storage.transactions import Problem, lock
 from .sample_catalog import CURRENT, load_sample_kb
 
+SAMPLE_DIGEST = "7ed1868c4a2c894766558971097da819a856790155766a6fbe16e5031b4a7ba2"
 REASONS = {"SOURCE_WITHDRAWN", "INCORRECT_CONTENT", "EXPIRED"}
 
 
@@ -27,12 +28,9 @@ def allowed(c, case, enabled):
 
 
 def new_pin(c, case, enabled):
-    if not allowed(c, case, enabled):
-        return None
-    try:
-        return load_sample_kb(CURRENT).digest
-    except (OSError, ValueError, KeyError, TypeError):
-        return None
+    # Pin immutable TEST_R8 metadata without loading the catalog on the
+    # warning path. projection() validates the actual content before use.
+    return SAMPLE_DIGEST if allowed(c, case, enabled) else None
 
 
 def namespace(org):
