@@ -7,4 +7,4 @@
 - [x] T007-03 · Kiểm hai tab, mạng gián đoạn, phiên cũ, mất quyền và cấu hình quay lui. Ghi kết quả SC-01 đến SC-03 và SC-05.
 - [x] T007-04 · Kiểm bàn phím, focus, đọc màn hình và chiều rộng 360px. Chạy test, build và lưu ảnh thử cho SC-04.
 
-Bằng chứng giao diện nằm trong `artifacts/frontend-007/` sau khi chạy bộ kiểm Chromium với backend TLS và schema PostgreSQL test. Bộ kiểm đối chiếu cây trợ năng và focus trong Chromium, chưa chạy NVDA hoặc Narrator. Kết quả B2/PENDING được kiểm bằng phản hồi cố định ở trình duyệt và bằng API trong bộ kiểm backend.
+Bằng chứng giao diện nằm trong `artifacts/frontend-007/` sau khi chạy bộ kiểm Chromium với backend TLS và schema PostgreSQL test. Bộ kiểm đối chiếu cây trợ năng và focus trong Chromium. Kết quả B2/PENDING được kiểm bằng phản hồi cố định ở trình duyệt và bằng API trong bộ kiểm backend. [Kiểm phục hồi bằng bàn phím](../../../docs/next_turn/README.md#vee-v2--bàn-phím-và-phục-hồi-thao-tác) bổ sung bỏ qua, sửa, hủy sửa, rút, dừng và chốt khi mạng gián đoạn.

@@ -1,5 +1,19 @@
 # Tiếp tục train VetraDeepfake
 
+## Vee V2 · Bàn phím và phục hồi thao tác
+
+Nhánh `fix/frontend-007-vee-keyboard` từ `develop` tại `8c7ae82`. Đã kiểm phần giao diện của Agent 004 T004-2 và Frontend 007 SC-03/04 với hai hồ sơ mẫu. Dùng Tab, phím mũi tên, Space và Enter ở 360 px và desktop. Tái hiện ba lỗi focus khi gửi gián đoạn, hủy sửa hoặc đọc thẻ chậm. Bản sửa chuyển focus đến nút thử lại hoặc tải trạng thái, đưa focus vào nhóm đáp án khi sửa và trả về nút Sửa khi hủy. Thao tác ghi được ưu tiên hơn lượt đọc nền.
+
+| Thao tác | Gián đoạn đã kiểm | Trạng thái sau thử lại |
+|---|---|---|
+| Bỏ qua Q14 | Trước khi máy chủ ghi | Đóng câu, giữ số câu đã phát, không lưu lựa chọn |
+| Sửa Q11 | Sau khi máy chủ ghi | Lưu lựa chọn mới, K39 về K35, P1 giữ 79% |
+| Rút Q15 | Trước khi máy chủ ghi | Xóa dữ kiện Q15 khỏi hướng dẫn, giữ câu Q07 độc lập |
+| Dừng hỏi | Sau khi máy chủ ghi | Hiện đã dừng, không mở thêm câu chủ động |
+| Chốt | Sau khi máy chủ ghi | Hiện đã chốt và đọc lại đúng sau khi tải trang |
+
+[Bộ kiểm Chromium](../../frontend/tests/vee-v2.mjs) dùng PostgreSQL thử và chạy với cả KB mô phỏng lẫn KB có quyền. Năm thao tác dùng cùng nội dung và khóa chống trùng khi thử lại. Đã kiểm focus, nhãn nút và liên kết mô tả lỗi qua giao diện. Lượt này nghiệm thu lỗi giao diện và cây trợ năng. Phần đọc toàn bộ lựa chọn qua trình đọc màn hình và phép đo trên tập độc lập còn mở.
+
 ## Vee V2 · Khôi phục thao tác sau gián đoạn mạng
 
 Nhánh `fix/frontend-007-vee-recovery` từ `develop` tại `7e7a942`. Đã kiểm các luồng [Frontend 007, SC-02 đến SC-05](../../specs/frontend/007-vee-v2-session/spec.md#tiêu-chí-nghiệm-thu) trên hồ sơ mẫu. Khi mất mạng lúc gửi Q15 rồi quay lại tab, giữ yêu cầu trong bộ nhớ trang, kiểm lại quyền và cho thử lại với cùng dữ liệu và khóa chống trùng. Phần kỹ thuật vẫn xem được khi Vee gián đoạn. Khi máy chủ từ chối quyền, bỏ thao tác đang chờ và ẩn hồ sơ.

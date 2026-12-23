@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## Vee · Focus khi sửa và khi thử lại
+
+Thử bằng bàn phím bắt được ba trường hợp focus về đầu trang. Khi hủy sửa, trả focus về nút mở sửa. Khi lệnh thiếu xác nhận, đưa focus tới nút thử lại có liên kết với thông báo lỗi. Khi bản đọc tri thức chậm, giữ điều khiển bàn phím khả dụng và hủy lượt đọc nền nếu người dùng gửi lệnh. Kiểm cả gián đoạn trước khi lưu và mất phản hồi sau khi lưu để xác nhận dùng lại đúng yêu cầu. [Bàn giao và ma trận kiểm](../next_turn/README.md#vee-v2--bàn-phím-và-phục-hồi-thao-tác).
+
 ## Vee · Thử lại sau khi quay lại tab
 
 Trên hồ sơ mẫu 01, ngắt một POST Q15 rồi kích hoạt đọc lại khi tab lấy focus. Bản cũ xóa thao tác đang chờ trước khi biết máy chủ đã ghi hay chưa. Bản sửa giữ yêu cầu trong bộ nhớ của trang qua lần kiểm quyền và dùng lại đúng khóa khi người dùng bấm thử lại. Đã kiểm trường hợp mất phản hồi sau khi ghi, số câu trả lời không trùng, và luồng ẩn cả nút thử lại lẫn dữ liệu hồ sơ khi GET báo hết quyền.

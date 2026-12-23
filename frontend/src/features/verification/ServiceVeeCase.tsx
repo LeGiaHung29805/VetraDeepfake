@@ -52,15 +52,18 @@ export function ServiceVeeCase({
   const [editIssue, setEditIssue] = useState<number>()
   const player = useRef<HTMLVideoElement>(null)
   const heading = useRef<HTMLHeadingElement>(null)
+  const retryAction = useRef<HTMLButtonElement>(null)
+  const reloadAction = useRef<HTMLButtonElement>(null)
+  const editTrigger = useRef<HTMLButtonElement>(null)
   const startedFocus = session.focus
   useEffect(() => {
-    if (startedFocus) heading.current?.focus()
+    if (startedFocus) (retryAction.current ?? reloadAction.current ?? heading.current)?.focus()
   }, [startedFocus])
 
   if (session.phase === 'denied')
     return (
       <main className="wrap inner">
-        <h1>Hồ sơ không còn khả dụng</h1>
+        <h1 ref={heading} tabIndex={-1}>Hồ sơ không còn khả dụng</h1>
         <p role="alert">Phiên đã hết hạn hoặc bạn cần đăng nhập lại để xác minh quyền xem.</p>
         <a href="#lich-su">Về lịch sử hồ sơ</a>
         <button className="link" onClick={() => location.reload()}>
@@ -167,15 +170,27 @@ export function ServiceVeeCase({
             <Status message="Đang kiểm tra phiên Vee…" />
           ) : (
             <>
-              {session.error && <p role="alert">{session.error}</p>}
+              {session.error && <p id="vee-v2-error" role="alert">{session.error}</p>}
               {session.phase === 'error' && (
                 <div className="actions">
                   {session.pending && (
-                    <button className="primary" disabled={disabled} onClick={session.retry}>
+                    <button
+                      ref={retryAction}
+                      className="primary"
+                      aria-describedby="vee-v2-error"
+                      disabled={disabled}
+                      onClick={session.retry}
+                    >
                       Thử lại thao tác
                     </button>
                   )}
-                  <button className="secondary" disabled={disabled} onClick={session.read}>
+                  <button
+                    ref={reloadAction}
+                    className="secondary"
+                    aria-describedby="vee-v2-error"
+                    disabled={disabled}
+                    onClick={session.read}
+                  >
                     Tải lại phiên Vee
                   </button>
                 </div>
@@ -292,7 +307,10 @@ export function ServiceVeeCase({
                       question={question}
                       disabled={disabled}
                       initial={editQuestion ? editing?.selections : undefined}
-                      cancel={editQuestion ? () => setEditIssue(undefined) : undefined}
+                      cancel={editQuestion ? () => {
+                        setEditIssue(undefined)
+                        editTrigger.current?.focus()
+                      } : undefined}
                       answer={(selections) => {
                         setEditIssue(undefined)
                         session.send({
@@ -333,9 +351,9 @@ export function ServiceVeeCase({
                                 type="button"
                                 className="link"
                                 disabled={disabled}
-                                onClick={() => {
+                                onClick={(event) => {
+                                  editTrigger.current = event.currentTarget
                                   setEditIssue(answer.issue)
-                                  heading.current?.focus()
                                 }}
                               >
                                 Sửa câu trả lời {answer.question_id}
@@ -482,6 +500,11 @@ function Question({
   cancel?: () => void
 }) {
   const [codes, setCodes] = useState<string[]>(initial ?? [])
+  const group = useRef<HTMLFieldSetElement>(null)
+  const isEditing = !!cancel
+  useEffect(() => {
+    if (isEditing) group.current?.focus()
+  }, [isEditing])
   const single = question.max_choices === 1
   function change(code: string, checked: boolean) {
     if (!checked) {
@@ -499,7 +522,12 @@ function Question({
   }
   return (
     <form className="vee-v2-form" onSubmit={submit}>
-      <fieldset disabled={disabled} aria-describedby="vee-v2-why">
+      <fieldset
+        ref={group}
+        tabIndex={-1}
+        disabled={disabled}
+        aria-describedby="vee-v2-why vee-v2-help"
+      >
         <legend>{question.prompt}</legend>
         <p>
           {question.action_ref === 'ACT_CONTEXT'
@@ -507,7 +535,7 @@ function Question({
             : 'Về yêu cầu đang được xét trong hồ sơ.'}
         </p>
         <p id="vee-v2-why">{question.reason}</p>
-        <p>{question.help}</p>
+        <p id="vee-v2-help">{question.help}</p>
         {question.options.map((option) => (
           <label className="vee-v2-choice" key={option.code}>
             <input
