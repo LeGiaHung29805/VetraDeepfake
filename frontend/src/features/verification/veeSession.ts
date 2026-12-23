@@ -92,7 +92,7 @@ export function useVeeSession(rid: string, user: User, enabled: boolean, jobStat
   const [error, setError] = useState('')
   const [canRetry, setCanRetry] = useState(false)
   const [focus, setFocus] = useState(0)
-  const active = useRef<AbortController | null>(null)
+  const active = useRef<{ controller: AbortController; background: boolean } | null>(null)
   const current = useRef<Session | undefined>(undefined)
   const unconfirmed = useRef<Intent | undefined>(undefined)
   const lostAccess = useRef(false)
@@ -125,14 +125,23 @@ export function useVeeSession(rid: string, user: User, enabled: boolean, jobStat
     [path, rid, user.csrf_token],
   )
   const run = useCallback(
-    async (options: { intent?: Intent; moveFocus?: boolean; discardPending?: boolean } = {}) => {
-      if (!enabled || active.current || lostAccess.current) return
-      const { intent, moveFocus, discardPending } = options
+    async (options: {
+      intent?: Intent
+      moveFocus?: boolean
+      discardPending?: boolean
+      background?: boolean
+    } = {}) => {
+      const { intent, moveFocus, discardPending, background = false } = options
+      if (!enabled || lostAccess.current) return
+      if (active.current) {
+        if (!active.current.background || background) return
+        active.current.controller.abort()
+      }
       if (intent) unconfirmed.current = intent
       const controller = new AbortController()
-      active.current = controller
+      active.current = { controller, background }
       const signal = controller.signal
-      setBusy(true)
+      if (!background) setBusy(true)
       setError('')
       if (!intent && !current.current) setPhase('loading')
       try {
@@ -154,6 +163,7 @@ export function useVeeSession(rid: string, user: User, enabled: boolean, jobStat
           setPhase('error')
           setCanRetry(true)
           setError('Vee chưa xác nhận thao tác trước đó. Bạn có thể thử lại hoặc tải trạng thái đã lưu.')
+          if (moveFocus) setFocus((value) => value + 1)
           return
         }
         accept(session)
@@ -181,12 +191,14 @@ export function useVeeSession(rid: string, user: User, enabled: boolean, jobStat
           lostAccess.current = true
           accept(undefined)
           setPhase('denied')
+          if (moveFocus) setFocus((value) => value + 1)
           return
         }
         if (e instanceof ApiError && e.status === 422 && current.current) {
           unconfirmed.current = undefined
           setCanRetry(false)
           setError('Vee chưa ghi lựa chọn này. Hãy kiểm tra lại các mục bạn chọn.')
+          if (moveFocus) setFocus((value) => value + 1)
           return
         }
         // For an ambiguous write, keep the exact body and key in memory.
@@ -195,8 +207,9 @@ export function useVeeSession(rid: string, user: User, enabled: boolean, jobStat
         setPhase('error')
         setCanRetry(!!unconfirmed.current)
         setError(e instanceof ApiError ? e.message : 'Chưa nhận được phản hồi từ Vee.')
+        if (moveFocus) setFocus((value) => value + 1)
       } finally {
-        if (active.current === controller) {
+        if (active.current?.controller === controller) {
           active.current = null
           setBusy(false)
         }
@@ -207,7 +220,7 @@ export function useVeeSession(rid: string, user: User, enabled: boolean, jobStat
 
   useEffect(() => {
     const hide = () => {
-      active.current?.abort()
+      active.current?.controller.abort()
       active.current = null
       current.current = undefined
       setData(undefined)
@@ -216,9 +229,9 @@ export function useVeeSession(rid: string, user: User, enabled: boolean, jobStat
       setPhase(lostAccess.current ? 'denied' : 'loading')
     }
     const recheck = () => {
-      if (document.hidden || active.current || lostAccess.current) return
+      if (document.hidden || (active.current && !active.current.background) || lostAccess.current) return
       hide()
-      void run()
+      void run({ moveFocus: !!unconfirmed.current })
     }
     const visibility = () => (document.hidden ? hide() : recheck())
     const restore = (event: PageTransitionEvent) => {
@@ -232,7 +245,7 @@ export function useVeeSession(rid: string, user: User, enabled: boolean, jobStat
       window.addEventListener('focus', recheck)
     }
     return () => {
-      active.current?.abort()
+      active.current?.controller.abort()
       active.current = null
       document.removeEventListener('visibilitychange', visibility)
       window.removeEventListener('pagehide', hide)
@@ -247,7 +260,7 @@ export function useVeeSession(rid: string, user: User, enabled: boolean, jobStat
     if (!enabled || (!showingKnowledge && explainStatus !== 'PENDING' && explainStatus !== 'READY')) return
     const interval = explainStatus === 'PENDING' ? 250 : 5000
     const timer = window.setInterval(() => {
-      if (!document.hidden) void run()
+      if (!document.hidden) void run({ background: true })
     }, interval)
     return () => window.clearInterval(timer)
   }, [enabled, showingKnowledge, explainStatus, run])
@@ -256,7 +269,7 @@ export function useVeeSession(rid: string, user: User, enabled: boolean, jobStat
   useEffect(() => {
     if (lastJob.current === jobState || busy) return
     lastJob.current = jobState
-    if (current.current) void run()
+    if (current.current) void run({ background: true })
   }, [jobState, busy, run])
 
   return {

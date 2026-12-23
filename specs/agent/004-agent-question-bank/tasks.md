@@ -11,7 +11,7 @@
 Kiểm mẫu tài liệu không đóng các task triển khai.
 
 
-[Đối chứng T004-4](../007-agent-evaluation/local-regression.md) dùng 33 ca ENG03_44. Q07 và Q11 đã nối luồng tự mở, có kiểm lựa chọn Q11 theo thao tác, chặn PARTIAL, không tính thêm lượt và giữ PAUSE. T004-2 còn kiểm bằng trình đọc màn hình độc lập. T004-3 cần ánh xạ QB-B vào tập có nhãn trước khi tính chênh lệch.
+[Đối chứng T004-4](../007-agent-evaluation/local-regression.md) dùng 33 ca ENG03_44. Q07 và Q11 đã nối luồng tự mở, có kiểm lựa chọn Q11 theo thao tác, chặn PARTIAL, không tính thêm lượt và giữ PAUSE. [Phần giao diện của T004-2](../../../docs/next_turn/README.md#vee-v2--bàn-phím-và-phục-hồi-thao-tác) đã kiểm bàn phím và cây trợ năng trong Chromium ở hai hồ sơ mẫu. Phần đọc toàn bộ lựa chọn qua trình đọc màn hình còn mở. T004-3 cần ánh xạ QB-B vào tập có nhãn trước khi tính chênh lệch.
 
 ## Bổ sung trước khi triển khai
 

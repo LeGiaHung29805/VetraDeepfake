@@ -50,6 +50,27 @@ try {
     if (request.method() === 'POST' && /\/(vee\/v2\/sessions|verify\/start)/.test(request.url()))
       writes.push(request)
   })
+  const retryKeyboard = async (name, afterCommit) => {
+    await page.route(
+      '**/vee/v2/sessions/*/commands',
+      async (route) => {
+        if (afterCommit) assert.equal((await route.fetch()).status(), 200)
+        await route.abort('internetdisconnected')
+      },
+      { times: 1 },
+    )
+    const previous = writes.length
+    await keyButton(name)
+    const retry = button('Thử lại thao tác')
+    await retry.waitFor()
+    assert.equal(await retry.evaluate((node) => node === document.activeElement), true)
+    assert.equal(await retry.getAttribute('aria-describedby'), 'vee-v2-error')
+    await page.keyboard.press('Enter')
+    assert.equal(writes.length, previous + 2)
+    const [sent, repeated] = writes.slice(previous)
+    assert.equal(sent.headers()['idempotency-key'], repeated.headers()['idempotency-key'])
+    assert.deepEqual(sent.postDataJSON(), repeated.postDataJSON())
+  }
   await page.goto(origin + '/#dang-ky')
   await page.getByLabel('Tên hiển thị').fill('Frontend 007')
   await page.getByLabel('Tên đăng nhập', { exact: true }).fill('frontend-007')
@@ -150,9 +171,29 @@ try {
       await sampleKnowledge.screenshot({ path: path.join(shots, 'local-q11-k39.png') })
     }
     await advice().getByText('Đã hỏi 1/3 câu', { exact: true }).waitFor()
-    await button('Sửa câu trả lời Q11').click()
-    await progress.getByRole('radio', { name: 'Tôi chưa bắt đầu chuẩn bị', exact: true }).check()
-    await keyButton('Lưu câu trả lời đã sửa')
+    const edit = button('Sửa câu trả lời Q11')
+    await edit.focus()
+    let resumeRead
+    const slowRead = new Promise((resolve) => { resumeRead = resolve })
+    await page.route('**' + sessionPath, async (route) => {
+      await slowRead
+      await route.abort().catch(() => {})
+    }, { times: 1 })
+    try {
+      await page.waitForRequest((request) => request.method() === 'GET' && request.url().endsWith(sessionPath))
+      assert.equal(await edit.isEnabled(), true)
+      await keyFocus('Sửa câu trả lời Q11')
+      await page.keyboard.press('Enter')
+      assert.equal(await progress.evaluate((node) => node === document.activeElement), true)
+      await keyButton('Hủy sửa')
+      await keyFocus('Sửa câu trả lời Q11')
+      await page.keyboard.press('Enter')
+      await progress.getByRole('radio', { name: 'Tôi chưa bắt đầu chuẩn bị', exact: true }).check()
+      // The write must proceed even while the background read is still blocked.
+      await retryKeyboard('Lưu câu trả lời đã sửa', true)
+    } finally {
+      resumeRead()
+    }
     await advice().getByText(cardLabel('K35'), { exact: true }).waitFor()
     await technical.getByText('79%', { exact: true }).waitFor()
   }
@@ -199,7 +240,7 @@ try {
   await page.getByRole('radio', { name: 'Chỉ còn file video', exact: true }).check()
   await keyButton('Gửi câu trả lời')
   await advice().getByText('Q07 · Đã ghi lựa chọn', { exact: true }).waitFor()
-  await button('Rút câu trả lời Q15').click()
+  await retryKeyboard('Rút câu trả lời Q15', false)
   await advice().getByText('Q07 · Đã ghi lựa chọn', { exact: true }).waitFor()
   await advice().getByText('Chưa đủ dữ kiện', { exact: true }).waitFor()
   await technical.getByText('79%', { exact: true }).waitFor()
@@ -284,12 +325,12 @@ try {
   await button('Đã xem hạn lưu, gửi mẫu').click()
   await page.getByLabel('Chủ đề cần xác minh').selectOption('INSTALL')
   await keyButton('Bắt đầu cùng Vee')
-  await keyButton('Bỏ qua')
+  await retryKeyboard('Bỏ qua', false)
   await button('Gửi câu trả lời').waitFor({ state: 'hidden' })
   await advice().getByText('Đã hỏi 1/3 câu', { exact: true }).waitFor()
-  await keyButton('Dừng hỏi')
+  await retryKeyboard('Dừng hỏi', true)
   await advice().getByText('Đã dừng hỏi thêm.', { exact: true }).waitFor()
-  await keyButton('Chốt hướng dẫn')
+  await retryKeyboard('Chốt hướng dẫn', true)
   await advice().getByText('Đã chốt hướng dẫn.', { exact: true }).waitFor()
   await fit()
   await page.goto(jobUrl)
