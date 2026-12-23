@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## Vee · Đối chiếu ngữ cảnh với bản ghim
+
+Kiểm đổi bản trong lúc Q11 đang mở. Rút nguồn riêng của K35, xác nhận K39 còn hợp lệ, sửa và rút Q11 để phát hiện hồi sinh thẻ cũ, rồi rút nguồn chung trên hồ sơ đã chốt. Đếm precision theo thẻ và recall theo ca đủ điều kiện. Ghi riêng 36 ca quyền mô hình hóa ở hợp đồng vì TEST_R8 cục bộ dùng thẻ dựng và API có quyền hiện chỉ thử nhóm đầu. [Mẫu số và giới hạn](../../reports/vee-kb-context.md).
+
 ## Vee · Focus khi sửa và khi thử lại
 
 Thử bằng bàn phím bắt được ba trường hợp focus về đầu trang. Khi hủy sửa, trả focus về nút mở sửa. Khi lệnh thiếu xác nhận, đưa focus tới nút thử lại có liên kết với thông báo lỗi. Khi bản đọc tri thức chậm, giữ điều khiển bàn phím khả dụng và hủy lượt đọc nền nếu người dùng gửi lệnh. Kiểm cả gián đoạn trước khi lưu và mất phản hồi sau khi lưu để xác nhận dùng lại đúng yêu cầu. [Bàn giao và ma trận kiểm](../next_turn/README.md#vee-v2--bàn-phím-và-phục-hồi-thao-tác).

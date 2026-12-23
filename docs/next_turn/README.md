@@ -1,5 +1,11 @@
 # Tiếp tục train VetraDeepfake
 
+## Vee V2 · Ngữ cảnh và nghiệm thu Agent 005
+
+Nhánh `test/agent-005-context-metrics` từ `develop` tại `0986d67`. [Biên bản theo M005 và tổng quan 73 chỉ số](../../reports/vee-kb-context.md). Đối chiếu 20 cặp cùng đầu vào và chạy 126/126 ca qua bộ chọn dùng chung với API. Bốn tình huống không có thẻ trên R8 đều giữ đúng trạng thái. R8 đạt 19/19 thẻ đúng và 16/16 ca đủ điều kiện trả đúng thẻ. Thêm ca Q07, Q11 và đổi bản/thu hồi chéo bản trên luồng phát hành K35/K39. Các hồ sơ mẫu và bản kiểm cục bộ dùng dữ liệu dựng.
+
+Tiếp theo dùng biên bản để theo dõi phép đo còn mở. Giữ tách đánh giá độc lập, nghiệm thu nguồn và quyền thật, hàng thiếu tri thức, ML/DL và ASR/OCR. Không dùng phép đo mẫu làm điều kiện bật phát hành thật.
+
 ## Vee V2 · Bàn phím và phục hồi thao tác
 
 Nhánh `fix/frontend-007-vee-keyboard` từ `develop` tại `8c7ae82`. Đã kiểm phần giao diện của Agent 004 T004-2 và Frontend 007 SC-03/04 với hai hồ sơ mẫu. Dùng Tab, phím mũi tên, Space và Enter ở 360 px và desktop. Tái hiện ba lỗi focus khi gửi gián đoạn, hủy sửa hoặc đọc thẻ chậm. Bản sửa chuyển focus đến nút thử lại hoặc tải trạng thái, đưa focus vào nhóm đáp án khi sửa và trả về nút Sửa khi hủy. Thao tác ghi được ưu tiên hơn lượt đọc nền.

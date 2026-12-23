@@ -254,3 +254,72 @@ def test_source_expiry_on_next_read(env, enable, crew, monkeypatch):
     expired = web.get(path).json()
     assert expired["knowledge"] is None
     assert expired["decision"] == initial["decision"]
+
+
+def test_context_changes_while_published_cards_rotate(env, enable, crew):
+    _, _, publisher = crew
+    first = stage_review(crew, manifest())
+    assert activate(publisher, first, 0)["version"] == 1
+    web, user, _, path = new_uploaded_case(env)
+    assert run_once(env.worker)
+    before = confirmed(web, user, path)
+    assert_card(before, "K35", first)
+
+    source = send(web, user, path, before, "open_context", **option(before, "Q07"))
+    source = answer(web, user, path, source, "FILE")
+    assert source["knowledge"] == before["knowledge"]
+    assert source["source_hint"].startswith("Tìm bản gốc")
+    q11 = send(web, user, path, source, "open_context", **option(source, "Q11"))
+    issue = q11["question"]["issue"]
+
+    second = stage_review(crew, manifest(2))
+    assert activate(publisher, second, 1)["version"] == 2
+    new_path = new_case(web, user, path, "new-release-context")
+    assert_card(confirmed(web, user, new_path), "K35", second, version=2)
+    assert_card(web.get(path).json(), "K35", first)
+
+    # D03 belongs to the pre-action card only. A pending answer may still
+    # make the post-action card eligible, but cannot bring K35 back.
+    command(publisher, "revoke", {"kind": "SOURCE", "target": "D03", "reason": "SOURCE_WITHDRAWN"})
+    current = web.get(path).json()
+    assert current["knowledge"] is None
+    assert current["question"] == q11["question"]
+    assert web.get(new_path).json()["knowledge"] is None
+    payload = cmd_payload(current, "answer", issue=issue, selections=["DONE"])
+    headers = auth_headers(user)
+    command_url = path + "/commands"
+    response = web.post(command_url, json=payload, headers=headers)
+    assert response.status_code == 200, response.text
+    done = response.json()
+    assert_card(done, "K39", first)
+    replay = web.post(command_url, json=payload, headers=headers)
+    assert replay.status_code == 200
+    assert replay.json() == done
+
+    edited = send(web, user, path, done, "replace", issue=issue, selections=["NOT_STARTED"])
+    assert edited["knowledge"] is None
+    retracted = send(web, user, path, edited, "retract", issue=issue)
+    assert retracted["knowledge"] is None
+    assert [item["question_id"] for item in retracted["answers"]] == ["Q15", "Q07"]
+    assert retracted["source_hint"] == source["source_hint"]
+    assert activate(publisher, first, 2, 409)["code"] == "VEE_KB_RIGHTS_UNAVAILABLE"
+
+    final_path = new_case(web, user, path, "finalized-context")
+    assert run_once(env.worker)
+    assert run_once(env.worker)
+    confirmed_latest = confirmed(web, user, final_path)
+    opened = send(
+        web, user, final_path, confirmed_latest, "open_context", **option(confirmed_latest, "Q11")
+    )
+    shared = answer(web, user, final_path, opened, "DONE")
+    assert_card(shared, "K39", second, version=2)
+    final = send(web, user, final_path, shared, "finalize")
+    command(publisher, "revoke", {"kind": "SOURCE", "target": "D02", "reason": "SOURCE_WITHDRAWN"})
+    after = web.get(final_path).json()
+    assert after["knowledge"] is None
+    for field in ("decision", "technical", "answers", "version", "state", "asked_count"):
+        assert after[field] == final[field]
+    for state in (source, q11, current, done, replay.json(), edited, retracted):
+        assert state["technical"] == before["technical"]
+        assert state["decision"] == before["decision"]
+        assert state["asked_count"] == before["asked_count"] == 1
