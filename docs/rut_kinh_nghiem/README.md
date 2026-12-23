@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## Vee · Thử lại sau khi quay lại tab
+
+Trên hồ sơ mẫu 01, ngắt một POST Q15 rồi kích hoạt đọc lại khi tab lấy focus. Bản cũ xóa thao tác đang chờ trước khi biết máy chủ đã ghi hay chưa. Bản sửa giữ yêu cầu trong bộ nhớ của trang qua lần kiểm quyền và dùng lại đúng khóa khi người dùng bấm thử lại. Đã kiểm trường hợp mất phản hồi sau khi ghi, số câu trả lời không trùng, và luồng ẩn cả nút thử lại lẫn dữ liệu hồ sơ khi GET báo hết quyền.
+
 ## 23/12/2026 · Diễn tập m18
 
 [Chạy thử qua trình duyệt](../../reports/vee-shadow-local-m18.md) cho thấy có thể tạo phiên khi P1 PENDING. Đợi P1 gắn rồi đọc lại cùng hồ sơ, không upload lần nữa. Dùng localhost đúng SAN và chứng chỉ có sẵn cho Node. Tránh đặt tên công cụ Python trùng inspect của thư viện chuẩn. Khi so điểm, dùng current_report theo quyền và revision. Chốt không tạo điểm mới.
