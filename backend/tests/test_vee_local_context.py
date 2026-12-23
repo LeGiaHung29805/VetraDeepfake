@@ -99,5 +99,10 @@ def test_synthetic_comparison_keeps_denominators_and_never_labels_independent():
     assert questions["legacy_qb_b"] == "NOT_RUN"
     knowledge = result["knowledge_comparison"]
     assert knowledge["matched"] == {"TEST_R7": 8, "TEST_R8": 16}
+    for release, metrics in knowledge["retrieval"].items():
+        assert metrics["correct_cards"] == metrics["returned_cards"]
+        assert metrics["correct_cases"] == metrics["eligible_cases"] == knowledge["matched"][release]
+        assert metrics["correct_abstentions"] == metrics["ineligible_cases"]
+        assert metrics["eligible_cases"] + metrics["ineligible_cases"] == knowledge["pairs"]
     assert knowledge["action_changes"] == 0 and not knowledge["mismatches"]
     assert result["independent_evaluation"] == "NOT_RUN"

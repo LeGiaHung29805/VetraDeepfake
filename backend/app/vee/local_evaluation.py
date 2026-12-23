@@ -106,6 +106,7 @@ def knowledge_comparison(bundle):
     selectors = {release: demo_selector(release) for release in ("TEST_R7", "TEST_R8")}
     notes = []
     counts = Counter()
+    retrieval = {release: Counter() for release in selectors}
     policy_signals = set().union(*(row["all"] for row in bundle.rules)) | {
         "DISCLOSE",
         "RECOVER",
@@ -122,6 +123,14 @@ def knowledge_comparison(bundle):
             result = evaluate(bundle, (scope,), selector)[0]
             expected = row["before" if release == "TEST_R7" else "after"]
             counts[release + "_matches"] += bool(result.card_ids)
+            actual_cards, expected_cards = set(result.card_ids), set(expected)
+            tally = retrieval[release]
+            tally["correct_cards"] += len(actual_cards & expected_cards)
+            tally["returned_cards"] += len(result.card_ids)
+            tally["correct_cases"] += bool(expected_cards) and actual_cards == expected_cards
+            tally["eligible_cases"] += bool(expected_cards)
+            tally["correct_abstentions"] += not expected_cards and not actual_cards
+            tally["ineligible_cases"] += not expected_cards
             changed = (result.rule, result.action) != (baseline.rule, baseline.action)
             counts["action_changes"] += changed
             if list(result.card_ids) != expected or result.action != row["action"] or changed:
@@ -129,6 +138,7 @@ def knowledge_comparison(bundle):
     return {
         "pairs": len(read_rows(MODULE, "kb_pairs")),
         "matched": {release: counts[release + "_matches"] for release in selectors},
+        "retrieval": {release: dict(tally) for release, tally in retrieval.items()},
         "action_changes": counts["action_changes"],
         "mismatches": notes,
     }

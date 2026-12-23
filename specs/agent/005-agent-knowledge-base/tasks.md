@@ -13,6 +13,8 @@ Phần mô phỏng đã nối qua [API Vee V2](sample-integration.md). Ca mẫu 
 
 [Phát hành có quyền](authorized-release.md) đã có quy trình nhập, duyệt, kích hoạt, ghim, rút và quay lui cho nhóm K35/K39. Bộ kiểm dùng biên nhận giả lập. T005-1 và T005-R8-1 còn phần đối chiếu chứng từ thật và ký duyệt nguồn. T005-3 đã diễn tập nhóm đầu trên schema thử. Đánh giá thực nghiệm M005 tiếp tục theo kế hoạch.
 
+[Biên bản ngữ cảnh và chỉ số](../../../reports/vee-kb-context.md) bổ sung ca đổi bản khi Q11 đang mở, thu hồi ở hai phiên bản, sửa/rút dữ kiện và đối chứng TEST_R7 với TEST_R8. T005-R8-2 đã chạy 126 ca trên bộ chọn thẻ và 36 ca còn ở lớp hợp đồng. Các phần nghiệm thu phát hành ngoài K35/K39 và các phép đo độc lập tiếp tục mở.
+
 **Thử lỗi** · Nguồn mới, trùng, đổi, từ chối, gián đoạn, thu hồi, nội dung có chỉ thị và phản hồi rút đồng ý.
 Kiểm mẫu tài liệu không đóng các task triển khai.
 
