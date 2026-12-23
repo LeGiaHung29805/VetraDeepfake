@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 23/12/2026 · Diễn tập m18
+
+[Chạy thử qua trình duyệt](../../reports/vee-shadow-local-m18.md) cho thấy có thể tạo phiên khi P1 PENDING. Đợi P1 gắn rồi đọc lại cùng hồ sơ, không upload lần nữa. Dùng localhost đúng SAN và chứng chỉ có sẵn cho Node. Tránh đặt tên công cụ Python trùng inspect của thư viện chuẩn. Khi so điểm, dùng current_report theo quyền và revision. Chốt không tạo điểm mới.
+
 ## 23/12/2026 · Tách chi phí kết nối khi đo M001-04
 
 Đo riêng tổng thời gian lấy kết nối mỗi POST và phần còn lại trước khi tính P95. Không cộng hoặc trừ trực tiếp các phân vị. Lượt 40 cặp tái hiện mức tăng +24,11%. Sau khi hợp nhất xác thực và xử lý phiên, kiểm đủ 160 cặp mỗi cấu hình và kiểm commit lỗi phải trả 503, cho phép thử lại và không chạy Shadow. [Kết quả](../../reports/vee-risk-p95.md) ghi cả lượt vượt trần và giới hạn suy rộng.
