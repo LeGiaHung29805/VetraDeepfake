@@ -1,5 +1,9 @@
 # Tiếp tục train VetraDeepfake
 
+## 23/12/2026 · Vee Shadow đã bật trên localhost
+
+Nhánh `docs/agent-001-shadow-local`, mã chạy từ develop `a377441`. [Biên bản m18 và hai phiên chốt](../../reports/vee-shadow-local-m18.md). Đã kiểm sao lưu, nâng public của vetra_test và vetra từ m15 lên m18 và so lại 73 bảng cũ. Trang mẫu https://localhost:8443/#mau dùng V2, TEST_R8, Shadow và fixture. Cờ chỉ đặt cho tiến trình. Nếu khởi động lại, đặt thêm VETRA_WEB_ORIGIN=https://localhost:8443 và VETRA_VEE_V2_SAMPLE_KB=1 cùng [cờ mẫu và Shadow](../../backend/app/vee/README.md#risk-policy-v10-trên-localhost), chạy backend.serve từ bản đã build. Kiểm cổng trước khi chạy. Hai hồ sơ có hạn lưu đến 30/12/2026. Giữ đánh giá độc lập và ML/DL ở mốc sau.
+
 ## 23/12/2026 · Vee M001-04 sau tối ưu
 
 `fix/agent-001-risk-p95` từ `feature/agent-001-risk-shadow` (7e6a672), đích tích hợp `develop`. [Kết quả và cách kiểm](../../reports/vee-risk-p95.md) · [Phiếu 007](../../reports/vee-risk-p95-scorecard.json) · [Số đo từng cặp](../../reports/vee-risk-p95.csv). Cổng phục hồi vẫn riêng, xác thực và xử lý Vee dùng chung giao dịch. Từ ba lần lấy kết nối xuống hai trước khi trả lời. Kiểm lại quyền riêng trong tác vụ nền.
