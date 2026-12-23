@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 24/12/2026 · M01 và nguồn đếm của 008
+
+[Đối chiếu một hồ sơ](../../specs/agent/008-vee-monitoring/quickstart.md) bằng GET operator sau khi chốt. 008 đang lấy finalizations và decision_snapshots của luồng cũ. GET bổ sung trả K06 ở v1, GET thường lại hoãn đọc, không thể dựng lịch sử thẻ từ phiên cuối. Tránh gọi explain.project khi đọc dashboard vì có thể ghi used_at hoặc FALLBACK. Khi chạy ba bộ nền, hai ca Shadow lỗi ở Alembic m01 với `tuple concurrently updated`. Chạy riêng hai ca đạt 2/2. Tránh nâng schema thử đồng thời, không sửa migration để xử lý lỗi này.
+
 ## 23/12/2026 · OR-A01 sau sửa
 
 Ca mới trên mã cũ dừng ở `PAUSE waited for the card reader`. Dùng sự kiện đồng bộ để phân biệt phản hồi hoàn tất và thời điểm bắt đầu tra kho, tránh ngưỡng mili giây tùy máy. Tách cả việc nạp danh mục mẫu và khóa thu hồi khỏi đường trả cảnh báo. Phiên kho phát hành chỉ ghim ID của bản đã commit. Lần đọc nội dung luôn kiểm lại quyền và thu hồi. Khi cập nhật danh mục mẫu, đối chiếu SAMPLE_DIGEST với TEST_R8 bằng test_pinned_sample_metadata_matches_catalog.

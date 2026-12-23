@@ -1,5 +1,9 @@
 # Tiếp tục train VetraDeepfake
 
+## 24/12/2026 · Agent 008 chờ duyệt
+
+Nhánh `feature/agent-008-vee-monitoring` từ `develop@f9b21e0`. [Phiếu M01](../../specs/agent/008-vee-monitoring/quickstart.md) · [Đặc tả](../../specs/agent/008-vee-monitoring/spec.md) · [Kế hoạch](../../specs/agent/008-vee-monitoring/plan.md). Mẫu HTTP trên schema thử riêng đã chốt v2, khớp K06, Shadow NA và RANGE. Cùng hồ sơ trên 008 trả 0 chốt, 0 thẻ. Hồi quy nền 18 đạt, hai lỗi lúc dựng schema chạy lại đạt 2/2. Chưa triển khai. Sau duyệt bắt đầu [T001](../../specs/agent/008-vee-monitoring/tasks.md). Không kích hoạt AUTO_MISS, ML/DL, ASR/OCR hoặc nhà cung cấp.
+
 ## 23/12/2026 · Vee · M001-04 đạt trên mẫu
 
 Đã tích hợp `docs/agent-metric-review` vào develop tại `e31c518`. Nhánh `fix/agent-001-early-pause` từ mốc này hoàn tất [T001-5/6](../../specs/agent/001-agent-orchestration/tasks.md#or-a01). [Báo cáo và phiếu đo](../../reports/vee-early-pause.md) · [Tổng quan 73 mã](../../specs/agent/metric-review.md). Trả PAUSE trước, tra thẻ trên bản ghim bằng GET bổ sung. Khi cập nhật client, dùng hai hợp đồng OpenAPI mới và giữ đường đọc không chờ kho.
