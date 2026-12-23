@@ -1,5 +1,13 @@
 # Tiếp tục train VetraDeepfake
 
+## Vee V2 · Khôi phục thao tác sau gián đoạn mạng
+
+Nhánh `fix/frontend-007-vee-recovery` từ `develop` tại `7e7a942`. Đã kiểm các luồng [Frontend 007, SC-02 đến SC-05](../../specs/frontend/007-vee-v2-session/spec.md#tiêu-chí-nghiệm-thu) trên hồ sơ mẫu. Khi mất mạng lúc gửi Q15 rồi quay lại tab, giữ yêu cầu trong bộ nhớ trang, kiểm lại quyền và cho thử lại với cùng dữ liệu và khóa chống trùng. Phần kỹ thuật vẫn xem được khi Vee gián đoạn. Khi máy chủ từ chối quyền, bỏ thao tác đang chờ và ẩn hồ sơ.
+
+Đối chiếu ở 360 px và desktop bằng Chromium. Ca 01 lưu đúng một Q15, chuyển K35 → K39 → K35 khi trả lời rồi rút Q11, giữ P1 79% và đọc lại sau chốt. Ca 03 hiện PAUSE với 0 câu hỏi chủ động. [Kiểm thử trình duyệt](../../frontend/tests/vee-v2.mjs) bao gồm mất kết nối trước khi ghi và mất phản hồi sau khi ghi.
+
+Tiếp theo, nghiệm thu Question Bank 004 trên bàn phím và trình đọc màn hình thực tế, rồi lập bảng đối chiếu nguồn, quyền, bản phát hành và thu hồi cho từng nhóm KB trong 005. Tách kết quả mẫu với nhóm phát hành. Phần tự diễn giải khi KB thiếu thẻ thuộc OR-T1–T4 và FX-T1–T3, đang chờ duyệt thiết kế sau bản Shadow và pilot đã duyệt.
+
 ## 23/12/2026 · Vee Shadow đã bật trên localhost
 
 Nhánh `docs/agent-001-shadow-local`, mã chạy từ develop `a377441`. [Biên bản m18 và hai phiên chốt](../../reports/vee-shadow-local-m18.md). Đã kiểm sao lưu, nâng public của vetra_test và vetra từ m15 lên m18 và so lại 73 bảng cũ. Trang mẫu https://localhost:8443/#mau dùng V2, TEST_R8, Shadow và fixture. Cờ chỉ đặt cho tiến trình. Nếu khởi động lại, đặt thêm VETRA_WEB_ORIGIN=https://localhost:8443 và VETRA_VEE_V2_SAMPLE_KB=1 cùng [cờ mẫu và Shadow](../../backend/app/vee/README.md#risk-policy-v10-trên-localhost), chạy backend.serve từ bản đã build. Kiểm cổng trước khi chạy. Hai hồ sơ có hạn lưu đến 30/12/2026. Giữ đánh giá độc lập và ML/DL ở mốc sau.

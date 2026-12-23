@@ -77,9 +77,26 @@ try {
   await fit()
   await page.screenshot({ path: path.join(shots, '360px-question.png'), fullPage: true })
 
-  // Let the server commit once, then drop only the browser response.
+  // Disconnect before the write, then return to the tab without losing the pending choice.
+  const commandPattern = '**' + sessionPath + '/commands'
+  await page.route(commandPattern, (route) => route.abort('internetdisconnected'), { times: 1 })
+  await question.getByRole('radio', { name: 'Có', exact: true }).focus()
+  await page.keyboard.press('Space')
+  await button('Gửi câu trả lời').focus()
+  await page.keyboard.press('Enter')
+  await button('Thử lại thao tác').waitFor()
+  const recheck = page.waitForResponse(
+    (response) => response.request().method() === 'GET' && response.url().endsWith(sessionPath),
+  )
+  await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+  assert.equal((await recheck).status(), 200)
+  await page.getByText('Vee chưa xác nhận thao tác trước đó.', { exact: false }).waitFor()
+  await button('Thử lại thao tác').waitFor()
+  await technical.getByText('79%', { exact: true }).waitFor()
+
+  // Let the retry commit once, then drop only the browser response.
   await page.route(
-    '**' + sessionPath + '/commands',
+    commandPattern,
     async (route) => {
       const response = await route.fetch()
       assert.equal(response.status(), 200)
@@ -87,21 +104,20 @@ try {
     },
     { times: 1 },
   )
-  await question.getByRole('radio', { name: 'Có', exact: true }).focus()
-  await page.keyboard.press('Space')
-  await button('Gửi câu trả lời').focus()
-  await page.keyboard.press('Enter')
-  await button('Thử lại thao tác').waitFor()
-  await technical.getByText('79%', { exact: true }).waitFor()
+  await button('Thử lại thao tác').click()
+  await page.getByText('Chưa nhận được phản hồi từ Vee.', { exact: true }).waitFor()
   await button('Thử lại thao tác').click()
   await advice().getByText('Cần xác minh', { exact: true }).waitFor()
   const commands = writes.filter((r) => r.url().endsWith('/commands'))
-  assert.equal(commands.length, 2)
-  assert.equal(commands[0].headers()['idempotency-key'], commands[1].headers()['idempotency-key'])
-  assert.deepEqual(commands[0].postDataJSON(), commands[1].postDataJSON())
+  assert.equal(commands.length, 3)
+  for (const request of commands.slice(1)) {
+    assert.equal(request.headers()['idempotency-key'], commands[0].headers()['idempotency-key'])
+    assert.deepEqual(request.postDataJSON(), commands[0].postDataJSON())
+  }
 
   await page.reload()
   await advice().getByText('Q15 · Đã ghi lựa chọn', { exact: true }).waitFor()
+  assert.equal(await advice().getByText('Q15 · Đã ghi lựa chọn', { exact: true }).count(), 1)
   await technical.getByText('79%', { exact: true }).waitFor()
   const sampleKnowledge = page.getByRole('region', { name: 'Tri thức mô phỏng' })
   if (revocation && !authorized) {

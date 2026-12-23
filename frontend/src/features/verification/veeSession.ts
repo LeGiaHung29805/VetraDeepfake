@@ -90,16 +90,18 @@ export function useVeeSession(rid: string, user: User, enabled: boolean, jobStat
   const [data, setData] = useState<Session>()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
-  const [pending, setPending] = useState<Intent>()
+  const [canRetry, setCanRetry] = useState(false)
   const [focus, setFocus] = useState(0)
   const active = useRef<AbortController | null>(null)
   const current = useRef<Session | undefined>(undefined)
+  const unconfirmed = useRef<Intent | undefined>(undefined)
   const lostAccess = useRef(false)
   const accept = useCallback((session: Session | undefined) => {
     current.current = session
     setData(session)
     setPhase(session ? 'ready' : 'new')
-    setPending(undefined)
+    unconfirmed.current = undefined
+    setCanRetry(false)
   }, [])
   const read = useCallback(
     async (signal: AbortSignal) => {
@@ -123,8 +125,10 @@ export function useVeeSession(rid: string, user: User, enabled: boolean, jobStat
     [path, rid, user.csrf_token],
   )
   const run = useCallback(
-    async (intent?: Intent, moveFocus = false) => {
+    async (options: { intent?: Intent; moveFocus?: boolean; discardPending?: boolean } = {}) => {
       if (!enabled || active.current || lostAccess.current) return
+      const { intent, moveFocus, discardPending } = options
+      if (intent) unconfirmed.current = intent
       const controller = new AbortController()
       active.current = controller
       const signal = controller.signal
@@ -145,6 +149,13 @@ export function useVeeSession(rid: string, user: User, enabled: boolean, jobStat
           : await read(signal)
         if (session && session.request_id !== rid) throw new Error('Mã hồ sơ phiên không khớp')
         if (signal.aborted) return
+        // Rechecking access on tab return does not settle an interrupted write.
+        if (!intent && !discardPending && unconfirmed.current) {
+          setPhase('error')
+          setCanRetry(true)
+          setError('Vee chưa xác nhận thao tác trước đó. Bạn có thể thử lại hoặc tải trạng thái đã lưu.')
+          return
+        }
         accept(session)
         if (moveFocus) setFocus((value) => value + 1)
       } catch (e) {
@@ -173,6 +184,8 @@ export function useVeeSession(rid: string, user: User, enabled: boolean, jobStat
           return
         }
         if (e instanceof ApiError && e.status === 422 && current.current) {
+          unconfirmed.current = undefined
+          setCanRetry(false)
           setError('Vee chưa ghi lựa chọn này. Hãy kiểm tra lại các mục bạn chọn.')
           return
         }
@@ -180,7 +193,7 @@ export function useVeeSession(rid: string, user: User, enabled: boolean, jobStat
         current.current = undefined
         setData(undefined)
         setPhase('error')
-        setPending(intent)
+        setCanRetry(!!unconfirmed.current)
         setError(e instanceof ApiError ? e.message : 'Chưa nhận được phản hồi từ Vee.')
       } finally {
         if (active.current === controller) {
@@ -198,7 +211,7 @@ export function useVeeSession(rid: string, user: User, enabled: boolean, jobStat
       active.current = null
       current.current = undefined
       setData(undefined)
-      setPending(undefined)
+      setCanRetry(false)
       setBusy(false)
       setPhase(lostAccess.current ? 'denied' : 'loading')
     }
@@ -251,25 +264,28 @@ export function useVeeSession(rid: string, user: User, enabled: boolean, jobStat
     busy,
     data,
     error,
-    pending: !!pending,
+    pending: canRetry,
     focus,
-    read: () => void run(undefined, true),
+    read: () => void run({ moveFocus: true, discardPending: true }),
     retry: () => {
-      if (pending) void run(pending, true)
+      if (canRetry && unconfirmed.current) void run({ intent: unconfirmed.current, moveFocus: true })
     },
     start: (topic: VeeTopic | null) => {
       if (phase === 'new' && !current.current)
-        void run({ path, body: { topic }, key: crypto.randomUUID() }, true)
+        void run({ intent: { path, body: { topic }, key: crypto.randomUUID() }, moveFocus: true })
     },
     withdrawExplanation: () => {
       if (current.current?.explanation?.status !== 'READY') return
-      void run({ path: path + '/explanation/withdraw', key: crypto.randomUUID(), body: {} }, true)
+      void run({
+        intent: { path: path + '/explanation/withdraw', key: crypto.randomUUID(), body: {} },
+        moveFocus: true,
+      })
     },
     send: (command: Command) => {
       const session = current.current
       if (!session || phase !== 'ready') return
-      void run(
-        {
+      void run({
+        intent: {
           path: path + '/commands',
           key: crypto.randomUUID(),
           body: {
@@ -279,8 +295,8 @@ export function useVeeSession(rid: string, user: User, enabled: boolean, jobStat
             client_event_id: crypto.randomUUID(),
           },
         },
-        true,
-      )
+        moveFocus: true,
+      })
     },
   }
 }
