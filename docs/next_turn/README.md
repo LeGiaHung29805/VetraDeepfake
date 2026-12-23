@@ -1,5 +1,11 @@
 # Tiếp tục train VetraDeepfake
 
+## 23/12/2026 · Risk Policy v1.0 đã duyệt công thức
+
+Tiếp tục docs/agent-orchestrator-review từ 03da21d. [Risk Score 70/30](../../specs/agent/001-agent-orchestration/risk-score.md) và [Orchestrator](../../specs/agent/001-agent-orchestration/orchestrator.md) đã ghi chế độ Shadow, nhãn mức do 003 chọn và tám chỉ số M001-05–12. Chờ xem bản đặc tả trước khi nối vào ứng dụng. Chưa merge develop.
+
+Kiểm tài liệu đạt 36 ca RP, 14 luật, 6 điểm biên, 11 đối chứng âm và dải B0–B3. Bộ tổng hợp đạt 46 cặp schema, 1.471 dòng và 73 mã chỉ số. Đối chiếu 12 đáp án H và liên kết, kiểm 42 tệp gốc, compileall training và build frontend đạt. Kiểm tích hợp H01–12, độ trễ và đánh giá độc lập vẫn chờ.
+
 ## 23/12/2026 · Đối chiếu FIN19 và thang hậu quả của Vetra
 
 Tiếp tục docs/agent-orchestrator-review từ 4736492. [Đề xuất hậu quả](../../specs/agent/001-agent-orchestration/risk-score.md) dẫn mã FIN19 d6c4926f, bổ sung H01–H12 cho OR-A26. Chờ duyệt thử ngoại tuyến. Kiểm tĩnh tham chiếu FIN19, 12 ca mới, 24 ca cũ, 14 luật, 45 cặp schema cùng 1.427 dòng, 42 tệp gốc, compileall và build frontend đạt. Chưa có kết quả thử điểm trên dữ liệu thật hoặc thẩm định trọng số cho Vetra.

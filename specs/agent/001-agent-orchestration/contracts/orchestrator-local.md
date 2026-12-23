@@ -16,6 +16,10 @@ Chế độ do backend ghim cho hồ sơ thử mới, có công tắc dừng. V�
 
 Giao diện AUTO_MISS dùng lệnh trả lời và chốt thông thường, bỏ lựa chọn giải thích lúc chốt. Dùng `explanation` hiện có để đọc PENDING, READY hoặc FALLBACK kể cả trước chốt. Khi chưa đặt lượt, trả trạng thái trống theo V2. Nếu tắt chế độ trong lúc chờ, hủy giao hoặc loại kết quả đến muộn. Khi bật lại, chỉ xét sự kiện mới đủ điều kiện và còn ngân sách. GET chỉ đọc. Trường `explain` của client cũ không được cấp lượt hoặc chọn kết quả trong AUTO_MISS. Thử lỗi bằng fixture phía máy chủ. Giữ đường thu hồi, quyền chủ hồ sơ và CSRF. Giới hạn localhost, 0 gửi mạng. Cấu hình thật cần duyệt riêng cả quyền gửi và hạn mức.
 
+## Bản chiếu Shadow
+
+[Hợp đồng Risk Policy v1.0](../data-model.md#risk-policy-v10) áp dụng bên trong sau bước 003. Khi tạo phiên mới, ghim phiên bản nếu được bật. Sau khi ghi dữ kiện, tính trên ảnh chụp cùng revision. READ, TECHNICAL_READY hay EXPLAIN_RESULT không kích hoạt điểm mới. Khi REPLACE, RETRACT hoặc REVOKE làm mất căn cứ, vô hiệu kết quả phụ thuộc trước khi xét bản mới. Bản không tương thích, sai quyền hoặc hết hiệu lực không tạo kết quả sử dụng được. Không chờ kết quả khi trả V2. Chỉ nhận kết quả còn đúng khóa, chế độ và quyền. Khi tắt chế độ, bỏ qua kết quả đang chờ. Chưa có thay đổi schema HTTP hoặc lưu trữ ứng dụng trong bản duyệt.
+
 ## Giao diện dữ liệu
 
 Ảnh chụp nội bộ chỉ có hiệu lực với một hồ sơ gốc và tổ chức. Backend tạo ảnh chụp từ bản đã ghim và căn cứ đã kiểm. Đường HTTP V2 tiếp tục dùng kiểu hiện hành. Bảng dưới là ràng buộc để triển khai nội bộ sau duyệt.
@@ -215,7 +219,7 @@ Không coi ô `knowledge: null` là một trạng thái tra cứu. Nếu cả vi
 | OR-A23 | [24 ca theo nhóm](../scenarios.md), chạy ở tầng phù hợp. | Đối chiếu tín hiệu, Rule, mức, tra kho, số lượt, lý do từ chối. Tách ca kiểm 003 khỏi phiên qua API. | OR-03/04/05/06/11 |
 | OR-A24 | Với C1–D4, mỗi ca hai lời đúng khác nhau và hai lỗi giữ nguyên refs. | Nhận đủ 16 bản đúng, loại 16 bản sai. Đo thêm tập chữ lạ. Một biến thể trên một hồ sơ thử. | OR-06/10/12 |
 | OR-A25 | Chèn số liệu, lời khuyên, tên riêng, URL, câu mơ hồ, ref thừa, sai loại, văn bản quá hạn mức hoặc mảng rỗng. | Về V2, không ghi đầu ra thô. Thu hồi khi đang mở hồ sơ và thử đọc lại. | OR-01/08/12 |
-| OR-A26 | [Bốn đối chứng cảnh báo](../risk-score.md#bốn-đối-chứng-bắt-buộc), đổi P1, thẻ, đầu ra LLM và đọc lại. Kiểm riêng [H01–H12 ngoại tuyến](../risk-score.md#ca-đối-chiếu-cho-or-a26). | 0 đổi mức khi cùng dữ kiện. 0 phát khẩn lặp. Rút PRESS đúng phạm vi làm đổi hướng dẫn. 12/12 ca hậu quả đúng, 0 ảnh hưởng điều phối do điểm thử. | OR-02/03/11 |
+| OR-A26 | [Bốn đối chứng cảnh báo](../risk-score.md#bốn-đối-chứng-bắt-buộc), đổi P1, thẻ, đầu ra LLM và đọc lại. Kiểm [RP01–36 và H01–12](../risk-score.md#ca-đối-chiếu-cho-or-a26), trùng khóa, dữ kiện đến muộn, phiên cũ và tắt Shadow. | 0 đổi mức khi cùng dữ kiện. 0 phát khẩn lặp. Rút PRESS đúng phạm vi làm đổi hướng dẫn. Đúng 100% đáp án và chuyển trạng thái hợp lệ theo tầng. P95 Shadow ≤ 50 ms. 0 ảnh hưởng điều phối, 0 lộ điểm qua HTTP hay prompt. | OR-02/03/11 |
 | OR-A27 | Hai tiến trình tranh quyền giao. Đổi định dạng cũ và mới, mất từ điển kiểm hoặc nguồn trước trả lời. | Tối đa một giao. Từ chối định dạng lạ. Chỉ chiếu nội dung đã kiểm còn quyền. | OR-07/08/09/12 |
 | OR-A28 | So cùng ca giữa V2, pilot mã câu và FLEX_V1. | Tách số liệu local khỏi đánh giá người dùng. Báo đủ mẫu số, tỷ lệ đúng, fallback, thời gian và lượt dùng. | OR-10/12 |
 

@@ -9,6 +9,12 @@ python -B specs/agent/validate_review.py
 git diff --check
 ```
 
+## Risk Policy v1.0
+
+Lệnh trên tự chạy [bộ kiểm Shadow ngoại tuyến](check_risk_policy.py) với [schema](001-agent-orchestration/contracts/risk_policy.schema.json) và [36 ca](001-agent-orchestration/samples/risk_policy.json). Kiểm luật thắng qua 003, phép tính 70/30, mọi mã Q11, điểm nền, hai cận, ca thiếu loại, mâu thuẫn và NA. So khớp từng dòng RP với bảng trong [Risk Score](001-agent-orchestration/risk-score.md#ca-đối-chiếu-cho-or-a26). Kiểm ngưỡng 0, 34, 35, 69, 70, 100, dải điểm B0–B3 khi đủ loại, cùng 11 đối chứng âm về thao tác, tiến độ, xung đột và trường ngoại lai.
+
+Bản hiện hành gồm 46 cặp schema, 1.471 dòng và 73 mã chỉ số. Phần tăng gồm 36 ca RP và tám hàng scorecard RISK_V1. Kết quả kiểm tĩnh độc lập với trạng thái NOT_RUN của scorecard. H01–H12, HTTP, độ trễ thực, nhãn chuyên gia và thử tải thuộc bước sau. Biên bản bên dưới giữ số liệu lịch sử.
+
 ## Biên bản 21/12/2026 · ENG03_44
 
 [Ma trận và cách đọc các ca nền](acceptance44.md) · [Bộ kiểm riêng cho ENG03_44](check_eng03.py) · [Danh mục câu nền](004-agent-question-bank/catalog44.md)

@@ -1,6 +1,6 @@
 # Agent 007 · Đánh giá độc lập và điều kiện phát hành
 
-[Đối chứng ENG03_44](../acceptance44.md) · Giữ 33 ca ENG03_44 tách khỏi 60 ca QB-C.2. Đây là phép kiểm tài liệu. Không đưa kết quả này vào phiếu đo 65 chỉ số.
+[Đối chứng ENG03_44](../acceptance44.md) · Giữ 33 ca ENG03_44 tách khỏi 60 ca QB-C.2. Đây là phép kiểm tài liệu. Không đưa kết quả này vào phiếu đo 73 chỉ số.
 
 **ENG03 v4.4 · Dự thảo chờ duyệt** · [Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M007](../metrics.md#m007) · [60 ca](../examples.md)
 

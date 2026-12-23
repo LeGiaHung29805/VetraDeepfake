@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vetra Risk Policy v1.0 · Shadow",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "vee-review/0.4"
+    },
+    "scope": {
+      "const": "DRAFT_ONLY"
+    },
+    "kind": {
+      "const": "risk_policy"
+    },
+    "locale": {
+      "const": "vi"
+    },
+    "policy": {
+      "const": "VETRA_RISK_1.0"
+    },
+    "mode": {
+      "const": "SHADOW"
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^RP[0-9]{2}$"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "signals": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "enum": [
+                "AUTH",
+                "PAY",
+                "FIRST",
+                "APP",
+                "PRESS",
+                "MISMATCH",
+                "UNVERIFIED_ORIGIN",
+                "CONFLICT",
+                "QUOTE_ONLY",
+                "NO_CONTENT"
+              ]
+            }
+          },
+          "operation": {
+            "enum": [
+              "AUTH",
+              "PAY",
+              "FIRST",
+              "INSTALL_REQUEST",
+              "SCREEN_REQUEST",
+              "NONE"
+            ]
+          },
+          "progress": {
+            "enum": [
+              "NOT_STARTED",
+              "PREPARING",
+              "PARTIAL",
+              "DONE",
+              "UNASKED",
+              "SKIP",
+              "UNKNOWN"
+            ]
+          },
+          "divisible": {
+            "type": "boolean"
+          },
+          "expected": {
+            "type": "object",
+            "properties": {
+              "rule": {
+                "type": "string",
+                "pattern": "^R(0[1-9]|1[0-4])$"
+              },
+              "band": {
+                "enum": [
+                  "HIGH",
+                  "MEDIUM",
+                  null
+                ]
+              },
+              "base": {
+                "enum": [
+                  70,
+                  35,
+                  null
+                ]
+              },
+              "status": {
+                "enum": [
+                  "EXACT",
+                  "RANGE",
+                  "BASE_ONLY",
+                  "CONFLICT",
+                  "NA"
+                ]
+              },
+              "low": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 100
+              },
+              "high": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 100
+              }
+            },
+            "required": [
+              "rule",
+              "band",
+              "base",
+              "status",
+              "low",
+              "high"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "description",
+          "signals",
+          "operation",
+          "progress",
+          "divisible",
+          "expected"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "format",
+    "scope",
+    "kind",
+    "locale",
+    "policy",
+    "mode",
+    "items"
+  ],
+  "additionalProperties": false
+}

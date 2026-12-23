@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 23/12/2026 · Phân biệt điểm nền và điểm đủ thành phần
+
+Khi so B0–B3, phải tính cả mức tối thiểu của loại thao tác. Với 60/40, VERIFY tối đa 70 và PAUSE đủ loại tối thiểu 73⅓. Dùng ngưỡng 70 của v1.0 cho 60/40 sẽ xếp sai một số ca VERIFY. [Bộ kiểm](../../specs/agent/check_risk_policy.py) so các cận bằng số nguyên. Điểm nền thiếu thành phần, khoảng và NA được kiểm riêng. Đối chiếu tài liệu không thay thế đo ứng dụng.
+
 ## 23/12/2026 · Điểm hậu quả và mức cảnh báo
 
 Đối chiếu mã và sổ quyết định FIN19 cùng phiên bản. Phân biệt phê duyệt hướng chính sách với cấu hình thực thi. [H04 và H06](../../specs/agent/001-agent-orchestration/risk-score.md#ca-đối-chiếu-cho-or-a26) giúp phát hiện việc dùng nhầm mức tiếp xúc làm mức khẩn. Giữ tiến độ chưa rõ thành khoảng, tránh suy đã thiệt hại chỉ từ Q11.

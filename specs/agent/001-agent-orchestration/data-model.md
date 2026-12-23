@@ -27,3 +27,19 @@ Gói vee-review/0.4 chỉ dùng duyệt nội bộ. Không đưa trực tiếp v
 | Decision.action | PAUSE, VERIFY, INSUFFICIENT, NO_MATCH từ [003](../003-agent-rule-base/data-model.md), theo action_ref. |
 | Lookup.status, Lookup.reason | [Trạng thái tra cứu KB](contracts/orchestrator-local.md#trạng-thái-tra-cứu-kb). Chỉ MISS với NO_CARD có thể đặt tự động. |
 | Attempt.state, Attempt.guidance_revision, Attempt.evidence_revision | Trạng thái theo [vòng đời 001](explain.md#thao-tác-của-người-dùng-và-vòng-đời-lượt) với thời điểm kích hoạt mới. Tại tối đa một lần RESERVED, ghim hai revision từ cùng giao dịch. Khi đổi căn cứ liên quan, kết quả cũ mất hiệu lực. |
+
+## Risk Policy v1.0
+
+[Đặc tả điểm](risk-score.md) · [Schema kiểm tĩnh](contracts/risk_policy.schema.json) · [36 đầu vào và đáp án](samples/risk_policy.json) · [Bộ kiểm](../check_risk_policy.py)
+
+| Trường trong đề xuất Shadow | Ý nghĩa và giới hạn |
+|---|---|
+| RiskSnapshot.policy, RiskSnapshot.mode | VETRA_RISK_1.0, SHADOW. Phiên cũ thiếu policy không tự gắn bản mới. |
+| RiskSnapshot.action_ref, RiskSnapshot.evidence_revision | Lấy từ bản chụp đã kiểm quyền cùng khóa tổ chức, hồ sơ và bản ghim 003. Ghi một lần cho từng thao tác chuẩn hóa và revision. |
+| RiskSnapshot.operation | AUTH, PAY, FIRST, INSTALL_REQUEST, SCREEN_REQUEST hoặc NONE khi thiếu loại. Khi PAY và FIRST cùng một khoản, chọn FIRST để mô tả khoản trả trước, dùng luật thắng của 003. |
+| RiskSnapshot.progress | Q11 hiệu lực cùng thao tác. NOT_STARTED, PREPARING, DONE, UNKNOWN, SKIP, UNASKED. PARTIAL chỉ ở ca hợp đồng được phép chia phần. NONE đi cùng UNASKED. |
+| RiskResult.rule, RiskResult.band, RiskResult.base | Mã luật thắng R01–14. HIGH và 70 cho PAUSE, MEDIUM và 35 cho VERIFY. Cả band và base trống cho R13–14. |
+| RiskResult.status | EXACT, RANGE, BASE_ONLY, CONFLICT hoặc NA theo thứ tự ưu tiên ở [bảng trạng thái](risk-score.md#ngưỡng-và-trường-hợp-thiếu-dữ-kiện). Trạng thái tính điểm tách khỏi hành động. |
+| RiskResult.low, RiskResult.high | Hai số nguyên 0–100 bằng nhau khi EXACT, chênh 10 khi RANGE, cùng null ở ba trạng thái khác. Lưu lý do và tham chiếu dữ kiện được phép trong báo cáo nội bộ. |
+
+Mẫu kiểm tĩnh chứa policy và mode ở cấp tệp. Mỗi dòng dùng id đại diện một ảnh chụp, description chỉ để đọc, signals là mã cùng việc sau chuẩn hóa. QUOTE_ONLY mô phỏng chỉ có lời trích dẫn, không tạo tín hiệu dương. divisible biểu diễn quyền dùng PARTIAL cho mẫu chia được. expected là đáp án để kiểm, tách khỏi đầu vào. Hợp đồng mẫu đóng để loại P1, text thô của người dùng, score do client cung cấp, thẻ, số dư và kết quả LLM. H01–H12 kiểm thêm vòng đời ở tầng tích hợp sau duyệt.

@@ -14,9 +14,9 @@
 [OR-T1 đến OR-T4](orchestrator.md#lộ-trình-sau-khi-duyệt) là kế hoạch đề xuất để duyệt. [OR-A01 đến OR-A28](contracts/orchestrator-local.md#ma-trận-nghiệm-thu-được-đề-xuất) là ma trận kiểm mới.
 
 - [ ] OR-T1 · OR-01/02/07/09. Ghim [Session.explain_mode, Session.explain_format](data-model.md#ràng-buộc-điều-phối-lần-3), kiểm phiên cũ và quyền trên HTTP.
-- [ ] OR-T2 · OR-02/03/04/07/11. Kiểm hai luồng, [Session.asked_count, Decision.action](data-model.md#ràng-buộc-điều-phối-lần-3), nhãn cảnh báo và đọc lại.
+- [ ] OR-T2 · OR-02/03/04/07/11. Kiểm hai luồng, [Session.asked_count, Decision.action](data-model.md#ràng-buộc-điều-phối-lần-3), nhãn cảnh báo và đọc lại. Ghim [RiskSnapshot.policy, RiskSnapshot.operation, RiskSnapshot.progress, RiskResult.status, RiskResult.low, RiskResult.high](data-model.md#risk-policy-v10) cho Shadow sau khi được duyệt triển khai.
 - [ ] OR-T3 · OR-05/06/08/12. Tích hợp [Lookup.status, Lookup.reason, Attempt.state, Attempt.guidance_revision, Attempt.evidence_revision](data-model.md#ràng-buộc-điều-phối-lần-3), một lượt AUTO_MISS với FLEX_V1, chốt, thu hồi và dự phòng.
-- [ ] OR-T4 · OR-01–12. Chạy 28 nhóm nghiệm thu, gồm 24 tình huống tại OR-A23 và [12 ca hậu quả](risk-score.md#ca-đối-chiếu-cho-or-a26) ngoại tuyến tại OR-A26. Đối chiếu độ trễ, chi phí và chất lượng với V2 và pilot. Đánh dấu phần cần dữ liệu thật riêng.
+- [ ] OR-T4 · OR-01–12. Chạy 28 nhóm nghiệm thu, gồm 24 tình huống tại OR-A23 và [RP01–36 và H01–12](risk-score.md#ca-đối-chiếu-cho-or-a26) tại OR-A26. Kiểm Shadow theo [M001-05–12](../metrics.md#risk-policy-v10). Đối chiếu độ trễ, chi phí và chất lượng với V2 và pilot. Đánh dấu phần cần dữ liệu thật riêng.
 
 T001-1 và T001-2 đã có [API phiên Vee v2](contracts/session-api.md) và [bộ kiểm HTTP/PostgreSQL](../../../backend/tests/test_vee_session_api.py) cho luồng cục bộ. Đã kiểm P1 đến muộn, phiên bản lệnh, hai tab, phản hồi gửi lại và mất quyền. Lượt hồi quy chung ngày 21/12/2026 đạt 102/102. Phần gọi dịch vụ ngoài và chỉ số thực nghiệm theo T001-3 và T001-4 vẫn chờ.
 

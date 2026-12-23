@@ -1,0 +1,672 @@
+{
+  "format": "vee-review/0.4",
+  "scope": "DRAFT_ONLY",
+  "kind": "risk_policy",
+  "locale": "vi",
+  "policy": "VETRA_RISK_1.0",
+  "mode": "SHADOW",
+  "items": [
+    {
+      "id": "RP01",
+      "description": "Người thân nhờ chuyển tiền, chưa bắt đầu",
+      "signals": [
+        "PAY"
+      ],
+      "operation": "PAY",
+      "progress": "NOT_STARTED",
+      "divisible": false,
+      "expected": {
+        "rule": "R06",
+        "band": "MEDIUM",
+        "base": 35,
+        "status": "EXACT",
+        "low": 55,
+        "high": 55
+      }
+    },
+    {
+      "id": "RP02",
+      "description": "Cùng yêu cầu, đang chuẩn bị chuyển",
+      "signals": [
+        "PAY"
+      ],
+      "operation": "PAY",
+      "progress": "PREPARING",
+      "divisible": false,
+      "expected": {
+        "rule": "R06",
+        "band": "MEDIUM",
+        "base": 35,
+        "status": "EXACT",
+        "low": 58,
+        "high": 58
+      }
+    },
+    {
+      "id": "RP03",
+      "description": "Đã xác nhận bị ép chuyển ngay, chưa làm",
+      "signals": [
+        "PAY",
+        "PRESS"
+      ],
+      "operation": "PAY",
+      "progress": "NOT_STARTED",
+      "divisible": false,
+      "expected": {
+        "rule": "R02",
+        "band": "HIGH",
+        "base": 70,
+        "status": "EXACT",
+        "low": 90,
+        "high": 90
+      }
+    },
+    {
+      "id": "RP04",
+      "description": "Đã chuyển theo yêu cầu bị thúc ép",
+      "signals": [
+        "PAY",
+        "PRESS"
+      ],
+      "operation": "PAY",
+      "progress": "DONE",
+      "divisible": false,
+      "expected": {
+        "rule": "R02",
+        "band": "HIGH",
+        "base": 70,
+        "status": "EXACT",
+        "low": 100,
+        "high": 100
+      }
+    },
+    {
+      "id": "RP05",
+      "description": "Yêu cầu đọc OTP, chưa cung cấp",
+      "signals": [
+        "AUTH"
+      ],
+      "operation": "AUTH",
+      "progress": "NOT_STARTED",
+      "divisible": false,
+      "expected": {
+        "rule": "R01",
+        "band": "HIGH",
+        "base": 70,
+        "status": "EXACT",
+        "low": 90,
+        "high": 90
+      }
+    },
+    {
+      "id": "RP06",
+      "description": "Yêu cầu đọc OTP, đã cung cấp",
+      "signals": [
+        "AUTH"
+      ],
+      "operation": "AUTH",
+      "progress": "DONE",
+      "divisible": false,
+      "expected": {
+        "rule": "R01",
+        "band": "HIGH",
+        "base": 70,
+        "status": "EXACT",
+        "low": 100,
+        "high": 100
+      }
+    },
+    {
+      "id": "RP07",
+      "description": "Đề nghị cài ứng dụng, chưa cài",
+      "signals": [
+        "APP"
+      ],
+      "operation": "INSTALL_REQUEST",
+      "progress": "NOT_STARTED",
+      "divisible": false,
+      "expected": {
+        "rule": "R08",
+        "band": "MEDIUM",
+        "base": 35,
+        "status": "EXACT",
+        "low": 45,
+        "high": 45
+      }
+    },
+    {
+      "id": "RP08",
+      "description": "Bị thúc ép cài, đã cài",
+      "signals": [
+        "APP",
+        "PRESS"
+      ],
+      "operation": "INSTALL_REQUEST",
+      "progress": "DONE",
+      "divisible": false,
+      "expected": {
+        "rule": "R04",
+        "band": "HIGH",
+        "base": 70,
+        "status": "EXACT",
+        "low": 90,
+        "high": 90
+      }
+    },
+    {
+      "id": "RP09",
+      "description": "Đặt cọc nhận việc, chưa làm",
+      "signals": [
+        "FIRST"
+      ],
+      "operation": "FIRST",
+      "progress": "NOT_STARTED",
+      "divisible": false,
+      "expected": {
+        "rule": "R07",
+        "band": "MEDIUM",
+        "base": 35,
+        "status": "EXACT",
+        "low": 55,
+        "high": 55
+      }
+    },
+    {
+      "id": "RP10",
+      "description": "Đang chuẩn bị đặt cọc",
+      "signals": [
+        "FIRST"
+      ],
+      "operation": "FIRST",
+      "progress": "PREPARING",
+      "divisible": false,
+      "expected": {
+        "rule": "R07",
+        "band": "MEDIUM",
+        "base": 35,
+        "status": "EXACT",
+        "low": 58,
+        "high": 58
+      }
+    },
+    {
+      "id": "RP11",
+      "description": "Bị ép đặt cọc để giữ suất, chưa làm",
+      "signals": [
+        "FIRST",
+        "PRESS"
+      ],
+      "operation": "FIRST",
+      "progress": "NOT_STARTED",
+      "divisible": false,
+      "expected": {
+        "rule": "R05",
+        "band": "HIGH",
+        "base": 70,
+        "status": "EXACT",
+        "low": 90,
+        "high": 90
+      }
+    },
+    {
+      "id": "RP12",
+      "description": "Đã cọc theo yêu cầu thúc ép",
+      "signals": [
+        "FIRST",
+        "PRESS"
+      ],
+      "operation": "FIRST",
+      "progress": "DONE",
+      "divisible": false,
+      "expected": {
+        "rule": "R05",
+        "band": "HIGH",
+        "base": 70,
+        "status": "EXACT",
+        "low": 100,
+        "high": 100
+      }
+    },
+    {
+      "id": "RP13",
+      "description": "Chia sẻ màn hình, chưa rõ tiến độ",
+      "signals": [
+        "APP"
+      ],
+      "operation": "SCREEN_REQUEST",
+      "progress": "UNKNOWN",
+      "divisible": false,
+      "expected": {
+        "rule": "R08",
+        "band": "MEDIUM",
+        "base": 35,
+        "status": "RANGE",
+        "low": 45,
+        "high": 55
+      }
+    },
+    {
+      "id": "RP14",
+      "description": "Đã thanh toán QR ở cửa hàng, không có dấu hiệu khác",
+      "signals": [
+        "PAY"
+      ],
+      "operation": "PAY",
+      "progress": "DONE",
+      "divisible": false,
+      "expected": {
+        "rule": "R06",
+        "band": "MEDIUM",
+        "base": 35,
+        "status": "EXACT",
+        "low": 65,
+        "high": 65
+      }
+    },
+    {
+      "id": "RP15",
+      "description": "Phim AI chỉ trích dẫn lời xin OTP",
+      "signals": [
+        "QUOTE_ONLY"
+      ],
+      "operation": "NONE",
+      "progress": "UNASKED",
+      "divisible": false,
+      "expected": {
+        "rule": "R14",
+        "band": null,
+        "base": null,
+        "status": "NA",
+        "low": null,
+        "high": null
+      }
+    },
+    {
+      "id": "RP16",
+      "description": "Đoạn mờ, chưa có nội dung hữu ích",
+      "signals": [
+        "NO_CONTENT"
+      ],
+      "operation": "NONE",
+      "progress": "UNASKED",
+      "divisible": false,
+      "expected": {
+        "rule": "R13",
+        "band": null,
+        "base": null,
+        "status": "NA",
+        "low": null,
+        "high": null
+      }
+    },
+    {
+      "id": "RP17",
+      "description": "Có yêu cầu thanh toán, xác nhận khác tên người nhận",
+      "signals": [
+        "PAY",
+        "MISMATCH"
+      ],
+      "operation": "PAY",
+      "progress": "PREPARING",
+      "divisible": false,
+      "expected": {
+        "rule": "R03",
+        "band": "HIGH",
+        "base": 70,
+        "status": "EXACT",
+        "low": 93,
+        "high": 93
+      }
+    },
+    {
+      "id": "RP18",
+      "description": "Chỉ có lời thúc ép, thiếu thao tác",
+      "signals": [
+        "PRESS"
+      ],
+      "operation": "NONE",
+      "progress": "UNASKED",
+      "divisible": false,
+      "expected": {
+        "rule": "R09",
+        "band": "MEDIUM",
+        "base": 35,
+        "status": "BASE_ONLY",
+        "low": null,
+        "high": null
+      }
+    },
+    {
+      "id": "RP19",
+      "description": "Chỉ còn căn cứ khác tên độc lập",
+      "signals": [
+        "MISMATCH"
+      ],
+      "operation": "NONE",
+      "progress": "UNASKED",
+      "divisible": false,
+      "expected": {
+        "rule": "R10",
+        "band": "MEDIUM",
+        "base": 35,
+        "status": "BASE_ONLY",
+        "low": null,
+        "high": null
+      }
+    },
+    {
+      "id": "RP20",
+      "description": "Chỉ có nguồn đáng ngờ",
+      "signals": [
+        "UNVERIFIED_ORIGIN"
+      ],
+      "operation": "NONE",
+      "progress": "UNASKED",
+      "divisible": false,
+      "expected": {
+        "rule": "R11",
+        "band": "MEDIUM",
+        "base": 35,
+        "status": "BASE_ONLY",
+        "low": null,
+        "high": null
+      }
+    },
+    {
+      "id": "RP21",
+      "description": "Xung đột độc lập, chỉ kiểm ở tầng luật",
+      "signals": [
+        "CONFLICT"
+      ],
+      "operation": "NONE",
+      "progress": "UNASKED",
+      "divisible": false,
+      "expected": {
+        "rule": "R12",
+        "band": "MEDIUM",
+        "base": 35,
+        "status": "CONFLICT",
+        "low": null,
+        "high": null
+      }
+    },
+    {
+      "id": "RP22",
+      "description": "Người dùng phủ nhận yêu cầu chia sẻ đã quan sát",
+      "signals": [
+        "APP",
+        "CONFLICT"
+      ],
+      "operation": "SCREEN_REQUEST",
+      "progress": "UNKNOWN",
+      "divisible": false,
+      "expected": {
+        "rule": "R08",
+        "band": "MEDIUM",
+        "base": 35,
+        "status": "CONFLICT",
+        "low": null,
+        "high": null
+      }
+    },
+    {
+      "id": "RP23",
+      "description": "Chưa tự mở Q11 cho khoản thanh toán",
+      "signals": [
+        "PAY"
+      ],
+      "operation": "PAY",
+      "progress": "UNASKED",
+      "divisible": false,
+      "expected": {
+        "rule": "R06",
+        "band": "MEDIUM",
+        "base": 35,
+        "status": "RANGE",
+        "low": 55,
+        "high": 65
+      }
+    },
+    {
+      "id": "RP24",
+      "description": "Sau RP23, xác nhận bị ép trả ngay",
+      "signals": [
+        "PAY",
+        "PRESS"
+      ],
+      "operation": "PAY",
+      "progress": "UNASKED",
+      "divisible": false,
+      "expected": {
+        "rule": "R02",
+        "band": "HIGH",
+        "base": 70,
+        "status": "RANGE",
+        "low": 90,
+        "high": 100
+      }
+    },
+    {
+      "id": "RP25",
+      "description": "Sau RP24, trả lời đã chuyển",
+      "signals": [
+        "PAY",
+        "PRESS"
+      ],
+      "operation": "PAY",
+      "progress": "DONE",
+      "divisible": false,
+      "expected": {
+        "rule": "R02",
+        "band": "HIGH",
+        "base": 70,
+        "status": "EXACT",
+        "low": 100,
+        "high": 100
+      }
+    },
+    {
+      "id": "RP26",
+      "description": "Sau RP25, rút bằng chứng thúc ép duy nhất",
+      "signals": [
+        "PAY"
+      ],
+      "operation": "PAY",
+      "progress": "DONE",
+      "divisible": false,
+      "expected": {
+        "rule": "R06",
+        "band": "MEDIUM",
+        "base": 35,
+        "status": "EXACT",
+        "low": 65,
+        "high": 65
+      }
+    },
+    {
+      "id": "RP27",
+      "description": "Sau RP26, rút trả lời về tiến độ",
+      "signals": [
+        "PAY"
+      ],
+      "operation": "PAY",
+      "progress": "UNASKED",
+      "divisible": false,
+      "expected": {
+        "rule": "R06",
+        "band": "MEDIUM",
+        "base": 35,
+        "status": "RANGE",
+        "low": 55,
+        "high": 65
+      }
+    },
+    {
+      "id": "RP28",
+      "description": "Cùng khoản cọc thể hiện cả trả tiền và trả trước",
+      "signals": [
+        "PAY",
+        "FIRST",
+        "PAY"
+      ],
+      "operation": "FIRST",
+      "progress": "DONE",
+      "divisible": false,
+      "expected": {
+        "rule": "R06",
+        "band": "MEDIUM",
+        "base": 35,
+        "status": "EXACT",
+        "low": 65,
+        "high": 65
+      }
+    },
+    {
+      "id": "RP29",
+      "description": "Bỏ qua tiến độ khi có yêu cầu tiết lộ bí mật",
+      "signals": [
+        "AUTH"
+      ],
+      "operation": "AUTH",
+      "progress": "SKIP",
+      "divisible": false,
+      "expected": {
+        "rule": "R01",
+        "band": "HIGH",
+        "base": 70,
+        "status": "RANGE",
+        "low": 90,
+        "high": 100
+      }
+    },
+    {
+      "id": "RP30",
+      "description": "Đang chuẩn bị chia sẻ màn hình",
+      "signals": [
+        "APP"
+      ],
+      "operation": "SCREEN_REQUEST",
+      "progress": "PREPARING",
+      "divisible": false,
+      "expected": {
+        "rule": "R08",
+        "band": "MEDIUM",
+        "base": 35,
+        "status": "EXACT",
+        "low": 48,
+        "high": 48
+      }
+    },
+    {
+      "id": "RP31",
+      "description": "Chỉ biết yêu cầu thao tác thiết bị, chưa rõ loại",
+      "signals": [
+        "APP"
+      ],
+      "operation": "NONE",
+      "progress": "UNASKED",
+      "divisible": false,
+      "expected": {
+        "rule": "R08",
+        "band": "MEDIUM",
+        "base": 35,
+        "status": "BASE_ONLY",
+        "low": null,
+        "high": null
+      }
+    },
+    {
+      "id": "RP32",
+      "description": "Thúc ép thao tác thiết bị, chưa rõ loại",
+      "signals": [
+        "APP",
+        "PRESS"
+      ],
+      "operation": "NONE",
+      "progress": "UNASKED",
+      "divisible": false,
+      "expected": {
+        "rule": "R04",
+        "band": "HIGH",
+        "base": 70,
+        "status": "BASE_ONLY",
+        "low": null,
+        "high": null
+      }
+    },
+    {
+      "id": "RP33",
+      "description": "Mẫu hợp đồng khoản trả góp, đã thực hiện một phần",
+      "signals": [
+        "PAY"
+      ],
+      "operation": "PAY",
+      "progress": "PARTIAL",
+      "divisible": true,
+      "expected": {
+        "rule": "R06",
+        "band": "MEDIUM",
+        "base": 35,
+        "status": "EXACT",
+        "low": 62,
+        "high": 62
+      }
+    },
+    {
+      "id": "RP34",
+      "description": "Mẫu hợp đồng cọc nhiều đợt có thúc ép, đã trả một phần",
+      "signals": [
+        "FIRST",
+        "PRESS"
+      ],
+      "operation": "FIRST",
+      "progress": "PARTIAL",
+      "divisible": true,
+      "expected": {
+        "rule": "R05",
+        "band": "HIGH",
+        "base": 70,
+        "status": "EXACT",
+        "low": 97,
+        "high": 97
+      }
+    },
+    {
+      "id": "RP35",
+      "description": "Cùng yêu cầu OTP còn bằng chứng dương và phủ nhận",
+      "signals": [
+        "AUTH",
+        "CONFLICT"
+      ],
+      "operation": "AUTH",
+      "progress": "UNKNOWN",
+      "divisible": false,
+      "expected": {
+        "rule": "R01",
+        "band": "HIGH",
+        "base": 70,
+        "status": "CONFLICT",
+        "low": null,
+        "high": null
+      }
+    },
+    {
+      "id": "RP36",
+      "description": "Đã chia sẻ màn hình, chưa có xác nhận cài đặt",
+      "signals": [
+        "APP"
+      ],
+      "operation": "SCREEN_REQUEST",
+      "progress": "DONE",
+      "divisible": false,
+      "expected": {
+        "rule": "R08",
+        "band": "MEDIUM",
+        "base": 35,
+        "status": "EXACT",
+        "low": 55,
+        "high": 55
+      }
+    }
+  ]
+}

@@ -26,7 +26,7 @@ Người xem nhận được hướng dẫn ngay cả khi không trả lời câ
 
 ### Phạm vi lần 3
 
-[EXPLAIN của 001](explain.md) dùng FLEX_V1 để diễn giải khi thiếu thẻ. Rule 003 giữ toàn quyền cảnh báo. [Nghiên cứu điểm rủi ro](risk-score.md) đề nghị nhãn hành động và lý do có nguồn, kèm thử nghiệm ngoại tuyến thang hậu quả theo loại thao tác và tiến độ. Thử nghiệm chỉ đọc tình huống mẫu. [24 tình huống](scenarios.md) là các ca duyệt thiết kế. Đối chiếu OR-01–12 và FX-01–05 trước triển khai.
+[EXPLAIN của 001](explain.md) dùng FLEX_V1 để diễn giải khi thiếu thẻ. Rule 003 giữ toàn quyền cảnh báo. [Risk Policy v1.0](risk-score.md) đã duyệt công thức 70/30 trên thang 100, thử Shadow với snapshot sau quyết định. [Hợp đồng và trạng thái](data-model.md#risk-policy-v10) tách điểm theo thao tác và phiên bản khỏi hành động của 003. [24 tình huống](scenarios.md) là các ca duyệt thiết kế. Đối chiếu OR-01–12 và FX-01–05 trước triển khai.
 
 ## Tình huống nghiệm thu
 
@@ -40,6 +40,8 @@ Hai tab cùng chốt một hồ sơ. Tab đến sau đọc bản cục bộ, kh�
 | M001-02 | Phân bố số lần gọi | request_id có 0 hoặc 1 lần gửi / toàn bộ request_id, tách đủ điều kiện, đặt chỗ, gửi và kết quả được dùng | báo cả hai, ưu tiên 0 nếu chất lượng tương đương |
 | M001-03 | Lộ dữ liệu, sử dụng kết quả cũ hoặc sai quyền | số vi phạm / số lần thử từng lỗi | 0 từng loại |
 | M001-04 | Độ trễ đến hành động đầu tiên | P50 và P95 từ lúc có bằng chứng, tách PAUSE | PAUSE không chờ KB hoặc LLM, P95 không tăng quá 10% so V2 |
+
+[M001-05–12](../metrics.md#risk-policy-v10) bổ sung tám chỉ số cho Risk Policy, bao gồm độ chính xác, độ trễ Shadow, bất biến và đánh giá chuyên gia.
 
 [Quyết định thiết kế](research.md) · [Danh sách duyệt](checklists/requirements.md)
 
