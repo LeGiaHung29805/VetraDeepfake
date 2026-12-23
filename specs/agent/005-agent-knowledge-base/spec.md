@@ -1,10 +1,12 @@
 # Agent 005 · Tri thức, thu thập và phát hành
 
+**[Tiến độ 23/12 và bằng chứng M005](../metric-review.md#m005)** · Đã thử TEST_R8 và quyền mô phỏng cho K35/K39. Chưa đủ chứng từ phát hành thật.
+
 [Đối chứng ENG03_44](../acceptance44.md) · Kiểm NAME và NAME_EXTRA trước khi dùng K08. Kiểm SCREEN, SCREEN_PRESS và SCREEN_BANK trước khi ghép APP với thẻ cài đặt. Điều kiện áp dụng cho cả thẻ chính lẫn thẻ bổ trợ.
 
 **ENG03 12 · Tra cứu cục bộ, không gọi LLM.** Kiểm quyền, điều kiện, loại trừ và nguồn trên bản ghim. MATCH dùng thẻ với mẫu và trích dẫn. HINT còn thiếu dữ kiện chỉ gợi ý câu 004. MISS khi chưa đủ căn cứ hoặc chưa có hướng dẫn phù hợp. 001 chỉ xét EXPLAIN trong trường hợp thứ hai khi đủ mọi điều kiện. Thu hồi, cách ly, tra lỗi phải có trạng thái riêng. Tần suất gặp chủ đề giúp sắp thứ tự biên tập. Tăng người dùng không tự động tăng MATCH.
 
-**ENG03 v4.4 · Dự thảo chờ duyệt** · [Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M005](../metrics.md#m005) · [Đọc 40 thẻ](catalog.md)
+**ENG03 v4.4** · [Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M005](../metrics.md#m005) · [Đọc 40 thẻ](catalog.md)
 
 Vee có thể cập nhật kiến thức thường xuyên mà vẫn biết điều gì đã được kiểm tra, ai được phép dùng và khi nào phải rút.
 
@@ -51,8 +53,12 @@ Tra RECOVER + FIRST ở TEST_R3, R4 và R5. Chỉ R4 cho K05. Thu hồi K05 sau 
 
 Mỗi thẻ cần bài báo và nguồn chính thức hoặc nghiên cứu gốc hỗ trợ đúng phần dùng. Kiểm phạm vi theo quốc gia, nền tảng, thời điểm và mức độ độc lập. Không tự chứng nhận một bài báo là bằng chứng của video người dùng. K04 không hoạt động. K05 chỉ cho kiểm dương ở TEST_R4. TEST_R7 tiếp tục loại cả hai thẻ. Thiếu quyền hoặc nguồn bị rút thì không sử dụng câu diễn giải phụ thuộc. [Xem thay đổi từng thẻ](verification.md).
 
-## R8 · Phạm vi chờ duyệt
+## R8 · Phạm vi thiết kế
 
 Áp dụng [FR-R8-01 đến 03](release-r8.md) cho kiểm nguồn và điều kiện dùng K23–K40. Áp dụng [FR-GAP-01 đến 04](gaps.md) cho đề xuất thiếu tri thức sau phiên. Không có đường ghi thẳng từ phản hồi tới kho tra cứu. Kiểm riêng M005-06 đến M005-13.
 
 [Phiếu duyệt chung](../review-r8.md) · [Chỉ tiêu và phép so](../metrics.md#r8)
+
+## Đề xuất bổ sung khi nghiệm thu
+
+T005-R8-1/2 · Đối chiếu [review_register](data-model.md#r8--phân-quyền) với từng khẳng định và chứng từ. Chuyển 36 ca hết hạn hoặc thiếu quyền sang kiểm đường đọc thực với bản thử có kiểm quyền. Ghi mã thẻ, bản ghim, quyền, thời điểm và lý do ẩn. Xác minh khi mở, đọc lại, trả lời muộn và quay lui, kể cả nội dung, URL và cache. Một lần lộ chặn bản liên quan. Khóa riêng kỳ vọng R7/R8 trước khi chấm và đối chiếu cả thẻ chính, thẻ bổ trợ, thứ tự và trường hợp phải im lặng.

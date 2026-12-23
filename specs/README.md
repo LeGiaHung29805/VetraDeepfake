@@ -15,15 +15,15 @@ Sau workspace/001 có thể làm song song frontend/001 bằng mẫu và trainin
 
 | Mốc | Đặc tả | Kế hoạch | Công việc | Đầu ra |
 |---|---|---|---|---|
-| 001 | [Vee hỗ trợ xác minh video](agent/001-agent-orchestration/spec.md) | [Plan](agent/001-agent-orchestration/plan.md) | [Tasks](agent/001-agent-orchestration/tasks.md) | Bản chờ duyệt, [16 ca nghiệm thu dự kiến](agent/001-agent-orchestration/quickstart.md) |
-| 002 | [Từ điển sự kiện và tiếng Việt](agent/002-agent-data-foundation/spec.md) | [Plan](agent/002-agent-data-foundation/plan.md) | [Tasks](agent/002-agent-data-foundation/tasks.md) | Chờ duyệt · [Bộ định nghĩa và ví dụ có phiên bản](agent/002-agent-data-foundation/data-model.md) |
-| 003 | [Luật khuyến nghị và điều kiện dừng](agent/003-agent-rule-base/spec.md) | [Plan](agent/003-agent-rule-base/plan.md) | [Tasks](agent/003-agent-rule-base/tasks.md) | Chờ duyệt · [Bảng luật và ca đối chiếu](agent/003-agent-rule-base/data-model.md) |
-| 004 | [Ngân hàng câu hỏi xác minh](agent/004-agent-question-bank/spec.md) | [Plan](agent/004-agent-question-bank/plan.md) | [Tasks](agent/004-agent-question-bank/tasks.md) | Chờ duyệt · [Ý định, biến thể và ràng buộc câu](agent/004-agent-question-bank/data-model.md) |
-| 005 | [Nguồn và thẻ tri thức](agent/005-agent-knowledge-base/spec.md) | [Plan](agent/005-agent-knowledge-base/plan.md) | [Tasks](agent/005-agent-knowledge-base/tasks.md) | Chờ duyệt · [Danh mục nguồn và thẻ dự thảo](agent/005-agent-knowledge-base/data-model.md) |
-| 006 | [Mẫu hội thoại và giải thích](agent/006-agent-response-templates/spec.md) | [Plan](agent/006-agent-response-templates/plan.md) | [Tasks](agent/006-agent-response-templates/tasks.md) | Chờ duyệt · [Mẫu tiếng Việt và danh mục biến](agent/006-agent-response-templates/data-model.md) |
-| 007 | [Đánh giá độc lập và cải tiến](agent/007-agent-evaluation/spec.md) | [Plan](agent/007-agent-evaluation/plan.md) | [Tasks](agent/007-agent-evaluation/tasks.md) | Chờ duyệt · [Kịch bản phát triển và mẫu báo cáo](agent/007-agent-evaluation/data-model.md) |
+| 001 | [Vee hỗ trợ xác minh video](agent/001-agent-orchestration/spec.md) | [Plan](agent/001-agent-orchestration/plan.md) | [Tasks](agent/001-agent-orchestration/tasks.md) | [M001](agent/metric-review.md#m001) · API phiên, EXPLAIN giả lập và Shadow đã chạy cục bộ. PAUSE còn chờ kho ở ca OTP. Cần sửa trước khi nghiệm thu M001-04. |
+| 002 | [Từ điển sự kiện và tiếng Việt](agent/002-agent-data-foundation/spec.md) | [Plan](agent/002-agent-data-foundation/plan.md) | [Tasks](agent/002-agent-data-foundation/tasks.md) | [M002](agent/metric-review.md#m002) · ML0 đã nhận dữ kiện gắn nhãn. Còn N1–N3 và phép đo trích xuất từ đầu vào thực. |
+| 003 | [Luật khuyến nghị và điều kiện dừng](agent/003-agent-rule-base/spec.md) | [Plan](agent/003-agent-rule-base/plan.md) | [Tasks](agent/003-agent-rule-base/tasks.md) | [M003](agent/metric-review.md#m003) · 14 luật khớp 100 ca đối chứng dựng. Cần chấm riêng cảnh báo thừa và thời điểm phải dừng. |
+| 004 | [Ngân hàng câu hỏi xác minh](agent/004-agent-question-bank/spec.md) | [Plan](agent/004-agent-question-bank/plan.md) | [Tasks](agent/004-agent-question-bank/tasks.md) | [M004](agent/metric-review.md#m004) · 18 câu nền, khớp 33/33 quyết định ở bước đầu. Còn so QB-B, thử trình đọc màn hình và hội thoại tự nhiên. |
+| 005 | [Nguồn và thẻ tri thức](agent/005-agent-knowledge-base/spec.md) | [Plan](agent/005-agent-knowledge-base/plan.md) | [Tasks](agent/005-agent-knowledge-base/tasks.md) | [M005](agent/metric-review.md#m005) · Đã thử TEST_R8 và quyền mô phỏng cho K35/K39. Chưa đủ chứng từ phát hành thật. |
+| 006 | [Mẫu hội thoại và giải thích](agent/006-agent-response-templates/spec.md) | [Plan](agent/006-agent-response-templates/plan.md) | [Tasks](agent/006-agent-response-templates/tasks.md) | [M006](agent/metric-review.md#m006) · V2 và EXPLAIN giả lập đã có kiểm thử. Còn đo đọc hiểu, độ trễ giao diện và chi phí. |
+| 007 | [Đánh giá độc lập và cải tiến](agent/007-agent-evaluation/spec.md) | [Plan](agent/007-agent-evaluation/plan.md) | [Tasks](agent/007-agent-evaluation/tasks.md) | [M007](agent/metric-review.md#m007) · T007-4 đã xong trên mẫu. Tiếp theo khóa thiết kế và nhãn độc lập theo T007-1, T007-R8-1 và T007-R8-2. |
 
-[Bảng chỉ số Agent](agent/metrics.md) · [Nguồn tham khảo](agent/sources.md)
+[Tiến độ và bằng chứng 73 chỉ số](agent/metric-review.md) · [Bảng chỉ số Agent](agent/metrics.md) · [Nguồn tham khảo](agent/sources.md)
 
 ## [Frontend](frontend/README.md)
 

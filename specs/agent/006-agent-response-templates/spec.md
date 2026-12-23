@@ -1,8 +1,10 @@
 # Agent 006 · Câu trả lời cục bộ, LLM và mẫu dự phòng
 
+**[Tiến độ 23/12 và bằng chứng M006](../metric-review.md#m006)** · V2 và EXPLAIN giả lập đã có kiểm thử. Còn đo đọc hiểu, độ trễ giao diện và chi phí.
+
 [Đối chứng ENG03_44](../acceptance44.md) · So lời dẫn của NAME với NAME_EXTRA. Cấm suy sai bên nhận từ khác tên hoặc đã cài đặt từ yêu cầu chia sẻ màn hình.
 
-**ENG03 v4.4 · Dự thảo chờ duyệt** · [Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M006](../metrics.md#m006) · [Đọc 29 mẫu](catalog.md)
+**ENG03 v4.4** · [Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M006](../metrics.md#m006) · [Đọc 29 mẫu](catalog.md)
 
 Mỗi phản hồi giúp người xem biết nên làm gì tiếp, căn cứ đến từ đâu và còn điều gì chưa xác định. Vee vẫn làm được việc này với 0 lần gọi.
 
@@ -40,8 +42,12 @@ delivery URGENT ưu tiên hiển thị tức thời, chỉ thông báo khẩn m�
 
 [Chuẩn tham khảo, giới hạn và cách kiểm](../standards.md)
 
-## R8 · Phạm vi chờ duyệt
+## R8 · Phạm vi thiết kế
 
 Lời dẫn và thẻ bổ trợ đều phải qua kiểm quyền, cùng hành động và đúng thời điểm. Không nêu danh tính hay kết luận gian lận từ một dấu hiệu. Nếu xung đột với bước người dùng đã làm, bỏ lời dẫn không phù hợp và dùng mẫu cục bộ còn hiệu lực. Áp dụng cả khi mở lại hồ sơ.
 
 [Phiếu duyệt chung](../review-r8.md) · [Chỉ tiêu và phép so](../metrics.md#r8)
+
+## Đề xuất bổ sung khi nghiệm thu
+
+T006-2/3/4 · Chấm từng mệnh đề với nguồn và hành động, kể cả khi lỗi phải trở về V2. Đo riêng thời gian backend và thời gian người xem chờ từ bấm chốt đến khi thấy giải thích hoặc trạng thái kết thúc. Ghi số lượt thành công, sai căn cứ, timeout và không hiển thị do mất quyền. Giữ timeout trong phân bố, báo chi phí theo hồ sơ và lượt gửi. Với M006-03, yêu cầu người xem tự nêu bước tiếp theo trước khi thấy đáp án. Khóa thang chấm và cách xử lý phiếu thiếu trước thử.

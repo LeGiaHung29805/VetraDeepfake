@@ -2,7 +2,7 @@
 
 [Quy trình so sánh](007-agent-evaluation/spec.md) · [Phiếu đo trống](007-agent-evaluation/samples/scorecard.json)
 
-Mọi ngưỡng chờ duyệt trước khi khóa tập. Mỗi phép đo có nhóm, mẫu số, manifest, phiên bản, sai số và trạng thái. Không có cơ hội đo thì ghi NOT_RUN hoặc BLOCKED cùng lý do. Không ghi 0% cho 0/0. Với chỉ tiêu ghép, tách kết quả theo trường component và đơn vị. Vi phạm quyền, bịa căn cứ hay vượt ngân sách chặn phát hành bất kể trung bình.
+Xem [trạng thái 73 mã và bằng chứng theo mốc](metric-review.md). Giữ ngưỡng Shadow đã duyệt. Các ngưỡng đề xuất còn lại cần duyệt trước khi khóa tập. Mỗi phép đo có nhóm, mẫu số, manifest, phiên bản, sai số và trạng thái. Không có cơ hội đo thì ghi NOT_RUN hoặc BLOCKED cùng lý do. Không ghi 0% cho 0/0. Với chỉ tiêu ghép, tách kết quả theo trường component và đơn vị. Vi phạm quyền, bịa căn cứ hay vượt ngân sách chặn phát hành bất kể trung bình.
 
 ## M001
 
@@ -138,7 +138,7 @@ Các tỷ lệ trên là ngưỡng kiểm tài liệu. Không điền vào phi�
 
 ## Bổ sung R8 · 16 chỉ số cho bốn phần
 
-Giữ 49 chỉ số nền, nâng tổng số lên 65. Tất cả ngưỡng là đề xuất khóa trước đo. Mỗi thành phần của một mã có tử số, mẫu số và đơn vị riêng. Không tạo điểm tổng hợp. Mẫu số 0 ghi NA và lý do trong báo cáo. Phiếu chưa đo giữ NOT_RUN, không có giá trị thay thế.
+49 chỉ số nền cộng 16 chỉ số R8 thành 65. Thêm 8 chỉ số Risk Policy v1.0 thành 73 mã hiện hành. Ngưỡng R8 là đề xuất khóa trước đo. Mỗi thành phần của một mã có tử số, mẫu số và đơn vị riêng. Không tạo điểm tổng hợp. Khi mẫu số bằng 0, báo cáo có thể hiển thị NA kèm lý do. Trong [schema phiếu](007-agent-evaluation/contracts/scorecard.schema.json), dùng NOT_RUN khi chưa chạy hoặc BLOCKED khi thiếu điều kiện, điền missing_reason và để các trường số đo là null. Không ghi NA vào status.
 
 | ID | Mục tiêu | Cách tính | Điều kiện đề xuất |
 |---|---|---|---|

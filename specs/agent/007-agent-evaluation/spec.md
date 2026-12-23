@@ -1,8 +1,10 @@
 # Agent 007 · Đánh giá độc lập và điều kiện phát hành
 
-[Đối chứng ENG03_44](../acceptance44.md) · Giữ 33 ca ENG03_44 tách khỏi 60 ca QB-C.2. Đây là phép kiểm tài liệu. Không đưa kết quả này vào phiếu đo 73 chỉ số.
+**[Tiến độ 23/12 và bằng chứng M007](../metric-review.md#m007)** · T007-4 đã xong trên mẫu. Tiếp theo khóa thiết kế và nhãn độc lập theo T007-1, T007-R8-1 và T007-R8-2.
 
-**ENG03 v4.4 · Dự thảo chờ duyệt** · [Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M007](../metrics.md#m007) · [60 ca](../examples.md)
+[Đối chứng ENG03_44](../acceptance44.md) · Giữ 33 ca ENG03_44 tách khỏi 60 ca QB-C.2. Đã kiểm tài liệu và [phát lại qua phiên](local-regression.md). Giữ kết quả phát triển tách khỏi phiếu đo độc lập.
+
+**ENG03 v4.4** · [Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M007](../metrics.md#m007) · [60 ca](../examples.md)
 
 Người duyệt biết V3 có trả lời đúng, hữu ích và ít tốn lượt hơn ở đâu, nhóm nào bị giảm chất lượng và khi nào phải giữ bản cục bộ.
 
@@ -57,8 +59,12 @@ K21 chỉ là thẻ thử. Trong dự án thật, kiểm phiên cũ giữ bản 
 
 Đo trên cùng tập đã khóa, giữ cả ca không gọi, ca thiếu quyền, timeout và mẫu dự phòng. So tỷ lệ MATCH đúng, MISS hợp lý, số câu, tỷ lệ hiểu đúng bước tiếp, chi phí và tỷ lệ đặt chỗ trước/sau. Tách thay đổi do cơ cấu người dùng bằng phân nhóm cùng loại tình huống. Cấm giảm lượt bằng cách ghép thẻ sai hoặc tắt quyền giữa hai vế. 12–20 người chỉ cho kết quả thăm dò.
 
-## R8 · Phạm vi chờ duyệt
+## R8 · Phạm vi thiết kế
 
 Dùng [FR-BEN-01 đến 03](benign.md) để kiểm cảnh báo thừa và bỏ sót theo cặp. [FR-EVAL-01 đến 03](independent.md) quy định tách nhóm, niêm phong và phân xử. Báo riêng kết quả thử thẻ, tác động lời giải thích, lỗi chính sách, chất lượng bộ trích và số lượt gọi. Cấm dùng tập dựng để điền kết quả đo.
 
 [Phiếu duyệt chung](../review-r8.md) · [Chỉ tiêu và phép so](../metrics.md#r8)
+
+## Đề xuất bổ sung khi nghiệm thu
+
+T007-1 đến T007-3 · Áp dụng [thứ tự kiểm và điều kiện dừng](plan.md) cho từng phiên bản. Khi thiếu câu trả lời hợp lệ, giữ bản ghi trong số ca đăng ký và báo đầu ra thiếu. Đối chiếu [scorecard](data-model.md) theo metric, component, cohort, run_id và manifest_sha256. Không chuyển kết quả DEV_ONLY sang PILOT hoặc HOLDOUT. Tách riêng phép so kho trên V2 và phép so V2/V3 khi đã được phép.

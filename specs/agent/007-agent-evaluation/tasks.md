@@ -5,7 +5,7 @@
 - [ ] T007-1 · Khóa kịch bản, nhãn độc lập, phiên bản và tiêu chí chặn.
 - [ ] T007-2 · Chạy đối chứng ghép cặp, phân nhóm và chấm mù.
 - [ ] T007-3 · Xuất báo cáo lỗi, chi phí, CI và quyết định tiếp tục hoặc quay về cục bộ.
-- [x] T007-4 · Chạy ca đối chứng trên phiên bản đã ghim, lưu số quan sát, sai lệch và kết luận cho [M007](../metrics.md#m007).
+- [x] T007-4 · Chỉ trên bộ phát triển. Chạy ca đối chứng trên phiên bản đã ghim, lưu số quan sát, sai lệch và kết luận cho [M007](../metrics.md#m007).
 
 **Thử lỗi** · Cặp khác quyền, ca không có mẫu số, trùng nhóm và chênh lệch kết quả giữa hai người chấm.
 Kiểm mẫu tài liệu không đóng các task triển khai.
@@ -21,3 +21,10 @@ Kiểm mẫu tài liệu không đóng các task triển khai.
 - [ ] T007-R8-1 · Rà 20 họ với QA và người dùng tiếng Việt, tách lỗi nhận dạng khỏi lỗi hành động.
 - [ ] T007-R8-2 · Khóa kế hoạch đo, lấy quyền, chia tập theo cụm, chấm hai vòng độc lập và phân xử trước khi chạy.
 - [ ] T007-R8-3 · Đo M003-05 đến M003-08, M007-05 đến M007-08 và kiểm tra ngưỡng chặn theo nhóm cùng các chỉ số M005.
+
+## Việc bổ sung đề xuất theo [bảng bằng chứng](../metric-review.md)
+
+- [ ] T007-5 · Cùng T007-1, lập bảng cơ hội theo việc và mốc trước/sau trả lời, nhãn PAUSE đầu tiên, im lặng, câu được phép và đáp án theo bản kho. Kiểm hai ca lỗi cố ý gồm dự đoán thiếu và câu sai phạm vi. Giữ nguyên mẫu số đăng ký.
+- [ ] T007-6 · Cùng T005-R8-2, so lại phiên theo kỳ vọng riêng đã duyệt cho R7/R8. Kiểm sáu [ca đổi thẻ K35](local-regression.md), thu hồi và điều kiện chặn. Không dùng kết quả thăm dò làm nhãn kín. Ghi hash riêng cho từng bộ.
+- [ ] T007-7 · Cùng T004-2/3 và T006-3, thử phiếu người xem trên pilot có quyền. Ghi câu phát theo phiên, câu tự mở, khả năng trả lời, thông tin hữu ích, bước tiếp theo do người xem nêu và điểm 1–5. Tách riêng người chấm và người xem. Báo phiếu thiếu trước khi khóa giao thức.
+- [ ] T007-8 · Cùng T007-3, đối chiếu 73 mã với [scorecard](data-model.md). Kiểm duy nhất theo run_id, metric, component, cohort và nhóm báo cáo. Thử từ chối dòng MEASURED có mẫu số 0, trùng kết quả hoặc sai manifest. Ghi NOT_RUN hoặc BLOCKED kèm lý do ở phần thiếu. Tách bảng DEV_ONLY, PILOT và HOLDOUT.

@@ -1,5 +1,11 @@
 # Tiếp tục train VetraDeepfake
 
+## 23/12/2026 · Vee 001–007 · Rà metric
+
+Nhánh `docs/agent-metric-review` từ `origin/develop` tại `7f09551`. [Bảng 73 mã](../../specs/agent/metric-review.md) ghi 13 đạt trên mẫu, 1 chưa đạt, 29 một phần và 30 thiếu phép đo. T007-4 chỉ hoàn thành trên bộ phát triển. Đã phát lại hai lần cùng kết quả, 223/223 kiểm thử liên quan đạt, 46 cặp schema và 1.471 dòng kiểm tĩnh qua, 42 tệp gốc khớp. Không sửa mã chạy, dữ liệu, ngưỡng hoặc phiếu mẫu.
+
+Ưu tiên [T001-5/6](../../specs/agent/001-agent-orchestration/tasks.md#or-a01). Ngoài bộ hồi quy, ca HTTP giữ kho 500 ms tái hiện PAUSE bị chậm hai lần khi P1 chờ dù số P95 đã lưu đạt trần. [Tái hiện và sáu ca K35](../../specs/agent/007-agent-evaluation/local-regression.md#pause-kb) · [Việc cần duyệt ở 007](../../specs/agent/007-agent-evaluation/tasks.md). Chưa mở tập kín, gọi nhà cung cấp hay phát hành.
+
 ## Vee · Agent 007 trên bộ ngữ cảnh có nhãn
 
 Nhánh `test/agent-007-labeled-context` từ `develop` tại `4ec251e`. [Báo cáo và ngưỡng](../../reports/vee-007-labeled-context.md). T007-4 chạy 33 ca qua phiên Vee. Khớp 33/33 câu hỏi hoặc im lặng, 33/33 hành động và 8/8 thẻ chính. Kiểm riêng 20 cặp R7/R8 và 100 ca đối chứng mức cảnh báo. Có manifest đầu vào, kết quả từng ca và 223 bài hồi quy đạt. Cần phiếu chấm người xem và tập độc lập cho các chỉ số còn mở của 007.
