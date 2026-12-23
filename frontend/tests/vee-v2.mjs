@@ -314,10 +314,70 @@ try {
   await page.goto(origin + '/#mau')
   await page.locator('#case-03').click()
   await button('Đã xem hạn lưu, gửi mẫu').click()
-  await page.getByText('Tạm dừng', { exact: true }).first().waitFor()
+  const warning = page.locator('.vee-v2-pause')
+  await warning.waitFor()
+  const urgentId = page.url().split('/').at(-1)
+  const urgentPath = '/web/api/v1/deepfake/vee/v2/sessions/' + urgentId
+  const extraPattern = '**' + urgentPath + '?include_pause_knowledge=true'
+  // Hold the optional call. Check the actual Vee decision, not the interim
+  // banner based on job events. Losing the optional response keeps PAUSE.
+  let release
+  const held = new Promise((resolve) => { release = resolve })
+  await page.route(extraPattern, async (route) => {
+    await held
+    await route.fulfill({ status: 503, json: { code: 'STORAGE' } })
+  })
+  const extra = page.waitForRequest(extraPattern)
+  const started = page.waitForResponse(
+    (response) => response.request().method() === 'POST' && response.url().endsWith(urgentPath),
+  )
   await button('Bắt đầu cùng Vee').click()
+  const urgent = await (await started).json()
+  assert.equal(urgent.decision.action, 'PAUSE')
+  assert.equal(urgent.knowledge_deferred, true)
+  assert.equal(urgent.explanation, null)
+  const firstRead = await extra
   await advice().getByText('Đã hỏi 0/3 câu', { exact: true }).waitFor()
+  assert.equal(await warning.locator('p').textContent(), urgent.decision.text)
   assert.equal(await button('Gửi câu trả lời').count(), 0)
+  release()
+  await firstRead.response()
+  await page.unroute(extraPattern)
+  await warning.waitFor()
+  assert.equal(await warning.locator('p').textContent(), urgent.decision.text)
+
+  // Replay the real urgent view against both job states without the OTP banner.
+  const urgentJob = await page.evaluate(async (id) =>
+    (await fetch('/web/api/v1/deepfake/jobs/' + id)).json(), urgentId)
+  for (const pending of [true, false]) {
+    const job = '**/jobs/' + urgentId
+    await page.route(job, (route) => route.fulfill({ json: {
+      ...urgentJob, events: [], state: pending ? 'RUNNING' : 'COMPLETED',
+      technical: pending ? null : urgentJob.technical,
+    } }))
+    let resume
+    const gate = new Promise((resolve) => { resume = resolve })
+    await page.route(extraPattern, async (route) => {
+      await gate
+      await route.continue()
+    })
+    const reading = page.waitForRequest(extraPattern)
+    await page.reload()
+    const request = await reading
+    await warning.waitFor()
+    await advice().getByText('Đã hỏi 0/3 câu', { exact: true }).waitFor()
+    assert.equal(await warning.locator('p').textContent(), urgent.decision.text)
+    if (pending) await technical.getByText('Đang chờ kết quả phân tích video.').waitFor()
+    else assert.ok(urgentJob.technical)
+    const before = await technical.innerText()
+    resume()
+    const result = await (await request.response()).json()
+    assert.equal(result.knowledge_deferred, false)
+    assert.deepEqual(result.decision, urgent.decision)
+    assert.equal(await technical.innerText(), before)
+    await page.unroute(extraPattern)
+    await page.unroute(job)
+  }
 
   await page.setViewportSize({ width: 360, height: 780 })
   await page.goto(origin + '/#mau')

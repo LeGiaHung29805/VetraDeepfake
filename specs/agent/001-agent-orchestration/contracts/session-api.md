@@ -12,6 +12,14 @@ Mỗi hồ sơ phân tích có tối đa một phiên Vee v2. Dùng các đườ
 
 `topic` gồm AUTH, PAYMENT, INSTALL hoặc SCREEN. Đây là thao tác có cấu trúc do người xem chọn để mở câu hỏi về một vấn đề. Ví dụ SCREEN dùng khi người xem muốn kiểm tra một yêu cầu chia sẻ màn hình trong tình huống hỗ trợ chưa xác minh. Hành động chỉ đổi khi có lựa chọn xác nhận hoặc căn cứ được hệ thống chấp nhận. Phiên này nhận tối đa một chủ đề mở đầu. Khi không chọn, Vee vẫn trả hướng dẫn theo dữ kiện đang có.
 
+## Cảnh báo PAUSE trước khi đọc thẻ
+
+Với PAUSE, POST tạo phiên, mọi lệnh và GET mặc định trả ngay lời dẫn từ luật, `technical` và `knowledge: null`. Không chờ chọn thẻ hay kiểm thu hồi thẻ. Trường boolean `knowledge_deferred` mặc định false, bằng true khi đã ghim kho đang bật và có thể đọc bổ sung. Đây chưa phải kết luận MISS. Không mở câu chủ động hay cấp lượt EXPLAIN. Việc kiểm chủ hồ sơ và quyền xem vẫn bắt buộc trước khi trả.
+
+Sau khi hiển thị cảnh báo, client có thể GET cùng đường dẫn với `?include_pause_knowledge=true`. Máy chủ đọc lại phiên hiện hành, kiểm quyền, nguồn, thời hạn và thu hồi trên bản ghim. Trả toàn bộ phiên, với `knowledge_deferred=false`, có thể không có thẻ. Không tạo revision, không tăng số câu. Nếu không đổi dữ kiện hay kết quả kỹ thuật thì giữ hành động và P1. Các hành động khác giữ cách chọn thẻ và câu hỏi hiện có. Client cũ không yêu cầu bổ sung vẫn nhận cảnh báo, không nhận thẻ PAUSE.
+
+Khi người dùng ghi lệnh, rời tab hay đổi hồ sơ, hủy lượt đọc nền và bỏ kết quả muộn. Lỗi mạng khi tra thẻ thì ẩn thẻ chưa xác minh lại, giữ cảnh báo. Mất quyền hồ sơ thì gỡ cả phiên. [Ca kiểm HTTP](../../../../backend/tests/test_vee_early_pause.py) · [Số đo M001-04](../../../../reports/vee-early-pause.md).
+
 ## Ví dụ lưu câu trả lời
 
 Gửi tới đường `/commands`. Lấy `bundle_digest`, `expected_version` và `issue` từ bản phiên đang hiển thị. Giá trị `issue` ví dụ bên dưới là lần phát đầu tiên.

@@ -20,7 +20,7 @@ Rà mã luật với QA trước khi kiểm văn bản. Người giữ tập kh�
 
 | Bước | Đầu ra cần kiểm trước khi đi tiếp |
 |---|---|
-| 1. Kiểm lỗi bắt buộc trên mẫu | Tái hiện [OR-A01](local-regression.md#pause-kb), sửa và kiểm lại [T001-5/6](../001-agent-orchestration/tasks.md#or-a01). Đối chiếu N1–N3 của 002 và 36 ca quyền còn ở hợp đồng của 005. Giữ các lỗi mở trong biên bản. |
+| 1. Kiểm lỗi bắt buộc trên mẫu | [OR-A01](local-regression.md#pause-kb) đã qua kiểm cục bộ [T001-5/6](../001-agent-orchestration/tasks.md#or-a01). Đối chiếu N1–N3 của 002 và 36 ca quyền còn ở hợp đồng của 005. Giữ các lỗi mở trong biên bản. |
 | 2. Chuẩn bị song song, trước khi mở tập kín | T007-1 và T007-R8-1/2 khóa quyền, nhóm, cỡ mẫu từng lớp và nhóm, mốc đủ căn cứ, đáp án, bản ghim, phép so và ngưỡng. Hai người chấm mù, người thứ ba phân xử. Dùng [giao thức độc lập](independent.md). Thiếu quyền hay giao nhóm thì dừng phần liên quan. |
 | 3. Đo V2 | T007-2 và T007-R8-3 tách mã chuẩn khỏi đầu vào ML0. Chạy đối chứng tắt kho, R7, R8 trên cùng hồ sơ đã sao tách theo quyền. Đo riêng hội thoại tự nhiên, thao tác trợ năng và hiểu đúng. |
 | 4. Quyết định | T007-3 báo từng thành phần theo nhóm, số đăng ký, đã đo, thiếu và lý do, CI theo cụm, lỗi chặn và phương án quay lui. Chỉ so V2/V3 khi được duyệt riêng. Giữ V2 cục bộ nếu còn thiếu bằng chứng. |

@@ -323,3 +323,38 @@ def test_context_changes_while_published_cards_rotate(env, enable, crew):
         assert state["technical"] == before["technical"]
         assert state["decision"] == before["decision"]
         assert state["asked_count"] == before["asked_count"] == 1
+
+
+def test_pause_reads_only_pinned_published_cards_after_warning(env, enable, crew, monkeypatch):
+    from backend.app.storage.transactions import lock
+    from backend.app.vee import service
+    from backend.app.vee.engine import Scope
+
+    scope = Scope("ACT_A", direct=frozenset({"SCREEN_REQUEST", "PRESS"}))
+    monkeypatch.setattr(service, "initial_scopes", lambda _: (scope,))
+    release = stage_review(crew, manifest())
+    activate(crew[2], release, 0)
+    web, user, _, path = new_uploaded_case(env)
+    with env.app.begin() as c:
+        # A publisher can be busy. Read only the committed release ID now.
+        lock(c, published_knowledge.namespace(env.a.org))
+        with monkeypatch.context() as patch:
+            def unexpected(*args):
+                pytest.fail("synchronous PAUSE lookup")
+
+            patch.setattr(published_knowledge, "projection", unexpected)
+            first = open_session(web, user, path)
+            assert first["decision"]["action"] == "PAUSE"
+            assert first["knowledge"] is None and first["knowledge_deferred"]
+            assert web.get(path).json()["knowledge_deferred"]
+    newer = stage_review(crew, manifest(2))
+    activate(crew[2], newer, 1)
+    extra = path + "?include_pause_knowledge=true"
+    assert_card(web.get(extra).json(), "K35", release)
+    command(crew[2], "revoke", {"kind": "SOURCE", "target": "D03", "reason": "SOURCE_WITHDRAWN"})
+    after = web.get(extra).json()
+    assert after["knowledge"] is None and after["decision"] == first["decision"]
+    assert after["version"] == first["version"]
+    stranger = client(env)
+    signup(stranger, "other-pause-owner")
+    assert stranger.get(extra).status_code == 404

@@ -7101,6 +7101,16 @@
               "format": "uuid",
               "title": "Request Id"
             }
+          },
+          {
+            "name": "include_pause_knowledge",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Pause Knowledge"
+            }
           }
         ],
         "responses": {
@@ -16018,6 +16028,11 @@
               }
             ],
             "title": "Explanation"
+          },
+          "knowledge_deferred": {
+            "type": "boolean",
+            "title": "Knowledge Deferred",
+            "default": false
           }
         },
         "additionalProperties": false,

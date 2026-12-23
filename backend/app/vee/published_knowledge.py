@@ -281,11 +281,9 @@ def new_pin(c, case, enabled):
         with c.begin_nested():
             if not _ready(c):
                 return None
-            execute(
-                c,
-                "SELECT pg_advisory_xact_lock_shared(hashtextextended(:k,0))",
-                k=namespace(case.org_id),
-            )
+            # Pin the committed head visible to this SELECT. Activation writes
+            # the head atomically. Only projection reads card content and must
+            # take the revocation lock, which can block an urgent response.
             head = one(
                 c,
                 "SELECT release_id FROM vee_kb_heads WHERE org_id=:o AND environment=:e",

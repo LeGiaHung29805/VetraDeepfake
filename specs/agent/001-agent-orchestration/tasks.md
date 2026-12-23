@@ -32,5 +32,7 @@ Kiểm mẫu tài liệu không đóng các task triển khai.
 
 ## OR-A01 · Cảnh báo sớm
 
-- [ ] T001-5 · Sửa [ca PAUSE bị chậm khi đọc kho](../007-agent-evaluation/local-regression.md#pause-kb) trong OR-T2/OR-T4. Giữ kiểm quyền hồ sơ trước khi trả. Khi đủ căn cứ, trả hành động, lời dẫn an toàn và trạng thái P1 mà không phụ thuộc kết quả đọc thẻ. Chỉ bổ sung thẻ còn quyền trên bản ghim sau đó. Kiểm cả kho chậm, lỗi và thu hồi giữa hai thời điểm.
-- [ ] T001-6 · Kiểm hồi quy HTTP và UI với P1 chờ và đã gắn. Yêu cầu PAUSE nhìn thấy khi kho còn bị giữ, 0 câu chủ động, 0 lượt EXPLAIN, cùng P1 và hành động sau cập nhật. Đo lại M001-04 trên hai cấu hình kết nối. Nếu đổi trình tự đọc hay hợp đồng, đồng bộ schema, frontend và ca tương thích trong cùng thay đổi.
+- [x] T001-5 · Sửa [ca PAUSE bị chậm khi đọc kho](../007-agent-evaluation/local-regression.md#pause-kb) trong OR-T2/OR-T4. Giữ kiểm quyền hồ sơ trước khi trả. Khi đủ căn cứ, trả hành động, lời dẫn an toàn và trạng thái P1 mà không phụ thuộc kết quả đọc thẻ. Chỉ bổ sung thẻ còn quyền trên bản ghim sau đó. Kiểm cả kho chậm, lỗi và thu hồi giữa hai thời điểm.
+- [x] T001-6 · Kiểm hồi quy HTTP và UI với P1 chờ và đã gắn. Yêu cầu PAUSE nhìn thấy khi kho còn bị giữ, 0 câu chủ động, 0 lượt EXPLAIN, cùng P1 và hành động sau cập nhật. Đo lại M001-04 trên hai cấu hình kết nối. Nếu đổi trình tự đọc hay hợp đồng, đồng bộ schema, frontend và ca tương thích trong cùng thay đổi.
+
+[Bằng chứng OR-A01 và M001-04](../../../reports/vee-early-pause.md) · Đạt trên mẫu. Giữ OR-T2/OR-T4 mở cho các nhóm khác và thẩm định độc lập.

@@ -169,6 +169,7 @@ def _view(
     published_kb=False,
     explain_enabled=False,
     sample_reader=None,
+    include_pause_knowledge=False,
 ):
     current = with_current_evidence(c, case, state)
     hits = current.result(bundle)
@@ -178,7 +179,15 @@ def _view(
     if sample_reader is None:
         sample_reader = _sample_reader(c, case, state, sample_kb and not published_kb)
     knowledge = None
-    if state.published_kb_id is not None:
+    # Urgent reads and all writes return local advice first. Only an explicit
+    # second read may wait on the card catalog or its revocation lock.
+    early_pause = winner.action == "PAUSE" and not include_pause_knowledge
+    deferred = False
+    if early_pause:
+        deferred = (published_kb and state.published_kb_id is not None) or (
+            sample_kb and not published_kb and state.sample_kb_digest is not None
+        )
+    elif state.published_kb_id is not None:
         knowledge = published_knowledge.projection(
             c, case, published_kb, state.published_kb_id, scope, winner.action
         )
@@ -238,6 +247,7 @@ def _view(
         asked_count=state.asked,
         technical=technical(c, case),
         knowledge=knowledge,
+        knowledge_deferred=deferred,
         explanation=explain.project(c, case, current, bundle, explain_enabled),
         decision=_advice(hits[0]),
         decisions=[_advice(hit) for hit in hits],
@@ -263,7 +273,10 @@ def _view(
     return value
 
 
-def read(c, actor, request_id, *, sample_kb=False, published_kb=False, explain_enabled=False):
+def read(
+    c, actor, request_id, *, sample_kb=False, published_kb=False,
+    explain_enabled=False, include_pause_knowledge=False,
+):
     case = _owner(c, actor, request_id, write=False)
     row = _latest(c, request_id)
     if row is None:
@@ -274,6 +287,7 @@ def read(c, actor, request_id, *, sample_kb=False, published_kb=False, explain_e
         case,
         bundle,
         _decode(row, bundle),
+        include_pause_knowledge=include_pause_knowledge,
         sample_kb=sample_kb,
         published_kb=published_kb,
         explain_enabled=explain_enabled,
