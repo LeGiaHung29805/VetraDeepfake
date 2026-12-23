@@ -1,7 +1,8 @@
 """Structured edits and self-opened questions using the actual session API."""
 
 from backend.app.jobs.runner import run_once
-from backend.app.vee.local_evaluation import report
+from backend.app.vee.bundle import load_bundle, read_rows
+from backend.app.vee.local_evaluation import context_comparison, report
 
 from .test_vee_session_api import auth_headers, cmd_payload, new_uploaded_case, open_session
 
@@ -97,6 +98,15 @@ def test_synthetic_comparison_keeps_denominators_and_never_labels_independent():
     questions = result["question_regression"]
     assert not questions["mismatches"] and questions["rows"] == 33
     assert questions["legacy_qb_b"] == "NOT_RUN"
+    contexts = result["context_replay"]
+    assert contexts["measured_final_snapshots"] == 33 and not contexts["final_mismatches"]
+    assert contexts["action"]["missed_pause"] == {"count": 0, "denominator": 7}
+    assert contexts["primary_card"] == {
+        "expected_primary_cards": 8,
+        "returned_primary_cards": 8,
+        "correct_primary_cards": 8,
+        "correct_no_card": 25,
+    }
     knowledge = result["knowledge_comparison"]
     assert knowledge["matched"] == {"TEST_R7": 8, "TEST_R8": 16}
     for release, metrics in knowledge["retrieval"].items():
@@ -106,3 +116,15 @@ def test_synthetic_comparison_keeps_denominators_and_never_labels_independent():
         assert metrics["eligible_cases"] + metrics["ineligible_cases"] == knowledge["pairs"]
     assert knowledge["action_changes"] == 0 and not knowledge["mismatches"]
     assert result["independent_evaluation"] == "NOT_RUN"
+
+
+def test_context_replay_does_not_apply_a_label_from_a_different_question():
+    row = next(
+        row for row in read_rows("007-agent-evaluation", "scopes44")
+        if row["id"] == "NAME"
+    )
+    questions, snapshots = context_comparison(load_bundle(), [row | {"question": "Q15"}])
+    assert questions["counts"]["wrong"] == 1
+    assert snapshots["measured_final_snapshots"] == 0
+    assert snapshots["cases"][0]["after"] is None
+    assert snapshots["final_mismatches"] == ["NAME"]

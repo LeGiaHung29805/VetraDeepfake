@@ -1,5 +1,9 @@
 # Tiếp tục train VetraDeepfake
 
+## Vee · Agent 007 trên bộ ngữ cảnh có nhãn
+
+Nhánh `test/agent-007-labeled-context` từ `develop` tại `4ec251e`. [Báo cáo và ngưỡng](../../reports/vee-007-labeled-context.md). T007-4 chạy 33 ca qua phiên Vee. Khớp 33/33 câu hỏi hoặc im lặng, 33/33 hành động và 8/8 thẻ chính. Kiểm riêng 20 cặp R7/R8 và 100 ca đối chứng mức cảnh báo. Có manifest đầu vào, kết quả từng ca và 223 bài hồi quy đạt. Cần phiếu chấm người xem và tập độc lập cho các chỉ số còn mở của 007.
+
 ## Vee V2 · Chọn câu hỏi theo thẻ có thể dùng
 
 Nhánh `fix/agent-004-kb-question-gates` từ `develop` tại `2948279`. [Biên bản kiểm Agent 004 và 005](../../reports/vee-question-card-gates.md). API mở phiên và nhận câu trả lời nay dùng bộ chọn KB mẫu trên bản ghim. Q16/Q17/Q19 chỉ phát khi có đáp án có thể đổi thẻ chính. Kiểm cả trường hợp rút K18 sau khi mở Q19, từ chối lượt trả lời cũ và vẫn cho tự mở Q07. M004-06 đạt 6/6 trên mẫu R7 và R8. Không dùng điểm này thay cho M004-02 đo người xem. ASR/OCR và ML/DL thật vẫn theo mốc riêng.
