@@ -78,7 +78,7 @@ class Session:
         if self.open_issue or self.finalized or (self.stopped and mode == "ACTIVE"):
             return self
         scopes = self.project(bundle)
-        ranked = evaluate(bundle, scopes, select_cards)
+        ranked = evaluate(bundle, scopes)
         scope_by_ref = {scope.action_ref: scope for scope in scopes}
         candidates = (hit.action_ref for hit in ranked) if action_ref is None else (action_ref,)
         for ref in candidates:
@@ -90,7 +90,7 @@ class Session:
                 asked=self.asked,
                 mode=mode,
                 enable_hints=enable_hints,
-                select_cards=select_cards,
+                select_cards=select_cards if ref == ranked[0].action_ref else no_cards,
             )
             if row:
                 return replace(

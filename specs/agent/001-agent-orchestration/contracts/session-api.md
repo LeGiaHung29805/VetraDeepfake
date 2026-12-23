@@ -30,6 +30,7 @@ Gửi tới đường `/commands`. Lấy `bundle_digest`, `expected_version` và
 - Dùng `["SKIP"]` để đóng câu mà không khẳng định nội dung. Một lệnh `retract` chỉ nhận `issue` của câu đã trả lời, cùng ba trường phiên bản và mã lệnh ở ví dụ. Lệnh `stop`, `finalize`, `reopen` chỉ nhận ba trường đó ngoài `op`. Mở lại chỉ cho phiên đã chốt và giữ dừng hỏi chủ động.
 - Lệnh mới từ phiên bản cũ trả 409 và `current_version`. Cùng mã lệnh và nội dung giống nhau trả `accepted_version` cũ cùng phiên **hiện tại**. Cùng mã lệnh với nội dung khác trả 409. Thứ tự các lựa chọn trong cùng tập không ảnh hưởng việc nhận diện gửi lại.
 - Trường `question` có `issue`, mã câu, phạm vi việc, lý do hỏi và lựa chọn. Nếu căn cứ khẩn đến muộn, API ưu tiên PAUSE. Câu từng phát vẫn tính trong ngân sách và máy chủ từ chối đáp án đến sau.
+- Với kho mẫu đã ghim, Q16, Q17 và Q19 chỉ được phát nếu ít nhất một lựa chọn có thể đổi thẻ chính hợp lệ của việc đang quyết định hướng dẫn. Khi quyền hoặc thu hồi làm mất điều kiện này, API ẩn câu tại lần đọc tiếp theo, giữ nguyên số lượt đã phát và trả `VEE_ISSUE_CLOSED` cho đáp án đến muộn.
 - Mỗi trạng thái được lưu nguyên tử cùng biên nhận. Bản đầu có phiên bản 0. Kho lưu phiên giữ mã cấu hình, lần phát và mã lựa chọn của bộ câu. Khi hồ sơ bị xóa vật lý, PostgreSQL xóa phiên và biên nhận phụ thuộc. Nếu tiến trình phục vụ đổi bộ cấu hình và không còn mã bộ cũ, API trả 409 `VEE_BUNDLE_UNAVAILABLE`. Giữ bộ tương thích khi nâng cấp để đọc tiếp phiên đang mở.
 
 ## Tự bổ sung và sửa dữ kiện

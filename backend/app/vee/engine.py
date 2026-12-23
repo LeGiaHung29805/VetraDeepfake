@@ -154,6 +154,16 @@ def apply_choices(scope, question, codes):
     )
 
 
+def changes_primary_card(scope, action, question, select_cards):
+    current = select_cards(scope, action)[:1]
+    for option in question["options"]:
+        projected = apply_choices(scope, question, (option["code"],))
+        candidate = select_cards(projected, action)[:1]
+        if candidate and candidate != current and candidate[0] in question["card_gates"]:
+            return True
+    return False
+
+
 def next_question(
     bundle,
     scope,
@@ -187,14 +197,7 @@ def next_question(
             continue
         if not set(row["all"]) <= facts or row["any"] and not facts.intersection(row["any"]):
             continue
-        if row["card_gates"]:
-            old = select_cards(scope, action)[:1]
-            for option in row["options"]:
-                projected = apply_choices(scope, row, (option["code"],))
-                new = select_cards(projected, action)[:1]
-                if new != old and new and new[0] in row["card_gates"]:
-                    break
-            else:
-                continue
+        if row["card_gates"] and not changes_primary_card(scope, action, row, select_cards):
+            continue
         return row
     return None
