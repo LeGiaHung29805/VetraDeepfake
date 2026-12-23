@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## Vee · Phát lại ngữ cảnh qua phiên
+
+Chỉ dùng đáp án đã gắn nhãn khi phiên phát đúng mã câu hỏi và đúng phạm vi. Ca cố tình đặt sai mã xác nhận bộ đo ghi sai lệch và bỏ trống kết quả cuối. Đếm thẻ chính của 33 ca ngữ cảnh riêng với tất cả thẻ được trả trong 20 cặp KB. Hai lần chạy cùng manifest cho cùng kết quả. [Biên bản](../../reports/vee-007-labeled-context.md).
+
 ## Vee · Kiểm chung bộ chọn câu và kho tri thức
 
 Phát lại lõi có bộ chọn thẻ nhưng API từng gọi bộ chọn rỗng ở bước mở phiên và trả lời. Dùng ca HTTP đặt nhãn ở lớp dữ kiện và kiểm quyền lúc mở câu, đọc lại và trả lời. Dùng cùng lần đọc kho trong giao dịch để thử đáp án và dựng phản hồi. Khi thu hồi thẻ làm mất lý do hỏi, giữ số câu đã phát và đóng đường gửi đáp án đến muộn. [Biên bản](../../reports/vee-question-card-gates.md).
