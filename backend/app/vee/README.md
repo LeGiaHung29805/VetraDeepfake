@@ -2,11 +2,13 @@
 
 [API phiên, lưu trữ và quyền truy cập](../../../specs/agent/001-agent-orchestration/contracts/session-api.md) · [Bản R8 đã duyệt](../../../specs/agent/review-r8.md) · [Nghiệm thu nền](../../../specs/agent/acceptance44.md) · [Kiểm thử mã](../../tests/test_vee44_core.py)
 
-Lõi Python nhận dữ kiện ML0 đã gắn phạm vi. Mỗi việc có một action_ref. Policy xét bốn hành động theo thứ tự PAUSE, VERIFY, INSUFFICIENT và NO_MATCH, rồi giữ lý do riêng của từng việc. Câu hỏi và lời dẫn dùng chung bộ đã ghim bằng mã SHA-256. Phản hồi đến từ mẫu tiếng Việt. Phần thử tri thức dùng TEST_R7 hoặc TEST_R8.
+Lõi Python nhận dữ kiện đã gắn phạm vi hoặc dùng [ML0 tiếng Việt](ml0.py) để trích từ lời thoại mẫu. [Phép đo N1–N3](../../../reports/vee-ml0-dev.md). Mỗi việc có một action_ref. Policy xét bốn hành động theo thứ tự PAUSE, VERIFY, INSUFFICIENT và NO_MATCH, rồi giữ lý do riêng của từng việc. Câu hỏi và lời dẫn dùng chung bộ đã ghim bằng mã SHA-256. Phản hồi đến từ mẫu tiếng Việt. Phần thử tri thức dùng TEST_R7 hoặc TEST_R8.
 
 ## Chạy thử
 
 Từ gốc repo với Python 3.11 trở lên.
+
+Chạy `python -X utf8 -m backend.app.vee.ml0` rồi nhập một dòng lời thoại dựng. Với `--personal-payment`, thử “Chuyển tiền cho A”, sau đó lần lượt nhập YES, NO và RETRACT. Với `--personal-chat`, thử “Gửi mã OTP” rồi SEND để xác nhận hoặc UNKNOWN khi chưa rõ. CLI dùng kho minh họa TEST_R8 và không ghi lời nhập vào kho. Chỉ dùng nội dung giả lập, tránh nhập bí mật hoặc tên thật.
 
 ```powershell
 python -X utf8 -m backend.app.vee.replay --case SPLIT

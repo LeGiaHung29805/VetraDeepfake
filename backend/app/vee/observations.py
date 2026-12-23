@@ -1,4 +1,4 @@
-"""Project trusted, pre-annotated ML0 evidence into independent action scopes."""
+"""Project trusted ML0 evidence into independent action scopes."""
 
 from dataclasses import dataclass
 
@@ -35,6 +35,17 @@ class Observation:
     status: str = "ACTIVE"
     # Supplied by the trusted adapter after applying source-specific quality and rights.
     usable: bool = False
+    actor: str | None = None
+    target: str | None = None
+    start_ms: int | None = None
+    end_ms: int | None = None
+    confidence: float | None = None
+
+
+def valid_span(start, end):
+    return (start is None and end is None) or (
+        type(start) is int and type(end) is int and 0 <= start < end
+    )
 
 
 def project(observations, *, refs=()):
@@ -50,6 +61,10 @@ def project(observations, *, refs=()):
             continue
         if not item.extractor_version or not item.evidence_ids or item.label not in LABELS:
             continue
+        if not all(item.evidence_ids) or not valid_span(item.start_ms, item.end_ms):
+            continue
+        if item.aspect is not None and item.label != "APP":
+            continue
         key = item.label
         if key == "APP":
             if item.aspect not in DEVICE:
@@ -58,11 +73,11 @@ def project(observations, *, refs=()):
         if item.source == "SELF_REPORT":
             # DUBBED is a self-report. A sync measurement can only arrive via
             # a separate, versioned technical adapter (outside this projection).
-            if key == "SYNC":
+            if key == "SYNC" or item.start_ms is not None or item.confidence is not None:
                 continue
             field = {"YES": "confirmed", "NO": "denied"}.get(item.polarity)
         elif item.source in {"MANUAL", "ASR", "OCR"}:
-            if key in {"MISMATCH", "SYNC", "DUBBED"}:
+            if key in {"MISMATCH", "SYNC", "DUBBED", "UNVERIFIED_ORIGIN"}:
                 continue
             field = {"DIRECT": "direct", "NEGATED": "negated"}.get(item.polarity)
             if item.polarity == "QUOTED":

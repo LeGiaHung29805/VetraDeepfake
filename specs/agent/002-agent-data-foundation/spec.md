@@ -1,6 +1,6 @@
 # Agent 002 · Trích xuất sự kiện và quản lý ngữ cảnh
 
-**[Tiến độ 23/12 và bằng chứng M002](../metric-review.md#m002)** · ML0 đã nhận dữ kiện gắn nhãn. Còn N1–N3 và phép đo trích xuất từ đầu vào thực.
+**[Bằng chứng M002 ngày 24/12](../metric-review.md#m002)** · Đã [kiểm N1–N3](../../../reports/vee-ml0-dev.md) từ lời nhập tiếng Việt và tự khai có cấu trúc trên bộ phát triển. Còn đo kênh thật và nghiệm thu độc lập.
 
 [Đối chứng ENG03_44](../acceptance44.md) · Đối chiếu [20 bản ghi ML0](samples/evidence44.json) trước khi xem phụ lục EE1. Các hàng có nguồn ASR, OCR là dữ liệu dựng, không có tệp video kèm theo.
 

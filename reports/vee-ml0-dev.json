@@ -1,0 +1,273 @@
+{
+  "007_benign": {
+    "counts": {
+      "action_errors": 0,
+      "cases": 100,
+      "expected_pause": 20,
+      "false_pause": 0,
+      "missed_pause": 0,
+      "rule_errors": 0
+    },
+    "differences": [],
+    "input_sha256": "ab28b42f928be0d6b23d47128407d9df725fb019f84c14efe203860bfa2ec32a"
+  },
+  "EE1_focus_diagnostic": {
+    "by_label": {
+      "APP": {
+        "cases": 10,
+        "correct": 4
+      },
+      "AUTH": {
+        "cases": 10,
+        "correct": 10
+      },
+      "DISCLOSE": {
+        "cases": 10,
+        "correct": 10
+      },
+      "FIRST": {
+        "cases": 10,
+        "correct": 10
+      },
+      "PAY": {
+        "cases": 10,
+        "correct": 10
+      },
+      "PRESS": {
+        "cases": 10,
+        "correct": 10
+      },
+      "RECOVER": {
+        "cases": 10,
+        "correct": 10
+      },
+      "REPOST": {
+        "cases": 10,
+        "correct": 10
+      }
+    },
+    "differences": [
+      {
+        "actual": [
+          "ABSENT"
+        ],
+        "expected": "DIRECT",
+        "id": "EX_APP_2"
+      },
+      {
+        "actual": [
+          "ABSENT"
+        ],
+        "expected": "NEGATED",
+        "id": "EX_APP_3"
+      },
+      {
+        "actual": [
+          "ABSENT"
+        ],
+        "expected": "UNCERTAIN",
+        "id": "EX_APP_5"
+      },
+      {
+        "actual": [
+          "ABSENT"
+        ],
+        "expected": "NEGATED",
+        "id": "EX_APP_7"
+      },
+      {
+        "actual": [
+          "ABSENT"
+        ],
+        "expected": "QUOTED",
+        "id": "EX_APP_8"
+      },
+      {
+        "actual": [
+          "ABSENT"
+        ],
+        "expected": "UNCERTAIN",
+        "id": "EX_APP_9"
+      }
+    ]
+  },
+  "MANUAL": {
+    "by_label": {
+      "APP": {
+        "tp": 5
+      },
+      "AUTH": {
+        "tp": 2
+      },
+      "DISCLOSE": {
+        "tp": 1
+      },
+      "FIRST": {
+        "tp": 2
+      },
+      "PAY": {
+        "tp": 11
+      },
+      "PRESS": {
+        "tp": 7
+      },
+      "RECOVER": {
+        "tp": 1
+      },
+      "REPOST": {
+        "tp": 1
+      }
+    },
+    "counts": {
+      "NEGATED": 9,
+      "NEGATED_to_positive": 0,
+      "QUOTED": 8,
+      "QUOTED_to_positive": 0,
+      "abstained_with_intent": 0,
+      "action_errors": 0,
+      "bad_pairs": 0,
+      "cases": 45,
+      "correct": 50,
+      "eligible_with_intent": 39,
+      "emitted": 50,
+      "false_pause": 0,
+      "fn": 0,
+      "fp": 0,
+      "intents": 50,
+      "missed_pause": 0,
+      "pairs": 6,
+      "rule_errors": 0,
+      "tp": 30,
+      "traceable": 50
+    },
+    "differences": []
+  },
+  "SELF_REPORT": {
+    "actions": [
+      "VERIFY",
+      "PAUSE",
+      "VERIFY",
+      "PAUSE",
+      "VERIFY"
+    ],
+    "edits_or_retractions": 4,
+    "errors": [],
+    "operations": 5
+  },
+  "bundle": "1e1b9d9d4784f2273bbaa7926f0b6d60db304f840220fa3a01c87141956cd4bc",
+  "dev_metrics": {
+    "M002-02": {
+      "denominator": 6,
+      "numerator": 0,
+      "ratio": 0.0
+    },
+    "M002-03": {
+      "clean_edits": {
+        "denominator": 4,
+        "numerator": 4,
+        "ratio": 1.0
+      },
+      "traceable": {
+        "denominator": 50,
+        "numerator": 50,
+        "ratio": 1.0
+      }
+    },
+    "M002-04": {
+      "denominator": 12,
+      "numerator": 0,
+      "ratio": 0.0
+    },
+    "M002-05": {
+      "denominator": 30,
+      "numerator": 30,
+      "ratio": 1.0
+    },
+    "M002-06": {
+      "denominator": 30,
+      "numerator": 30,
+      "ratio": 1.0
+    },
+    "M002-07": {
+      "denominator": 50,
+      "numerator": 50,
+      "ratio": 1.0
+    },
+    "M002-08": {
+      "denominator": 9,
+      "numerator": 0,
+      "ratio": 0.0
+    },
+    "M002-09": {
+      "denominator": 8,
+      "numerator": 0,
+      "ratio": 0.0
+    },
+    "M002-12": {
+      "abstentions": {
+        "denominator": 39,
+        "numerator": 0,
+        "ratio": 0.0
+      }
+    },
+    "M002-13": 0,
+    "M002-14": {
+      "denominator": 13,
+      "numerator": 0,
+      "ratio": 0.0
+    },
+    "M002-16": {
+      "denominator": 2,
+      "numerator": 0,
+      "ratio": 0.0
+    },
+    "M002-18": {
+      "benign": {
+        "denominator": 100,
+        "numerator": 0,
+        "ratio": 0.0
+      },
+      "manual": {
+        "denominator": 45,
+        "numerator": 0,
+        "ratio": 0.0
+      }
+    }
+  },
+  "explain_reservations": 0,
+  "network_connections": 0,
+  "sha256": {
+    "backend.app.vee.ml0": "04d016d05d5fa42bc8ea72318a98ca11f42cdb4db112cd3037e3caaaaaae1bf1",
+    "backend.app.vee.observations": "387b84a10d8b45ec00ea079de9fe8ef015c26f30e3673b6c530f36636dd1b879",
+    "backend.app.vee.vietnamese": "91cdd8d867126e4dd5d8984e930239edf06e0ecf2bf54365978ce72111988cb4",
+    "backend.tests.ml0_cases": "724b1210cd89279b97be531c32796324e8a2f3ed26963b2652c98d1eb10cd06c"
+  },
+  "source_checks": {
+    "ASR": {
+      "accepted": 0,
+      "copy_errors": 0,
+      "copy_groups": 1,
+      "forbidden": 4,
+      "invalid_emissions": 0,
+      "invalid_inputs": 6
+    },
+    "CHAT": {
+      "accepted": 0,
+      "forbidden": 1
+    },
+    "MANUAL": {
+      "accepted": 0,
+      "forbidden": 4
+    },
+    "OCR": {
+      "accepted": 0,
+      "copy_errors": 0,
+      "copy_groups": 1,
+      "forbidden": 4,
+      "invalid_emissions": 0,
+      "invalid_inputs": 6
+    }
+  },
+  "split": "DEV_ONLY",
+  "version": "ML0_VI_1"
+}

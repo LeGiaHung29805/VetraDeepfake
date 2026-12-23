@@ -1,5 +1,11 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 24/12/2026 · ML0 tiếng Việt
+
+Lượt đầu lệch luật 25/100 trên 007. Tách nhầm “còn” trong “trả phần còn lại”, dùng “không được kiểm tra” để phủ định PAY và thiếu thông tin công bố làm đổi luật. Tách áp lực khỏi phủ định yêu cầu, kiểm câu kề và bổ sung mã nội dung. Chạy lại cùng 100 ca khớp luật, kiểm chéo 45 ca có nhãn vai và phạm vi. Sáu nhãn APP của EE1 khác định nghĩa 003, giữ trong [chẩn đoán](../../reports/vee-ml0-dev.json). Dùng thử đảo cực tính để chắc bộ chấm bắt được sai sót.
+
+PostgreSQL trả `tuple concurrently updated` lúc Alembic chuẩn bị schema cho kiểm thử kho. Ca đó chạy riêng qua, sau đó chạy tuần tự cả nhóm mở rộng 298/298. Tránh chạy đồng thời các lượt dựng quyền trên cùng cụm thử.
+
 ## 23/12/2026 · OR-A01 sau sửa
 
 Ca mới trên mã cũ dừng ở `PAUSE waited for the card reader`. Dùng sự kiện đồng bộ để phân biệt phản hồi hoàn tất và thời điểm bắt đầu tra kho, tránh ngưỡng mili giây tùy máy. Tách cả việc nạp danh mục mẫu và khóa thu hồi khỏi đường trả cảnh báo. Phiên kho phát hành chỉ ghim ID của bản đã commit. Lần đọc nội dung luôn kiểm lại quyền và thu hồi. Khi cập nhật danh mục mẫu, đối chiếu SAMPLE_DIGEST với TEST_R8 bằng test_pinned_sample_metadata_matches_catalog.
