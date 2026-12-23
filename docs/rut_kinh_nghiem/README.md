@@ -1,5 +1,11 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 23/12/2026 · Vee · P95 và thời điểm trả PAUSE
+
+Chênh P95 thấp giữa V2 và Shadow có thể che việc cả hai chờ tra kho. Khi thử mẫu 03-voice chỉ upload thì chưa có căn cứ và trả INSUFFICIENT. Ghi căn cứ OTP từ fixture trước khi worker gắn P1, giữ hàm đọc kho bằng sự kiện rồi quan sát HTTP. Hai lần đều chỉ nhận PAUSE sau khi nhả kho. [Ca tái hiện](../../specs/agent/007-agent-evaluation/local-regression.md#pause-kb) dùng schema thử riêng. Không lấy thời gian giữ giả lập làm SLO.
+
+Bộ scopes44 khóa R7. Đổi riêng bản ghim trên bản sao trong bộ nhớ làm sáu thẻ trống chuyển sang K35. Giữ phép thử này riêng với 20 cặp đã có nhãn hai kho. Bốn ca chuyển từ VERIFY sang PAUSE sau trả lời cho thấy phải chấm theo thời điểm đủ căn cứ.
+
 ## Vee · Phát lại ngữ cảnh qua phiên
 
 Chỉ dùng đáp án đã gắn nhãn khi phiên phát đúng mã câu hỏi và đúng phạm vi. Ca cố tình đặt sai mã xác nhận bộ đo ghi sai lệch và bỏ trống kết quả cuối. Đếm thẻ chính của 33 ca ngữ cảnh riêng với tất cả thẻ được trả trong 20 cặp KB. Hai lần chạy cùng manifest cho cùng kết quả. [Biên bản](../../reports/vee-007-labeled-context.md).

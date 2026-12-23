@@ -1,10 +1,12 @@
 # Agent 003 · Luật hành động và dừng hỏi
 
+**[Tiến độ 23/12 và bằng chứng M003](../metric-review.md#m003)** · 14 luật khớp 100 ca đối chứng dựng. Cần chấm riêng cảnh báo thừa và thời điểm phải dừng.
+
 [Đối chứng ENG03_44](../acceptance44.md) · Kiểm SPLIT, SAME, SPLIT_SELF và CONFLICT. Phủ định thao tác cài đặt không phủ định việc chia sẻ màn hình. Duyệt quy tắc chọn lời dẫn khi nhiều việc bằng mức ưu tiên.
 
 **ENG03 · Policy chạy trước truy hồi.** Không dùng điểm P1, số lượng thẻ, kết quả MATCH/MISS hay LLM để quyết định hành động. Chỉ VERIFY được chuyển sang bước kiểm điều kiện EXPLAIN của 001. Khi PAUSE, trả cảnh báo ngay và dừng hỏi. [10 ca biên](samples/protocol44.json) dùng định nghĩa 03.
 
-**ENG03 v4.4 · Dự thảo chờ duyệt** · [Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M003](../metrics.md#m003)
+**ENG03 v4.4** · [Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M003](../metrics.md#m003)
 
 Người xem nhận cảnh báo đúng yêu cầu đang xét. Cùng một bộ căn cứ phải cho cùng hành động dù đổi thẻ hay cách diễn đạt.
 
@@ -41,8 +43,12 @@ Giữ PAY, đổi Q04 của ENG03 từ UNKNOWN sang YES. Kỳ vọng R06 chuyể
 
 Q13 xác nhận PAY, Q14 hoặc Q15 xác nhận APP khi lời yêu cầu hướng đến chính người xem trong cùng sự việc. Nếu có PRESS cùng phạm vi, xét R02 hoặc R04. UNKNOWN không là NO. Q12 và Q16–Q19 không thêm đầu vào rủi ro cho 14 luật. Khi sửa Q12, phải kiểm lại phạm vi trước khi dùng tiếp lời khai phụ thuộc và không xóa bằng chứng độc lập.
 
-## R8 · Phạm vi chờ duyệt
+## R8 · Phạm vi thiết kế
 
 Đối chiếu 14 luật hiện có với [20 họ dễ cảnh báo nhầm](../007-agent-evaluation/benign.md). Kiểm riêng VERIFY hợp lý, PAUSE thừa, thiếu PAUSE và tính ổn định theo cách nói bằng M003-05 đến M003-08. Chỉ dùng tín hiệu cùng việc. Tên họ tình huống và nhãn dựng không tham gia tính luật.
 
 [Phiếu duyệt chung](../review-r8.md) · [Chỉ tiêu và phép so](../metrics.md#r8)
+
+## Đề xuất bổ sung khi nghiệm thu
+
+T003-4 · Giữ kết quả hồi quy. Khi chấm độc lập, tách từng [action_ref](data-model.md), đối chiếu trước và sau trả lời. Với NAME và NAME_EXTRA, chấm riêng việc làm đúng R03, nhu cầu PAUSE thực tế và căn cứ cho K08. Một yêu cầu khác tên chưa đủ để kết luận khác bên nhận. Đếm sai theo từng thao tác và từng họ, giữ cả ca không có đầu ra trong bảng bao phủ. Không suy cảnh báo kịp thời chỉ từ hành động cuối.

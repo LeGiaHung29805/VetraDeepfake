@@ -1,5 +1,7 @@
 # Agent 004 · Question Bank C
 
+**[Tiến độ 23/12 và bằng chứng M004](../metric-review.md#m004)** · 18 câu nền, khớp 33/33 quyết định ở bước đầu. Còn so QB-B, thử trình đọc màn hình và hội thoại tự nhiên.
+
 [Đối chứng ENG03_44](../acceptance44.md) · Dùng [danh mục ENG03_44](catalog44.md) làm chuẩn duyệt lời hỏi. Chỉ dùng catalog.md để đối chiếu lịch sử. Duyệt cách hiểu DEVICE_GAP và ACCESS_GAP theo bản ghim.
 
 **Bộ câu nền ENG03 v4.4.** Câu trả lời đã biết thì bỏ qua. Chỉ hỏi một ý người xem có thể biết và có thể thay đổi hướng dẫn. Không hỏi người xem đo đồng bộ hay chẩn đoán giọng giả. Giữ Q06 nghỉ theo yêu cầu sản phẩm, nhận lời khai tự nguyện có xác nhận. HINT chỉ đề cử câu đã duyệt, vẫn phải qua kiểm tra phạm vi, giá trị và ngân sách 0–3. Hỏi, trả lời và sửa dùng 0 lượt LLM.
@@ -14,7 +16,7 @@ Mỗi câu cho chọn “Có”, “Không”, “Chưa rõ” hoặc bỏ qua. 
 
 **Phân phiên bản.** Dùng [bản ENG03_44](samples/questions44.json) theo [schema](contracts/questions44.schema.json) thay cả ba dòng cùng mã trong bộ thử. Các câu khác giữ điều kiện tương thích trong QB-C.2. Bản nền có 18 câu với 88 lựa chọn. Bản thử QB-C.2 có 18 câu với 94 lựa chọn. Không dùng mã lựa chọn, gợi ý hoặc kỳ vọng cũ của ba câu trên cho bản nền. Khi đổi phiên bản phải kiểm lại câu, phụ thuộc và quyền.
 
-**ENG03 v4.4 · Dự thảo chờ duyệt** · [Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M004](../metrics.md#m004) · [Đọc 18 câu nền](catalog44.md)
+**ENG03 v4.4** · [Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M004](../metrics.md#m004) · [Đọc 18 câu nền](catalog44.md)
 
 Người xem chỉ được hỏi về điều họ có thể quan sát hoặc biết thêm. Hệ thống không chuyển việc chẩn đoán kỹ thuật sang người dùng.
 
@@ -54,8 +56,12 @@ Giao diện hiển thị prompt, reason và help theo cùng mã. min_choices và
 
 [Chuẩn tham khảo, giới hạn và cách kiểm](../standards.md)
 
-## R8 · Phạm vi chờ duyệt
+## R8 · Phạm vi thiết kế
 
 Giữ 18 câu ENG03_44 và ngân sách cũ. Thiếu thẻ không tự mở câu hỏi. Q15 phân biệt yêu cầu chia sẻ màn hình với cài ứng dụng. Nếu chưa biết đã làm hay chưa, không suy trạng thái sau sự cố. Yêu cầu đồng ý góp phản hồi nằm ngoài hội thoại đánh giá và không được dùng làm điều kiện trả kết quả.
 
 [Phiếu duyệt chung](../review-r8.md) · [Chỉ tiêu và phép so](../metrics.md#r8)
+
+## Đề xuất bổ sung khi nghiệm thu
+
+T004-2/3 · Chạy đủ lựa chọn bằng bàn phím và trình đọc màn hình, gồm Q08 chọn nhiều, sửa, bỏ qua và dừng. Ghi thiết bị, câu được đọc, vị trí focus và kết quả sau thử lại. Ánh xạ ý định QB-B trước khi chấm. Đối chiếu [issue, revision, answers và client_event](data-model.md) khi gửi trùng. Tính M004-03 từ tổng câu chủ động thực phát mỗi phiên hoàn chỉnh, gồm phiên 0 câu, tách Q07/Q11 tự mở. Với M004-02, lưu riêng phiếu biết trả lời của người xem và nhãn có thêm thông tin hữu ích. Báo UNKNOWN, SKIP, STOP, thiếu phiếu và mẫu số từng câu.

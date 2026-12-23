@@ -1,6 +1,6 @@
 # Phiếu duyệt R8 · Bốn phần dữ liệu cho một Vee
 
-**Dự thảo · 21/12/2026 · Chưa triển khai.** Nền `feature/vee44-spec-check` tại `e75f091`. Giữ nguyên ML0, 14 luật, 18 câu và quyền quyết định của backend. Các thay đổi đề nghị chỉ tác động đến chọn lời giải thích, dữ liệu kiểm và việc biên tập sau phiên. Mặc định V2 cục bộ.
+**Phiếu gốc ngày 21/12/2026.** [Thiết kế R8 đã duyệt, tiến độ từng mốc và giới hạn thử nghiệm](metric-review.md). Nền `feature/vee44-spec-check` tại `e75f091`. Giữ nguyên ML0, 14 luật, 18 câu và quyền quyết định của backend. Các thay đổi đề nghị chỉ tác động đến chọn lời giải thích, dữ liệu kiểm và việc biên tập sau phiên. Mặc định V2 cục bộ.
 
 | Phần đề nghị duyệt | Đọc trước | Dữ liệu để mở ngay | Người chịu trách nhiệm sau duyệt |
 |---|---|---|---|

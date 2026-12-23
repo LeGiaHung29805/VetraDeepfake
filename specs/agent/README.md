@@ -2,15 +2,17 @@
 
 [Tiến độ triển khai và lệnh chạy thử lõi Vee](../../backend/app/vee/README.md) · Thiết kế R8 đã được chủ dự án duyệt.
 
-**[Duyệt Vee R8 · K23–K40, ca hợp lệ, đánh giá độc lập và kho thiếu tri thức](review-r8.md)** · Dự thảo, chưa phát hành.
+**[Duyệt Vee R8 · K23–K40, ca hợp lệ, đánh giá độc lập và kho thiếu tri thức](review-r8.md)** · Đã duyệt thiết kế, chưa phát hành.
 
-[Duyệt EXPLAIN của Agent 001 và 006](review-explain.md) · Bản giả lập local đề xuất, có ca từ chốt đến diễn giải và fallback.
+[Duyệt EXPLAIN của Agent 001 và 006](review-explain.md) · [Đã thử giả lập cục bộ](../../reports/vee-explain-acceptance.md), có ca từ chốt đến diễn giải và fallback.
 
 **[Duyệt Orchestrator lần 3](001-agent-orchestration/orchestrator.md)** · [24 tình huống](001-agent-orchestration/scenarios.md) · [EXPLAIN linh hoạt](006-agent-response-templates/explain.md) · [Risk Policy v1.0 · 36 ca và 12 đối chứng](001-agent-orchestration/risk-score.md) · [28 nhóm nghiệm thu](001-agent-orchestration/contracts/orchestrator-local.md#ma-trận-nghiệm-thu-được-đề-xuất).
 
-**ENG03 v4.4 · Một Agent Vee · Dự thảo chờ duyệt · Chưa triển khai**
+**[Vee V2 · Tiến độ và đánh giá 73 chỉ số ngày 23/12](metric-review.md)**
 
-**Đề nghị duyệt thiết kế V2 cục bộ.** Một Vee dùng bảy module. Backend quyết định hành động. Người xem có thể bỏ qua toàn bộ câu hỏi. Chưa phê duyệt phát hành, gọi nhà cung cấp hay thu thập dữ liệu thật.
+Đã chạy phiên cục bộ, kiểm 14 luật, ngân hàng câu hỏi, kho mẫu và EXPLAIN giả lập. [T007-4](007-agent-evaluation/tasks.md) có kết quả trên mẫu. [Kế hoạch tiếp theo](007-agent-evaluation/plan.md) ưu tiên kiểm ML0, nhãn độc lập, quyền nguồn và trải nghiệm người xem. **Ưu tiên sửa [PAUSE chờ kho trên ca OTP](007-agent-evaluation/local-regression.md#pause-kb)** trước khi nghiệm thu. Chưa đủ bằng chứng phát hành.
+
+**Phạm vi V2 cục bộ.** Một Vee dùng bảy module. Backend quyết định hành động. Người xem có thể bỏ qua toàn bộ câu hỏi. Chưa phê duyệt phát hành, gọi nhà cung cấp hay thu thập dữ liệu thật.
 
 | Người đọc | Tài liệu chính | Cần quyết định |
 |---|---|---|
@@ -56,4 +58,4 @@ Video → kiểm tra kỹ thuật và nội dung → hiển thị hành động 
 - Ngữ cảnh cá nhân được xác nhận trong hồ sơ, có thể sửa hoặc rút. Vee chỉ tính lại phần liên quan. P1 không đổi.
 - Nguồn được biên tập thủ công trước, tự động hóa sau thí điểm, phản hồi tự nguyện chỉ gợi ý chủ đề. Dữ liệu phải qua kiểm tra và phát hành trước khi dùng chung. [Quy trình](005-agent-knowledge-base/spec.md) · [Nguồn](sources.md).
 
-Dùng V0–V3 theo tài liệu 10. Các con số ở đây mô tả bộ mẫu hoặc ngưỡng đề xuất. Không có kết quả thử trên người dùng thật.
+Dùng V0–V3 theo tài liệu 10. Phân biệt ngưỡng đề xuất, kiểm tài liệu và số đo cục bộ theo [bảng bằng chứng](metric-review.md). Không có kết quả thử trên người dùng thật.

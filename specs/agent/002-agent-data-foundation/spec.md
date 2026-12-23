@@ -1,8 +1,10 @@
 # Agent 002 · Trích xuất sự kiện và quản lý ngữ cảnh
 
+**[Tiến độ 23/12 và bằng chứng M002](../metric-review.md#m002)** · ML0 đã nhận dữ kiện gắn nhãn. Còn N1–N3 và phép đo trích xuất từ đầu vào thực.
+
 [Đối chứng ENG03_44](../acceptance44.md) · Đối chiếu [20 bản ghi ML0](samples/evidence44.json) trước khi xem phụ lục EE1. Các hàng có nguồn ASR, OCR là dữ liệu dựng, không có tệp video kèm theo.
 
-**ENG03 v4.4 · Dự thảo chờ duyệt** · [Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M002](../metrics.md#m002)
+**ENG03 v4.4** · [Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M002](../metrics.md#m002)
 
 Người xem phân biệt được điều video thể hiện, điều họ đã xác nhận, thông tin ghi trên nhãn hoặc mô tả và phần hệ thống chưa đo được.
 
@@ -111,8 +113,12 @@ Sáu nhãn bổ trợ trong [sổ đối chiếu](../005-agent-knowledge-base/ve
 
 [Chuẩn tham khảo, giới hạn và cách kiểm](../standards.md)
 
-## R8 · Phạm vi chờ duyệt
+## R8 · Phạm vi thiết kế
 
 Mã ngữ cảnh bổ sung cho K23–K40 chỉ có hiệu lực nếu có căn cứ đã xác nhận, đúng kênh và đúng việc. Khi ML0 chưa cung cấp được trường cần thiết, bỏ ứng viên. Không tự tạo nhãn kỹ thuật từ điểm thô hoặc suy thao tác từ tên tệp.
 
 [Phiếu duyệt chung](../review-r8.md) · [Chỉ tiêu và phép so](../metrics.md#r8)
+
+## Đề xuất bổ sung khi nghiệm thu
+
+N1–N3 · Dùng hai lượt cho cùng đầu vào. Lượt A đưa mã chuẩn vào 003 để cô lập luật. Lượt B chỉ đưa lời nhập hoặc tự khai có quyền vào ML0, ẩn đáp án, vai và phạm vi chuẩn. Đối chiếu [event_id, evidence_ids, source, actor, target, action_ref, start_ms, end_ms, label, aspect, polarity, status](data-model.md#phần-nền-của-eng03_44) trước và sau sửa/rút. Với câu yêu cầu, phủ định, trích dẫn và sai người nhận, ghi số cơ hội, sai nguồn, nhận nhầm, bỏ sót và hành động đổi sai. Kiểm thiếu kênh, mốc rỗng, nguồn trùng, 0 gọi sinh và P1 không đổi. Thiếu bộ trích thì ghi BLOCKED cho B, giữ kết quả A riêng.

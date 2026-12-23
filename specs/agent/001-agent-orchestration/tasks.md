@@ -27,3 +27,10 @@ Kiểm mẫu tài liệu không đóng các task triển khai.
 - [ ] ENG03 v4.4 · Kiểm đủ 30 cấu hình. Chỉ VERIFY + MISS sau xác nhận đủ điều kiện mới có thể đặt chỗ. Thử timeout, hai tab và lỗi sau khi đặt. Không cấp lại lượt khi sửa hoặc chốt lại.
 
 [Biên bản chạy thử EXPLAIN](../../../reports/vee-explain-local.md) ghi bốn ca yêu cầu và các ca hồi quy đã chạy. [Đối chiếu đủ 14 nhóm ca và số đo local](../../../reports/vee-explain-acceptance.md) ghi rõ ca kiểm qua runtime, ca tiêm lỗi và ca mới có ở hợp đồng. Mở rộng dữ liệu hoặc chế độ thật cần vòng duyệt riêng.
+
+<a id="or-a01"></a>
+
+## OR-A01 · Cảnh báo sớm
+
+- [ ] T001-5 · Sửa [ca PAUSE bị chậm khi đọc kho](../007-agent-evaluation/local-regression.md#pause-kb) trong OR-T2/OR-T4. Giữ kiểm quyền hồ sơ trước khi trả. Khi đủ căn cứ, trả hành động, lời dẫn an toàn và trạng thái P1 mà không phụ thuộc kết quả đọc thẻ. Chỉ bổ sung thẻ còn quyền trên bản ghim sau đó. Kiểm cả kho chậm, lỗi và thu hồi giữa hai thời điểm.
+- [ ] T001-6 · Kiểm hồi quy HTTP và UI với P1 chờ và đã gắn. Yêu cầu PAUSE nhìn thấy khi kho còn bị giữ, 0 câu chủ động, 0 lượt EXPLAIN, cùng P1 và hành động sau cập nhật. Đo lại M001-04 trên hai cấu hình kết nối. Nếu đổi trình tự đọc hay hợp đồng, đồng bộ schema, frontend và ca tương thích trong cùng thay đổi.

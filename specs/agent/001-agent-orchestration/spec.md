@@ -1,10 +1,12 @@
 # Agent 001 · Điều phối một phiên Vee
 
+**[Tiến độ 23/12 và bằng chứng M001](../metric-review.md#m001)** · API phiên, EXPLAIN giả lập và Shadow đã chạy cục bộ. PAUSE còn chờ kho ở ca OTP. Cần sửa trước khi nghiệm thu M001-04.
+
 [Đối chứng ENG03_44](../acceptance44.md) · Kiểm trạng thái chờ, hết lượt, đã chốt và PAUSE trước phát câu. Không dùng trạng thái kiểm tĩnh để mở phiên thật.
 
 **ENG03 v4.4 · Một Vee.** Mục tiêu chính là giải thích kết quả phát hiện Deepfake đa phương thức cho clip nói tiếng Việt tối đa 30 giây và 30 MiB. P1 đo can thiệp kỹ thuật. Hành động xác minh dựa trên nội dung và ngữ cảnh. Khi có căn cứ khẩn, hiển thị ngay cả lúc P1 đang chờ. Gắn kết quả kỹ thuật đúng hồ sơ khi sẵn sàng, không suy diễn từ dữ liệu mẫu hoặc chấm lại bằng chat.
 
-**ENG03 v4.4 · Dự thảo chờ duyệt** · [Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M001](../metrics.md#m001) · [Hợp đồng điều phối](contracts/orchestration.md)
+**ENG03 v4.4** · [Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M001](../metrics.md#m001) · [Hợp đồng điều phối](contracts/orchestration.md)
 
 Người xem nhận được hướng dẫn ngay cả khi không trả lời câu nào. Một Vee điều phối các bước. Chỉ backend quyết định hành động và quyền tiếp tục.
 
@@ -45,8 +47,12 @@ Hai tab cùng chốt một hồ sơ. Tab đến sau đọc bản cục bộ, kh�
 
 [Quyết định thiết kế](research.md) · [Danh sách duyệt](checklists/requirements.md)
 
-## R8 · Phạm vi chờ duyệt
+## R8 · Phạm vi thiết kế
 
 Ghim bản tri thức khi tạo hồ sơ, kiểm lại thu hồi khi đọc và giữ nguyên quyền, ngân sách, P1. R8 chỉ mô phỏng. Từ chối góp phản hồi không làm thay đổi kết quả. Tách hoàn toàn thao tác biên tập khỏi đường trả lời.
 
 [Phiếu duyệt chung](../review-r8.md) · [Chỉ tiêu và phép so](../metrics.md#r8)
+
+## Đề xuất bổ sung khi nghiệm thu
+
+T001-4 và OR-T4 · Với mỗi việc, cố định mốc đầu đủ căn cứ trước khi mở kết quả. Đối chiếu [RiskSnapshot.action_ref, RiskSnapshot.evidence_revision, RiskSnapshot.mode và RiskResult.rule, RiskResult.band, RiskResult.base](data-model.md#risk-policy-v10) với bản ghim. Ghi riêng PAUSE đúng lúc, muộn, thiếu, cả khi P1 chờ hoặc Shadow lỗi. M001-04 đo đến hành động đầu, M001-12 đo bộ tính sau phản hồi. Thử làm chậm hoặc ngắt kho và xác minh PAUSE vẫn hiện trước khi có kết quả tra. Báo độ trễ từng cấu hình, không gộp kết nối mới với kết nối dùng lại.
