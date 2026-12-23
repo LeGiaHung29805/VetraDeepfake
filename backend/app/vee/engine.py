@@ -17,6 +17,7 @@ class Scope:
     flags: frozenset[str] = EMPTY
     contexts: frozenset[tuple[str, str]] = EMPTY
     quoted: bool = False
+    same_payment: bool = False  # Only a trusted, explicit PAY/FIRST link.
 
     @property
     def known(self):

@@ -1,6 +1,6 @@
 # Vetra Risk Policy v1.0 · Điểm ưu tiên cảnh báo trên thang 100
 
-**Đã duyệt công thức ngày 23/12/2026 · Bản đặc tả và bộ kiểm để duyệt trước triển khai · SHADOW**
+**Đã duyệt ngày 23/12/2026 · SHADOW trên mẫu cục bộ** · [Biên bản, giới hạn và phép đo](../../../reports/vee-risk-shadow.md)
 
 [Orchestrator](orchestrator.md) · [36 ca có đáp án](#ca-đối-chiếu-cho-or-a26) · [Bộ kiểm](../check_risk_policy.py) · [Evaluation Metrics](../metrics.md#risk-policy-v10)
 
@@ -242,7 +242,7 @@ Mỗi dòng dưới là đề bài thử độc lập, các mũi tên thể hi�
 
 ### Cách thẩm định trước khi dùng
 
-Bản kiểm tài liệu đối chiếu công thức với đáp án cố định. Mốc Shadow sau duyệt mới đo đầu ra ứng dụng. Ở mốc đánh giá độc lập, khóa tiêu chí, phiên bản luật, cơ cấu mẫu và chi phí sai trước khi mở tập kiểm. [Quy trình và ngưỡng M001-05–12](../metrics.md#risk-policy-v10).
+Bản kiểm tài liệu đối chiếu công thức với đáp án cố định. Đối chiếu thêm [kết quả trên mã chạy và API](../../../reports/vee-risk-shadow.md). Ở mốc đánh giá độc lập, khóa tiêu chí, phiên bản luật, cơ cấu mẫu và chi phí sai trước khi mở tập kiểm. [Quy trình và ngưỡng M001-05–12](../metrics.md#risk-policy-v10).
 
 | Biến thể | Rule / Impact | VERIFY khi đủ loại | PAUSE khi đủ loại | Cách so |
 |---|---|---:|---:|---|

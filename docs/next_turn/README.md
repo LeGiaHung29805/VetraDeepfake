@@ -1,5 +1,11 @@
 # Tiếp tục train VetraDeepfake
 
+## 23/12/2026 · Vee Shadow v1.0 · OR-A26
+
+Nhánh `feature/agent-001-risk-shadow` từ `docs/agent-orchestrator-review` tại e39f876. [Biên bản](../../reports/vee-risk-shadow.md) · [Phiếu 007](../../reports/vee-risk-scorecard.json) · [Cách chạy trên mẫu](../../backend/app/vee/README.md#risk-policy-v10-trên-localhost). Không merge develop. Cờ mặc định tắt. Chỉ thử m18 bằng schema riêng của pytest, không nâng public schema.
+
+RP đạt 34 ca HTTP có nhãn mẫu và 2 ca hợp đồng. H01–H12 kiểm ở lõi và API. P95 tính điểm trong tác vụ là 0,020 ms trên 57 lần. P95 đến PAUSE trong 100 cặp dùng pool đạt trần, nhóm 40 cặp NullPool vượt trần. Kiểm thêm độ trễ trước khi mở rộng. M001-06–08 chờ đánh giá độc lập. Không đổi ML/DL, EXPLAIN hoặc triển khai AUTO_MISS.
+
 ## 23/12/2026 · Risk Policy v1.0 đã duyệt công thức
 
 Tiếp tục docs/agent-orchestrator-review từ 03da21d. [Risk Score 70/30](../../specs/agent/001-agent-orchestration/risk-score.md) và [Orchestrator](../../specs/agent/001-agent-orchestration/orchestrator.md) đã ghi chế độ Shadow, nhãn mức do 003 chọn và tám chỉ số M001-05–12. Chờ xem bản đặc tả trước khi nối vào ứng dụng. Chưa merge develop.

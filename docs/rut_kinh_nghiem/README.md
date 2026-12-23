@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 23/12/2026 · Đo Shadow khi P1 còn chờ
+
+Giữ mọi hồ sơ OTP ở QUEUED suốt phép đo làm đầy hàng đợi và trả 429. Dọn đúng hồ sơ tổng hợp vừa đo trong schema tạm trước cặp mới. Không tăng sức chứa. TestClient chờ cả tác vụ sau phản hồi, nên ghi mốc gói thân ASGI đầu tiên. [Hai phép đo](../../reports/vee-risk-shadow.md) cho P95 +16,47% khi mỗi lượt mở kết nối mới và −4,87% khi dùng lại kết nối. Giữ cả hai kết quả và tách độ trễ bộ tính khỏi độ trễ API. Chưa đủ căn cứ để gán chênh lệch cho một nguyên nhân.
+
 ## 23/12/2026 · Phân biệt điểm nền và điểm đủ thành phần
 
 Khi so B0–B3, phải tính cả mức tối thiểu của loại thao tác. Với 60/40, VERIFY tối đa 70 và PAUSE đủ loại tối thiểu 73⅓. Dùng ngưỡng 70 của v1.0 cho 60/40 sẽ xếp sai một số ca VERIFY. [Bộ kiểm](../../specs/agent/check_risk_policy.py) so các cận bằng số nguyên. Điểm nền thiếu thành phần, khoảng và NA được kiểm riêng. Đối chiếu tài liệu không thay thế đo ứng dụng.

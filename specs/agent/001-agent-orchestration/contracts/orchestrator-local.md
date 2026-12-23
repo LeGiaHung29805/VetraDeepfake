@@ -18,7 +18,11 @@ Giao diện AUTO_MISS dùng lệnh trả lời và chốt thông thường, bỏ
 
 ## Bản chiếu Shadow
 
-[Hợp đồng Risk Policy v1.0](../data-model.md#risk-policy-v10) áp dụng bên trong sau bước 003. Khi tạo phiên mới, ghim phiên bản nếu được bật. Sau khi ghi dữ kiện, tính trên ảnh chụp cùng revision. READ, TECHNICAL_READY hay EXPLAIN_RESULT không kích hoạt điểm mới. Khi REPLACE, RETRACT hoặc REVOKE làm mất căn cứ, vô hiệu kết quả phụ thuộc trước khi xét bản mới. Bản không tương thích, sai quyền hoặc hết hiệu lực không tạo kết quả sử dụng được. Không chờ kết quả khi trả V2. Chỉ nhận kết quả còn đúng khóa, chế độ và quyền. Khi tắt chế độ, bỏ qua kết quả đang chờ. Chưa có thay đổi schema HTTP hoặc lưu trữ ứng dụng trong bản duyệt.
+[Hợp đồng Risk Policy v1.0](../data-model.md#risk-policy-v10) áp dụng bên trong sau bước 003. Khi tạo phiên mới, ghim phiên bản nếu được bật. Sau khi ghi dữ kiện, tính trên ảnh chụp cùng revision. READ, TECHNICAL_READY hay EXPLAIN_RESULT không kích hoạt điểm mới. Khi REPLACE, RETRACT hoặc REVOKE làm mất căn cứ, vô hiệu kết quả phụ thuộc trước khi xét bản mới. Bản không tương thích, sai quyền hoặc hết hiệu lực không tạo kết quả sử dụng được. Không chờ kết quả khi trả V2. Chỉ nhận kết quả còn đúng khóa, chế độ và quyền. Khi tắt chế độ, bỏ qua kết quả đang chờ. HTTP giữ nguyên. Bản chạy cục bộ lưu riêng tại [m18](../../../../backend/migrations/versions/m18_vee_risk_shadow.py).
+
+**Cách thực thi trên mẫu**. Phiên mới được bật có hai trường nội bộ `risk_policy` và `risk_revision` trong JSON m15. Revision lấy phiên bản lúc tạo hoặc lần đổi tập câu trả lời chủ động và Q11 gần nhất. Đổi Q07, mở câu, chốt, mở lại và gửi lặp giữ nguyên revision. Tắt cờ vẫn phải tiến revision khi dữ kiện đổi. Tác vụ FastAPI chạy sau phản hồi, không có hàng đợi bền vững. Tác vụ tải lại người dùng, quyền theo tổ chức, dữ kiện và bản ghim dưới khóa đọc. Chỉ ghi khi ảnh chụp còn khớp. Mất tác vụ có thể để trống một revision. Không lấy điểm cũ để điền.
+
+Bảng vee_risk_shadow khóa theo request_id, evidence_revision, policy, action_ref và operation. Tham chiếu phiên m15 tự xóa theo hồ sơ. Mỗi dòng có snapshot mã hóa bằng mã nghiệp vụ, kết quả và thời gian. Đọc nội bộ bằng [current_report](../../../../backend/app/vee/risk_shadow.py) trong giao dịch đã xác thực lại. Bản lịch sử giữ đến lúc dọn hồ sơ, không dùng thay điểm hiện hành. Dùng [bài kiểm quyền](../../../../backend/tests/test_vee_risk_shadow.py) trong schema tạm. Không công bố endpoint đọc điểm.
 
 ## Giao diện dữ liệu
 

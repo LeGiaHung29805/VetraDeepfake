@@ -1,0 +1,192 @@
+"""Optional paired first-action timing. Fresh requests, synthetic OTP and pending P1."""
+
+import json
+import os
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy import create_engine
+
+from backend.app.content_events.fixtures import evidence
+from backend.app.main import create_app
+from backend.app.storage.db import execute, one
+from backend.app.vee import explain_response, sample_knowledge
+
+from .test_analysis_lifecycle import upload
+from .test_identity_consent import client, signup
+from .test_vee_explain_benchmark import ResponseTimer, summary
+from .test_vee_risk_shadow import FLAG, history
+from .test_vee_session_api import API, open_session
+
+
+def use_local_pools(env, monkeypatch, request):
+    # Match the local server pool while retaining pytest's isolated search path.
+    for name in ("app", "worker", "purge"):
+        pool = create_engine(
+            getattr(env, name).url,
+            pool_pre_ping=True,
+            hide_parameters=True,
+            connect_args={
+                "connect_timeout": 5,
+                "options": f"-c search_path={env.schema} -c timezone=UTC -c lock_timeout=5000 -c statement_timeout=15000",
+            },
+        )
+        request.addfinalizer(pool.dispose)
+        monkeypatch.setattr(env, name, pool)
+
+
+@pytest.mark.skipif(os.getenv("VETRA_RISK_BENCH") != "1", reason="opt-in paired latency")
+def test_pending_pause(env, monkeypatch, request):
+    pooled = os.getenv("VETRA_RISK_POOL") == "1"
+    if pooled:
+        use_local_pools(env, monkeypatch, request)
+    monkeypatch.setenv("VETRA_VEE_V2_SAMPLES", "1")
+    monkeypatch.setenv("VETRA_VEE_V2_SAMPLE_KB", "1")
+    enrollment = client(env)
+    user = signup(enrollment, "risk-timing")
+    timer = ResponseTimer(create_app(env.app, test=True))
+    web = TestClient(timer, base_url="https://testserver")
+    web.cookies.update(enrollment.cookies)
+    times = {"V2": [], "SHADOW": []}
+    calls = []
+    original = sample_knowledge.projection
+
+    def observe(*args):
+        calls.append("KB")
+        return original(*args)
+
+    async def unexpected(*args):
+        calls.append("EXPLAIN")
+        raise AssertionError("Unexpected EXPLAIN")
+
+    monkeypatch.setattr(sample_knowledge, "projection", observe)
+    monkeypatch.setattr(explain_response, "generate", unexpected)
+    for i in range(105 if pooled else 45):
+        pair = []
+        for mode in ("V2", "SHADOW") if i % 2 else ("SHADOW", "V2"):
+            monkeypatch.setenv(FLAG, "1" if mode == "SHADOW" else "0")
+            response = upload(enrollment, user, "03-voice.mp4", key=f"risk-{mode}-{i}")
+            assert response.status_code == 202, response.text
+            rid = response.json()["request_id"]
+            with env.worker.begin() as c:
+                digest = one(
+                    c, "SELECT source_sha256 FROM analysis_requests WHERE request_id=:r", r=rid
+                )
+                evidence(c, rid, digest.source_sha256)
+            calls.clear()
+            data = open_session(web, user, "/web" + API + rid)
+            assert data["decision"]["action"] == "PAUSE"
+            assert data["technical"]["attachment"] == "PENDING"
+            assert data["question"] is None and data["asked_count"] == 0
+            assert calls == ["KB"]
+            data.pop("request_id")
+            pair.append(data)
+            assert len(history(env, rid)) == int(mode == "SHADOW")
+            # Dispose only this synthetic case in pytest's private schema.
+            with env.purge.begin() as c:
+                execute(c, "DELETE FROM analysis_requests WHERE request_id=:r", r=rid)
+            if i >= 5:
+                times[mode].append(timer.last_ms)
+        assert pair[0] == pair[1]
+    result = {k: summary(v) for k, v in times.items()}
+    path = (
+        Path(__file__).parents[2]
+        / "artifacts/vee-risk"
+        / ("pooled.json" if pooled else "pause.json")
+    )
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf8")
+    print(result)
+    print("M001-04 P95 delta %", 100 * (result["SHADOW"]["p95_ms"] / result["V2"]["p95_ms"] - 1))
+
+
+def test_scoped_rp_http_storage(env, monkeypatch, request):
+    """Inject pre-labelled facts only. Use real POSTs for the session and Q11."""
+    from time import perf_counter_ns
+
+    from backend.app.vee import risk, service
+
+    from .test_vee_local_context import send
+    from .test_vee_risk import CASES, scoped_evidence
+
+    use_local_pools(env, monkeypatch, request)
+    monkeypatch.setenv("VETRA_VEE_V2_SAMPLES", "1")
+    monkeypatch.setenv(FLAG, "1")
+    web = client(env)
+    user = signup(web, "risk-snapshots")
+    original = risk.score
+    timings = []
+    records = []
+
+    def timed(snapshot):
+        start = perf_counter_ns()
+        result = original(snapshot)
+        timings.append((perf_counter_ns() - start) / 1_000_000)
+        return result
+
+    monkeypatch.setattr(risk, "score", timed)
+    for case in CASES:
+        if case["progress"] == "PARTIAL":
+            continue
+        scope = scoped_evidence(case)
+        monkeypatch.setattr(service, "initial_scopes", lambda _, scope=scope: (scope,))
+        upload_result = upload(web, user, key=case["id"])
+        assert upload_result.status_code == 202
+        rid = upload_result.json()["request_id"]
+        path = "/web" + API + rid
+        current = open_session(web, user, path)
+        expected = case["expected"]
+        assert current["technical"]["attachment"] == "PENDING"
+        assert current["decision"]["rule"] == expected["rule"]
+        if expected["band"] == "HIGH":
+            assert current["decision"]["action"] == "PAUSE" and current["question"] is None
+        progress = case["progress"]
+        if progress != "UNASKED":
+            if current["question"]:
+                current = send(web, user, path, current, "stop")
+            opened = send(
+                web,
+                user,
+                path,
+                current,
+                "open_context",
+                question_id="Q11",
+                operation=case["operation"],
+                action_ref=scope.action_ref,
+            )
+            question = opened["question"]
+            assert "PARTIAL" not in {option["code"] for option in question["options"]}
+            if case["id"] in {"RP01", "RP09"}:
+                send(
+                    web,
+                    user,
+                    path,
+                    opened,
+                    "answer",
+                    expected=422,
+                    issue=question["issue"],
+                    selections=["PARTIAL"],
+                )
+            current = send(
+                web, user, path, opened, "answer", issue=question["issue"], selections=[progress]
+            )
+        stored = history(env, rid)
+        assert len(stored) == (1 if progress == "UNASKED" else 2), case["id"]
+        last = stored[-1]
+        assert (
+            last.snapshot["progress"] == progress
+            and last.snapshot["operation"] == case["operation"]
+        )
+        assert {k: last.result[k] for k in expected} == expected, case["id"]
+        assert "risk" not in str(current).lower()
+        records.append({"id": case["id"], **last.result})
+        with env.purge.begin() as c:
+            execute(c, "DELETE FROM analysis_requests WHERE request_id=:r", r=rid)
+    assert len(records) == 34
+    assert summary(timings)["p95_ms"] <= 50
+    print("RP HTTP", len(records), summary(timings))
+    if os.getenv("VETRA_RISK_BENCH") == "1":
+        path = Path(__file__).parents[2] / "artifacts/vee-risk/rp.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(records, indent=2) + "\n", encoding="utf8")

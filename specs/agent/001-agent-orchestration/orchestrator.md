@@ -73,7 +73,7 @@ Một Vee điều phối cả phiên. 004 chọn câu từ ngân hàng câu hỏ
 
 003 quyết định trước. 001 trả V2 ngay và chuyển ảnh chụp chỉ đọc sang nhánh Shadow sau khi lưu. [Điểm ưu tiên](risk-score.md#công-thức-đã-duyệt) bằng **70 khi PAUSE hoặc 35 khi VERIFY, cộng 10/20 cho loại thao tác và 0/3/7/10 theo tiến độ**. R13–14 không chấm. Khi thiếu tiến độ giữ khoảng, khi thiếu loại chỉ giữ nền. Xung đột giữ lý do và chặn tổng điểm. LOW 0–34 dự phòng, MEDIUM 35–69, HIGH 70–100. P1 và điểm ưu tiên luôn tách riêng.
 
-Khi người xem xác nhận thúc ép cùng khoản tiền, R06 có thể chuyển thành R02. Điểm thử đi từ 55–65 lên 90–100 và đạt 100 khi Q11 xác nhận đã chuyển. Nếu rút bằng chứng thúc ép duy nhất thì tính lại trên revision mới. [36 ca minh họa và 12 ca chuyển trạng thái](risk-score.md#ca-đối-chiếu-cho-or-a26) mô tả điểm thiếu và ca đối chứng. Khi Shadow hỏng hoặc bị tắt, 001 tiếp tục trả hướng dẫn bình thường. Đợt này chỉ duyệt tài liệu và bộ kiểm ngoại tuyến.
+Khi người xem xác nhận thúc ép cùng khoản tiền, R06 có thể chuyển thành R02. Điểm thử đi từ 55–65 lên 90–100 và đạt 100 khi Q11 xác nhận đã chuyển. Nếu rút bằng chứng thúc ép duy nhất thì tính lại trên revision mới. [36 ca minh họa và 12 ca chuyển trạng thái](risk-score.md#ca-đối-chiếu-cho-or-a26) mô tả điểm thiếu và ca đối chứng. Khi Shadow hỏng hoặc bị tắt, 001 tiếp tục trả hướng dẫn bình thường. Riêng Shadow đã có [bản chạy mẫu và số đo](../../../reports/vee-risk-shadow.md). AUTO_MISS và FLEX_V1 vẫn thuộc phần đề xuất.
 
 ## Thứ tự điều phối
 
@@ -188,5 +188,5 @@ Sau khi chốt, việc góp chủ đề thiếu chỉ được xét khi người
 2. Trả cảnh báo PAUSE ưu tiên ngay. Phần bổ trợ có thể đến sau trên cùng hồ sơ đã kiểm quyền.
 3. Hỏi trước khi thiếu dữ kiện. Tự gọi EXPLAIN tại cập nhật đủ cổng đầu tiên, tối đa một lượt cho hồ sơ. Dùng mẫu khi có thẻ.
 4. Áp một hợp đồng nội bộ có mã trạng thái cho KB và snapshot. Giữ đường dẫn và hợp đồng ENG03 v4.4, rà tương thích V2 trước khi đề xuất trường hiển thị mới.
-5. Duyệt FLEX_V1 với lời Việt linh hoạt có kiểm nghĩa. Hiện nhãn cảnh báo theo Rule. Công thức Risk Policy v1.0 đã duyệt. Đối chiếu hợp đồng Shadow và bộ kiểm trước khi triển khai.
+5. Duyệt FLEX_V1 với lời Việt linh hoạt có kiểm nghĩa. Hiện nhãn cảnh báo theo Rule. Công thức Risk Policy v1.0 đã duyệt. Đối chiếu [kết quả Shadow](../../../reports/vee-risk-shadow.md) trước khi xem xét mở rộng.
 6. Hoàn tất bốn nhóm việc OR-T1 đến OR-T4 và dùng các ngưỡng nghiệm thu ở trên. [Ma trận và ví dụ JSON chi tiết](contracts/orchestrator-local.md).

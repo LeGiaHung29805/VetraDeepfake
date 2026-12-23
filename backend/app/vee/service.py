@@ -9,7 +9,7 @@ from ..access.auth import bearer
 from ..access.scope import owner
 from ..storage.db import execute, one
 from ..storage.transactions import Intent, Problem, mac, now
-from . import explain, explain_response, published_knowledge, sample_knowledge
+from . import explain, explain_response, published_knowledge, risk, sample_knowledge
 from .api_inputs import initial_scopes, technical, with_current_evidence
 from .api_models import VeeSessionView
 from .bundle import PROFILE, load_bundle
@@ -23,10 +23,18 @@ SCOPE_SETS = ("direct", "negated", "confirmed", "denied", "flags")
 
 def _encode(state):
     result = asdict(state)
-    for key in ("sample_kb_digest", "published_kb_id", "explain_profile"):
+    for key in (
+        "sample_kb_digest",
+        "published_kb_id",
+        "explain_profile",
+        "risk_policy",
+        "risk_revision",
+    ):
         if result[key] is None:
             result.pop(key)
     for scope in result["base"]:
+        if not scope["same_payment"]:
+            scope.pop("same_payment")
         for name in (*SCOPE_SETS, "contexts"):
             scope[name] = sorted(scope[name])
     result["seen"] = sorted(state.seen)
@@ -136,6 +144,7 @@ def _view(
     state,
     *,
     accepted=None,
+    defer_risk=None,
     sample_kb=False,
     published_kb=False,
     explain_enabled=False,
@@ -225,6 +234,8 @@ def _view(
     )
     if case.expires_at <= now():
         raise Problem(404, "NOT_FOUND")
+    if defer_risk and state.risk_policy == risk.POLICY:
+        defer_risk(current, scopes, hits)
     return value
 
 
@@ -252,6 +263,7 @@ def start(
     key,
     topic,
     *,
+    defer_risk=None,
     sample_kb=False,
     published_kb=False,
     explain_enabled=False,
@@ -263,6 +275,7 @@ def start(
     base = initial_scopes(topic) or (Scope("ACT_UNKNOWN"),)
     row = _latest(c, request_id)
     if row is None:
+        pin_risk = defer_risk is not None and case.synthetic
         pilot = (
             explain_enabled
             and topic == "PAYMENT"
@@ -275,6 +288,8 @@ def start(
             Session.start(bundle, observed.base),
             base=base,
             explain_profile=seed.explain_profile,
+            risk_policy=risk.POLICY if pin_risk else None,
+            risk_revision=0 if pin_risk else None,
             sample_kb_digest=sample_knowledge.new_pin(
                 c, case, sample_kb and not published_kb and not pilot
             ),
@@ -293,6 +308,7 @@ def start(
         bundle,
         state,
         accepted=0,
+        defer_risk=defer_risk if row is None else None,
         sample_kb=sample_kb,
         published_kb=published_kb,
         explain_enabled=explain_enabled,
@@ -310,6 +326,7 @@ def command(
     published_kb=False,
     explain_enabled=False,
     defer=None,
+    defer_risk=None,
 ):
     case = _owner(c, actor, request_id, write=True)
     row = _latest(c, request_id)
@@ -363,6 +380,12 @@ def command(
     )
     updated = _apply(body, current, bundle)
     updated = replace(updated, base=state.base)
+    changed = state.risk_policy == risk.POLICY and risk.evidence_answers(
+        state
+    ) != risk.evidence_answers(updated)
+    if changed:
+        # Advance even when disabled, so an old score cannot be resurrected.
+        updated = replace(updated, risk_revision=updated.version)
     _save(c, request_id, updated, event=body.client_event_id, fingerprint=fingerprint)
     intent.save("VEE_SESSION", request_id, updated.version, request_id)
     if pilot and explain.reserve(
@@ -375,6 +398,7 @@ def command(
         bundle,
         updated,
         accepted=updated.version,
+        defer_risk=defer_risk if changed else None,
         sample_kb=sample_kb,
         published_kb=published_kb,
         explain_enabled=explain_enabled,

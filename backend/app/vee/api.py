@@ -7,13 +7,34 @@ from pydantic import ValidationError
 
 from ..access.auth import bearer
 from ..storage.transactions import Problem
-from . import service
+from . import risk_shadow, service
 from .api_models import VeeCommandInput, VeeSessionView, VeeStart
 
 PATH = "/vee/v2/sessions/{request_id}"
 
 
-def mount(router, db, test, Token, *, sample_kb=False, published_kb=False, explain_enabled=False):
+def mount(
+    router,
+    db,
+    test,
+    Token,
+    *,
+    sample_kb=False,
+    published_kb=False,
+    explain_enabled=False,
+    risk_local=False,
+):
+    def after_response(background, token, request_id):
+        if not risk_local or not risk_shadow.enabled():
+            return None
+
+        def defer(state, scopes, hits):
+            background.add_task(
+                risk_shadow.dispatch, db, token, test, request_id, state, scopes, hits
+            )
+
+        return defer
+
     def run(token, operation, request_id, *args, **options):
         try:
             with db.begin() as c:
@@ -32,8 +53,21 @@ def mount(router, db, test, Token, *, sample_kb=False, published_kb=False, expla
             raise Problem(503, "RESPONSE_UNAVAILABLE") from None
 
     @router.post(PATH, response_model=VeeSessionView)
-    def start_vee_session(request_id: UUID, body: VeeStart, request: Request, token: Token):
-        return run(token, service.start, request_id, request.headers["idempotency-key"], body.topic)
+    def start_vee_session(
+        request_id: UUID,
+        body: VeeStart,
+        request: Request,
+        token: Token,
+        background: BackgroundTasks,
+    ):
+        return run(
+            token,
+            service.start,
+            request_id,
+            request.headers["idempotency-key"],
+            body.topic,
+            defer_risk=after_response(background, token, request_id),
+        )
 
     @router.get(PATH, response_model=VeeSessionView)
     def read_vee_session(request_id: UUID, token: Token):
@@ -57,6 +91,7 @@ def mount(router, db, test, Token, *, sample_kb=False, published_kb=False, expla
             request.headers["idempotency-key"],
             body,
             defer=defer,
+            defer_risk=after_response(background, token, request_id),
         )
 
     @router.post(PATH + "/explanation/withdraw", response_model=VeeSessionView)

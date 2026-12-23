@@ -32,7 +32,7 @@ Gói vee-review/0.4 chỉ dùng duyệt nội bộ. Không đưa trực tiếp v
 
 [Đặc tả điểm](risk-score.md) · [Schema kiểm tĩnh](contracts/risk_policy.schema.json) · [36 đầu vào và đáp án](samples/risk_policy.json) · [Bộ kiểm](../check_risk_policy.py)
 
-| Trường trong đề xuất Shadow | Ý nghĩa và giới hạn |
+| Trường trong Shadow v1.0 | Ý nghĩa và giới hạn |
 |---|---|
 | RiskSnapshot.policy, RiskSnapshot.mode | VETRA_RISK_1.0, SHADOW. Phiên cũ thiếu policy không tự gắn bản mới. |
 | RiskSnapshot.action_ref, RiskSnapshot.evidence_revision | Lấy từ bản chụp đã kiểm quyền cùng khóa tổ chức, hồ sơ và bản ghim 003. Ghi một lần cho từng thao tác chuẩn hóa và revision. |
@@ -42,4 +42,4 @@ Gói vee-review/0.4 chỉ dùng duyệt nội bộ. Không đưa trực tiếp v
 | RiskResult.status | EXACT, RANGE, BASE_ONLY, CONFLICT hoặc NA theo thứ tự ưu tiên ở [bảng trạng thái](risk-score.md#ngưỡng-và-trường-hợp-thiếu-dữ-kiện). Trạng thái tính điểm tách khỏi hành động. |
 | RiskResult.low, RiskResult.high | Hai số nguyên 0–100 bằng nhau khi EXACT, chênh 10 khi RANGE, cùng null ở ba trạng thái khác. Lưu lý do và tham chiếu dữ kiện được phép trong báo cáo nội bộ. |
 
-Mẫu kiểm tĩnh chứa policy và mode ở cấp tệp. Mỗi dòng dùng id đại diện một ảnh chụp, description chỉ để đọc, signals là mã cùng việc sau chuẩn hóa. QUOTE_ONLY mô phỏng chỉ có lời trích dẫn, không tạo tín hiệu dương. divisible biểu diễn quyền dùng PARTIAL cho mẫu chia được. expected là đáp án để kiểm, tách khỏi đầu vào. Hợp đồng mẫu đóng để loại P1, text thô của người dùng, score do client cung cấp, thẻ, số dư và kết quả LLM. H01–H12 kiểm thêm vòng đời ở tầng tích hợp sau duyệt.
+Mẫu kiểm tĩnh chứa policy và mode ở cấp tệp. Mỗi dòng dùng id đại diện một ảnh chụp, description chỉ để đọc, signals là mã cùng việc sau chuẩn hóa. QUOTE_ONLY mô phỏng chỉ có lời trích dẫn, không tạo tín hiệu dương. divisible biểu diễn quyền dùng PARTIAL cho mẫu chia được. expected là đáp án để kiểm, tách khỏi đầu vào. Hợp đồng mẫu đóng để loại P1, text thô của người dùng, score do client cung cấp, thẻ, số dư và kết quả LLM. [H01–H12](../../../reports/vee-risk-shadow.md) kiểm vòng đời ở lõi phiên và trên HTTP. Xem [m18 và cách xác định revision](contracts/orchestrator-local.md#bản-chiếu-shadow).
