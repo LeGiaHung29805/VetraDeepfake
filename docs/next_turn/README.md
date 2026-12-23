@@ -1,5 +1,11 @@
 # Tiếp tục train VetraDeepfake
 
+## 24/12/2026 · Vee · Agent 002 N1–N3
+
+Nhánh `feature/agent-002-ml0` từ develop `f9b21e0`. [Kết quả M002](../../reports/vee-ml0-dev.md) · [Bảng 73 mã](../../specs/agent/metric-review.md) · [Chạy thử](../../backend/app/vee/README.md). Lời nhập qua CLI cục bộ, chat chỉ đề cử câu hỏi. API tiếp tục giới hạn theo nguồn đã duyệt. Kiểm N1–N3 đạt trên mẫu, gồm 30/30 dương, 50/50 cực tính, hành động đúng 45/45 và 100/100. Không có cuộc gọi sinh ở 002 hoặc thay đổi P1 khi sửa và rút. 298 kiểm thử Vee qua, cùng Ruff, 46 cặp schema, 42 tệp gốc, compileall training và build frontend.
+
+Tiếp theo khóa bộ kiểm độc lập theo T007-1 và T007-R8-1/2. Rà khác biệt APP ở sáu câu cũ trước khi dùng EE1, kiểm nguồn thật và độ phủ. Chưa bật ASR/OCR mới, chưa dùng bằng chứng phát triển để phát hành. Giữ nguyên checklist duyệt và phiếu NOT_RUN.
+
 ## 23/12/2026 · Vee · M001-04 đạt trên mẫu
 
 Đã tích hợp `docs/agent-metric-review` vào develop tại `e31c518`. Nhánh `fix/agent-001-early-pause` từ mốc này hoàn tất [T001-5/6](../../specs/agent/001-agent-orchestration/tasks.md#or-a01). [Báo cáo và phiếu đo](../../reports/vee-early-pause.md) · [Tổng quan 73 mã](../../specs/agent/metric-review.md). Trả PAUSE trước, tra thẻ trên bản ghim bằng GET bổ sung. Khi cập nhật client, dùng hai hợp đồng OpenAPI mới và giữ đường đọc không chờ kho.

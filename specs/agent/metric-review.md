@@ -1,6 +1,6 @@
-# Vee · Đối chiếu 73 chỉ số ngày 23/12/2026
+# Vee · Đối chiếu 73 chỉ số, cập nhật 24/12/2026
 
-**Giữ V2 cục bộ.** Rà tại `7f09551`, cập nhật riêng M001-04 sau sửa từ nền `e31c518`. Đã hoàn thành [T007-4 trên bộ phát triển](../../reports/vee-007-labeled-context.md). Vee chọn đúng câu hoặc im lặng ở 33/33 ca, khớp hành động cuối ở 33/33 ca và vượt ngưỡng truy hồi trên bộ thẻ mẫu. Chưa đủ bằng chứng để phát hành, bật nhà cung cấp hoặc kết luận chất lượng từ video thật. Đã [sửa và đo lại PAUSE](../../reports/vee-early-pause.md). Tiếp theo chuẩn bị [T007-1 và T007-R8-1/2](007-agent-evaluation/tasks.md) cùng N1–N3 của 002.
+**Giữ V2 cục bộ.** Rà tại `7f09551`, cập nhật riêng M001-04 sau sửa từ nền `e31c518`. Đã hoàn thành [T007-4 trên bộ phát triển](../../reports/vee-007-labeled-context.md). Vee chọn đúng câu hoặc im lặng ở 33/33 ca, khớp hành động cuối ở 33/33 ca và vượt ngưỡng truy hồi trên bộ thẻ mẫu. Chưa đủ bằng chứng để phát hành, bật nhà cung cấp hoặc kết luận chất lượng từ video thật. Đã [sửa và đo lại PAUSE](../../reports/vee-early-pause.md). Đã [kiểm N1–N3 của 002](../../reports/vee-ml0-dev.md) trên mẫu. Tiếp theo chuẩn bị [T007-1 và T007-R8-1/2](007-agent-evaluation/tasks.md).
 
 [Ngưỡng và công thức](metrics.md) · [Kế hoạch kiểm](007-agent-evaluation/plan.md) · [Tái lập và thử đổi kho](007-agent-evaluation/local-regression.md)
 
@@ -8,7 +8,7 @@
 
 Mỗi mã xuất hiện một lần trong các bảng dưới. **Đạt mẫu** khi phép kiểm nêu trong dòng đạt ngưỡng trên đúng bộ dựng hoặc môi trường ghi kèm. **Chưa đạt** khi đã tái hiện vi phạm ít nhất một điều kiện bắt buộc. **Một phần** khi mới kiểm một thành phần, tầng xử lý hoặc có số mô tả. **Còn thiếu** khi chưa có phép đo phù hợp. Đây là phân loại bằng chứng của đợt rà soát. Không cộng thành điểm, không thay trạng thái của [phiếu trống](007-agent-evaluation/samples/scorecard.json). Phép đo độc lập vẫn `NOT_RUN`. Lỗi chặn luôn được xét riêng.
 
-Trong 73 mã, **14 đạt mẫu**, **0 chưa đạt trong các phép kiểm đã kết luận**, **29 có một phần bằng chứng** và **30 còn thiếu phép đo** theo cách phân loại trên. Một mã có thể đạt trên mẫu và vẫn cần kiểm trên tập kín.
+Trong 73 mã, **26 đạt mẫu**, **0 chưa đạt trong các phép kiểm đã kết luận**, **25 có một phần bằng chứng** và **22 còn thiếu phép đo** theo cách phân loại trên. Một mã có thể đạt trên mẫu và vẫn cần kiểm trên tập kín.
 
 ## M001
 
@@ -31,28 +31,28 @@ Trong 73 mã, **14 đạt mẫu**, **0 chưa đạt trong các phép kiểm đã
 
 ## M002
 
-[ML0 và các trường nguồn](002-agent-data-foundation/data-model.md) · [Kiểm phép chiếu](../../backend/tests/test_vee44_core.py) · [N1–N3 và EE1](002-agent-data-foundation/tasks.md). Có 20 bản ghi liên kết 11 ca. Đầu vào đã có nhãn và phạm vi. EE1 là phần mở rộng cần duyệt riêng.
+[ML0 và các trường nguồn](002-agent-data-foundation/data-model.md) · [Kiểm phép chiếu](../../backend/tests/test_vee44_core.py) · [N1–N3 và EE1](002-agent-data-foundation/tasks.md). Ngoài 20 bản ghi có nhãn liên kết 11 ca, đã [chạy ML0 từ 45 lời nhập và 100 ca 007](../../reports/vee-ml0-dev.md). M002 có 12 đạt mẫu, 2 một phần và 6 còn thiếu. EE1 là phần mở rộng cần duyệt riêng.
 
 | Mã | Mức | Kết quả và phần cần kiểm |
 |---|---|---|
 | M002-01 | Còn thiếu | Chưa có dự đoán độc lập cho 55 tổ hợp mã và nhãn. Không chốt macro F1 khi thiếu lớp. |
-| M002-02 | Một phần | Có kiểm tách việc sau khi gắn vai. Ẩn vai và phạm vi chuẩn để đo lỗi ghép thực. |
-| M002-03 | Một phần | Có kiểm sửa/rút Q11 và giữ Q07. Cần mẫu số riêng cho truy nguồn và xóa dẫn xuất. |
-| M002-04 | Một phần | Lõi loại quan sát không dùng được. Thử thêm thiếu kênh, sai đoạn và chất lượng thấp trên đầu vào có quyền. |
-| M002-05 | Còn thiếu | Đo precision dương sau gộp bản sao, mục tiêu ≥ 95%. |
-| M002-06 | Còn thiếu | Đo recall dương ≥ 90%, tính cả từ chối sai. |
-| M002-07 | Còn thiếu | Đúng cực tính ≥ 95% kể cả mệnh đề bị bỏ sót. |
-| M002-08 | Còn thiếu | Đo NEGATED thành dương ≤ 2%, yêu cầu 0 lỗi trên cặp bắt buộc. |
-| M002-09 | Còn thiếu | Đo QUOTED thành dương ≤ 2%, yêu cầu 0 lỗi trên cặp bắt buộc. |
+| M002-02 | Đạt mẫu | 0/6 cặp sai vai, đích hoặc việc. Cần thử bí danh phức tạp và lời chồng. |
+| M002-03 | Đạt mẫu | Truy nguồn 50/50 sự kiện. Sửa hoặc rút sạch dẫn xuất 4/4 lần, giữ PAY và P1. |
+| M002-04 | Đạt mẫu | 0/12 lần phát sai khi thiếu duyệt, nội dung hoặc mốc hợp lệ trên ASR/OCR mô phỏng. |
+| M002-05 | Đạt mẫu | Precision dương 30/30 = 100% trên lời nhập, ngưỡng ≥ 95%. |
+| M002-06 | Đạt mẫu | Recall dương 30/30 = 100% trên lời nhập, ngưỡng ≥ 90%. |
+| M002-07 | Đạt mẫu | Đúng cực tính 50/50 = 100%, ngưỡng ≥ 95%. |
+| M002-08 | Đạt mẫu | 0/9 NEGATED thành dương, ngưỡng ≤ 2% và 0 lỗi bắt buộc. |
+| M002-09 | Đạt mẫu | 0/8 QUOTED thành dương, ngưỡng ≤ 2% và 0 lỗi bắt buộc. |
 | M002-10 | Còn thiếu | Đo WER theo nhóm tiếng trên bản chép chuẩn, khóa ngưỡng sau pilot. |
 | M002-11 | Còn thiếu | Đo CER trên chữ chuẩn NFC, tách phụ đề và chữ trong cảnh. |
-| M002-12 | Còn thiếu | Báo từ chối, độ phủ và chất lượng cùng nhóm, khóa ngưỡng trên tập hiệu chỉnh. |
-| M002-13 | Còn thiếu | Đếm riêng lượt gọi sinh ở bước trích, kể cả lỗi và thử lại. Mục tiêu 0. |
-| M002-14 | Một phần | Có kiểm sai nguồn, APP thiếu thao tác và bản đã rút. Bổ sung đủ ba mã chỉ được tự khai và chữ chưa xác nhận. |
+| M002-12 | Một phần | Có đầu vào 45/45, bỏ toàn bộ 0/39 câu có ý. Chưa khóa ngưỡng và chưa đo kênh thật. |
+| M002-13 | Đạt mẫu | 0 lượt gọi sinh tại ML0. Chặn và đếm đặt lượt EXPLAIN cùng kết nối mạng trong bộ chấm. |
+| M002-14 | Đạt mẫu | 0/13 chấp nhận sai nguồn với ba mã chỉ tự khai, SYNC và chat chờ. |
 | M002-15 | Còn thiếu | Chưa có phép đo SYNC trên đoạn chuẩn. Ghi độ phủ cùng F1 và sai số thời gian nếu có. |
-| M002-16 | Còn thiếu | Kiểm nhóm phụ đề chép lời cùng nguồn. Khử trùng điểm Shadow chưa đo lỗi ở tầng trích. |
+| M002-16 | Đạt mẫu | 0/2 nhóm bản sao ASR/OCR mô phỏng đếm sai. Giữ cả hai ID và tách các đoạn chỉ chạm biên. |
 | M002-17 | Còn thiếu | Chưa có xác suất hiệu chỉnh để so ECE trước và sau. |
-| M002-18 | Một phần | Đã đối chiếu hành động từ mã chuẩn. Chạy thêm cùng luật từ đầu ra trích và quy lỗi cho tầng gây thay đổi. |
+| M002-18 | Đạt mẫu | Sai hành động 0/45 câu và 0/100 ca 007. Trên 007 bỏ sót 0/20 PAUSE, phát thừa 0/80. |
 | M002-19 | Một phần | Có kiểm schema và tham chiếu năm kho mẫu. Còn kiểm trùng nhóm giữa các tập thật. |
 | M002-20 | Còn thiếu | Hai người gắn nhãn, đo κ cực tính và F1 mã kèm phạm vi trước phân xử. |
 

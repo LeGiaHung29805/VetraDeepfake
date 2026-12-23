@@ -4,9 +4,11 @@
 
 ## Công việc nền
 
-- [ ] N1 · Kiểm nguồn, mốc rỗng, bằng chứng trùng, xung đột và dữ kiện chờ xác nhận.
-- [ ] N2 · Chạy cặp yêu cầu trực tiếp với phủ định, trích dẫn và khác người nhận. Kiểm APP, MISMATCH theo 003.
-- [ ] N3 · Đối chiếu hành động sau xác nhận và rút. Không gọi LLM tại 002, không đổi P1. Báo lỗi theo nguồn với 007.
+[Biên bản ngày 24/12](../../../reports/vee-ml0-dev.md) · [Số đếm theo nguồn](../../../reports/vee-ml0-dev.json) · [Kiểm thử](../../../backend/tests/test_vee_ml0.py). Dấu hoàn thành chỉ áp dụng cho triển khai và kiểm tra trên mẫu cục bộ.
+
+- [X] N1 · Kiểm nguồn, mốc rỗng, bằng chứng trùng, xung đột và dữ kiện chờ xác nhận.
+- [X] N2 · Chạy cặp yêu cầu trực tiếp với phủ định, trích dẫn và khác người nhận. Kiểm APP, MISMATCH theo 003.
+- [X] N3 · Đối chiếu hành động sau xác nhận và rút. Không gọi LLM tại 002, không đổi P1. Báo lỗi theo nguồn với 007.
 
 ## Kế hoạch mở rộng lưu để duyệt
 

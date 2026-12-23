@@ -9,6 +9,8 @@ from ..storage.db import one
 from ..storage.transactions import Problem
 from . import explain
 from .engine import Scope
+from .ml0 import Segment, extract
+from .observations import project
 
 TOPICS = {
     "AUTH": "AUTH_UNCLEAR",
@@ -44,9 +46,20 @@ def with_current_evidence(c, case, session):
         return session
     for segment in segments_for(c, case.request_id):
         if (segment.source, segment.label) == EXAMPLES["03"]:
+            observed = Segment(
+                str(segment.evidence_id),
+                segment.label,
+                segment.source,
+                segment.start_ms,
+                segment.end_ms,
+                approved=True,
+            )
+            evidence = project(extract([observed], duration_ms=segment.duration_ms))
+            if len(evidence) != 1 or evidence[0].direct != {"AUTH"}:
+                return session
             scopes = tuple(scope for scope in session.base if scope.action_ref != "ACT_UNKNOWN")
             return replace(
-                session, base=scopes + (Scope("ACT_OBSERVED", direct=frozenset({"AUTH"})),)
+                session, base=scopes + (replace(evidence[0], action_ref="ACT_OBSERVED"),)
             )
     return session
 
