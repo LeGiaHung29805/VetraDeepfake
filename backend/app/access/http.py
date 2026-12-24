@@ -6,7 +6,8 @@ from fastapi import Depends, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.engine import Connection
 
-from ..storage.transactions import Actor, Problem
+from ..storage.db import command_settings
+from ..storage.transactions import Actor, Problem, require_ready
 from . import auth
 
 Header = Annotated[
@@ -45,9 +46,20 @@ class Authorized(NamedTuple):
 def user_transaction(db, test):
     """Vee commands finish their authenticated transaction before sending a response."""
 
-    def authorize(request: Request, header: Header):
-        token = transport(request, header)
+    # Enter and exit on the same async task. Sync dependencies and the endpoint
+    # inherit the per-command mapping, which is cleared before background work.
+    async def settings_scope():
+        with command_settings():
+            yield
+
+    def authorize(
+        request: Request,
+        header: Header,
+        _settings: Annotated[None, Depends(settings_scope, scope="function")],
+    ):
         with db.begin() as c:
+            require_ready(c)
+            token = transport(request, header)
             if token is None:
                 actor, token = auth.web_identity(c, request, test)
             else:

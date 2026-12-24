@@ -22,8 +22,8 @@ from .model_registry import routes as model_registry
 from .monitoring import ops_routes, telemetry
 from .monitoring import routes as investigation
 from .monitoring.vee_steps import PauseTiming
-from .storage.db import engine, one
-from .storage.transactions import Problem, now
+from .storage.db import engine
+from .storage.transactions import Problem, now, require_ready
 from .vee import api as vee
 from .vee import published_routes as vee_knowledge
 from .verification import routes as verification
@@ -96,21 +96,20 @@ def create_app(
 
     @api.middleware("http")
     async def protect(req: Request, call_next):
-        if "/vee/v2/sessions/" in req.scope["path"]:
+        session_request = vee_transaction(req.method, req.scope["path"])
+        if session_request:
             req.state.vee_start_ns = perf_counter_ns()
         req.state.received_at = now()
-        if req.url.path.startswith(("/api/", "/web/api/")) and not req.url.path.endswith("/health"):
+        if (
+            not session_request
+            and req.url.path.startswith(("/api/", "/web/api/"))
+            and not req.url.path.endswith("/health")
+        ):
             try:
                 with db.connect() as connection:
-                    gate = one(
-                        connection,
-                        """SELECT state,to_regclass('inference_results') IS NOT NULL
-                        AS inference_schema FROM recovery_state WHERE singleton""",
-                    )
-                if not gate or gate.state != "READY":
-                    return error(Problem(503, "RECOVERY_PENDING"))
-                if not gate.inference_schema:
-                    return error(Problem(503, "SCHEMA_UPGRADE_REQUIRED"))
+                    require_ready(connection)
+            except Problem as exc:
+                return error(exc)
             except SQLAlchemyError:
                 return error(Problem(503, "STORAGE"))
         if req.method in ("PUT", "POST", "DELETE"):
@@ -285,7 +284,7 @@ def create_app(
         "explain": "SIMULATION" if vee_config["explain_enabled"] else "DISABLED",
         "risk_local": "ON" if vee_config["risk_local"] else "OFF",
     }
-    vee.mount(user_api, db, test, **vee_config)
+    vee_transaction = vee.mount(user_api, db, test, **vee_config)
     api.include_router(user_api)
     http_contracts.include_web(api, user_api)
 

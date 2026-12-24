@@ -44,3 +44,9 @@ Hai phần mới có lý do cụ thể. Mã lý do và lần đọc bổ sung ch
 ## T018–T023
 
 Tính phần tóm tắt từ các mốc đã lược quyền trước cắt. Thêm số đo đơn điệu tại đường gửi phản hồi Vee, ghi sau phản hồi bằng lô m19 hiện hữu. Giữ nguyên nghiệp vụ, hợp đồng cũ và migration. Dùng schema tạm trên vetra_test để kiểm biên thực. Giả lập lỗi mở kết nối của riêng ứng dụng thử, không dừng dịch vụ PostgreSQL dùng chung. Chạy tuần tự các nhóm dùng schema và benchmark.
+
+## Kiểm lại độ ổn định M001-04
+
+Dùng [quy trình M11](quickstart.md) cho ba vòng đầy đủ. Giữ cùng phép so khi bật/tắt Shadow và bật/tắt quan sát. Ghi thời gian từng lượt lấy kết nối cùng thứ tự trong cặp. Chạy chẩn đoán có đo SQL và đọc cấu hình riêng. Không đánh giá độ ổn định từ một vòng hoặc từ riêng những lượt chạy lại đạt.
+
+Các endpoint Vee có giao dịch xác thực chung kiểm trực tiếp recovery_state và bảng inference_results trong giao dịch trước xác thực và xử lý. Chỉ dùng lại giá trị cấu hình tệp trong một lệnh. Không dùng lại kết quả phân quyền, trạng thái phục hồi hoặc kết nối cho công việc nền. Giữ scope function để kết thúc giao dịch trước phản hồi. Các API khác giữ kiểm tra ở middleware.

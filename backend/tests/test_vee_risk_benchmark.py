@@ -7,6 +7,7 @@ from time import perf_counter_ns
 
 import pytest
 from fastapi.testclient import TestClient
+from scripts.vee_pause_stability import p95_delta_pct
 from sqlalchemy import create_engine
 
 from backend.app.content_events.fixtures import evidence
@@ -55,6 +56,35 @@ def test_pending_pause(env, monkeypatch, request):
     timer = ResponseTimer(create_app(db, test=True))
     connect = db.connect
     costs = []
+    probe = os.getenv("VETRA_RISK_PROBE") == "1"
+    config_ms = []
+    sql_ms = []
+    if probe:
+        from sqlalchemy import event
+
+        from backend.app.storage import db as storage
+
+        original_env = storage.dotenv_values
+
+        def read_env(*args, **kwargs):
+            before = perf_counter_ns()
+            value = original_env(*args, **kwargs)
+            if timer.last_ms is None:
+                config_ms.append((perf_counter_ns() - before) / 1_000_000)
+            return value
+
+        def before_sql(conn, cursor, statement, params, context, many):
+            context.vee_start = perf_counter_ns()
+
+        def after_sql(conn, cursor, statement, params, context, many):
+            if timer.last_ms is None:
+                sql_ms.append((perf_counter_ns() - context.vee_start) / 1_000_000)
+
+        monkeypatch.setattr(storage, "dotenv_values", read_env)
+        event.listen(db, "before_cursor_execute", before_sql)
+        event.listen(db, "after_cursor_execute", after_sql)
+        request.addfinalizer(lambda: event.remove(db, "before_cursor_execute", before_sql))
+        request.addfinalizer(lambda: event.remove(db, "after_cursor_execute", after_sql))
 
     def measured_connect(*args, **kwargs):
         start = perf_counter_ns()
@@ -95,6 +125,8 @@ def test_pending_pause(env, monkeypatch, request):
                 evidence(c, rid, digest.source_sha256)
             calls.clear()
             costs.clear()
+            config_ms.clear()
+            sql_ms.clear()
             timer.last_ms = None
             data = open_session(web, user, "/web" + API + rid)
             assert data["decision"]["action"] == "PAUSE"
@@ -106,8 +138,17 @@ def test_pending_pause(env, monkeypatch, request):
                 "response": timer.last_ms,
                 "connections": len(costs),
                 "checkout": sum(costs),
+                "checkout_ms": costs.copy(),
+                "position": len(pair) + 1,
                 "other": timer.last_ms - sum(costs),
             }
+            if probe:
+                measurement.update(
+                    config_reads=len(config_ms),
+                    config_ms=sum(config_ms),
+                    sql_count=len(sql_ms),
+                    sql_ms=sum(sql_ms),
+                )
             data.pop("request_id")
             pair.append(data)
             assert len(history(env, rid)) == int(comparison or mode == "SHADOW")
@@ -127,7 +168,7 @@ def test_pending_pause(env, monkeypatch, request):
         result[mode]["checkout"] = summary([r["checkout"] for r in data])
         result[mode]["other"] = summary([r["other"] for r in data])
         counts = {r["connections"] for r in data}
-        assert counts == {2}  # recovery gate, then authenticated Vee operation
+        assert counts == {1}  # live recovery check and authenticated Vee share one transaction
         result[mode]["connections"] = counts.pop()
     path = (
         Path(__file__).parents[2]
@@ -136,6 +177,9 @@ def test_pending_pause(env, monkeypatch, request):
     )
     if comparison:
         path = path.with_name("observations-" + path.name)
+    if tag := os.getenv("VETRA_RISK_RUN"):
+        assert tag.isascii() and tag.replace("-", "").isalnum()
+        path = path.parent / tag / path.name
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf8")
     path.with_suffix(".samples.json").write_text(
@@ -145,7 +189,7 @@ def test_pending_pause(env, monkeypatch, request):
         "comparison: Shadow on, observations off/on" if comparison else "comparison: V2/Shadow",
         result,
     )
-    delta = 100 * (result["SHADOW"]["p95_ms"] / result["V2"]["p95_ms"] - 1)
+    delta = p95_delta_pct(result["V2"]["p95_ms"], result["SHADOW"]["p95_ms"])
     print("M001-04 P95 delta %", delta)
     assert delta <= 10, result
 

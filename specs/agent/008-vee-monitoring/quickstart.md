@@ -109,3 +109,19 @@ foreach ($pair in '00','01','10','11') {
 ```
 
 M09 dùng 5.001 hồ sơ và 50.001 quan sát trong PostgreSQL, kiểm lỗi mở kết nối bằng cách tiêm OperationalError vào ứng dụng thử. Không dừng PostgreSQL dùng chung. Ảnh chụp và kết quả tự động không phải số đo người duyệt của SC-01.
+
+## Kiểm độ ổn định M11 sau T023
+
+Cùng điều kiện với phần trên. Chạy tuần tự từ gốc kho, chọn tên đợt mới bằng chữ và số ASCII hoặc dấu gạch ngang. Dùng cùng máy và nguồn điện, giữ nguyên điều kiện chạy các vòng. Ghi lại mọi thay đổi tải nền. Không chạy thêm bộ tạo schema hoặc benchmark khi đang đo.
+
+```powershell
+$py = 'backend/.venv/Scripts/python.exe'
+& $py -B scripts/vee_pause_stability.py stable --rounds 3
+$gate = $LASTEXITCODE
+& $py -B scripts/vee_pause_stability.py after --rounds 1 --probe
+if ($gate -or $LASTEXITCODE) { throw "Đọc lại từng cấu hình, giữ cả kết quả vượt trần" }
+```
+
+Mỗi vòng chính gồm bốn phép so. Chữ số đầu của 00/01/10/11 là 0 khi so V2 với Shadow, 1 khi so tắt với bật ghi quan sát trên cùng Shadow. Chữ số cuối là 0 cho kết nối mới và 1 cho kết nối tái sử dụng. Xoay thứ tự cấu hình theo vòng. Trong mỗi phép so, dùng 5 cặp làm nóng và 160 cặp đo luân phiên thứ tự từng nhánh. Tiêu chí giữ nguyên mức tăng P95 tối đa 10% trên từng phép so. Bộ chạy tiếp tục ghi những cấu hình còn lại nếu có lượt vượt trần, kết thúc với mã khác 0 nếu có lỗi. Không dùng trung bình của các phân vị để xét đạt.
+
+Kết quả ở `artifacts/vee-risk/<tên>/summary.json`, log từng lượt trong cùng thư mục và tệp cặp trong `artifacts/vee-risk/<tên>-<vòng>/`. Không ghi token, câu SQL hoặc tham số. Chế độ `--probe` chỉ chạy hai cấu hình kết nối mới, đếm lần đọc tệp cấu hình và thời gian SQL. Các phép đo có gắn thêm công cụ được báo riêng. Nếu cấp cấu hình bằng biến môi trường thì số lần đọc tệp có thể bằng 0.

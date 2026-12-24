@@ -272,15 +272,18 @@ def test_web_transaction_is_released_before_shadow(env, monkeypatch):
         return connection
 
     def authenticate(c, *args):
-        assert len(opened) == 2 and opened[0].closed and c is opened[1]
+        assert len(opened) == 1 and c is opened[0]
         return identity(c, *args)
 
     def apply(c, *args, **kwargs):
-        assert c is opened[1] and c.in_transaction()
+        assert c is opened[0] and c.in_transaction()
         return start(c, *args, **kwargs)
 
     def background(*args):
-        assert len(opened) == 2 and opened[1].closed
+        from backend.app.storage import db
+
+        assert db._command_settings.get() is None
+        assert len(opened) == 1 and opened[0].closed
         dispatch(*args)
 
     with monkeypatch.context() as patch:
@@ -293,7 +296,7 @@ def test_web_transaction_is_released_before_shadow(env, monkeypatch):
     # Optional observations get a separate connection after response and Shadow.
     from backend.app.monitoring.vee_steps import enabled
 
-    assert len(opened) == 3 + int(enabled()) and all(c.closed for c in opened)
+    assert len(opened) == 2 + int(enabled()) and all(c.closed for c in opened)
     assert len(history(env, rid)) == 1
 
 
@@ -318,3 +321,58 @@ def test_commit_failure_never_publishes_success_or_schedules_shadow(env, monkeyp
     assert web.get(path).status_code == 404
     assert open_session(web, user, path, "SCREEN", key="retry")["version"] == 0
     assert dispatched == [True]
+
+
+def test_live_recovery_gate_precedes_both_vee_transports(env, monkeypatch):
+    from backend.app.access import auth
+
+    web, user, rid, path = new_uploaded_case(env)
+    direct = path.removeprefix("/web")
+    headers = auth_headers(user, "gate-retry")
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("auth ran before the live recovery check")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(auth, "web_identity", forbidden)
+        patch.setattr(auth, "bearer", forbidden)
+        with env.migrate.begin() as c:
+            execute(c, "UPDATE recovery_state SET state='LOCKED'")
+        for route in (path, direct):
+            for method, suffix in (
+                ("POST", ""),
+                ("GET", ""),
+                ("POST", "/commands"),
+                ("POST", "/explanation/withdraw"),
+            ):
+                response = web.request(method, route + suffix, headers=headers, json={})
+                assert response.status_code == 503
+                assert response.json()["code"] == "RECOVERY_PENDING"
+        assert web.get(path + "/unknown").status_code == 503
+        assert web.get("/api/v1/deepfake/assessments").status_code == 503
+        with env.migrate.begin() as c:
+            execute(c, "UPDATE recovery_state SET state='READY'")
+            execute(c, "ALTER TABLE inference_results RENAME TO missing_inference")
+        for route in (path, direct):
+            response = web.post(route, json={}, headers=headers)
+            assert response.status_code == 503
+            assert response.json()["code"] == "SCHEMA_UPGRADE_REQUIRED"
+        with env.migrate.begin() as c:
+            execute(c, "ALTER TABLE missing_inference RENAME TO inference_results")
+    assert not history(env, rid)
+    assert open_session(web, user, path, "SCREEN", key="gate-retry")["version"] == 0
+
+
+def test_settings_not_retained_across_commands_or_errors(monkeypatch):
+    from backend.app.storage import db
+
+    monkeypatch.setenv("LOCALAPPDATA", "unused")
+    monkeypatch.delenv("VETRA_TEST_EXAMPLE", raising=False)
+    values = iter(["first", "second", "third"])
+    monkeypatch.setattr(db, "dotenv_values", lambda _: {"VETRA_TEST_EXAMPLE": next(values)})
+    with pytest.raises(Problem), db.command_settings():
+        assert db.setting("EXAMPLE", True) == db.setting("EXAMPLE", True) == "first"
+        raise Problem(409, "CONFLICT")
+    with db.command_settings():
+        assert db.setting("EXAMPLE", True) == "second"
+    assert db.setting("EXAMPLE", True) == "third"

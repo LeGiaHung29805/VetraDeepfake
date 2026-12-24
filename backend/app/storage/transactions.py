@@ -17,6 +17,19 @@ class Problem(Exception):
         super().__init__(code)
 
 
+def require_ready(c):
+    """Check the live recovery flag and schema before any business operation."""
+    gate = one(
+        c,
+        """SELECT state,to_regclass('inference_results') IS NOT NULL
+                     AS inference_schema FROM recovery_state WHERE singleton""",
+    )
+    if not gate or gate.state != "READY":
+        raise Problem(503, "RECOVERY_PENDING")
+    if not gate.inference_schema:
+        raise Problem(503, "SCHEMA_UPGRADE_REQUIRED")
+
+
 def now():
     return datetime.now(UTC)
 

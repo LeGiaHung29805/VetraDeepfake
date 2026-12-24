@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 24/12/2026 · Phân biệt chờ kết nối và chi phí xử lý PAUSE
+
+Đọc đúng phản hồi hạng 152/160 của từng nhánh. Có lần tổng thời gian lấy kết nối giảm nhưng P95 phản hồi vẫn tăng. Khi bỏ thử từng cặp, hai lượt vượt cũ vẫn vượt trong cả 160 cách. Đếm riêng mỗi lần lấy kết nối, đọc cấu hình và chạy SQL, tách phép chẩn đoán khỏi phép xét đạt. Ghép kiểm tra phục hồi vào giao dịch Vee, giữ kiểm tra trước xác thực, kiểm lỗi commit và dọn giá trị cấu hình trước khi giao việc nền. Xoay thứ tự bốn phép so giữa ba vòng, dùng thư mục mới và giữ cả lần vượt. [Bằng chứng](../../reports/vee-pause-stability.md).
+
 ## 24/12/2026 · Đo PAUSE và đọc trace bị cắt
 
 Hai phép P95 dùng kết nối mới vượt 10% ở lượt đầu trên bản hoàn thiện dù số lần lấy kết nối vẫn là hai. Chạy lại từng cấu hình với 5 cặp làm nóng và 160 cặp đảo thứ tự, giữ lại cả lượt vượt và lượt đạt. Không cộng các phân vị hoặc suy nguyên nhân từ chênh lệch P95. Không chạy hai bộ tạo schema cùng lúc. Để kiểm tóm tắt, đặt 201 mốc trước quyết định và so với tóm tắt gốc, sau đó rút quyền thẻ và kiểm mã không còn trong JSON. Chỉ tăng chiều cao lúc chụp sau khi kiểm bố cục ở chiều cao gốc. [Kết quả](../../reports/vee-monitoring.md).

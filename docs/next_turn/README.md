@@ -1,5 +1,9 @@
 # Tiếp tục train VetraDeepfake
 
+## 24/12/2026 · Agent 008 · M11 sau tối ưu PAUSE
+
+Nhánh `fix/agent-008-pause-latency` từ `develop@f53dbb2`. [Phân tích và 12 phép so](../../reports/vee-pause-stability.md) · [Cách đo lại](../../specs/agent/008-vee-monitoring/quickstart.md#kiểm-độ-ổn-định-m11-sau-t023). Đã đạt 12/12 phép so trên localhost, 79 ca hồi quy và 3 ca kiểm cách tính. Mỗi yêu cầu dùng một kết nối trước phản hồi. Trong ba vòng kết nối mới, mức tăng cao nhất của Shadow là 1,09%, của ghi quan sát là 1,06%. Với pool, cần để ý biến động khi thời gian nền thấp. Vòng sát ngưỡng nhất tăng 8,41%. Chưa chuyển mốc. Trước thí điểm vẫn cần phản hồi đọc 7/7 và nghiệm thu tải đồng thời. Không bật ML/DL, ASR/OCR hoặc nhà cung cấp.
+
 ## 24/12/2026 · Agent 008 T018–T023
 
 Nhánh `feature/agent-008-vee-completion` từ `develop@327d091`. [M01–M11, SC-01–06 và P95](../../reports/vee-monitoring.md) · [Chạy lại](../../specs/agent/008-vee-monitoring/quickstart.md). Tóm tắt độc lập với 200 mốc, Việt hóa lý do, độ phủ và chế độ lịch sử, đo PAUSE đầu và từng bước. Giữ m19, v4.4, ops-v2. Không bật mô hình hay nhà cung cấp. Trước thí điểm cần kiểm lại độ ổn định P95 với kết nối mới và lấy kết quả đọc 7/7 của người duyệt.
