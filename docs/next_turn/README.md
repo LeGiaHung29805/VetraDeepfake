@@ -1,5 +1,9 @@
 # Tiếp tục train VetraDeepfake
 
+## 24/12/2026 · Vee V2 · Chờ chốt trước khi viết mã
+
+Nhánh `docs/agent-001-vee-review` từ `develop@34353cb`. Đã duyệt phạm vi OR-T1–OR-T4. Đọc [phiếu D01–D07](../../specs/agent/review-vee-v2.md) và [24 ca](../../specs/agent/001-agent-orchestration/review-24.md) trước khi thực hiện. Đợt này chỉ cập nhật Markdown. Chưa triển khai AUTO_MISS, chưa chạy 24 ca, chưa thu dữ liệu thật hoặc gọi nhà cung cấp. Không merge trước khi chốt. Sau chốt xử lý OR-T1, OR-T2, OR-T3 cùng FX-T1–T3 rồi OR-T4. Loại trừ deploy, ML/DL và ASR/OCR.
+
 ## 24/12/2026 · Agent 008 · M11 sau tối ưu PAUSE
 
 Nhánh `fix/agent-008-pause-latency` từ `develop@f53dbb2`. [Phân tích và 12 phép so](../../reports/vee-pause-stability.md) · [Cách đo lại](../../specs/agent/008-vee-monitoring/quickstart.md#kiểm-độ-ổn-định-m11-sau-t023). Đã đạt 12/12 phép so trên localhost, 79 ca hồi quy và 3 ca kiểm cách tính. Mỗi yêu cầu dùng một kết nối trước phản hồi. Trong ba vòng kết nối mới, mức tăng cao nhất của Shadow là 1,09%, của ghi quan sát là 1,06%. Với pool, cần để ý biến động khi thời gian nền thấp. Vòng sát ngưỡng nhất tăng 8,41%. Chưa chuyển mốc. Trước thí điểm vẫn cần phản hồi đọc 7/7 và nghiệm thu tải đồng thời. Không bật ML/DL, ASR/OCR hoặc nhà cung cấp.

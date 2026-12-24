@@ -2,7 +2,7 @@
 
 ## Diễn giải linh hoạt
 
-**Đề xuất lần 3 · Chờ duyệt.** Áp dụng cho phiên mới ghim AUTO_MISS với hợp đồng nội bộ `FLEX_V1`. [001 giữ ngân sách và quyết định thời điểm](../001-agent-orchestration/explain.md). [Xem 24 ca theo nhóm](../001-agent-orchestration/scenarios.md). Phần pilot phía dưới là đối chứng m17.
+**Lần 3 · Phạm vi thử local đã duyệt cùng OR-T3.** [Bộ kiểm chờ chốt](flex-review.md). Áp dụng cho phiên mới ghim AUTO_MISS với hợp đồng nội bộ `FLEX_V1`. [001 giữ ngân sách và quyết định thời điểm](../001-agent-orchestration/explain.md). [Xem 24 ca theo nhóm](../001-agent-orchestration/scenarios.md). Phần pilot phía dưới là đối chứng m17.
 
 **Người xem nhận gì?** Khối **Cần xác minh** và bước tiếp theo do 003 và mẫu V2 quyết định. Phần “Vì sao?” chỉ ra căn cứ của video và ngữ cảnh người dùng vừa xác nhận. Trong ví dụ thanh toán, người xem có thể nhận một trong hai cách diễn đạt sau từ cùng dữ kiện.
 

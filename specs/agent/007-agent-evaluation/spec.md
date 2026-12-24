@@ -1,5 +1,7 @@
 # Agent 007 · Đánh giá độc lập và điều kiện phát hành
 
+**Bản bổ sung để review** · [EV-01–04 · Nhãn độc lập, phiếu khảo sát và chỉ số](evaluation-review.md). Chưa triển khai các đề xuất mới.
+
 **[Tiến độ 23/12 và bằng chứng M007](../metric-review.md#m007)** · T007-4 đã xong trên mẫu. Tiếp theo khóa thiết kế và nhãn độc lập theo T007-1, T007-R8-1 và T007-R8-2.
 
 [Đối chứng ENG03_44](../acceptance44.md) · Giữ 33 ca ENG03_44 tách khỏi 60 ca QB-C.2. Đã kiểm tài liệu và [phát lại qua phiên](local-regression.md). Giữ kết quả phát triển tách khỏi phiếu đo độc lập.

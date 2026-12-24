@@ -1,5 +1,7 @@
 # Agent 005 · Tri thức, thu thập và phát hành
 
+**Bản bổ sung để review** · [KB-01–03 · Tra kho và quyền nguồn](lookup-review.md). Chưa triển khai các đề xuất mới.
+
 **[Tiến độ 23/12 và bằng chứng M005](../metric-review.md#m005)** · Đã thử TEST_R8 và quyền mô phỏng cho K35/K39. Chưa đủ chứng từ phát hành thật.
 
 [Đối chứng ENG03_44](../acceptance44.md) · Kiểm NAME và NAME_EXTRA trước khi dùng K08. Kiểm SCREEN, SCREEN_PRESS và SCREEN_BANK trước khi ghép APP với thẻ cài đặt. Điều kiện áp dụng cho cả thẻ chính lẫn thẻ bổ trợ.

@@ -39,7 +39,7 @@
 
 ## 7. Hoàn thiện Agent 008 sau duyệt
 
-[Đối chiếu M01–M11](../../../reports/vee-monitoring.md). Đã đo lại cả bốn cấu hình. Hai phép kết nối mới vượt ngưỡng ở lần đầu và đạt khi chạy lại riêng. Chưa xác nhận độ ổn định trước thí điểm hoặc kết quả 7/7 của người duyệt.
+[Đối chiếu M01–M11](../../../reports/vee-monitoring.md). Đã đo lại cả bốn cấu hình. Hai phép kết nối mới vượt ngưỡng ở lần đầu và đạt khi chạy lại riêng. [Sau tối ưu đạt 12/12 phép so tuần tự](../../../reports/vee-pause-stability.md). Chưa có số đo tải đồng thời hoặc kết quả 7/7 của người duyệt.
 
 - [x] T018 [US1] Tính tóm tắt ở vee_trace.py trước giới hạn 200 sự kiện, hiển thị thời điểm và phiên bản quyết định trong VeeTrace.tsx. Kiểm M01, M09.
 - [x] T019 [US1, US3] Diễn giải tiếng Việt R01–R14, trạng thái chờ đọc, kết quả kho và EXPLAIN quá hạn. Kiểm M04, M05, M07, quyền M08.

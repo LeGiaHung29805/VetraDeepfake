@@ -20,7 +20,9 @@ Kiểm mẫu tài liệu không đóng các task triển khai.
 
 [Biên bản chạy thử EXPLAIN](../../../reports/vee-explain-local.md) ghi bốn ca yêu cầu và các ca hồi quy đã chạy. [Đối chiếu đủ 14 nhóm ca và số đo local](../../../reports/vee-explain-acceptance.md) ghi rõ ca kiểm qua runtime, ca tiêm lỗi và ca mới có ở hợp đồng. Mở rộng dữ liệu hoặc chế độ thật cần vòng duyệt riêng.
 
-## FLEX_V1 · Chờ duyệt
+## FLEX_V1 · Phạm vi local thuộc OR-T3 và OR-T4
+
+[Chi tiết cần review](flex-review.md). Giữ các task mở đến khi có bằng chứng.
 
 - [ ] FX-T1 · FX-01/02. Khóa [FlexInput.format, FlexInput.action, FlexInput.clauses, Clause.ref, Clause.kind, Clause.meaning, Clause.required](data-model.md#flex_v1) theo phiên. Kiểm rút gọn, bí danh và nguồn.
 - [ ] FX-T2 · FX-02/03/04. Kiểm [FlexOutput.format, FlexOutput.sentences, Sentence.text, Sentence.refs](data-model.md#flex_v1), từng vế và tương thích pilot. Trả V2 khi không chứng minh được nghĩa.

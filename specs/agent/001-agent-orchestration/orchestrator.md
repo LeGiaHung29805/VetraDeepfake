@@ -1,10 +1,10 @@
 # Agent 001 · Orchestrator của Single Agent Vee
 
-**Dự thảo lần 3 · 23/12/2026 · Chờ duyệt trước triển khai trên localhost**
+**Thiết kế lần 3 · Chủ dự án đã duyệt phạm vi OR-T1–OR-T4 trên localhost.** [Chi tiết cần chốt trước khi viết mã](../review-vee-v2.md) · [Cách chạy và ghi kết quả 24 ca](review-24.md).
 
 [Hợp đồng trạng thái và dữ liệu](contracts/orchestrator-local.md) · [Nghiệm thu EXPLAIN đã có](../../../reports/vee-explain-acceptance.md) · [API phiên Vee v2](contracts/session-api.md)
 
-## Quyết định đề nghị duyệt
+## Nguyên tắc đã duyệt cho thử nghiệm local
 
 **Thiếu dữ kiện thì hỏi trước. Đủ căn cứ để xác minh mà kho thực sự thiếu thẻ thì Vee tự gọi LLM một lần để giải thích.** Đề xuất kích hoạt ngay tại lần cập nhật hợp lệ đầu tiên đủ điều kiện, trước khi người dùng chốt hồ sơ. Người dùng thấy hướng dẫn cơ bản ngay, có thể tiếp tục bổ sung ngữ cảnh hoặc chốt mà không cần bấm “Giải thích thêm”.
 
@@ -52,7 +52,7 @@ Vee kế thừa cách FIN19 kiểm điều kiện trước từng bước tốn 
 
 Một Vee điều phối cả phiên. 004 chọn câu từ ngân hàng câu hỏi. 005 **tra kho** theo điều kiện, còn 006 hiển thị mẫu kèm thẻ đã duyệt nếu có. Trong RAG, mô hình có thể viết câu trả lời từ tài liệu truy hồi. Vee tiết kiệm lượt sinh bằng cách hiển thị trực tiếp thẻ phù hợp. Khi kho thiếu thẻ, LLM viết lời giải thích từ các mệnh đề đã kiểm. 006 kiểm nghĩa từng vế trước khi hiển thị. Hành động vẫn thuộc 003.
 
-## Yêu cầu chức năng đề xuất
+## Yêu cầu chức năng đã duyệt cho local
 
 | ID | Yêu cầu có thể kiểm được |
 |---|---|
@@ -171,7 +171,7 @@ Sau khi chốt, việc góp chủ đề thiếu chỉ được xét khi người
 | OR-T3 · KB và EXPLAIN | Chuẩn hóa kết quả tra cứu, ghim AUTO_MISS, ghép hợp đồng FLEX_V1 của 006, kiểm chốt trong lúc chờ, thu hồi, kết quả muộn và dự phòng. | OR-05, OR-06, OR-08, OR-12 |
 | OR-T4 · Nghiệm thu và bàn giao | Chạy ma trận Orchestrator, 24 ca theo nhóm, hồi quy EXPLAIN, kiểm hai tab và đo chi phí. | OR-01 đến OR-12 |
 
-## Điều kiện nghiệm thu đề xuất
+## Điều kiện nghiệm thu local
 
 - **Risk Policy v1.0.** Nghiệm thu theo [M001-05–12](../metrics.md#risk-policy-v10). Đo riêng đường tính điểm với P95 ≤ 50 ms. Mọi trường hợp bật hoặc tắt Shadow phải bảo toàn quyết định, P1, ngân sách và quyền.
 - **Hành động và điểm.** Tất cả ca PAUSE bắt buộc hiện kịp thời, 0 lỗi ghép việc, 0 lần P1 bị đổi do hội thoại. Báo riêng mẫu số theo hành động và kết quả kỹ thuật.
@@ -182,7 +182,7 @@ Sau khi chốt, việc góp chủ đề thiếu chỉ được xét khi người
 - **Độ trễ và chi phí.** Từ lúc nhận xong upload, đo riêng tới hướng dẫn đầu, cảnh báo đầu nếu có và kết quả kỹ thuật. Với câu trả lời, đo thêm từ lúc nhận lệnh tới hướng dẫn mới. Tách thời gian chờ người dùng. Ghi số lần tra kho thực, dùng lại, đặt, giao, hiển thị và dự phòng trên 100 hồ sơ theo từng nhóm. Đo token và chi phí thực khi có mô hình thật. Đo tỷ lệ người xem chọn đúng bước tiếp theo trong đợt khảo sát riêng.
 - **Phạm vi cuối.** Nghiệm thu local dùng dữ kiện mẫu. ASR/OCR thật, nhà cung cấp thật, ML/DL và đánh giá độc lập đi theo mốc riêng.
 
-## Điểm cần bạn duyệt
+## Sáu điểm thuộc phạm vi OR-T1–OR-T4
 
 1. Phạm vi đợt này hoàn thiện điều phối trong **một Vee**, chạy local với fixture và hợp đồng hiện hành.
 2. Trả cảnh báo PAUSE ưu tiên ngay. Phần bổ trợ có thể đến sau trên cùng hồ sơ đã kiểm quyền.

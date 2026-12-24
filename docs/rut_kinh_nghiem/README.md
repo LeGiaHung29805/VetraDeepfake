@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 24/12/2026 · Rà OR-A23 trước khi triển khai
+
+Đối chiếu [điều kiện Q16/Q17/Q19](../../reports/vee-question-card-gates.md) với [24 ca](../../specs/agent/001-agent-orchestration/review-24.md). Kho trống toàn bộ có thể chặn phát Q16 hoặc Q19 trước khi đến MISS. Cần chứng minh lựa chọn khác đổi thẻ, không bỏ qua 004. Giữ E2/E4 ở tầng luật. Kiểm nghĩa D3 theo vai trò có trong nguồn. Các con số 9 lượt, 8 đúng và một bị loại chỉ là kỳ vọng, chưa phải kết quả chạy.
+
 ## 24/12/2026 · Phân biệt chờ kết nối và chi phí xử lý PAUSE
 
 Đọc đúng phản hồi hạng 152/160 của từng nhánh. Có lần tổng thời gian lấy kết nối giảm nhưng P95 phản hồi vẫn tăng. Khi bỏ thử từng cặp, hai lượt vượt cũ vẫn vượt trong cả 160 cách. Đếm riêng mỗi lần lấy kết nối, đọc cấu hình và chạy SQL, tách phép chẩn đoán khỏi phép xét đạt. Ghép kiểm tra phục hồi vào giao dịch Vee, giữ kiểm tra trước xác thực, kiểm lỗi commit và dọn giá trị cấu hình trước khi giao việc nền. Xoay thứ tự bốn phép so giữa ba vòng, dùng thư mục mới và giữ cả lần vượt. [Bằng chứng](../../reports/vee-pause-stability.md).

@@ -1,5 +1,7 @@
 # operations/001 · Diễn tập vận hành và nghiệm thu thí điểm
 
+**Bản bổ sung để review** · [OPS-L1–L4 · Tải, lỗi và phục hồi trên localhost](local-review.md). Chưa triển khai các đề xuất mới.
+
 **Trạng thái** Đã đặc tả · chờ triển khai/nghiệm thu. **Nguồn đối chiếu** 02 PID, 09 MLOps, 10 AgentOps, 11 Testing.
 
 ## User story US1 · Ưu tiên P1

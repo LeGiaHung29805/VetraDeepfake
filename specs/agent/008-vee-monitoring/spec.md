@@ -1,5 +1,7 @@
 # Agent 008 · Theo dõi từng bước của Vee V2 trên dashboard Backend 008
 
+**Bản bổ sung để review** · [MON-01–03, REG-01–03, COST-01–03 · Trace, sổ quyết định và hạn mức](activation-review.md). Chưa triển khai các đề xuất mới.
+
 **Đã duyệt M01 và Agent 008** · 24/12/2026 · Bản duyệt `3830450`. Triển khai trên `feature/agent-008-vee-ops` từ `develop@05e4d62`. [Biên bản localhost](../../../reports/vee-monitoring.md).
 
 **[Đọc hồ sơ mẫu trước](quickstart.md)** · [Đối chiếu FIN19](research.md) · [Mô hình và cách đếm](data-model.md) · [Hợp đồng](contracts/monitoring.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md)

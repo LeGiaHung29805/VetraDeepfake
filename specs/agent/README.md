@@ -1,5 +1,7 @@
 # Vee · Agent 001–008
 
+**[Phiếu chốt Vee V2 trước khi viết mã](review-vee-v2.md)** · OR-T1–OR-T4 đã duyệt phạm vi. [24 ca và kết quả cần đối chiếu](001-agent-orchestration/review-24.md) · [Kiểm FLEX_V1](006-agent-response-templates/flex-review.md).
+
 **[Agent 008 · Phiếu duyệt trace M01](008-vee-monitoring/quickstart.md)** · [Đặc tả nối Vee V2 vào Backend 008](008-vee-monitoring/spec.md) · [Đối chiếu FIN19](008-vee-monitoring/research.md). [Đã duyệt và triển khai trên localhost](../../reports/vee-monitoring.md).
 
 [Tiến độ triển khai và lệnh chạy thử lõi Vee](../../backend/app/vee/README.md) · Thiết kế R8 đã được chủ dự án duyệt.
@@ -8,7 +10,7 @@
 
 [Duyệt EXPLAIN của Agent 001 và 006](review-explain.md) · [Đã thử giả lập cục bộ](../../reports/vee-explain-acceptance.md), có ca từ chốt đến diễn giải và fallback.
 
-**[Duyệt Orchestrator lần 3](001-agent-orchestration/orchestrator.md)** · [24 tình huống](001-agent-orchestration/scenarios.md) · [EXPLAIN linh hoạt](006-agent-response-templates/explain.md) · [Risk Policy v1.0 · 36 ca và 12 đối chứng](001-agent-orchestration/risk-score.md) · [28 nhóm nghiệm thu](001-agent-orchestration/contracts/orchestrator-local.md#ma-trận-nghiệm-thu-được-đề-xuất).
+**[Orchestrator lần 3 · đã duyệt phạm vi](001-agent-orchestration/orchestrator.md)** · [24 tình huống](001-agent-orchestration/scenarios.md) · [EXPLAIN linh hoạt](006-agent-response-templates/explain.md) · [Risk Policy v1.0 · 36 ca và 12 đối chứng](001-agent-orchestration/risk-score.md) · [28 nhóm nghiệm thu](001-agent-orchestration/contracts/orchestrator-local.md#ma-trận-nghiệm-thu-được-đề-xuất).
 
 **[Vee V2 · Tiến độ và đánh giá 73 chỉ số ngày 24/12](metric-review.md)**
 

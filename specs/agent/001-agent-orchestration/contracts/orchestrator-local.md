@@ -1,6 +1,6 @@
 # Agent 001 · Hợp đồng nội bộ Orchestrator local
 
-**Dự thảo lần 3 · AUTO_MISS và FLEX_V1 · OR-T1 đến OR-T4 · Chờ duyệt**
+**Lần 3 · AUTO_MISS và FLEX_V1 · Đã duyệt phạm vi OR-T1 đến OR-T4.** [Chi tiết chờ chốt](../implementation-review.md) · [Bảng OR-A23](../review-24.md). Chưa thay hợp đồng chạy hiện tại.
 
 [Đặc tả và phiếu quyết định](../orchestrator.md) · [API Vee v2 hiện hành](session-api.md) · [Cổng EXPLAIN](../explain.md) · [Kiểm đầu ra 006](../../006-agent-response-templates/explain.md)
 
@@ -227,4 +227,4 @@ Không coi ô `knowledge: null` là một trạng thái tra cứu. Nếu cả vi
 | OR-A27 | Hai tiến trình tranh quyền giao. Đổi định dạng cũ và mới, mất từ điển kiểm hoặc nguồn trước trả lời. | Tối đa một giao. Từ chối định dạng lạ. Chỉ chiếu nội dung đã kiểm còn quyền. | OR-07/08/09/12 |
 | OR-A28 | So cùng ca giữa V2, pilot mã câu và FLEX_V1. | Tách số liệu local khỏi đánh giá người dùng. Báo đủ mẫu số, tỷ lệ đúng, fallback, thời gian và lượt dùng. | OR-10/12 |
 
-Ma trận OR-A01–OR-A28 là ca sẽ chạy sau khi duyệt Orchestrator. Kết quả EX-01–EX-14 hiện có thuộc pilot giả lập và tiếp tục dùng làm kiểm hồi quy.
+Ma trận OR-A01–OR-A28 sẽ chạy sau khi chốt [chi tiết triển khai](../implementation-review.md). Kết quả EX-01–EX-14 hiện có thuộc pilot giả lập và tiếp tục dùng làm kiểm hồi quy.

@@ -2,7 +2,7 @@
 
 [Orchestrator](orchestrator.md) · [EXPLAIN linh hoạt](../006-agent-response-templates/explain.md#diễn-giải-linh-hoạt) · [Điểm rủi ro](risk-score.md) · [Câu hỏi](../004-agent-question-bank/catalog44.md)
 
-Mỗi dòng là một hồ sơ thử độc lập. Cột tín hiệu ghi đầu vào cho 003 tại thời điểm đang xét. Với ca nhiều bước, nêu rõ thời điểm tính. Câu Q là câu có sẵn khi đủ điều kiện hoặc câu trả lời đã ghi, thứ tự phát thực tế do 004 chọn. **Lượt** đếm lần giao bộ sinh mới theo đề xuất. Chế độ local dùng phản hồi giả lập. Mẫu dưới đây do người viết soạn để duyệt ý nghĩa.
+**[Phiếu nghiệm thu A1–F4](review-24.md)** · Mỗi dòng là một tình huống độc lập. E2, E4 kiểm trực tiếp ở tầng luật. Xem ghi chú P* và đề xuất chỉnh cách diễn đạt D3 trước khi khóa đáp án. Cột tín hiệu ghi đầu vào cho 003 tại thời điểm đang xét. Với ca nhiều bước, nêu rõ thời điểm tính. Câu Q là câu có sẵn khi đủ điều kiện hoặc câu trả lời đã ghi, thứ tự phát thực tế do 004 chọn. **Lượt** đếm lần giao bộ sinh mới theo đề xuất. Chế độ local dùng phản hồi giả lập. Mẫu dưới đây do người viết soạn để duyệt ý nghĩa.
 
 Ở các dòng có một lượt, giả định đã hoàn tất hỏi đáp, phiên còn mở, đủ quyền và chưa dùng ngân sách. Kho thử đọc thành công nhưng thiếu toàn bộ thẻ phù hợp. Mỗi ví dụ dùng hai căn cứ độc lập, cùng việc. Mẫu hành động do backend hiển thị trước. Các câu trong ngoặc kép ở nhóm C và D chỉ là phần giải thích bổ sung. Câu chữ có thể thay đổi theo [hợp đồng 006](../006-agent-response-templates/explain.md), sự kiện và nguồn phải giữ đúng.
 

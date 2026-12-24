@@ -1,5 +1,7 @@
 # 006 · Kế hoạch kiểm chứng
 
+[Kế hoạch kiểm FLEX_V1 trước triển khai](flex-review.md) · FX-T1 khóa căn cứ, FX-T2 kiểm đầu ra, FX-T3 ghép vòng đời với OR-T3 và nghiệm thu OR-T4.
+
 [Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M006](../metrics.md#m006) · [Đọc 29 mẫu](catalog.md)
 
 1. Duyệt lời dẫn, thư viện mệnh đề, giới hạn và thứ tự theo action. Chốt đầu vào templates, routes, explanation và quyền truy cập với người phụ trách.

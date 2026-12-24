@@ -11,11 +11,11 @@
 - [x] T001-EX-2 · Hiện thực lưu V2 trước, đặt chỗ một lần, giao giả lập, thời hạn, đọc lại và thu hồi theo [vòng đời EXPLAIN](explain.md#thao-tác-của-người-dùng-và-vòng-đời-lượt).
 - [x] T001-EX-3 · Chạy [ca nghiệm thu](../review-explain.md#ca-nghiệm-thu), báo M001 theo mẫu số và phiên bản fixture. Ghi 0 lượt ra mạng trong cấu hình local.
 
-[OR-T1 đến OR-T4](orchestrator.md#lộ-trình-sau-khi-duyệt) là kế hoạch đề xuất để duyệt. [OR-A01 đến OR-A28](contracts/orchestrator-local.md#ma-trận-nghiệm-thu-được-đề-xuất) là ma trận kiểm mới.
+[OR-T1 đến OR-T4](orchestrator.md#lộ-trình-sau-khi-duyệt) đã được duyệt phạm vi local. [Chi tiết chờ chốt](implementation-review.md) · [Biên bản 24 ca chưa chạy](review-24.md). [OR-A01 đến OR-A28](contracts/orchestrator-local.md#ma-trận-nghiệm-thu-được-đề-xuất) là ma trận kiểm mới.
 
 - [ ] OR-T1 · OR-01/02/07/09. Ghim [Session.explain_mode, Session.explain_format](data-model.md#ràng-buộc-điều-phối-lần-3), kiểm phiên cũ và quyền trên HTTP.
 - [x] OR-T2 và OR-T4, riêng Shadow v1.0 · [Ghim bản, ghi sau phản hồi, kiểm vòng đời OR-A26 và đo các chỉ số DEV_ONLY](../../../reports/vee-risk-shadow.md). Các mục lớn bên dưới vẫn mở cho phần điều phối còn lại và thẩm định độc lập.
-- [ ] OR-T2 · OR-02/03/04/07/11. Kiểm hai luồng, [Session.asked_count, Decision.action](data-model.md#ràng-buộc-điều-phối-lần-3), nhãn cảnh báo và đọc lại. Ghim [RiskSnapshot.policy, RiskSnapshot.operation, RiskSnapshot.progress, RiskResult.status, RiskResult.low, RiskResult.high](data-model.md#risk-policy-v10) cho Shadow đã kiểm riêng ở trên.
+- [ ] OR-T2 · OR-02/03/04/07/11. Kiểm hai luồng, [Session.asked_count, Decision.action](data-model.md#ràng-buộc-điều-phối-lần-3), nhãn cảnh báo và đọc lại. Ghim [RiskSnapshot.policy, RiskSnapshot.mode, RiskSnapshot.action_ref, RiskSnapshot.evidence_revision, RiskSnapshot.operation, RiskSnapshot.progress, RiskResult.rule, RiskResult.band, RiskResult.base, RiskResult.status, RiskResult.low, RiskResult.high](data-model.md#risk-policy-v10) cho Shadow đã kiểm riêng ở trên.
 - [ ] OR-T3 · OR-05/06/08/12. Tích hợp [Lookup.status, Lookup.reason, Attempt.state, Attempt.guidance_revision, Attempt.evidence_revision](data-model.md#ràng-buộc-điều-phối-lần-3), một lượt AUTO_MISS với FLEX_V1, chốt, thu hồi và dự phòng.
 - [ ] OR-T4 · OR-01–12. Chạy 28 nhóm nghiệm thu, gồm 24 tình huống tại OR-A23 và [RP01–36 và H01–12](risk-score.md#ca-đối-chiếu-cho-or-a26) tại OR-A26. Kiểm Shadow theo [M001-05–12](../metrics.md#risk-policy-v10). Đối chiếu độ trễ, chi phí và chất lượng với V2 và pilot. Đánh dấu phần cần dữ liệu thật riêng.
 
