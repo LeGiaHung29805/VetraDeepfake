@@ -1,10 +1,16 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+
 ## 24/12/2026 · ML0 tiếng Việt
 
 Lượt đầu lệch luật 25/100 trên 007. Tách nhầm “còn” trong “trả phần còn lại”, dùng “không được kiểm tra” để phủ định PAY và thiếu thông tin công bố làm đổi luật. Tách áp lực khỏi phủ định yêu cầu, kiểm câu kề và bổ sung mã nội dung. Chạy lại cùng 100 ca khớp luật, kiểm chéo 45 ca có nhãn vai và phạm vi. Sáu nhãn APP của EE1 khác định nghĩa 003, giữ trong [chẩn đoán](../../reports/vee-ml0-dev.json). Dùng thử đảo cực tính để chắc bộ chấm bắt được sai sót.
 
 PostgreSQL trả `tuple concurrently updated` lúc Alembic chuẩn bị schema cho kiểm thử kho. Ca đó chạy riêng qua, sau đó chạy tuần tự cả nhóm mở rộng 298/298. Tránh chạy đồng thời các lượt dựng quyền trên cùng cụm thử.
+
+## 24/12/2026 · M01 và nguồn đếm của 008
+
+[Đối chiếu một hồ sơ](../../specs/agent/008-vee-monitoring/quickstart.md) bằng GET operator sau khi chốt. 008 đang lấy finalizations và decision_snapshots của luồng cũ. GET bổ sung trả K06 ở v1, GET thường lại hoãn đọc, không thể dựng lịch sử thẻ từ phiên cuối. Tránh gọi explain.project khi đọc dashboard vì có thể ghi used_at hoặc FALLBACK. Khi chạy ba bộ nền, hai ca Shadow lỗi ở Alembic m01 với `tuple concurrently updated`. Chạy riêng hai ca đạt 2/2. Tránh nâng schema thử đồng thời, không sửa migration để xử lý lỗi này.
+
 
 ## 23/12/2026 · OR-A01 sau sửa
 
