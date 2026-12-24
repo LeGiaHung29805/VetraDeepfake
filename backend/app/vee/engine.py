@@ -1,6 +1,7 @@
 """Apply the ENG03 4.4 policy to trusted, scoped evidence and confirmed answers."""
 
 from dataclasses import dataclass, replace
+from time import perf_counter_ns
 
 DEVICE = {"INSTALL_REQUEST", "SCREEN_REQUEST"}
 ACTION_ORDER = ("PAUSE", "VERIFY", "INSUFFICIENT", "NO_MATCH")
@@ -157,17 +158,25 @@ def apply_choices(scope, question, codes):
 def changes_primary_card(scope, action, question, select_cards):
     from .step_context import note, silent
 
+    started = perf_counter_ns()
     current = select_cards(scope, action)[:1]
     for option in question["options"]:
         projected = apply_choices(scope, question, (option["code"],))
         candidate = select_cards(projected, action)[:1]
         if candidate and candidate != current and candidate[0] in question["card_gates"]:
-            note("KNOWLEDGE", "CARD_GATE_OPEN", purpose="QUESTION_GATE", question_id=question["id"])
+            note(
+                "KNOWLEDGE",
+                "CARD_GATE_OPEN",
+                ms=(perf_counter_ns() - started) // 1_000_000,
+                purpose="QUESTION_GATE",
+                question_id=question["id"],
+            )
             return True
     note(
         "KNOWLEDGE",
         "CARD_GATE_CLOSED",
         "SKIPPED",
+        ms=(perf_counter_ns() - started) // 1_000_000,
         purpose="QUESTION_GATE",
         question_id=question["id"],
     )

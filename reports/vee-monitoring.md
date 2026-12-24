@@ -2,6 +2,50 @@
 
 24/12/2026 · Bản được duyệt [3830450](https://github.com/LeGiaHung29805/VetraDeepfake/tree/3830450/specs/agent/008-vee-monitoring) · [Phiếu bảy câu](../specs/agent/008-vee-monitoring/quickstart.md) · [Hợp đồng](../specs/agent/008-vee-monitoring/contracts/monitoring.md) · [Công việc](../specs/agent/008-vee-monitoring/tasks.md)
 
+## T018–T023 · Kiểm tra sau hoàn thiện
+
+24/12/2026 · Nhánh `feature/agent-008-vee-completion` từ `develop@327d091`. [Kế hoạch](../specs/agent/008-vee-monitoring/tasks.md) · [Các lệnh tái lập](../specs/agent/008-vee-monitoring/quickstart.md) · [Hợp đồng đọc](../specs/agent/008-vee-monitoring/contracts/monitoring.md).
+
+Đã chạy 87 ca chính và 16 ca bổ sung trên localhost, tất cả đều đạt. Sáu ca chạy lại sau khi chỉnh hiển thị và chế độ EXPLAIN đều đạt, có trùng với các ca trên. Bộ Node riêng đạt 23/23. Kiểm thêm giao diện mẫu, build TypeScript/Vite, Ruff và 42 tệp gốc. Mỗi phép thử PostgreSQL dùng schema tạm riêng trên vetra_test. Không bật nhà cung cấp, ML/DL hay ASR/OCR.
+
+| Ca | Bằng chứng mới | Tiêu chí |
+|---|---|---|
+| M01 | Chromium mở đủ bảy dòng ở ba chiều rộng. Quyết định có thời điểm và phiên bản. R13 chuyển R01, P1 chờ khi PAUSE, Q01 dừng ở 1/3, K06, r0 NA và r1 RANGE. Một lần chốt ở v2 | SC-01, SC-02 |
+| M02 | 3 hồ sơ, 1 lượt chốt cũ, 2 phiên Vee, 1 hồ sơ Vee từng chốt, 2 lượt chốt, 1 mở lại. Bộ lọc liên kết giữ nguyên mẫu số | SC-02 |
+| M03 | Hai tab, phát lại, lệnh cũ 409, tự mở Q07 và Q11, SKIP, dừng, sửa và rút được kiểm ở bộ phiên và tổng hợp | SC-02 |
+| M04 | Kiểm riêng PAUSE khi kho bị giữ, P1 chờ hoặc đã gắn và khi tác vụ lỗi. Trả lời làm phát sinh PAUSE không dẫn tới lần tra kho mới trước cảnh báo | SC-05 |
+| M05 | Hoãn, K06, K35, thu hồi, sai pin, thiếu dữ kiện, thiếu thẻ, hết hạn và lỗi đọc có đối chứng. Dựng các nhánh hiếm tại cổng kho và EXPLAIN, kiểm lại qua GET v3. Chỉ NO_CARD tính thiếu thẻ | SC-03 |
+| M06 | Tắt Shadow sau khi ghi không đổi lịch sử. Kiểm giao trễ, lặp, rút, nhiều việc và mất m18. Thiếu m18 không làm mất số lần chốt | SC-04 |
+| M07 | Một đặt chỗ có thể chưa giao. Phân biệt quá hạn chưa có kết quả, giao giả lập, nhận, trả và rút, giữ 0 lần gọi ngoài. Chi phí và token chưa đo | SC-03, SC-06 |
+| M08 | Khác tổ chức, mất vai trò, hết hạn, xóa và purge. Sau khi thu hồi K06, mã thẻ bị ẩn cả trong tóm tắt lẫn dòng sự kiện | SC-06 |
+| M09 | Đọc PostgreSQL tại 5.000 và 5.001 hồ sơ, 50.000 và 50.001 quan sát. Vượt giới hạn thì hạ chỉ số phụ thuộc về null. Chèn 201 mốc trước M01, 200 dòng đầu không chứa quyết định nhưng tóm tắt giữ nguyên. Tiêm lỗi kết nối, hai GET trả 503 và đọc lại được sau phục hồi | SC-04, SC-06 |
+| M10 | Mười lần đọc cả tổng quan và trace không đổi trạng thái, số dòng hay thời điểm dùng. HTTPS kiểm 406, 503, làm mới, đổi nguồn, phản hồi trễ, trace cắt, bàn phím và bộ lọc | SC-02, SC-06 |
+| M11 | Kiểm mất m19, chống trùng, hợp đồng cũ, hồi quy và P95 ghép cặp. Không thay ngưỡng hay tăng số kết nối trước trả lời | SC-05 |
+
+### Đo lại M001-04 trên bản hoàn thiện
+
+Mỗi cấu hình có 5 cặp làm nóng, 160 cặp đảo thứ tự. Dùng mốc gửi phản hồi ở bộ đo độc lập, có 2 lượt lấy kết nối trước phản hồi cho mỗi nhánh. Chi phí ghi nền không nằm trong số đo này.
+
+| Phép so | Kết nối | P95 trước (ms) | P95 sau (ms) | Thay đổi |
+|---|---|---:|---:|---:|
+| V2 → Shadow | Mới | 209,090 | 233,215 | +11,54% |
+| V2 → Shadow | Mới · chạy lại | 215,001 | 216,486 | +0,69% |
+| V2 → Shadow | Tái sử dụng | 26,542 | 26,526 | -0,06% |
+| Tắt → bật đo | Mới | 216,876 | 240,464 | +10,88% |
+| Tắt → bật đo | Mới · chạy lại | 219,128 | 207,957 | -5,10% |
+| Tắt → bật đo | Tái sử dụng | 24,839 | 25,892 | +4,24% |
+
+Hai cấu hình dùng kết nối mới vượt trần ở lượt đầu trên bản hoàn thiện. Chạy riêng lại cả hai với cùng dữ kiện, cùng ngưỡng 10%, không đổi mã và không chọn lọc mẫu. Lượt đối chứng lại đạt nhưng chưa chứng minh P95 ổn định. Ở phép V2 → Shadow đầu, P95 riêng cho lấy kết nối lần lượt là 160,950 và 170,877 ms, phần còn lại là 59,952 và 60,474 ms. Các phân vị độc lập không giải thích toàn bộ chênh lệch. Cần theo dõi thêm trước thí điểm. Lượt thăm dò trước khi bổ sung đủ số đo từng bước không dùng thay cho các dòng trên.
+
+### Giới hạn diễn giải
+
+- M01 đã được duyệt. **SC-01 còn thiếu số đo người duyệt trả lời 7/7 trong hai phút.** Kiểm tự động chỉ xác nhận nội dung và bố cục.
+- Lỗi mất DB là lỗi mở kết nối ở ứng dụng thử, không dừng dịch vụ dùng chung. Các biên trên kiểm tính đúng của số đếm, chưa đánh giá tải 2/4 worker. Nhánh cách ly và hết hạn nguồn được tiêm có kiểm soát.
+- Cấu hình tiến trình không thay thế lịch sử. Chế độ đã quan sát có thể chồng lấp theo hồ sơ. Độ phủ của nguồn không phải tỷ lệ thành công. `<1 ms` là phép đo hợp lệ dưới độ phân giải 1 ms. Không có mẫu thì ghi rõ lý do.
+- Khi quá 200 sự kiện, tóm tắt vẫn đọc từ nguồn đã lược quyền. Nếu vượt giới hạn 50.000 hàng của một nguồn thì phần phụ thuộc không đầy đủ. Không cộng các phân vị và không suy thời lượng từ hai dấu thời gian.
+
+[Kiểm dữ liệu](../backend/tests/test_vee_monitoring.py) · [Bộ đếm](../backend/tests/test_vee_monitoring_counts.py) · [Biên PostgreSQL](../backend/tests/test_vee_monitoring_limits.py) · [Quyền và dự phòng](../backend/tests/test_vee_monitoring_access.py) · [Chromium](../frontend/tests/monitoring.mjs)
+
 ## Cách xem
 
 Trong cửa sổ operator, chọn **Sức khỏe dịch vụ → Ca mẫu → Vee V2 → Truy vết hồ sơ** rồi chọn ca đã chốt. Nhấn Enter để mở trace. Mở một mốc để xem mã, việc, phiên bản, thời điểm và thời lượng khi có. Escape đóng trace. Khi đổi tab, ứng dụng gỡ chi tiết cũ và kiểm lại quyền lúc quay về.
@@ -24,6 +68,8 @@ Trong cùng lứa một ca, nhóm Vee có 1 phiên, từng chốt 1, hiện đã
 | 768 px | [Tổng quan](vee-monitoring/m01-overview-768.png) | [Trace](vee-monitoring/m01-summary-768.png) |
 | 1440 px | [Tổng quan](vee-monitoring/m01-overview-1440.png) | [Trace](vee-monitoring/m01-summary-1440.png) |
 
+[Tổng quan mở rộng 360 px](vee-monitoring/m01-expanded-360.png) · [768 px](vee-monitoring/m01-expanded-768.png) · [1440 px](vee-monitoring/m01-expanded-1440.png)
+
 Ảnh lưu cùng biên bản chỉ lấy hai vùng không có mã hồ sơ, mã trace hoặc định danh tài khoản. Bản chụp cả dòng thời gian dùng mã giả của schema thử, nằm tại `artifacts/review-008/m01-full.png` trong worktree chạy kiểm thử.
 
 ## Rà giao diện sau duyệt
@@ -42,7 +88,7 @@ Kiểm sau sửa gồm 23/23 ca Node, bộ giao diện mẫu, 42 tệp gốc và
 - Mã thẻ mẫu được ẩn bảo thủ khi có thu hồi trong kho mẫu của tổ chức hoặc không kiểm được nguồn quyền. Kho đã xuất bản chỉ báo kết quả và số thẻ. Màn hình đọc lại sau 15 giây. Cấu hình chỉ mô tả tiến trình phục vụ yêu cầu.
 - Giữ nguyên v4.4 và ops-v2. Chọn v3 đích danh. Khi máy chủ trả 406, giao diện thử lại v2 và ghi nhãn. Để dừng ghi mới, đặt `VETRA_VEE_MONITORING=0`, dùng UI cũ, giữ TTL. Không hạ migration, không tự kích hoạt lại tác vụ.
 
-## M11 và M001-04
+## M11 và M001-04 trước T018
 
 Mỗi dòng có 5 cặp làm nóng và 160 cặp đo đảo thứ tự. Mốc đo là lúc gửi phản hồi PAUSE cho ca P1 chờ. Mỗi nhánh có 2 lượt lấy kết nối trước phản hồi, không đợi đọc thẻ. Bảng đo chi phí trên đường trả lời, không đo thời gian hoàn tất ghi nền hoặc tải nhiều worker.
 
@@ -70,7 +116,7 @@ $env:VETRA_BROWSER_TEST = '1'
 
 [Fixture M01](../backend/tests/test_vee_monitoring.py) tạo một hồ sơ, chạy từ upload qua worker đến gửi lại lệnh. Kiểm trình duyệt đăng nhập MFA bằng tài khoản tạm. Mỗi lần chạy có mã mới. Không đưa thông tin đăng nhập vào Git.
 
-## Kết quả theo tiêu chí
+## Kết quả theo tiêu chí trước T018
 
 | Tiêu chí | Bằng chứng và giới hạn |
 |---|---|

@@ -1,6 +1,6 @@
 """Read-only Vee projection. Never call the owner view, a selector or a scorer."""
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from uuid import uuid5
 
 from pydantic import ValidationError
@@ -134,6 +134,65 @@ class Sources:
         return ["vee." + k + "." + v for k, v in self.missing.items()]
 
 
+def digest(events, latest, version):
+    """Reduce validated, redacted facts before the shared timeline is capped."""
+    first = pause = stop = knowledge = gate = None
+    questions = {}
+    shadow = defaultdict(Counter)
+    replayed = deferred = False
+    for e in events:
+        if e.stage != "VEE":
+            continue
+        ctx = e.context
+        if e.kind == "RULE" and ctx.winner and ctx.transition:
+            if first is None or e.version < first.version:
+                first = e
+            if ctx.action == "PAUSE" and (pause is None or e.version < pause.version):
+                pause = e
+        elif e.kind == "QUESTION":
+            if e.reason == "ISSUED" and ctx.active and ctx.question_id:
+                questions[ctx.issue] = ctx.question_id
+            if (e.status == "SKIPPED" or e.reason == "ISSUED") and (
+                stop is None or e.version >= stop.version
+            ):
+                stop = e
+        elif e.kind == "KNOWLEDGE" and ctx.purpose in ("GUIDANCE", "PAUSE_EXTRA"):
+            deferred |= e.reason == "PAUSE_FIRST"
+            # A subsequent deferred response for the same evidence is not a lookup.
+            if (
+                knowledge is None
+                or e.revision != knowledge.revision
+                or (e.reason != "PAUSE_FIRST" or knowledge.context.lookup == "NOT_RUN")
+            ):
+                knowledge = e
+        elif e.kind == "SHADOW" and e.reason == "SAVED" and ctx.result:
+            shadow[e.revision][ctx.result] += 1
+        elif e.kind == "EXPLAIN" and e.version == version and e.reason != "RECORDED":
+            gate = e.reason
+        elif e.kind == "SESSION" and e.reason == "RESUMED":
+            replayed = True
+    boundary = {min(shadow), max(shadow)} if shadow else set()
+    return {
+        "first_rule": first.context.rule if first else None,
+        "latest_rule": latest.context.rule if latest else None,
+        "pause_attachment": pause.context.attachment if pause else None,
+        "questions": list(questions.values())[:3],
+        "stop_reason": stop.reason if stop and stop.status == "SKIPPED" else None,
+        "deferred": deferred,
+        "lookup": knowledge.context.lookup if knowledge else None,
+        "knowledge_reason": knowledge.reason if knowledge else None,
+        "cards": (knowledge.context.cards or []) if knowledge else [],
+        "shadow_results": {
+            f"r{rev} {result}": count
+            for rev in sorted(shadow)
+            if rev in boundary
+            for result, count in shadow[rev].items()
+        },
+        "explain_reason": gate,
+        "replayed": replayed,
+    }
+
+
 def project(c, actor, old):
     base = old.model_dump(exclude={"schema_version", "events"})
     if old.case_ref is None:
@@ -265,7 +324,7 @@ def project(c, actor, old):
                 event
                 and event.kind == "RULE"
                 and event.context.winner
-                and event.version == last.version
+                and (latest is None or event.version >= latest.version)
             ):
                 latest = event
         shadow = data.get("shadow", rid)
@@ -308,6 +367,7 @@ def project(c, actor, old):
             if x.status in ("RESERVED", "DISPATCHED") and x.expires_at <= now():
                 explain = "OVERDUE"
         summary = {
+            "digest": digest(events, latest, last.version),
             "version": last.version,
             "revision": revision(last),
             "state": state(last),

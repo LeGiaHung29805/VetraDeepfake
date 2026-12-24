@@ -265,6 +265,7 @@ class VeeStep(OpsModel):
         "CARD_GATE_CLOSED",
         "NO_ELIGIBLE_QUESTION",
         "PAUSE_FIRST",
+        "PAUSE_SENT",
         "NOT_NEEDED",
         "PRIMARY_ELIGIBLE",
         "SPECIFIC_OVER_GENERIC",
@@ -346,7 +347,23 @@ class VeeCaseTrace(OpsCaseTrace):
     vee_state: SessionState | None
 
 
+class VeeDigest(OpsModel):
+    first_rule: str | None
+    latest_rule: str | None
+    pause_attachment: str | None
+    questions: list[str] = Field(max_length=3)
+    stop_reason: str | None
+    deferred: bool
+    lookup: str | None
+    knowledge_reason: str | None
+    cards: list[str] = Field(max_length=2)
+    shadow_results: dict[str, int]
+    explain_reason: str | None
+    replayed: bool
+
+
 class VeeSummary(OpsModel):
+    digest: VeeDigest
     version: int
     revision: int | None
     state: SessionState
@@ -376,12 +393,22 @@ class VeeRatio(OpsModel):
     ratio: float | None
 
 
+class VeeCoverage(OpsModel):
+    source: Literal["m15", "m17", "m18", "m19", "m17+m19"]
+    observed_cases: int | None = Field(ge=0)
+    expected_cases: int | None = Field(ge=0)
+    complete: bool
+    reason: str | None
+
+
 class VeeMetrics(OpsModel):
     availability: Availability
     observed_through: datetime | None
     missing_sources: list[str]
     missing_fields: dict[str, str]
     runtime: dict[str, str]
+    group_coverage: dict[str, VeeCoverage]
+    modes: dict[str, dict[str, int] | None]
     coverage: dict[str, VeeRatio]
     sessions: int | None
     active: int | None

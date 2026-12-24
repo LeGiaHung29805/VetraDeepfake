@@ -1,6 +1,7 @@
 """Per-case EXPLAIN lifecycle for the bounded local payment fixture."""
 
 from datetime import timedelta
+from time import perf_counter_ns
 
 from ..content_events.fixtures import scenario
 from ..storage.db import execute, one
@@ -91,11 +92,13 @@ def can_reserve(c, case, state, bundle, enabled):
     if not ready(c):
         note("EXPLAIN", "UNAVAILABLE", "SKIPPED", mode="SIMULATION")
         return False
+    started = perf_counter_ns()
     result = lookup(c, case, state)
     note(
         "KNOWLEDGE",
         "NO_CARD" if result == "MISS" else "QUESTION_ONLY" if result == "HINT" else result,
         "OK" if result == "MISS" else "ERROR" if result == "ERROR" else "SKIPPED",
+        ms=(perf_counter_ns() - started) // 1_000_000,
         purpose="EXPLAIN_GATE",
         lookup=result,
         release="EXPLAIN_PAY_V1",

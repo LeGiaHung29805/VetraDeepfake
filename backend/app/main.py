@@ -1,4 +1,5 @@
 import os
+from time import perf_counter_ns
 from typing import Literal
 from uuid import UUID, uuid4
 
@@ -20,6 +21,7 @@ from .knowledge_review import routes as knowledge_workflow
 from .model_registry import routes as model_registry
 from .monitoring import ops_routes, telemetry
 from .monitoring import routes as investigation
+from .monitoring.vee_steps import PauseTiming
 from .storage.db import engine, one
 from .storage.transactions import Problem, now
 from .vee import api as vee
@@ -90,8 +92,12 @@ def create_app(
     origin = test_origin if test else os.environ.get("VETRA_WEB_ORIGIN", "https://localhost")
     api = FastAPI(lifespan=lifespan, title="Vetra", version="0.1.0", docs_url=None, redoc_url=None)
 
+    api.add_middleware(PauseTiming)
+
     @api.middleware("http")
     async def protect(req: Request, call_next):
+        if "/vee/v2/sessions/" in req.scope["path"]:
+            req.state.vee_start_ns = perf_counter_ns()
         req.state.received_at = now()
         if req.url.path.startswith(("/api/", "/web/api/")) and not req.url.path.endswith("/health"):
             try:

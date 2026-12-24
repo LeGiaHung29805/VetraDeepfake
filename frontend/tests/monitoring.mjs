@@ -50,6 +50,9 @@ try {
         ),
         'Expanded metrics overflow at ' + width,
       )
+      for (const label of ['Chế độ đã quan sát', 'Độ phủ nguồn theo nhóm', 'Độ trễ PAUSE đầu', 'Chi phí EXPLAIN · Chưa đo']) {
+        assert.ok((await panel.innerText()).includes(label), label)
+      }
       await panel.screenshot({ path: '../artifacts/review-008/m01-expanded-' + width + '.png' })
       await panel.locator('summary').click()
       assert.ok(
@@ -95,6 +98,8 @@ try {
         'K06',
         'R01',
         'R13',
+        'Gần nhất · v2',
+        'Trả cảnh báo PAUSE',
         'RANGE',
         'NA',
         'Đã lưu lệnh chốt',
@@ -116,9 +121,15 @@ try {
       await modal.locator('summary').first().click()
       await modal.evaluate((el) => (el.scrollTop = 0))
       await modal.screenshot({ path: '../artifacts/review-008/m01-trace-' + width + '.png' })
+      // Increase capture height only after checking the real mobile viewport.
+      if (width === 360) {
+        await page.setViewportSize({ width, height: 1250 })
+        await modal.evaluate((el) => (el.scrollTop = 0))
+      }
       await modal
         .locator('.vee-summary')
         .screenshot({ path: '../artifacts/review-008/m01-summary-' + width + '.png' })
+      if (width === 360) await page.setViewportSize({ width, height: 960 })
       if (width === 1440) {
         // Give the full timeline enough vertical space for the review capture.
         const height = await modal.evaluate((d) => d.scrollHeight)
@@ -130,6 +141,21 @@ try {
       await modal.waitFor({ state: 'hidden' })
       assert.ok(await link.evaluate((el) => document.activeElement === el))
     }
+    // Exercise summary rendering even if the latest decision isn't in the page of events.
+    await page.route('**/monitoring/traces/*', async (route) => {
+      const res = await route.fetch()
+      const json = await res.json()
+      json.truncated = true
+      json.events = []
+      json.vee.explain = 'OVERDUE'
+      await route.fulfill({ response: res, json })
+    }, { times: 1 })
+    await link.click()
+    await modal.getByText('Quá hạn, chưa có kết quả', { exact: true }).waitFor()
+    const cut = await modal.locator('.vee-summary').innerText()
+    for (const code of ['R13', 'R01', 'Q01', 'K06', 'r0 NA', 'r1 RANGE', 'Gần nhất · v2']) assert.ok(cut.includes(code))
+    await page.keyboard.press('Escape')
+    await modal.waitFor({ state: 'hidden' })
     // Only the links change when a Vee state is selected.
     const select = page.locator('select[name="vee_state"]')
     for (const state of ['ACTIVE', 'FINALIZED']) {
@@ -162,6 +188,14 @@ try {
     await completed
     await page.locator('[aria-busy=false].ops-monitor').waitFor()
     assert.equal(await page.locator('.vee-summary').count(), 0)
+    await page.route('**/monitoring/overview?*',
+      (route) => route.fulfill({ status: 503, json: { code: 'STORAGE' } }), { times: 1 })
+    await button('Cập nhật số đo')
+    await page.getByText(/Mất kết nối. Các tổng/).waitFor()
+    assert.equal(await link.count(), 0)
+    assert.equal(await page.locator('.vee-summary').count(), 0)
+    await button('Cập nhật số đo')
+    await link.waitFor()
     await page.route('**/monitoring/overview?*', async (route) => {
       if (route.request().headers().accept.includes('ops-v3'))
         return route.fulfill({ status: 406, json: { code: 'NOT_ACCEPTABLE' } })

@@ -1,8 +1,37 @@
+import { reasons } from './VeeTrace'
 import type { VeeMetrics } from './api'
 import { Activity, BookOpen, MessageCircle, ShieldCheck } from 'lucide-react'
 
 const display = (x?: number | null) => (x == null ? '—' : x.toLocaleString('vi-VN'))
+const duration = (value: number | null) =>
+  value == null ? 'chưa đo' : value === 0 ? '<1 ms' : display(value) + ' ms'
 const explanations: Record<string, string> = {
+  ...reasons,
+  INSUFFICIENT: 'Thiếu căn cứ',
+  VERIFY: 'Cần xác minh',
+  NO_MATCH: 'Chưa khớp luật',
+  NOT_PILOT: 'Ngoài phiên thử nghiệm',
+  UNKNOWN: 'Chưa rõ chế độ',
+  SIMULATION: 'Giả lập',
+  PAUSE: 'Dừng để cảnh báo',
+  SHADOW: 'Shadow nội bộ',
+  EXACT: 'Điểm xác định',
+  RANGE: 'Khoảng điểm',
+  NA: 'Chưa áp dụng',
+  BASE_ONLY: 'Chỉ có mức nền',
+  NO_VALID_SAMPLES: 'Chưa có mẫu thời gian hợp lệ',
+  'explain.tokens': 'Token EXPLAIN',
+  'explain.cost': 'Chi phí EXPLAIN',
+  'explain.provider_calls': 'Số lần gọi ngoài',
+  'latency.pause_first': 'Độ trễ PAUSE đầu',
+  'latency.question': 'Chọn câu được phát',
+  'latency.QUESTION_GATE': 'Kiểm thẻ trước khi hỏi',
+  'latency.EXPLAIN_GATE': 'Tra kho trước EXPLAIN',
+  'latency.EXPLAIN': 'Tạo và kiểm diễn giải giả lập',
+  'latency.SHADOW': 'Chấm Shadow',
+  'latency.rule': 'Thời gian áp luật',
+  'latency.GUIDANCE': 'Thời gian tra thẻ',
+  'latency.PAUSE_EXTRA': 'Thời gian đọc bổ sung',
   EMPTY_DENOMINATOR: 'Chưa có mẫu để tính tỷ lệ',
   SOURCE_UNAVAILABLE: 'Thiếu nguồn đo',
   SOURCE_LIMIT: 'Vượt giới hạn nguồn đo',
@@ -36,7 +65,6 @@ const explanations: Record<string, string> = {
   dispatched_now: 'Đang chờ kết quả',
   overdue: 'Quá hạn',
   provider_calls: 'Gọi ngoài',
-  PAUSE: 'Dừng để cảnh báo',
   USER_STOP: 'Người xem dừng',
   LIMIT_REACHED: 'Đủ ba câu',
   NO_ELIGIBLE_QUESTION: 'Không còn câu phù hợp',
@@ -49,6 +77,20 @@ const explanations: Record<string, string> = {
   observations: 'Đủ quan sát / phiên',
   reservations: 'Đặt chỗ / đánh giá P1',
   eligible_reservations: 'Đặt chỗ / đánh giá đủ điều kiện',
+}
+const groups: Record<string, string> = {
+  sessions: 'Phiên', finalizations: 'Chốt', questions: 'Hội thoại',
+  decisions: 'Quyết định', knowledge: 'Kho ghim', shadow: 'Risk Shadow',
+  explain: 'EXPLAIN', latency: 'Thời lượng', v2: 'Vee',
+}
+function caption(key: string) {
+  for (const prefix of ['EXPLAIN_GATE', 'QUESTION_GATE']) {
+    if (key.startsWith(prefix + '_')) {
+      const reason = key.slice(prefix.length + 1)
+      return explanations[prefix] + ' · ' + (explanations[reason] ?? reason)
+    }
+  }
+  return key === 'matches' ? 'Lượt khớp' : (explanations[key] ?? key)
 }
 function Breakdown({
   title,
@@ -65,7 +107,7 @@ function Breakdown({
         <dl>
           {entries.map(([key, n]) => (
             <div key={key}>
-              <dt>{key === 'matches' ? 'Lượt khớp' : (explanations[key] ?? key)}</dt>
+              <dt>{caption(key)}</dt>
               <dd>{display(n)}</dd>
             </div>
           ))}
@@ -190,6 +232,15 @@ export function VeeOverview({ v }: { v: VeeMetrics }) {
             </div>
           ))}
         </dl>
+        {v.modes && <>
+          <h3>Chế độ đã quan sát trong lứa</h3>
+          <small>Mỗi hồ sơ tính một lần trong từng chế độ đã ghi nhận. Một hồ sơ có thể đổi chế độ.</small>
+          <div className="vee-breakdowns">
+            {Object.entries(v.modes).map(([key, counts]) => (
+              <Breakdown key={key} title={groups[key] ?? key} values={counts} />
+            ))}
+          </div>
+        </>}
         <h3>Phiên và câu trả lời</h3>
         <dl className="vee-runtime">
           {(
@@ -213,6 +264,19 @@ export function VeeOverview({ v }: { v: VeeMetrics }) {
           <Breakdown title="Shadow" values={s} />
           <Breakdown title="EXPLAIN" values={e} />
         </div>
+        {v.group_coverage && <>
+          <h3>Độ phủ nguồn theo nhóm</h3>
+          <small>Hồ sơ quan sát được trên số phiên Vee. Có nguồn chưa đồng nghĩa với có lượt xử lý.</small>
+          <div className="vee-ratios">
+            {Object.entries(v.group_coverage).map(([key, g]) => (
+              <p key={key}>
+                <span>{groups[key] ?? key} · {g.source}</span>
+                <strong>{display(g.observed_cases)} / {display(g.expected_cases)}</strong>
+                <span>{g.complete ? 'Đủ nguồn' : explanations[g.reason ?? ''] ?? 'Thiếu nguồn'}</span>
+              </p>
+            ))}
+          </div>
+        </>}
         <h3>Độ phủ và mẫu số</h3>
         <div className="vee-ratios">
           {Object.entries(v.coverage).map(([key, val]) => (
@@ -225,13 +289,15 @@ export function VeeOverview({ v }: { v: VeeMetrics }) {
             </p>
           ))}
         </div>
+        <h3>Thời lượng từng bước</h3>
+        <small>PAUSE đầu tính từ lúc nhận yêu cầu đến khi máy chủ chuyển phản hồi cho lớp HTTP.</small>
         {Object.entries(v.latency ?? {}).map(([key, d]) => (
           <p className="vee-latency" key={key}>
             <strong>
-              {key === 'rule' ? 'Áp luật' : key === 'PAUSE_EXTRA' ? 'Đọc bổ sung' : 'Tra thẻ'}
+              {explanations['latency.' + key] ?? key}
             </strong>
-            <span>P50 {display(d.p50_ms)} ms</span>
-            <span>P95 {display(d.p95_ms)} ms</span>
+            <span>P50 {duration(d.p50_ms)}</span>
+            <span>P95 {duration(d.p95_ms)}</span>
             <span>n={d.n}</span>
             <span>Thiếu {d.missing}</span>
           </p>

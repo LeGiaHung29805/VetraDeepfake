@@ -40,6 +40,8 @@ def test_m07_read_is_pure(env, monkeypatch):
         for _ in range(10):
             overview = ops(op)
             e = overview["vee"]["explain"]
+            assert overview["vee"]["latency"]["EXPLAIN"]["n"] == 1
+            assert overview["vee"]["latency"]["EXPLAIN_GATE"]["n"] >= 1
             assert e["reserved"] == e["dispatched"] == e["accepted_now"] == 1
             assert e["returned"] == e["provider_calls"] == 0
             tid = overview["case_traces"][0]["trace_id"]
@@ -120,3 +122,50 @@ def test_reserved_no_dispatch(env, monkeypatch):
     e = ops(web)["vee"]["explain"]
     assert e["reserved"] == 1 and e["dispatched"] == 0 and e["provider_calls"] == 0
     assert e["reserved_now"] == 1
+    from datetime import timedelta
+
+    from backend.app.monitoring import vee_trace
+
+    later = vee_trace.now() + timedelta(minutes=10)
+    with monkeypatch.context() as clock:
+        clock.setattr(vee_trace, "now", lambda: later)
+        tid = ops(web)["case_traces"][0]["trace_id"]
+        assert ops(web, tid)["vee"]["explain"] == "OVERDUE"
+    assert ops(web)["vee"]["explain"]["reserved_now"] == 1
+
+
+@pytest.mark.parametrize("lookup", ["HINT", "ERROR", "QUARANTINE", "REVOKED", "UNAVAILABLE"])
+def test_m05_m07_explain_gate_trace(env, monkeypatch, lookup):
+    flags(monkeypatch)
+    owner, user, _, path, session = confirmed(env)
+    monkeypatch.setattr(explain, "lookup", lambda *_: lookup)
+    send(owner, user, path, session, "finalize", explain="SUCCESS")
+    op, _ = staff(env)
+    report = ops(op)
+    v = report["vee"]
+    assert v["explain"]["reserved"] == v["explain"]["provider_calls"] == 0
+    reason = "QUESTION_ONLY" if lookup == "HINT" else lookup
+    assert v["knowledge"]["EXPLAIN_GATE_" + reason] >= 1
+    trace = ops(op, report["case_traces"][0]["trace_id"])
+    assert any(
+        e.get("context", {}).get("lookup") == lookup and e["reason"] == reason
+        for e in trace["events"]
+    )
+
+
+def test_m09_db_disconnected_then_recovers(env, sample, monkeypatch):
+    from sqlalchemy.exc import OperationalError
+
+    web, _ = staff(env)
+    before = ops(web)
+    tid = before["case_traces"][0]["trace_id"]
+
+    def disconnected():
+        raise OperationalError(None, None, ConnectionError())
+
+    with monkeypatch.context() as patch:
+        patch.setattr(env.app, "connect", disconnected)
+        for key in (None, tid):
+            assert ops(web, key, status=503)["code"] == "STORAGE"
+    assert ops(web)["vee"] == before["vee"]
+    assert ops(web, tid)["vee"]["finalizations"] == 1

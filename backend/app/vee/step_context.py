@@ -16,6 +16,7 @@ class Batch:
     excluded: bool = False
     specific: bool = False
     transition: bool = False
+    question_ms: int | None = None
 
 
 def note(kind, reason, status="OK", *, index=None, ms=None, at=None, **context):

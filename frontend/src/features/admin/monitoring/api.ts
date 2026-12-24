@@ -100,6 +100,22 @@ export type Trace = {
 }
 
 export type VeeSummary = {
+  decision_at: string | null
+  decision_version: number | null
+  digest?: {
+    first_rule: string | null
+    latest_rule: string | null
+    pause_attachment: string | null
+    questions: string[]
+    stop_reason: string | null
+    deferred: boolean
+    lookup: string | null
+    knowledge_reason: string | null
+    cards: string[]
+    shadow_results: Record<string, number>
+    explain_reason: string | null
+    replayed: boolean
+  }
   version: number
   state: string
   revision: number | null
@@ -149,6 +165,14 @@ export type VeeMetrics = {
   missing_sources: string[]
   missing_fields: Record<string, string>
   runtime: Record<string, string>
+  modes?: Record<string, Counts>
+  group_coverage?: Record<string, {
+    source: string
+    observed_cases: number | null
+    expected_cases: number | null
+    complete: boolean
+    reason: string | null
+  }>
   coverage: Record<
     string,
     { numerator: number | null; denominator: number | null; ratio: number | null }

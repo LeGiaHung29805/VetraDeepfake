@@ -1,9 +1,11 @@
 """Local versioned conversation state. The caller owns authorization and atomic persistence."""
 
 from dataclasses import dataclass, replace
+from time import perf_counter_ns
 
 from .context_questions import DONE_FLAGS, issue_key, offered_operations, question_for_issue
 from .engine import Scope, apply_choices, evaluate, next_question, no_cards, validate_selection
+from .step_context import current
 
 
 class StaleVersion(ValueError):
@@ -80,6 +82,7 @@ class Session:
         scopes = self.project(bundle)
         ranked = evaluate(bundle, scopes)
         scope_by_ref = {scope.action_ref: scope for scope in scopes}
+        started = perf_counter_ns()
         candidates = (hit.action_ref for hit in ranked) if action_ref is None else (action_ref,)
         for ref in candidates:
             row = next_question(
@@ -93,6 +96,8 @@ class Session:
                 select_cards=select_cards if ref == ranked[0].action_ref else no_cards,
             )
             if row:
+                if batch := current.get():
+                    batch.question_ms = (perf_counter_ns() - started) // 1_000_000
                 return replace(
                     self,
                     open_issue=Issue(self.version, ref, row["id"], mode == "ACTIVE"),

@@ -74,3 +74,7 @@ Hồ sơ có một mã trace và tối đa một phiên Vee V2. Mỗi phiên có
 Dùng [Backend 008](../../backend/008-system-monitoring/integration.md), [phiên V2](../001-agent-orchestration/contracts/session-api.md), [quyền 004](../../backend/004-identity-consent/spec.md) và [vòng đời 009](../../backend/009-backend-foundation/lifecycle.md). Chỉ nghiệm thu localhost với dữ kiện dựng đã có. Agent 008 là mốc đo sau 007, Vee vẫn là một trợ lý.
 
 Chưa đổi Rule 003, kho, ngưỡng hay cách hỏi. Chưa bật AUTO_MISS, FLEX_V1, nhà cung cấp, điểm hiển thị, ML/DL, ASR/OCR, tải 2/4 worker hoặc phát hành. [Đánh giá độc lập 007](../007-agent-evaluation/tasks.md) và [nghiệm thu vận hành](../../operations/001-operations-acceptance/tasks.md) vẫn mở.
+
+## Bổ sung đã duyệt T018–T023
+
+US1 cần đọc được quyết định có thời điểm và phiên bản, tình trạng kho, Shadow và EXPLAIN kể cả sau dòng 200. US2 cần phân biệt cấu hình hiện tại với các chế độ đã quan sát trong lứa, xem độ phủ theo nguồn và P50/P95 trả PAUSE đầu. US3 cần thông báo rõ khi quá hạn nhưng chưa có kết quả. Tất cả mã luật có lời giải thích tiếng Việt. Giữ phạm vi localhost, dữ kiện mẫu và các tiêu chí SC-01–06 ở trên.

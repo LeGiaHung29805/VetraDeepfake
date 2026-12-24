@@ -37,6 +37,17 @@
 - [x] T016 Chạy M11 và M001-04 bằng `backend/tests/test_vee_risk_benchmark.py` và `backend/tests/test_vee_early_pause.py`. Đo theo cặp từng cấu hình. Kiểm giao dịch, quay lui, lỗi đo, 008 hiện tại và hợp đồng web. Lưu kết quả từng nhóm trong `reports/vee-monitoring.md`.
 - [x] T017 Ghi biên bản SC-01–06, ảnh mẫu đã lược ở ba kích thước, giới hạn và phần chưa chạy trong `reports/vee-monitoring.md`. Cập nhật `specs/backend/008-system-monitoring/integration.md`, `docs/next_turn/README.md` và `docs/rut_kinh_nghiem/README.md`. Xin duyệt trước mở rộng.
 
+## 7. Hoàn thiện Agent 008 sau duyệt
+
+[Đối chiếu M01–M11](../../../reports/vee-monitoring.md). Đã đo lại cả bốn cấu hình. Hai phép kết nối mới vượt ngưỡng ở lần đầu và đạt khi chạy lại riêng. Chưa xác nhận độ ổn định trước thí điểm hoặc kết quả 7/7 của người duyệt.
+
+- [x] T018 [US1] Tính tóm tắt ở vee_trace.py trước giới hạn 200 sự kiện, hiển thị thời điểm và phiên bản quyết định trong VeeTrace.tsx. Kiểm M01, M09.
+- [x] T019 [US1, US3] Diễn giải tiếng Việt R01–R14, trạng thái chờ đọc, kết quả kho và EXPLAIN quá hạn. Kiểm M04, M05, M07, quyền M08.
+- [x] T020 [US2] Tách cấu hình hiện tại và chế độ đã quan sát, độ phủ mỗi nhóm, chi phí và token chưa đo. Kiểm M02, M03, M06, M10 và hợp đồng ops-v3.
+- [x] T021 [US2] Đo riêng lần trả PAUSE đầu, giữ phân vị từng bước, mẫu thiếu và lý do. Kiểm M01, M04, M11.
+- [x] T022 Chạy lại M01–M11 trên localhost, kiểm mất kết nối DB, biên PostgreSQL 5.001 hồ sơ và 50.001 hàng, giao diện HTTPS ở ba kích thước.
+- [x] T023 Đo lại P95 bốn cấu hình M001-04 và đối chiếu SC-01–06, lưu bằng chứng và phần chưa đo trong reports/vee-monitoring.md.
+
 ## Phụ thuộc và cách chia việc
 
 T001 → T002 và T003 → T004. Sau nền, ưu tiên T005 và T006 song song rồi T007 → T008 để duyệt M01. Đây là phần nhỏ nhất có thể trình diễn. T009 và T010 có thể làm song song theo dữ liệu cố định trước T011 → T012. T013 và T014 có thể làm song song trước T015, tránh sửa cùng tệp với T005/T007. T016 và T017 sau cả ba nhóm. Không chạy đồng thời các bộ tạo schema PostgreSQL.
