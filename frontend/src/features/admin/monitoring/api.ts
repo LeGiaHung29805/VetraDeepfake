@@ -10,7 +10,8 @@ export type Distribution = {
 }
 export type Latency = Record<'wait' | 'process' | 'total', Distribution>
 export type Overview = {
-  schema_version: 'ops-v2'
+  vee?: VeeMetrics
+  schema_version: 'ops-v2' | 'ops-v3'
   generated_at: string
   as_of: string | null
   partial: boolean
@@ -61,6 +62,8 @@ export type Overview = {
     vram_reason: string | null
   }[]
   case_traces: {
+    protocol?: string | null
+    vee_state?: string | null
     case_ref: string
     trace_id: string
     opened_at: string
@@ -71,6 +74,7 @@ export type Overview = {
   case_traces_truncated: boolean
 }
 export type Trace = {
+  vee?: VeeSummary | null
   trace_id: string
   case_ref: string | null
   synthetic: boolean
@@ -85,6 +89,7 @@ export type Trace = {
     policy_id: string
   } | null
   events: {
+    context?: Step['context']
     event_id: string
     kind: string
     stage: string
@@ -92,4 +97,75 @@ export type Trace = {
     duration_ms: number | null
   }[]
   truncated: boolean
+}
+
+export type VeeSummary = {
+  version: number
+  state: string
+  revision: number | null
+  action: string | null
+  asked: number
+  attachment: string | null
+  shadow_records: number | null
+  finalizations: number | null
+  release: string | null
+  risk_policy: string | null
+  explain: string | null
+}
+export type Step = {
+  status: string
+  source: string
+  reason: string
+  version: number
+  revision: number | null
+  work_index: number | null
+  context: {
+    action?: string
+    rule?: string
+    question_id?: string
+    issue?: number
+    asked?: number
+    active?: boolean
+    template?: string
+    mode?: string
+    result?: string
+    lookup?: string
+    release?: string
+    cards?: string[]
+    card_count?: number
+    attachment?: string
+    winner?: boolean
+    purpose?: string
+    transition?: boolean
+    operation_index?: number
+  }
+}
+export const acceptV3 = { Accept: 'application/vnd.vetra.ops-v3+json' }
+
+type Counts = Record<string, number | null> | null
+export type VeeMetrics = {
+  availability: string
+  observed_through: string | null
+  missing_sources: string[]
+  missing_fields: Record<string, string>
+  runtime: Record<string, string>
+  coverage: Record<
+    string,
+    { numerator: number | null; denominator: number | null; ratio: number | null }
+  >
+  sessions: number | null
+  active: number | null
+  stopped: number | null
+  finalized_now: number | null
+  finalizations: number | null
+  finalized_cases: number | null
+  never_finalized: number | null
+  reopens: number | null
+  questions: Counts
+  knowledge: Counts
+  decisions: Counts
+  stop_reasons: Counts
+  shadow: Counts
+  explain: Counts
+  latency: Record<string, Distribution> | null
 }

@@ -78,11 +78,14 @@
 }
 .desk h1 {
   font-size: 32px;
-  letter-spacing: -1.15px;
+  letter-spacing: -0.025em;
   margin: 0;
 }
 .desk-intro {
-  margin: 9px 0 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 12px 0 22px;
   color: #536962;
   font-size: 13px;
 }
@@ -229,14 +232,24 @@
   .desk-nav {
     grid-row: 2;
     grid-column: 1/-1;
-    display: flex;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 12px) / 4);
+    scroll-snap-type: x proximity;
     overflow: auto;
     gap: 4px;
     padding: 3px 0;
   }
+  .desk-nav > div {
+    scroll-snap-align: start;
+  }
   .desk-nav button {
+    white-space: normal;
+    text-wrap: balance;
+    height: 100%;
+    margin: 0;
     font-size: 13px;
-    padding: 0 10px;
+    padding: 5px 8px;
     gap: 6px;
   }
   .desk-nav h3 {
@@ -260,6 +273,9 @@
   }
 }
 @media (max-width: 670px) {
+  .desk-nav {
+    grid-auto-columns: calc((100% - 4px) / 2);
+  }
   .library {
     display: block;
   }

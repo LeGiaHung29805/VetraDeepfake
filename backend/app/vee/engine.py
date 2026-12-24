@@ -155,12 +155,23 @@ def apply_choices(scope, question, codes):
 
 
 def changes_primary_card(scope, action, question, select_cards):
+    from .step_context import note, silent
+
     current = select_cards(scope, action)[:1]
     for option in question["options"]:
         projected = apply_choices(scope, question, (option["code"],))
         candidate = select_cards(projected, action)[:1]
         if candidate and candidate != current and candidate[0] in question["card_gates"]:
+            note("KNOWLEDGE", "CARD_GATE_OPEN", purpose="QUESTION_GATE", question_id=question["id"])
             return True
+    note(
+        "KNOWLEDGE",
+        "CARD_GATE_CLOSED",
+        "SKIPPED",
+        purpose="QUESTION_GATE",
+        question_id=question["id"],
+    )
+    silent("CARD_GATE_CLOSED")
     return False
 
 
@@ -176,6 +187,10 @@ def next_question(
     select_cards=no_cards,
 ):
     facts = scope.guidance_signals
+    if "CONFLICT" in facts:
+        from .step_context import silent
+
+        silent("CONFLICT")
     if facts & {"PENDING", "CONFLICT", "NO_RIGHTS", "CLOSED", "REVIEW_SCOPE"}:
         return None
     if mode == "ACTIVE" and (

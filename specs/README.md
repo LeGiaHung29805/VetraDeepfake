@@ -22,6 +22,7 @@ Sau workspace/001 có thể làm song song frontend/001 bằng mẫu và trainin
 | 005 | [Nguồn và thẻ tri thức](agent/005-agent-knowledge-base/spec.md) | [Plan](agent/005-agent-knowledge-base/plan.md) | [Tasks](agent/005-agent-knowledge-base/tasks.md) | [M005](agent/metric-review.md#m005) · Đã thử TEST_R8 và quyền mô phỏng cho K35/K39. Chưa đủ chứng từ phát hành thật. |
 | 006 | [Mẫu hội thoại và giải thích](agent/006-agent-response-templates/spec.md) | [Plan](agent/006-agent-response-templates/plan.md) | [Tasks](agent/006-agent-response-templates/tasks.md) | [M006](agent/metric-review.md#m006) · V2 và EXPLAIN giả lập đã có kiểm thử. Còn đo đọc hiểu, độ trễ giao diện và chi phí. |
 | 007 | [Đánh giá độc lập và cải tiến](agent/007-agent-evaluation/spec.md) | [Plan](agent/007-agent-evaluation/plan.md) | [Tasks](agent/007-agent-evaluation/tasks.md) | [M007](agent/metric-review.md#m007) · T007-4 đã xong trên mẫu. Tiếp theo khóa thiết kế và nhãn độc lập theo T007-1, T007-R8-1 và T007-R8-2. |
+| 008 | [Trace và giám sát Vee V2](agent/008-vee-monitoring/spec.md) | [Plan](agent/008-vee-monitoring/plan.md) | [Tasks](agent/008-vee-monitoring/tasks.md) | [Hồ sơ duyệt M01](agent/008-vee-monitoring/quickstart.md) · [Đã nối Backend 008 trên localhost](../reports/vee-monitoring.md) |
 
 [Tiến độ và bằng chứng 73 chỉ số](agent/metric-review.md) · [Bảng chỉ số Agent](agent/metrics.md) · [Nguồn tham khảo](agent/sources.md)
 
@@ -63,7 +64,7 @@ Sau workspace/001 có thể làm song song frontend/001 bằng mẫu và trainin
 | 005 | [Bằng chứng hình, tiếng và lời thoại](backend/005-media-evidence/spec.md) | [Plan](backend/005-media-evidence/plan.md) | [Tasks](backend/005-media-evidence/tasks.md) | Hợp đồng đề xuất |
 | 006 | [Danh sách người dùng và điều tra ca](backend/006-case-investigation/spec.md) | [Plan](backend/006-case-investigation/plan.md) | [Tasks](backend/006-case-investigation/tasks.md) | Đã kiểm T001–T006 trên mẫu, m12 và phân trang |
 | 007 | [Tiếp nhận và phản hồi chuyên viên](backend/007-human-review/spec.md) | [Plan](backend/007-human-review/plan.md) | [Tasks](backend/007-human-review/tasks.md) | Đã kiểm review theo bản chốt dùng chat đã xác nhận |
-| 008 | [Sức khỏe dịch vụ và giám sát vận hành](backend/008-system-monitoring/spec.md) | [Plan](backend/008-system-monitoring/plan.md) | [Tasks](backend/008-system-monitoring/tasks.md) | Hợp đồng đề xuất |
+| 008 | [Sức khỏe dịch vụ và giám sát vận hành](backend/008-system-monitoring/spec.md) | [Plan](backend/008-system-monitoring/plan.md) | [Tasks](backend/008-system-monitoring/tasks.md) | [Đã kiểm trên mẫu](backend/008-system-monitoring/integration.md) · [Theo dõi Vee V2](agent/008-vee-monitoring/spec.md) |
 | 009 | [Nền dữ liệu và ngữ cảnh hồ sơ](backend/009-backend-foundation/spec.md) | [Plan](backend/009-backend-foundation/plan.md) | [Tasks](backend/009-backend-foundation/tasks.md) | Thiết kế dùng chung, triển khai trước tích hợp |
 | 010 | [Gói, tín hiệu và worker](backend/010-inference-integration/spec.md) | [Plan](backend/010-inference-integration/plan.md) | [Tasks](backend/010-inference-integration/tasks.md) | Backend TEST_ONLY đã bàn giao, local m14/73; tích hợp mô hình ở giai đoạn sau |
 

@@ -134,13 +134,22 @@ def publish(api):
                         header("Retention-Notice", required=False),
                     ],
                 )
-    from .monitoring.models import OPS_MEDIA
+    from .monitoring.models import OPS_MEDIA, VEE_MEDIA, OpsOverviewV3, OpsTraceV3
+
+    for model in (OpsOverviewV3, OpsTraceV3):
+        definition = model.model_json_schema(ref_template="#/components/schemas/{model}")
+        for key, component in definition.pop("$defs", {}).items():
+            components["schemas"].setdefault(key, component)
+        components["schemas"][model.__name__] = definition
 
     for suffix, name in [("overview", "OpsOverview"), ("traces/{trace_id}", "OpsTrace")]:
         schema["paths"][A + "/monitoring/" + suffix]["get"]["responses"]["406"] = deepcopy(error)
         schema["paths"][A + "/monitoring/" + suffix]["get"]["responses"]["200"]["content"][
             OPS_MEDIA
         ] = {"schema": {"$ref": "#/components/schemas/" + name}}
+        schema["paths"][A + "/monitoring/" + suffix]["get"]["responses"]["200"]["content"][
+            VEE_MEDIA
+        ] = {"schema": {"$ref": "#/components/schemas/" + name + "V3"}}
     # Public machine-readable web contract is separate from the bearer API.
     web = deepcopy(schema)
     web["info"]["title"] = "Vetra same-origin web API"

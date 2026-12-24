@@ -1,0 +1,78 @@
+# Hợp đồng · ops-v3 trên Backend 008
+
+**Đã triển khai trên localhost.** [Mô hình](../data-model.md) · [Phiếu M01](../quickstart.md) · [Hợp đồng đang chạy](../../../backend/008-system-monitoring/contracts/monitoring.openapi.json).
+
+## 1. Tương thích và quyền
+
+Giữ GET `/api/v1/admin/monitoring/overview` và GET `/api/v1/admin/monitoring/traces/{trace_id}` cùng lớp `/web`. Chọn `Accept: application/vnd.vetra.ops-v3+json`, `schema_version=ops-v3`, Content-Type tương ứng, `Vary: Accept`, `Cache-Control: no-store`. Giữ nguyên JSON v4.4 mặc định, wildcard và ops-v2. Chỉ trả v3 khi yêu cầu đích danh với chất lượng dương cao nhất, ưu tiên v3 nếu hòa với lựa chọn đích danh khác. Không có lựa chọn hợp lệ trả 406. Cập nhật OpenAPI và kiểm hợp đồng trước khi phát hành.
+
+Bearer STAFF hoặc cookie STAFF HttpOnly cùng nguồn qua web, không trộn hai loại. Kiểm MFA, vai trò operator hiện hành, tổ chức do máy chủ quyết định. 401 khi hết phiên, 403 khi sai quyền, 404 cho trace ngoài tổ chức, xóa hoặc hết hạn, 422 cho tham số sai, 503 khi mất DB chung. Không nhận org_id, không mở rộng quyền case_reviewer. Kiểm lại quyền trước truy vấn và hạn trước khi trả. Từ chối trước tiếp nhận vẫn là trace 008 với `case_ref=null`, `vee=null`.
+
+## 2. Dữ liệu trả về
+
+- Overview v3 giữ các trường tổng quan v2, trừ mã phiên bản. `counts` giữ nghĩa cũ. Thêm `vee` gồm `availability`, `missing_sources`, `missing_fields`, `coverage` theo nhóm, `runtime` và các nhóm chỉ số trong [từ điển](../data-model.md). Lý do thiếu dùng đường dẫn trường. `generated_at` là lúc lập báo cáo, `as_of` của 008 vẫn là mốc heartbeat. Thêm `vee.observed_through` là mốc quan sát Vee mới nhất hoặc null.
+- `vee.runtime` tách cấu hình hiện tại của tiến trình cho V2, kho, Shadow và EXPLAIN với phân bố chế độ ghi nhận trong lứa. Cấu hình gồm bật/tắt/không xác định, thời điểm đọc, phạm vi PROCESS_LOCAL. Hiệu lực từng bước gồm V2, TEST_R8 hoặc bản ghim được phép, SHADOW, SIMULATION, DISABLED hoặc UNKNOWN theo tính năng. Không lộ cấu hình bí mật.
+- `case_traces` giữ liên kết đã lọc của 008, thêm `protocol` và `vee_state` trong v3. Cho lọc liên kết theo `protocol=V2|LEGACY|NONE` và `vee_state=ACTIVE|STOPPED|FINALIZED` trước giới hạn 20, chỉ tác động danh sách, không thay tổng. Tổ hợp mâu thuẫn trả 422. Nêu rõ số liên kết bị giới hạn, đề nghị thu hẹp lứa. Hai tham số mới chỉ nhận trên overview v3.
+- Trace v3 giữ thông tin đầu, pin và biểu diễn sự kiện cũ. `events` là hợp phân biệt bởi `stage`, thêm các dòng `stage=VEE`. Một danh sách, một giới hạn 200 dòng đầu theo thời gian, lấy dư một để báo `truncated`. Tóm tắt `vee` đọc độc lập từ nguồn đủ, không suy từ phần hiển thị. Nêu version hiện tại, trạng thái, số chốt, số câu, P1 attachment, hành động gần nhất có đo, các pin an toàn, tình trạng ghi Shadow và EXPLAIN. Gắn version và thời điểm cho “gần nhất”, che trường đã mất quyền hoặc lỗi thời.
+- `availability` gồm AVAILABLE, PARTIAL, NO_DATA, UNAVAILABLE. Không có phiên khi nguồn tốt là NO_DATA. `partial=true` nếu v2 hoặc Vee thiếu dữ liệu bắt buộc. Lý do gồm LEGACY_UNOBSERVED, SOURCE_UNAVAILABLE, SOURCE_LIMIT, NOT_MEASURED, EMPTY_DENOMINATOR, REDACTED, INCONSISTENT. Không có phép đo không có nghĩa lỗi nghiệp vụ. Khi không có phiên Vee trên một trace, giữ `vee=null` và phân biệt bằng `protocol` hoặc missing_sources.
+- Không để trường mới lọt vào JSON cũ. Các đối tượng đóng theo phiên bản, nhóm mã và số lượng hữu hạn. Thời gian RFC 3339 UTC, số đếm nguyên không âm hoặc null, trường tùy chọn không có bằng chứng để null với lý do tương ứng.
+
+### Ví dụ một dòng đề xuất, thời điểm và UUID minh họa
+
+```json
+{
+  "event_id": "00000000-0000-4000-8000-000000000006",
+  "stage": "VEE",
+  "kind": "KNOWLEDGE",
+  "observed_at": "2026-12-23T17:00:06Z",
+  "duration_ms": null,
+  "duration_reason": "NOT_MEASURED",
+  "source": "OBSERVATION",
+  "version": 1,
+  "revision": 1,
+  "work_index": 1,
+  "status": "DEFERRED",
+  "reason": "PAUSE_FIRST",
+  "context": {"purpose": "GUIDANCE", "lookup": "NOT_RUN"}
+}
+```
+
+## 3. Từ điển bước
+
+Mỗi dòng Vee có các trường như ví dụ. `source` là SESSION, OBSERVATION, SHADOW hoặc EXPLAIN. `status` là OK, SKIPPED, DEFERRED, PENDING, FALLBACK, ERROR hoặc UNKNOWN. `reason` là mã có nghĩa trong nhánh tương ứng. Với mốc đơn giản thành công có thể dùng RECORDED. Không truyền câu chữ tùy ý. UI ánh xạ mã sang tiếng Việt. `context` chỉ nhận trường của loại tương ứng sau kiểm tra danh sách cho phép.
+
+| kind | Thông tin và lý do có thể công bố |
+|---|---|
+| SESSION | STARTED, RESUMED, STOPPED, FINALIZED, REOPENED. Bản ghim theo loại, trạng thái và số lần chốt. REPLAY hoặc STALE_VERSION nếu có đo riêng, không tạo lần chốt |
+| TECHNICAL | PENDING, ATTACHED, UNAVAILABLE kèm mã lý do đã lược. COMPLETE của worker và lần Vee thấy P1 là hai mốc riêng |
+| RULE | R01–R14, action PAUSE, VERIFY, INSUFFICIENT hoặc NO_MATCH, thứ hạng, cờ winner và mã mẫu. Ưu tiên hành động theo 003 rồi rank và thứ tự định danh nội bộ. Không để lộ dữ kiện kích hoạt |
+| QUESTION | ISSUED, ANSWERED, SKIPPED_BY_USER, REPLACED, RETRACTED, CLOSED hoặc SILENT. Mã câu, issue, loại chủ động/tự mở, số đã dùng. Lý do USEFUL_GAP, USER_OPENED, PAUSE, USER_STOP, LIMIT_REACHED, ALREADY_KNOWN, CONFLICT, CARD_GATE_CLOSED, FINALIZED, NO_ELIGIBLE_QUESTION theo nhánh quan sát |
+| KNOWLEDGE | Mục đích, trạng thái trong bảng dưới, mã bản ghim, số thẻ trả và mã thẻ còn quyền. Lý do PRIMARY_ELIGIBLE, SPECIFIC_OVER_GENERIC hoặc ALLOWED_PAIR chỉ khi bộ chọn xác nhận. Không trả nội dung, URL hoặc mã nguồn bị rút |
+| SHADOW | Policy, revision, số thứ tự việc và thao tác đã lược. SAVED kèm trạng thái kết quả, DISABLED, NOT_PINNED, STALE, ACCESS_OR_VERSION, INVALID_OR_UNAVAILABLE, FAILED khi có bằng chứng. Không trả snapshot hay giá trị |
+| EXPLAIN | GATE, RESERVED, DISPATCHED, ACCEPTED, RETURNED hoặc FALLBACK. Lý do và chế độ theo mục 5. Phân biệt ACCEPTED ở đây với tiếp nhận upload |
+
+Khi có nhiều nhánh chặn, ghi nhánh thực sự kết thúc xử lý. Với phiên cũ chỉ ghi những gì có nguồn, UNKNOWN kèm LEGACY_UNOBSERVED nếu thiếu. Không tự suy rằng đã chạy qua từng điều kiện. Các lý do mới phục vụ quan sát, không bổ sung quyết định vào Orchestrator.
+
+## 4. Kho ghim
+
+| lookup và reason | Ý nghĩa cho operator |
+|---|---|
+| NOT_RUN / PAUSE_FIRST | Hoãn để cảnh báo, `status=DEFERRED`. Lần đọc bổ sung có định danh riêng |
+| NOT_RUN / NOT_NEEDED | Bỏ qua có chủ ý, chưa có lần đọc |
+| MATCH / PRIMARY_ELIGIBLE, SPECIFIC_OVER_GENERIC, ALLOWED_PAIR | Có thẻ đúng phạm vi và còn quyền. Trả mã chính trước, tách số thẻ khỏi số lần |
+| HINT / QUESTION_ONLY | Chỉ gợi ý câu nếu có nguồn xác nhận, không tính MATCH |
+| MISS / NEEDS_EVIDENCE | Đã xác nhận thiếu dữ kiện để hướng dẫn |
+| MISS / NO_CARD | Đủ căn cứ, đọc hết bản ghim hợp lệ, không có thẻ phù hợp và không vướng chặn |
+| REVOKED, QUARANTINE, EXPIRED / CARD_BLOCKED, SOURCE_BLOCKED, RELEASE_BLOCKED | Chặn theo đối tượng, gỡ mã thẻ và chi tiết phụ thuộc |
+| UNAVAILABLE / DISABLED, PIN_MISSING, PIN_MISMATCH, RIGHTS_DENIED | Không thể dùng kho |
+| ERROR / READ_FAILED, VALIDATION_FAILED | Có lỗi đọc hoặc kiểm tra, giữ lời dẫn cục bộ |
+| UNKNOWN / LEGACY_UNOBSERVED, SOURCE_UNAVAILABLE | Không đủ chứng cứ phân loại |
+
+Nếu còn thẻ thay thế hợp lệ, ghi MATCH cho thẻ đã trả và cờ loại ứng viên bị chặn. Lượt kiểm quyền sau thu hồi không được biến lịch sử thành MISS. Khi không xác minh được quyền hiện tại, ẩn mã thẻ và giữ trạng thái đã lược. Không gọi kho để phục dựng. Chỉ phân biệt nhánh ở nơi đã có bằng chứng.
+
+## 5. EXPLAIN
+
+- Cổng hiện hành chỉ cho profile EXPLAIN_PAY_V1 của mẫu thanh toán đủ điều kiện tại chốt đầu theo [m17](../../../../backend/app/vee/explain.py). Quan sát riêng không ghim pilot, cờ tắt, không yêu cầu, PAUSE, chưa đủ căn cứ, đang mở câu, dừng, kết quả kho khác MISS hợp lệ, đã chốt hoặc đã đặt. Khi không chạy cổng, ghi SKIPPED nếu có lý do, không suy từ việc bảng trống.
+- Tách `AVAILABLE` của phiên khỏi `RESERVED`. RESERVED → DISPATCHED → ACCEPTED hoặc FALLBACK. Có thể FALLBACK trước giao hoặc sau ACCEPTED khi rút. `used_at` chỉ chứng minh máy chủ chuẩn bị trả, không chứng minh đã đọc. Trạng thái hiện tại và lịch sử ghi riêng.
+- Cho phép TIMEOUT, INVALID_GROUNDING, SCHEMA_INVALID, ADAPTER_ERROR, SOURCE_REVOKED, STALE_REVISION, DISABLED. Giữ nguyên mã đã lưu. Quá hạn nhưng chưa có xác nhận chuyển trạng thái thì nêu “quá hạn, chưa có kết quả”, không tự chuyển. Không chạy `explain.project`, `claim`, `finish`, `risk_shadow.current_report`, dịch vụ phiên hay bộ chọn KB từ monitoring.
+- Định danh người dùng, request_id, khóa lệnh, câu trả lời, prompt, variants, OTP, tên tệp, transcript, đường dẫn, hash nội dung, action_ref gốc, token, exception, số điểm và cận điểm đều bị loại khỏi phản hồi, log và bộ nhớ lưu dài hạn phía client. Không dùng mã hồ sơ, trace, issue hay định danh bất kỳ người nào làm nhãn metric.

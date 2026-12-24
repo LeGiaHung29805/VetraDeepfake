@@ -39,6 +39,7 @@ def use_local_pools(env, monkeypatch, request):
 
 @pytest.mark.skipif(os.getenv("VETRA_RISK_BENCH") != "1", reason="opt-in paired latency")
 def test_pending_pause(env, monkeypatch, request):
+    comparison = os.getenv("VETRA_BENCH_OBSERVATIONS") == "1"
     pooled = os.getenv("VETRA_RISK_POOL") == "1"
     # The timed app (including its background jobs) uses the selected engine.
     # Keep unrelated provisioning and cleanup outside it and outside the timer.
@@ -82,7 +83,8 @@ def test_pending_pause(env, monkeypatch, request):
     for i in range(n + 5):
         pair = []
         for mode in ("V2", "SHADOW") if i % 2 else ("SHADOW", "V2"):
-            monkeypatch.setenv(FLAG, "1" if mode == "SHADOW" else "0")
+            monkeypatch.setenv(FLAG, "1" if comparison or mode == "SHADOW" else "0")
+            monkeypatch.setenv("VETRA_VEE_MONITORING", "0" if comparison and mode == "V2" else "1")
             response = upload(enrollment, user, "03-voice.mp4", key=f"risk-{mode}-{i}")
             assert response.status_code == 202, response.text
             rid = response.json()["request_id"]
@@ -108,7 +110,11 @@ def test_pending_pause(env, monkeypatch, request):
             }
             data.pop("request_id")
             pair.append(data)
-            assert len(history(env, rid)) == int(mode == "SHADOW")
+            assert len(history(env, rid)) == int(comparison or mode == "SHADOW")
+            with env.app.begin() as c:
+                assert bool(
+                    one(c, "SELECT 1 FROM vee_monitoring_steps WHERE request_id=:r LIMIT 1", r=rid)
+                ) == (not comparison or mode == "SHADOW")
             # Dispose only this synthetic case in pytest's private schema.
             with env.purge.begin() as c:
                 execute(c, "DELETE FROM analysis_requests WHERE request_id=:r", r=rid)
@@ -128,12 +134,17 @@ def test_pending_pause(env, monkeypatch, request):
         / "artifacts/vee-risk"
         / ("pooled.json" if pooled else "pause.json")
     )
+    if comparison:
+        path = path.with_name("observations-" + path.name)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf8")
     path.with_suffix(".samples.json").write_text(
         json.dumps(samples, indent=2) + "\n", encoding="utf8"
     )
-    print(result)
+    print(
+        "comparison: Shadow on, observations off/on" if comparison else "comparison: V2/Shadow",
+        result,
+    )
     delta = 100 * (result["SHADOW"]["p95_ms"] / result["V2"]["p95_ms"] - 1)
     print("M001-04 P95 delta %", delta)
     assert delta <= 10, result

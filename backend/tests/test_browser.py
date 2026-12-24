@@ -295,3 +295,24 @@ def test_knowledge_workflow_website(env, tmp_path):
             cwd=frontend,
             timeout=240,
         )
+
+
+def test_vee_monitoring_website(env, tmp_path, monkeypatch):
+    from .test_vee_monitoring import flags, m01
+
+    flags(monkeypatch)
+    m01(env)
+    _, login, secret = provision(env)
+    with serve_site(env, tmp_path) as (frontend, origin):
+        step = int(time.time() // 30)
+        totp = pyotp.TOTP(secret)
+        codes = {step + i: totp.at((step + i) * 30) for i in range(6)}
+        subprocess.run(
+            ["node", "tests/frontend.mjs", "--monitoring", origin],
+            check=True,
+            input=json.dumps(
+                {"login": login, "codes": codes, "m01": True, "marker": "PRIVATE-008-CANARY"}
+            ).encode(),
+            cwd=frontend,
+            timeout=170,
+        )

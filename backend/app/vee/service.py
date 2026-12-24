@@ -5,9 +5,11 @@ import hmac
 import json
 from dataclasses import asdict, replace
 from functools import cache, partial
+from time import perf_counter_ns
 
 from ..access.auth import bearer
 from ..access.scope import owner
+from ..monitoring import vee_steps as monitor
 from ..storage.db import execute, one
 from ..storage.transactions import Intent, Problem, mac, now
 from . import explain, explain_response, published_knowledge, risk, sample_knowledge
@@ -172,12 +174,16 @@ def _view(
     include_pause_knowledge=False,
 ):
     current = with_current_evidence(c, case, state)
+    rule_started = perf_counter_ns()
     hits = current.result(bundle)
+    rule_ms = (perf_counter_ns() - rule_started) // 1_000_000
+    rule_time = now()
     winner = hits[0]
     scopes = current.project(bundle)
     scope = next(item for item in scopes if item.action_ref == winner.action_ref)
     if sample_reader is None:
         sample_reader = _sample_reader(c, case, state, sample_kb and not published_kb)
+    lookup_started = perf_counter_ns()
     knowledge = None
     # Urgent reads and all writes return local advice first. Only an explicit
     # second read may wait on the card catalog or its revocation lock.
@@ -193,7 +199,11 @@ def _view(
         )
     else:
         kb, revoked = sample_reader()
-        cards = kb.select(scope, winner.action, revoked) if kb else []
+        cards = (
+            kb.select(scope, winner.action, revoked, observation=monitor.current.get())
+            if kb
+            else []
+        )
         if cards:
             knowledge = {
                 "release": kb.release,
@@ -203,10 +213,14 @@ def _view(
                     for card in cards
                 ],
             }
+    lookup_ms = (perf_counter_ns() - lookup_started) // 1_000_000
     questions = {row["id"]: row for row in bundle.questions}
     issue = state.open_issue
     active_visible = _active_question_visible(
-        issue, questions[issue.question_id] if issue else None, winner, scope,
+        issue,
+        questions[issue.question_id] if issue else None,
+        winner,
+        scope,
         partial(_sample_card_ids, sample_reader),
     )
     question = (
@@ -268,14 +282,42 @@ def _view(
     )
     if case.expires_at <= now():
         raise Problem(404, "NOT_FOUND")
+    try:
+        monitor.decision(state, value, hits, scope_order, rule_ms, rule_time, active_visible)
+        monitor.guidance(
+            state,
+            winner.action,
+            knowledge,
+            include_pause_knowledge,
+            deferred,
+            lookup_ms,
+            scope_order[winner.action_ref],
+        )
+    except Exception:  # noqa: BLE001  # Keep telemetry failures out of the owner response.
+        monitor.log.warning("VEE_OBSERVATION_INVALID")
     if defer_risk and state.risk_policy == risk.POLICY:
         defer_risk(current, scopes, hits)
+    elif (
+        accepted is not None
+        and (batch := monitor.current.get())
+        and batch.transition
+        and (state.version == 0 or state.risk_revision == state.version)
+    ):
+        monitor.note(
+            "SHADOW", "DISABLED" if state.risk_policy else "NOT_PINNED", "SKIPPED", mode="DISABLED"
+        )
     return value
 
 
 def read(
-    c, actor, request_id, *, sample_kb=False, published_kb=False,
-    explain_enabled=False, include_pause_knowledge=False,
+    c,
+    actor,
+    request_id,
+    *,
+    sample_kb=False,
+    published_kb=False,
+    explain_enabled=False,
+    include_pause_knowledge=False,
 ):
     case = _owner(c, actor, request_id, write=False)
     row = _latest(c, request_id)
@@ -339,6 +381,8 @@ def start(
         )
         state = replace(seed, open_issue=opened.open_issue, asked=opened.asked, seen=opened.seen)
         _save(c, request_id, state)
+        if batch := monitor.current.get():
+            batch.transition = True
     else:
         state = _decode(row, bundle)
         if state.base != base:
@@ -399,16 +443,24 @@ def command(
             raise Problem(409, "VEE_EVENT_CONFLICT", current=state.version)
         if not intent.old:
             intent.save("VEE_SESSION", request_id, prior.version, request_id)
-        return _view(
-            c,
-            case,
-            bundle,
-            state,
-            accepted=prior.version,
-            sample_kb=sample_kb,
-            published_kb=published_kb,
-            explain_enabled=explain_enabled,
-        )
+        # An idempotent POST projects the latest owner view without another business observation.
+        if batch := monitor.current.get():
+            batch.revision = state.risk_revision
+            monitor.note("SESSION", "RESUMED", "SKIPPED", mode="V2")
+        token = monitor.current.set(None)
+        try:
+            return _view(
+                c,
+                case,
+                bundle,
+                state,
+                accepted=prior.version,
+                sample_kb=sample_kb,
+                published_kb=published_kb,
+                explain_enabled=explain_enabled,
+            )
+        finally:
+            monitor.current.reset(token)
     if intent.old:
         raise Problem(503, "VEE_SESSION_INVALID")
     if body.bundle_digest != state.bundle_digest:
@@ -423,6 +475,7 @@ def command(
         and explain.can_reserve(c, case, current, bundle, explain_enabled)
     )
     sample_reader = _sample_reader(c, case, state, sample_kb and not published_kb)
+    monitor.command(state, body)
     updated = _apply(body, current, bundle, partial(_sample_card_ids, sample_reader))
     updated = replace(updated, base=state.base)
     changed = state.risk_policy == risk.POLICY and risk.evidence_answers(
@@ -433,6 +486,21 @@ def command(
         updated = replace(updated, risk_revision=updated.version)
     _save(c, request_id, updated, event=body.client_event_id, fingerprint=fingerprint)
     intent.save("VEE_SESSION", request_id, updated.version, request_id)
+    if pilot:
+        monitor.note("EXPLAIN", "ELIGIBLE", mode="SIMULATION")
+    if (
+        body.op == "finalize"
+        and body.explain
+        and not pilot
+        and state.explain_profile
+        and (not explain_enabled or defer is None)
+    ):
+        monitor.note(
+            "EXPLAIN",
+            "INELIGIBLE" if explain_enabled else "DISABLED",
+            "SKIPPED",
+            mode="SIMULATION" if explain_enabled else "DISABLED",
+        )
     if pilot and explain.reserve(
         c, case, updated, explain.evidence_issue(current, bundle), body.explain
     ):
@@ -541,15 +609,15 @@ def _apply(body, state, bundle, select_cards):
         except ValueError:
             raise Problem(422, "VEE_INVALID_SELECTION") from None
     if body.op == "answer":
-        if (
-            not issue
-            or issue.number != body.issue
-            or not active_visible
-        ):
+        if not issue or issue.number != body.issue or not active_visible:
             raise Problem(409, "VEE_ISSUE_CLOSED", current=state.version)
         try:
             return state.answer(
-                bundle, body.expected_version, body.issue, body.selections, select_cards=select_cards
+                bundle,
+                body.expected_version,
+                body.issue,
+                body.selections,
+                select_cards=select_cards,
             )
         except ValueError:
             raise Problem(422, "VEE_INVALID_SELECTION") from None

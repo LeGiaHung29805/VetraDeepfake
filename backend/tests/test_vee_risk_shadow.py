@@ -290,7 +290,10 @@ def test_web_transaction_is_released_before_shadow(env, monkeypatch):
         patch.setattr(risk_shadow, "dispatch", background)
         open_session(web, user, path, "SCREEN")
 
-    assert len(opened) == 3 and all(c.closed for c in opened)
+    # Optional observations get a separate connection after response and Shadow.
+    from backend.app.monitoring.vee_steps import enabled
+
+    assert len(opened) == 3 + int(enabled()) and all(c.closed for c in opened)
     assert len(history(env, rid)) == 1
 
 

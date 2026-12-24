@@ -242,7 +242,9 @@ export default function Admin({
           </div>
         </div>
         <p className="desk-intro">
-          Dữ liệu trong tab · Vai trò thử nghiệm theo từng mục · Không kết nối máy chủ
+          <span>Dữ liệu trong tab</span>
+          <span>Vai trò thử nghiệm theo từng mục</span>
+          <span>Không kết nối máy chủ</span>
         </p>
         <div role="status">{notice && <p className="success">{notice}</p>}</div>
         <div key={tab + role}>

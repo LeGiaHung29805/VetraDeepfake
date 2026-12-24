@@ -7,8 +7,8 @@ from fastapi.responses import JSONResponse
 from ..access import auth
 from ..access.http import token_type
 from ..storage.transactions import Problem
-from . import overview
-from .models import OPS_MEDIA, OpsFilters, OpsOverview, OpsTrace
+from . import overview, vee_trace
+from .models import OPS_MEDIA, VEE_MEDIA, OpsOverview, OpsTrace, VeeFilters
 
 
 def accepts(value):
@@ -26,8 +26,8 @@ def accepts(value):
             raise Problem(406, "NOT_ACCEPTABLE")
         ranges.append((media, quality))
     choices = []
-    for media in ("application/json", OPS_MEDIA):
-        if media == OPS_MEDIA and not any(k == media for k, q in ranges):
+    for rank, media in enumerate(("application/json", OPS_MEDIA, VEE_MEDIA)):
+        if rank and not any(k == media for k, q in ranges):
             continue
         matches = [
             (2 if kind == media else 1 if kind == "application/*" else 0, q)
@@ -39,10 +39,10 @@ def accepts(value):
         specificity = max(x[0] for x in matches)
         quality = max(q for level, q in matches if level == specificity)
         if quality > 0:
-            choices.append((quality, media == OPS_MEDIA))
+            choices.append((quality, rank, media if rank else None))
     if not choices:
         raise Problem(406, "NOT_ACCEPTABLE")
-    return max(choices)[1]
+    return max(choices)[2]
 
 
 def mount(api, db, test, prefix):
@@ -52,6 +52,9 @@ def mount(api, db, test, prefix):
     def send(data, extended):
         if extended:
             body = data.model_dump(mode="json", by_alias=True)
+            for event in body.get("events", ()):
+                if event["stage"] == "VEE":
+                    event["context"] = {k: v for k, v in event["context"].items() if v is not None}
         elif isinstance(data, OpsOverview):
             counts = data.counts
             body = {
@@ -73,7 +76,7 @@ def mount(api, db, test, prefix):
             }
         return JSONResponse(
             body,
-            media_type=OPS_MEDIA if extended else "application/json",
+            media_type=extended if extended else "application/json",
             headers={"Vary": "Accept"},
         )
 
@@ -81,13 +84,19 @@ def mount(api, db, test, prefix):
     def index(
         request: Request,
         token: Token,
-        filters: Annotated[OpsFilters, Query()],
+        filters: Annotated[VeeFilters, Query()],
         accept: Annotated[str | None, Header()] = None,
     ):
         extended = accepts(accept)
         with db.connect().execution_options(isolation_level="REPEATABLE READ") as c, c.begin():
             a = auth.bearer(c, token, test, "STAFF")
-            return send(overview.overview(c, a, filters), extended)
+            if (filters.protocol or filters.vee_state) and (
+                extended != VEE_MEDIA
+                or (filters.vee_state and filters.protocol not in (None, "V2"))
+            ):
+                raise Problem(422, "INVALID_FILTER")
+            config = api.state.vee_runtime if extended == VEE_MEDIA else None
+            return send(overview.overview(c, a, filters, vee_config=config), extended)
 
     @router.get("/monitoring/traces/{trace_id}", response_model=OpsTrace)
     def trace(
@@ -99,7 +108,12 @@ def mount(api, db, test, prefix):
         extended = accepts(accept)
         with db.connect().execution_options(isolation_level="REPEATABLE READ") as c, c.begin():
             a = auth.bearer(c, token, test, "STAFF")
-            return send(overview.trace(c, a, trace_id), extended)
+            result = overview.trace(c, a, trace_id)
+            if extended == VEE_MEDIA:
+                if request.query_params:
+                    raise Problem(422, "INVALID_FILTER")
+                result = vee_trace.project(c, a, result)
+            return send(result, extended)
 
     api.include_router(router)
     from ..http_contracts import include_web

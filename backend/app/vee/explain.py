@@ -49,16 +49,16 @@ def lookup(c, case, state):
     return "REVOKED" if withdrawn else "MISS"
 
 
-def evidence_issue(state, bundle):
+def _eligibility(state, bundle):
     if state.stopped or state.open_issue:
-        return None
+        return None, "USER_STOP" if state.stopped else "OPEN_QUESTION"
     hit = state.result(bundle)[0]
     if hit.action != "VERIFY" or hit.rule != "R06":
-        return None
+        return None, "PAUSE" if hit.action == "PAUSE" else "NOT_VERIFY"
     scope = next(s for s in state.project(bundle) if s.action_ref == hit.action_ref)
     if "PAY" not in scope.direct or "CONFLICT" in scope.signals or scope.quoted:
-        return None
-    return next(
+        return None, "CONFLICT" if "CONFLICT" in scope.signals else "NEEDS_EVIDENCE"
+    issue = next(
         (
             answer.issue.number
             for answer in state.answers
@@ -68,6 +68,11 @@ def evidence_issue(state, bundle):
         ),
         None,
     )
+    return issue, "ELIGIBLE" if issue is not None else "NEEDS_EVIDENCE"
+
+
+def evidence_issue(state, bundle):
+    return _eligibility(state, bundle)[0]
 
 
 def attempt(c, case):
@@ -75,21 +80,41 @@ def attempt(c, case):
 
 
 def can_reserve(c, case, state, bundle, enabled):
-    return (
-        enabled
-        and state.explain_profile == PROFILE
-        and not state.finalized
-        and evidence_issue(state, bundle) is not None
-        and ready(c)
-        and lookup(c, case, state) == "MISS"
-        and not one(
-            c,
-            """SELECT 1 FROM vee_session_versions WHERE request_id=:r
-            AND state->>'finalized'='true' LIMIT 1""",
-            r=case.request_id,
-        )
-        and not attempt(c, case)
+    from .step_context import note
+
+    if not enabled or state.explain_profile != PROFILE or state.finalized:
+        return False
+    issue, reason = _eligibility(state, bundle)
+    if issue is None:
+        note("EXPLAIN", reason, "SKIPPED", mode="SIMULATION")
+        return False
+    if not ready(c):
+        note("EXPLAIN", "UNAVAILABLE", "SKIPPED", mode="SIMULATION")
+        return False
+    result = lookup(c, case, state)
+    note(
+        "KNOWLEDGE",
+        "NO_CARD" if result == "MISS" else "QUESTION_ONLY" if result == "HINT" else result,
+        "OK" if result == "MISS" else "ERROR" if result == "ERROR" else "SKIPPED",
+        purpose="EXPLAIN_GATE",
+        lookup=result,
+        release="EXPLAIN_PAY_V1",
     )
+    if result != "MISS":
+        note("EXPLAIN", "INELIGIBLE", "SKIPPED", mode="SIMULATION", lookup=result)
+        return False
+    if one(
+        c,
+        """SELECT 1 FROM vee_session_versions WHERE request_id=:r
+            AND state->>'finalized'='true' LIMIT 1""",
+        r=case.request_id,
+    ):
+        note("EXPLAIN", "ALREADY_FINALIZED", "SKIPPED", mode="SIMULATION")
+        return False
+    if attempt(c, case):
+        note("EXPLAIN", "ALREADY_RESERVED", "SKIPPED", mode="SIMULATION")
+        return False
+    return True
 
 
 def reserve(c, case, state, issue, scenario):
@@ -132,6 +157,12 @@ def _deadline(row):
 
 
 def _fallback(c, case, row, reason):
+    # A withdrawal overwrites completed_at. Preserve only the prior acceptance
+    # timestamp, never the answer, under the same case lifecycle.
+    if row.status == "ACCEPTED":
+        from ..monitoring.vee_steps import preserve_acceptance
+
+        preserve_acceptance(c, case.request_id, row)
     execute(
         c,
         """UPDATE vee_explain_attempts
