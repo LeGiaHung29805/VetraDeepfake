@@ -6,7 +6,7 @@
 
 Trong cửa sổ operator, chọn **Sức khỏe dịch vụ → Ca mẫu → Vee V2 → Truy vết hồ sơ** rồi chọn ca đã chốt. Nhấn Enter để mở trace. Mở một mốc để xem mã, việc, phiên bản, thời điểm và thời lượng khi có. Escape đóng trace. Khi đổi tab, ứng dụng gỡ chi tiết cũ và kiểm lại quyền lúc quay về.
 
-**SC-01 chờ người duyệt.** Bắt đầu tính hai phút lúc mở trace. Thử trả lời bảy câu trên phiếu trước khi xem bảng đối chiếu. Kiểm tự động chỉ chứng minh màn hình có dữ liệu.
+**Chủ dự án đã duyệt M01 ngày 24/12/2026.** Không ghi nhận riêng số câu trả lời đúng hoặc thời gian đọc của người duyệt. Khi đo lại SC-01, bắt đầu tính hai phút lúc mở trace và trả lời bảy câu trước khi xem bảng đối chiếu.
 
 | Mốc trong cùng hồ sơ | Đối chiếu |
 |---|---|
@@ -25,6 +25,14 @@ Trong cùng lứa một ca, nhóm Vee có 1 phiên, từng chốt 1, hiện đã
 | 1440 px | [Tổng quan](vee-monitoring/m01-overview-1440.png) | [Trace](vee-monitoring/m01-summary-1440.png) |
 
 Ảnh lưu cùng biên bản chỉ lấy hai vùng không có mã hồ sơ, mã trace hoặc định danh tài khoản. Bản chụp cả dòng thời gian dùng mã giả của schema thử, nằm tại `artifacts/review-008/m01-full.png` trong worktree chạy kiểm thử.
+
+## Rà giao diện sau duyệt
+
+[CI Agent 008](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/51530361168) đạt trên `b86e3eb`. Bản sửa `fix/frontend-008-typography` tách các nhóm của M01 thành hàng nhãn và giá trị. Trên màn hình nhỏ, giá trị nằm dưới nhãn. Tách số, đơn vị và thông tin phụ trên thẻ tổng quan. Giữ giới hạn dòng theo nội dung, cho phép mã dài xuống dòng. Bộ lọc dùng chung kiểu chữ Be Vietnam Pro và có chiều cao tối thiểu 44 px.
+
+Bộ kiểm [monitoring.mjs](../frontend/tests/monitoring.mjs) đo vị trí nhãn và giá trị, kiểm cuộn ngang khi mở chi tiết, font của bộ lọc và đường bàn phím. Bộ kiểm [frontend.mjs](../frontend/tests/frontend.mjs) chạy thêm ở 360, 768 và 1440 px cho các luồng mẫu, tài khoản, lịch sử và quản trị. Ảnh ở trên là bản sau chỉnh giao diện.
+
+Kiểm sau sửa gồm 23/23 ca Node, bộ giao diện mẫu, 42 tệp gốc và build frontend. Sáu ca HTTPS gồm M01, 008 cũ, danh sách operator, Vee với hai chế độ kho và website người dùng. Lượt đầu 5/6 đạt. Ca kho đã duyệt hết thời gian khi chờ lỗi giả lập sau tải lại trang, trùng lúc build lại thư mục dist. Chạy riêng trên bản build cố định đạt 1/1, giữ nguyên giới hạn chờ và điều kiện kiểm. Không dùng bộ kiểm trình duyệt tự động để suy ra thời gian đọc của người dùng.
 
 ## Nguồn và giới hạn
 
@@ -66,7 +74,7 @@ $env:VETRA_BROWSER_TEST = '1'
 
 | Tiêu chí | Bằng chứng và giới hạn |
 |---|---|
-| SC-01 | Chromium mở trace M01 ở 360, 768, 1440 px. Cần người duyệt tự xác nhận 7/7 trong hai phút |
+| SC-01 | Chromium mở trace M01 ở 360, 768, 1440 px. M01 đã duyệt. Chưa có số đo riêng cho 7/7 trong hai phút |
 | SC-02 | M01 và M02 đọc từ PostgreSQL. Lứa hỗn hợp có 3 hồ sơ, chốt cũ 1, hai phiên Vee, chốt Vee 2 lần trên cùng một hồ sơ, mở lại 1. Thêm hồ sơ chưa mở không tăng số phiên. M03 kiểm lệnh cũ 409, Q11, sửa, rút và SKIP. Q07 và hai tab có đối chứng ở bộ phiên và Shadow |
 | SC-03 | M04 giữ PAUSE trước kho. M05 xác nhận lỗi đọc và rút K35 không thành NO_CARD. M06 giữ NA, RANGE và lịch sử thay đổi, mất m18 không làm mất chốt. M07 kiểm đặt chưa giao, giao giả lập, chấp nhận, trả và rút. Bộ EX-01–14 kiểm timeout, căn cứ, quyền và ngân sách. Không gọi nhà cung cấp. Một số nhánh hiếm như cách ly được tiêm ở kiểm thử cổng, chưa có ảnh từng nhánh |
 | SC-04 | M09 dùng 201 quan sát trong schema thử, thứ tự ổn định, trace cắt tại 200, tổng quan vẫn đếm đủ. Kiểm riêng khi mất bảng, thiếu quan sát cũ và phân vị 100, 200, 600, thiếu. Biên 20/21 và 5.000/5.001 dùng danh sách lứa dựng tại đầu đọc. Biên 50.000/50.001 và số lần truy vấn dùng nguồn thay thế. Đây là kiểm logic giới hạn, chưa đo tải thực ở các kích thước đó |
@@ -75,4 +83,4 @@ $env:VETRA_BROWSER_TEST = '1'
 
 Đối chứng hệ thống đã chạy 323 kiểm thử gồm nền HTTP, 008 cũ, Shadow, PAUSE sớm, EXPLAIN, kho, ngữ cảnh, phiên, protocol, Rule và bộ chọn thẻ. Nhóm 29 kiểm thử nghiệm thu gồm giao diện, Agent 008, PAUSE, hợp đồng monitoring và nền HTTP. Sau khi thêm mốc gửi lại, kiểm tra trường theo loại bước và xử lý phản hồi muộn, chạy lại 31 kiểm thử gồm 15 ca Agent 008, 2 ca Chromium, 2 ca hợp đồng và 12 ca cổng EXPLAIN, đều đạt. Các nhóm có ca chung. Kiểm cục bộ thêm Ruff, 42 tệp gốc, compileall theo workflow và build frontend.
 
-Chỉ dùng dữ kiện mẫu và tài khoản thử. Chưa diễn tập mất toàn DB, tải 2/4 worker, chuyển gói mô hình, đánh giá tập độc lập, chạy ML/DL hoặc ASR/OCR. Chưa bật AUTO_MISS, FLEX_V1 hay EXPLAIN thật. Chờ kiểm tra M01 trước khi mở rộng.
+Chỉ dùng dữ kiện mẫu và tài khoản thử. Chưa diễn tập mất toàn DB, tải 2/4 worker, chuyển gói mô hình, đánh giá tập độc lập, chạy ML/DL hoặc ASR/OCR. Chưa bật AUTO_MISS, FLEX_V1 hay EXPLAIN thật. M01 đã duyệt trong phạm vi mẫu.

@@ -1,6 +1,6 @@
 # Agent 008 · Công việc sau duyệt
 
-**Đã triển khai trên localhost.** [Biên bản theo SC-01–06 và ảnh](../../../reports/vee-monitoring.md). SC-01 vẫn cần chủ dự án tự xác nhận thời gian đọc. [Yêu cầu](spec.md) · [Kế hoạch](plan.md) · [M01–M11](quickstart.md) · [Hợp đồng](contracts/monitoring.md). Chỉ đánh dấu khi có kết quả và bằng chứng. Các lần chạy trước duyệt chỉ xác nhận mốc hiện hành.
+**Đã triển khai trên localhost.** [Biên bản theo SC-01–06 và ảnh](../../../reports/vee-monitoring.md). M01 đã được chủ dự án duyệt. Chưa ghi thời gian đọc riêng cho SC-01. [Yêu cầu](spec.md) · [Kế hoạch](plan.md) · [M01–M11](quickstart.md) · [Hợp đồng](contracts/monitoring.md). Chỉ đánh dấu khi có kết quả và bằng chứng. Các lần chạy trước duyệt chỉ xác nhận mốc hiện hành.
 
 ## 1. Chuẩn bị
 

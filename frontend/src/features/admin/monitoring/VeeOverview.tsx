@@ -3,6 +3,12 @@ import { Activity, BookOpen, MessageCircle, ShieldCheck } from 'lucide-react'
 
 const display = (x?: number | null) => (x == null ? '—' : x.toLocaleString('vi-VN'))
 const explanations: Record<string, string> = {
+  EMPTY_DENOMINATOR: 'Chưa có mẫu để tính tỷ lệ',
+  SOURCE_UNAVAILABLE: 'Thiếu nguồn đo',
+  SOURCE_LIMIT: 'Vượt giới hạn nguồn đo',
+  NOT_MEASURED: 'Chưa đo',
+  LEGACY_UNOBSERVED: 'Thiếu quan sát ở phiên cũ',
+  INCONSISTENT: 'Dữ liệu không nhất quán',
   pause_pending: 'Hồ sơ PAUSE khi chờ P1',
   work_PAUSE: 'Việc PAUSE',
   work_VERIFY: 'Việc VERIFY',
@@ -44,15 +50,33 @@ const explanations: Record<string, string> = {
   reservations: 'Đặt chỗ / đánh giá P1',
   eligible_reservations: 'Đặt chỗ / đánh giá đủ điều kiện',
 }
-function list(values: Record<string, number | null> | null) {
-  if (!values) return 'Thiếu nguồn đo'
+function Breakdown({
+  title,
+  values,
+}: {
+  title: string
+  values: Record<string, number | null> | null
+}) {
+  const entries = Object.entries(values ?? {}).filter(([, n]) => n != null && n > 0)
   return (
-    Object.entries(values)
-      .filter(([, n]) => n != null && n > 0)
-      .map(([k, n]) => `${k === 'matches' ? 'Lượt khớp' : (explanations[k] ?? k)} ${n}`)
-      .join(' · ') || 'Không có lượt'
+    <section className="vee-breakdown">
+      <h3>{title}</h3>
+      {entries.length ? (
+        <dl>
+          {entries.map(([key, n]) => (
+            <div key={key}>
+              <dt>{key === 'matches' ? 'Lượt khớp' : (explanations[key] ?? key)}</dt>
+              <dd>{display(n)}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : (
+        <p>{values ? 'Không có lượt' : 'Thiếu nguồn đo'}</p>
+      )}
+    </section>
   )
 }
+
 export function VeeOverview({ v }: { v: VeeMetrics }) {
   const { questions: q, knowledge: k, shadow: s, explain: e } = v
   const cards = [
@@ -61,28 +85,31 @@ export function VeeOverview({ v }: { v: VeeMetrics }) {
       title: 'Hội thoại',
       main: `${display(q?.answered)} / ${display(q?.issued)}`,
       unit: 'trả lời / câu chủ động',
-      detail: `Tự mở ${display(q?.context_issued)} · Bỏ qua ${display(q?.skipped)}`,
+      detail: [`Tự mở ${display(q?.context_issued)}`, `Bỏ qua ${display(q?.skipped)}`],
     },
     {
       icon: BookOpen,
       title: 'Kho ghim',
       main: display(k?.matches),
       unit: 'lượt khớp thẻ',
-      detail: `${display(k?.matched_cases)} hồ sơ · Hoãn đọc ${display(k?.deferred)}`,
+      detail: [`${display(k?.matched_cases)} hồ sơ`, `Hoãn đọc ${display(k?.deferred)}`],
     },
     {
       icon: ShieldCheck,
       title: 'Risk Shadow',
       main: display(s?.records),
       unit: 'bản đã lưu',
-      detail: `Có điểm ${display(s?.scored_records)} · Phiên bản dữ kiện ${display(s?.revisions)}`,
+      detail: [
+        `Có điểm ${display(s?.scored_records)}`,
+        `Phiên bản dữ kiện ${display(s?.revisions)}`,
+      ],
     },
     {
       icon: Activity,
       title: 'EXPLAIN',
       main: display(e?.reserved),
       unit: 'lượt đặt chỗ',
-      detail: `Giao giả lập ${display(e?.dispatched)} · Gọi ngoài ${display(e?.provider_calls)}`,
+      detail: [`Giao giả lập ${display(e?.dispatched)}`, `Gọi ngoài ${display(e?.provider_calls)}`],
     },
   ]
   return (
@@ -130,50 +157,88 @@ export function VeeOverview({ v }: { v: VeeMetrics }) {
               <Icon size={17} aria-hidden="true" />
               {title}
             </h3>
-            <strong>{main}</strong> {unit}
-            <p>{detail}</p>
+            <strong>{main}</strong>
+            <span>{unit}</span>
+            <p>
+              {detail.map((line) => (
+                <span key={line}>{line}</span>
+              ))}
+            </p>
           </article>
         ))}
       </div>
-      <p>
-        <b>Lý do dừng hỏi</b> · {list(v.stop_reasons)}
-      </p>
+      <Breakdown title="Lý do dừng hỏi" values={v.stop_reasons} />
       <details>
         <summary>Xem luật, cấu hình, mẫu số và thời lượng</summary>
         <p>
           Quan sát Vee gần nhất ·{' '}
           {v.observed_through ? new Date(v.observed_through).toLocaleString('vi-VN') : 'Chưa có'}
         </p>
-        <p>
-          Cấu hình tiến trình hiện tại · Vee {v.runtime.v2} · Kho {v.runtime.knowledge} · Risk cấu
-          hình {v.runtime.risk_configured} · Hiệu lực {v.runtime.risk} · EXPLAIN {v.runtime.explain}{' '}
-          · Đo {v.runtime.monitoring}
-        </p>
-        <p>
-          Đang mở {display(v.active)} · Dừng hỏi {display(v.stopped)} · Sửa {display(q?.edited)} ·
-          Rút {display(q?.retracted)} · Trả lời tự mở {display(q?.context_answered)}
-        </p>
-        <p>Quyết định trong lứa · {list(v.decisions)}</p>
-        <p>Kho · {list(k)}</p>
-        <p>Shadow · {list(s)}</p>
-        <p>EXPLAIN · {list(e)}</p>
+        <h3>Cấu hình tiến trình hiện tại</h3>
+        <dl className="vee-runtime">
+          {[
+            ['Vee', v.runtime.v2],
+            ['Kho', v.runtime.knowledge],
+            ['Risk cấu hình', v.runtime.risk_configured],
+            ['Risk hiệu lực', v.runtime.risk],
+            ['EXPLAIN', v.runtime.explain],
+            ['Ghi quan sát', v.runtime.monitoring],
+          ].map(([label, value]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <h3>Phiên và câu trả lời</h3>
+        <dl className="vee-runtime">
+          {(
+            [
+              ['Đang mở', v.active],
+              ['Dừng hỏi', v.stopped],
+              ['Sửa', q?.edited],
+              ['Rút', q?.retracted],
+              ['Trả lời tự mở', q?.context_answered],
+            ] as const
+          ).map(([label, n]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{display(n)}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="vee-breakdowns">
+          <Breakdown title="Quyết định trong lứa" values={v.decisions} />
+          <Breakdown title="Kho" values={k} />
+          <Breakdown title="Shadow" values={s} />
+          <Breakdown title="EXPLAIN" values={e} />
+        </div>
+        <h3>Độ phủ và mẫu số</h3>
         <div className="vee-ratios">
           {Object.entries(v.coverage).map(([key, val]) => (
             <p key={key}>
-              {explanations[key] ?? key} · {display(val.numerator)}/{display(val.denominator)} ·{' '}
-              {val.ratio == null ? 'Chưa tính' : display(Math.round(1000 * val.ratio) / 10) + '%'}
+              <span>{explanations[key] ?? key}</span>
+              <strong>
+                {display(val.numerator)}/{display(val.denominator)} ·{' '}
+                {val.ratio == null ? 'Chưa tính' : display(Math.round(1000 * val.ratio) / 10) + '%'}
+              </strong>
             </p>
           ))}
         </div>
         {Object.entries(v.latency ?? {}).map(([key, d]) => (
-          <p key={key}>
-            {key === 'rule' ? 'Áp luật' : key === 'PAUSE_EXTRA' ? 'Đọc bổ sung' : 'Tra thẻ'} · P50{' '}
-            {display(d.p50_ms)} ms · P95 {display(d.p95_ms)} ms · n={d.n} · Thiếu {d.missing}
+          <p className="vee-latency" key={key}>
+            <strong>
+              {key === 'rule' ? 'Áp luật' : key === 'PAUSE_EXTRA' ? 'Đọc bổ sung' : 'Tra thẻ'}
+            </strong>
+            <span>P50 {display(d.p50_ms)} ms</span>
+            <span>P95 {display(d.p95_ms)} ms</span>
+            <span>n={d.n}</span>
+            <span>Thiếu {d.missing}</span>
           </p>
         ))}
         {Object.entries(v.missing_fields).map(([key, reason]) => (
           <small key={key}>
-            {key} · {reason}{' '}
+            {explanations[key.replace(/^coverage\./, '')] ?? key} · {explanations[reason] ?? reason}
           </small>
         ))}
       </details>

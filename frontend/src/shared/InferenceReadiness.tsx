@@ -70,7 +70,7 @@ export function InferenceReadiness({
   }, [user.id, user.csrf_token, operator, refresh])
   return (
     <section
-      className="panel block"
+      className="panel block inference-readiness"
       aria-label={operator ? 'Điều kiện suy luận thật' : 'Phạm vi phân tích'}
       aria-busy={busy}
     >
@@ -90,22 +90,32 @@ export function InferenceReadiness({
             {operator && (
               <>
                 <dl>
-                  <dt>Phạm vi kiểm</dt>
-                  <dd>
-                    {data.environment === 'inference-test'
-                      ? 'Dữ liệu dựng, kho thử riêng'
-                      : data.environment === 'research'
-                        ? 'Nghiên cứu'
-                        : 'Chưa cấu hình'}
-                  </dd>
-                  <dt>Cấu hình môi trường</dt>
-                  <dd>{labels[data.config_state]}</dd>
-                  <dt>Biên bản bàn giao</dt>
-                  <dd>{labels[data.handoff_state]}</dd>
-                  <dt>Gói mô hình</dt>
-                  <dd>{labels[data.bundle_state]}</dd>
-                  <dt>Bộ suy luận</dt>
-                  <dd>Chưa tích hợp</dd>
+                  <div>
+                    <dt>Phạm vi kiểm</dt>
+                    <dd>
+                      {data.environment === 'inference-test'
+                        ? 'Dữ liệu dựng, kho thử riêng'
+                        : data.environment === 'research'
+                          ? 'Nghiên cứu'
+                          : 'Chưa cấu hình'}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Cấu hình môi trường</dt>
+                    <dd>{labels[data.config_state]}</dd>
+                  </div>
+                  <div>
+                    <dt>Biên bản bàn giao</dt>
+                    <dd>{labels[data.handoff_state]}</dd>
+                  </div>
+                  <div>
+                    <dt>Gói mô hình</dt>
+                    <dd>{labels[data.bundle_state]}</dd>
+                  </div>
+                  <div>
+                    <dt>Bộ suy luận</dt>
+                    <dd>Chưa tích hợp</dd>
+                  </div>
                 </dl>
                 {blockers.length > 0 && (
                   <div role="status" aria-label="Điều kiện gói chưa đạt">

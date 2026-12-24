@@ -112,40 +112,71 @@ export function VeeHeader({ v, trace }: { v: VeeSummary; trace: Trace }) {
         : null
   const questions = steps.filter((e) => e.reason === 'ISSUED' && e.context.active)
   const stopped = steps.some((e) => e.kind === 'QUESTION' && e.reason === 'PAUSE')
-  const facts = [
-    changes.map((e) => e.context.rule).join(' → '),
-    p1,
-    v.attachment === 'ATTACHED' ? 'P1 hiện đã gắn' : null,
-    questions.map((e) => e.context.question_id).join(', '),
-    stopped ? 'Dừng hỏi vì PAUSE' : null,
-    steps.some((e) => e.reason === 'PAUSE_FIRST') ? 'Hoãn đọc thẻ lúc cảnh báo' : null,
-    extra ? 'Đọc bổ sung khớp ' + (extra.context.cards?.join(' + ') || 'thẻ') : null,
-    shadow.map((e) => 'r' + e.revision + ' ' + e.context.result).join(', '),
-    steps.some((e) => e.reason === 'RESUMED') ? 'Gửi lại không tạo phiên bản mới' : null,
-  ].filter(Boolean)
-
+  const explain =
+    v.explain ??
+    (outside
+      ? 'Ngoài phiên thử nghiệm'
+      : trace.missing_sources.some((s) => s.startsWith('vee.explain.'))
+        ? 'Thiếu nguồn'
+        : 'Chưa ghi nhận lượt')
+  const facts: [string, (string | null)[]][] = [
+    ['Quyết định', [changes.map((e) => e.context.rule).join(' → ')]],
+    ['Kỹ thuật', [p1, v.attachment === 'ATTACHED' ? 'P1 hiện đã gắn' : null]],
+    [
+      'Hội thoại',
+      [
+        questions.map((e) => e.context.question_id).join(', '),
+        'Đã hỏi ' + v.asked + '/3',
+        stopped ? 'Dừng hỏi vì PAUSE' : null,
+      ],
+    ],
+    [
+      'Kho ghim',
+      [
+        v.release ?? 'Chưa rõ bản kho',
+        steps.some((e) => e.reason === 'PAUSE_FIRST') ? 'Hoãn đọc thẻ lúc cảnh báo' : null,
+        extra ? 'Đọc bổ sung khớp ' + (extra.context.cards?.join(' + ') || 'thẻ') : null,
+      ],
+    ],
+    [
+      'Risk Shadow',
+      [
+        v.risk_policy ?? 'Không ghim Shadow',
+        (v.shadow_records ?? '—') + ' bản ghi',
+        ...shadow.map((e) => 'r' + e.revision + ' ' + e.context.result),
+      ],
+    ],
+    ['EXPLAIN', [explain]],
+    [
+      'Chốt hồ sơ',
+      [
+        'Phiên bản ' + v.version,
+        (v.finalizations ?? '—') + ' lượt chốt',
+        steps.some((e) => e.reason === 'RESUMED') ? 'Gửi lại không tạo phiên bản mới' : null,
+      ],
+    ],
+  ]
   return (
-    <div className="vee-summary">
+    <section className="vee-summary" aria-label="Tóm tắt phiên Vee">
       <div className="row">
         <strong>Vee V2 · {states[v.state]}</strong>
-        <b>{v.action ?? 'Chưa đo hành động'}</b>
+        <b className={v.action === 'PAUSE' ? 'vee-pause' : undefined}>
+          {v.action ?? 'Chưa đo hành động'}
+        </b>
       </div>
-      <p>
-        Phiên bản {v.version} · Hỏi {v.asked}/3 · {v.finalizations ?? '—'} lượt chốt ·{' '}
-        {v.shadow_records ?? '—'} bản Shadow
-      </p>
-      {facts.length > 0 && <p className="vee-highlights">{facts.join(' · ')}</p>}
+      <dl>
+        {facts.map(
+          ([label, entries]) =>
+            entries.some(Boolean) && (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{entries.map((entry, i) => entry && <span key={i}>{entry}</span>)}</dd>
+              </div>
+            ),
+        )}
+      </dl>
       {trace.truncated && <small>Các mốc trên chỉ lấy từ phần trace đang hiển thị.</small>}
-      <small>
-        {v.release ?? 'Chưa rõ bản kho'} · {v.risk_policy ?? 'Không ghim Shadow'} · EXPLAIN{' '}
-        {v.explain ??
-          (outside
-            ? 'ngoài phiên thử nghiệm'
-            : trace.missing_sources.some((s) => s.startsWith('vee.explain.'))
-              ? 'thiếu nguồn'
-              : 'chưa ghi nhận lượt')}
-      </small>
-    </div>
+    </section>
   )
 }
 
@@ -192,12 +223,16 @@ export function VeeRow({ event }: { event: Trace['events'][number] & Step }) {
             {labels[event.kind]} · v{event.version}{' '}
             {event.work_index ? ' · Việc ' + event.work_index : ''}
           </span>
-          <strong>
-            {describe(event)}
-            {info.length > 0 ? ' · ' + info.join(' · ') : ''}
-          </strong>
+          <strong>{describe(event)}</strong>
+          {info.length > 0 && (
+            <span className="vee-tags">
+              {info.map((item, i) => (
+                <span key={i}>{item}</span>
+              ))}
+            </span>
+          )}
         </summary>
-        <div>
+        <div className="vee-tags">
           {[
             event.source,
             event.status,
@@ -210,11 +245,17 @@ export function VeeRow({ event }: { event: Trace['events'][number] & Step }) {
             c.operation_index ? 'Thao tác ' + c.operation_index : null,
           ]
             .filter(Boolean)
-            .join(' · ')}
+            .map((code, i) => (
+              <span key={i}>{code}</span>
+            ))}
         </div>
         <small>
-          {new Date(event.observed_at).toLocaleString('vi-VN')} ·{' '}
-          {event.duration_ms == null ? 'Chưa đo thời lượng' : event.duration_ms + ' ms'}
+          <time dateTime={event.observed_at}>
+            {new Date(event.observed_at).toLocaleString('vi-VN')}
+          </time>
+          <span>
+            {event.duration_ms == null ? 'Chưa đo thời lượng' : event.duration_ms + ' ms'}
+          </span>
         </small>
       </details>
     </li>

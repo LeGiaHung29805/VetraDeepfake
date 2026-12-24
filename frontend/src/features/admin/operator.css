@@ -44,6 +44,10 @@
   width: 100%;
   box-sizing: border-box;
 }
+.op-filters label,
+.op-filters .row {
+  min-width: 0;
+}
 .op-filters .row {
   min-height: 46px;
 }
@@ -89,7 +93,13 @@
   font-size: 14px;
   line-height: 1.6;
 }
+.operator .op-row > :not(svg) {
+  min-width: 0;
+  text-wrap: pretty;
+}
 .op-row small {
+  font-size: 0.8125rem;
+  margin-top: 4px;
   display: block;
   color: #526864;
   font-weight: 400;

@@ -3,7 +3,7 @@
 
 ## 24/12/2026 · Agent 008 đã nối trace và tổng quan Vee
 
-M01 và [specs](../../specs/agent/008-vee-monitoring/spec.md) đã duyệt. Nhánh `feature/agent-008-vee-ops` từ `develop@05e4d62`. [Biên bản localhost](../../reports/vee-monitoring.md) · [Phiếu bảy câu](../../specs/agent/008-vee-monitoring/quickstart.md). Dùng m19 trên schema thử riêng, ops-v3 cho operator. Giữ mặc định v4.4 và ops-v2. Bước tiếp là chủ dự án đọc M01 và xác nhận SC-01. Chưa mở rộng sang dữ kiện thật, AUTO_MISS, nhà cung cấp, ML/DL, ASR/OCR hay phát hành.
+M01 và [specs](../../specs/agent/008-vee-monitoring/spec.md) đã duyệt. Nhánh `feature/agent-008-vee-ops` từ `develop@05e4d62`. [Biên bản localhost](../../reports/vee-monitoring.md) · [Phiếu bảy câu](../../specs/agent/008-vee-monitoring/quickstart.md). Dùng m19 trên schema thử riêng, ops-v3 cho operator. Giữ mặc định v4.4 và ops-v2. Chủ dự án đã duyệt M01 và cho phép công bố lên GitHub. [CI Agent 008](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/51530361168) đạt. Nhánh `fix/frontend-008-typography` từ `b86e3eb` cập nhật cách ngắt dòng, kiểu chữ và ảnh mẫu. Khi đổi nội dung các thẻ, chạy lại kiểm giao diện cho cả phần mở rộng. Chưa mở rộng sang dữ kiện thật, AUTO_MISS, nhà cung cấp, ML/DL, ASR/OCR hay phát hành.
 
 ## 24/12/2026 · Vee · Agent 002 N1–N3
 

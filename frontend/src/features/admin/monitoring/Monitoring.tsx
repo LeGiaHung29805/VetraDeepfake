@@ -445,7 +445,7 @@ export function Monitoring({ user, lost }: { user: User; lost: () => void }) {
               <p>Đang hiển thị 20 ca đầu, ưu tiên ca có timeout. Thu hẹp bộ lọc để xem tiếp.</p>
             )}
             <form
-              className="row"
+              className="ops-lookup"
               onSubmit={(e) => {
                 e.preventDefault()
                 inspect(String(new FormData(e.currentTarget).get('trace')).trim())
@@ -489,19 +489,20 @@ export function Monitoring({ user, lost }: { user: User; lost: () => void }) {
         ) : (
           <>
             {trace.vee && <VeeHeader v={trace.vee} trace={trace} />}
-            <p>
-              {trace.synthetic ? 'Ca mẫu' : 'Ca thực'} · {trace.case_ref ?? 'Chưa cấp mã hồ sơ'}
-            </p>
-            <p>Mã trace · {trace.trace_id}</p>
-            <p>Gói đã ghim · {trace.pins?.model_id ?? 'Chưa gắn gói'}</p>
-            <p>
-              Hiệu chuẩn · {trace.pins?.calibration_id ?? 'Chưa có'} · Chính sách{' '}
-              {trace.pins?.policy_id ?? 'Chưa áp dụng'}
-            </p>
-            <p>
-              Quan sát · {date(trace.as_of)} {trace.partial ? '· Chưa đầy đủ' : ''}
-            </p>
-
+            <div className="ops-identifiers">
+              <p>
+                {trace.synthetic ? 'Ca mẫu' : 'Ca thực'} · {trace.case_ref ?? 'Chưa cấp mã hồ sơ'}
+              </p>
+              <p>Mã trace · {trace.trace_id}</p>
+              <p>Gói đã ghim · {trace.pins?.model_id ?? 'Chưa gắn gói'}</p>
+              <p>
+                Hiệu chuẩn · {trace.pins?.calibration_id ?? 'Chưa có'} · Chính sách{' '}
+                {trace.pins?.policy_id ?? 'Chưa áp dụng'}
+              </p>
+              <p>
+                Quan sát · {date(trace.as_of)} {trace.partial ? '· Chưa đầy đủ' : ''}
+              </p>
+            </div>
             {!!trace.missing_sources.length && (
               <p className="ops-warning">Thiếu nguồn · {trace.missing_sources.join(', ')}</p>
             )}

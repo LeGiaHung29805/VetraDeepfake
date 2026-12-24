@@ -10,6 +10,7 @@
   --muted: #526864;
   --light: #e7f6f1;
   font-synthesis: none;
+  line-height: 1.5;
 }
 body,
 h1,
@@ -26,6 +27,26 @@ p {
 main {
   flex: 1;
   outline: none;
+}
+input,
+select,
+textarea,
+input::file-selector-button {
+  font: inherit;
+}
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+p,
+li,
+dd,
+label,
+.video-details > small {
+  text-wrap: pretty;
 }
 button,
 a,
@@ -64,6 +85,7 @@ footer span,
 button,
 a {
   min-height: 44px;
+  line-height: 1.4;
   font-weight: 600;
   font-size: 14px;
 }
@@ -196,8 +218,8 @@ nav a[aria-current]:after {
 }
 h1 {
   font-size: clamp(38px, 4.4vw, 62px);
-  line-height: 1.19;
-  letter-spacing: -0.055em;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
   font-weight: 700;
   margin: 17px 0 20px;
 }
@@ -332,7 +354,7 @@ dialog {
 }
 h2 {
   font-size: 25px;
-  letter-spacing: -0.9px;
+  letter-spacing: -0.025em;
   line-height: 1.4;
 }
 .cards,
@@ -386,6 +408,7 @@ h2 {
   margin: 6px 0 4px;
 }
 .sample span span {
+  text-wrap: balance;
   font-weight: 400;
   color: var(--muted);
   font-size: 13px;

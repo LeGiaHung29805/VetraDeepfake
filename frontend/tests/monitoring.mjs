@@ -38,9 +38,56 @@ try {
       await page.evaluate(() => document.fonts.ready)
       const panel = page.locator('.vee-panel')
       await panel.screenshot({ path: '../artifacts/review-008/m01-overview-' + width + '.png' })
+      await panel.locator('summary').click()
+      await page.evaluate(() => document.fonts.ready)
+      assert.ok(
+        await panel.evaluate(
+          (el) =>
+            el.scrollWidth <= el.clientWidth + 1 &&
+            [...el.querySelectorAll('article, dl > div')].every(
+              (row) => row.scrollWidth <= row.clientWidth + 1,
+            ),
+        ),
+        'Expanded metrics overflow at ' + width,
+      )
+      await panel.screenshot({ path: '../artifacts/review-008/m01-expanded-' + width + '.png' })
+      await panel.locator('summary').click()
+      assert.ok(
+        await page.locator('.ops-filters').evaluate((form) => {
+          const fields = [...form.querySelectorAll('input, select, button')]
+          return (
+            fields.every(
+              (el) =>
+                getComputedStyle(el).fontFamily.includes('Be Vietnam Pro') &&
+                el.getBoundingClientRect().height >= 44,
+            ) && form.scrollWidth <= form.clientWidth + 1
+          )
+        }),
+        'Filter typography at ' + width,
+      )
       await link.focus()
       await page.keyboard.press('Enter')
       await modal.locator('.vee-summary').waitFor()
+      const facts = modal.locator('.vee-summary dl > div')
+      assert.equal(await facts.count(), 7)
+      assert.ok(
+        await facts.evaluateAll(
+          (rows, mobile) =>
+            rows.every((row, i) => {
+              const key = row.querySelector('dt').getBoundingClientRect()
+              const value = row.querySelector('dd').getBoundingClientRect()
+              return (
+                (i === 0 ||
+                  row.getBoundingClientRect().top >=
+                    rows[i - 1].getBoundingClientRect().bottom - 1) &&
+                (mobile ? value.top >= key.bottom : value.left >= key.right) &&
+                row.scrollWidth <= row.clientWidth + 1
+              )
+            }),
+          width <= 620,
+        ),
+        'Trace label/value overlap at ' + width,
+      )
       const text = await modal.innerText()
       for (const item of [
         'PAUSE',
