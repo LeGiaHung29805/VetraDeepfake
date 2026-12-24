@@ -4,6 +4,8 @@ Nhánh `feature/008-system-monitoring`, từ develop `742ca0d`, có snapshot ph�
 
 ## Agent 008 · Vee V2
 
+T018–T023 bổ sung tóm tắt từ toàn bộ mốc còn quyền xem, thời điểm và phiên bản quyết định. Mở **Xem luật, cấu hình, mẫu số và thời lượng** để đối chiếu cấu hình hiện tại với chế độ từng quan sát, độ phủ nguồn và P50/P95 riêng của lần PAUSE đầu. Số đo phía máy chủ dừng khi chuyển phần thân phản hồi cho lớp HTTP. [Kiểm M01–M11](../../../reports/vee-monitoring.md).
+
 Hai GET hỗ trợ thêm `Accept: application/vnd.vetra.ops-v3+json` trên bearer và web. [Hợp đồng](../../agent/008-vee-monitoring/contracts/monitoring.md) · [Mẫu số](../../agent/008-vee-monitoring/data-model.md) · [M01](../../../reports/vee-monitoring.md). Chọn **Sức khỏe dịch vụ → Ca mẫu → Vee V2 → Truy vết hồ sơ**. Luồng và trạng thái chỉ lọc 20 liên kết. Chốt, thẻ và EXPLAIN của 008 cũ vẫn có nhãn riêng. GET trace giới hạn 200 mốc, ưu tiên quyền hiện tại, không chạy lại Vee.
 
 Dùng m19 sau m18 trong schema thử. Bộ ghi `VETRA_VEE_MONITORING` mặc định 1, tắt bằng 0. Lỗi đo không cản lệnh nghiệp vụ. Khi cần quay lui, dùng giao diện v2 tương thích, giữ dữ liệu theo thời hạn và không downgrade. Giao diện mới thử lại v2 khi nhận 406. Không tự bật Shadow, kho, EXPLAIN hoặc nhánh mô hình bằng công tắc đo.

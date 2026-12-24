@@ -1,5 +1,9 @@
 # Tiếp tục train VetraDeepfake
 
+## 24/12/2026 · Agent 008 T018–T023
+
+Nhánh `feature/agent-008-vee-completion` từ `develop@327d091`. [M01–M11, SC-01–06 và P95](../../reports/vee-monitoring.md) · [Chạy lại](../../specs/agent/008-vee-monitoring/quickstart.md). Tóm tắt độc lập với 200 mốc, Việt hóa lý do, độ phủ và chế độ lịch sử, đo PAUSE đầu và từng bước. Giữ m19, v4.4, ops-v2. Không bật mô hình hay nhà cung cấp. Trước thí điểm cần kiểm lại độ ổn định P95 với kết nối mới và lấy kết quả đọc 7/7 của người duyệt.
+
 
 ## 24/12/2026 · Agent 008 đã nối trace và tổng quan Vee
 

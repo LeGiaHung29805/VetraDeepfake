@@ -551,6 +551,9 @@
   border-bottom: 1px solid var(--line);
   font-size: 0.875rem;
 }
+.vee-panel .vee-breakdown dt {
+  text-wrap: pretty;
+}
 .vee-panel dd {
   margin: 0;
   font-weight: 600;

@@ -49,6 +49,10 @@ def test_partial_and_limits(env, sample, monkeypatch):
     assert data["partial"] and data["vee"]["shadow"] is None
     assert data["vee"]["finalizations"] == 1
     assert data["vee"]["missing_fields"]["shadow"] == "SOURCE_UNAVAILABLE"
+    group = data["vee"]["group_coverage"]["shadow"]
+    assert group["observed_cases"] is None and not group["complete"]
+    assert data["vee"]["modes"]["shadow"] is None
+    assert data["vee"]["group_coverage"]["decisions"]["complete"]
     monkeypatch.setattr(vee_trace, "LIMIT", 4)
     partial = ops(web)
     assert partial["vee"]["questions"] is None
@@ -141,6 +145,9 @@ def test_m05_kb_failure_and_withdrawal(env, monkeypatch):
     monkeypatch.setattr(service, "initial_scopes", lambda _: (scope,))
     web, u, _, path = new_uploaded_case(env)
     open_session(web, u, path)
+    operator, _ = staff(env)
+    tid = ops(operator)["case_traces"][0]["trace_id"]
+    assert ops(operator, tid)["vee"]["digest"]["knowledge_reason"] == "PAUSE_FIRST"
     extra = path + "?include_pause_knowledge=true"
     assert web.get(extra).json()["knowledge"]["cards"][0]["id"] == "K35"
 
@@ -155,12 +162,13 @@ def test_m05_kb_failure_and_withdrawal(env, monkeypatch):
     with env.app.begin() as c:
         sample_knowledge.revoke(c, publisher, "CARD", "K35", "SOURCE_WITHDRAWN")
     assert web.get(extra).json()["knowledge"] is None
-    op, _ = staff(env)
-    overview = ops(op)
+    overview = ops(operator)
     kb = overview["vee"]["knowledge"]
     assert kb["matches"] == kb["READ_FAILED"] == kb["CARD_BLOCKED"] == kb["eligible"] == 1
     assert not kb.get("NO_CARD")
-    assert "K35" not in str(ops(op, overview["case_traces"][0]["trace_id"]))
+    trace = ops(operator, overview["case_traces"][0]["trace_id"])
+    assert "K35" not in str(trace)
+    assert trace["vee"]["digest"]["knowledge_reason"] == "CARD_BLOCKED"
 
 
 def test_m09_distribution():
@@ -172,6 +180,7 @@ def test_m09_distribution():
         SimpleNamespace(
             kind="RULE",
             request_id=1,
+            version=0,
             context={"rule": "R01", "action": "PAUSE", "transition": True, "winner": True},
             reason="RECORDED",
             duration_ms=ms,
@@ -241,3 +250,87 @@ def test_detail_source_limits_and_query_count(monkeypatch):
     second = vee_trace.Sources(None, list(range(5000)))
     assert second.missing["legacy"] == "SOURCE_LIMIT"
     assert len(calls) == n * 2 == 2 * len(vee_trace.QUERIES)
+
+
+def test_m09_first_pause_uses_version_and_retains_missing():
+    from types import SimpleNamespace
+
+    from backend.app.monitoring.vee_metrics import counts
+
+    def rule(rid, version):
+        return SimpleNamespace(
+            request_id=rid,
+            version=version,
+            kind="RULE",
+            reason="RECORDED",
+            context={"winner": True, "transition": True, "action": "PAUSE", "rule": "R01"},
+            duration_ms=2,
+        )
+
+    def stamp(version, ms):
+        return SimpleNamespace(
+            request_id=1,
+            version=version,
+            kind="SESSION",
+            reason="PAUSE_SENT",
+            context={},
+            duration_ms=ms,
+        )
+
+    values = counts([rule(1, 3), stamp(3, 800), rule(1, 1), stamp(1, 240), rule(2, 0)])[4]
+    assert values["rule"]["p95_ms"] == 2
+    assert values["pause_first"] == {
+        "p50_ms": 240,
+        "p95_ms": 240,
+        "n": 1,
+        "missing": 1,
+        "reason": None,
+    }
+
+
+def test_m05_no_card_expiry_and_pin_do_not_mix(env, monkeypatch, sample):
+    from dataclasses import replace
+
+    from backend.app.vee import sample_knowledge
+    from backend.app.vee.sample_catalog import CURRENT, load_sample_kb
+    from backend.app.vee.step_context import kb_failure
+
+    owner, _, _, path, _ = sample
+    op, _ = staff(env)
+    tid = ops(op)["case_traces"][0]["trace_id"]
+    kb = load_sample_kb(CURRENT)
+
+    def expired(*args):
+        kb_failure("EXPIRED", "EXPIRED")
+        return None, frozenset()
+
+    for name, value in (
+        ("PIN_MISMATCH", replace(kb, digest="wrong")),
+        ("EXPIRED", None),
+        ("NO_CARD", replace(kb, cards=())),
+    ):
+        with monkeypatch.context() as patch:
+            if value is None:
+                patch.setattr(sample_knowledge, "projection", expired)
+            else:
+                patch.setattr(sample_knowledge, "load_sample_kb", lambda _, v=value: v)
+            body = owner.get(path + "?include_pause_knowledge=true").json()
+            assert body["decision"]["action"] == "PAUSE" and body["knowledge"] is None
+        trace = ops(op, tid)["vee"]["digest"]
+        assert trace["knowledge_reason"] == name and not trace["cards"]
+    counts = ops(op)["vee"]["knowledge"]
+    assert counts["NO_CARD"] == counts["EXPIRED"] == counts["PIN_MISMATCH"] == 1
+    assert counts["matches"] == 1 and counts["eligible"] == 2
+    assert counts["NEEDS_EVIDENCE"] >= 1
+
+
+def test_m06_runtime_is_not_history(env, sample, monkeypatch):
+    op, _ = staff(env)
+    first = ops(op)["vee"]
+    assert first["runtime"]["risk"] == "SHADOW"
+    monkeypatch.setenv("VETRA_VEE_RISK_SHADOW", "0")
+    second = ops(op)["vee"]
+    assert second["runtime"]["risk"] == "DISABLED"
+    assert second["modes"] == first["modes"]
+    assert second["shadow"] == first["shadow"]
+    assert second["modes"]["shadow"] == {"SHADOW": 1}

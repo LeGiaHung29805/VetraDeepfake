@@ -32,11 +32,20 @@ def counts(rows):
     kb = Counter(matches=0, matched_cases=0, cards=0, eligible=0, deferred=0)
     durations = defaultdict(list)
     eligible = set()
+    first_pause = {}
+    sent = {}
+
     for step in rows:
         ctx = step.context
         rid = step.request_id
         reason = step.reason
+        if step.kind == "SESSION" and reason == "PAUSE_SENT":
+            sent[(rid, step.version)] = step.duration_ms
+        if step.kind in ("EXPLAIN", "SHADOW") and reason == "RECORDED" and step.status == "OK":
+            durations[step.kind].append(step.duration_ms)
         if step.kind == "QUESTION":
+            if reason == "ISSUED" and step.status == "OK":
+                durations["question"].append(step.duration_ms)
             names = {
                 "ISSUED": "issued",
                 "ANSWERED": "answered",
@@ -66,8 +75,12 @@ def counts(rows):
             if ctx.get("winner"):
                 decisions[ctx["action"]] += 1
                 durations["rule"].append(step.duration_ms)
-                if ctx["action"] == "PAUSE" and ctx.get("attachment") == "PENDING":
-                    paused.add(rid)
+                if ctx["action"] == "PAUSE":
+                    version = step.version
+                    if rid not in first_pause or version < first_pause[rid]:
+                        first_pause[rid] = version
+                    if ctx.get("attachment") == "PENDING":
+                        paused.add(rid)
         if step.kind == "KNOWLEDGE":
             purpose = ctx.get("purpose")
             if not purpose:
@@ -75,6 +88,8 @@ def counts(rows):
             kb[purpose] += 1
             lookup = ctx.get("lookup")
             if purpose not in ("GUIDANCE", "PAUSE_EXTRA"):
+                if step.status == "OK":
+                    durations[purpose].append(step.duration_ms)
                 kb[purpose + "_" + reason] += 1
                 continue
             kb[reason] += 1
@@ -92,6 +107,7 @@ def counts(rows):
                 kb["eligible"] += 1
         if step.kind == "EXPLAIN" and reason in ("AVAILABLE", "ELIGIBLE"):
             eligible.add(rid)
+    durations["pause_first"] = [sent.get(pair) for pair in first_pause.items()]
     decisions["pause_pending"] = len(paused)
     kb["matched_cases"] = len(matched)
     return (
@@ -102,6 +118,37 @@ def counts(rows):
         {k: distribution(v) for k, v in durations.items()},
         eligible,
     )
+
+
+def observed_modes(data, sessions, steps, bad):
+    # Each case contributes at most once to a given feature/mode pair.
+    features = ("v2", "knowledge", "shadow", "explain")
+    observed = {k: defaultdict(set) for k in features}
+    for rid in sessions:
+        observed["v2"][rid].add("V2")
+        if data.get("shadow", rid):
+            observed["shadow"][rid].add("SHADOW")
+        if data.get("explain", rid):
+            observed["explain"][rid].add("SIMULATION")
+    for step in steps:
+        ctx = step.context
+        mode = ctx.get("mode")
+        if step.kind == "KNOWLEDGE":
+            if step.reason == "DISABLED":
+                observed["knowledge"][step.request_id].add("DISABLED")
+            elif ctx.get("release") and ctx.get("lookup") in ("MATCH", "HINT", "MISS"):
+                observed["knowledge"][step.request_id].add(ctx["release"])
+        elif step.kind == "EXPLAIN" and step.reason == "NOT_PILOT":
+            observed["explain"][step.request_id].add("NOT_PILOT")
+        elif step.kind in ("EXPLAIN", "SHADOW") and mode in ("SIMULATION", "SHADOW", "DISABLED"):
+            observed[step.kind.lower()][step.request_id].add(mode)
+    result = {}
+    for key, cases in observed.items():
+        if bad or (key != "v2" and ("steps" in data.missing or key in data.missing)):
+            result[key] = None
+        else:
+            result[key] = Counter(m for rid in sessions for m in cases.get(rid, {"UNKNOWN"}))
+    return result
 
 
 def metrics(data, cases, synthetic, config):
@@ -175,7 +222,7 @@ def metrics(data, cases, synthetic, config):
             shadow["scored_records"] += row.result in ("EXACT", "RANGE")
     shadow.update(saved_cases=len(saved), revisions=len(revisions))
     for step in steps:
-        if step.kind == "SHADOW":
+        if step.kind == "SHADOW" and step.reason != "RECORDED":
             shadow[step.reason] += 1
     shadow_error = bad or missing.get("shadow")
     rate("shadow", None if shadow_error else len(saved), None if bad else len(pinned))
@@ -229,6 +276,34 @@ def metrics(data, cases, synthetic, config):
     explain["provider_calls"] = group(
         "explain.provider_calls", None if synthetic else "NOT_MEASURED", 0
     )
+    for field in ("cost", "tokens"):
+        explain[field] = group("explain." + field, "NOT_MEASURED", None)
+    coverage = {}
+    for key, source, error in [
+        ("sessions", "m15", bad),
+        ("finalizations", "m15", bad),
+        ("questions", "m19", step_error),
+        ("decisions", "m19", step_error),
+        ("knowledge", "m19", step_error),
+        ("shadow", "m18", shadow_error),
+        ("explain", "m17+m19", explain_error or step_error),
+        ("latency", "m19", step_error),
+    ]:
+        observed = n
+        if error:
+            observed = (
+                n - len(data.unmeasured) if n is not None and error == "LEGACY_UNOBSERVED" else None
+            )
+        coverage[key] = {
+            "source": source,
+            "observed_cases": observed,
+            "expected_cases": n,
+            "complete": not error,
+            "reason": error,
+        }
+    for key, values in latency.items():
+        if values["reason"]:
+            fields["latency." + key] = values["reason"]
     metrics = {
         "sessions": n,
         "active": states["ACTIVE"],
@@ -258,6 +333,8 @@ def metrics(data, cases, synthetic, config):
             "monitoring": "ON" if enabled() else "OFF",
         },
         coverage=rates,
+        group_coverage=coverage,
+        modes=observed_modes(data, sessions, steps, bad),
         **{k: group(k, bad, v) for k, v in metrics.items()},
         questions=group("questions", step_error, questions),
         decisions=group("decisions", step_error, decisions),

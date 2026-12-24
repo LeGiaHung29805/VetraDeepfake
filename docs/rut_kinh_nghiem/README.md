@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 24/12/2026 · Đo PAUSE và đọc trace bị cắt
+
+Hai phép P95 dùng kết nối mới vượt 10% ở lượt đầu trên bản hoàn thiện dù số lần lấy kết nối vẫn là hai. Chạy lại từng cấu hình với 5 cặp làm nóng và 160 cặp đảo thứ tự, giữ lại cả lượt vượt và lượt đạt. Không cộng các phân vị hoặc suy nguyên nhân từ chênh lệch P95. Không chạy hai bộ tạo schema cùng lúc. Để kiểm tóm tắt, đặt 201 mốc trước quyết định và so với tóm tắt gốc, sau đó rút quyền thẻ và kiểm mã không còn trong JSON. Chỉ tăng chiều cao lúc chụp sau khi kiểm bố cục ở chiều cao gốc. [Kết quả](../../reports/vee-monitoring.md).
+
 
 ## 24/12/2026 · Ngắt dòng nhãn và giá trị ở dashboard 008
 

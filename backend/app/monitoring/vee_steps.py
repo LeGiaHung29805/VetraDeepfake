@@ -2,7 +2,9 @@
 
 import logging
 import os
+from contextvars import ContextVar
 from datetime import UTC, datetime
+from time import perf_counter_ns
 from uuid import uuid4
 
 from ..storage.db import execute
@@ -10,6 +12,36 @@ from ..vee.step_context import Batch, current, note
 from .models import VeeStep
 
 log = logging.getLogger(__name__)
+
+
+_response = ContextVar("vee_response", default=None)
+
+
+class PauseTiming:
+    """Stamp the outgoing ASGI body before Starlette runs background jobs."""
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        start = scope.get("state", {}).get("vee_start_ns")
+        if start is None:
+            return await self.app(scope, receive, send)
+        timing = {}
+        token = _response.set(timing)
+
+        async def stamp(message):
+            if message["type"] == "http.response.body" and not message.get("more_body"):
+                step = timing.pop("pause", None)
+                if step is not None:
+                    step["duration_ms"] = (perf_counter_ns() - start) // 1_000_000
+                    step["at"] = datetime.now(UTC)
+            await send(message)
+
+        try:
+            await self.app(scope, receive, stamp)
+        finally:
+            _response.reset(token)
 
 
 def enabled():
@@ -82,11 +114,42 @@ def observe(db, background, rid, operation, *args, **options):
     token = current.set(batch)
     try:
         value = operation(*args, **options)
+        timing = _response.get()
+        if (
+            timing is not None
+            and batch.transition
+            and any(
+                s["kind"] == "RULE"
+                and s["context"].get("winner")
+                and s["context"].get("action") == "PAUSE"
+                for s in batch.steps
+            )
+        ):
+            note("SESSION", "PAUSE_SENT", mode="V2")
+            timing["pause"] = batch.steps[-1]
         if batch.steps:
+            if timing is not None:
+                timing["batch"] = batch
             background.add_task(persist, db, rid, value.version, uuid4(), batch)
         return value
     finally:
         current.reset(token)
+
+
+def record_background(kind, mode, elapsed):
+    """Background tasks run serially before persist in the same ASGI request."""
+    timing = _response.get()
+    if timing and (batch := timing.get("batch")):
+        batch.steps.append(
+            {
+                "kind": kind,
+                "status": "OK",
+                "reason": "RECORDED",
+                "duration_ms": elapsed,
+                "at": datetime.now(UTC),
+                "context": {"mode": mode},
+            }
+        )
 
 
 def command(state, body):
@@ -214,6 +277,7 @@ def decision(state, view, hits, order, elapsed, rule_time, visible):
         note(
             "QUESTION",
             "ISSUED",
+            ms=b.question_ms,
             index=order[issue.action_ref],
             question_id=issue.question_id,
             issue=issue.number,

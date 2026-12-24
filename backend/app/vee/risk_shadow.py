@@ -4,6 +4,7 @@ import json
 import logging
 import os
 from dataclasses import asdict
+from time import perf_counter_ns
 
 from ..storage.db import execute, one, rows
 from ..storage.transactions import Problem, now
@@ -32,7 +33,7 @@ def _current(c, token, test, request_id):
 
 def dispatch(db, token, test, request_id, state, scopes, hits):
     """The response has already been sent. Never hold a case lock while scoring."""
-    from ..monitoring.vee_steps import failure
+    from ..monitoring.vee_steps import failure, record_background
 
     def missed(reason):
         failure(db, request_id, state, reason)
@@ -42,7 +43,9 @@ def dispatch(db, token, test, request_id, state, scopes, hits):
         return
     try:
         items = risk.snapshots(state, scopes, hits)
+        started = perf_counter_ns()
         results = [risk.score(item) for item in items]
+        elapsed = (perf_counter_ns() - started) // 1_000_000
         with db.begin() as c:
             # Re-check bearer, organisation, live owner, bundle and effective facts
             # under the case lock. A newer non-evidence command is harmless.
@@ -66,6 +69,8 @@ def dispatch(db, token, test, request_id, state, scopes, hits):
                 )
             if not enabled():
                 raise ValueError("DISABLED")
+        if items:
+            record_background("SHADOW", "SHADOW", elapsed)
     except Problem:
         log.info("VEE_RISK_ACCESS_OR_VERSION")
         missed("ACCESS_OR_VERSION")

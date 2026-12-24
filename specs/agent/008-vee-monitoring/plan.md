@@ -40,3 +40,7 @@ Rà thiết kế đáp ứng năm nguyên tắc. Bằng chứng thực thi thu�
 ## Complexity Tracking
 
 Hai phần mới có lý do cụ thể. Mã lý do và lần đọc bổ sung chưa có trong lịch sử phiên nên cần nguồn đo riêng. Hợp đồng đóng yêu cầu phiên bản opt-in. Không dựng dashboard hay hàng đợi độc lập.
+
+## T018–T023
+
+Tính phần tóm tắt từ các mốc đã lược quyền trước cắt. Thêm số đo đơn điệu tại đường gửi phản hồi Vee, ghi sau phản hồi bằng lô m19 hiện hữu. Giữ nguyên nghiệp vụ, hợp đồng cũ và migration. Dùng schema tạm trên vetra_test để kiểm biên thực. Giả lập lỗi mở kết nối của riêng ứng dụng thử, không dừng dịch vụ PostgreSQL dùng chung. Chạy tuần tự các nhóm dùng schema và benchmark.

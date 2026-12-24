@@ -67,6 +67,13 @@ def test_m01_trace(env, sample):
     assert trace["vee"]["state"] == "FINALIZED"
     assert trace["vee"]["revision"] == 1
     events = [e for e in trace["events"] if e["stage"] == "VEE"]
+    digest = trace["vee"]["digest"]
+    assert digest["first_rule"] == "R13" and digest["latest_rule"] == "R01"
+    assert digest["shadow_results"] == {"r0 NA": 1, "r1 RANGE": 1}
+    assert digest["cards"] == ["K06"] and digest["replayed"]
+    assert digest["pause_attachment"] == "PENDING" and digest["questions"] == ["Q01"]
+    assert trace["vee"]["decision_version"] == 2 and trace["vee"]["decision_at"]
+    assert any(e["reason"] == "PAUSE_SENT" and e["duration_ms"] is not None for e in events)
     reasons = [e["reason"] for e in events]
     assert reasons.count("RESUMED") == 1
     assert reasons.count("FINALIZED") == reasons.count("ISSUED") == 1
@@ -87,4 +94,16 @@ def test_m01_overview(env, sample):
     assert d["knowledge"]["matches"] == 1
     assert d["shadow"]["records"] == 2 and d["shadow"]["scored_records"] == 1
     assert d["explain"]["reserved"] == d["explain"]["provider_calls"] == 0
+    assert d["latency"]["pause_first"]["n"] == 1
+    assert d["latency"]["question"]["n"] == 1
+    assert d["latency"]["SHADOW"]["n"] == 2
+    assert d["latency"]["PAUSE_EXTRA"]["n"] == 1
+    assert d["modes"]["shadow"] == {"SHADOW": 1}
+    assert d["modes"]["knowledge"] == {"TEST_R8": 1}
+    assert d["modes"]["explain"] == {"NOT_PILOT": 1}
+    assert d["explain"]["cost"] is d["explain"]["tokens"] is None
+    assert d["missing_fields"]["explain.tokens"] == "NOT_MEASURED"
+    assert all(
+        x["observed_cases"] == x["expected_cases"] == 1 for x in d["group_coverage"].values()
+    )
     assert ops(web, synthetic=False)["vee"]["sessions"] == 0

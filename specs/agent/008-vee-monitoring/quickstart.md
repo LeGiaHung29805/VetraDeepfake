@@ -87,3 +87,25 @@ Lệnh trên chạy các bộ đối chứng, không tự ghép M01. Để lặp
 | M09 | Thiếu một nguồn, thiếu toàn DB, bản cũ, 201 dòng, trùng và lệch giờ, biên cửa sổ | Chỉ phần liên quan bị thiếu, DB mất trả 503. Có cờ cắt, thứ tự ổn định, không suy thời lượng |
 | M10 | Đọc 10 lần, chuyển mẫu/thật, mất quyền giữa hai lần làm mới, so hợp đồng và giao diện cũ | Không đổi dữ liệu. Kiểm bàn phím, màn hình 360/768/1440 px, trạng thái cũ và fallback đúng phạm vi |
 | M11 | Lỗi ghi quan sát, khôi phục giao diện cũ, đối chứng P95 ghép cặp | Không chậm PAUSE do chờ kho, không đổi nghiệp vụ. Đối chiếu riêng ngưỡng theo kế hoạch |
+
+## Chạy lại T018–T023
+
+Với Chromium, ffprobe và PostgreSQL thử theo runbook, dùng cùng một bản build trong suốt lần chạy HTTPS. Chạy từ gốc kho trong PowerShell. Các kiểm thử dùng schema tạm riêng và dọn sau khi trả kết quả. Không chạy song song với bộ tạo schema khác.
+
+```powershell
+$py = 'backend/.venv/Scripts/python.exe'
+npm.cmd --prefix frontend ci
+npm.cmd --prefix frontend run build
+$env:VETRA_BROWSER_TEST = '1'
+& $py -B -m pytest -p no:cacheprovider -q (Get-ChildItem backend/tests/test_vee_monitoring*.py).FullName backend/tests/test_vee_early_pause.py backend/tests/test_vee_session_api.py::test_two_tabs_only_one_command_and_duplicate_receipt backend/tests/test_vee_session_api.py::test_failed_job_has_no_p1 backend/tests/test_vee_local_context.py::test_q07_and_q11_do_not_displace_pause_or_consume_budget backend/tests/test_vee_risk_shadow.py backend/tests/test_vee_explain_acceptance.py backend/tests/test_vee_explain.py backend/tests/test_system_monitoring.py tests/contracts/test_monitoring_schema.py backend/tests/test_foundation_http.py backend/tests/test_browser.py::test_vee_monitoring_website backend/tests/test_browser.py::test_monitoring_website
+$env:VETRA_RISK_BENCH = '1'
+$env:VETRA_RISK_PAIRS = '160'
+foreach ($pair in '00','01','10','11') {
+    $env:VETRA_BENCH_OBSERVATIONS = $pair.Substring(0,1)
+    $env:VETRA_RISK_POOL = $pair.Substring(1,1)
+    & $py -B -m pytest -p no:cacheprovider -q -s backend/tests/test_vee_risk_benchmark.py::test_pending_pause
+    if ($LASTEXITCODE) { throw "Kiểm tra lại cấu hình $pair" }
+}
+```
+
+M09 dùng 5.001 hồ sơ và 50.001 quan sát trong PostgreSQL, kiểm lỗi mở kết nối bằng cách tiêm OperationalError vào ứng dụng thử. Không dừng PostgreSQL dùng chung. Ảnh chụp và kết quả tự động không phải số đo người duyệt của SC-01.

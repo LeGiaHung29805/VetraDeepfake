@@ -58,3 +58,7 @@ Tỷ lệ đặt trên assessment theo ENG03_10 dùng số assessment riêng có
 Mỗi nhóm báo `observed_cases` trên `expected_cases`, nguồn và độ đầy đủ. Với chỉ số theo bước cần mốc bắt đầu thu, dấu hoàn tất lô và kiểm chuỗi quan sát theo phiên bản hoặc lần xử lý. Nếu thiếu, không khẳng định 0 lần diễn ra. Đếm I/O chỉ cho lượt đã quan sát, ghi rõ phạm vi này vì mất toàn bộ một GET có thể không phát hiện được. Đối với dữ liệu trước khi có đo chỉ chiếu mốc và số đếm chứng minh được. Không chạy lại thao tác để lấp lỗ.
 
 Cấu hình tiến trình tại thời điểm đọc khác chế độ ghi lúc xử lý. Tách `configured` hiện tại theo tiến trình, `pinned` theo phiên và `effective` tại bước quan sát. Không lấy cờ hiện tại điền lịch sử. Một phiên ghim risk nhưng bị tắt lúc giao có thể chưa có dòng m18. Chỉ ghi “đã tắt”, “quá cũ”, “lỗi ghi” khi có mã tương ứng. Không suy PENDING hoặc TIMEOUT từ việc thiếu bản ghi.
+
+## Bổ sung theo T018–T023
+
+Một hồ sơ có thể xuất hiện ở nhiều chế độ nếu chế độ thay đổi. Đếm riêng từng hồ sơ trong mỗi chế độ, dùng UNKNOWN khi thiếu bằng chứng. Độ phủ nguồn đo khả năng quan sát, độc lập với tỷ lệ thành công. Khi truy vấn được m17 mà không có đặt chỗ thì vẫn quan sát được hồ sơ đó. PAUSE đầu lấy phiên bản chuyển trạng thái sớm nhất có hành động thắng PAUSE của mỗi hồ sơ, không tính GET hoặc replay. Không suy số đo từ bước luật.

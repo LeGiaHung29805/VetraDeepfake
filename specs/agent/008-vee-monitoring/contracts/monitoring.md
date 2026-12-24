@@ -76,3 +76,16 @@ Nếu còn thẻ thay thế hợp lệ, ghi MATCH cho thẻ đã trả và cờ 
 - Tách `AVAILABLE` của phiên khỏi `RESERVED`. RESERVED → DISPATCHED → ACCEPTED hoặc FALLBACK. Có thể FALLBACK trước giao hoặc sau ACCEPTED khi rút. `used_at` chỉ chứng minh máy chủ chuẩn bị trả, không chứng minh đã đọc. Trạng thái hiện tại và lịch sử ghi riêng.
 - Cho phép TIMEOUT, INVALID_GROUNDING, SCHEMA_INVALID, ADAPTER_ERROR, SOURCE_REVOKED, STALE_REVISION, DISABLED. Giữ nguyên mã đã lưu. Quá hạn nhưng chưa có xác nhận chuyển trạng thái thì nêu “quá hạn, chưa có kết quả”, không tự chuyển. Không chạy `explain.project`, `claim`, `finish`, `risk_shadow.current_report`, dịch vụ phiên hay bộ chọn KB từ monitoring.
 - Định danh người dùng, request_id, khóa lệnh, câu trả lời, prompt, variants, OTP, tên tệp, transcript, đường dẫn, hash nội dung, action_ref gốc, token, exception, số điểm và cận điểm đều bị loại khỏi phản hồi, log và bộ nhớ lưu dài hạn phía client. Không dùng mã hồ sơ, trace, issue hay định danh bất kỳ người nào làm nhãn metric.
+
+## Bổ sung ops-v3 sau duyệt
+
+Trace trả vee.digest từ toàn bộ mốc đã lược trước giới hạn 200, giữ decision_at và decision_version của quyết định gần nhất đã quan sát. Tóm tắt chỉ dùng mã an toàn, ẩn mã thẻ khi quyền không chắc chắn. Overview trả group_coverage theo nhóm, modes theo hồ sơ và chế độ từng ghi nhận, tách runtime hiện tại. explain.cost và explain.tokens là null kèm NOT_MEASURED. latency.pause_first đo đến lúc chuyển thân phản hồi PAUSE đầu cho lớp HTTP, không tính thời gian người dùng nhận hoặc đọc. Các phiên chưa đo giữ trạng thái thiếu.
+
+| Trường | Cách đọc |
+|---|---|
+| `vee.digest` | Luật đầu và gần nhất, P1 lúc PAUSE đầu, các câu chủ động, lý do dừng, lượt hoãn, kết quả tra hướng dẫn, mã thẻ còn quyền, Shadow theo revision đầu và cuối, lý do EXPLAIN, dấu gửi lại. Tối đa 3 câu và 2 mã thẻ. Không suy từ 200 dòng hiển thị |
+| `vee.modes` | Mỗi nhóm v2, knowledge, shadow, explain đếm theo hồ sơ riêng. NOT_PILOT khi EXPLAIN nằm ngoài phiên thử nghiệm, UNKNOWN khi không có bằng chứng, null khi mất nguồn bắt buộc |
+| `vee.group_coverage` | Nguồn, số hồ sơ quan sát được, số hồ sơ kỳ vọng, tính đầy đủ và lý do thiếu. Mẫu số là các hồ sơ có phiên V2. Tách độ phủ nguồn khỏi số mẫu đo thời lượng |
+| `SESSION / PAUSE_SENT` | Đo bằng đồng hồ đơn điệu từ lúc vào lớp bảo vệ HTTP tới lúc gửi thân phản hồi. Chỉ ghi khi phiên có thay đổi và hành động thắng là PAUSE. Tổng quan lấy phiên bản sớm nhất trên từng hồ sơ |
+| `SHADOW / RECORDED`, `EXPLAIN / RECORDED` | Thời gian chấm một lô hoặc tạo và kiểm đầu ra giả lập thành công. Không tăng số bản m18 hay số lượt m17 |
+| `latency` | rule, question, QUESTION_GATE, EXPLAIN_GATE, GUIDANCE, PAUSE_EXTRA, pause_first, SHADOW và EXPLAIN khi có mẫu. Một số phép đo lồng nhau. Không cộng phân vị |

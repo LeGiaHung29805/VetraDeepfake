@@ -27,6 +27,8 @@ def main():
         "OpsOverviewV3",
         "OpsTraceV3",
         "VeeMetrics",
+        "VeeDigest",
+        "VeeCoverage",
         "VeeRatio",
         "VeeSummary",
         "VeeCaseTrace",

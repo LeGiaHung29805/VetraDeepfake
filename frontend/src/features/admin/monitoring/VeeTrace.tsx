@@ -14,7 +14,31 @@ const labels: Record<string, string> = {
   SHADOW: 'Shadow',
   EXPLAIN: 'EXPLAIN',
 }
-const reasons: Record<string, string> = {
+const ruleLabels: Record<string, string> = {
+  R01: 'Tạm dừng khi có yêu cầu bí mật đủ căn cứ.',
+  R02: 'Yêu cầu chuyển tiền kèm áp lực.',
+  R03: 'Người dùng xác nhận tên người nhận khác tên người đang liên hệ trong yêu cầu thanh toán.',
+  R04: 'Yêu cầu cài ứng dụng hoặc chia sẻ màn hình kèm áp lực.',
+  R05: 'Yêu cầu trả trước kèm thúc ép.',
+  R06: 'Đề nghị thanh toán cần đối chiếu.',
+  R07: 'Kiểm lại điều kiện trả trước.',
+  R08: 'Đối chiếu nguồn yêu cầu thao tác.',
+  R09: 'Làm rõ áp lực hành động.',
+  R10: 'Người xem xác nhận khác tên, cần đối chiếu thêm.',
+  R11: 'Kiểm tra nguồn nghi ngờ.',
+  R12: 'Giữ cả hai nguồn mâu thuẫn.',
+  R13: 'Chưa có nội dung dùng được.',
+  R14: 'Chưa có quy tắc phù hợp, không bảo đảm an toàn.',
+}
+export const reasons: Record<string, string> = {
+  OVERDUE: 'Quá hạn, chưa có kết quả',
+  FALLBACK: 'Đã dùng phương án dự phòng',
+  ALREADY_KNOWN: 'Đã có dữ kiện',
+  CLOSED: 'Đã đóng câu hỏi',
+  LEGACY_UNOBSERVED: 'Phiên cũ chưa có quan sát',
+  SOURCE_UNAVAILABLE: 'Không đọc được nguồn',
+  MISS: 'Không khớp thẻ',
+  PAUSE_SENT: 'Trả cảnh báo PAUSE',
   EXPIRED: 'Quyền nguồn đã hết hạn',
   QUARANTINE: 'Nội dung đang cách ly',
   REVOKED: 'Đã thu hồi',
@@ -94,67 +118,51 @@ const risk: Record<string, string> = {
 }
 
 export function VeeHeader({ v, trace }: { v: VeeSummary; trace: Trace }) {
-  const steps = trace.events.filter((e) => e.stage === 'VEE') as (Trace['events'][number] & Step)[]
-  const rules = steps.filter((e) => e.kind === 'RULE' && e.context.winner && e.context.transition)
-  const changes = rules.filter((e, i) => i === 0 || e.context.rule !== rules[i - 1].context.rule)
-  const pause = rules.find((e) => e.context.action === 'PAUSE')
-  const extra = steps
-    .filter((e) => e.context.purpose === 'PAUSE_EXTRA' && e.context.lookup === 'MATCH')
-    .at(-1)
-  const shadow = steps.filter((e) => e.reason === 'SAVED')
-  const outside = steps.some((e) => e.reason === 'NOT_PILOT' && e.version === v.version)
-  const atPause = pause?.context.attachment
-  const p1 =
-    atPause === 'PENDING'
-      ? 'P1 còn chờ khi cảnh báo'
-      : atPause === 'ATTACHED'
-        ? 'P1 đã gắn khi cảnh báo'
-        : null
-  const questions = steps.filter((e) => e.reason === 'ISSUED' && e.context.active)
-  const stopped = steps.some((e) => e.kind === 'QUESTION' && e.reason === 'PAUSE')
-  const explain =
-    v.explain ??
-    (outside
-      ? 'Ngoài phiên thử nghiệm'
-      : trace.missing_sources.some((s) => s.startsWith('vee.explain.'))
-        ? 'Thiếu nguồn'
-        : 'Chưa ghi nhận lượt')
+  const d = v.digest
+  const rulePath = [...new Set([d?.first_rule, d?.latest_rule].filter(Boolean))].join(' → ')
+  const phase = d?.pause_attachment
+  const known = (code?: string | null) => code ? reasons[code] ?? code : null
+  const missing = (source: string) => trace.missing_sources.some(s => s.startsWith('vee.' + source + '.'))
+  const kb = d?.knowledge_reason === 'PAUSE_FIRST' ? 'Chờ đọc bổ sung'
+    : d?.lookup === 'MATCH'
+      ? (d.deferred ? 'Đọc bổ sung khớp ' : 'Khớp ') + (d.cards.join(' + ') || 'thẻ')
+      : known(d?.knowledge_reason) ?? 'Chưa có quan sát'
+  const explain = missing('explain') ? 'Thiếu nguồn EXPLAIN'
+    : known(v.explain) ?? known(d?.explain_reason) ?? 'Chưa ghi nhận lượt'
   const facts: [string, (string | null)[]][] = [
-    ['Quyết định', [changes.map((e) => e.context.rule).join(' → ')]],
-    ['Kỹ thuật', [p1, v.attachment === 'ATTACHED' ? 'P1 hiện đã gắn' : null]],
-    [
-      'Hội thoại',
-      [
-        questions.map((e) => e.context.question_id).join(', '),
-        'Đã hỏi ' + v.asked + '/3',
-        stopped ? 'Dừng hỏi vì PAUSE' : null,
-      ],
-    ],
-    [
-      'Kho ghim',
-      [
-        v.release ?? 'Chưa rõ bản kho',
-        steps.some((e) => e.reason === 'PAUSE_FIRST') ? 'Hoãn đọc thẻ lúc cảnh báo' : null,
-        extra ? 'Đọc bổ sung khớp ' + (extra.context.cards?.join(' + ') || 'thẻ') : null,
-      ],
-    ],
-    [
-      'Risk Shadow',
-      [
-        v.risk_policy ?? 'Không ghim Shadow',
-        (v.shadow_records ?? '—') + ' bản ghi',
-        ...shadow.map((e) => 'r' + e.revision + ' ' + e.context.result),
-      ],
-    ],
+    ['Quyết định', [
+      rulePath || 'Chưa đo luật',
+      v.decision_at && v.decision_version != null
+        ? 'Gần nhất · v' + v.decision_version + ' · ' + new Date(v.decision_at).toLocaleString('vi-VN')
+        : 'Chưa đo thời điểm quyết định',
+    ]],
+    ['Kỹ thuật', [
+      phase === 'PENDING' ? 'P1 còn chờ khi cảnh báo' : phase === 'ATTACHED' ? 'P1 đã gắn khi cảnh báo' : null,
+      v.attachment === 'ATTACHED' ? 'P1 đã gắn' : known(v.attachment) ?? 'Chưa đo P1',
+    ]],
+    ['Hội thoại', [
+      d?.questions.join(', ') ?? null,
+      'Đã hỏi ' + v.asked + '/3',
+      d?.stop_reason === 'PAUSE' ? 'Dừng hỏi vì PAUSE' : known(d?.stop_reason),
+    ]],
+    ['Kho ghim', [
+      v.release ?? 'Chưa rõ bản kho',
+      d?.deferred ? 'Hoãn đọc thẻ lúc cảnh báo' : null,
+      kb,
+    ]],
+    ['Risk Shadow', [
+      v.risk_policy ?? 'Không ghim Shadow',
+      (v.shadow_records ?? '—') + ' bản ghi',
+      ...Object.entries(d?.shadow_results ?? {}).map(([key, n]) => key + (n > 1 ? ' × ' + n : '')),
+      d && (v.shadow_records ?? 0) > Object.values(d.shadow_results).reduce((a, n) => a + n, 0)
+        ? 'Hiển thị dữ kiện đầu và cuối' : null,
+    ]],
     ['EXPLAIN', [explain]],
-    [
-      'Chốt hồ sơ',
-      [
-        'Phiên bản ' + v.version,
-        (v.finalizations ?? '—') + ' lượt chốt',
-        steps.some((e) => e.reason === 'RESUMED') ? 'Gửi lại không tạo phiên bản mới' : null,
-      ],
-    ],
+    ['Chốt hồ sơ', [
+      'Phiên bản ' + v.version,
+      (v.finalizations ?? '—') + ' lượt chốt',
+      d?.replayed ? 'Gửi lại không tạo phiên bản mới' : null,
+    ]],
   ]
   return (
     <section className="vee-summary" aria-label="Tóm tắt phiên Vee">
@@ -175,7 +183,7 @@ export function VeeHeader({ v, trace }: { v: VeeSummary; trace: Trace }) {
             ),
         )}
       </dl>
-      {trace.truncated && <small>Các mốc trên chỉ lấy từ phần trace đang hiển thị.</small>}
+      {trace.truncated && <small>Danh sách chỉ hiện 200 mốc đầu. Tóm tắt dùng các nguồn còn đọc được.</small>}
     </section>
   )
 }
@@ -183,14 +191,11 @@ export function VeeHeader({ v, trace }: { v: VeeSummary; trace: Trace }) {
 function describe(e: Step & { kind: string }) {
   const c = e.context
   if (e.kind === 'RULE') {
-    const why =
-      c.rule === 'R13'
-        ? 'Thiếu nội dung đủ căn cứ'
-        : c.rule === 'R01'
-          ? 'Đủ căn cứ cảnh báo về yêu cầu chia sẻ bí mật'
-          : c.template
+    const why = ruleLabels[c.rule ?? ''] ?? 'Chưa rõ lý do áp luật'
     return `${c.rule} → ${c.action} · ${why}`
   }
+  if (e.reason === 'RECORDED' && e.kind === 'SHADOW') return 'Đã đo thời gian chấm Shadow'
+  if (e.reason === 'RECORDED' && e.kind === 'EXPLAIN') return 'Đã đo diễn giải giả lập'
   if (e.kind === 'EXPLAIN' && e.reason === 'PAUSE') return 'Cảnh báo ngay, bỏ qua diễn giải'
   if (e.kind === 'EXPLAIN' && e.reason === 'UNAVAILABLE') return 'Thiếu nguồn kiểm tra EXPLAIN'
   if (e.reason === 'SAVED') return 'Đã lưu · ' + risk[c.result!]
@@ -254,7 +259,7 @@ export function VeeRow({ event }: { event: Trace['events'][number] & Step }) {
             {new Date(event.observed_at).toLocaleString('vi-VN')}
           </time>
           <span>
-            {event.duration_ms == null ? 'Chưa đo thời lượng' : event.duration_ms + ' ms'}
+            {event.duration_ms == null ? 'Chưa đo thời lượng' : event.duration_ms === 0 ? '<1 ms' : event.duration_ms + ' ms'}
           </span>
         </small>
       </details>

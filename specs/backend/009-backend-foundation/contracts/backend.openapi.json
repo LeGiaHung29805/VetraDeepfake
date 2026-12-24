@@ -16737,6 +16737,30 @@
             "title": "Runtime",
             "type": "object"
           },
+          "group_coverage": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/VeeCoverage"
+            },
+            "title": "Group Coverage",
+            "type": "object"
+          },
+          "modes": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "additionalProperties": {
+                    "type": "integer"
+                  },
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Modes",
+            "type": "object"
+          },
           "coverage": {
             "additionalProperties": {
               "$ref": "#/components/schemas/VeeRatio"
@@ -16944,6 +16968,8 @@
           "missing_sources",
           "missing_fields",
           "runtime",
+          "group_coverage",
+          "modes",
           "coverage",
           "sessions",
           "active",
@@ -17580,6 +17606,7 @@
               "CARD_GATE_CLOSED",
               "NO_ELIGIBLE_QUESTION",
               "PAUSE_FIRST",
+              "PAUSE_SENT",
               "NOT_NEEDED",
               "PRIMARY_ELIGIBLE",
               "SPECIFIC_OVER_GENERIC",
@@ -17741,6 +17768,9 @@
       "VeeSummary": {
         "additionalProperties": false,
         "properties": {
+          "digest": {
+            "$ref": "#/components/schemas/VeeDigest"
+          },
           "version": {
             "title": "Version",
             "type": "integer"
@@ -17889,6 +17919,7 @@
           }
         },
         "required": [
+          "digest",
           "version",
           "revision",
           "state",
@@ -18035,6 +18066,199 @@
           "vee"
         ],
         "title": "OpsTraceV3",
+        "type": "object"
+      },
+      "VeeDigest": {
+        "additionalProperties": false,
+        "properties": {
+          "first_rule": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Rule"
+          },
+          "latest_rule": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest Rule"
+          },
+          "pause_attachment": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pause Attachment"
+          },
+          "questions": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 3,
+            "title": "Questions",
+            "type": "array"
+          },
+          "stop_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stop Reason"
+          },
+          "deferred": {
+            "title": "Deferred",
+            "type": "boolean"
+          },
+          "lookup": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lookup"
+          },
+          "knowledge_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Knowledge Reason"
+          },
+          "cards": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 2,
+            "title": "Cards",
+            "type": "array"
+          },
+          "shadow_results": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Shadow Results",
+            "type": "object"
+          },
+          "explain_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Explain Reason"
+          },
+          "replayed": {
+            "title": "Replayed",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "first_rule",
+          "latest_rule",
+          "pause_attachment",
+          "questions",
+          "stop_reason",
+          "deferred",
+          "lookup",
+          "knowledge_reason",
+          "cards",
+          "shadow_results",
+          "explain_reason",
+          "replayed"
+        ],
+        "title": "VeeDigest",
+        "type": "object"
+      },
+      "VeeCoverage": {
+        "additionalProperties": false,
+        "properties": {
+          "source": {
+            "enum": [
+              "m15",
+              "m17",
+              "m18",
+              "m19",
+              "m17+m19"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "observed_cases": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observed Cases"
+          },
+          "expected_cases": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Cases"
+          },
+          "complete": {
+            "title": "Complete",
+            "type": "boolean"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "required": [
+          "source",
+          "observed_cases",
+          "expected_cases",
+          "complete",
+          "reason"
+        ],
+        "title": "VeeCoverage",
         "type": "object"
       }
     },

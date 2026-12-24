@@ -543,13 +543,17 @@ def dispatch_explain(db, token, test, request_id):
             )
 
         try:
+            started = perf_counter_ns()
             variants, reason = explain_response.validate(data, asyncio.run(run_fixture()))
+            elapsed = (perf_counter_ns() - started) // 1_000_000
         except TimeoutError:
             variants, reason = None, "TIMEOUT"
         except (TypeError, ValueError):
             variants, reason = None, "ADAPTER_ERROR"
         with db.begin() as c:
             explain.finish(c, *_dispatch_context(c, token, test, request_id), variants, reason)
+        if reason is None:
+            monitor.record_background("EXPLAIN", "SIMULATION", elapsed)
     except Problem:
         # A closed authorization context cannot publish. The stored attempt expires.
         return
