@@ -1,6 +1,6 @@
 # Vee · Agent 001–008
 
-**[Agent 008 · Phiếu duyệt trace M01](008-vee-monitoring/quickstart.md)** · [Đặc tả nối Vee V2 vào Backend 008](008-vee-monitoring/spec.md) · [Đối chiếu FIN19](008-vee-monitoring/research.md). Chờ duyệt, chưa đổi hành vi Vee.
+**[Agent 008 · Phiếu duyệt trace M01](008-vee-monitoring/quickstart.md)** · [Đặc tả nối Vee V2 vào Backend 008](008-vee-monitoring/spec.md) · [Đối chiếu FIN19](008-vee-monitoring/research.md). [Đã duyệt và triển khai trên localhost](../../reports/vee-monitoring.md).
 
 [Tiến độ triển khai và lệnh chạy thử lõi Vee](../../backend/app/vee/README.md) · Thiết kế R8 đã được chủ dự án duyệt.
 

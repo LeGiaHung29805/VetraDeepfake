@@ -1,6 +1,8 @@
 # Phiếu duyệt M01 · Vì sao Vee dừng hỏi khi P1 còn chờ?
 
-**Đã chạy trên localhost ngày 24/12/2026 với mã `f9b21e0`.** Vee trả PAUSE trước khi có kết quả kỹ thuật. Người xem chốt một lần. Cùng lúc, dashboard hiện hành đếm 0 lần chốt. Đây là sai lệch phạm vi nguồn, lệnh chốt đã được lưu.
+**Đã duyệt và có [bản chạy lại ops-v3](../../../reports/vee-monitoring.md).** Mở **Sức khỏe dịch vụ → Ca mẫu → Vee V2 → Truy vết hồ sơ**, rồi chọn hồ sơ Vee đã chốt. Đối chiếu bảy câu dưới đây.
+
+**Đối chứng localhost ngày 24/12/2026 với mã `f9b21e0`.** Vee trả PAUSE trước khi có kết quả kỹ thuật. Người xem chốt một lần. Cùng lúc, dashboard gốc đếm 0 lần chốt. Đây là sai lệch phạm vi nguồn, lệnh chốt đã được lưu.
 
 [Đặc tả](spec.md) · [Cách đếm](data-model.md) · [Hợp đồng đề xuất](contracts/monitoring.md) · [Công việc sau duyệt](tasks.md)
 
@@ -52,7 +54,7 @@ Không suy nguyên nhân của thẻ trống ở v0, thời điểm màn hình h
 | EXPLAIN dừng ở đâu? | Ngoài phiên pilot, không đặt chỗ |
 | Có bao nhiêu lần chốt? | Một lần ở v2. Gửi lại không tạo v3 |
 
-**Đề nghị duyệt** cách đọc trên, việc chỉ hiển thị trạng thái Shadow và cách tách nhóm Vee khỏi số cũ. Duyệt tài liệu không đồng nghĩa bật sinh tự động, phê duyệt phát hành hay gộp nhánh.
+**Đã duyệt** cách đọc trên, việc chỉ hiển thị trạng thái Shadow và cách tách nhóm Vee khỏi số cũ. Duyệt tài liệu không đồng nghĩa bật sinh tự động, phê duyệt phát hành hay gộp nhánh.
 
 ## 3. Tái lập bằng bộ kiểm hiện có
 
@@ -71,7 +73,7 @@ Lệnh trên chạy các bộ đối chứng, không tự ghép M01. Để lặp
 
 **Hồi quy đối chứng ngày 24/12.** Ba tệp trên được chạy với cờ do fixture của từng bộ quản lý trong môi trường thử. Lần đầu 18 đạt, hai ca Shadow dừng ở bước tạo schema với lỗi PostgreSQL `tuple concurrently updated`. Chạy lại riêng `test_late_disabled_and_duplicate_callbacks` và `test_web_transaction_is_released_before_shadow` đạt 2/2. Đây là 20 ca hiện hữu, chưa kiểm ops-v3.
 
-## 4. Ma trận sau duyệt · Chưa chạy cho Agent 008
+## 4. Ma trận sau duyệt · [Kết quả và giới hạn](../../../reports/vee-monitoring.md)
 
 | Mã | Tác động thử | Kết quả yêu cầu |
 |---|---|---|

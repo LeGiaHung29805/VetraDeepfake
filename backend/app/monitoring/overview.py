@@ -84,7 +84,7 @@ def services(c, a, filters):
 
 
 def case_rows(c, a, filters, after, before):
-    query = """SELECT r.request_id,r.case_ref,r.trace_id,r.synthetic,r.created_at,r.state,p.bundle_id
+    query = """SELECT r.request_id,r.case_ref,r.trace_id,r.synthetic,r.created_at,r.state,p.bundle_id,r.expires_at
         FROM analysis_requests r JOIN ku_pins p USING(request_id)
         WHERE r.org_id=:o AND r.synthetic=:syn AND r.deleted_at IS NULL AND r.expires_at>clock_timestamp()
         AND r.created_at>=:after AND r.created_at<:before AND (CAST(:m AS uuid) IS NULL OR p.bundle_id=:m)"""
@@ -165,7 +165,7 @@ def observations(c, a, filters, ids, after, before, *, limit=None, trace_id=None
     return EventBatch(result[:limit], len(data) > limit or len(old) > limit or len(result) > limit)
 
 
-def overview(c, a, filters):
+def overview(c, a, filters, *, vee_config=None):
     staff(c, a, "operator")
     generated = now()
     after, before = window(filters)
@@ -288,7 +288,33 @@ def overview(c, a, filters):
         reverse=True,
     )
 
-    return OpsOverview.model_validate(
+    model = OpsOverview
+    vee_links = {}
+    limited = False
+    if vee_config is not None:
+        from .models import OpsOverviewV3
+        from .vee_metrics import metrics
+        from .vee_trace import Sources
+
+        model = OpsOverviewV3
+        data = Sources(c, ids)
+        if case_limit or cases_unavailable:
+            data.missing["cohort"] = "SOURCE_LIMIT" if case_limit else "SOURCE_UNAVAILABLE"
+        result["vee"] = metrics(data, cases, filters.synthetic, vee_config)
+        missing.extend(data.issues())
+        limited = "SOURCE_LIMIT" in data.missing.values()
+        for item in cases:
+            protocol, session_state = data.link(item.request_id)
+            vee_links[item.request_id] = {"protocol": protocol, "vee_state": session_state}
+        links = [
+            x
+            for x in links
+            if (not filters.protocol or vee_links[x.request_id]["protocol"] == filters.protocol)
+            and (not filters.vee_state or vee_links[x.request_id]["vee_state"] == filters.vee_state)
+        ]
+        if any(x.expires_at <= now() for x in cases):
+            raise Problem(503, "COHORT_EXPIRED")
+    return model.model_validate(
         {
             **result,
             "generated_at": generated,
@@ -313,7 +339,7 @@ def overview(c, a, filters):
             },
             "current_model": dict(current) if current else None,
             "candidate_model": None,
-            "truncated": case_limit or event_limit,
+            "truncated": case_limit or event_limit or limited,
             "case_traces": [
                 {
                     "case_ref": x.case_ref,
@@ -322,6 +348,7 @@ def overview(c, a, filters):
                     "state": x.state,
                     "model_id": x.bundle_id,
                     "has_timeout": x.request_id in timed_out,
+                    **vee_links.get(x.request_id, {}),
                 }
                 for x in links[:20]
             ],

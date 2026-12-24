@@ -1,10 +1,10 @@
-# Hợp đồng đề xuất · ops-v3 trên Backend 008
+# Hợp đồng · ops-v3 trên Backend 008
 
-**Chưa có trên máy chủ.** [Mô hình](../data-model.md) · [Phiếu M01](../quickstart.md) · [Hợp đồng đang chạy](../../../backend/008-system-monitoring/contracts/monitoring.openapi.json).
+**Đã triển khai trên localhost.** [Mô hình](../data-model.md) · [Phiếu M01](../quickstart.md) · [Hợp đồng đang chạy](../../../backend/008-system-monitoring/contracts/monitoring.openapi.json).
 
 ## 1. Tương thích và quyền
 
-Giữ GET `/api/v1/admin/monitoring/overview` và GET `/api/v1/admin/monitoring/traces/{trace_id}` cùng lớp `/web`. Đề xuất `Accept: application/vnd.vetra.ops-v3+json`, `schema_version=ops-v3`, Content-Type tương ứng, `Vary: Accept`, `Cache-Control: no-store`. Giữ nguyên JSON v4.4 mặc định, wildcard và ops-v2. Chỉ trả v3 khi yêu cầu đích danh với chất lượng dương cao nhất, ưu tiên v3 nếu hòa với lựa chọn đích danh khác. Không có lựa chọn hợp lệ trả 406. Cập nhật OpenAPI và kiểm hợp đồng trước khi phát hành.
+Giữ GET `/api/v1/admin/monitoring/overview` và GET `/api/v1/admin/monitoring/traces/{trace_id}` cùng lớp `/web`. Chọn `Accept: application/vnd.vetra.ops-v3+json`, `schema_version=ops-v3`, Content-Type tương ứng, `Vary: Accept`, `Cache-Control: no-store`. Giữ nguyên JSON v4.4 mặc định, wildcard và ops-v2. Chỉ trả v3 khi yêu cầu đích danh với chất lượng dương cao nhất, ưu tiên v3 nếu hòa với lựa chọn đích danh khác. Không có lựa chọn hợp lệ trả 406. Cập nhật OpenAPI và kiểm hợp đồng trước khi phát hành.
 
 Bearer STAFF hoặc cookie STAFF HttpOnly cùng nguồn qua web, không trộn hai loại. Kiểm MFA, vai trò operator hiện hành, tổ chức do máy chủ quyết định. 401 khi hết phiên, 403 khi sai quyền, 404 cho trace ngoài tổ chức, xóa hoặc hết hạn, 422 cho tham số sai, 503 khi mất DB chung. Không nhận org_id, không mở rộng quyền case_reviewer. Kiểm lại quyền trước truy vấn và hạn trước khi trả. Từ chối trước tiếp nhận vẫn là trace 008 với `case_ref=null`, `vee=null`.
 
@@ -51,7 +51,7 @@ Mỗi dòng Vee có các trường như ví dụ. `source` là SESSION, OBSERVAT
 | SHADOW | Policy, revision, số thứ tự việc và thao tác đã lược. SAVED kèm trạng thái kết quả, DISABLED, NOT_PINNED, STALE, ACCESS_OR_VERSION, INVALID_OR_UNAVAILABLE, FAILED khi có bằng chứng. Không trả snapshot hay giá trị |
 | EXPLAIN | GATE, RESERVED, DISPATCHED, ACCEPTED, RETURNED hoặc FALLBACK. Lý do và chế độ theo mục 5. Phân biệt ACCEPTED ở đây với tiếp nhận upload |
 
-Khi có nhiều nhánh chặn, ghi nhánh thực sự kết thúc xử lý. Với phiên cũ chỉ ghi những gì có nguồn, UNKNOWN kèm LEGACY_UNOBSERVED nếu thiếu. Không tự suy rằng đã chạy qua từng điều kiện. Các lý do mới là đề xuất quan sát, không bổ sung quyết định vào Orchestrator.
+Khi có nhiều nhánh chặn, ghi nhánh thực sự kết thúc xử lý. Với phiên cũ chỉ ghi những gì có nguồn, UNKNOWN kèm LEGACY_UNOBSERVED nếu thiếu. Không tự suy rằng đã chạy qua từng điều kiện. Các lý do mới phục vụ quan sát, không bổ sung quyết định vào Orchestrator.
 
 ## 4. Kho ghim
 

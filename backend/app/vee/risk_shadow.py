@@ -32,7 +32,13 @@ def _current(c, token, test, request_id):
 
 def dispatch(db, token, test, request_id, state, scopes, hits):
     """The response has already been sent. Never hold a case lock while scoring."""
+    from ..monitoring.vee_steps import failure
+
+    def missed(reason):
+        failure(db, request_id, state, reason)
+
     if not enabled():
+        missed("DISABLED")
         return
     try:
         items = risk.snapshots(state, scopes, hits)
@@ -42,7 +48,7 @@ def dispatch(db, token, test, request_id, state, scopes, hits):
             # under the case lock. A newer non-evidence command is harmless.
             if items != _current(c, token, test, request_id) or not enabled():
                 log.info("VEE_RISK_STALE")
-                return
+                raise ValueError("STALE")
             for item, result in zip(items, results, strict=True):
                 execute(
                     c,
@@ -62,11 +68,14 @@ def dispatch(db, token, test, request_id, state, scopes, hits):
                 raise ValueError("DISABLED")
     except Problem:
         log.info("VEE_RISK_ACCESS_OR_VERSION")
-    except (KeyError, TypeError, ValueError):
+        missed("ACCESS_OR_VERSION")
+    except (KeyError, TypeError, ValueError) as exc:
+        missed(str(exc) if str(exc) in {"STALE", "DISABLED"} else "INVALID_OR_UNAVAILABLE")
         log.warning("VEE_RISK_INVALID_OR_UNAVAILABLE")
     except Exception:  # noqa: BLE001 - final isolation boundary after the response
         # Never propagate a database or scoring failure to V2 or log credentials.
         log.warning("VEE_RISK_FAILED")
+        missed("FAILED")
 
 
 def current_report(c, token, test, request_id):

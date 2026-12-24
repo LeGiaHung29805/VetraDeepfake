@@ -131,7 +131,7 @@ def _require_release(c, actor, body):
     return row
 
 
-def _restrictions(c, row):
+def _restrictions(c, row, *, expired=None):
     payload = row.payload
     prefix = namespace(row.org_id)
     ids = [
@@ -152,6 +152,8 @@ def _restrictions(c, row):
     }
     for source in payload["sources"]:
         rights = VeeSourceRights.model_validate(source["rights"])
+        if expired is not None and rights.expires_at <= now:
+            expired.add(source["id"])
         if (
             rights.source_id != source["id"]
             or not rights.display
@@ -310,11 +312,15 @@ def _card_view(card, sources):
 
 def projection(c, case, enabled, pin, scope, action):
     """Caller has checked case ownership. Every response checks current rights."""
+    from .step_context import current, kb_failure
+
     if not enabled or pin is None:
+        kb_failure("UNAVAILABLE", "DISABLED" if not enabled else "PIN_MISSING")
         return None
     try:
         with c.begin_nested():
             if not _ready(c):
+                kb_failure("UNAVAILABLE", "PIN_MISSING")
                 return None
             execute(
                 c,
@@ -335,9 +341,12 @@ def projection(c, case, enabled, pin, scope, action):
                     r=row.release_id,
                 )
             ):
+                kb_failure("UNAVAILABLE", "RIGHTS_DENIED")
                 return None
-            revoked = _restrictions(c, row)
+            expired = set()
+            revoked = _restrictions(c, row, expired=expired)
             if ("RELEASE", pin) in revoked:
+                kb_failure("REVOKED", "RELEASE_BLOCKED")
                 return None
             facts = scope.guidance_signals
             sources = {source["id"]: source for source in row.payload["sources"]}
@@ -348,14 +357,23 @@ def projection(c, case, enabled, pin, scope, action):
                     action in card["actions"]
                     and set(card["requires"]) <= facts
                     and not facts.intersection(card["blocks"])
-                    and ("CARD", card["id"]) not in revoked
-                    and not any(("SOURCE", sid) in revoked for sid in card["sources"])
                 ):
+                    blocked = ("CARD", card["id"]) in revoked
+                    if blocked or any(("SOURCE", sid) in revoked for sid in card["sources"]):
+                        if batch := current.get():
+                            batch.excluded = True
+                        if not blocked and expired.intersection(card["sources"]):
+                            kb_failure("EXPIRED", "EXPIRED")
+                        else:
+                            kb_failure("REVOKED", "CARD_BLOCKED" if blocked else "SOURCE_BLOCKED")
+                        continue
                     return {
                         "release": str(row.release_id),
                         "simulated": False,
                         "cards": [_card_view(card, sources)],
                     }
-    except (SQLAlchemyError, ValueError, TypeError, KeyError):
-        pass
+    except SQLAlchemyError:
+        kb_failure("ERROR", "READ_FAILED")
+    except (ValueError, TypeError, KeyError):
+        kb_failure("ERROR", "VALIDATION_FAILED")
     return None

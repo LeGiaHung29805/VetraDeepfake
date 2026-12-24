@@ -1,16 +1,15 @@
 # Tiếp tục train VetraDeepfake
 
 
+## 24/12/2026 · Agent 008 đã nối trace và tổng quan Vee
+
+M01 và [specs](../../specs/agent/008-vee-monitoring/spec.md) đã duyệt. Nhánh `feature/agent-008-vee-ops` từ `develop@05e4d62`. [Biên bản localhost](../../reports/vee-monitoring.md) · [Phiếu bảy câu](../../specs/agent/008-vee-monitoring/quickstart.md). Dùng m19 trên schema thử riêng, ops-v3 cho operator. Giữ mặc định v4.4 và ops-v2. Bước tiếp là chủ dự án đọc M01 và xác nhận SC-01. Chưa mở rộng sang dữ kiện thật, AUTO_MISS, nhà cung cấp, ML/DL, ASR/OCR hay phát hành.
+
 ## 24/12/2026 · Vee · Agent 002 N1–N3
 
 Nhánh `feature/agent-002-ml0` từ develop `f9b21e0`. [Kết quả M002](../../reports/vee-ml0-dev.md) · [Bảng 73 mã](../../specs/agent/metric-review.md) · [Chạy thử](../../backend/app/vee/README.md). Lời nhập qua CLI cục bộ, chat chỉ đề cử câu hỏi. API tiếp tục giới hạn theo nguồn đã duyệt. Kiểm N1–N3 đạt trên mẫu, gồm 30/30 dương, 50/50 cực tính, hành động đúng 45/45 và 100/100. Không có cuộc gọi sinh ở 002 hoặc thay đổi P1 khi sửa và rút. 298 kiểm thử Vee qua, cùng Ruff, 46 cặp schema, 42 tệp gốc, compileall training và build frontend.
 
 Tiếp theo khóa bộ kiểm độc lập theo T007-1 và T007-R8-1/2. Rà khác biệt APP ở sáu câu cũ trước khi dùng EE1, kiểm nguồn thật và độ phủ. Chưa bật ASR/OCR mới, chưa dùng bằng chứng phát triển để phát hành. Giữ nguyên checklist duyệt và phiếu NOT_RUN.
-
-## 24/12/2026 · Agent 008 chờ duyệt
-
-Nhánh `feature/agent-008-vee-monitoring` từ `develop@f9b21e0`. [Phiếu M01](../../specs/agent/008-vee-monitoring/quickstart.md) · [Đặc tả](../../specs/agent/008-vee-monitoring/spec.md) · [Kế hoạch](../../specs/agent/008-vee-monitoring/plan.md). Mẫu HTTP trên schema thử riêng đã chốt v2, khớp K06, Shadow NA và RANGE. Cùng hồ sơ trên 008 trả 0 chốt, 0 thẻ. Hồi quy nền 18 đạt, hai lỗi lúc dựng schema chạy lại đạt 2/2. Chưa triển khai. Sau duyệt bắt đầu [T001](../../specs/agent/008-vee-monitoring/tasks.md). Không kích hoạt AUTO_MISS, ML/DL, ASR/OCR hoặc nhà cung cấp.
-
 
 ## 23/12/2026 · Vee · M001-04 đạt trên mẫu
 

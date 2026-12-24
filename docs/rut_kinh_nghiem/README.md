@@ -1,6 +1,10 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
 
+## 24/12/2026 · Đọc trace Vee mà không làm thay đổi hồ sơ
+
+Một GET phiên của chủ hồ sơ có thể đánh dấu EXPLAIN đã trả hoặc chuyển sang dự phòng. Vì vậy monitoring đọc m17 trực tiếp. Khi rút sau chấp nhận, m17 thay thời điểm hoàn tất. Lưu riêng mốc chấp nhận đã lược trước khi thay thế. Đối soát 10 lượt đọc với bộ đếm, mốc dùng và trạng thái gốc. Tách bản ghi theo revision khỏi lượt chốt theo version. Playwright tìm Chromium 1259 trong khi máy có 1255. Đặt `CHROMIUM_PATH` cho tiến trình kiểm thử, chạy lại cả màn hình cũ và M01 thay vì thay bản trình duyệt của máy. [Biên bản](../../reports/vee-monitoring.md).
+
 ## 24/12/2026 · ML0 tiếng Việt
 
 Lượt đầu lệch luật 25/100 trên 007. Tách nhầm “còn” trong “trả phần còn lại”, dùng “không được kiểm tra” để phủ định PAY và thiếu thông tin công bố làm đổi luật. Tách áp lực khỏi phủ định yêu cầu, kiểm câu kề và bổ sung mã nội dung. Chạy lại cùng 100 ca khớp luật, kiểm chéo 45 ca có nhãn vai và phạm vi. Sáu nhãn APP của EE1 khác định nghĩa 003, giữ trong [chẩn đoán](../../reports/vee-ml0-dev.json). Dùng thử đảo cực tính để chắc bộ chấm bắt được sai sót.

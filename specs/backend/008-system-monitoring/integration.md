@@ -2,6 +2,12 @@
 
 Nhánh `feature/008-system-monitoring`, từ develop `742ca0d`, có snapshot phụ thuộc backend/007 chưa commit. Giữ nhánh để review. [Bằng chứng](../../../reports/backend-008.md) · [Hợp đồng máy đọc](contracts/monitoring.openapi.json).
 
+## Agent 008 · Vee V2
+
+Hai GET hỗ trợ thêm `Accept: application/vnd.vetra.ops-v3+json` trên bearer và web. [Hợp đồng](../../agent/008-vee-monitoring/contracts/monitoring.md) · [Mẫu số](../../agent/008-vee-monitoring/data-model.md) · [M01](../../../reports/vee-monitoring.md). Chọn **Sức khỏe dịch vụ → Ca mẫu → Vee V2 → Truy vết hồ sơ**. Luồng và trạng thái chỉ lọc 20 liên kết. Chốt, thẻ và EXPLAIN của 008 cũ vẫn có nhãn riêng. GET trace giới hạn 200 mốc, ưu tiên quyền hiện tại, không chạy lại Vee.
+
+Dùng m19 sau m18 trong schema thử. Bộ ghi `VETRA_VEE_MONITORING` mặc định 1, tắt bằng 0. Lỗi đo không cản lệnh nghiệp vụ. Khi cần quay lui, dùng giao diện v2 tương thích, giữ dữ liệu theo thời hạn và không downgrade. Giao diện mới thử lại v2 khi nhận 406. Không tự bật Shadow, kho, EXPLAIN hoặc nhánh mô hình bằng công tắc đo.
+
 ## API và quyền
 
 Hai GET giữ nguyên đường dẫn v4.4: `/api/v1/admin/monitoring/overview` và `/api/v1/admin/monitoring/traces/{trace_id}`. Mặc định `application/json` trả đúng Monitoring/Trace gốc; chọn `Accept: application/vnd.vetra.ops-v2+json` để nhận OpsOverview/OpsTrace. Phản hồi có Content-Type tương ứng, `Vary: Accept`, `Cache-Control: no-store`; kiểu không hỗ trợ hoặc q=0 cho mọi lựa chọn trả 406. Không đổi component đã khóa trong ENG03.

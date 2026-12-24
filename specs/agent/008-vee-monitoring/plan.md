@@ -1,6 +1,6 @@
 # Kế hoạch · Agent 008
 
-24/12/2026 · `feature/agent-008-vee-monitoring` · [Đặc tả](spec.md) · [Hồ sơ M01](quickstart.md) · [Công việc](tasks.md). Chỉ thực hiện sau duyệt.
+24/12/2026 · `feature/agent-008-vee-monitoring` · [Đặc tả](spec.md) · [Hồ sơ M01](quickstart.md) · [Công việc](tasks.md). Đã duyệt. [Bằng chứng triển khai](../../../reports/vee-monitoring.md).
 
 ## Summary
 
@@ -18,13 +18,13 @@ Giữ FastAPI, SQLAlchemy, PostgreSQL và giao diện React/TypeScript hiện h�
 | Độc lập P1 | Dùng mốc P1 đã lưu. Không ghi ngược, không dùng Shadow chọn hành động |
 | Tái lập | Khóa mốc nguồn, cờ, đầu vào, kết quả kỳ vọng và phần thiếu ở M01 |
 | Hợp đồng và quyền | Phiên bản đọc riêng, kiểm v4.4, ops-v2, ops-v3, bearer và web, chặn chéo tổ chức |
-| Nghiệm thu theo bước | Chờ duyệt thiết kế, rồi kiểm từng câu chuyện với bằng chứng riêng. Không đóng các mốc 007 và Operations |
+| Nghiệm thu theo bước | Thiết kế đã duyệt. Kiểm từng câu chuyện với bằng chứng riêng. Không đóng các mốc 007 và Operations |
 
 Rà thiết kế đáp ứng năm nguyên tắc. Bằng chứng thực thi thuộc các task còn mở.
 
 ## Project Structure
 
-1. **Nguồn và đường ghi**. Trong `backend/app/vee` lấy kết quả đã tính của phiên, luật, bộ chọn câu và thẻ. Tạo lô quan sát có số thứ tự và mã lý do tại nhánh thực thi. Với lệnh dùng savepoint riêng có giới hạn chờ trong giao dịch hiện có, không che lỗi nghiệp vụ, không ghi thành công nếu giao dịch bị hủy. Khi nhánh PAUSE cần tránh phụ thuộc mới, chuyển lô đo sang sau phản hồi và kiểm lại hồ sơ còn hiệu lực. Không khóa kho để ghi trace. Phân biệt mốc tạo phản hồi và mốc gửi thực sự.
+1. **Nguồn và đường ghi**. Trong `backend/app/vee` lấy kết quả đã tính của phiên, luật, bộ chọn câu và thẻ. Tạo lô quan sát có số thứ tự và mã lý do tại nhánh thực thi. Ghi lô sau phản hồi trong giao dịch riêng, kiểm hạn, khóa ngoại và giới hạn chờ. Chỉ dùng savepoint để bảo toàn mốc chấp nhận khi rút EXPLAIN. Không che lỗi nghiệp vụ hoặc ghi bước của lệnh đã hủy. Không khóa kho để ghi trace. Phân biệt mốc tạo phản hồi và mốc gửi thực sự.
 2. **Dữ liệu bổ sung**. Đề xuất bảng `vee_monitoring_steps` trong migration tiến tới kế tiếp, khóa theo [mô hình](data-model.md), FK hồ sơ ON DELETE CASCADE, chặn ghi muộn, chỉ cấp đọc/thêm tối thiểu. Chỉ mục theo hồ sơ, thời gian và khóa chống lặp. Mã kiểu đóng, không có cột nội dung tự do. Lỗi đo không làm đổi phản hồi. Không sửa `monitoring_events` đã khóa, không backfill bằng suy luận.
 3. **Đọc**. `backend/app/monitoring` dùng projection riêng cho ops-v3. Lọc lứa trước, truy vấn theo tập, giới hạn và hạ partial từng nguồn. Chỉ chiếu cột đã lược, tránh đưa snapshot vào ứng dụng đọc. GET monitoring không ghi telemetry nghiệp vụ. Thay đổi hợp đồng trong `specs/backend/008-system-monitoring/contracts/monitoring.openapi.json` và các bản 009 chịu ảnh hưởng khi triển khai.
 4. **Giao diện**. `frontend/src/features/admin/monitoring` thêm mục Vee V2 trong Sức khỏe dịch vụ. Hàng đầu ghi lứa, nguồn mẫu/thật, số phiên, từng chốt và hiện đã chốt. Tiếp theo là hỏi/dừng, kho, Shadow, EXPLAIN và độ trễ. Nhóm cũ ghi “Xác minh cũ” cho chốt, thẻ và explain_calls, giải thích mẫu số toàn lứa của unfinalized_cases. Ẩn số này khỏi tóm tắt Vee. Bộ lọc liên kết ghi rõ không thay mẫu số.

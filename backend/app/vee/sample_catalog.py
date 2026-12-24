@@ -23,24 +23,36 @@ class SampleKB:
     withdrawn: frozenset
     references: Mapping[str, Mapping[str, str]]
 
-    def select(self, scope, action, revoked=frozenset()):
+    def select(self, scope, action, revoked=frozenset(), *, observation=None):
         facts = scope.guidance_signals
         matches = [
             row
             for row in self.cards
-            if row["id"] not in self.withdrawn
-            and ("CARD", row["id"]) not in revoked
-            and not any(("SOURCE", source) in revoked for source in row["sources"])
-            and action in row["actions"]
+            if action in row["actions"]
             and set(row["requires"]) <= facts
             and not facts.intersection(row["blocks"])
             and (row["id"] not in INSTALL_CARDS or "INSTALL_REQUEST" in facts)
             and (row["id"] != "K08" or "EXPECTED_RECIPIENT_DIFF" in facts)
         ]
+        usable = []
+        for row in matches:
+            blocked = row["id"] in self.withdrawn or ("CARD", row["id"]) in revoked
+            if blocked or any(("SOURCE", src) in revoked for src in row["sources"]):
+                if observation is not None:
+                    observation.excluded = True
+                    observation.lookup = (
+                        "REVOKED",
+                        "CARD_BLOCKED" if blocked else "SOURCE_BLOCKED",
+                    )
+            else:
+                usable.append(row)
+        matches = usable
         ids = {row["id"] for row in matches}
         redundant = {
             generic for specific, generic in (("K23", "K01"), ("K34", "K16")) if specific in ids
         }
+        if observation is not None:
+            observation.specific = bool(ids & redundant)
         matches = tuple(row for row in matches if row["id"] not in redundant)
         if tuple(row["id"] for row in matches[:2]) in PAIRS:
             return matches[:2]

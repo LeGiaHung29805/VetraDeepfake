@@ -1,6 +1,6 @@
 # Dữ liệu và mẫu số · Agent 008
 
-[Đặc tả](spec.md) · [Hợp đồng](contracts/monitoring.md) · [M01](quickstart.md). Thiết kế đề xuất cho nguồn mới. Không sửa bảng hiện tại trong lượt duyệt.
+[Đặc tả](spec.md) · [Hợp đồng](contracts/monitoring.md) · [M01](quickstart.md). Nguồn mới là `vee_monitoring_steps` tại m19. [Bằng chứng](../../../reports/vee-monitoring.md).
 
 ## 1. Phạm vi truy vấn
 

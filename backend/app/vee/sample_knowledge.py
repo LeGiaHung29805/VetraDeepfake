@@ -7,6 +7,7 @@ from ..analysis.service import FIXTURES
 from ..storage.db import execute, one, rows
 from ..storage.transactions import Problem, lock
 from .sample_catalog import CURRENT, load_sample_kb
+from .step_context import kb_failure
 
 SAMPLE_DIGEST = "7ed1868c4a2c894766558971097da819a856790155766a6fbe16e5031b4a7ba2"
 REASONS = {"SOURCE_WITHDRAWN", "INCORRECT_CONTENT", "EXPIRED"}
@@ -39,10 +40,15 @@ def namespace(org):
 
 def projection(c, case, enabled, pin):
     if pin is None or not allowed(c, case, enabled):
+        kb_failure(
+            "UNAVAILABLE",
+            "DISABLED" if not enabled else "PIN_MISSING" if pin is None else "RIGHTS_DENIED",
+        )
         return None, frozenset()
     try:
         kb = load_sample_kb(CURRENT)
         if kb.digest != pin:
+            kb_failure("UNAVAILABLE", "PIN_MISMATCH")
             return None, frozenset()
         prefix = namespace(case.org_id)
         targets = [
@@ -61,9 +67,11 @@ def projection(c, case, enabled, pin):
             )
         if ("RELEASE", kb.release) not in revoked:
             return kb, revoked
-    except (SQLAlchemyError, OSError, ValueError, KeyError, TypeError):
-        # Case access was checked before projection; KB failure preserves local advice.
-        pass
+        kb_failure("REVOKED", "RELEASE_BLOCKED")
+    except (SQLAlchemyError, OSError):
+        kb_failure("ERROR", "READ_FAILED")
+    except (ValueError, KeyError, TypeError):
+        kb_failure("ERROR", "VALIDATION_FAILED")
     return None, frozenset()
 
 

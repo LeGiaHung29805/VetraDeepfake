@@ -47,3 +47,23 @@ def test_008_content_negotiation_and_baseline_schemas():
         assert "406" in op["responses"]
         expected = "staffCookie" if path.startswith("/web/") else "bearerAuth"
         assert op["security"] == [{expected: []}]
+
+
+def test_ops_v3_opt_in():
+    from backend.app.monitoring.models import VEE_MEDIA
+
+    assert accepts(VEE_MEDIA) == VEE_MEDIA
+    assert accepts(f"{OPS_MEDIA}, {VEE_MEDIA}") == VEE_MEDIA
+    assert accepts(f"{OPS_MEDIA}, {VEE_MEDIA};q=0") == OPS_MEDIA
+    assert not accepts("*/*")
+    with pytest.raises(Problem):
+        accepts(VEE_MEDIA + ";q=0")
+    app = create_app(engine("app", True), test=True)
+    for prefix, schema in (("", app.openapi()), ("/web", app.state.web_openapi)):
+        for path in ("overview", "traces/{trace_id}"):
+            op = schema["paths"][prefix + "/api/v1/admin/monitoring/" + path]["get"]
+            assert set(op["responses"]["200"]["content"]) == {
+                "application/json",
+                OPS_MEDIA,
+                VEE_MEDIA,
+            }

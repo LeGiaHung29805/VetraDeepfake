@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { call, ApiError, accept, monitoring, type User, type Overview, type Trace } from './api'
 import './monitoring.css'
+import { acceptV3, type Step } from './api'
+import { VeeOverview } from './VeeOverview'
+import { VeeHeader, VeeRow, states } from './VeeTrace'
 import { InferenceReadiness } from '../../../shared/InferenceReadiness'
 
 const initial = 'synthetic=true'
@@ -52,6 +55,17 @@ export function Monitoring({ user, lost }: { user: User; lost: () => void }) {
   const lostRef = useRef(lost)
   lostRef.current = lost
   selectedRef.current = selected
+  async function request<T>(path: string, signal: AbortSignal) {
+    try {
+      return await call<T>(monitoring + path, 'GET', undefined, user, undefined, acceptV3, signal)
+    } catch (error) {
+      if (!(error instanceof ApiError) || error.status !== 406 || signal.aborted) throw error
+      const url = new URL(monitoring + path, location.origin)
+      url.searchParams.delete('protocol')
+      url.searchParams.delete('vee_state')
+      return call<T>(url.pathname + url.search, 'GET', undefined, user, undefined, accept, signal)
+    }
+  }
   function clear() {
     selectedRef.current = undefined
     epoch.current++
@@ -70,38 +84,30 @@ export function Monitoring({ user, lost }: { user: User; lost: () => void }) {
     const valid = () => epoch.current === n && !controller.signal.aborted
     lock(true)
     notify('')
-    showTrace(undefined)
+    if (!id) showTrace(undefined)
     try {
-      const result = await call<Overview>(
-        monitoring + '/overview?' + next,
-        'GET',
-        undefined,
-        user,
-        undefined,
-        accept,
-        controller.signal,
-      )
+      const result = await request<Overview>('/overview?' + next, controller.signal)
       if (!valid()) return
       show(result)
       if (id) {
-        const resultTrace = await call<Trace>(
-          monitoring + '/traces/' + encodeURIComponent(id),
-          'GET',
-          undefined,
-          user,
-          undefined,
-          accept,
+        const resultTrace = await request<Trace>(
+          '/traces/' + encodeURIComponent(id),
           controller.signal,
         )
         if (valid() && selectedRef.current === id) showTrace(resultTrace)
       }
     } catch (e) {
       if (!valid()) return
-      show(undefined)
+      if (e instanceof ApiError && e.status < 500) show(undefined)
+      else show((previous) => previous && { ...previous, case_traces: [] })
       showTrace(undefined)
       select(undefined)
       if (e instanceof ApiError && [401, 403].includes(e.status)) lostRef.current()
-      notify(e instanceof ApiError ? e.message : 'Chưa kết nối được nguồn đo. Tải lại để kiểm tra.')
+      notify(
+        e instanceof ApiError && e.status < 500
+          ? e.message
+          : 'Mất kết nối. Các tổng còn hiển thị là số liệu cũ, hãy kiểm tra thời điểm cập nhật.',
+      )
     } finally {
       if (valid()) lock(false)
     }
@@ -155,6 +161,7 @@ export function Monitoring({ user, lost }: { user: User; lost: () => void }) {
     if (params.toString() === query) void load(query, undefined)
   }
   function inspect(id: string) {
+    showTrace(undefined)
     selectedRef.current = id
     select(id)
     void load(query, id)
@@ -202,6 +209,24 @@ export function Monitoring({ user, lost }: { user: User; lost: () => void }) {
           Trước thời điểm
           <input name="before" type="datetime-local" />
         </label>
+        <label>
+          Luồng trong danh sách
+          <select name="protocol" disabled={!!data && !data.vee}>
+            <option value="">Mọi luồng</option>
+            <option value="V2">Vee V2</option>
+            <option value="LEGACY">Xác minh cũ</option>
+            <option value="NONE">Chưa mở phiên</option>
+          </select>
+        </label>
+        <label>
+          Trạng thái phiên Vee
+          <select name="vee_state" disabled={!!data && !data.vee}>
+            <option value="">Mọi trạng thái</option>
+            <option value="ACTIVE">Đang mở</option>
+            <option value="STOPPED">Dừng hỏi</option>
+            <option value="FINALIZED">Đã chốt</option>
+          </select>
+        </label>
         <button className="primary" disabled={busy}>
           Áp dụng bộ lọc
         </button>
@@ -225,10 +250,18 @@ export function Monitoring({ user, lost }: { user: User; lost: () => void }) {
               Trạng thái thiếu đo không xác nhận dịch vụ đang ổn.
             </div>
           )}
+          {data.vee ? (
+            <VeeOverview v={data.vee} />
+          ) : (
+            <p className="ops-warning">
+              Máy chủ chưa hỗ trợ Vee. Đang xem số đo 008 cũ. Bộ lọc luồng và phiên Vee không áp
+              dụng.
+            </p>
+          )}
           <div className="ops-stats">
             {[
               ['cases', 'Hồ sơ'],
-              ['finalizations', 'Lần chốt'],
+              ['finalizations', 'Chốt xác minh cũ'],
               ['timeout_events', 'Sự kiện timeout'],
               ['timeout_cases', 'Ca bị timeout'],
               ['attempts', 'Lượt tiếp nhận'],
@@ -242,6 +275,11 @@ export function Monitoring({ user, lost }: { user: User; lost: () => void }) {
               </article>
             ))}
           </div>
+          <p>
+            Xác minh cũ · Khớp thẻ {number(data.counts.kb_matches)} · Gọi EXPLAIN{' '}
+            {number(data.counts.explain_calls)}. Bộ đếm chưa chốt cũ dùng toàn lứa, gồm cả hồ sơ
+            Vee.
+          </p>
           <div className="ops-sources">
             {Object.entries(data.services).map(([key, service]) => (
               <article className="panel block" key={key}>
@@ -368,7 +406,10 @@ export function Monitoring({ user, lost }: { user: User; lost: () => void }) {
             {!data.groups.length && <p>Chưa có mẫu tài nguyên hợp lệ.</p>}
           </section>
           <section className="panel block">
-            <h2>Truy vết hồ sơ</h2>
+            <h2 id="vee-cases" tabIndex={-1}>
+              Truy vết hồ sơ
+            </h2>
+            <p>Lọc luồng và trạng thái phiên chỉ thay đổi danh sách bên dưới.</p>
             <label className="setting">
               <input
                 type="checkbox"
@@ -388,6 +429,15 @@ export function Monitoring({ user, lost }: { user: User; lost: () => void }) {
                 >
                   <strong>{c.case_ref.slice(0, 8)}</strong>
                   <span>{date(c.opened_at)}</span>
+                  {c.protocol && (
+                    <span>
+                      {c.protocol === 'V2'
+                        ? 'Vee V2 · ' + states[c.vee_state!]
+                        : c.protocol === 'NONE'
+                          ? 'Chưa mở phiên'
+                          : 'Xác minh cũ'}
+                    </span>
+                  )}
                   <span>{c.has_timeout ? 'Có timeout' : 'Mở trace'} →</span>
                 </button>
               ))}
@@ -438,6 +488,7 @@ export function Monitoring({ user, lost }: { user: User; lost: () => void }) {
           <p>Đang kiểm tra quyền và tải trace…</p>
         ) : (
           <>
+            {trace.vee && <VeeHeader v={trace.vee} trace={trace} />}
             <p>
               {trace.synthetic ? 'Ca mẫu' : 'Ca thực'} · {trace.case_ref ?? 'Chưa cấp mã hồ sơ'}
             </p>
@@ -450,18 +501,26 @@ export function Monitoring({ user, lost }: { user: User; lost: () => void }) {
             <p>
               Quan sát · {date(trace.as_of)} {trace.partial ? '· Chưa đầy đủ' : ''}
             </p>
-            <ol>
-              {trace.events.map((event) => (
-                <li key={event.event_id}>
-                  <strong>
-                    {stages[event.stage]} · {kinds[event.kind]}
-                  </strong>
-                  <p>
-                    {date(event.observed_at)}
-                    {event.duration_ms != null ? ' · ' + number(event.duration_ms) + ' ms' : ''}
-                  </p>
-                </li>
-              ))}
+
+            {!!trace.missing_sources.length && (
+              <p className="ops-warning">Thiếu nguồn · {trace.missing_sources.join(', ')}</p>
+            )}
+            <ol className={trace.vee ? 'vee-timeline' : ''}>
+              {trace.events.map((event) =>
+                event.stage === 'VEE' ? (
+                  <VeeRow key={event.event_id} event={event as typeof event & Step} />
+                ) : (
+                  <li key={event.event_id} className="ops-system-event">
+                    <strong>
+                      {stages[event.stage]} · {kinds[event.kind]}
+                    </strong>
+                    <p>
+                      {date(event.observed_at)}
+                      {event.duration_ms != null ? ' · ' + number(event.duration_ms) + ' ms' : ''}
+                    </p>
+                  </li>
+                ),
+              )}
             </ol>
             {trace.truncated && <p>Đang hiển thị 200 sự kiện đầu.</p>}
           </>

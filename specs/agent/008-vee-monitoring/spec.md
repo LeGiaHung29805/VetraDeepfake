@@ -1,10 +1,10 @@
 # Agent 008 · Theo dõi từng bước của Vee V2 trên dashboard Backend 008
 
-**Chờ chủ dự án duyệt** · 24/12/2026 · `feature/agent-008-vee-monitoring` từ `develop@f9b21e0`. Chưa triển khai.
+**Đã duyệt M01 và Agent 008** · 24/12/2026 · Bản duyệt `3830450`. Triển khai trên `feature/agent-008-vee-ops` từ `develop@05e4d62`. [Biên bản localhost](../../../reports/vee-monitoring.md).
 
 **[Đọc hồ sơ mẫu trước](quickstart.md)** · [Đối chiếu FIN19](research.md) · [Mô hình và cách đếm](data-model.md) · [Hợp đồng](contracts/monitoring.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md)
 
-Người vận hành cần giải thích được một cảnh báo chỉ từ trang **Sức khỏe dịch vụ**. Với hồ sơ đã thử, Vee đã chốt và trả thẻ. Trang hiện báo chưa chốt và không có thẻ. Đề xuất giữ một dashboard, bổ sung dòng thời gian Vee và các chỉ số có thể kiểm lại trên cùng lứa hồ sơ.
+Người vận hành cần giải thích được một cảnh báo chỉ từ trang **Sức khỏe dịch vụ**. Với hồ sơ đã thử, Vee đã chốt và trả thẻ. Ở mốc đối chứng, trang báo chưa chốt và không có thẻ. Đề xuất giữ một dashboard, bổ sung dòng thời gian Vee và các chỉ số có thể kiểm lại trên cùng lứa hồ sơ.
 
 ## User Scenarios & Testing
 

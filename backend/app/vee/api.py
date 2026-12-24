@@ -6,6 +6,7 @@ from fastapi import BackgroundTasks, Request
 from pydantic import ValidationError
 
 from ..access.http import user_transaction
+from ..monitoring.vee_steps import observe
 from ..storage.transactions import Problem
 from . import risk_shadow, service
 from .api_models import VeeCommandInput, VeeSessionView, VeeStart
@@ -36,9 +37,13 @@ def mount(
 
         return defer
 
-    def run(access, operation, request_id, *args, **options):
+    def run(access, background, operation, request_id, *args, **options):
         try:
-            return operation(
+            return observe(
+                db,
+                background,
+                request_id,
+                operation,
                 access.connection,
                 access.actor,
                 request_id,
@@ -61,6 +66,7 @@ def mount(
     ):
         return run(
             access,
+            background,
             service.start,
             request_id,
             request.headers["idempotency-key"],
@@ -69,9 +75,18 @@ def mount(
         )
 
     @router.get(PATH, response_model=VeeSessionView)
-    def read_vee_session(request_id: UUID, access: Access, include_pause_knowledge: bool = False):
+    def read_vee_session(
+        request_id: UUID,
+        access: Access,
+        background: BackgroundTasks,
+        include_pause_knowledge: bool = False,
+    ):
         return run(
-            access, service.read, request_id, include_pause_knowledge=include_pause_knowledge
+            access,
+            background,
+            service.read,
+            request_id,
+            include_pause_knowledge=include_pause_knowledge,
         )
 
     @router.post(PATH + "/commands", response_model=VeeSessionView)
@@ -89,6 +104,7 @@ def mount(
 
         return run(
             access,
+            background,
             service.command,
             request_id,
             request.headers["idempotency-key"],
@@ -98,5 +114,5 @@ def mount(
         )
 
     @router.post(PATH + "/explanation/withdraw", response_model=VeeSessionView)
-    def withdraw_vee_explanation(request_id: UUID, access: Access):
-        return run(access, service.withdraw_explain, request_id)
+    def withdraw_vee_explanation(request_id: UUID, access: Access, background: BackgroundTasks):
+        return run(access, background, service.withdraw_explain, request_id)

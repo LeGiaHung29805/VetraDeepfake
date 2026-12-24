@@ -257,21 +257,29 @@ def create_app(
     )
     media.mount(user_api, db, test, token)
     verification.mount(user_api, db, test, token)
-    vee.mount(
-        user_api,
-        db,
-        test,
-        sample_kb=vee_v2_samples and os.environ.get("VETRA_VEE_V2_SAMPLE_KB") == "1",
-        published_kb=os.environ.get("VETRA_VEE_PUBLISHED_KB") == "1",
-        risk_local=vee_v2_samples
+    vee_config = {
+        "sample_kb": vee_v2_samples and os.environ.get("VETRA_VEE_V2_SAMPLE_KB") == "1",
+        "published_kb": os.environ.get("VETRA_VEE_PUBLISHED_KB") == "1",
+        "risk_local": vee_v2_samples
         and (test or origin.partition("://")[2].split(":")[0] in {"localhost", "127.0.0.1"}),
-        explain_enabled=(
+        "explain_enabled": (
             vee_v2_samples
             and os.environ.get("VETRA_VEE_EXPLAIN_SIMULATION") == "1"
             and os.environ.get("VETRA_VEE_PUBLISHED_KB") != "1"
             and (test or origin.partition("://")[2].split(":")[0] in {"localhost", "127.0.0.1"})
         ),
-    )
+    }
+    api.state.vee_runtime = {
+        "v2": "V2" if vee_v2_samples else "DISABLED",
+        "knowledge": "PUBLISHED"
+        if vee_config["published_kb"]
+        else "TEST_R8"
+        if vee_config["sample_kb"]
+        else "DISABLED",
+        "explain": "SIMULATION" if vee_config["explain_enabled"] else "DISABLED",
+        "risk_local": "ON" if vee_config["risk_local"] else "OFF",
+    }
+    vee.mount(user_api, db, test, **vee_config)
     api.include_router(user_api)
     http_contracts.include_web(api, user_api)
 

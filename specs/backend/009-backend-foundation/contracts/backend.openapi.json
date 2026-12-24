@@ -2614,6 +2614,48 @@
             }
           },
           {
+            "name": "protocol",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "V2",
+                    "LEGACY",
+                    "NONE"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Protocol"
+            }
+          },
+          {
+            "name": "vee_state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "ACTIVE",
+                    "FINALIZED",
+                    "STOPPED"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Vee State"
+            }
+          },
+          {
             "name": "accept",
             "in": "header",
             "required": false,
@@ -2642,6 +2684,11 @@
               "application/vnd.vetra.ops-v2+json": {
                 "schema": {
                   "$ref": "#/components/schemas/OpsOverview"
+                }
+              },
+              "application/vnd.vetra.ops-v3+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpsOverviewV3"
                 }
               }
             }
@@ -2735,6 +2782,11 @@
               "application/vnd.vetra.ops-v2+json": {
                 "schema": {
                   "$ref": "#/components/schemas/OpsTrace"
+                }
+              },
+              "application/vnd.vetra.ops-v3+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpsTraceV3"
                 }
               }
             }
@@ -16561,6 +16613,1429 @@
           "op"
         ],
         "title": "VeeFinalizeInput"
+      },
+      "VeeCaseTrace": {
+        "additionalProperties": false,
+        "properties": {
+          "case_ref": {
+            "format": "uuid",
+            "title": "Case Ref",
+            "type": "string"
+          },
+          "trace_id": {
+            "format": "uuid",
+            "title": "Trace Id",
+            "type": "string"
+          },
+          "opened_at": {
+            "format": "date-time",
+            "title": "Opened At",
+            "type": "string"
+          },
+          "state": {
+            "title": "State",
+            "type": "string"
+          },
+          "model_id": {
+            "format": "uuid",
+            "title": "Model Id",
+            "type": "string"
+          },
+          "has_timeout": {
+            "title": "Has Timeout",
+            "type": "boolean"
+          },
+          "protocol": {
+            "anyOf": [
+              {
+                "enum": [
+                  "V2",
+                  "LEGACY",
+                  "NONE"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Protocol"
+          },
+          "vee_state": {
+            "anyOf": [
+              {
+                "enum": [
+                  "ACTIVE",
+                  "FINALIZED",
+                  "STOPPED"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vee State"
+          }
+        },
+        "required": [
+          "case_ref",
+          "trace_id",
+          "opened_at",
+          "state",
+          "model_id",
+          "has_timeout",
+          "protocol",
+          "vee_state"
+        ],
+        "title": "VeeCaseTrace",
+        "type": "object"
+      },
+      "VeeMetrics": {
+        "additionalProperties": false,
+        "properties": {
+          "availability": {
+            "enum": [
+              "AVAILABLE",
+              "NO_DATA",
+              "PARTIAL",
+              "UNAVAILABLE"
+            ],
+            "title": "Availability",
+            "type": "string"
+          },
+          "observed_through": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observed Through"
+          },
+          "missing_sources": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Missing Sources",
+            "type": "array"
+          },
+          "missing_fields": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Missing Fields",
+            "type": "object"
+          },
+          "runtime": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Runtime",
+            "type": "object"
+          },
+          "coverage": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/VeeRatio"
+            },
+            "title": "Coverage",
+            "type": "object"
+          },
+          "sessions": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sessions"
+          },
+          "active": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Active"
+          },
+          "stopped": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stopped"
+          },
+          "finalized_now": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finalized Now"
+          },
+          "finalizations": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finalizations"
+          },
+          "finalized_cases": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finalized Cases"
+          },
+          "never_finalized": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Never Finalized"
+          },
+          "reopens": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reopens"
+          },
+          "questions": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "integer"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Questions"
+          },
+          "decisions": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "integer"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decisions"
+          },
+          "stop_reasons": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "integer"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stop Reasons"
+          },
+          "knowledge": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "integer"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Knowledge"
+          },
+          "shadow": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "integer"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shadow"
+          },
+          "explain": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Explain"
+          },
+          "latency": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/OpsDistribution"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latency"
+          }
+        },
+        "required": [
+          "availability",
+          "observed_through",
+          "missing_sources",
+          "missing_fields",
+          "runtime",
+          "coverage",
+          "sessions",
+          "active",
+          "stopped",
+          "finalized_now",
+          "finalizations",
+          "finalized_cases",
+          "never_finalized",
+          "reopens",
+          "questions",
+          "decisions",
+          "stop_reasons",
+          "knowledge",
+          "shadow",
+          "explain",
+          "latency"
+        ],
+        "title": "VeeMetrics",
+        "type": "object"
+      },
+      "VeeRatio": {
+        "additionalProperties": false,
+        "properties": {
+          "numerator": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Numerator"
+          },
+          "denominator": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Denominator"
+          },
+          "ratio": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ratio"
+          }
+        },
+        "required": [
+          "numerator",
+          "denominator",
+          "ratio"
+        ],
+        "title": "VeeRatio",
+        "type": "object"
+      },
+      "OpsOverviewV3": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": "ops-v3",
+            "default": "ops-v3",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "generated_at": {
+            "format": "date-time",
+            "title": "Generated At",
+            "type": "string"
+          },
+          "as_of": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "As Of"
+          },
+          "partial": {
+            "title": "Partial",
+            "type": "boolean"
+          },
+          "missing_sources": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Missing Sources",
+            "type": "array"
+          },
+          "missing_fields": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Missing Fields",
+            "type": "object"
+          },
+          "window": {
+            "$ref": "#/components/schemas/OpsWindow"
+          },
+          "services": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/OpsService"
+            },
+            "propertyNames": {
+              "enum": [
+                "api",
+                "worker"
+              ]
+            },
+            "title": "Services",
+            "type": "object"
+          },
+          "counts": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Counts",
+            "type": "object"
+          },
+          "denominators": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Denominators",
+            "type": "object"
+          },
+          "latency": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/OpsDistribution"
+            },
+            "propertyNames": {
+              "enum": [
+                "wait",
+                "process",
+                "total"
+              ]
+            },
+            "title": "Latency",
+            "type": "object"
+          },
+          "coverage": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/OpsCoverage"
+            },
+            "propertyNames": {
+              "enum": [
+                "visual",
+                "audio",
+                "sync"
+              ]
+            },
+            "title": "Coverage",
+            "type": "object"
+          },
+          "groups": {
+            "items": {
+              "$ref": "#/components/schemas/OpsResourceGroup"
+            },
+            "title": "Groups",
+            "type": "array"
+          },
+          "current_model": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OpsModelRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "candidate_model": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OpsModelRef"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "case_traces": {
+            "items": {
+              "$ref": "#/components/schemas/VeeCaseTrace"
+            },
+            "title": "Case Traces",
+            "type": "array"
+          },
+          "case_traces_truncated": {
+            "title": "Case Traces Truncated",
+            "type": "boolean"
+          },
+          "truncated": {
+            "default": false,
+            "title": "Truncated",
+            "type": "boolean"
+          },
+          "vee": {
+            "$ref": "#/components/schemas/VeeMetrics"
+          }
+        },
+        "required": [
+          "generated_at",
+          "as_of",
+          "partial",
+          "missing_sources",
+          "missing_fields",
+          "window",
+          "services",
+          "counts",
+          "denominators",
+          "latency",
+          "coverage",
+          "groups",
+          "current_model",
+          "case_traces",
+          "case_traces_truncated",
+          "vee"
+        ],
+        "title": "OpsOverviewV3",
+        "type": "object"
+      },
+      "StepContext": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "anyOf": [
+              {
+                "enum": [
+                  "VERIFY",
+                  "PAUSE",
+                  "NO_MATCH",
+                  "INSUFFICIENT"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Action"
+          },
+          "rule": {
+            "anyOf": [
+              {
+                "pattern": "^R(0[1-9]|1[0-4])$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Rule"
+          },
+          "template": {
+            "anyOf": [
+              {
+                "enum": [
+                  "BASE_PAUSE",
+                  "BASE_VERIFY",
+                  "BASE_INSUFFICIENT",
+                  "BASE_NO_MATCH",
+                  "SHARED_STOP",
+                  "AUTH_NOW",
+                  "PAID_STOP",
+                  "APP_DONE",
+                  "MISMATCH_NOW",
+                  "PAY_NOW",
+                  "SOURCE_CHECK",
+                  "DENIAL",
+                  "PAID_VERIFY",
+                  "APP_REVIEW",
+                  "PAY_CHECK"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Template"
+          },
+          "rank": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Rank"
+          },
+          "winner": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Winner"
+          },
+          "attachment": {
+            "anyOf": [
+              {
+                "enum": [
+                  "PENDING",
+                  "ATTACHED",
+                  "UNAVAILABLE"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Attachment"
+          },
+          "question_id": {
+            "anyOf": [
+              {
+                "pattern": "^Q(0[1-9]|1[0-9])$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Question Id"
+          },
+          "issue": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Issue"
+          },
+          "active": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Active"
+          },
+          "asked": {
+            "anyOf": [
+              {
+                "maximum": 3,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Asked"
+          },
+          "purpose": {
+            "anyOf": [
+              {
+                "enum": [
+                  "GUIDANCE",
+                  "PAUSE_EXTRA",
+                  "QUESTION_GATE",
+                  "EXPLAIN_GATE"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Purpose"
+          },
+          "lookup": {
+            "anyOf": [
+              {
+                "enum": [
+                  "NOT_RUN",
+                  "MATCH",
+                  "HINT",
+                  "MISS",
+                  "REVOKED",
+                  "EXPIRED",
+                  "QUARANTINE",
+                  "UNAVAILABLE",
+                  "ERROR",
+                  "UNKNOWN"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Lookup"
+          },
+          "release": {
+            "anyOf": [
+              {
+                "enum": [
+                  "TEST_R8",
+                  "TEST_R7",
+                  "PUBLISHED",
+                  "EXPLAIN_PAY_V1"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Release"
+          },
+          "cards": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 2,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Cards"
+          },
+          "card_count": {
+            "anyOf": [
+              {
+                "maximum": 2,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Card Count"
+          },
+          "excluded": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Excluded"
+          },
+          "policy": {
+            "anyOf": [
+              {
+                "const": "VETRA_RISK_1.0",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Policy"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "enum": [
+                  "NA",
+                  "BASE_ONLY",
+                  "EXACT",
+                  "RANGE",
+                  "CONFLICT"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Result"
+          },
+          "mode": {
+            "anyOf": [
+              {
+                "enum": [
+                  "SHADOW",
+                  "DISABLED",
+                  "SIMULATION",
+                  "V2",
+                  "UNKNOWN"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Mode"
+          },
+          "operation_index": {
+            "anyOf": [
+              {
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Operation Index"
+          },
+          "transition": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Transition"
+          }
+        },
+        "title": "StepContext",
+        "type": "object"
+      },
+      "VeeEvent": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "SESSION",
+              "TECHNICAL",
+              "RULE",
+              "QUESTION",
+              "KNOWLEDGE",
+              "SHADOW",
+              "EXPLAIN"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "OK",
+              "SKIPPED",
+              "DEFERRED",
+              "PENDING",
+              "FALLBACK",
+              "ERROR",
+              "UNKNOWN"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "reason": {
+            "enum": [
+              "STARTED",
+              "RESUMED",
+              "STOPPED",
+              "FINALIZED",
+              "REOPENED",
+              "UPDATED",
+              "RECORDED",
+              "PENDING",
+              "ATTACHED",
+              "UNAVAILABLE",
+              "ISSUED",
+              "ANSWERED",
+              "SKIPPED_BY_USER",
+              "REPLACED",
+              "RETRACTED",
+              "PAUSE",
+              "USER_STOP",
+              "LIMIT_REACHED",
+              "ALREADY_KNOWN",
+              "CONFLICT",
+              "CARD_GATE_CLOSED",
+              "NO_ELIGIBLE_QUESTION",
+              "PAUSE_FIRST",
+              "NOT_NEEDED",
+              "PRIMARY_ELIGIBLE",
+              "SPECIFIC_OVER_GENERIC",
+              "ALLOWED_PAIR",
+              "QUESTION_ONLY",
+              "NEEDS_EVIDENCE",
+              "NO_CARD",
+              "CARD_BLOCKED",
+              "SOURCE_BLOCKED",
+              "RELEASE_BLOCKED",
+              "DISABLED",
+              "PIN_MISSING",
+              "PIN_MISMATCH",
+              "RIGHTS_DENIED",
+              "READ_FAILED",
+              "VALIDATION_FAILED",
+              "LEGACY_UNOBSERVED",
+              "SOURCE_UNAVAILABLE",
+              "SAVED",
+              "NOT_PINNED",
+              "STALE",
+              "ACCESS_OR_VERSION",
+              "INVALID_OR_UNAVAILABLE",
+              "FAILED",
+              "AVAILABLE",
+              "NOT_PILOT",
+              "NOT_REQUESTED",
+              "INELIGIBLE",
+              "RESERVED",
+              "DISPATCHED",
+              "ACCEPTED",
+              "RETURNED",
+              "TIMEOUT",
+              "INVALID_GROUNDING",
+              "SCHEMA_INVALID",
+              "ADAPTER_ERROR",
+              "SOURCE_REVOKED",
+              "STALE_REVISION",
+              "ALREADY_RESERVED",
+              "ALREADY_FINALIZED",
+              "OPEN_QUESTION",
+              "NOT_VERIFY",
+              "MATCH",
+              "REVOKED",
+              "ERROR",
+              "MISS",
+              "HINT",
+              "QUARANTINE",
+              "EXPIRED",
+              "OVERDUE",
+              "CLOSED",
+              "ELIGIBLE",
+              "CARD_GATE_OPEN",
+              "NOT_RUN"
+            ],
+            "title": "Reason",
+            "type": "string"
+          },
+          "work_index": {
+            "anyOf": [
+              {
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Work Index"
+          },
+          "duration_ms": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Duration Ms"
+          },
+          "context": {
+            "$ref": "#/components/schemas/StepContext"
+          },
+          "stage": {
+            "const": "VEE",
+            "default": "VEE",
+            "title": "Stage",
+            "type": "string"
+          },
+          "source": {
+            "enum": [
+              "SESSION",
+              "OBSERVATION",
+              "SHADOW",
+              "EXPLAIN"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "event_id": {
+            "format": "uuid",
+            "title": "Event Id",
+            "type": "string"
+          },
+          "observed_at": {
+            "format": "date-time",
+            "title": "Observed At",
+            "type": "string"
+          },
+          "duration_reason": {
+            "anyOf": [
+              {
+                "const": "NOT_MEASURED",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Reason"
+          },
+          "version": {
+            "minimum": 0,
+            "title": "Version",
+            "type": "integer"
+          },
+          "revision": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revision"
+          }
+        },
+        "required": [
+          "kind",
+          "status",
+          "reason",
+          "context",
+          "source",
+          "event_id",
+          "observed_at",
+          "duration_reason",
+          "version",
+          "revision"
+        ],
+        "title": "VeeEvent",
+        "type": "object"
+      },
+      "VeeSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          },
+          "revision": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revision"
+          },
+          "state": {
+            "enum": [
+              "ACTIVE",
+              "FINALIZED",
+              "STOPPED"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "asked": {
+            "title": "Asked",
+            "type": "integer"
+          },
+          "finalizations": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finalizations"
+          },
+          "attachment": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Attachment"
+          },
+          "action": {
+            "anyOf": [
+              {
+                "enum": [
+                  "VERIFY",
+                  "PAUSE",
+                  "NO_MATCH",
+                  "INSUFFICIENT"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Action"
+          },
+          "decision_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision At"
+          },
+          "decision_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision Version"
+          },
+          "release": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Release"
+          },
+          "risk_policy": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Risk Policy"
+          },
+          "shadow_records": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shadow Records"
+          },
+          "explain": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Explain"
+          },
+          "profile": {
+            "anyOf": [
+              {
+                "const": "ENG03_44",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Profile"
+          }
+        },
+        "required": [
+          "version",
+          "revision",
+          "state",
+          "asked",
+          "finalizations",
+          "attachment",
+          "action",
+          "decision_at",
+          "decision_version",
+          "release",
+          "risk_policy",
+          "shadow_records",
+          "explain",
+          "profile"
+        ],
+        "title": "VeeSummary",
+        "type": "object"
+      },
+      "OpsTraceV3": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": "ops-v3",
+            "default": "ops-v3",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "trace_id": {
+            "format": "uuid",
+            "title": "Trace Id",
+            "type": "string"
+          },
+          "case_ref": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Case Ref"
+          },
+          "synthetic": {
+            "title": "Synthetic",
+            "type": "boolean"
+          },
+          "generated_at": {
+            "format": "date-time",
+            "title": "Generated At",
+            "type": "string"
+          },
+          "as_of": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "As Of"
+          },
+          "partial": {
+            "title": "Partial",
+            "type": "boolean"
+          },
+          "missing_sources": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Missing Sources",
+            "type": "array"
+          },
+          "pins": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OpsTracePins"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "events": {
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/OpsTraceEvent"
+                },
+                {
+                  "$ref": "#/components/schemas/VeeEvent"
+                }
+              ]
+            },
+            "title": "Events",
+            "type": "array"
+          },
+          "truncated": {
+            "title": "Truncated",
+            "type": "boolean"
+          },
+          "protocol": {
+            "anyOf": [
+              {
+                "enum": [
+                  "V2",
+                  "LEGACY",
+                  "NONE"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Protocol"
+          },
+          "vee": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VeeSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "trace_id",
+          "case_ref",
+          "synthetic",
+          "generated_at",
+          "as_of",
+          "partial",
+          "missing_sources",
+          "pins",
+          "events",
+          "truncated",
+          "protocol",
+          "vee"
+        ],
+        "title": "OpsTraceV3",
+        "type": "object"
       }
     },
     "securitySchemes": {
