@@ -2,6 +2,8 @@
 
 24/12/2026 · Bản được duyệt [3830450](https://github.com/LeGiaHung29805/VetraDeepfake/tree/3830450/specs/agent/008-vee-monitoring) · [Phiếu bảy câu](../specs/agent/008-vee-monitoring/quickstart.md) · [Hợp đồng](../specs/agent/008-vee-monitoring/contracts/monitoring.md) · [Công việc](../specs/agent/008-vee-monitoring/tasks.md)
 
+**Cập nhật P95 sau T023** · [Phân tích hai lần vượt 10%, tối ưu và kiểm lại ba vòng](vee-pause-stability.md). Đã đạt 12/12 phép so. Bảng hai kết nối bên dưới là kết quả trước tối ưu, được giữ để đối chiếu.
+
 ## T018–T023 · Kiểm tra sau hoàn thiện
 
 24/12/2026 · Nhánh `feature/agent-008-vee-completion` từ `develop@327d091`. [Kế hoạch](../specs/agent/008-vee-monitoring/tasks.md) · [Các lệnh tái lập](../specs/agent/008-vee-monitoring/quickstart.md) · [Hợp đồng đọc](../specs/agent/008-vee-monitoring/contracts/monitoring.md).

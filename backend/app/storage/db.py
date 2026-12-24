@@ -1,4 +1,6 @@
 import os
+from contextlib import contextmanager
+from contextvars import ContextVar
 from functools import lru_cache
 from pathlib import Path
 
@@ -6,14 +8,33 @@ from dotenv import dotenv_values
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import make_url
 
+_command_settings = ContextVar("command_settings", default=None)
+
+
+@contextmanager
+def command_settings():
+    """Reuse only requested file-backed values for the lifetime of one command."""
+    values = {}
+    token = _command_settings.set(values)
+    try:
+        yield
+    finally:
+        values.clear()
+        _command_settings.reset(token)
+
 
 def setting(name, test=False):
     k = ("VETRA_TEST_" if test else "VETRA_") + name
     value = os.environ.get(k)
     if not value and "LOCALAPPDATA" in os.environ:
+        values = _command_settings.get()
+        if values is not None and k in values:
+            return values[k]
         value = dotenv_values(
             Path(os.environ["LOCALAPPDATA"]) / "VetraDeepfake/postgres/local.env"
         ).get(k)
+        if values is not None and value:
+            values[k] = value
     if not value:
         raise RuntimeError(f"Missing {k}")
     return value

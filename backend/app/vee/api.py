@@ -116,3 +116,14 @@ def mount(
     @router.post(PATH + "/explanation/withdraw", response_model=VeeSessionView)
     def withdraw_vee_explanation(request_id: UUID, access: Access, background: BackgroundTasks):
         return run(access, background, service.withdraw_explain, request_id)
+
+    # Restrict the shared checkout to these endpoints, all using Access. Derive
+    # matching from registered routes so a similar prefix cannot opt out of the gate.
+    endpoints = {start_vee_session, read_vee_session, command_vee_session, withdraw_vee_explanation}
+    routes = [r for r in router.routes if getattr(r, "endpoint", None) in endpoints]
+
+    def checks_recovery_in_transaction(method, path):
+        path = path.removeprefix("/web")
+        return any(method in r.methods and r.path_regex.fullmatch(path) for r in routes)
+
+    return checks_recovery_in_transaction

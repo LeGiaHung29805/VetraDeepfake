@@ -46,7 +46,7 @@
 - [x] T020 [US2] Tách cấu hình hiện tại và chế độ đã quan sát, độ phủ mỗi nhóm, chi phí và token chưa đo. Kiểm M02, M03, M06, M10 và hợp đồng ops-v3.
 - [x] T021 [US2] Đo riêng lần trả PAUSE đầu, giữ phân vị từng bước, mẫu thiếu và lý do. Kiểm M01, M04, M11.
 - [x] T022 Chạy lại M01–M11 trên localhost, kiểm mất kết nối DB, biên PostgreSQL 5.001 hồ sơ và 50.001 hàng, giao diện HTTPS ở ba kích thước.
-- [x] T023 Đo lại P95 bốn cấu hình M001-04 và đối chiếu SC-01–06, lưu bằng chứng và phần chưa đo trong reports/vee-monitoring.md.
+- [x] T023 Đo lại P95 bốn cấu hình M001-04 và đối chiếu SC-01–06, lưu bằng chứng và phần chưa đo trong reports/vee-monitoring.md. [Kiểm lại P95 sau tối ưu](../../../reports/vee-pause-stability.md).
 
 ## Phụ thuộc và cách chia việc
 
