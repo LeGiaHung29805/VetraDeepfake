@@ -36,8 +36,8 @@
     "keys": "860f1f87a52cec9426c3a9e979e49d50865a11801ef9a269897395cc3bcfc11d"
   },
   "backend/tests/test_vee_auto_miss.py": {
-    "count": 25,
-    "keys": "27bcac2370d1c38c8127dfd16949eb641cb7a16163feb1e1dea6eb4bb0d58ea8"
+    "count": 28,
+    "keys": "2ca3d4bf0a7de92da16f0e9f1f948b186cdb6993028d8060932b22ce27351be5"
   },
   "backend/tests/test_vee_auto_stability.py": {
     "count": 9,

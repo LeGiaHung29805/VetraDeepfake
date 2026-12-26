@@ -2,13 +2,13 @@
 
 ## Bổ sung D08
 
-[Chờ review](../review-rag-llm-ci.md) · [RAG-01 đến RAG-06](retrieval-contract.md). Bắt buộc kiểm quyền và độ đầy đủ trước MISS/NO_CARD. Nguồn bị rút, lỗi đọc và thiếu dữ kiện có kết quả riêng. Giữ nguyên luồng hỏi, thẻ có quyền và PAUSE.
+[Đã duyệt ngày 27/12/2026](../review-rag-llm-ci.md) · [RAG-01 đến RAG-06](retrieval-contract.md). Bắt buộc kiểm quyền và độ đầy đủ trước MISS/NO_CARD. Nguồn bị rút, lỗi đọc và thiếu dữ kiện có kết quả riêng. Giữ nguyên luồng hỏi, thẻ có quyền và PAUSE.
 
 [Giám sát trong 001](../001-agent-orchestration/implementation-review.md#một-nơi-điều-phối) · 005 cung cấp bằng chứng. 001 kiểm phạm vi và điều kiện trước khi sử dụng. HINT chỉ quay về 004 một lần trên cùng trạng thái.
 
 ## Phạm vi hiện có
 
-**Bản bổ sung để review** · [KB-01–03 · Tra kho và quyền nguồn](lookup-review.md). Chưa triển khai các đề xuất mới.
+**Bản mô phỏng đã triển khai** · [KB-01–03 · Tra kho và quyền nguồn](lookup-review.md). Nhánh AUTO_MISS dùng [bộ đọc 005](../../../backend/app/vee/retrieval.py) trên TEST_R8 và các biến thể ghim riêng. [Kết quả DEV_ONLY](retrieval-contract.md#đối-chứng-local-d08) tách phép thử bộ chọn khỏi nghiệm thu qua HTTP, giao diện và thẩm định độc lập.
 
 **[Tiến độ 23/12 và bằng chứng M005](../metric-review.md#m005)** · Đã thử TEST_R8 và quyền mô phỏng cho K35/K39. Chưa đủ chứng từ phát hành thật.
 

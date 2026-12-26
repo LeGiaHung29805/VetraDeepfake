@@ -16,6 +16,7 @@ class Batch:
     excluded: bool = False
     specific: bool = False
     transition: bool = False
+    repeat_pause: bool = False
     question_ms: int | None = None
 
 

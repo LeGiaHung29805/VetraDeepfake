@@ -11,9 +11,11 @@ from ..monitoring import vee_steps as monitor
 from ..storage.db import execute, one
 from ..storage.transactions import Problem, now
 from . import auto_inputs, explain, flex, retrieval
+from .step_context import current as observation
 from .step_context import note
 
 log = logging.getLogger(__name__)
+_NOT_DELIVERED = object()
 _simulator = ThreadPoolExecutor(max_workers=4, thread_name_prefix="vee-simulation")
 
 
@@ -24,7 +26,16 @@ def reader(c, case, state, enabled):
 def selection(state, bundle):
     hit = state.result(bundle)[0]
     scope = next(s for s in state.project(bundle) if s.action_ref == hit.action_ref)
-    return hit, scope
+    # Q07 changes the independent source hint, never the trusted action or KB key.
+    return hit, guidance_scope(scope)
+
+
+def guidance_scope(scope):
+    if not scope.contexts:
+        return scope
+    return replace(
+        scope, contexts=frozenset(item for item in scope.contexts if item[0] != "ACCESS")
+    )
 
 
 def lookup(state, hit, scope, catalog, *, extra=False):
@@ -33,7 +44,7 @@ def lookup(state, hit, scope, catalog, *, extra=False):
     if hit.action not in {"VERIFY", "PAUSE"}:
         return None
     return catalog.lookup(
-        scope,
+        guidance_scope(scope),
         hit.action,
         hit.rule,
         state.auto.get("lookup"),
@@ -47,6 +58,13 @@ def prepare(state, bundle, catalog, previous=None):
     meta = state.auto.copy()
     if previous is not None:
         old, before = selection(previous, bundle)
+        if (
+            (batch := observation.get())
+            and hit.action == "PAUSE"
+            and hit == old
+            and scope == before
+        ):
+            batch.repeat_pause = True
         if (hit, scope, meta["source_revision"]) != (old, before, previous.auto["source_revision"]):
             meta.update(evidence_revision=state.version, guidance_revision=state.version)
     state = replace(state, auto=meta)
@@ -56,6 +74,28 @@ def prepare(state, bundle, catalog, previous=None):
         if previous and meta.get("lookup") and not proof.reused:
             meta["guidance_revision"] = state.version
         meta["lookup"] = snapshot
+        if (
+            proof.status == "HINT"
+            and proof.complete
+            and not proof.reused
+            and not state.open_issue
+            and hit.rule == "R11"
+            and "Q05" not in state.seen
+            and not state.finalized
+            and not state.stopped
+        ):
+            # 005 may suggest a gap once. Only 004 may issue an active question.
+            suggested = tuple(
+                replace(item, flags=item.flags | {"ORIGIN_GAP"})
+                if item.action_ref == hit.action_ref
+                else item
+                for item in state.base
+            )
+            offered = replace(state, base=suggested)._offer(
+                bundle, action_ref=hit.action_ref, select_cards=lambda *_: ()
+            )
+            if offered.open_issue and offered.open_issue.question_id == "Q05":
+                state = replace(offered, base=state.base)
     elif not state.open_issue:
         meta.pop("lookup", None)
     return state, proof
@@ -67,25 +107,27 @@ def withdrawn(c, case):
 
 def eligibility(c, case, state, bundle, proof, enabled, *, pending=False):
     pin = state.auto
-    if not enabled or not auto_inputs.enabled():
-        return "DISABLED", None
+    hit, scope = selection(state, bundle)
+    if hit.action == "PAUSE":
+        return "PAUSE", None
     if state.stopped:
         return "USER_STOP", None
     if not pending and state.finalized:
         return "ALREADY_FINALIZED", None
     if not pending and state.open_issue:
         return "OPEN_QUESTION", None
+    if withdrawn(c, case):
+        return "SOURCE_REVOKED", None
+    if not enabled or not auto_inputs.enabled():
+        return "DISABLED", None
     if (
         pin["mode"] != auto_inputs.MODE
         or pin["format"] != flex.FORMAT
         or not flex.compatible(pin["pin"])
     ):
         return "INVALID_OR_UNAVAILABLE", None
-    hit, scope = selection(state, bundle)
     if hit.action != "VERIFY":
-        return "PAUSE" if hit.action == "PAUSE" else "NOT_VERIFY", None
-    if withdrawn(c, case):
-        return "SOURCE_REVOKED", None
+        return "NOT_VERIFY", None
     if proof is None:
         return "NOT_RUN", None
     if proof.status in {"REVOKED", "QUARANTINE", "EXPIRED"}:
@@ -144,7 +186,9 @@ def check(c, case, state, bundle, row, enabled, proof):
     return None, data[1]
 
 
-def project(c, case, state, bundle, enabled, proof):
+def project(c, case, state, bundle, enabled, proof, *, transition=False):
+    if state.version == 0:  # No command or source update has been committed.
+        return None
     row = explain.attempt(c, case)
     if not row:
         return None
@@ -152,16 +196,17 @@ def project(c, case, state, bundle, enabled, proof):
         return {"status": "FALLBACK", "reason": row.reason}
     reason, payload = check(c, case, state, bundle, row, enabled, proof)
     if reason:
-        # Timeout on a read is a projection only. A late callback cannot reopen it.
-        if reason != "TIMEOUT":
+        # Reads cannot close an attempt. A command invalidating its evidence can.
+        if transition and reason != "TIMEOUT":
             explain._fallback(c, case, row, reason)
         return {"status": "FALLBACK", "reason": reason}
     if row.status != "ACCEPTED":
         return {"status": "PENDING"}
     try:
         sentences = flex.validate_saved(payload, list(row.variants))
-    except ValueError:
-        explain._fallback(c, case, row, "INVALID_GROUNDING")
+    except (TypeError, ValueError):
+        if transition:
+            explain._fallback(c, case, row, "INVALID_GROUNDING")
         return {"status": "FALLBACK", "reason": "INVALID_GROUNDING"}
     if row.used_at is None:
         execute(
@@ -195,13 +240,20 @@ def claim(c, case, state, bundle):
         c,
         """UPDATE vee_explain_attempts SET status='DISPATCHED',
             dispatched_at=clock_timestamp() WHERE request_id=:r AND status='RESERVED'
-            AND clock_timestamp()<expires_at RETURNING *""",
+            AND clock_timestamp()<least(expires_at,:expiry) RETURNING *""",
+        expiry=case.expires_at,
         r=case.request_id,
     )
     return (claimed, payload) if claimed else None
 
 
 def finish(c, case, state, bundle, payload, result, failure):
+    # Do not take the timestamp of the final write before a contended row lock.
+    one(
+        c,
+        "SELECT request_id FROM vee_explain_attempts WHERE request_id=:r FOR UPDATE",
+        r=case.request_id,
+    )
     active = _active(c, case, state, bundle, "DISPATCHED")
     if not active:
         return
@@ -217,7 +269,7 @@ def finish(c, case, state, bundle, payload, result, failure):
         """WITH stamp AS MATERIALIZED (SELECT clock_timestamp() AS t)
         UPDATE vee_explain_attempts SET status='ACCEPTED', variants=CAST(:out AS text[]),
         completed_at=stamp.t FROM stamp WHERE request_id=:r AND status='DISPATCHED'
-        AND stamp.t < :deadline AND stamp.t < :expiry RETURNING request_id""",
+        AND received_at IS NOT NULL AND stamp.t < :deadline AND stamp.t < :expiry RETURNING request_id""",
         r=case.request_id,
         out=result,
         deadline=explain._deadline(row),
@@ -234,12 +286,13 @@ def _receive(db, context, row, payload):
         case, state, bundle = context(c)
         active = _active(c, case, state, bundle, "DISPATCHED")
         if not active or payload != active[1]:
-            return None
+            return _NOT_DELIVERED
         received = one(
             c,
             """UPDATE vee_explain_attempts SET received_at=clock_timestamp()
             WHERE request_id=:r AND status='DISPATCHED' AND received_at IS NULL
-            AND clock_timestamp() < :deadline RETURNING request_id""",
+            AND clock_timestamp() < least(:deadline,:expiry) RETURNING request_id""",
+            expiry=case.expires_at,
             r=case.request_id,
             deadline=explain._deadline(row),
         )
@@ -265,11 +318,17 @@ def dispatch(db, context, claimed):
                     raw = pending.result(timeout=explain.remaining(row))
                 finally:
                     pending.cancel()
-                if raw is None:
+                if raw is _NOT_DELIVERED:
                     return
                 if not explain.remaining(row):
                     failure = "TIMEOUT"
                 else:
+                    # No database lock during validation. A newer owner command may
+                    # invalidate this result before the final transactional recheck.
+                    with db.begin() as c:
+                        active = _active(c, *context(c), "DISPATCHED")
+                        if not active or payload != active[1]:
+                            return
                     result = flex.validate(payload, raw)
         except TimeoutError:
             failure = "TIMEOUT"

@@ -15,7 +15,9 @@ Thực hiện theo thứ tự từ trên xuống. Mỗi task ánh xạ tới m�
 
 ## Bổ sung D10
 
-[CI-01 đến CI-06](vee-ci.md) · Chờ duyệt. Ghép vào từng bước [OR-T1–OR-T4](../../agent/review-rag-llm-ci.md).
+[CI-01 đến CI-06](vee-ci.md) · Đã duyệt ngày 27/12/2026. Ghép vào từng bước [OR-T1–OR-T4](../../agent/review-rag-llm-ci.md).
+
+[Bằng chứng D10](vee-ci.md#bằng-chứng-triển-khai) · Đã thêm kiểm trên runner và chạy tám kiểm tra CG cục bộ. Đối chiếu kết quả G1–G4 trên đúng SHA trước khi đóng từng task.
 
 - [ ] CI-T1 · OR-T1 · CI-01, CI-02 · Khóa nhóm, SHA và môi trường kiểm. Thử đổi phạm vi, sai DB, sai chuẩn. OR-A09/10/12, CG01/03/04.
 - [ ] CI-T2 · OR-T2 · CI-03 · Chạy G1–G4 theo phạm vi, đối chiếu quyết định và UI trên fixture đã ghim. OR-A01–07/12–17/21/22, CG02.

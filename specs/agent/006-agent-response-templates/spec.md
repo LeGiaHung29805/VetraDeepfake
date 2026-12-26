@@ -2,7 +2,7 @@
 
 ## Bổ sung D09
 
-[Chờ review](../review-rag-llm-ci.md) · [LLM-01 đến LLM-06](generation-contract.md). Ghim chỉ dẫn và bộ kiểm trước khi đặt lượt. Chỉ nhận lời đúng từng ý và đúng nguồn trên cùng căn cứ còn hiệu lực. Bất kỳ vế sai nào cũng loại cả lời bổ sung.
+[Chủ dự án đã duyệt D09 ngày 27/12/2026](../review-rag-llm-ci.md) · [LLM-01 đến LLM-06](generation-contract.md). Ghim chỉ dẫn và bộ kiểm trước khi đặt lượt. Chỉ nhận lời đúng từng ý và đúng nguồn trên cùng căn cứ còn hiệu lực. Bất kỳ vế sai nào cũng loại cả lời bổ sung.
 
 [Giám sát trong 001](../001-agent-orchestration/implementation-review.md#một-nơi-điều-phối) · 006 kiểm nghĩa, 001 kiểm hiệu lực và quyền giao, 003 giữ quyết định hành động. Không có lượt giám sát bằng LLM.
 
@@ -21,14 +21,14 @@ Mỗi phản hồi giúp người xem biết nên làm gì tiếp, căn cứ đ�
 1. Dựng bản cục bộ trước. Chọn một lời dẫn theo hành động. Thêm tối đa hai lý do liên quan trực tiếp, nêu rõ “trong video”, “bạn cho biết” hoặc “theo mô tả”. Nối một bước tiếp theo có ích và một giới hạn nếu cần. Bỏ câu đã có cùng ý hoặc lặp thao tác đã hoàn tất. Không chép nguyên văn nội dung riêng. Có thể mở căn cứ tại đoạn đã kiểm nếu có quyền và mốc chính xác.
 2. Khi PAUSE, hiện cảnh báo ngay. Ưu tiên SHARED_STOP, AUTH_NOW, PAID_STOP, APP_DONE, MISMATCH_NOW, PAY_NOW, sau đó BASE_PAUSE theo điều kiện. Với VERIFY ưu tiên SOURCE_CHECK khi bất đồng rồi DENIAL, PAID_VERIFY, APP_REVIEW, PAY_CHECK, BASE_VERIFY. Dùng đúng action, đủ requires và đúng phạm vi. MISMATCH_NOW chỉ khi biết khác bên nhận dự kiến. Chỉ khác tên thì dùng BASE_PAUSE. Không biến lời phủ nhận qua kênh độc lập thành xác nhận gian lận. Trường hợp nhiều rủi ro vẫn giữ cảnh báo cần thiết cho mỗi yêu cầu.
 3. Giữ hành động và giới hạn bắt buộc. MATCH dùng mẫu có dẫn nguồn. HINT chỉ chuyển ứng viên cho 004. Với VERIFY + MISS sau xác nhận, [cổng 001](../001-agent-orchestration/contracts/orchestration.md) mới được xét một lần EXPLAIN. Phần sinh chỉ diễn đạt lại điều quan sát hoặc được xác nhận. Cấm bổ sung lời khuyên thiếu nguồn, kết luận danh tính, dự đoán lừa đảo, thay đổi P1, hành động hoặc phát câu hỏi.
-4. Đầu vào bộ sinh chỉ có action, danh sách mệnh đề đã khử định danh và bí danh nguồn được phép. Đầu ra là 1–3 câu tiếng Việt, mỗi ý có refs ánh xạ về evidence_id thuộc đúng request và revision. Không đưa media, transcript, văn bản tự do, URL, định danh, điểm hoặc dữ liệu chưa duyệt. Không cấp công cụ. Kiểm JSON đóng, từng ref, đúng chủ thể, phạm vi, cực tính và mức chắc chắn bằng bộ quy tắc cục bộ và từ điển ngữ nghĩa theo phiên bản. Chỉ có ref đúng chưa đủ để chấp nhận. Nếu không chứng minh được tương đương về nghĩa thì loại cả phần sinh. Không gọi LLM thứ hai để chấm hay sửa.
+4. Đầu vào FLEX_V1 chỉ có format, action và danh sách mệnh đề đã khử định danh kèm bí danh nguồn được phép. Đầu ra là 1–3 câu tiếng Việt, mỗi ý có refs ánh xạ về evidence_id thuộc đúng request và revision. Không đưa media, transcript, văn bản tự do, URL, định danh, điểm hoặc dữ liệu chưa duyệt. Không cấp công cụ. Kiểm JSON đóng, từng ref, đúng chủ thể, phạm vi, cực tính và mức chắc chắn bằng bộ quy tắc cục bộ và từ điển ngữ nghĩa theo phiên bản. Chỉ có ref đúng chưa đủ để chấp nhận. Nếu không chứng minh được tương đương về nghĩa thì loại cả phần sinh. Không gọi LLM thứ hai để chấm hay sửa.
 5. Trước hiển thị kiểm lại quyền, version, revision và nguồn. Nếu timeout, lỗi mạng, sai nghĩa hay sai refs thì dùng mẫu đã duyệt, không retry và không trả lại lượt. Nếu nguồn thẻ đã rút, dựng lại từ các căn cứ còn quyền hoặc dùng mẫu riêng cùng hành động. Lỗi thẻ, MISS, HINT hay tra cứu không xác định không được lấp bằng suy đoán. Khi mất quyền xem, từ chối trả. Nếu thiếu mẫu nền, dùng thông báo cùng action đã kiểm của backend và ghi lỗi phát hành.
 
 ## EXPLAIN · Đã duyệt phạm vi FLEX_V1 trong OR-T3
 
-[Chi tiết FX-T1–T3 cần chốt](flex-review.md). Mã hiện hành vẫn dùng pilot.
+[Chi tiết FX-T1–T3 và bằng chứng](flex-review.md) · Phiên AUTO_MISS dùng FLEX_V1. Phiên m17 giữ bộ đọc mã câu cũ.
 
-[FX-01–05](explain.md#diễn-giải-linh-hoạt) quy định FLEX_V1 cho thử nghiệm local. LLM viết lời giải thích mới theo từng tình huống, từng ý phải được đối chiếu với căn cứ có hiệu lực. Hành động và lời khuyên vẫn do 003 và mẫu 006 cung cấp. [Hợp đồng điều phối](../001-agent-orchestration/contracts/orchestrator-local.md) mô tả chế độ phiên mới. [Pilot chọn mã](../review-explain.md) là đối chứng.
+[FX-01–05](explain.md#diễn-giải-linh-hoạt) quy định FLEX_V1 cho thử nghiệm local. Bộ giả lập cục bộ ghép lời theo các ý đầu vào. Từng vế phải khớp căn cứ còn hiệu lực. Hành động và lời khuyên vẫn do 003 và mẫu 006 cung cấp. [Hợp đồng điều phối](../001-agent-orchestration/contracts/orchestrator-local.md) mô tả chế độ phiên mới. [Pilot chọn mã](../review-explain.md) là đối chứng.
 
 ## Tình huống nghiệm thu
 

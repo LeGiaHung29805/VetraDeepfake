@@ -4,7 +4,7 @@
 
 **Đã chốt ngày 27/12/2026** · Giữ một Vee. Giám sát nghiệp vụ là trách nhiệm của Orchestrator 001. Không tách Supervisor thành agent, module điều phối, dịch vụ hay LLM thứ hai. Không mở Agent 009 hoặc nhóm task SUP.
 
-**Chờ review** · Cách kiểm và xử lý lỗi của bốn bước dưới đây, gồm [D08–D10 về RAG, LLM và CI](../review-rag-llm-ci.md). Phạm vi localhost đã duyệt. Chưa thay API, dữ liệu hay giao diện. Chỉ máy chủ tạo dữ kiện thử, không cho trình duyệt tự khai tín hiệu máy hoặc kết quả mô phỏng mới.
+**Đã duyệt ngày 27/12/2026** · Cách kiểm và xử lý lỗi của bốn bước dưới đây, gồm [D08–D10 về RAG, LLM và CI](../review-rag-llm-ci.md). Phạm vi localhost đã duyệt. Giữ đường API, bổ sung m20 và giao diện chờ. Chỉ máy chủ tạo dữ kiện thử, không cho trình duyệt tự khai tín hiệu máy hoặc kết quả mô phỏng mới.
 
 ## Một nơi điều phối
 
@@ -109,4 +109,4 @@ Dùng [biên bản 24 ca](review-24.md#biên-bản-cho-từng-lần-chạy), [h�
 3. **Kiểm đường đọc.** Mở trace operator nhiều lần không được làm thay đổi phiên, trạng thái lượt, mốc đã trả hoặc số gọi. GET của chủ hồ sơ có thể ghi lần đầu trả lời đã kiểm theo hợp đồng. Kiểm cả tab cũ, trường hợp bị thu hồi và phản hồi đảo thứ tự. Đối chiếu từng mốc theo [MON-01](../008-vee-monitoring/activation-review.md#mon-01--đọc-được-chuỗi-quyết-định). Chỉ dùng mã trạng thái, lý do, phiên bản và thời gian mà hợp đồng cho phép. Không đưa lời FLEX, refs, prompt, dữ kiện thô, điểm Shadow hoặc định danh nội bộ vào trace.
 4. **Kết luận riêng từng tầng.** Với ca tiêm lỗi quan sát, hành vi dự phòng đúng có thể đạt. Nếu cần chứng minh một mốc mà nguồn bị mất hoặc hợp đồng chưa biểu diễn được thì ghi BLOCKED cho mốc đó. Giữ FAIL nếu có hành vi sai. Không cho qua toàn bộ OR-T4 khi thiếu bằng chứng bắt buộc. Đo lại PAUSE và hành động đầu theo [OPS-L2](../../operations/001-operations-acceptance/local-review.md#ops-l2--đo-thời-gian-và-tải).
 
-**Phạm vi review** · Chốt cách ưu tiên khi có nhiều lỗi, cách chứng minh một lượt và cách ghi nhận dữ liệu thiếu. 24 ca AUTO_MISS vẫn là NOT_RUN. Chưa đổi giao diện, schema, CI hay quyền kích hoạt.
+**Phạm vi review** · Chốt cách ưu tiên khi có nhiều lỗi, cách chứng minh một lượt và cách ghi nhận dữ liệu thiếu. [Kết quả 24 ca](review-24.md) đi kèm [giới hạn và bằng chứng](../../../reports/vee-auto-miss.md). Nhà cung cấp thật vẫn tắt.

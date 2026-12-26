@@ -315,7 +315,15 @@ def _view(
         technical=technical(c, case),
         knowledge=knowledge,
         knowledge_deferred=deferred,
-        explanation=auto_miss.project(c, case, current, bundle, explain_enabled, proof)
+        explanation=auto_miss.project(
+            c,
+            case,
+            current,
+            bundle,
+            explain_enabled,
+            proof,
+            transition=accepted is not None and accepted == state.version,
+        )
         if current.auto
         else explain.project(c, case, current, bundle, explain_enabled),
         decision=_advice(hits[0]),
@@ -348,6 +356,7 @@ def _view(
                 deferred,
                 lookup_ms,
                 scope_order[winner.action_ref],
+                at=proof.checked_at if proof else None,
             )
     except Exception:  # noqa: BLE001  # Keep telemetry failures out of the owner response.
         monitor.log.warning("VEE_OBSERVATION_INVALID")
@@ -560,6 +569,7 @@ def command(
         updated.auto
         and body.op in {"answer", "replace"}
         and state.answers != updated.answers
+        and updated.auto["evidence_revision"] == updated.version
         and body.selections != ["SKIP"]
     ):
         auto_miss.reserve(c, case, updated, bundle, prepared, explain_enabled, defer)

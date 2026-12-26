@@ -1,6 +1,6 @@
 # Agent 001 · Hợp đồng nội bộ Orchestrator local
 
-**Lần 3 · AUTO_MISS và FLEX_V1 · Đã duyệt phạm vi OR-T1 đến OR-T4.** [Chi tiết chờ chốt](../implementation-review.md) · [Bảng OR-A23](../review-24.md). Chưa thay hợp đồng chạy hiện tại.
+**Lần 3 · AUTO_MISS và FLEX_V1 · Đã duyệt phạm vi OR-T1 đến OR-T4.** [Chi tiết đã duyệt](../implementation-review.md) · [Bảng OR-A23](../review-24.md). Tương thích đường API cũ.
 
 [Đặc tả và phiếu quyết định](../orchestrator.md) · [API Vee v2 hiện hành](session-api.md) · [Cổng EXPLAIN](../explain.md) · [Kiểm đầu ra 006](../../006-agent-response-templates/explain.md)
 
@@ -196,7 +196,7 @@ Không coi ô `knowledge: null` là một trạng thái tra cứu. Nếu cả vi
 
 ## Thứ tự khi nhiều điều kiện cùng sai
 
-**Dự thảo trong 001** · Áp dụng cho AUTO_MISS, giữ giao thức phiên cũ. Đây là thứ tự kiểm trên trạng thái hiện hành của từng thao tác. Không chờ bộ kiểm bổ trợ để trả PAUSE. Các dòng sau chỉ xét khi còn được tiếp tục. Một điều kiện chặn phần bổ sung không hủy cập nhật nghiệp vụ hợp lệ đã ghi.
+**Thứ tự đã duyệt trong 001** · Áp dụng cho AUTO_MISS, giữ giao thức phiên cũ. Đây là thứ tự kiểm trên trạng thái hiện hành của từng thao tác. Không chờ bộ kiểm bổ trợ để trả PAUSE. Các dòng sau chỉ xét khi còn được tiếp tục. Một điều kiện chặn phần bổ sung không hủy cập nhật nghiệp vụ hợp lệ đã ghi.
 
 | Ưu tiên | Kiểm và giới hạn tác động | Ca đối chứng |
 |---|---|---|
@@ -244,4 +244,4 @@ Không coi ô `knowledge: null` là một trạng thái tra cứu. Nếu cả vi
 | OR-A27 | Hai tiến trình tranh quyền giao. Đổi định dạng cũ và mới, mất từ điển kiểm hoặc nguồn trước trả lời. | Tối đa một giao. Từ chối định dạng lạ. Chỉ chiếu nội dung đã kiểm còn quyền. | OR-07/08/09/12 |
 | OR-A28 | So cùng ca giữa V2, pilot mã câu và FLEX_V1. | Tách số liệu local khỏi đánh giá người dùng. Báo đủ mẫu số, tỷ lệ đúng, fallback, thời gian và lượt dùng. | OR-10/12 |
 
-Ma trận OR-A01–OR-A28 sẽ chạy sau khi chốt [chi tiết triển khai](../implementation-review.md). Kết quả EX-01–EX-14 hiện có thuộc pilot giả lập và tiếp tục dùng làm kiểm hồi quy.
+[Biên bản OR-A01–OR-A28](../../../../reports/vee-auto-miss.md) phân biệt từng tầng đã kiểm. Kết quả EX-01–EX-14 hiện có thuộc pilot giả lập và tiếp tục dùng làm kiểm hồi quy.

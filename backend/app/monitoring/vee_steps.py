@@ -94,6 +94,11 @@ def preserve_acceptance(c, rid, row):
         "at": row.completed_at,
         "context": {"mode": "SIMULATION"},
     }
+    if row.fixture == "AUTO_MISS":
+        # A new PAUSE must never wait for the monitoring table.
+        if batch := current.get():
+            batch.steps.append(step)
+        return
     optional(c, lambda: insert(c, rid, row.version, None, uuid4(), [step]))
 
 
@@ -118,6 +123,7 @@ def observe(db, background, rid, operation, *args, **options):
         if (
             timing is not None
             and batch.transition
+            and not batch.repeat_pause
             and any(
                 s["kind"] == "RULE"
                 and s["context"].get("winner")
@@ -181,14 +187,14 @@ def command(state, body):
             note("EXPLAIN", "NOT_REQUESTED", "SKIPPED", mode="SIMULATION")
 
 
-def guidance(state, action, knowledge, extra, deferred, started, idx):
+def guidance(state, action, knowledge, extra, deferred, started, idx, *, at=None):
     b = current.get()
     if b is None:
         return
     purpose = "PAUSE_EXTRA" if extra and action == "PAUSE" else "GUIDANCE"
     sample = bool(state.sample_kb_digest)
     release = "TEST_R8" if sample else "PUBLISHED" if state.published_kb_id else None
-    kw = {"purpose": purpose, "release": release, "index": idx}
+    kw = {"purpose": purpose, "release": release, "index": idx, "at": at}
     if action == "PAUSE" and not extra:
         if b.transition:
             note(

@@ -1,18 +1,18 @@
-# Vee V2 · Ba quyết định trước khi triển khai Orchestrator
+# Vee V2 · Ba quyết định bổ sung cho Orchestrator
 
-**Cập nhật để review ngày 27/12/2026** · Phạm vi OR-T1–OR-T4 đã duyệt. Ba đề xuất dưới đây bổ sung tiêu chí cho [D01–D07](review-vee-v2.md), chưa được chốt và chưa chạy. Mã đối chứng là `develop@34353cb`, bản thiết kế gốc là `87b51eb`. Chỉ sửa tài liệu. Không đổi API, DB, GitHub Actions, quyền nhánh hay cách chạy Vee.
+**Đã duyệt ngày 27/12/2026** · Phạm vi OR-T1–OR-T4 đã duyệt. Ba quyết định dưới đây bổ sung tiêu chí cho [D01–D07](review-vee-v2.md), đã được duyệt cho thử nghiệm local. Mã đối chứng là `develop@34353cb`, bản thiết kế gốc là `87b51eb`. Chỉ sửa tài liệu. Không đổi API, DB, GitHub Actions, quyền nhánh hay cách chạy Vee.
 
-**Đã chốt về kiến trúc** · [Giám sát nằm trong Orchestrator 001](001-agent-orchestration/implementation-review.md). Không tách Supervisor riêng. Quyết định này áp dụng chung cho ba dòng dưới. Chi tiết xử lý lỗi và nghiệm thu vẫn chờ duyệt.
+**Đã chốt về kiến trúc** · [Giám sát nằm trong Orchestrator 001](001-agent-orchestration/implementation-review.md). Không tách Supervisor riêng. Quyết định này áp dụng chung cho ba dòng dưới. Chủ dự án đã duyệt D01–D10. Nghiệm thu theo bằng chứng từng tầng.
 
 ## Phiếu review
 
-| Quyết định | Phương án đề nghị | Nếu để sau | Trạng thái |
+| Quyết định | Phương án đã chọn | Nếu để sau | Trạng thái |
 |---|---|---|---|
-| D08 · [RAG và quản trị nguồn](005-agent-knowledge-base/retrieval-contract.md) | 005 chứng minh đã xét đủ thẻ. 001 chặn NO_CARD thiếu bằng chứng, giới hạn HINT quay về 004 một lần trên cùng trạng thái. [Xem cách kiểm](005-agent-knowledge-base/retrieval-contract.md#kiểm-kết-quả-tại-001). | Giữ V2 và pilot hiện tại. Chưa cấp lượt tự động từ MISS chung. | Chờ |
-| D09 · [LLM và kiểm nghĩa](006-agent-response-templates/generation-contract.md) | 006 kiểm từng vế theo gói đã ghim. 001 kiểm lại quyền, căn cứ và hạn trước khi chấp nhận. Một vế sai thì loại cả lời sinh. [Xem ca sát hạn](006-agent-response-templates/generation-contract.md#phân-quyền-khi-nhận-kết-quả). | Chưa trả FLEX_V1. Không đổi cách đọc pilot m17. | Chờ |
-| D10 · [DevOps CI](../operations/001-operations-acceptance/vee-ci.md) | Trên đúng commit, đối soát giao dịch với bộ giả lập và trace. Tách lỗi xử lý khỏi thiếu quan sát. Đo P95 trên máy riêng. [Xem ca kiểm chéo](../operations/001-operations-acceptance/vee-ci.md#kiểm-giám-sát-ngay-trong-001). | Giữ Project checks hiện tại. Chưa thể dùng kết quả xanh để nghiệm thu hành vi Vee. | Chờ |
+| D08 · [RAG và quản trị nguồn](005-agent-knowledge-base/retrieval-contract.md) | 005 chứng minh đã xét đủ thẻ. 001 chặn NO_CARD thiếu bằng chứng, giới hạn HINT quay về 004 một lần trên cùng trạng thái. [Xem cách kiểm](005-agent-knowledge-base/retrieval-contract.md#kiểm-kết-quả-tại-001). | Giữ V2 và pilot hiện tại. Chưa cấp lượt tự động từ MISS chung. | Đã duyệt |
+| D09 · [LLM và kiểm nghĩa](006-agent-response-templates/generation-contract.md) | 006 kiểm từng vế theo gói đã ghim. 001 kiểm lại quyền, căn cứ và hạn trước khi chấp nhận. Một vế sai thì loại cả lời sinh. [Xem ca sát hạn](006-agent-response-templates/generation-contract.md#phân-quyền-khi-nhận-kết-quả). | Chưa trả FLEX_V1. Không đổi cách đọc pilot m17. | Đã duyệt |
+| D10 · [DevOps CI](../operations/001-operations-acceptance/vee-ci.md) | Trên đúng commit, đối soát giao dịch với bộ giả lập và trace. Tách lỗi xử lý khỏi thiếu quan sát. Đo P95 trên máy riêng. [Xem ca kiểm chéo](../operations/001-operations-acceptance/vee-ci.md#kiểm-giám-sát-ngay-trong-001). | Giữ Project checks hiện tại. Chưa thể dùng kết quả xanh để nghiệm thu hành vi Vee. | Đã duyệt |
 
-Có thể duyệt từng dòng, yêu cầu sửa hoặc để sau. D08 làm rõ D02/D04, D09 làm rõ D01–D03 và D06, D10 làm rõ D04–D07. Duyệt một dòng không tự duyệt các dòng phụ thuộc. Chưa có quyền dùng nguồn thật, gọi nhà cung cấp, mở điểm Shadow cho người xem hoặc thay đổi quy tắc bảo vệ nhánh. Deploy, ML/DL, ASR/OCR và thu thập tự động ngoài phạm vi.
+D08 làm rõ D02/D04, D09 làm rõ D01–D03 và D06, D10 làm rõ D04–D07. Chưa có quyền dùng nguồn thật, gọi nhà cung cấp, mở điểm Shadow cho người xem hoặc thay đổi quy tắc bảo vệ nhánh. Deploy, ML/DL, ASR/OCR và thu thập tự động ngoài phạm vi.
 
 ## Xem trước một hồ sơ D2
 

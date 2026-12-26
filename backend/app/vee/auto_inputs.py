@@ -45,7 +45,7 @@ FIXTURES = {
     "RECOVERY": Fixture("RECOVER", "PERSONAL", "RECOVERY_TOPIC", "RECOVERY_MISS_V1"),
     "FORWARD": Fixture("PAY", "ORIGIN_GAP", "PAY", "PAY_MISS_V1"),
     "PRESSURE": Fixture("PRESS", "AUDIENCE_GAP DELIVERY_PRESENT"),
-    "ORIGIN": Fixture("UNVERIFIED_ORIGIN", "ORIGIN_GAP"),
+    "ORIGIN": Fixture("UNVERIFIED_ORIGIN"),
     "EMPTY": Fixture(),
     "QUOTE": Fixture(quoted=True),
     "ADVANCE": Fixture("FIRST PRESS"),

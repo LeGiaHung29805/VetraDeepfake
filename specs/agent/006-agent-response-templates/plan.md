@@ -1,6 +1,6 @@
 # 006 · Kế hoạch kiểm chứng
 
-[Kế hoạch kiểm FLEX_V1 trước triển khai](flex-review.md) · FX-T1 khóa căn cứ, FX-T2 kiểm đầu ra, FX-T3 ghép vòng đời với OR-T3 và nghiệm thu OR-T4.
+[Hợp đồng và bằng chứng FLEX_V1](flex-review.md) · FX-T1 khóa căn cứ, FX-T2 kiểm đầu ra, FX-T3 ghép vòng đời với OR-T3 và nghiệm thu OR-T4.
 
 [Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M006](../metrics.md#m006) · [Đọc 29 mẫu](catalog.md)
 
@@ -8,7 +8,7 @@
 2. Kiểm phản hồi đầu ra sai nghĩa, mất nguồn, hỏng schema, timeout và mất quyền. Lưu đầu vào tổng hợp, kết quả thực tế, kỳ vọng và nguyên nhân sai khác.
 3. Thử ẩn tên với V2, báo chất lượng bản cục bộ riêng trước khi bật phần sinh. Đánh giá trên bản cố định, báo riêng lỗi mới và nhóm chưa đủ bằng chứng.
 
-Sau duyệt [FLEX_V1](explain.md#diễn-giải-linh-hoạt), khóa từ điển nghĩa và ngữ pháp, dựng cặp câu đúng và sai từ C1–D4. Kiểm chữ mới, nguồn, hạn và thu hồi qua bộ giả lập của 001. So V2, pilot mã câu và FLEX_V1 trên cùng căn cứ. Báo riêng kết quả tự động với đánh giá người dùng sau này.
+Với [FLEX_V1](explain.md#diễn-giải-linh-hoạt), khóa từ điển nghĩa và ngữ pháp, dựng cặp câu đúng và sai từ C1–D4. Kiểm chữ mới, nguồn, hạn và thu hồi qua bộ giả lập của 001. So V2, pilot mã câu và FLEX_V1 trên cùng căn cứ. Báo riêng kết quả tự động với đánh giá người dùng sau này.
 
 ## Trước khi mở thử nghiệm
 
@@ -18,4 +18,4 @@ Thay ý mà giữ trích dẫn, thêm URL, tự đổi hành động, lặp lờ
 
 ## Bổ sung D09
 
-[LLM-01 đến LLM-06](generation-contract.md) · Đọc lại V2 và pilot trước khi thử gói mới. Khóa ca D2 cùng biến thể sai, kiểm đầu vào trước đặt rồi kiểm phản hồi giả lập và các cuộc đua. Chấm riêng tập phát triển và tập độc lập. Không gọi mô hình thật. So hai mốc nhận và chấp nhận, thử đọc lời hợp lệ sau hạn nhận và chặn lời cũ khi PAUSE đến trong lúc kiểm. Áp dụng sau khi chốt [D09](../review-rag-llm-ci.md).
+[LLM-01 đến LLM-06](generation-contract.md) · Đọc lại V2 và pilot trước khi thử gói mới. Khóa ca D2 cùng biến thể sai, kiểm đầu vào trước đặt rồi kiểm phản hồi giả lập và các cuộc đua. Chấm riêng tập phát triển và tập độc lập. Không gọi mô hình thật. So hai mốc nhận và chấp nhận, thử đọc lời hợp lệ sau hạn nhận và chặn lời cũ khi PAUSE đến trong lúc kiểm. [D09 đã được duyệt](../review-rag-llm-ci.md).

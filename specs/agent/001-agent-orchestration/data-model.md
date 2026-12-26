@@ -43,3 +43,10 @@ Gói vee-review/0.4 chỉ dùng duyệt nội bộ. Không đưa trực tiếp v
 | RiskResult.low, RiskResult.high | Hai số nguyên 0–100 bằng nhau khi EXACT, chênh 10 khi RANGE, cùng null ở ba trạng thái khác. Lưu lý do và tham chiếu dữ kiện được phép trong báo cáo nội bộ. |
 
 Mẫu kiểm tĩnh chứa policy và mode ở cấp tệp. Mỗi dòng dùng id đại diện một ảnh chụp, description chỉ để đọc, signals là mã cùng việc sau chuẩn hóa. QUOTE_ONLY mô phỏng chỉ có lời trích dẫn, không tạo tín hiệu dương. divisible biểu diễn quyền dùng PARTIAL cho mẫu chia được. expected là đáp án để kiểm, tách khỏi đầu vào. Hợp đồng mẫu đóng để loại P1, text thô của người dùng, score do client cung cấp, thẻ, số dư và kết quả LLM. [H01–H12](../../../reports/vee-risk-shadow.md) kiểm vòng đời ở lõi phiên và trên HTTP. Xem [m18 và cách xác định revision](contracts/orchestrator-local.md#bản-chiếu-shadow).
+
+## Lưu trữ m20 trên localhost
+
+- `vee_session_versions.state.auto` lưu chế độ, định dạng FLEX_V1, dấu kiểm gói, mã bộ mẫu và chủ đề ban đầu. Ba số phiên bản nguồn, căn cứ và hướng dẫn dùng để đối chiếu khi nhận kết quả. Phiên thiếu trường này giữ V2 hoặc m17. Không tự nâng cấp phiên.
+- `sample_kb_digest` ghim đúng cấu hình kho. `auto.lookup` chỉ giữ biên nhận tra đầy đủ và có thể tái sử dụng, gồm khóa phạm vi, kiểm kê, mã thẻ và lý do. Quyền hiện hành vẫn được xét lại trước khi dùng.
+- `vee_explain_attempts` giữ khóa duy nhất theo hồ sơ. Ghép `version` với bản phiên lúc giữ lượt để kiểm nguồn và gói. Phân biệt `reserved_at`, `dispatched_at`, `received_at` của bộ giả lập, `completed_at` và `used_at` khi chiếu cho người có quyền. Không suy đã nhận từ việc thắng quyền giao. Phiên pilot không có bằng chứng nhận ở cột mới.
+- `variants` chứa mã câu cho m17 hoặc câu FLEX đã kiểm cho AUTO_MISS. Loại lời lưu khi không còn căn cứ, thu hồi hoặc kiểm lại thất bại. Không ghi prompt, phản hồi thô hay câu đã sinh vào 008. Bảng `vee_explain_withdrawals` ghi cả lệnh rút trước lượt đầu và xóa theo hồ sơ. Không hoàn ngân sách.

@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 27/12/2026 · Vee và dữ liệu gửi nhà cung cấp
+
+Kiểm Q07 độc lập với căn cứ, HINT phải tồn tại trước chốt và PAUSE không phát lại khi chốt. HTTPS đã qua 24 ca theo tầng. CI đầu thiếu VETRA_TEST_KEY trong môi trường cô lập, tạo khóa thử một lần trong runner. TEST_R8 có cờ cấm gửi nhà cung cấp. Chỉ dùng bộ ví dụ độc lập được ghim, khóa truyền qua biến môi trường máy chủ.
+
 ## 27/12/2026 · Quyền giao và bằng chứng của Vee
 
 Đối chiếu [thứ tự kiểm của 001](../../specs/agent/001-agent-orchestration/contracts/orchestrator-local.md#thứ-tự-khi-nhiều-điều-kiện-cùng-sai) với [008](../../specs/agent/008-vee-monitoring/data-model.md). DISPATCHED có thể đã ghi trước khi tiến trình gọi bộ giả lập. Không suy số gọi từ mốc này, không phát lại để bù trace thiếu. Đề xuất kiểm OR-A20/27 và M07 với lỗi giữa hai mốc.

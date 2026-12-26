@@ -123,6 +123,17 @@ def test_scenario(env, monkeypatch, label):
         _family_contract(env, rid)
         assert len(calls) == 1
         return
+    if label == "E3":
+        with env.app.begin() as c:
+            assert (
+                one(
+                    c,
+                    "SELECT count(*) AS n FROM vee_monitoring_steps WHERE request_id=:r AND reason='QUESTION_ONLY'",
+                    r=rid,
+                ).n
+                == 1
+            )
+        assert session["asked_count"] == 1
     if question:
         assert session["question"] and session["question"]["question_id"] == question
     if choice:
@@ -182,6 +193,8 @@ def test_scenario(env, monkeypatch, label):
     assert summary["vee"]["explain"]["reserved"] == int(should_generate)
     assert summary["vee"]["explain"]["provider_calls"] == 0
     assert summary["vee"]["shadow"]["records"] >= 1
+    if expected == "PAUSE":
+        assert sum(e["reason"] == "PAUSE_SENT" for e in trace["events"] if e["stage"] == "VEE") == 1
     if label == "E3":
         with env.app.begin() as c:
             assert one(

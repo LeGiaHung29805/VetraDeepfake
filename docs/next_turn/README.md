@@ -1,5 +1,9 @@
 # Tiếp tục train VetraDeepfake
 
+## 27/12/2026 · Vee m20 và chuyển ưu tiên sang Gemini
+
+[24 ca localhost và giới hạn](../../reports/vee-auto-miss.md) · Đã duyệt D01–D10. Theo yêu cầu mới, dừng mở rộng checklist, monitoring và giả lập. Chỉ dùng kết quả gọi Gemini thật cho đánh giá AI. Không gửi TEST_R8 ra ngoài. Tránh đưa khóa, log hoặc vector vào Git.
+
 ## 27/12/2026 · Vee V2 · Giám sát trong Orchestrator 001
 
 Nhánh `docs/agent-001-vee-supervision` từ `docs/agent-vee-rag-llm-ci@8224418`. Chủ dự án chốt giữ một Orchestrator, không tách Supervisor. Đọc [bốn bước và ví dụ D2](../../specs/agent/001-agent-orchestration/implementation-review.md) rồi [phiếu D08–D10](../../specs/agent/review-rag-llm-ci.md). Chi tiết D01–D10 chờ review, nhất là thứ tự xử lý nhiều lỗi, hạn nhận kết quả và bằng chứng thiếu trên 008. Sau khi chốt chi tiết mới triển khai OR-T1. Không mở nhóm task mới.

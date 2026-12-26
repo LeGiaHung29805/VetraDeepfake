@@ -34,4 +34,4 @@ Biên bản nghiệm thu, báo cáo hồi quy và quy trình rollback. Dùng [da
 
 ## Bổ sung D10
 
-[CI-01 đến CI-06](vee-ci.md) · Khóa phạm vi và kiểm được môi trường thử trước khi dùng runner. Chạy từng nhóm với ca đúng và ca cố ý sai. Sau khi có biên bản đầy đủ mới ghép bằng chứng từ máy đo. Giữ nguyên thứ tự T001–T004 cho nghiệm thu vận hành tổng thể. Dùng G2–G4 đối chiếu phiên, lượt thực và trace. Tiêm lỗi quan sát để kiểm quyết định vẫn giữ nguyên khi 008 không ghi được. Áp dụng sau khi chốt [D10](../../agent/review-rag-llm-ci.md).
+[CI-01 đến CI-06](vee-ci.md) · Khóa phạm vi và kiểm được môi trường thử trước khi dùng runner. Chạy từng nhóm với ca đúng và ca cố ý sai. Sau khi có biên bản đầy đủ mới ghép bằng chứng từ máy đo. Giữ nguyên thứ tự T001–T004 cho nghiệm thu vận hành tổng thể. Dùng G2–G4 đối chiếu phiên, lượt thực và trace. Tiêm lỗi quan sát để kiểm quyết định vẫn giữ nguyên khi 008 không ghi được. [D10 đã duyệt](../../agent/review-rag-llm-ci.md). Dùng [bản kê cố định](../../../scripts/ci_cases.json) để đối chiếu từng lần chạy. Nghiệm thu hiệu năng dựa trên biên bản máy đo riêng.

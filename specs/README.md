@@ -1,10 +1,10 @@
 # Danh mục đặc tả
 
-**[Vee V2 · Giám sát trong Orchestrator 001](agent/001-agent-orchestration/implementation-review.md)** · Đã chốt không tách Supervisor. Review OR-T1–OR-T4 trước khi viết mã.
+**[Vee V2 · Giám sát trong Orchestrator 001](agent/001-agent-orchestration/implementation-review.md)** · Một luồng điều phối, không tách Supervisor.
 
-**[Ba mốc chờ duyệt cho Vee V2](agent/review-rag-llm-ci.md)** · D08 truy hồi, D09 kiểm lời giải thích và D10 kiểm tích hợp liên tục.
+**[D08–D10 đã duyệt](agent/review-rag-llm-ci.md)** · Truy hồi có kiểm nguồn, FLEX_V1 và CI.
 
-**[Vee V2 · Đọc và chốt chi tiết OR-T1–OR-T4 cùng các phần còn thiếu](agent/review-vee-v2.md)** · Phạm vi local đã duyệt, chưa viết mã hoặc chạy 24 ca.
+**[Vee V2 · OR-T1–OR-T4](agent/review-vee-v2.md)** · [Kết quả 24 ca theo tầng](agent/001-agent-orchestration/review-24.md) và [bằng chứng localhost](../reports/vee-auto-miss.md).
 
 [Phiếu duyệt Vee R8](agent/review-r8.md) · [Lõi Vee và tiến độ triển khai](../backend/app/vee/README.md).
 

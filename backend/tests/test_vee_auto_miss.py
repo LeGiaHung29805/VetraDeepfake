@@ -326,3 +326,45 @@ def test_p1_gate_then_withdraw_before_attempt(env, monkeypatch):
     assert web.post(path + "/explanation/withdraw", headers=auth_headers(user)).status_code == 200
     checked = answer(web, user, path, ready, "YES")
     assert not checked["explanation"] and saved(env, rid) is None
+
+
+@pytest.mark.parametrize("ready", [True, False])
+def test_q07_is_independent(env, monkeypatch, ready):
+    web, user, rid, path, first = setup_auto(env, monkeypatch, "SCREEN_GAP")
+    with monkeypatch.context() as flags:
+        if not ready:
+            flags.setenv("VETRA_VEE_AUTO_MISS", "0")
+        result = answer(web, user, path, first, "YES")
+    assert bool(saved(env, rid)) == ready
+    known = web.get(path).json()
+    question = send(web, user, path, result, "open_context", **option(result, "Q07"))
+    last = answer(web, user, path, question, "POST" if ready else "UNKNOWN")
+    assert last["explanation"] == known["explanation"] and bool(saved(env, rid)) == ready
+    assert last["decision"] == known["decision"]
+    with env.app.begin() as c:
+        row = service._latest(c, UUID(rid))
+        assert row.state["auto"]["evidence_revision"] == 1
+        assert (
+            service.one(
+                c,
+                "SELECT COUNT(*) AS n FROM vee_monitoring_steps WHERE request_id=:r AND reason='NO_CARD'",
+                r=rid,
+            ).n
+            == 1
+        )
+    if ready:
+        assert last["explanation"]["status"] == "READY"
+        with monkeypatch.context() as flags:
+            flags.setenv("VETRA_VEE_AUTO_MISS", "0")
+            assert web.get(path).json()["explanation"]["reason"] == "DISABLED"
+            assert saved(env, rid).status == "ACCEPTED"
+        assert web.get(path).json()["explanation"] == last["explanation"]
+
+
+def test_invalid_empty_adapter_output_consumes_attempt(env, monkeypatch):
+    web, user, rid, path, start = setup_auto(env, monkeypatch, "SCREEN_GAP")
+    monkeypatch.setattr(flex, "simulate", lambda _: None)
+    answer(web, user, path, start, "YES")
+    row = saved(env, rid)
+    assert row.received_at and row.reason == "SCHEMA_INVALID" and row.variants is None
+    assert web.get(path).json()["explanation"]["status"] == "FALLBACK"

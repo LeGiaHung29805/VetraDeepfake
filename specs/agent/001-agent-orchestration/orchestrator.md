@@ -1,6 +1,6 @@
 # Agent 001 · Orchestrator của Single Agent Vee
 
-**Thiết kế lần 3 · Chủ dự án đã duyệt phạm vi OR-T1–OR-T4 trên localhost.** [Chi tiết cần chốt trước khi viết mã](../review-vee-v2.md) · [Cách chạy và ghi kết quả 24 ca](review-24.md).
+**Thiết kế lần 3 · Chủ dự án đã duyệt phạm vi OR-T1–OR-T4 trên localhost.** [D01–D07 đã duyệt](../review-vee-v2.md) · [Cách chạy và ghi kết quả 24 ca](review-24.md).
 
 [Hợp đồng trạng thái và dữ liệu](contracts/orchestrator-local.md) · [Nghiệm thu EXPLAIN đã có](../../../reports/vee-explain-acceptance.md) · [API phiên Vee v2](contracts/session-api.md)
 
@@ -8,7 +8,7 @@
 
 **Đã chốt ngày 27/12/2026** · Orchestrator 001 giữ quyền điều phối phiên và kiểm điều kiện của từng bước. Không tách Supervisor riêng. Các bước hỏi, tra kho, xác minh và trả lời phụ thuộc cùng hồ sơ và ngân sách. Thêm một nơi quyết định sẽ tạo hai đường có thể cùng phát câu, giữ lượt hoặc chấp nhận kết quả muộn.
 
-**Cách áp dụng chờ review** · [Kiểm trước khi giao và trước khi dùng kết quả](implementation-review.md#một-nơi-điều-phối). Dùng các hợp đồng hiện có. 001 không tự chấm rủi ro, tự xếp thẻ hay kiểm nghĩa lần hai. Giữ quyền chuyển trạng thái tập trung kể cả khi nhiều tiến trình cùng xử lý. Không thêm API, kho trạng thái, bộ đếm, hàng đợi hoặc tác vụ nền để giám sát.
+**Cách áp dụng đã duyệt** · [Kiểm trước khi giao và trước khi dùng kết quả](implementation-review.md#một-nơi-điều-phối). Dùng các hợp đồng hiện có. 001 không tự chấm rủi ro, tự xếp thẻ hay kiểm nghĩa lần hai. Giữ quyền chuyển trạng thái tập trung kể cả khi nhiều tiến trình cùng xử lý. Không thêm API, kho trạng thái, bộ đếm, hàng đợi hoặc tác vụ nền để giám sát.
 
 ## Nguyên tắc đã duyệt cho thử nghiệm local
 

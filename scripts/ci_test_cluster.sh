@@ -21,5 +21,7 @@ CREATE DATABASE vetra_test OWNER vetra_test_migrate;
 REVOKE ALL ON DATABASE vetra_test FROM PUBLIC;
 GRANT CONNECT ON DATABASE vetra_test TO vetra_test_migrate, vetra_test_app, vetra_test_worker, vetra_test_purge;
 SQL
+VETRA_TEST_KEY=$(python -c 'from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())')
+export VETRA_TEST_KEY
 export PYTHONHASHSEED=0 VETRA_BROWSER_TEST=1 VETRA_ANALYSIS_MODE=fixture
 python -m scripts.ci_vee test

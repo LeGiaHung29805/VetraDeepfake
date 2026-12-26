@@ -1,14 +1,31 @@
 # D10 · CI cần chứng minh điều gì cho Vee V2?
 
-**Bản đề xuất để review** · [Quyết định D08–D10](../../agent/review-rag-llm-ci.md) · [Ma trận OR-A01–28](../../agent/001-agent-orchestration/contracts/orchestrator-local.md#ma-trận-nghiệm-thu-được-đề-xuất) · [Quy trình đo local D07](local-review.md)
+**D10 đã duyệt ngày 27/12/2026** · [Quyết định D08–D10](../../agent/review-rag-llm-ci.md) · [Ma trận OR-A01–28](../../agent/001-agent-orchestration/contracts/orchestrator-local.md#ma-trận-nghiệm-thu-được-đề-xuất) · [Quy trình đo local D07](local-review.md)
 
-[Project checks](../../../.github/workflows/check.yml) hiện chạy trên push và pull_request, Ubuntu, quyền đọc nội dung. Có Python 3.12 chạy scripts/reference.py và compileall phần training, Node 22 chạy npm ci và npm run build gồm typecheck và Vite. Chưa chạy pytest, kiểm trình duyệt Vee, bộ 24 ca hay so P95. Các nhóm dưới đây đều là đề xuất. Không sửa workflow hay quy tắc bảo vệ nhánh trong lần review này.
+[Project checks](../../../.github/workflows/check.yml) chạy trên push và pull_request với quyền đọc nội dung. Giữ kiểm tham chiếu, biên dịch Python, typecheck và build Vite. Bổ sung nhóm kiểm theo phạm vi, PostgreSQL thử và bản kê giới hạn. Chưa thay quyền nhánh hay triển khai dịch vụ.
+
+## Bằng chứng triển khai
+
+| Phạm vi | Đường kiểm và giới hạn |
+|---|---|
+| G1 | Kiểm tài liệu 001, bảng OR-A01–28, đáp án 24 ca theo digest từ `b93113c`, tham chiếu gốc, schema, Ruff, CG01–08, build frontend và bốn bộ Node. Xuất lại OpenAPI trong thư mục tạm, so nội dung JSON kể cả tệp thiếu hoặc mới, bỏ qua thứ tự khóa |
+| G2 | [Danh sách kiểm](../../../scripts/ci_vee.py) gồm tests/contracts, migration, danh tính, nền HTTP, quyền, kho và thời hạn lưu. Chạy tuần tự với schema riêng. Phạm vi chưa bao gồm toàn bộ test backend hoặc trình chạy riêng của Windows |
+| G3 | Chạy các tệp test_vee*.py trừ *_benchmark.py. Kiểm đủ A1–F4 theo khóa. Phân biệt E2/E4 tầng luật, C4 tầng hợp đồng và các ca HTTP. Việc chặn C4 ở HTTP/UI phải được ghi riêng. F4 đạt khi chặn đúng lời sai |
+| G4 | Chạy [test_browser.py](../../../backend/tests/test_browser.py) với máy chủ HTTPS thử, Playwright và Chromium do phiên bản khóa cài. Không suy kết quả của mọi thiết bị chỉ từ một trình duyệt |
+
+**Kiểm cục bộ** · Ngày 27/12/2026, `python -m unittest scripts.ci_test` đạt 8/8 [ca tự kiểm](../../../scripts/ci_test.py), gồm đổi phạm vi, mất hoặc lặp ca, sai vai trò, sai đáp án hoặc SHA, lọc dữ liệu cấm, biên P95, kỳ vọng F4 và đảo nguồn D2 bằng bộ kiểm thật. Đã kiểm Ruff, phân tích YAML, cú pháp Bash và so OpenAPI tạm. CG06 dùng mẫu dựng để kiểm ngưỡng. Chưa dùng kết quả này làm số đo độ trễ hay thử lỗi toàn bộ GitHub Actions.
+
+**Kết quả runner** · Chờ SHA sau push và kết quả G1–G4. [Bản kê](../../../scripts/ci_cases.json) ghi số ca và hash tập khóa từng tệp. Đối chiếu bằng `python -m scripts.ci_vee inventory` tại gốc repo trong môi trường backend đã khóa. Lệnh chỉ thu danh sách, không chạy ca. Ghi nhận khác biệt trước khi xét cập nhật chuẩn độc lập.
+
+**Môi trường runner** · Ubuntu 24.04, Python 3.12, uv 0.12.5, Node 22.19.0. Tải phụ thuộc trước. [Script tạo DB tạm](../../../scripts/ci_test_cluster.sh) chạy bằng người dùng runner trong namespace mạng chỉ có loopback, PostgreSQL 16 ở 127.0.0.1 cổng 55432, bốn tài khoản thử và mật khẩu dùng một lượt. Nếu không tạo được môi trường thì chặn thay vì hạ mức kiểm. Không chạy script này trên DB dùng chung.
+
+**Giới hạn kết luận** · Nhánh công việc so từ điểm tách develop, PR so với SHA nền và bản ghép thử. Chỉ sửa Markdown thì G2–G4 ghi NOT_RUN. Các thay đổi vào tiêu chí, workflow hoặc ca chuẩn vẫn cần người rà độc lập. Mọi lần thử có tên artifact riêng theo run và attempt, tối đa 14 ngày và 10 MiB. Chỉ xuất mã, hash, mức kiểm và số đo, không tải log thô. Biên bản hiệu năng thực và bằng chứng đóng OR-T4 nằm ngoài kết luận tự động của runner.
 
 ## CI-01 · Chọn phạm vi trước khi chạy
 
 Giữ Project checks. Thêm một kết luận tổng hợp luôn xuất hiện, kể cả khi bước trước lỗi hoặc một nhóm không áp dụng. Chọn nhóm theo toàn bộ chênh lệch từ bản gốc đến commit cần kiểm, gồm cả đường cũ và mới khi đổi tên. Nếu thiếu lịch sử hoặc không phân loại được thì yêu cầu đủ nhóm. Phân loại hỗn hợp lấy hợp các yêu cầu.
 
-| Thay đổi | Nhóm phải chạy sau khi D10 được triển khai | Giới hạn kết luận |
+| Thay đổi | Nhóm phải chạy | Giới hạn kết luận |
 |---|---|---|
 | Chỉ Markdown giải thích, không đổi đáp án hay hợp đồng | G1 | Chỉ kết luận tài liệu và build. Hành vi ghi NOT_RUN |
 | Đổi yêu cầu, đáp án hoặc ngưỡng trong specs trước code | G1 và so thay đổi với chuẩn đang duyệt, ghi rõ phần còn chờ ký | Không tự dùng đáp án mới làm chuẩn. Chưa nghiệm thu OR |
@@ -92,4 +109,4 @@ Mỗi phép so ba vòng, mỗi vòng năm cặp làm nóng rồi 160 cặp đả
 | CG07 | Bản đúng đủ bằng chứng, gồm F4 bị từ chối như dự kiến | PASS đúng phạm vi, không ghi nhận F4 là lời được nhận |
 | CG08 | Giữ chuẩn D2 yêu cầu chấp nhận lời đúng, cố ý đảo refs trong đầu ra của bộ giả lập trên bản thử cô lập | Bộ kiểm nghĩa trả INVALID_GROUNDING. G3 phát hiện sai khác với chuẩn và phải báo lỗi dù frontend build thành công. Ca LG02 riêng vẫn đạt khi loại đúng lời sai |
 
-[CI-T1–T4](tasks.md#bổ-sung-d10) chỉ đề xuất kiểm tích hợp liên tục. Kết luận này không cấp quyền phát hành hoặc triển khai.
+[CI-T1–T4](tasks.md#bổ-sung-d10) thuộc phạm vi kiểm tích hợp liên tục. Kết luận này không cấp quyền phát hành hoặc triển khai.

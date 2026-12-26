@@ -22,4 +22,4 @@ Duyệt nguồn và giới hạn địa phương trước, sau đó kiểm ánh 
 
 ## Bổ sung D08
 
-[RAG-01 đến RAG-06](retrieval-contract.md) · Khóa bản TEST_R8 và nhãn đối chứng trước khi đổi cách tra. Dùng duyệt toàn bộ làm chuẩn. Sau kiểm quyền và chọn thẻ mới thử dùng lại, rút nguồn giữa hai lần đọc và đối chiếu số đếm. Báo riêng thử nghiệm tìm từ khóa nếu có. Thử trả NO_CARD khi dữ liệu đọc dở và HINT khi hết quyền hỏi. Đối chiếu số lần tra với 005 và số lượt đặt với giao dịch đã ghi của 001. Áp dụng sau khi chốt [D08](../review-rag-llm-ci.md).
+[RAG-01 đến RAG-06](retrieval-contract.md) · Khóa bản TEST_R8 và nhãn đối chứng trước khi đổi cách tra. Dùng duyệt toàn bộ làm chuẩn. Sau kiểm quyền và chọn thẻ mới thử dùng lại, rút nguồn giữa hai lần đọc và đối chiếu số đếm. Báo riêng thử nghiệm tìm từ khóa nếu có. Thử trả NO_CARD khi dữ liệu đọc dở và HINT khi hết quyền hỏi. Đối chiếu số lần tra với 005 và số lượt đặt với giao dịch đã ghi của 001. [D08 đã duyệt](../review-rag-llm-ci.md). [Kết quả và lệnh chạy lại](retrieval-contract.md#đối-chứng-local-d08) dùng đúng bộ thẻ giả lập. Giữ riêng phần kiểm nguồn có quyền và tập nhãn độc lập.

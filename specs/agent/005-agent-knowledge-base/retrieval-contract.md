@@ -1,6 +1,6 @@
 # D08 · Khi nào Vee được kết luận thiếu thẻ?
 
-**Đề xuất để review** · [Phiếu quyết định](../review-rag-llm-ci.md) · [Kết quả tra cứu KB-01–03](lookup-review.md) · [Hợp đồng OR-05](../001-agent-orchestration/contracts/orchestrator-local.md#trạng-thái-tra-cứu-kb) · [Quyền nguồn](authorized-release.md)
+**Đã duyệt ngày 27/12/2026** · [Phiếu quyết định](../review-rag-llm-ci.md) · [Kết quả tra cứu KB-01–03](lookup-review.md) · [Hợp đồng OR-05](../001-agent-orchestration/contracts/orchestrator-local.md#trạng-thái-tra-cứu-kb) · [Quyền nguồn](authorized-release.md)
 
 Trong phạm vi này, RAG là quá trình tìm thẻ đã duyệt và kiểm căn cứ cho phần giải thích. 005 tìm thẻ và gợi ý câu hỏi. 003 quyết định hướng dẫn. 001 quyết định có đặt lượt. 006 chỉ nhận các mệnh đề đã chuẩn hóa khi thiếu thẻ thật. Không đưa nguyên tài liệu tìm thấy vào lời sinh. Bản thử dùng danh mục TEST_R8 và các biến thể có chủ đích. Giữ nguyên cách đọc MISS của m17.
 
@@ -82,4 +82,39 @@ Khóa trước tập câu và nhãn của 007 gồm việc, căn cứ, tập th�
 | RG06 | Khác tổ chức nhưng cùng mã việc, dùng lại cache cũ, rút sau giao | Không lộ nội dung hoặc khôi phục quyền, không giao lại |
 | RG07 | Nạp lặp, sửa hash, thiếu duyệt hoặc chèn chỉ thị trong đoạn | Lặp an toàn hoặc cách ly đúng trường hợp, bản đang dùng không đổi |
 
-Chặn nếu sai một nhánh bắt buộc, có NO_CARD giả dẫn tới đặt lượt, vi phạm M005-03 hoặc không đạt M005-01 trên tập đủ nhãn. Thiếu dữ liệu quyền thật hoặc tập độc lập phải ghi riêng là chưa nghiệm thu phần đó. [Công việc RAG-T1–T4](tasks.md#bổ-sung-d08) chỉ bắt đầu sau chốt.
+Chặn nếu sai một nhánh bắt buộc, có NO_CARD giả dẫn tới đặt lượt, vi phạm M005-03 hoặc không đạt M005-01 trên tập đủ nhãn. Thiếu dữ liệu quyền thật hoặc tập độc lập phải ghi riêng là chưa nghiệm thu phần đó. Xem [tiến độ RAG-T1–T4](tasks.md#bổ-sung-d08).
+
+## Đối chứng local D08
+
+**Ngày 27/12/2026 · DEV_ONLY.** Chạy từ gốc kho với môi trường Python của backend. [Bộ kiểm D08](../../../backend/tests/test_vee_retrieval.py) thay lớp quyền và danh sách thu hồi bằng dữ liệu giả lập. Mã đọc bản ghim, kiểm danh mục, xét điều kiện, chọn thẻ, phát câu hỏi trên bản sao và kiểm biên nhận đều dùng mã ứng dụng. Phép thử này không truy cập PostgreSQL hoặc nhà cung cấp.
+
+```sh
+python -B -m pytest -p no:cacheprovider -q backend/tests/test_vee_retrieval.py backend/tests/test_vee_card_probes.py
+```
+
+Kết quả là 154 phép kiểm đạt, gồm 28 phép kiểm D08 và 126 phép kiểm bộ chọn cũ. Một phép kiểm D08 chạy vòng lặp với 144 dòng TEST_R8 của [card_probes](../007-agent-evaluation/samples/card_probes.json). Hai bộ dùng chung nhiều dòng, không cộng mẫu số. Bản TEST_R8 có 38 thẻ đang dùng trong mô phỏng và 2 thẻ đã rút K04, K05. Mã SHA-256 của danh mục năm tệp mẫu sau chuẩn hóa là `fba36fa74b54563788923b6da2ffacab17d1f3435d29136afab485a95d1d41d0`. [Bộ đọc](../../../backend/app/vee/retrieval.py) ghim riêng từng biến thể trước khi mở phiên.
+
+| Nhóm | Quan sát ở tầng bộ đọc |
+|---|---|
+| RG01 | Cùng PAY và Q09 CHANGED, TEST_R8 trả K10. PAY_MISS_V1 bỏ K10 và K11 từ đầu, đã xét đủ 36/36 và trả NO_CARD. Không dùng lại kết quả của bản khác. |
+| RG02 | Đổi mã nhưng giữ số lượng, lặp khóa, mất thẻ cuối, trả rỗng hoặc đổi nội dung đều bị chặn. Biên nhận bị sửa dẫn tới tra lại. Biên nhận đọc dở không đủ cho NO_CARD. |
+| RG03 | Mô phỏng rút, cách ly và hết hạn trên K35, D02 hoặc cả bản phát hành. Từng lý do được giữ riêng kể cả khi bản thử thiếu K35. Tắt kho, sai bản, thiếu quyền và lỗi đọc không cấp NO_CARD. |
+| RG04 | Lần đầu trả K35. Đọc lại dùng biên nhận. Đổi tiến độ tra lần thứ hai trả K39. Rút căn cứ thì không còn thẻ phụ thuộc. |
+| RG05 | Q19 STORE còn K18 và REMOTE thiếu thẻ. Q17 CLAIM_BACK chọn K21. Q16 FAMILY chọn K22 trên TEST_R8. Trên FAMILY_MISS_V1 thiếu cả K17 và K22, không còn đáp án hợp lệ đổi thẻ chính. C4 chỉ kiểm hợp đồng, **BLOCKED tại HTTP/UI**. Không ép phát Q16. |
+| RG06 | Đổi tổ chức, hồ sơ, việc hoặc bản dữ kiện đều buộc xét lại. Rút D02 vô hiệu hóa biên nhận cũ. Rút K10 không chặn K11 còn quyền nếu thỏa điều kiện độc lập. |
+| RG07 | Nạp lặp cho cùng bản. Thay họ nguồn, bỏ một mục duyệt hoặc chèn chỉ thị vào bản nguồn mẫu làm sai hash và bị chặn. Bản gốc vẫn dùng được. |
+
+### Phân tích 144 phép kiểm thẻ
+
+Mỗi dòng 007 chỉ định một thẻ mục tiêu. Có 90 dòng có quyền mô phỏng và 54 dòng kiểm chặn. Kết quả xếp hạng được tính trên 18 dòng có đáp án dương.
+
+| Quan sát | Kết quả | Phạm vi kết luận |
+|---|---|---|
+| Trả đúng thẻ mục tiêu khi đủ điều kiện | 18/18 | Hit@1 là 17/18. Hit@3 là 18/18. MRR là 0,9722. K24 đứng sau K06 trong cặp được phép. |
+| Không trả thẻ mục tiêu khi không đủ điều kiện | 126/126 | 72 dòng sai điều kiện, 18 bị rút, 18 hết hạn, 18 không có quyền. Một thẻ khác còn quyền có thể được chọn. |
+| Đối chiếu mã và thứ tự với bộ chọn hiện có | 144/144 | Hai đường dùng chung điều kiện và thứ tự ưu tiên. Đây là kiểm hồi quy. |
+| M005-03 trên các dòng kiểm quyền | 0/54 lần lộ thẻ mục tiêu | Chưa kết luận cho nguồn thật, toàn bộ lịch sử, giao diện hoặc kết quả đến muộn. |
+
+Phân bố theo kết quả cuối là 30 MATCH, 64 MISS/NEEDS_EVIDENCE, 18 UNAVAILABLE/RIGHTS_DENIED, 16 REVOKED và 16 EXPIRED. Bộ này gắn mã luật thử `PROBE` để cô lập bộ chọn. Không có nhãn đầy đủ cho mọi thẻ thay thế hoặc cho lý do MISS. **M005-01 và M005-05 còn mở**. Tỷ lệ MISS đúng chưa xác định. Tỷ lệ NO_CARD sai là N/A với 0 ca NO_CARD trong 144 dòng. Các cặp có chủ đích RG01 và RG05 được kiểm riêng.
+
+Chưa có tập kiểm độc lập tách theo họ nguồn và kịch bản, hai người gắn nhãn và phân xử trước khi xem kết quả. Chưa có quyền phát hành nguồn thật. Việc đặt, giao, hủy và hiển thị lời giải thích cần đối chiếu với [24 tình huống](../001-agent-orchestration/review-24.md) và [CI-05](../../operations/001-operations-acceptance/vee-ci.md#ci-05--đối-chiếu-or-t4-trên-máy-đo).

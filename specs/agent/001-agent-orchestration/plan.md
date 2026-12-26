@@ -1,5 +1,7 @@
 # 001 · Kế hoạch kiểm chứng
 
+**Đã duyệt D01–D10 cho localhost** · Đối chiếu [bằng chứng m20](../../../reports/vee-auto-miss.md) và [tầng chạy từng ca](review-24.md). Không gộp kiểm hợp đồng, thử nghiệm giao diện, đo độ trễ và đánh giá độc lập.
+
 [Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M001](../metrics.md#m001) · [Hợp đồng điều phối](contracts/orchestration.md)
 
 1. Ghim phiên bản và quyền. Đánh dấu P1 còn chờ hoặc đã gắn, cho phép cảnh báo sớm. Chốt đầu vào session, budget và quyền truy cập với người phụ trách.

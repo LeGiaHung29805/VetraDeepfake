@@ -71,7 +71,11 @@ Kiểm đích và loại thao tác trước khi nhận thẻ. APP chỉ do chia 
 
 ## Bằng chứng tra cứu
 
-Đề xuất nội bộ [D08](retrieval-contract.md), chưa thêm bảng hay trường công khai. Không lưu bản sao tài liệu trong hồ sơ.
+[D08 đã duyệt](retrieval-contract.md) · [Bộ đọc dùng cho AUTO_MISS](../../../backend/app/vee/retrieval.py) áp dụng hợp đồng dưới đây trên dữ kiện giả lập. Không thêm trường công khai. Không lưu bản sao tài liệu trong hồ sơ.
+
+Trong bản thử, `ReleaseProof.digest` định danh năm tệp mẫu và `lineage` nối ý với mã, họ nguồn, vị trí, ngày kiểm và hash **bản ghi nguồn mẫu**. Chưa có byte gốc, hash đoạn gốc hay chứng từ cấp quyền thật. Mỗi biến thể dùng `sample_kb_digest` riêng, tính từ bản danh mục, phạm vi TEST, ngôn ngữ vi, mã biến thể và danh sách thẻ được loại từ đầu. Phiên V2 cũ dùng định danh cũ.
+
+Khi lưu phiên mới, `state.auto.lookup` chỉ giữ biên nhận đủ điều kiện trong `vee_session_versions`. Biên nhận có hash phạm vi, mã trạng thái và lý do, mã các thẻ đã chọn, số liệu đối chiếu, mốc kiểm và hash nội dung biên nhận. Không lưu thân thẻ. Mỗi giao dịch kiểm lại quyền và thu hồi trên bản ghim trước khi dùng lại. Biên nhận hỏng hoặc thiếu chỉ dẫn tới tra lại nếu còn quyền. Lỗi đọc và trạng thái chặn không được dùng lại.
 
 | Trường | Ràng buộc |
 |---|---|
