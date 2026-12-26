@@ -1,5 +1,7 @@
 # Agent 001 · Điều phối một phiên Vee
 
+**[Kiến trúc đã chốt](orchestrator.md#quyết-định-kiến-trúc)** · 001 giám sát ngay trong luồng điều phối Vee V2. Không tách Supervisor riêng. [Review bốn bước và các trường hợp D2](implementation-review.md).
+
 **[Phần chờ duyệt D08–D10](../review-rag-llm-ci.md)** · Làm rõ OR-05 về tính đầy đủ của tra cứu, OR-06/12 về phiên bản và kiểm nghĩa, OR-01–12 về bằng chứng trên đúng commit. Không đổi ưu tiên PAUSE, giao thức phiên cũ hay ngân sách.
 
 **[Tiến độ 23/12 và bằng chứng M001](../metric-review.md#m001)** · API phiên, EXPLAIN giả lập và Shadow đã chạy cục bộ. M001-04 đạt trên mẫu sau khi tách lượt đọc thẻ khỏi PAUSE.
@@ -17,7 +19,7 @@ Người xem nhận được hướng dẫn ngay cả khi không trả lời câ
 1. Sau upload, backend xác thực quyền, kiểm kết quả phân tích, lưu riêng P1, phiên bản, chất lượng từng kênh và lý do thiếu. Trạng thái đang phân tích hoặc lỗi kỹ thuật không được biến thành điểm 0. Không chạy lại mô hình khi người xem bổ sung bối cảnh.
 2. Tách từng yêu cầu cùng bên liên quan và mốc thời gian. Dùng 002 chuẩn hóa, 003 quyết định. Hiển thị hành động bằng 006 trước mọi lời hỏi. PAUSE dừng luồng hỏi chủ động ngay. Không chờ tìm thẻ, mạng hoặc phản hồi người dùng.
 3. Nếu còn một khoảng trống có ích, 004 chọn tối đa một câu. Cho xem lý do, chọn, bỏ qua, dừng hoặc chốt. Sau xác nhận, rút hoặc hết hạn, tính lại dữ kiện, luật và hướng dẫn liên quan, giữ nguyên lịch sử lượt và P1. Không ghi đè dữ kiện quan sát.
-4. Tra 005, dựng 006 cục bộ. MATCH trả mẫu có nguồn, HINT chỉ hỗ trợ chọn câu. Chỉ VERIFY + MISS đủ căn cứ sau xác nhận mới xét EXPLAIN theo [hợp đồng](contracts/orchestration.md). Tối đa một lần đặt chỗ cho request_id suốt vòng đời. Timeout, tiến trình chết hoặc sai nguồn đều mất lượt. Không tự thử lại.
+4. Tra 005, dựng 006 cục bộ. MATCH trả mẫu có nguồn, HINT chỉ hỗ trợ chọn câu. Với AUTO_MISS, chỉ VERIFY và MISS/NO_CARD có bằng chứng đọc đủ mới được xét tiếp [các điều kiện đặt lượt](orchestrator.md#điều-kiện-tự-động). Pilot m17 giữ [hợp đồng cũ](contracts/orchestration.md). Tối đa một lần đặt chỗ cho request_id suốt vòng đời. Timeout, tiến trình chết hoặc sai nguồn đều mất lượt. Không tự thử lại.
 5. Khi mở lại, trình bày điều thay đổi và điều giữ nguyên. Sau chỉnh sửa dùng câu trả lời cục bộ mới. Người dùng có thể dừng hỏi mà vẫn nhận hướng dẫn. Không tự mở lại câu đã đóng.
 
 ## EXPLAIN · Bản giả lập đã duyệt

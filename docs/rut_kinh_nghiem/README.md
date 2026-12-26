@@ -1,5 +1,11 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 27/12/2026 · Quyền giao và bằng chứng của Vee
+
+Đối chiếu [thứ tự kiểm của 001](../../specs/agent/001-agent-orchestration/contracts/orchestrator-local.md#thứ-tự-khi-nhiều-điều-kiện-cùng-sai) với [008](../../specs/agent/008-vee-monitoring/data-model.md). DISPATCHED có thể đã ghi trước khi tiến trình gọi bộ giả lập. Không suy số gọi từ mốc này, không phát lại để bù trace thiếu. Đề xuất kiểm OR-A20/27 và M07 với lỗi giữa hai mốc.
+
+Tách hạn chấp nhận kết quả khỏi quyền đọc sau chấp nhận. Tình huống LG06 phải kiểm cả khi nhận và khi ghi. Dùng ca CG08 cố ý đảo nguồn ở đầu ra thử, giữ nguyên chuẩn để phát hiện lỗi. Đây là phương án kiểm sau duyệt, chưa có kết quả chạy mới.
+
 ## 26/12/2026 · Ba lỗi dễ bỏ qua khi duyệt Vee
 
 Từ [đối chiếu VinUni với D08–D10](../../specs/agent/review-rag-llm-ci.md), một danh sách rỗng chưa chứng minh thiếu thẻ. Phải so tập khóa dự kiến và đã xét, kiểm quyền lại khi dùng cache. JSON đúng khung vẫn có thể đảo nguồn E1/U1. Giữ nguyên câu D2 và đảo refs để kiểm bộ chấm.

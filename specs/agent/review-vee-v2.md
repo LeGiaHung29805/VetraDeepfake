@@ -1,6 +1,6 @@
 # Vee V2 · Phiếu chốt thiết kế trước khi viết mã
 
-[Đọc tiếp D08–D10](review-rag-llm-ci.md) · Ba quyết định bổ sung về RAG, LLM và CI. Giữ nguyên trạng thái D01–D07 bên dưới.
+**Đã chốt ngày 27/12/2026** · [001 giám sát ngay trong luồng điều phối](001-agent-orchestration/implementation-review.md). Không tách Supervisor riêng. Đọc [D08–D10](review-rag-llm-ci.md) để duyệt cách áp dụng với RAG, LLM và CI. Giữ nguyên trạng thái D01–D07 bên dưới.
 
 **Phạm vi OR-T1–OR-T4 đã được chủ dự án duyệt. Chi tiết dưới đây đang chờ chốt.** Mốc đối chiếu là [develop 34353cb](https://github.com/LeGiaHung29805/VetraDeepfake/tree/34353cb). Chưa triển khai AUTO_MISS, chưa chạy 24 tình huống. Không có thay đổi cấu hình, phát hành hay triển khai lên máy chủ. ML/DL, ASR/OCR và công việc đóng gói mô hình để sau.
 

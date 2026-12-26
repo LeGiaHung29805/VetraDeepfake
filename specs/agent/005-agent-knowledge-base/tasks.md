@@ -31,6 +31,6 @@ Kiểm mẫu tài liệu không đóng các task triển khai.
 [RAG-01 đến RAG-06](retrieval-contract.md) · Chờ duyệt. Ghép vào từng bước [OR-T1–OR-T4](../review-rag-llm-ci.md).
 
 - [ ] RAG-T1 · OR-T1 · RAG-01 · Khóa nguồn và danh mục thử theo [ReleaseProof.digest, ReleaseProof.lineage](data-model.md#bằng-chứng-tra-cứu). Thử nạp lặp và đọc phiên cũ. OR-A09/10, RG07.
-- [ ] RAG-T2 · OR-T2 · RAG-02, RAG-03 · Kiểm [LookupProof.scope, LookupProof.audit, LookupProof.complete](data-model.md#bằng-chứng-tra-cứu) và đối chiếu PAUSE, câu hỏi, thẻ, MISS và lỗi. OR-A01/05/06/13–17, RG01–05.
+- [ ] RAG-T2 · OR-T2 · RAG-02, RAG-03 · Kiểm [LookupProof.scope, LookupProof.audit, LookupProof.complete](data-model.md#bằng-chứng-tra-cứu) và đối chiếu PAUSE, HINT không lặp, thẻ, MISS và lỗi. Buộc chặn NO_CARD thiếu bằng chứng. OR-A01/05/06/13–17, RG01–05.
 - [ ] RAG-T3 · OR-T3 · RAG-04 · Kiểm [LookupProof.checked_at, LookupProof.reused](data-model.md#bằng-chứng-tra-cứu) khi thay dữ kiện, rút nguồn và đọc tab cũ. OR-A08/09/16/17/19, RG04/06.
 - [ ] RAG-T4 · OR-T4 · RAG-05, RAG-06 · Đối chiếu RG01–07, OR-A23/28 và M005-01/03/05 theo bộ nhãn cố định. Tách phần cần thẩm định độc lập.

@@ -58,6 +58,19 @@ Phát triển, QA và đánh giá dùng cùng danh mục ca, phiên bản và m�
 - BLOCKED khi không dựng được môi trường, thiếu bằng chứng, sai SHA, thiếu chuẩn, mất báo cáo hoặc nhóm bắt buộc chạy 0 ca. NOT_RUN là chưa chạy. Chỉ cho phép bỏ qua có lý do ngoài phạm vi đã chọn. Không quy đổi skip, timeout công việc, hủy hoặc lỗi bất ngờ thành PASS. Nếu vừa FAIL vừa BLOCKED phải báo cả hai và chặn.
 - Đề xuất lưu tối đa 14 ngày báo cáo đã lọc, tối đa 10 MiB mỗi lượt. Vượt giới hạn phải báo thiếu và chặn thay vì cắt mất ca. Không đưa tệp thô, ảnh có dữ liệu riêng, prompt, refs, DSN, token hay log chứa nội dung hồ sơ lên artifact. Chỉ lưu mã tổng hợp và ID fixture giả. Chủ CI kiểm nội dung trước xuất.
 
+### Kiểm giám sát ngay trong 001
+
+[Quyết định kiến trúc của 001](../../agent/001-agent-orchestration/implementation-review.md#một-nơi-điều-phối) áp dụng cho G2–G4. CI chỉ đánh giá sau khi chạy. Không cần một Supervisor để cấp quyền cho Vee. Dùng lại các ca dưới đây trên từng hồ sơ thử độc lập, giữ nguyên danh sách OR-A, RG, LG và CG.
+
+| Kiểm chéo | Nguồn chuẩn và kết quả phải giữ | Điều kiện chặn |
+|---|---|---|
+| G2 · OR-A08/18/27 và M03/07 | So biên nhận, phiên đã commit, lượt đã đặt, tiến trình thắng quyền giao và số lần bộ giả lập thực sự nhận. Thử dừng tiến trình sau khi đã ghi quyền giao | Ghi hai lần, giao lại khi chưa rõ lần trước, hoặc quy lần thắng quyền giao thành một lần gọi đã đo |
+| G3 · OR-A01/06/17/21/26, RG02/05 và M04/05/11 | So hành động, P1, câu, kết quả kho và ngân sách giữa hai lần chỉ khác Shadow hoặc việc ghi 008. PAUSE vẫn đi trước kho. Dùng lỗi đọc dở để kiểm đối chứng NO_CARD | Thay hành động do quan sát, HINT lặp hoặc đặt sai lượt |
+| G3 · OR-A19/20/24/25, LG02/06, CG08 | So kết quả ở lúc nhận với lúc chấp nhận. Thử đảo nguồn D2, F4 sai nghĩa, đúng hạn chót và PAUSE đến giữa hai mốc | Chữ sai lọt qua, cập nhật cũ ghi đè hoặc tự gọi lại |
+| G4 · OR-A09/12/19 và M08–10 | Đọc trace nhiều lần rồi kiểm lại hồ sơ. Đổi quyền khi tab còn mở, thử phản hồi cũ đến sau. Đối chiếu giao diện chủ hồ sơ và operator riêng | Dữ liệu bị lộ, xuất hiện lại sau khi rút hoặc GET operator làm thay đổi lượt |
+
+Đối chiếu [mẫu số 008](../../agent/008-vee-monitoring/data-model.md) với dữ liệu nghiệp vụ trong cùng phạm vi thử. Không cộng bản ghi quan sát với bản ghi gốc. Không suy lần hiển thị từ lần trả, số gọi từ số giữ hoặc chi phí từ lượt mô phỏng. Mã chưa có trong [ops-v3](../../agent/008-vee-monitoring/contracts/monitoring.md) phải ghi là chưa đối chiếu được trong biên bản, không tự mở rộng JSON hoặc gán nghĩa AUTO_MISS cho pilot m17. Khi cố ý ngắt nguồn quan sát, kiểm riêng việc báo thiếu đúng cách và kết quả nghiệp vụ. Nếu thiếu chứng cứ ở một mốc bắt buộc khác thì mốc đó vẫn BLOCKED.
+
 ## CI-05 · Đối chiếu OR-T4 trên máy đo
 
 [24 tình huống](../../agent/001-agent-orchestration/review-24.md) là OR-A23. E2/E4 ở tầng luật. Các ca còn lại giữ đúng tầng đã ghi. Dự kiến 15 không giao, 9 giao giả lập, 8 chấp nhận và F4 bị loại. Tách OR-A24 với 16 đúng và 16 sai. Tách OR-A26 với B0–B3, RP01–36, H01–12. Ghi từng nhóm OR-A01–28 kể cả khi một ca làm bằng chứng cho nhiều nhóm. Đối chiếu số giữ lượt, giao và trả lần đầu bằng số đếm không lấy mẫu. Chạy đúng D08, D09 và phương án đã chốt cho D3.
@@ -77,6 +90,6 @@ Mỗi phép so ba vòng, mỗi vòng năm cặp làm nóng rồi 160 cặp đả
 | CG05 | Chèn chuỗi giả đánh dấu dữ liệu cấm vào báo cáo | Chặn xuất artifact, báo FAIL bằng mã, không lặp lại chuỗi |
 | CG06 | Một vòng P95 tăng 10,01% rồi chạy lại đạt | Giữ cả hai lượt, không đóng lần trượt bằng trung bình |
 | CG07 | Bản đúng đủ bằng chứng, gồm F4 bị từ chối như dự kiến | PASS đúng phạm vi, không ghi nhận F4 là lời được nhận |
-| CG08 | Cố ý gán đáp án chấp nhận cho lời D2 bị đảo refs trong bản thử cô lập, giữ nguyên chuẩn chính | G3 báo sai kỳ vọng và INVALID_GROUNDING dù frontend build thành công |
+| CG08 | Giữ chuẩn D2 yêu cầu chấp nhận lời đúng, cố ý đảo refs trong đầu ra của bộ giả lập trên bản thử cô lập | Bộ kiểm nghĩa trả INVALID_GROUNDING. G3 phát hiện sai khác với chuẩn và phải báo lỗi dù frontend build thành công. Ca LG02 riêng vẫn đạt khi loại đúng lời sai |
 
 [CI-T1–T4](tasks.md#bổ-sung-d10) chỉ đề xuất kiểm tích hợp liên tục. Kết luận này không cấp quyền phát hành hoặc triển khai.

@@ -1,5 +1,11 @@
 # Tiếp tục train VetraDeepfake
 
+## 27/12/2026 · Vee V2 · Giám sát trong Orchestrator 001
+
+Nhánh `docs/agent-001-vee-supervision` từ `docs/agent-vee-rag-llm-ci@8224418`. Chủ dự án chốt giữ một Orchestrator, không tách Supervisor. Đọc [bốn bước và ví dụ D2](../../specs/agent/001-agent-orchestration/implementation-review.md) rồi [phiếu D08–D10](../../specs/agent/review-rag-llm-ci.md). Chi tiết D01–D10 chờ review, nhất là thứ tự xử lý nhiều lỗi, hạn nhận kết quả và bằng chứng thiếu trên 008. Sau khi chốt chi tiết mới triển khai OR-T1. Không mở nhóm task mới.
+
+Kiểm tài liệu bằng `python -B scripts/reference.py`, `python -B specs/agent/validate_review.py` và `git diff --check`. Đạt 42 tệp gốc, 46 cặp schema, 1.471 dòng và 73 chỉ số. Đã đối chiếu 18 yêu cầu với 12 task D08–D10. Giữ nguyên 28 nhóm OR-A và đáp án 24 ca NOT_RUN. Chưa sửa runtime, CI, DB hoặc UI. Deploy, ML/DL và ASR/OCR để sau.
+
 ## 26/12/2026 · Vee V2 · RAG, LLM và CI chờ chốt
 
 Nhánh `docs/agent-vee-rag-llm-ci` dựa trên `docs/agent-001-vee-review@87b51eb`. Đọc [D01–D07](../../specs/agent/review-vee-v2.md) và [D08–D10](../../specs/agent/review-rag-llm-ci.md). Phạm vi OR-T1–OR-T4 đã duyệt, chi tiết và ba phần bổ sung đang review. Có 18 yêu cầu, 12 đầu việc chờ và ma trận nối vào 28 nhóm gốc. Chưa thay chương trình, workflow hoặc dữ liệu.

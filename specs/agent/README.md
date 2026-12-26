@@ -1,5 +1,7 @@
 # Vee · Agent 001–008
 
+**[Giám sát trong 001](001-agent-orchestration/implementation-review.md)** · Đã chốt giữ một Orchestrator. Các điều kiện kiểm và xử lý lỗi đang chờ review.
+
 **[D08–D10 · Phiếu bổ sung cho OR-T1–OR-T4](review-rag-llm-ci.md)** · So tám biến thể D2 trước khi chốt RAG, LLM và CI.
 
 **[Phiếu chốt Vee V2 trước khi viết mã](review-vee-v2.md)** · OR-T1–OR-T4 đã duyệt phạm vi. [24 ca và kết quả cần đối chiếu](001-agent-orchestration/review-24.md) · [Kiểm FLEX_V1](006-agent-response-templates/flex-review.md).

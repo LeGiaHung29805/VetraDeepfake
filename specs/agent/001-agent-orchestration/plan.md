@@ -18,9 +18,9 @@ Bấm chốt hai lần, đổi thiết bị, tắt trợ lý, rút nguồn khi �
 
 ## Ghép D08–D10 sau khi duyệt
 
-[Phiếu review](../review-rag-llm-ci.md) · Thực hiện theo hàng OR-T1 → OR-T4. Không chờ viết xong phần sinh mới khóa bộ kiểm.
+[Phiếu review](../review-rag-llm-ci.md) · Thực hiện theo hàng OR-T1 → OR-T4. Khóa bộ kiểm trước khi viết phần sinh. Áp dụng [quyết định giám sát trong 001](implementation-review.md#một-nơi-điều-phối) xuyên suốt bốn bước.
 
-1. OR-T1 khóa bản chuẩn V2 và m17, dữ kiện, kho và gói diễn đạt. Chuẩn bị kiểm tương thích, quyền và cách ghi bằng chứng.
-2. OR-T2 chứng minh quyết định Rule, câu hỏi, PAUSE và tính đầy đủ của tra cứu. Kiểm khả năng biểu diễn từng ý mà chưa giao.
-3. OR-T3 nối bản tra hợp lệ với một lượt của hồ sơ gốc. Thử hai tab, rút nguồn, hết hạn và đối soát trace với giao dịch trước khi nghiệm thu.
-4. OR-T4 chỉ đóng khi có đủ bằng chứng của ma trận gốc. Thiếu chuẩn độc lập, môi trường hoặc số đo phải ghi phần còn mở. Không lấy kết quả của mã cũ thay kết quả bản mới.
+1. OR-T1 khóa bản chuẩn V2 và m17, dữ kiện, kho và gói diễn đạt. Xác định đường ghi phiên duy nhất, biến thể mất quyền và biên nhận lặp. Chốt cách đối chiếu bằng chứng đã lược.
+2. OR-T2 chứng minh quyết định Rule, câu hỏi, PAUSE và tính đầy đủ của tra cứu. Thử HINT không dẫn đến câu mới và mất nguồn quan sát khi PAUSE. Kiểm khả năng biểu diễn từng ý mà chưa giao.
+3. OR-T3 nối bản tra hợp lệ với một lượt của hồ sơ gốc. Thử hai tab, rút nguồn, hết hạn trong lúc kiểm nghĩa, mất tiến trình và đối soát trace với giao dịch trước khi nghiệm thu.
+4. OR-T4 chỉ đóng khi có đủ bằng chứng của ma trận gốc. Thiếu chuẩn độc lập, môi trường hoặc số đo phải ghi phần còn mở. Đối chiếu giao dịch, lần gọi giả lập và trace từng bước kể cả khi thiếu dữ liệu. Không lấy kết quả của mã cũ thay kết quả bản mới.

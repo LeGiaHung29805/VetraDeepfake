@@ -18,4 +18,4 @@ Thay ý mà giữ trích dẫn, thêm URL, tự đổi hành động, lặp lờ
 
 ## Bổ sung D09
 
-[LLM-01 đến LLM-06](generation-contract.md) · Đọc lại V2 và pilot trước khi thử gói mới. Khóa ca D2 cùng biến thể sai, kiểm đầu vào trước đặt rồi kiểm phản hồi giả lập và các cuộc đua. Chấm riêng tập phát triển và tập độc lập. Không gọi mô hình thật. Áp dụng sau khi chốt [D09](../review-rag-llm-ci.md).
+[LLM-01 đến LLM-06](generation-contract.md) · Đọc lại V2 và pilot trước khi thử gói mới. Khóa ca D2 cùng biến thể sai, kiểm đầu vào trước đặt rồi kiểm phản hồi giả lập và các cuộc đua. Chấm riêng tập phát triển và tập độc lập. Không gọi mô hình thật. So hai mốc nhận và chấp nhận, thử đọc lời hợp lệ sau hạn nhận và chặn lời cũ khi PAUSE đến trong lúc kiểm. Áp dụng sau khi chốt [D09](../review-rag-llm-ci.md).

@@ -34,5 +34,5 @@ Kiểm mẫu tài liệu không đóng các task triển khai.
 
 - [ ] LLM-T1 · OR-T1 · LLM-01 · Kiểm [GenerationBundle.digest, GenerationBundle.format, GenerationBundle.compatibility](data-model.md#gói-diễn-đạt), V2 và pilot. OR-A07/10/22/27.
 - [ ] LLM-T2 · OR-T2 · LLM-02, LLM-03 · Khóa [GroundingBinding.source, GroundingBinding.required](data-model.md#gói-diễn-đạt) và [FlexInput.format, FlexInput.action, FlexInput.clauses, Clause.ref, Clause.kind, Clause.meaning, Clause.required](data-model.md#flex_v1) trước đặt. OR-A13–17/21, LG01.
-- [ ] LLM-T3 · OR-T3 · LLM-04, LLM-05 · Kiểm [FlexOutput.format, FlexOutput.sentences, Sentence.text, Sentence.refs](data-model.md#flex_v1), quyền giao một lần, hạn, chốt và rút. OR-A08/18–20/25/27, LG02–06.
+- [ ] LLM-T3 · OR-T3 · LLM-04, LLM-05 · Kiểm [FlexOutput.format, FlexOutput.sentences, Sentence.text, Sentence.refs](data-model.md#flex_v1), quyền giao một lần, hạn ở cả lúc nhận và ghi, chốt và rút. Đối chiếu PAUSE đến trong lúc kiểm. OR-A08/18–20/25/27, LG02–06.
 - [ ] LLM-T4 · OR-T4 · LLM-06 · Báo LG01–06 và OR-A23–25/28, 16 đúng và 16 sai theo nguồn. Đối chiếu M006-01/02/04/05, tách M006-03 chưa đo.

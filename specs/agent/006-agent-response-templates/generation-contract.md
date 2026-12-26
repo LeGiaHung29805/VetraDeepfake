@@ -76,6 +76,17 @@ Với D3, chờ chốt D03 về cách dùng “họ” thay cho “bên hỗ tr�
 
 Giữ V2 khi còn quyền. Mất quyền hồ sơ thì từ chối đọc. Chỉ lưu chữ đã kiểm và ràng buộc nguồn trong phạm vi hồ sơ. Không trả refs ra giao diện hoặc ghi nội dung, mã nguồn cục bộ, lời bị loại hay prompt vào trace.
 
+### Phân quyền khi nhận kết quả
+
+006 trả kết quả kiểm theo gói đã ghim. [001 quản lý lượt](../001-agent-orchestration/implementation-review.md#một-nơi-điều-phối) và chỉ dùng lời còn hiệu lực. Không gọi một LLM khác để chấm, sửa nội dung hoặc quyết định có được phát cảnh báo. Khi nhận nhiều lỗi, áp dụng [thứ tự kiểm của 001](../001-agent-orchestration/contracts/orchestrator-local.md#thứ-tự-khi-nhiều-điều-kiện-cùng-sai).
+
+| Đối chứng trên một lượt đã giao | Điều 001 phải bảo đảm |
+|---|---|
+| D2 đảo nguồn (LG02) · Hai câu đúng nhưng E1 và U1 bị đảo | 006 loại vì sai nguồn. Không ghép lại phần đúng. Giữ R08, V2 và lượt đã dùng |
+| Sát hạn nhận (LG06) · Đặt tại 0 ms, giao tại 800 ms, nhận ở 2.999 ms và kiểm xong ở 3.000 ms | Không chấp nhận. Nếu còn quyền, giữ V2 và ghi TIMEOUT khi đóng lượt. Đọc hồ sơ không tự ghi trạng thái kết thúc lượt |
+| Đọc lại (LG06) · Lời đã được chấp nhận trước hạn, người xem mở sau 3.000 ms | Kiểm quyền, nguồn và căn cứ hiện hành. Hạn nhận kết quả không tự làm hết quyền xem lời đã được chấp nhận |
+| Đổi hành động (OR-A19) · PAUSE xuất hiện trong khi 006 đang kiểm | Không cho kết quả cũ thay hành động mới, kể cả khi chữ đã qua kiểm nghĩa |
+
 ## LLM-05 · Một lượt cho hồ sơ gốc
 
 - Ghi RESERVED cùng bản V2 trong một giao dịch với khóa duy nhất theo tổ chức, hồ sơ gốc và EXPLAIN. Rollback trước commit không tiêu lượt. Sau commit, trả V2 với PENDING ngay. Chỉ tiến trình đổi thành DISPATCHED thành công sau khi xác minh lại mới được giao. Nhả khóa trước khi chờ. Không gửi lại khi không rõ đã giao hay chưa.

@@ -26,6 +26,10 @@ Một đơn vị tra là một phiên bản thẻ có điều kiện áp dụng.
 
 Trong biên bản thử, mỗi ứng viên đúng phạm vi có một kết quả cuối và lý do chính theo thứ tự kiểm. Phân biệt chặn do quyền, hết hiệu lực, sai thao tác, sai tiến độ, thiếu điều kiện, vướng loại trừ, hợp lệ nhưng xếp sau và được chọn. Đối chiếu tổng các nhóm với số khóa đã phân loại duy nhất. Ghi số trùng và số chưa đọc riêng. Ví dụ dự kiến 3, đọc 2, cả hai không áp dụng thì vẫn thiếu một ứng viên. Không phát NO_CARD. Chỉ dùng mã thẻ giả trong biên bản thử, không lưu danh sách ứng viên thật vào trace.
 
+### Kiểm kết quả tại 001
+
+[001 điều phối](../001-agent-orchestration/implementation-review.md#một-nơi-điều-phối) dùng bằng chứng của 005 cho đúng lần tra. Kiểm việc, bản ghim, dữ kiện liên quan, hiệu lực và tính nhất quán giữa kết quả và bằng chứng. Không tự chạy bộ chọn thẻ thứ hai. Nếu 005 báo NO_CARD nhưng thiếu bằng chứng đã xét đủ, không công nhận kết luận đó. Dừng xét sinh, giữ V2 còn quyền và phân loại theo lỗi đọc hoặc tính sẵn sàng của kho. Nếu không xác định được lý do thì báo thiếu bằng chứng, không ghi nhận thiếu thẻ.
+
 ## RAG-03 · Chọn thẻ và phân biệt lý do
 
 Giữ thứ tự chọn đã duyệt của 005 và giới hạn của 004. Kiểm sau lọc trước khi đưa thẻ vào phản hồi. Không dùng điểm tương đồng thay điều kiện nghiệp vụ.
@@ -39,6 +43,8 @@ Giữ thứ tự chọn đã duyệt của 005 và giới hạn của 004. Kiể
 | Chỉ còn gợi ý giúp đổi hướng dẫn | HINT | 004 kiểm trên bản sao. Không phát câu nếu dừng, hết lượt hoặc chốt |
 | Chưa rõ việc, mâu thuẫn hoặc thiếu dữ kiện hữu ích | MISS / NEEDS_EVIDENCE | Hỏi nếu được phép, nếu không thì nêu giới hạn |
 | Đủ căn cứ, đọc đủ, không thẻ, không gợi ý hữu ích, không lý do chặn | MISS / NO_CARD | Chuyển cho 001 kiểm tiếp. Chưa tạo lượt hay phiếu góp ý |
+
+**Giới hạn điều phối** · Khi HINT quay về 004, chỉ xét lại một lần trên cùng trạng thái. Nếu không có câu hợp lệ thì dừng ở hướng dẫn còn căn cứ, không tra lại theo gợi ý đó hoặc đổi HINT thành NO_CARD. Nếu có câu, chờ lệnh mới. Tra thẻ bổ sung sau PAUSE và thử đáp án trên bản sao không mở đường tự đặt lượt. Việc kiểm hiệu lực khi đọc lại không phải một lần tra hướng dẫn mới.
 
 Nếu nhiều lỗi, áp dụng ưu tiên KB-01. Chỉ nguồn liên quan mới ảnh hưởng quyết định. Không suy ngược quyền từ thẻ đã trả trước đó. Q16, Q17, Q19 chỉ được đề nghị khi thay câu trả lời trên bản sao có thể đổi thẻ chính trong quyền hiện tại. Không ghi lần thử thành lượt tra thật hoặc câu đã phát. C3 phải chứng minh Q19 STORE có thể chọn K18 trong khi REMOTE thiếu thẻ. C4 phải cho thấy có lựa chọn Q16 đổi thẻ chính còn FAMILY thiếu thẻ. Nếu không dựng được theo [điều kiện P*](../001-agent-orchestration/review-24.md), ghi BLOCKED ở HTTP/UI. Không ép phát câu.
 
@@ -69,10 +75,10 @@ Khóa trước tập câu và nhãn của 007 gồm việc, căn cứ, tập th�
 | Ca bổ sung | Thay đổi duy nhất trong từng lần thử | Phải quan sát |
 |---|---|---|
 | RG01 | B1 có K10 và C2 thiếu từ đầu | Cùng R06, chỉ bản thiếu thật mới có thể đặt |
-| RG02 | D2 tráo một khóa nhưng giữ số lượng, bỏ trang cuối hoặc giả rỗng | Phát hiện thiếu bằng chứng, 0 lượt khi chưa khôi phục |
+| RG02 | D2 tráo một khóa nhưng giữ số lượng, bỏ trang cuối hoặc trả NO_CARD khi chưa xét đủ | Phát hiện thiếu bằng chứng, 0 lượt khi chưa khôi phục |
 | RG03 | K35 bị rút, cách ly, hết hạn hoặc kho tắt | Từng lý do riêng, 0 đặt mới, 0 phiếu |
 | RG04 | B4 đổi tiến độ rồi rút căn cứ | Đúng hai lần tra đến K39, loại dẫn xuất sau rút |
-| RG05 | C3 và C4 thay đáp án giả định | Đúng nhánh hỏi, không ghi lịch sử hay tiêu lượt do thử |
+| RG05 | C3 và C4 thay đáp án giả định | Đúng nhánh hỏi, HINT không lặp, không ghi lịch sử hay tiêu lượt do thử |
 | RG06 | Khác tổ chức nhưng cùng mã việc, dùng lại cache cũ, rút sau giao | Không lộ nội dung hoặc khôi phục quyền, không giao lại |
 | RG07 | Nạp lặp, sửa hash, thiếu duyệt hoặc chèn chỉ thị trong đoạn | Lặp an toàn hoặc cách ly đúng trường hợp, bản đang dùng không đổi |
 

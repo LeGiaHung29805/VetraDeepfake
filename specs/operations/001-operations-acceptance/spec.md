@@ -4,6 +4,8 @@
 
 [Chờ review](../../agent/review-rag-llm-ci.md) · [CI-01 đến CI-06](vee-ci.md). Kết luận theo phạm vi, commit và tập ca đã duyệt. Thiếu ca, bằng chứng sai bản hoặc môi trường không an toàn phải chặn nghiệm thu. Số đo hiệu năng có đối chứng riêng.
 
+[Giám sát trong 001](../../agent/001-agent-orchestration/implementation-review.md#một-nơi-điều-phối) · CI kiểm bằng chứng của 001 sau chạy. Ghi nhận riêng sai nghiệp vụ và thiếu dữ liệu quan sát. Không điều khiển phiên từ CI hoặc dashboard.
+
 ## Phạm vi hiện có
 
 **Bản bổ sung để review** · [OPS-L1–L4 · Tải, lỗi và phục hồi trên localhost](local-review.md). Chưa triển khai các đề xuất mới.

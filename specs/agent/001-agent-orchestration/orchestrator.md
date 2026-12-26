@@ -4,6 +4,12 @@
 
 [Hợp đồng trạng thái và dữ liệu](contracts/orchestrator-local.md) · [Nghiệm thu EXPLAIN đã có](../../../reports/vee-explain-acceptance.md) · [API phiên Vee v2](contracts/session-api.md)
 
+## Quyết định kiến trúc
+
+**Đã chốt ngày 27/12/2026** · Orchestrator 001 giữ quyền điều phối phiên và kiểm điều kiện của từng bước. Không tách Supervisor riêng. Các bước hỏi, tra kho, xác minh và trả lời phụ thuộc cùng hồ sơ và ngân sách. Thêm một nơi quyết định sẽ tạo hai đường có thể cùng phát câu, giữ lượt hoặc chấp nhận kết quả muộn.
+
+**Cách áp dụng chờ review** · [Kiểm trước khi giao và trước khi dùng kết quả](implementation-review.md#một-nơi-điều-phối). Dùng các hợp đồng hiện có. 001 không tự chấm rủi ro, tự xếp thẻ hay kiểm nghĩa lần hai. Giữ quyền chuyển trạng thái tập trung kể cả khi nhiều tiến trình cùng xử lý. Không thêm API, kho trạng thái, bộ đếm, hàng đợi hoặc tác vụ nền để giám sát.
+
 ## Nguyên tắc đã duyệt cho thử nghiệm local
 
 **Thiếu dữ kiện thì hỏi trước. Đủ căn cứ để xác minh mà kho thực sự thiếu thẻ thì Vee tự gọi LLM một lần để giải thích.** Đề xuất kích hoạt ngay tại lần cập nhật hợp lệ đầu tiên đủ điều kiện, trước khi người dùng chốt hồ sơ. Người dùng thấy hướng dẫn cơ bản ngay, có thể tiếp tục bổ sung ngữ cảnh hoặc chốt mà không cần bấm “Giải thích thêm”.
@@ -38,6 +44,8 @@ Người dùng có một luồng Vee liền mạch từ gửi video mẫu tới 
 | 005 · Tri thức | Đọc đúng bản đã ghim và quyền nguồn hiện tại. Trả kết quả tra cứu kèm trạng thái, lý do và tham chiếu nếu có. |
 | 006 · Lời hướng dẫn | Dựng hướng dẫn V2 từ hành động và căn cứ. Kiểm phần giải thích giả lập trước hiển thị. |
 | 007 · Đánh giá | Dùng báo cáo kỹ thuật và fixture có phiên bản để tái lập ca kiểm sau này. Đánh giá độc lập vẫn là mốc riêng. |
+| 008 · Quan sát | Đọc các mốc có bằng chứng và lý do đã lược. Không quyết định hành động hay hồi phục lượt. Lỗi ghi quan sát riêng không làm hỏng giao dịch nghiệp vụ. |
+| Operations · Tiến trình | Quản lý tình trạng worker và phục hồi job theo hợp đồng riêng. Không chuyển retry của job thành quyền giao lại EXPLAIN. |
 
 ## Từ upload tới kết quả
 
@@ -166,10 +174,10 @@ Sau khi chốt, việc góp chủ đề thiếu chỉ được xét khi người
 
 | Việc | Kết quả bàn giao | Yêu cầu |
 |---|---|---|
-| OR-T1 · Hợp đồng và tương thích | DTO nội bộ, bản ghim, phiên bản, trạng thái và kiểm quyền. Đối chiếu m15–m17, đường đọc và lệnh cũ. | OR-01, OR-02, OR-07, OR-09 |
-| OR-T2 · Đường điều phối | Chiếu căn cứ, policy, cảnh báo sớm và ngân sách câu hỏi theo một snapshot. | OR-02, OR-03, OR-04, OR-07, OR-11 |
-| OR-T3 · KB và EXPLAIN | Chuẩn hóa kết quả tra cứu, ghim AUTO_MISS, ghép hợp đồng FLEX_V1 của 006, kiểm chốt trong lúc chờ, thu hồi, kết quả muộn và dự phòng. | OR-05, OR-06, OR-08, OR-12 |
-| OR-T4 · Nghiệm thu và bàn giao | Chạy ma trận Orchestrator, 24 ca theo nhóm, hồi quy EXPLAIN, kiểm hai tab và đo chi phí. | OR-01 đến OR-12 |
+| OR-T1 · Hợp đồng và tương thích | DTO nội bộ, bản ghim, phiên bản, trạng thái và kiểm quyền. Đối chiếu m15–m19. Giữ biên nhận hợp lệ, kiểm lại quyền khi phát lại lệnh cũ. | OR-01, OR-02, OR-07, OR-09 |
+| OR-T2 · Đường điều phối | Chiếu căn cứ, policy, cảnh báo sớm và ngân sách câu hỏi theo một snapshot. Không lặp hỏi và tra trên cùng trạng thái, không đợi Shadow hay trace. | OR-02, OR-03, OR-04, OR-07, OR-11 |
+| OR-T3 · KB và EXPLAIN | Chuẩn hóa kết quả tra cứu, ghim AUTO_MISS, ghép hợp đồng FLEX_V1 của 006, kiểm chốt trong lúc chờ, thu hồi, một lần giao và [ưu tiên khi có nhiều lỗi](contracts/orchestrator-local.md#thứ-tự-khi-nhiều-điều-kiện-cùng-sai). | OR-05, OR-06, OR-08, OR-12 |
+| OR-T4 · Nghiệm thu và bàn giao | Chạy ma trận Orchestrator, 24 ca theo nhóm, hồi quy EXPLAIN, kiểm hai tab, tách chi phí chưa đo và đối soát số lượt với 008 kể cả khi mất quan sát. | OR-01 đến OR-12 |
 
 ## Điều kiện nghiệm thu local
 

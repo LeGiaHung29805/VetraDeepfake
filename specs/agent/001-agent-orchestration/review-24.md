@@ -58,6 +58,15 @@
 
 Ghi riêng mã ca, biến thể, tầng, mốc thời gian, bản ghim, nhóm P1, chuỗi sự kiện, câu dự kiến/thực phát và số thứ tự, Rule dự kiến/thực, quyết định đầu/cuối, lookup và lý do, thẻ, số giữ/giao/chấp nhận/trả/gọi mạng, trạng thái chốt, bằng chứng đã lược, sai khác và người xác minh. Dùng PASS, FAIL, BLOCKED hoặc NOT_RUN riêng cho luật, phiên, UI và trace. Một đường lỗi không được che bởi kết quả đạt ở tầng khác.
 
+**Đối soát trong 001** · Theo [OR-T4](implementation-review.md#or-t4--kiểm-quyết-định-và-bằng-chứng), ghi thêm mốc thắng quyền giao riêng với lần bộ giả lập thực sự nhận. Ghi điều kiện chặn đầu tiên đã chứng minh, bước nào đã bỏ qua, trạng thái sau đọc lại và nguồn chứng minh. Không tăng số ca khi cùng một hồ sơ được kiểm ở nhiều tầng. Không đưa dữ kiện riêng vào biên bản.
+
+| Ca đọc nhanh | Điều cần đối chiếu ngoài hành động | Lỗi phải phát hiện |
+|---|---|---|
+| **A4** | R04 PAUSE, 0 câu chủ động mới sau cảnh báo, 0 lượt EXPLAIN | Đợi tra thẻ hay đợi ghi quan sát mới trả cảnh báo |
+| **B4** | K35 → K39 sau Q11 DONE. Gửi lặp không thêm lần tra mới | Dùng lại thẻ cũ khi tiến độ đổi |
+| **D2** | Một đặt, một quyền giao, một giao giả lập khi đủ cổng và không tiêm lỗi | Cấp thêm lượt khi chốt hoặc đọc lại |
+| **F4** | R06 giữ nguyên, một giao, 0 lời được nhận, V2 còn quyền | Biến không liên hệ được thành phủ nhận hoặc tự gọi lại |
+
 | Nhóm còn lại trong OR-T4 | Bằng chứng phải kèm |
 |---|---|
 | OR-A01–05 | P1 sớm/muộn, PAUSE khi kho bị giữ, tách việc, ngân sách và sửa/rút đúng nguồn |

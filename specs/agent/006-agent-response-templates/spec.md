@@ -4,6 +4,8 @@
 
 [Chờ review](../review-rag-llm-ci.md) · [LLM-01 đến LLM-06](generation-contract.md). Ghim chỉ dẫn và bộ kiểm trước khi đặt lượt. Chỉ nhận lời đúng từng ý và đúng nguồn trên cùng căn cứ còn hiệu lực. Bất kỳ vế sai nào cũng loại cả lời bổ sung.
 
+[Giám sát trong 001](../001-agent-orchestration/implementation-review.md#một-nơi-điều-phối) · 006 kiểm nghĩa, 001 kiểm hiệu lực và quyền giao, 003 giữ quyết định hành động. Không có lượt giám sát bằng LLM.
+
 ## Phạm vi hiện có
 
 **[Tiến độ 23/12 và bằng chứng M006](../metric-review.md#m006)** · V2 và EXPLAIN giả lập đã có kiểm thử. Còn đo đọc hiểu, độ trễ giao diện và chi phí.

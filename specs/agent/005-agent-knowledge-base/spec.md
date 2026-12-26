@@ -4,6 +4,8 @@
 
 [Chờ review](../review-rag-llm-ci.md) · [RAG-01 đến RAG-06](retrieval-contract.md). Bắt buộc kiểm quyền và độ đầy đủ trước MISS/NO_CARD. Nguồn bị rút, lỗi đọc và thiếu dữ kiện có kết quả riêng. Giữ nguyên luồng hỏi, thẻ có quyền và PAUSE.
 
+[Giám sát trong 001](../001-agent-orchestration/implementation-review.md#một-nơi-điều-phối) · 005 cung cấp bằng chứng. 001 kiểm phạm vi và điều kiện trước khi sử dụng. HINT chỉ quay về 004 một lần trên cùng trạng thái.
+
 ## Phạm vi hiện có
 
 **Bản bổ sung để review** · [KB-01–03 · Tra kho và quyền nguồn](lookup-review.md). Chưa triển khai các đề xuất mới.
