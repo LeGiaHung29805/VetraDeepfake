@@ -1,0 +1,82 @@
+# D10 · CI cần chứng minh điều gì cho Vee V2?
+
+**Bản đề xuất để review** · [Quyết định D08–D10](../../agent/review-rag-llm-ci.md) · [Ma trận OR-A01–28](../../agent/001-agent-orchestration/contracts/orchestrator-local.md#ma-trận-nghiệm-thu-được-đề-xuất) · [Quy trình đo local D07](local-review.md)
+
+[Project checks](../../../.github/workflows/check.yml) hiện chạy trên push và pull_request, Ubuntu, quyền đọc nội dung. Có Python 3.12 chạy scripts/reference.py và compileall phần training, Node 22 chạy npm ci và npm run build gồm typecheck và Vite. Chưa chạy pytest, kiểm trình duyệt Vee, bộ 24 ca hay so P95. Các nhóm dưới đây đều là đề xuất. Không sửa workflow hay quy tắc bảo vệ nhánh trong lần review này.
+
+## CI-01 · Chọn phạm vi trước khi chạy
+
+Giữ Project checks. Thêm một kết luận tổng hợp luôn xuất hiện, kể cả khi bước trước lỗi hoặc một nhóm không áp dụng. Chọn nhóm theo toàn bộ chênh lệch từ bản gốc đến commit cần kiểm, gồm cả đường cũ và mới khi đổi tên. Nếu thiếu lịch sử hoặc không phân loại được thì yêu cầu đủ nhóm. Phân loại hỗn hợp lấy hợp các yêu cầu.
+
+| Thay đổi | Nhóm phải chạy sau khi D10 được triển khai | Giới hạn kết luận |
+|---|---|---|
+| Chỉ Markdown giải thích, không đổi đáp án hay hợp đồng | G1 | Chỉ kết luận tài liệu và build. Hành vi ghi NOT_RUN |
+| Đổi yêu cầu, đáp án hoặc ngưỡng trong specs trước code | G1 và so thay đổi với chuẩn đang duyệt, ghi rõ phần còn chờ ký | Không tự dùng đáp án mới làm chuẩn. Chưa nghiệm thu OR |
+| Hợp đồng máy đọc, KB, prompt, Rule, backend, frontend, migration, lockfile, test hoặc công cụ kiểm | G1–G4 | Phải có bằng chứng đúng bản cho từng nhóm |
+| Chính workflow, bộ chọn nhóm, chuẩn hoặc danh sách ca thay đổi cùng mã | G1–G4 và rà độc lập thay đổi tiêu chí | Không cho bản đang xét tự loại ca, đổi ngưỡng hay tự duyệt chuẩn |
+| Đề nghị đóng OR-T4 | G1–G4 và biên bản riêng trên máy đo theo CI-05 | Phân biệt đạt kỹ thuật local, thẩm định độc lập và phần chờ |
+
+Đối chiếu với bản chuẩn đã duyệt lấy từ commit gốc tin cậy. Đóng băng danh sách ca, tầng, nhãn và ngưỡng trước khi chạy. Nếu cần sửa đáp án, ghi lý do và quyết định độc lập, lưu cả kết quả theo chuẩn cũ. Khi chưa có chuẩn cho hành vi mới, đánh dấu BLOCKED phần đó. Kết quả trên SHA cha không thay cho kết quả sau cập nhật nhánh.
+
+## CI-02 · Môi trường có thể dựng lại
+
+- Ghi SHA thực sự checkout, SHA đầu nhánh, SHA nền và loại sự kiện. Phân biệt kết quả trên commit ghép thử với commit nhánh. Ghi hệ điều hành, phiên bản runner, Python, uv, Node, npm, PostgreSQL và trình duyệt. Cố định phiên bản công cụ, tham chiếu action đã duyệt theo SHA khi triển khai.
+- Dùng [backend/uv.lock](../../../backend/uv.lock) ở chế độ khóa với nhóm dev và [frontend/package-lock.json](../../../frontend/package-lock.json) qua npm ci. Không tự sửa khóa. Cache chỉ chứa phụ thuộc theo hệ điều hành, công cụ và hash khóa. Không dùng chung DB, biên bản, bản build hoặc cache dữ liệu Vee giữa nhánh. Thiếu cache phải dựng lại được.
+- PostgreSQL tạm chỉ trên loopback. Kiểm [quy tắc DSN](../../../backend/app/storage/db.py) trước migration. DB vetra_test, bốn vai trò vetra_test_migrate, vetra_test_app, vetra_test_worker, vetra_test_purge với biến VETRA_TEST_MIGRATE_URL, VETRA_TEST_APP_URL, VETRA_TEST_WORKER_URL, VETRA_TEST_PURGE_URL tương ứng. Cấm dùng DB dùng chung, tài khoản thật hay mặc định dự phòng. Không in URL.
+- Kiểm sẵn sàng có giới hạn thời gian. Theo [fixture backend](../../../backend/tests/conftest.py), schema riêng từng ca, migration từ rỗng, kiểm quyền từng vai trò, dọn kể cả khi lỗi. Tuần tự hóa khởi tạo hoặc dùng DB tách biệt. Thiếu vai trò hoặc sai đích phải dừng trước ghi.
+- Tách tải phụ thuộc khỏi lúc chạy thử. Chỉ dùng dữ kiện dựng, chặn mạng ngoài khi thử cả API và trình duyệt. Công việc đọc mã PR không nhận bí mật, không ghi vào kho, không lấy artifact chưa kiểm làm lệnh thực thi. Xác nhận tương thích giữa máy local và Ubuntu bằng cùng ca trước khi coi runner thay được phép thử local.
+
+## CI-03 · Bốn nhóm kiểm và trách nhiệm
+
+| Nhóm | Điểm vào đã có | Phần phải bổ sung và người xử lý khi lỗi |
+|---|---|---|
+| G1 · Tài liệu và hợp đồng | Project checks, [validate_review.py](../../agent/validate_review.py), [xuất hợp đồng](../../../scripts/export_backend_contracts.py) | Kiểm liên kết, mã yêu cầu, schema và đáp án. Xuất trong bản sao tạm, so diff cả tệp mới, mất và đổi. Chủ hợp đồng giải thích mọi khác biệt |
+| G2 · Backend và dữ liệu | pytest theo [pyproject](../../../backend/pyproject.toml), backend/tests và tests/contracts | Chủ backend đối chiếu migration, web/bearer, quyền, idempotency, xóa và thu hồi, lỗi DB và đua hai tiến trình. Phân biệt lỗi hạ tầng với lỗi quyết định |
+| G3 · Quyết định Vee | test_vee_session_api, early_pause, protocol, context_retrieval, card_probes, explain, explain_acceptance, risk_shadow, monitoring_counts và monitoring_access trong [backend/tests](../../../backend/tests) | Chủ 001/005/006/007 khóa fixture, thêm RG01–07, LG01–06, 24 ca và đối chứng âm. 008 khớp trace với giao dịch theo từng hồ sơ và cửa sổ |
+| G4 · Giao diện | [Scripts npm](../../../frontend/package.json) test:api-errors, test:inference-status, test:inference-signals, test:local-config. Build rồi chạy [test_browser.py](../../../backend/tests/test_browser.py) với VETRA_BROWSER_TEST=1 và Playwright | Chủ frontend kiểm V2 trước, chốt khi PENDING, READY không bị ghi đè, tab cũ sau rút, operator không thấy dữ liệu riêng, tiếng Việt dài ở 360 và 1280 px, phóng 200%, không cắt nút hoặc tràn chữ |
+
+**Thứ tự đưa vào kiểm sau duyệt** · Ưu tiên G1 với Ruff trên mã backend, kiểm OpenAPI trong môi trường test và bốn bộ test Node nhẹ của G4 cho mọi lần tích hợp. G4 đầy đủ thêm trình duyệt. Chạy hồi quy backend hiện có ngay khi dựng được DB riêng. Khi chưa có đường chạy AUTO_MISS, nhóm tương ứng còn NOT_RUN hoặc BLOCKED. Không đợi đủ 24 ca mới kiểm V2.
+
+Không coi tên một tệp là bằng chứng đã chạy mọi ca trong đó. G2 và G3 có thể dùng chung kết quả nếu cùng mã test, cấu hình và commit, chỉ đếm một lần. Trình duyệt cần máy chủ thử, bản build và fixture. Không chạy tệp hỗ trợ UI như test đơn độc. Nếu phải tách G4 sang máy local, nhánh có thể có kết quả các nhóm khác nhưng G4 còn BLOCKED tới khi có bằng chứng tương ứng.
+
+## CI-04 · Biên bản và cách kết luận
+
+Đề nghị một bản kê nội bộ có phiên bản cho từng lần chạy, không đổi API.
+
+| Nhóm trường | Bắt buộc lưu |
+|---|---|
+| Run | Mã lượt, số lần chạy lại, thời gian UTC, SHA nền, đầu nhánh và bản chạy, sự kiện, môi trường, hash khóa và chính sách kiểm |
+| Inputs | Hash fixture, đáp án, Rule, KB, gói diễn đạt, schema, cấu hình yêu cầu và có hiệu lực, seed và thứ tự chạy |
+| Case | ID yêu cầu và ca, tầng, biến thể, nhóm, kỳ vọng, thực tế dạng mã, lý do, thời lượng và tham chiếu bằng chứng đã lọc |
+| Summary | Danh sách bắt buộc, đã chạy, đạt, trượt, thiếu, bỏ qua có lý do, lỗi môi trường, liên kết lần trước và người rà |
+
+Phát triển, QA và đánh giá dùng cùng danh mục ca, phiên bản và mã tầng. Cấm đưa nhãn, mã đáp án hoặc kết quả kỳ vọng vào logic chọn nhánh của ứng dụng. Chỉ bộ chấm đọc đáp án sau khi thu kết quả.
+
+Đối chiếu tập khóa (ca, biến thể, tầng, cấu hình) với chuẩn. Không chỉ so tổng. Mỗi khóa có đúng một kết quả cuối trong một lượt. Chạy lại tạo lượt mới, giữ lượt trượt để điều tra. Báo lỗi theo nhóm và ca đầu tiên sai, kể cả khi tiến trình trả mã 0.
+
+- PASS chỉ khi đủ mọi yêu cầu trong phạm vi khai báo, không sai kỳ vọng. Ca tiêm lỗi đạt nếu phản ứng dự phòng đúng. FAIL khi sai hành vi, trượt ngưỡng hoặc xuất dữ liệu cấm.
+- BLOCKED khi không dựng được môi trường, thiếu bằng chứng, sai SHA, thiếu chuẩn, mất báo cáo hoặc nhóm bắt buộc chạy 0 ca. NOT_RUN là chưa chạy. Chỉ cho phép bỏ qua có lý do ngoài phạm vi đã chọn. Không quy đổi skip, timeout công việc, hủy hoặc lỗi bất ngờ thành PASS. Nếu vừa FAIL vừa BLOCKED phải báo cả hai và chặn.
+- Đề xuất lưu tối đa 14 ngày báo cáo đã lọc, tối đa 10 MiB mỗi lượt. Vượt giới hạn phải báo thiếu và chặn thay vì cắt mất ca. Không đưa tệp thô, ảnh có dữ liệu riêng, prompt, refs, DSN, token hay log chứa nội dung hồ sơ lên artifact. Chỉ lưu mã tổng hợp và ID fixture giả. Chủ CI kiểm nội dung trước xuất.
+
+## CI-05 · Đối chiếu OR-T4 trên máy đo
+
+[24 tình huống](../../agent/001-agent-orchestration/review-24.md) là OR-A23. E2/E4 ở tầng luật. Các ca còn lại giữ đúng tầng đã ghi. Dự kiến 15 không giao, 9 giao giả lập, 8 chấp nhận và F4 bị loại. Tách OR-A24 với 16 đúng và 16 sai. Tách OR-A26 với B0–B3, RP01–36, H01–12. Ghi từng nhóm OR-A01–28 kể cả khi một ca làm bằng chứng cho nhiều nhóm. Đối chiếu số giữ lượt, giao và trả lần đầu bằng số đếm không lấy mẫu. Chạy đúng D08, D09 và phương án đã chốt cho D3.
+
+So cùng bản mã và đầu vào, chỉ đổi yếu tố cần đo. Cố định máy, tải nền, trạng thái kho và quyền. [M11](../../../scripts/vee_pause_stability.py) kiểm bốn cấu hình cũ, đối chiếu Shadow và ghi quan sát. Không lấy 12/12 phép so trước đây làm kết quả AUTO_MISS. Theo [OPS-L2](local-review.md#ops-l2--đo-thời-gian-và-tải), thêm đối chứng V2 với AUTO_MISS cho hành động đầu và PAUSE, cả kết nối mới và dùng lại. Giữ Shadow và quan sát giống nhau giữa hai nhánh.
+
+Mỗi phép so ba vòng, mỗi vòng năm cặp làm nóng rồi 160 cặp đảo thứ tự. P95 là mẫu thứ 152 sau sắp tăng từng nhánh. Mức tăng bằng 100 × (P95 mới / P95 chuẩn − 1), tối đa 10% từng phép so từng vòng. Thiếu mẫu hoặc chuẩn bằng 0 thì BLOCKED. Shadow P95 ≤ 50 ms. EXPLAIN từ giữ lượt P95 ≤ 3 giây kể cả timeout. Báo riêng UI, lỗi và lượt không có kết quả. Giữ mọi vòng vượt để điều tra thời gian lấy kết nối và xử lý trên cùng phản hồi. Không cộng phân vị. Tải 2/4 worker theo D07 có báo cáo riêng. Không lấy số trên runner dùng chung để đóng ngưỡng.
+
+## CI-06 · Tự kiểm bộ kiểm
+
+| Ca | Cố ý gây sai trên bản thử | Bằng chứng đúng |
+|---|---|---|
+| CG01 | Chỉ sửa Markdown rồi sửa kèm tệp backend | Lần sau bắt buộc G1–G4, không giữ phạm vi lần trước |
+| CG02 | Xóa một ca, lặp ca khác cho đủ tổng hoặc bỏ cả nhóm bằng điều kiện | Phát hiện đúng khóa thiếu hoặc trùng, chặn kết luận |
+| CG03 | Sai vai trò, thiếu DB thử hoặc trình duyệt | Dừng đúng nhóm, không truy cập DB khác, ghi BLOCKED |
+| CG04 | Đổi đáp án cùng mã hoặc lấy báo cáo từ SHA cũ | Không nhận chuẩn tự sửa hoặc bằng chứng sai bản |
+| CG05 | Chèn chuỗi giả đánh dấu dữ liệu cấm vào báo cáo | Chặn xuất artifact, báo FAIL bằng mã, không lặp lại chuỗi |
+| CG06 | Một vòng P95 tăng 10,01% rồi chạy lại đạt | Giữ cả hai lượt, không đóng lần trượt bằng trung bình |
+| CG07 | Bản đúng đủ bằng chứng, gồm F4 bị từ chối như dự kiến | PASS đúng phạm vi, không ghi nhận F4 là lời được nhận |
+| CG08 | Cố ý gán đáp án chấp nhận cho lời D2 bị đảo refs trong bản thử cô lập, giữ nguyên chuẩn chính | G3 báo sai kỳ vọng và INVALID_GROUNDING dù frontend build thành công |
+
+[CI-T1–T4](tasks.md#bổ-sung-d10) chỉ đề xuất kiểm tích hợp liên tục. Kết luận này không cấp quyền phát hành hoặc triển khai.

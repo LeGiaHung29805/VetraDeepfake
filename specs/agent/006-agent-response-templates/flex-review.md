@@ -1,5 +1,7 @@
 # Agent 006 · Kiểm FLEX_V1 trước khi cho người xem đọc
 
+[D09 · Gói chỉ dẫn, ví dụ JSON D2 và tiêu chí loại lời](generation-contract.md) · Chờ review cùng OR-T1–OR-T4.
+
 [Phiếu D03](../review-vee-v2.md) · [FX-01–05 và ví dụ JSON](explain.md#diễn-giải-linh-hoạt) · [Kiểu dữ liệu](data-model.md#flex_v1) · [Các câu đúng và sai](../001-agent-orchestration/scenarios.md#đối-chứng-cho-bộ-kiểm-nghĩa)
 
 **Chờ review chi tiết.** Phạm vi OR-T3 chỉ dùng bộ trả lời giả lập. Không gọi mạng, không dùng một mô hình khác để phán xét câu. Mỗi đầu ra giải thích phần lý do. Nhãn, cảnh báo, bước tiếp theo, giới hạn và trạng thái kỹ thuật nằm trong V2.

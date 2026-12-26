@@ -68,3 +68,19 @@ Kiểm đích và loại thao tác trước khi nhận thẻ. APP chỉ do chia 
 `review_register` ghép từng phiên bản thẻ với claims và họ nguồn. Thu hồi luôn thắng bản ghim. [Điều kiện và thứ tự chọn thẻ](release-r8.md).
 
 `gap_intake` là luồng sự kiện mô phỏng trước lọc, chỉ để kiểm. `gap_queue` biểu diễn trạng thái nội bộ theo chủ đề, mốc sự kiện và cửa sổ 30 ngày. Không lấy trường kỳ vọng làm đầu vào bộ lọc. [Quyền, ngưỡng và cách tính lại](gaps.md).
+
+## Bằng chứng tra cứu
+
+Đề xuất nội bộ [D08](retrieval-contract.md), chưa thêm bảng hay trường công khai. Không lưu bản sao tài liệu trong hồ sơ.
+
+| Trường | Ràng buộc |
+|---|---|
+| ReleaseProof.digest | Hash bản phát hành đã duyệt, gồm phiên bản thẻ, điều kiện, phạm vi và liên kết nguồn. Ghim theo phiên, không thay giá trị khi rút quyền |
+| ReleaseProof.lineage | Mỗi ý trỏ đến ít nhất một bản nguồn, họ nguồn, vị trí, hash đoạn, điều kiện quyền và thời hạn theo chính sách. Không để trống căn cứ duyệt |
+| LookupProof.scope | Khóa nội bộ gồm tổ chức, hồ sơ gốc, action_ref, hành động, luật, bản KB, ngôn ngữ, mục đích, tiến độ, bản dữ kiện liên quan và phiên bản hiệu lực quyền |
+| LookupProof.audit | Bằng chứng nội bộ theo bản ghim. Ghi số ứng viên dự kiến, đã xét, dấu kết thúc đọc, kết quả so tập khóa và phân bố lý do. Không biết số dự kiến thì để thiếu và chặn NO_CARD |
+| LookupProof.complete | Boolean. Chỉ đúng khi tập dự kiến và tập đọc khớp cả khóa lẫn phiên bản, không trùng, không thiếu, kết thúc đọc thành công. Điều kiện cần của NO_CARD |
+| LookupProof.checked_at | Mốc UTC kiểm quyền và danh sách thu hồi gần nhất. Mỗi lần sử dụng phải kiểm lại. Không suy quyền từ tuổi cache |
+| LookupProof.reused | Boolean. Chỉ đúng khi có kết quả còn hiệu lực cùng khóa và đã kiểm lại. Không gán đúng cho thử trên bản sao hoặc lỗi |
+
+Giữ [Lookup.status và Lookup.reason của 001](../001-agent-orchestration/data-model.md#ràng-buộc-điều-phối-lần-3). Thiếu bằng chứng của phiên cũ không tự nâng thành NO_CARD. Không đưa các trường trên vào trace công khai.

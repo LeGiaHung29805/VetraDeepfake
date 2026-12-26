@@ -1,5 +1,7 @@
 # Vee · Agent 001–008
 
+**[D08–D10 · Phiếu bổ sung cho OR-T1–OR-T4](review-rag-llm-ci.md)** · So tám biến thể D2 trước khi chốt RAG, LLM và CI.
+
 **[Phiếu chốt Vee V2 trước khi viết mã](review-vee-v2.md)** · OR-T1–OR-T4 đã duyệt phạm vi. [24 ca và kết quả cần đối chiếu](001-agent-orchestration/review-24.md) · [Kiểm FLEX_V1](006-agent-response-templates/flex-review.md).
 
 **[Agent 008 · Phiếu duyệt trace M01](008-vee-monitoring/quickstart.md)** · [Đặc tả nối Vee V2 vào Backend 008](008-vee-monitoring/spec.md) · [Đối chiếu FIN19](008-vee-monitoring/research.md). [Đã duyệt và triển khai trên localhost](../../reports/vee-monitoring.md).

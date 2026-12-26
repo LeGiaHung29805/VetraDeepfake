@@ -1,5 +1,7 @@
 # Agent 001 · Điều phối một phiên Vee
 
+**[Phần chờ duyệt D08–D10](../review-rag-llm-ci.md)** · Làm rõ OR-05 về tính đầy đủ của tra cứu, OR-06/12 về phiên bản và kiểm nghĩa, OR-01–12 về bằng chứng trên đúng commit. Không đổi ưu tiên PAUSE, giao thức phiên cũ hay ngân sách.
+
 **[Tiến độ 23/12 và bằng chứng M001](../metric-review.md#m001)** · API phiên, EXPLAIN giả lập và Shadow đã chạy cục bộ. M001-04 đạt trên mẫu sau khi tách lượt đọc thẻ khỏi PAUSE.
 
 [Đối chứng ENG03_44](../acceptance44.md) · Kiểm trạng thái chờ, hết lượt, đã chốt và PAUSE trước phát câu. Không dùng trạng thái kiểm tĩnh để mở phiên thật.

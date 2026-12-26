@@ -15,3 +15,7 @@ Sau duyệt [FLEX_V1](explain.md#diễn-giải-linh-hoạt), khóa từ điển 
 Thay ý mà giữ trích dẫn, thêm URL, tự đổi hành động, lặp lời khuyên, xóa hồ sơ trong lúc chờ. Nếu xuất hiện vi phạm quyền, đổi điểm kỹ thuật hoặc không qua [M006](../metrics.md#m006), chặn bản mới và phục hồi bộ tương thích đã duyệt. Luôn áp dụng sổ thu hồi mới nhất. Chưa có bộ được duyệt thì chỉ chạy ngoại tuyến.
 
 **Đối chiếu ENG03 v4.4.** Kiểm 21 nhánh phản hồi. MATCH có trích dẫn và 0 lượt mới. VERIFY + MISS trả mẫu khi tắt EXPLAIN. Timeout hoặc sai căn cứ mất lượt. Mất quyền thì từ chối.
+
+## Bổ sung D09
+
+[LLM-01 đến LLM-06](generation-contract.md) · Đọc lại V2 và pilot trước khi thử gói mới. Khóa ca D2 cùng biến thể sai, kiểm đầu vào trước đặt rồi kiểm phản hồi giả lập và các cuộc đua. Chấm riêng tập phát triển và tập độc lập. Không gọi mô hình thật. Áp dụng sau khi chốt [D09](../review-rag-llm-ci.md).

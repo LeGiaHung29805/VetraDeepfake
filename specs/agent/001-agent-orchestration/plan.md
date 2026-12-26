@@ -15,3 +15,12 @@ Sau khi chủ dự án duyệt [điều phối EXPLAIN](explain.md), triển kha
 Bấm chốt hai lần, đổi thiết bị, tắt trợ lý, rút nguồn khi đang sinh, hết quyền khi xem lịch sử. Nếu xuất hiện vi phạm quyền, đổi điểm kỹ thuật hoặc không qua [M001](../metrics.md#m001), chặn bản mới và phục hồi bộ tương thích đã duyệt. Luôn áp dụng sổ thu hồi mới nhất. Chưa có bộ được duyệt thì chỉ chạy ngoại tuyến.
 
 **Đối chiếu ENG03 v4.4.** Kiểm đủ 30 cấu hình. Chỉ VERIFY + MISS sau xác nhận đủ điều kiện mới có thể đặt chỗ. Thử timeout, hai tab và lỗi sau khi đặt. Không cấp lại lượt khi sửa hoặc chốt lại.
+
+## Ghép D08–D10 sau khi duyệt
+
+[Phiếu review](../review-rag-llm-ci.md) · Thực hiện theo hàng OR-T1 → OR-T4. Không chờ viết xong phần sinh mới khóa bộ kiểm.
+
+1. OR-T1 khóa bản chuẩn V2 và m17, dữ kiện, kho và gói diễn đạt. Chuẩn bị kiểm tương thích, quyền và cách ghi bằng chứng.
+2. OR-T2 chứng minh quyết định Rule, câu hỏi, PAUSE và tính đầy đủ của tra cứu. Kiểm khả năng biểu diễn từng ý mà chưa giao.
+3. OR-T3 nối bản tra hợp lệ với một lượt của hồ sơ gốc. Thử hai tab, rút nguồn, hết hạn và đối soát trace với giao dịch trước khi nghiệm thu.
+4. OR-T4 chỉ đóng khi có đủ bằng chứng của ma trận gốc. Thiếu chuẩn độc lập, môi trường hoặc số đo phải ghi phần còn mở. Không lấy kết quả của mã cũ thay kết quả bản mới.

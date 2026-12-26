@@ -36,3 +36,14 @@ Kiểm mẫu tài liệu không đóng các task triển khai.
 - [x] T001-6 · Kiểm hồi quy HTTP và UI với P1 chờ và đã gắn. Yêu cầu PAUSE nhìn thấy khi kho còn bị giữ, 0 câu chủ động, 0 lượt EXPLAIN, cùng P1 và hành động sau cập nhật. Đo lại M001-04 trên hai cấu hình kết nối. Nếu đổi trình tự đọc hay hợp đồng, đồng bộ schema, frontend và ca tương thích trong cùng thay đổi.
 
 [Bằng chứng OR-A01 và M001-04](../../../reports/vee-early-pause.md) · Đạt trên mẫu. Giữ OR-T2/OR-T4 mở cho các nhóm khác và thẩm định độc lập.
+
+## Công việc liên quan D08–D10
+
+[Chờ chốt](../review-rag-llm-ci.md) · Các dòng dưới phân công bằng chứng cho bốn task đang mở. Chúng không tạo thêm lượt, API hoặc nhóm OR-A.
+
+| Bước | [005](../005-agent-knowledge-base/tasks.md#bổ-sung-d08) | [006](../006-agent-response-templates/tasks.md#bổ-sung-d09) | [Operations](../../operations/001-operations-acceptance/tasks.md#bổ-sung-d10) | Nhóm cần đối chiếu chính |
+|---|---|---|---|---|
+| OR-T1 | RAG-T1 | LLM-T1 | CI-T1 | OR-A07, 09, 10, 12, 22 |
+| OR-T2 | RAG-T2 | LLM-T2 | CI-T2 | OR-A01–06, 13–17, 21 |
+| OR-T3 | RAG-T3 | LLM-T3 | CI-T3 | OR-A08, 18–20, 27 |
+| OR-T4 | RAG-T4 | LLM-T4 | CI-T4 | OR-A11, 23–26, 28 và kiểm đủ [28 nhóm](contracts/orchestrator-local.md#ma-trận-nghiệm-thu-được-đề-xuất) |

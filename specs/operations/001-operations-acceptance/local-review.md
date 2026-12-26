@@ -1,5 +1,7 @@
 # Operations 001 · Nghiệm thu cục bộ trước thí điểm
 
+[D10 · CI và biên bản kiểm riêng trên máy đo](vee-ci.md) · Chờ review cùng OR-T1–OR-T4.
+
 [Phiếu D07](../../agent/review-vee-v2.md) · [Phạm vi gốc](spec.md) · [P95 đã đo trước AUTO_MISS](../../../reports/vee-pause-stability.md) · [Cách chạy đối chứng cũ](../../agent/008-vee-monitoring/quickstart.md#kiểm-độ-ổn-định-m11-sau-t023)
 
 **Chờ duyệt kế hoạch đo.** Chỉ mô tả thử nghiệm localhost. Không triển khai dịch vụ, không thay gói mô hình, không mở quyền promotion. Phần phụ thuộc mô hình thật, kiểm chứng độc lập và môi trường ngoài localhost nằm ngoài kết luận. Không đóng toàn bộ T001–T004 từ bằng chứng cục bộ.

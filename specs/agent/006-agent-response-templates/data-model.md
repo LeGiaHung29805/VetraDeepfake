@@ -61,3 +61,17 @@ Hợp đồng nội bộ mới của [EXPLAIN linh hoạt](explain.md#diễn-gi�
 | Sentence.text, Sentence.refs | Một câu tiếng Việt thuần, 1–200 điểm mã Unicode sau chuẩn hóa NFC và bỏ khoảng trắng hai đầu. Mảng 1–3 bí danh khác nhau có trong đầu vào, phạm vi đúng từng vế. |
 
 Phiên mới ghim phiên bản từ điển nghĩa, ngữ pháp kiểm và giao thức cùng bản mẫu. Với AUTO_MISS, chỉ lưu phần chữ đã kiểm, ràng buộc nguồn và phiên bản trong hồ sơ để phục vụ kiểm lại. Pilot chỉ lưu mã câu. Không ghi câu hay bí danh vào log vận hành.
+
+## Gói diễn đạt
+
+Nội bộ [D09](generation-contract.md). Không thay đổi JSON FLEX_V1. Phiên cũ không bị buộc bổ sung gói này.
+
+| Trường | Ràng buộc |
+|---|---|
+| GenerationBundle.digest | Hash duy nhất của bản bất biến gồm chỉ dẫn, lược đồ, từ điển, ngữ pháp, bộ kiểm, V2 tương thích, cấu hình và bộ giả lập. Bản mới cần duyệt riêng |
+| GenerationBundle.format | Chỉ FLEX_V1 với AUTO_MISS. Không chọn bộ giải mã bằng định dạng do bên trả lời tự khai |
+| GenerationBundle.compatibility | Danh sách bản tương thích đã duyệt, không rỗng. Thiếu thành phần hoặc khác hash thì không dùng lời sinh |
+| GroundingBinding.source | Trong phạm vi một lượt, mỗi ref ánh xạ tới đúng một nguồn, phiên bản và việc. Không dùng lại giữa hồ sơ. Loại khi nguồn mất hiệu lực |
+| GroundingBinding.required | Boolean giữ nguyên theo mệnh đề đã khóa trước đặt. Bộ sinh không được đổi hoặc loại ý bắt buộc |
+
+Thời hạn và trạng thái lượt dùng [hợp đồng 001](../001-agent-orchestration/implementation-review.md). Không tạo bộ đếm hay ngân sách thứ hai tại 006.

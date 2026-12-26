@@ -19,3 +19,7 @@ Nguồn mới, trùng, đổi, từ chối, gián đoạn, thu hồi, nội dung
 ## R8 · Thứ tự và phụ thuộc
 
 Duyệt nguồn và giới hạn địa phương trước, sau đó kiểm ánh xạ mã của 002, điều kiện của 003 và 004, cuối cùng kiểm mẫu 006 trên bản ghim. Chỉ mở thử nghiệm kho thiếu tri thức khi có quy trình xóa. Khi quay lui, giữ danh sách thu hồi mới nhất và ngừng nhận đóng góp.
+
+## Bổ sung D08
+
+[RAG-01 đến RAG-06](retrieval-contract.md) · Khóa bản TEST_R8 và nhãn đối chứng trước khi đổi cách tra. Dùng duyệt toàn bộ làm chuẩn. Sau kiểm quyền và chọn thẻ mới thử dùng lại, rút nguồn giữa hai lần đọc và đối chiếu số đếm. Báo riêng thử nghiệm tìm từ khóa nếu có. Áp dụng sau khi chốt [D08](../review-rag-llm-ci.md).

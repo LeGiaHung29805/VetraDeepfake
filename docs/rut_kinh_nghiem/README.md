@@ -1,5 +1,11 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 26/12/2026 · Ba lỗi dễ bỏ qua khi duyệt Vee
+
+Từ [đối chiếu VinUni với D08–D10](../../specs/agent/review-rag-llm-ci.md), một danh sách rỗng chưa chứng minh thiếu thẻ. Phải so tập khóa dự kiến và đã xét, kiểm quyền lại khi dùng cache. JSON đúng khung vẫn có thể đảo nguồn E1/U1. Giữ nguyên câu D2 và đảo refs để kiểm bộ chấm.
+
+Đã đối chiếu [Project checks](../../.github/workflows/check.yml) với các ca backend, trình duyệt và P95. Build thành công chưa chứng minh có ca Vee chạy. Đề xuất so khóa ca theo commit, thử bỏ ca và tiêm lỗi sai nguồn trên bản cô lập. Chưa chạy các phép thử mới.
+
 ## 24/12/2026 · Rà OR-A23 trước khi triển khai
 
 Đối chiếu [điều kiện Q16/Q17/Q19](../../reports/vee-question-card-gates.md) với [24 ca](../../specs/agent/001-agent-orchestration/review-24.md). Kho trống toàn bộ có thể chặn phát Q16 hoặc Q19 trước khi đến MISS. Cần chứng minh lựa chọn khác đổi thẻ, không bỏ qua 004. Giữ E2/E4 ở tầng luật. Kiểm nghĩa D3 theo vai trò có trong nguồn. Các con số 9 lượt, 8 đúng và một bị loại chỉ là kỳ vọng, chưa phải kết quả chạy.

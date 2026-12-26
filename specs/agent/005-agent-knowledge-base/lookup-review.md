@@ -1,5 +1,7 @@
 # Agent 005 · Kết quả tra thẻ trước AUTO_MISS
 
+[D08 · Cách chứng minh đã đọc đủ và kiểm thu hồi](retrieval-contract.md) · Chờ review cùng OR-T1–OR-T4.
+
 [Bản chờ chốt D02](../review-vee-v2.md) · [Danh mục 40 thẻ](catalog.md) · [Phát hành có quyền](authorized-release.md) · [Hợp đồng với 001](../001-agent-orchestration/contracts/orchestrator-local.md#trạng-thái-tra-cứu-kb)
 
 ## KB-01 · Một kết quả có thể kiểm chứng

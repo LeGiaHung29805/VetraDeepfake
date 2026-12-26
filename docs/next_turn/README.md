@@ -1,5 +1,11 @@
 # Tiếp tục train VetraDeepfake
 
+## 26/12/2026 · Vee V2 · RAG, LLM và CI chờ chốt
+
+Nhánh `docs/agent-vee-rag-llm-ci` dựa trên `docs/agent-001-vee-review@87b51eb`. Đọc [D01–D07](../../specs/agent/review-vee-v2.md) và [D08–D10](../../specs/agent/review-rag-llm-ci.md). Phạm vi OR-T1–OR-T4 đã duyệt, chi tiết và ba phần bổ sung đang review. Có 18 yêu cầu, 12 đầu việc chờ và ma trận nối vào 28 nhóm gốc. Chưa thay chương trình, workflow hoặc dữ liệu.
+
+Kiểm tĩnh bằng `python -B scripts/reference.py` và `python -B specs/agent/validate_review.py` trên bản specs. Kết quả 42 tệp gốc, 46 cặp schema, 1.471 dòng, 73 chỉ số. [24 ca](../../specs/agent/001-agent-orchestration/review-24.md) còn NOT_RUN. Bước sau khi chủ dự án chốt là khóa bản chuẩn và môi trường thử theo OR-T1. Giữ deploy, ML/DL và ASR/OCR ngoài đợt này.
+
 ## 24/12/2026 · Vee V2 · Chờ chốt trước khi viết mã
 
 Nhánh `docs/agent-001-vee-review` từ `develop@34353cb`. Đã duyệt phạm vi OR-T1–OR-T4. Đọc [phiếu D01–D07](../../specs/agent/review-vee-v2.md) và [24 ca](../../specs/agent/001-agent-orchestration/review-24.md) trước khi thực hiện. Đợt này chỉ cập nhật Markdown. Chưa triển khai AUTO_MISS, chưa chạy 24 ca, chưa thu dữ liệu thật hoặc gọi nhà cung cấp. Không merge trước khi chốt. Sau chốt xử lý OR-T1, OR-T2, OR-T3 cùng FX-T1–T3 rồi OR-T4. Loại trừ deploy, ML/DL và ASR/OCR.

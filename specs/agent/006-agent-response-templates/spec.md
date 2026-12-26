@@ -1,5 +1,11 @@
 # Agent 006 · Câu trả lời cục bộ, LLM và mẫu dự phòng
 
+## Bổ sung D09
+
+[Chờ review](../review-rag-llm-ci.md) · [LLM-01 đến LLM-06](generation-contract.md). Ghim chỉ dẫn và bộ kiểm trước khi đặt lượt. Chỉ nhận lời đúng từng ý và đúng nguồn trên cùng căn cứ còn hiệu lực. Bất kỳ vế sai nào cũng loại cả lời bổ sung.
+
+## Phạm vi hiện có
+
 **[Tiến độ 23/12 và bằng chứng M006](../metric-review.md#m006)** · V2 và EXPLAIN giả lập đã có kiểm thử. Còn đo đọc hiểu, độ trễ giao diện và chi phí.
 
 [Đối chứng ENG03_44](../acceptance44.md) · So lời dẫn của NAME với NAME_EXTRA. Cấm suy sai bên nhận từ khác tên hoặc đã cài đặt từ yêu cầu chia sẻ màn hình.

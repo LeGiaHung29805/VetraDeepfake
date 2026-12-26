@@ -1,5 +1,11 @@
 # Agent 005 · Tri thức, thu thập và phát hành
 
+## Bổ sung D08
+
+[Chờ review](../review-rag-llm-ci.md) · [RAG-01 đến RAG-06](retrieval-contract.md). Bắt buộc kiểm quyền và độ đầy đủ trước MISS/NO_CARD. Nguồn bị rút, lỗi đọc và thiếu dữ kiện có kết quả riêng. Giữ nguyên luồng hỏi, thẻ có quyền và PAUSE.
+
+## Phạm vi hiện có
+
 **Bản bổ sung để review** · [KB-01–03 · Tra kho và quyền nguồn](lookup-review.md). Chưa triển khai các đề xuất mới.
 
 **[Tiến độ 23/12 và bằng chứng M005](../metric-review.md#m005)** · Đã thử TEST_R8 và quyền mô phỏng cho K35/K39. Chưa đủ chứng từ phát hành thật.

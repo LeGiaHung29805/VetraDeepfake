@@ -1,5 +1,7 @@
 # OR-T4 · Phiếu chạy 24 tình huống localhost
 
+[Bổ sung D08–D10](../review-rag-llm-ci.md) · Các biến thể RG, LG và CG dùng để chẩn đoán và kiểm CI. Không thêm vào mẫu số 24 ca hay dùng lại cùng hồ sơ để tạo lượt thứ hai.
+
 [Quay lại phiếu chốt](../review-vee-v2.md) · [Căn cứ và câu mẫu](scenarios.md) · [Ma trận OR-A01–28](contracts/orchestrator-local.md#ma-trận-nghiệm-thu-được-đề-xuất) · [Kiểm nghĩa](../006-agent-response-templates/flex-review.md)
 
 **Bản trước triển khai. 0/24 ca đã chạy với AUTO_MISS trong đợt này.** Các số bên dưới là đáp án để duyệt. Mỗi ca là một hồ sơ độc lập hoặc một đầu vào kiểm luật. Không dùng đáp án để chọn nhánh trong chương trình.

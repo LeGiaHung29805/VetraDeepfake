@@ -1,5 +1,11 @@
 # operations/001 · Diễn tập vận hành và nghiệm thu thí điểm
 
+## Bổ sung D10
+
+[Chờ review](../../agent/review-rag-llm-ci.md) · [CI-01 đến CI-06](vee-ci.md). Kết luận theo phạm vi, commit và tập ca đã duyệt. Thiếu ca, bằng chứng sai bản hoặc môi trường không an toàn phải chặn nghiệm thu. Số đo hiệu năng có đối chứng riêng.
+
+## Phạm vi hiện có
+
 **Bản bổ sung để review** · [OPS-L1–L4 · Tải, lỗi và phục hồi trên localhost](local-review.md). Chưa triển khai các đề xuất mới.
 
 **Trạng thái** Đã đặc tả · chờ triển khai/nghiệm thu. **Nguồn đối chiếu** 02 PID, 09 MLOps, 10 AgentOps, 11 Testing.

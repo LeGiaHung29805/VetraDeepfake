@@ -12,3 +12,12 @@ Thực hiện theo thứ tự từ trên xuống. Mỗi task ánh xạ tới m�
   - Bằng chứng cần đối chiếu: Biên bản ghi đạt/chưa đạt theo tiêu chí gốc, giới hạn GPU/Kaggle và quyết định thí điểm của người phụ trách.
 
 **Bàn giao:** Biên bản nghiệm thu, báo cáo hồi quy và quy trình rollback.
+
+## Bổ sung D10
+
+[CI-01 đến CI-06](vee-ci.md) · Chờ duyệt. Ghép vào từng bước [OR-T1–OR-T4](../../agent/review-rag-llm-ci.md).
+
+- [ ] CI-T1 · OR-T1 · CI-01, CI-02 · Khóa nhóm, SHA và môi trường kiểm. Thử đổi phạm vi, sai DB, sai chuẩn. OR-A09/10/12, CG01/03/04.
+- [ ] CI-T2 · OR-T2 · CI-03 · Chạy G1–G4 theo phạm vi, đối chiếu quyết định và UI trên fixture đã ghim. OR-A01–07/12–17/21/22, CG02.
+- [ ] CI-T3 · OR-T3 · CI-04 · Đối soát Run, Inputs, Case và Summary với giao dịch và 008. Kiểm quyền, thiếu ca và lọc artifact. OR-A08/09/18–20/27, CG02/04/05.
+- [ ] CI-T4 · OR-T4 · CI-05, CI-06 · Đối chiếu đủ OR-A01–28, CG01–08, gồm OR-A11/23–26/28 và biên bản P95 trên máy riêng. Báo nhóm chưa đạt hoặc chưa chạy.
