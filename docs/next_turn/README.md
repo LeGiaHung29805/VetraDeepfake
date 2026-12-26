@@ -2,7 +2,7 @@
 
 ## 27/12/2026 · Vee m20 và chuyển ưu tiên sang Gemini
 
-[24 ca localhost và giới hạn](../../reports/vee-auto-miss.md) · Đã duyệt D01–D10. Theo yêu cầu mới, dừng mở rộng checklist, monitoring và giả lập. Chỉ dùng kết quả gọi Gemini thật cho đánh giá AI. Không gửi TEST_R8 ra ngoài. Tránh đưa khóa, log hoặc vector vào Git.
+[24 ca localhost và giới hạn](../../reports/vee-auto-miss.md) · Đã duyệt D01–D10. Theo yêu cầu mới, dừng mở rộng checklist, monitoring và giả lập. [Demo và hai lượt đo Gemini](../../reports/vee-gemini.md) đã chạy. Giữ kết quả riêng với các phép kiểm giả lập. Không gửi TEST_R8 ra ngoài. Tránh đưa khóa, log hoặc vector vào Git.
 
 ## 27/12/2026 · Vee V2 · Giám sát trong Orchestrator 001
 

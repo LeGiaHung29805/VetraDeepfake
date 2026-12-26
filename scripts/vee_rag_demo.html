@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Vee · Thử nghiệm RAG | Vetra</title>
+  <style>
+    :root {
+      --ink: #142f32;
+      --sub: #50666b;
+      --edge: #d9e4e2;
+      --green: #006e59;
+      --mint: #e6f6ef;
+      --paper: #fff;
+      --mono: ui-monospace, Consolas, monospace;
+      color: var(--ink);
+      background: #f2f6f5;
+      font: 16px/1.55 "Segoe UI", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; min-width: 0; }
+    body, h1, h2, h3, p, ol, dl, dd { margin: 0; }
+    body { overflow-wrap: anywhere; }
+    button, select { font: inherit; color: inherit; cursor: pointer; }
+    :focus-visible { outline: 3px solid #3978c2; outline-offset: 4px; }
+    [hidden] { display: none !important; }
+    .wrap { width: min(1180px, 94%); margin: 0 auto; }
+    .row { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; }
+    .apart { justify-content: space-between; }
+    header { background: #103337; color: white; }
+    header .wrap { min-height: 4.4rem; padding: .75rem 0; }
+    .logo { font-size: 1.24rem; font-weight: 700; letter-spacing: -.03em; }
+    .crumb { color: #d4e3df; padding-left: 1rem; border-left: 1px solid #537074; }
+    #connection { color: #ceeee2; font-size: .87rem; }
+    .intro { padding: 2.2rem 0 1.6rem; align-items: flex-end; }
+    .label { color: var(--green); font-size: .77rem; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
+    h1 { margin-top: .25rem; font-size: clamp(1.7rem, 3vw, 2.25rem); line-height: 1.24; letter-spacing: -.035em; }
+    h2 { font-size: 1.16rem; letter-spacing: -.015em; line-height: 1.4; }
+    h3 { font-size: 1rem; line-height: 1.4; }
+    .hint, .models { color: var(--sub); font-size: .875rem; }
+    .models div { display: flex; flex-wrap: wrap; gap: .45rem; justify-content: flex-end; }
+    .models dd { font-family: var(--mono); color: var(--ink); }
+    .layout { display: grid; grid-template-columns: minmax(290px, .85fr) minmax(0, 1.8fr); gap: 1.3rem; align-items: start; }
+    .panel { border: 1px solid var(--edge); background: var(--paper); border-radius: 16px; padding: clamp(1rem, 2.2vw, 1.6rem); box-shadow: 0 3px 6px #163a3605; }
+    .stack { display: grid; gap: 1rem; }
+    .tag, .code { display: inline-block; border-radius: 7px; padding: .22rem .56rem; font-weight: 650; font-size: .83rem; background: #edf2f2; }
+    .code { font-family: var(--mono); font-weight: 500; }
+    .controls { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: .45rem; }
+    .controls > * { min-height: 2.85rem; border: 1px solid #c5d4d1; border-radius: 9px; background: white; padding: 0 .7rem; font-weight: 600; }
+    .controls select { width: 100%; text-overflow: ellipsis; }
+    .controls button { min-width: 2.85rem; font-size: 1.2rem; }
+    button:hover:enabled, select:hover:enabled { border-color: var(--green); background: #f4fbf7; }
+    button:disabled, select:disabled { cursor: default; opacity: .5; }
+    .case { color: #173d37; background: #f1f7f5; border-left: 3px solid #2b9679; padding: 1.05rem; border-radius: 0 10px 10px 0; white-space: pre-wrap; }
+    .primary { color: white; background: var(--green); border: 0; border-radius: 10px; min-height: 3rem; font-weight: 650; padding: .75rem; }
+    .primary:hover:enabled { background: #005643; }
+    .empty { text-align: center; padding: 2.8rem 1.2rem; justify-items: center; gap: .6rem; }
+    .empty p { max-width: 440px; }
+    .empty svg { margin-bottom: .55rem; }
+    .busy svg { animation: turn 2s linear infinite; }
+    @keyframes turn { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .busy svg { animation: none; } }
+    .answer { padding-top: 1rem; border-top: 1px solid var(--edge); }
+    .answer p, .advice p, .ref p { margin-top: .4rem; white-space: pre-wrap; }
+    .advice { padding: 1rem; border-radius: 10px; }
+    .good { color: #075a46; background: var(--mint); }
+    .warn { color: #754206; background: #fff4df; }
+    .danger { color: #992f23; background: #fff0ed; }
+    .ref { border: 1px solid var(--edge); border-radius: 10px; padding: .85rem 1rem; }
+    .ref p { color: var(--sub); font-size: .93rem; }
+    .ref .code { margin-right: .5rem; }
+    #refs { display: grid; gap: .6rem; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px,1fr)); gap: .8rem; }
+    .metrics dt { color: var(--sub); font-size: .82rem; }
+    .metrics dd { font-size: 1.04rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+    table { width: 100%; border-collapse: collapse; text-align: center; font-size: .94rem; table-layout: fixed; }
+    th, td { padding: .6rem .16rem; border-bottom: 1px solid var(--edge); }
+    th { font-size: .83rem; color: var(--sub); font-weight: 600; }
+    th:first-child { width: 12%; }
+    td { font-family: var(--mono); }
+    td:last-child { background: #f0f8f5; }
+    .cited { font-weight: 700; color: var(--green); text-decoration: underline; text-underline-offset: .2em; }
+    summary { cursor: pointer; font-weight: 650; }
+    details table { margin: 1rem 0; }
+    details th:first-child { width: 23%; }
+    details td { font-size: .84rem; }
+    details td:last-child { background: transparent; }
+    footer { padding: 1.6rem 0 2.5rem; }
+    @media (max-width: 840px) {
+      .wrap { width: min(94%, 670px); }
+      .layout { grid-template-columns: 1fr; gap: 1rem; }
+      .intro { padding: 1.4rem 0; gap: 1rem; }
+      .models div { justify-content: flex-start; }
+      .empty { padding: 1.6rem 1rem; }
+    }
+    @media (max-width: 450px) {
+      .crumb { display: none; }
+      .wrap { width: calc(100% - 1.6rem); }
+      .panel { padding: .95rem; }
+      .metrics { grid-template-columns: 1fr 1fr; }
+      td, th { font-size: .79rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap row apart">
+      <div class="row">
+        <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <path d="M2 6h7l8 14-4 7z" fill="#fff"/><path d="M23 6h7L18 27h-5z" fill="#69e0b6"/>
+        </svg>
+        <span class="logo">Vetra</span>
+        <span class="crumb">Vee · RAG</span>
+      </div>
+      <span id="connection" role="status">Đang tải dữ liệu…</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro row apart">
+      <div>
+        <p class="label">Vee · Thử nghiệm trên localhost</p>
+        <h1>Tra cứu và giải thích với Gemini</h1>
+      </div>
+      <dl class="models">
+        <div><dt>Embedding</dt><dd id="embedding">—</dd></div>
+        <div><dt>Sinh lời giải thích</dt><dd id="generation">—</dd></div>
+      </dl>
+    </div>
+    <div class="layout">
+      <aside class="stack">
+        <form id="form" class="panel stack">
+          <div class="row apart">
+            <h2><label for="choose">Tình huống mẫu</label></h2>
+            <span class="tag" id="counter">—</span>
+          </div>
+          <div class="controls">
+            <select id="choose" disabled></select>
+            <button type="button" id="prev" aria-label="Tình huống trước" disabled>←</button>
+            <button type="button" id="next" aria-label="Tình huống sau" disabled>→</button>
+          </div>
+          <p class="case" id="question" aria-live="polite">Đang tải tình huống…</p>
+          <button class="primary" id="run" type="submit" disabled>Chạy tình huống</button>
+          <p class="hint">Mỗi ca VERIFY gọi Gemini và có thể phát sinh phí. Giới hạn 20 lượt VERIFY trong 4 giờ cho mỗi lần mở máy chủ. Trình duyệt chỉ gửi mã tình huống tới máy chủ localhost.</p>
+        </form>
+        <details id="benchmark" class="panel" hidden>
+          <summary>Chỉ số của bộ thử</summary>
+          <table aria-label="Điểm truy xuất của bộ thử">
+            <thead><tr><th>Cách</th><th>Hit@1</th><th>Hit@3</th><th>MRR</th></tr></thead>
+            <tbody id="bench"></tbody>
+          </table>
+          <p class="hint">Hit@1 và Hit@3 đo tỷ lệ tìm đúng trong một hoặc ba vị trí đầu. MRR là trung bình nghịch đảo thứ hạng thẻ đúng đầu tiên.</p>
+        </details>
+      </aside>
+      <section class="stack" id="output" aria-label="Kết quả" aria-busy="false">
+        <div class="panel stack empty" id="empty">
+          <svg aria-hidden="true" width="84" height="84" viewBox="0 0 84 84" fill="none">
+            <circle cx="42" cy="42" r="42" fill="#e6f6ef"/>
+            <g stroke="#08745f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="24" y="20" rx="4" width="30" height="41" fill="white"/>
+              <path d="M31 29h16M31 36h11M31 43h6"/>
+              <circle cx="51" cy="49" r="11" fill="#cef0de"/><path d="m59 57 8 8"/>
+            </g>
+          </svg>
+          <h2 id="emptyTitle">Chưa có kết quả</h2>
+          <p id="emptyText" class="hint">Chọn một tình huống rồi bấm “Chạy tình huống” để xem hướng dẫn, nguồn được dùng và thứ hạng thẻ tri thức.</p>
+        </div>
+        <div class="panel stack" id="result" hidden>
+          <div class="row apart"><h2 id="heading"></h2><span class="tag" id="state"></span></div>
+          <div class="row"><span id="rule" class="code"></span><span id="action"></span></div>
+          <div id="advice" class="advice">
+            <h3 id="adviceTitle">Hướng dẫn của Vee</h3><p id="guidance"></p>
+          </div>
+          <div id="answerBox" class="answer"><h3>Giải thích của Gemini</h3><p id="answer"></p></div>
+          <p class="hint" id="reason"></p>
+          <div class="stack" id="citations"><h3 id="refTitle">Nguồn tham chiếu</h3><div id="refs"></div></div>
+        </div>
+        <section id="ranking" class="panel stack" hidden>
+          <h2>So sánh thứ hạng thẻ</h2>
+          <table aria-label="Thẻ tri thức theo thứ hạng ở từng cách truy xuất">
+            <thead><tr><th scope="col">Hạng</th><th scope="col">Gốc</th><th scope="col">BM25</th><th scope="col">Dense</th><th scope="col">RRF</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <p class="hint">Cột Gốc dùng bộ chọn của Vee trên dữ kiện gắn nhãn sẵn. BM25 so khớp từ khóa, Dense tìm theo nghĩa và RRF kết hợp thứ hạng. Mã gạch chân là thẻ có trong danh sách nguồn.</p>
+        </section>
+        <section id="usageBox" class="panel stack" hidden>
+          <h2>Thông số lượt chạy</h2>
+          <dl id="usage" class="metrics"></dl>
+          <p class="hint">Chi phí ước tính theo giá niêm yết. Hãy xem hóa đơn để biết chi phí thực tế. Dấu “—” nghĩa là máy chủ chưa trả số đo.</p>
+        </section>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap hint">Các tình huống đều là dữ liệu giả lập. Hãy đối chiếu lời giải thích với thẻ nguồn và hướng dẫn của Vee.</footer>
+  <script>
+    'use strict'
+    const byId = id => document.getElementById(id)
+    const methods = { baseline: 'Gốc', bm25: 'BM25', dense: 'Dense', rrf: 'RRF' }
+    const states = {
+      GROUNDED: ['Có căn cứ', 'good'],
+      FALLBACK: ['Dùng hướng dẫn có sẵn', 'warn'],
+      PAUSE: ['Tạm dừng', 'danger'],
+      ABSTAIN: ['Chưa đủ căn cứ', 'warn'],
+      ERROR: ['Lượt chạy gặp lỗi', 'danger'],
+    }
+    const choose = byId('choose')
+    const run = byId('run')
+    let cases = []
+    let busy = false
+    function node(tag, value, style) {
+      const item = document.createElement(tag)
+      item.textContent = value
+      if (style) item.className = style
+      return item
+    }
+    function text(value) {
+      return typeof value === 'string' ? value.trim() : ''
+    }
+    function number(value, digits = 2, suffix = '') {
+      return Number.isFinite(value) && value >= 0
+        ? value.toLocaleString('vi-VN', { maximumFractionDigits: digits }) + suffix
+        : '—'
+    }
+    function benchmark(metrics) {
+      const body = byId('bench')
+      body.replaceChildren()
+      for (const [key, title] of Object.entries(methods)) {
+        const row = metrics?.[key]
+        const hit1 = row?.hit1 ?? row?.hit_at_1
+        const hit3 = row?.hit3 ?? row?.hit_at_3
+        if (!row || ![hit1, hit3, row.mrr].some(Number.isFinite)) continue
+        const tr = document.createElement('tr')
+        tr.append(node('th', title), node('td', number(hit1, 3)),
+          node('td', number(hit3, 3)), node('td', number(row.mrr, 3)))
+        body.append(tr)
+      }
+      byId('benchmark').hidden = !body.childElementCount
+    }
+    function usage(data) {
+      byId('usage').replaceChildren()
+      for (const [label, value] of [
+        ['Độ trễ', number(data?.latency_ms, 1, ' ms')],
+        ['Embedding', number(data?.embedding_ms, 1, ' ms')],
+        ['Token vào', number(data?.input_tokens, 0)],
+        ['Token ra', number(data?.output_tokens, 0)],
+        ['Chi phí ước tính', number(data?.cost_usd, 8, ' USD')],
+      ]) {
+        const group = document.createElement('div')
+        group.append(node('dt', label), node('dd', value))
+        byId('usage').append(group)
+      }
+      byId('usageBox').hidden = !data
+    }
+    function ranks(data, sources) {
+      const body = byId('rows')
+      body.replaceChildren()
+      const ids = new Set(sources.map(item => item.id))
+      const columns = Object.keys(methods).map(key => Array.isArray(data?.[key]) ? data[key] : [])
+      const count = Math.max(...columns.map(column => column.length))
+      for (let i = 0; i < count; i++) {
+        const tr = document.createElement('tr')
+        tr.append(node('th', String(i + 1)))
+        for (const column of columns) {
+          const id = text(column[i])
+          tr.append(node('td', id || '—', ids.has(id) ? 'cited' : ''))
+        }
+        body.append(tr)
+      }
+      byId('ranking').hidden = !count
+    }
+    function render(data) {
+      if (!Object.hasOwn(states, data.status)) throw new Error('status')
+      const sources = Array.isArray(data.sources)
+        ? data.sources.filter(item => text(item?.id) && text(item?.guidance)) : []
+      const valid = data.status === 'GROUNDED' && sources.length && text(data.answer)
+      const status = data.status === 'GROUNDED' && !valid ? 'FALLBACK' : data.status
+      const [label, color] = states[status]
+      byId('heading').textContent = 'Kết quả · ' + data.id
+      byId('state').textContent = label
+      byId('state').className = 'tag ' + color
+      byId('rule').textContent = 'Luật ' + (text(data.rule) || '—')
+      byId('action').textContent = text(data.action) ? 'Hành động · ' + data.action : ''
+      byId('advice').className = 'advice ' + color
+      byId('adviceTitle').textContent = status === 'PAUSE' ? 'Tạm dừng theo hướng dẫn của Vee' : 'Hướng dẫn của Vee'
+      byId('guidance').textContent = text(data.guidance) || 'Chưa có hướng dẫn cho tình huống này.'
+      byId('answerBox').hidden = !valid
+      byId('answer').textContent = valid ? text(data.answer) : ''
+      const notes = {
+        PAUSE: 'Vee trả hướng dẫn tại chỗ và bỏ qua bước sinh lời giải thích.',
+        ABSTAIN: 'Chưa đủ căn cứ để đưa ra lời giải thích.',
+        FALLBACK: 'Không có lời giải thích đáp ứng điều kiện trích dẫn. Hãy dùng hướng dẫn của Vee.',
+        ERROR: 'Không nhận được lời giải thích hợp lệ. Kiểm tra máy chủ trước khi chạy lại.',
+        GROUNDED: 'Gemini trích nội dung từ thẻ tri thức. Bạn có thể đối chiếu từng mã nguồn bên dưới.',
+      }
+      const code = text(data.reason)
+      byId('reason').textContent = notes[status] + (/^[A-Z][A-Z0-9_]{1,63}$/.test(code) ? ' · ' + code : '')
+      byId('refs').replaceChildren()
+      for (const source of sources) {
+        const card = node('article', '', 'ref')
+        const title = node('h3', text(source.title))
+        title.prepend(node('span', source.id, 'code'))
+        card.append(title, node('p', source.guidance))
+        byId('refs').append(card)
+      }
+      byId('refTitle').textContent = valid ? 'Nguồn trích dẫn' : 'Thẻ tham khảo'
+      byId('citations').hidden = !sources.length
+      ranks(data.ranks, sources)
+      usage(data.usage)
+      byId('empty').hidden = true
+      byId('result').hidden = false
+      byId('connection').textContent = data.id + ' · ' + label
+    }
+    function reset(title, note) {
+      for (const id of ['result', 'ranking', 'usageBox']) byId(id).hidden = true
+      byId('empty').hidden = false
+      byId('emptyTitle').textContent = title
+      byId('emptyText').textContent = note
+    }
+    function lock(active) {
+      busy = active
+      choose.disabled = busy || !cases.length
+      byId('prev').disabled = choose.disabled || choose.selectedIndex <= 0
+      byId('next').disabled = choose.disabled || choose.selectedIndex >= cases.length - 1
+      run.disabled = busy
+      run.textContent = busy ? 'Đang xử lý…' : cases.length ? 'Chạy tình huống' : 'Tải lại danh sách'
+      byId('output').setAttribute('aria-busy', String(busy))
+      byId('empty').classList.toggle('busy', busy)
+    }
+    function select(index) {
+      choose.selectedIndex = index
+      byId('question').textContent = cases[index].text
+      byId('counter').textContent = (index + 1) + ' / ' + cases.length
+      byId('connection').textContent = 'Đã chọn · ' + cases[index].id
+      reset('Chưa có kết quả', 'Bấm “Chạy tình huống” để xem hướng dẫn, nguồn được dùng và thứ hạng thẻ tri thức.')
+      lock(false)
+    }
+    async function request(path, options) {
+      const response = await fetch(path, { ...options, cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(90000) })
+      if (!response.ok) throw new Error('unavailable')
+      return response.json()
+    }
+    async function load() {
+      lock(true)
+      try {
+        const data = await request('/api/cases')
+        const list = data.cases.filter(item => text(item?.id) && text(item?.text))
+        if (!list.length) throw new Error('empty')
+        byId('embedding').textContent = text(data.models?.embedding) || '—'
+        byId('generation').textContent = text(data.models?.generation) || '—'
+        benchmark(data.metrics)
+        cases = list
+        choose.replaceChildren(...cases.map((item, index) => {
+          const brief = item.text.length > 72 ? item.text.slice(0, 72) + '…' : item.text
+          return new Option((index + 1) + ' · ' + item.action + ' · ' + brief, item.id)
+        }))
+        select(0)
+      } catch {
+        byId('question').textContent = 'Không tải được danh sách tình huống.'
+        byId('connection').textContent = 'Không tải được dữ liệu'
+        reset('Chưa kết nối được', 'Kiểm tra máy chủ localhost và tải lại danh sách.')
+      } finally {
+        lock(false)
+      }
+    }
+    choose.addEventListener('change', () => select(choose.selectedIndex))
+    byId('prev').onclick = () => select(choose.selectedIndex - 1)
+    byId('next').onclick = () => select(choose.selectedIndex + 1)
+    byId('form').addEventListener('submit', async event => {
+      event.preventDefault()
+      if (busy) return
+      if (!cases.length) return load()
+      const id = choose.value
+      lock(true)
+      byId('connection').textContent = 'Đang xử lý · ' + id
+      reset('Đang xử lý mẫu ' + id, 'Vui lòng chờ phản hồi từ máy chủ.')
+      try {
+        const data = await request('/api/ask', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }),
+        })
+        if (data?.id !== id) throw new Error('mismatch')
+        render(data)
+      } catch {
+        byId('connection').textContent = 'Không có kết quả · ' + id
+        reset('Không nhận được kết quả cho mẫu ' + id, 'Hãy kiểm tra máy chủ trước khi thử lại. Lượt vừa rồi có thể đã phát sinh phí.')
+      } finally {
+        lock(false)
+      }
+    })
+    load()
+  </script>
+</body>
+</html>

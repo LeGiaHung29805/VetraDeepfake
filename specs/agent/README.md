@@ -1,10 +1,12 @@
 # Vee · Agent 001–008
 
-**[Giám sát trong 001](001-agent-orchestration/implementation-review.md)** · Đã chốt giữ một Orchestrator. Các điều kiện kiểm và xử lý lỗi đang chờ review.
+**[Gemini thật · edu-vi-v1](../../reports/vee-gemini.md)** · Thử nghiệm riêng trên 18 tài liệu mới và 44 câu hỏi tiếng Việt. Cổng quyền, Rule 003 và PAUSE nằm ở máy chủ. Không gửi nội dung TEST_R8 hoặc hồ sơ người dùng.
 
-**[D08–D10 · Phiếu bổ sung cho OR-T1–OR-T4](review-rag-llm-ci.md)** · So tám biến thể D2 trước khi chốt RAG, LLM và CI.
+**[Giám sát trong 001](001-agent-orchestration/implementation-review.md)** · Đã duyệt D01–D10, giữ một Orchestrator.
 
-**[Phiếu chốt Vee V2 trước khi viết mã](review-vee-v2.md)** · OR-T1–OR-T4 đã duyệt phạm vi. [24 ca và kết quả cần đối chiếu](001-agent-orchestration/review-24.md) · [Kiểm FLEX_V1](006-agent-response-templates/flex-review.md).
+**[D08–D10](review-rag-llm-ci.md)** · Kho TEST_R8, bộ kiểm FLEX_V1 và CI trên nhánh tính năng.
+
+**[Vee V2 · D01–D07](review-vee-v2.md)** · [24 ca theo tầng](001-agent-orchestration/review-24.md) và [kết quả](../../reports/vee-auto-miss.md). Chỉ bật tự động trên bộ mẫu local.
 
 **[Agent 008 · Phiếu duyệt trace M01](008-vee-monitoring/quickstart.md)** · [Đặc tả nối Vee V2 vào Backend 008](008-vee-monitoring/spec.md) · [Đối chiếu FIN19](008-vee-monitoring/research.md). [Đã duyệt và triển khai trên localhost](../../reports/vee-monitoring.md).
 
