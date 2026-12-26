@@ -42,6 +42,7 @@ class Session:
     sample_kb_digest: str | None = None
     published_kb_id: str | None = None
     explain_profile: str | None = None
+    auto: dict | None = None  # Local pins, revision and lookup evidence. Never on the wire.
     risk_policy: str | None = None
     risk_revision: int | None = None
 

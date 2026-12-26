@@ -97,7 +97,38 @@ export function useVeeSession(rid: string, user: User, enabled: boolean, jobStat
   const current = useRef<Session | undefined>(undefined)
   const unconfirmed = useRef<Intent | undefined>(undefined)
   const lostAccess = useRef(false)
+  const [refreshNeeded, setRefreshNeeded] = useState(false)
+  // Version alone cannot order callbacks or withdrawal. Retain only progress
+  // across tab changes, never display text or a cached copy of the session.
+  const latest = useRef({ version: -1, started: false, ready: false, closed: false })
   const accept = useCallback((session: Session | undefined) => {
+    if (session) {
+      const previous = latest.current
+      const status = session.explanation?.status
+      if (session.version < previous.version) {
+        if (!current.current) {
+          setPhase('error')
+          setError('Phiên trả về đã cũ. Hãy tải lại phiên Vee.')
+        }
+        return
+      }
+      if (
+        (previous.closed && (status === 'READY' || status === 'PENDING')) ||
+        (previous.ready && status === 'PENDING')
+      ) {
+        // Ignore regressions, including responses at the same command version.
+        // After rechecking a hidden tab there is no text to restore.
+        if (current.current && session.version === previous.version) return
+        session = { ...session, explanation: null }
+      }
+      latest.current = {
+        version: session.version,
+        started: previous.started || status === 'PENDING' || status === 'READY',
+        ready: previous.ready || status === 'READY',
+        closed: previous.closed || status === 'FALLBACK' || (previous.started && !status),
+      }
+    }
+    if (session?.explanation?.status !== 'PENDING') setRefreshNeeded(false)
     current.current = session
     setData(session)
     setPhase(session ? 'ready' : 'new')
@@ -132,6 +163,7 @@ export function useVeeSession(rid: string, user: User, enabled: boolean, jobStat
       discardPending?: boolean
       background?: boolean
       includePauseKnowledge?: boolean
+      refreshExplanation?: boolean
     } = {}) => {
       const { intent, moveFocus, discardPending, background = false } = options
       const supplement = background && options.includePauseKnowledge === true
@@ -204,6 +236,21 @@ export function useVeeSession(rid: string, user: User, enabled: boolean, jobStat
           if (moveFocus) setFocus((value) => value + 1)
           return
         }
+        // A poll is a read, not a failed command. Keep the local guidance
+        // usable offline, remove content requiring a fresh rights check and
+        // let the owner request the current view without dispatching again.
+        const status = current.current?.explanation?.status
+        if (
+          !intent &&
+          current.current &&
+          (options.refreshExplanation || (background && (status === 'PENDING' || status === 'READY')))
+        ) {
+          const local = { ...current.current, knowledge: null, explanation: null }
+          current.current = local
+          setData(local)
+          setRefreshNeeded(true)
+          return
+        }
         // A failed optional refresh must never remove the local warning or
         // keep a card whose current display rights could not be verified.
         if (supplement && current.current?.decision.action === 'PAUSE') {
@@ -274,11 +321,28 @@ export function useVeeSession(rid: string, user: User, enabled: boolean, jobStat
   const showingKnowledge = !!data?.knowledge
   const explainStatus = data?.explanation?.status
   useEffect(() => {
-    if (!enabled || (!showingKnowledge && explainStatus !== 'PENDING' && explainStatus !== 'READY')) return
-    const interval = explainStatus === 'PENDING' ? 250 : 5000
+    if (!enabled || explainStatus !== 'PENDING') return
+    // Keep the original schedule across GETs. A finalize command
+    // that leaves the attempt pending must not restart the three-second wait.
+    const timers = [500, 1000, 2000, 3000].map((delay) =>
+      window.setTimeout(() => {
+        if (document.hidden || current.current?.explanation?.status !== 'PENDING') return
+        if (delay === 3000) setRefreshNeeded(true)
+        void run({ background: true })
+      }, delay),
+    )
+    return () => timers.forEach((timer) => window.clearTimeout(timer))
+  }, [enabled, explainStatus, run])
+
+  useEffect(() => {
+    if (
+      !enabled ||
+      explainStatus === 'PENDING' ||
+      (!showingKnowledge && explainStatus !== 'READY')
+    ) return
     const timer = window.setInterval(() => {
       if (!document.hidden) void run({ background: true, includePauseKnowledge: paused })
-    }, interval)
+    }, 5000)
     return () => window.clearInterval(timer)
   }, [enabled, showingKnowledge, explainStatus, paused, run])
 
@@ -295,6 +359,8 @@ export function useVeeSession(rid: string, user: User, enabled: boolean, jobStat
     data,
     error,
     pending: canRetry,
+    refreshNeeded,
+    refreshExplanation: () => void run({ refreshExplanation: true }),
     focus,
     read: () => void run({ moveFocus: true, discardPending: true }),
     retry: () => {
@@ -305,7 +371,8 @@ export function useVeeSession(rid: string, user: User, enabled: boolean, jobStat
         void run({ intent: { path, body: { topic }, key: crypto.randomUUID() }, moveFocus: true })
     },
     withdrawExplanation: () => {
-      if (current.current?.explanation?.status !== 'READY') return
+      const status = current.current?.explanation?.status
+      if (status !== 'READY' && status !== 'PENDING') return
       void run({
         intent: { path: path + '/explanation/withdraw', key: crypto.randomUUID(), body: {} },
         moveFocus: true,

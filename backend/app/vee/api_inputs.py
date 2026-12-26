@@ -28,6 +28,8 @@ def initial_scopes(topic):
 
 
 def with_current_evidence(c, case, session):
+    if session.auto is not None:
+        return session  # Server fixture already bound to the pinned input revision.
     if session.explain_profile == explain.PROFILE and explain.payment_fixture(c, case):
         # A checked label from the exact local clip. It never runs ASR/OCR.
         return replace(

@@ -174,7 +174,7 @@ def command(state, body):
                 question_id=issue.question_id,
                 active=issue.active,
             )
-    if body.op == "finalize":
+    if body.op == "finalize" and not state.auto:
         if state.explain_profile is None:
             note("EXPLAIN", "NOT_PILOT", "SKIPPED", mode="V2")
         elif body.explain is None:

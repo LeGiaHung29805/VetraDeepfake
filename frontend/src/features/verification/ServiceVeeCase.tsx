@@ -23,6 +23,8 @@ const explainFallback: Record<string, string> = {
   TIMEOUT: 'Đã hết thời gian chờ giải thích thêm. Vee giữ hướng dẫn hiện tại.',
   SOURCE_REVOKED: 'Căn cứ giải thích đã được thu hồi. Vee giữ hướng dẫn hiện tại.',
   STALE_REVISION: 'Dữ kiện đã thay đổi. Vee giữ hướng dẫn hiện tại.',
+  ADAPTER_ERROR: 'Vee chưa tạo được lời giải thích. Bạn vẫn có thể dùng hướng dẫn hiện tại.',
+  DISABLED: 'Giải thích thêm đang tắt. Vee giữ hướng dẫn hiện tại.',
 }
 
 const topics: [VeeTopic | '', string][] = [
@@ -73,8 +75,8 @@ export function ServiceVeeCase({
     )
 
   const data = session.data
-  const explanation = data?.explanation
   const emergency = hasDirectAuth(item.events) || data?.decision.action === 'PAUSE'
+  const explanation = emergency ? null : data?.explanation
   const originalQuestion = data?.question
   const editing = data?.answers.find((answer) => answer.issue === editIssue)
   const editQuestion = editing?.edit_question
@@ -238,13 +240,41 @@ export function ServiceVeeCase({
                     {data.state === 'FINALIZED' && <p>Đã chốt hướng dẫn.</p>}
                     {data.state === 'STOPPED' && <p>Đã dừng hỏi thêm.</p>}
                   </div>
-                  {explanation?.status === 'PENDING' && (
-                    <p role="status">Đang chuẩn bị giải thích thêm.</p>
+                  {!emergency && session.refreshNeeded ? (
+                    <div className="vee-v2-explanation">
+                      <p role="status">
+                        Chưa có cập nhật về lời giải thích. Bạn vẫn có thể dùng hướng dẫn hiện tại.
+                      </p>
+                      <button
+                        type="button"
+                        className="secondary"
+                        disabled={disabled}
+                        onClick={session.refreshExplanation}
+                      >
+                        Cập nhật lời giải thích
+                      </button>
+                    </div>
+                  ) : explanation?.status === 'PENDING' && (
+                    <div className="vee-v2-explanation">
+                      <p role="status">Đang chuẩn bị giải thích thêm.</p>
+                      {data.state !== 'FINALIZED' && <p>Bạn có thể chốt hướng dẫn ngay.</p>}
+                      <button
+                        type="button"
+                        className="link"
+                        disabled={disabled}
+                        onClick={session.withdrawExplanation}
+                      >
+                        Rút căn cứ giải thích
+                      </button>
+                    </div>
                   )}
                   {explanation?.status === 'READY' && (
-                    <section className="vee-v2-decision" aria-labelledby="vee-explain-heading">
+                    <section
+                      className="vee-v2-decision vee-v2-explanation"
+                      aria-labelledby="vee-explain-heading"
+                    >
                       <h3 id="vee-explain-heading">Vì sao Vee đề nghị xác minh?</h3>
-                      <p>Giải thích mô phỏng</p>
+                      <small role="status">Giải thích mô phỏng</small>
                       {explanation.sentences.map((line) => <p key={line}>{line}</p>)}
                       <button
                         className="secondary"

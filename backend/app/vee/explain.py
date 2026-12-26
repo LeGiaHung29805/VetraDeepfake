@@ -120,7 +120,7 @@ def can_reserve(c, case, state, bundle, enabled):
     return True
 
 
-def reserve(c, case, state, issue, scenario):
+def reserve(c, case, state, issue, scenario, *, fixture=PROFILE):
     at = now()
     return (
         execute(
@@ -131,7 +131,7 @@ def reserve(c, case, state, issue, scenario):
         ON CONFLICT(request_id) DO NOTHING RETURNING request_id""",
             r=case.request_id,
             v=state.version,
-            fixture=PROFILE,
+            fixture=fixture,
             scenario=scenario,
             issue=issue,
             at=at,

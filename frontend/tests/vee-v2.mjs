@@ -249,6 +249,112 @@ try {
   await fit()
   await page.screenshot({ path: path.join(shots, 'desktop-reopened.png'), fullPage: true })
 
+  // D09 UI projection. These intercepted responses test only the UI, and do
+  // not create a second attempt or contribute to the OR-A23 backend count.
+  const sessionResponse = await context.request.get(origin + sessionPath)
+  assert.equal(sessionResponse.status(), 200)
+  const view = await sessionResponse.json()
+  const pending = {
+    ...view,
+    state: 'ACTIVE',
+    question: null,
+    answers: [],
+    decision: { ...view.decision, action: 'VERIFY', text: 'Hãy kiểm tra qua kênh quen thuộc.' },
+    knowledge: null,
+    knowledge_deferred: false,
+    explanation: { status: 'PENDING' },
+  }
+  const committed = { ...pending, state: 'FINALIZED', version: pending.version + 1 }
+  const longSentence = 'Trong video, người nói tự nhận là bên hỗ trợ.'.padEnd(199, 'â') + '.'
+  const ready = {
+    ...committed,
+    explanation: { status: 'READY', sentences: [longSentence, 'Bạn cho biết họ đề nghị chia sẻ màn hình.'] },
+  }
+  const withdrawn = { ...committed, explanation: { status: 'FALLBACK', reason: 'SOURCE_REVOKED' } }
+  const explanation = page.getByRole('region', { name: 'Vì sao Vee đề nghị xác minh?' })
+  const waitText = advice().getByText('Đang chuẩn bị giải thích thêm.', { exact: true })
+  const refresh = button('Cập nhật lời giải thích')
+  const withdrawPattern = '**' + sessionPath + '/explanation/withdraw'
+  let simulated = pending
+  let offline = false
+  await page.route('**' + sessionPath, (route) =>
+    offline ? route.abort('internetdisconnected') : route.fulfill({ json: simulated }),
+  )
+  await page.route(commandPattern, (route) => {
+    assert.equal(route.request().postDataJSON().op, 'finalize')
+    assert.equal(route.request().postDataJSON().explain, undefined)
+    simulated = committed
+    return route.fulfill({ json: committed })
+  })
+  await page.route(withdrawPattern, (route) => {
+    simulated = withdrawn
+    return route.fulfill({ json: withdrawn })
+  })
+  await page.reload()
+  await waitText.waitFor()
+  assert.equal(await page.getByLabel('Giải thích thêm khi chốt').count(), 0)
+  await keyButton('Chốt hướng dẫn')
+  await finalized.waitFor()
+  // A slow / disconnected optional read leaves the V2 action and the
+  // technical result available. A manual refresh is a GET, never a resend.
+  offline = true
+  await refresh.waitFor()
+  await advice().getByText(pending.decision.text, { exact: true }).waitFor()
+  await technical.getByText('79%', { exact: true }).waitFor()
+  const beforeRefresh = writes.length
+  offline = false
+  simulated = ready
+  await keyButton('Cập nhật lời giải thích')
+  await explanation.getByText(longSentence, { exact: true }).waitFor()
+  assert.equal(writes.length, beforeRefresh)
+  for (const width of [360, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 })
+    await fit()
+    assert.ok(await explanation.evaluate((node) => node.scrollWidth <= node.clientWidth))
+  }
+  // An older command version and then a same-version PENDING must not
+  // overwrite READY. Keep focus while a background read is in flight.
+  await button('Rút căn cứ giải thích').focus()
+  for (const stale of [pending, committed]) {
+    simulated = stale
+    await page.waitForResponse(
+      (response) => response.request().method() === 'GET' && response.url().endsWith(sessionPath),
+    )
+    await keyFocus('Rút căn cứ giải thích')
+    await explanation.waitFor()
+  }
+  await keyButton('Rút căn cứ giải thích')
+  await advice().getByText('Căn cứ giải thích đã được thu hồi.', { exact: false }).waitFor()
+  assert.equal(await explanation.count(), 0)
+  // Returning to the tab hides private data first. Even a forged stale
+  // same-version success may not restore the withdrawn text.
+  simulated = ready
+  await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+  await finalized.waitFor()
+  assert.equal(await explanation.count(), 0)
+  // A scheduled read may complete before chốt. It must not steal focus,
+  // post a second command, or announce the decision as a new warning.
+  simulated = pending
+  await page.reload()
+  await waitText.waitFor()
+  const beforePoll = writes.length
+  await button('Chốt hướng dẫn').focus()
+  simulated = { ...pending, explanation: ready.explanation }
+  await explanation.waitFor()
+  await keyFocus('Chốt hướng dẫn')
+  assert.equal(writes.length, beforePoll)
+  assert.equal(await advice().getByRole('status').filter({ hasText: 'Giải thích mô phỏng' }).count(), 1)
+  // The owner may withdraw even before the first accepted result.
+  simulated = pending
+  await page.reload()
+  await waitText.waitFor()
+  await keyButton('Rút căn cứ giải thích')
+  await advice().getByText('Căn cứ giải thích đã được thu hồi.', { exact: false }).waitFor()
+  assert.equal(await explanation.count(), 0)
+  await page.unroute(withdrawPattern)
+  await page.unroute(commandPattern)
+  await page.unroute('**' + sessionPath)
+
   // Read-only technical area survives a Vee error and the rollout being disabled.
   await page.route('**' + sessionPath, (route) =>
     route.fulfill({

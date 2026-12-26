@@ -1,0 +1,162 @@
+{
+  "backend/tests/test_access_projections.py": {
+    "count": 7,
+    "keys": "0ea8686bfa479b01339eaa11e077c793d7e1f683aa992421ef5587f3ab4b7e25"
+  },
+  "backend/tests/test_browser.py": {
+    "count": 9,
+    "keys": "bf453983737781560a4f4bbb22b055ac97df681bf8af8a8e34fea9787e179ba1"
+  },
+  "backend/tests/test_foundation.py": {
+    "count": 5,
+    "keys": "3edaa19636573854d1e264e34154533378ba94b91eb2e656777341b5ee9469e0"
+  },
+  "backend/tests/test_foundation_http.py": {
+    "count": 5,
+    "keys": "d23951cfca14de25b0795cefcc4fde6ce3d953e75f9283cdb030c5ca817c86a1"
+  },
+  "backend/tests/test_identity_consent.py": {
+    "count": 7,
+    "keys": "afebc0d0c87d846d59ebcf4e5b9c94f403afdb31d6c848414eb40e3dbf5aeb96"
+  },
+  "backend/tests/test_knowledge_workflow.py": {
+    "count": 11,
+    "keys": "e00040993a6200016817c5c5061c2c1fb9c63901f03eed2f9b3484714439cf2f"
+  },
+  "backend/tests/test_migrations.py": {
+    "count": 3,
+    "keys": "4807483c54c64c5af29d07e543d35b07c98164e571a08df9cd4057f9298d7d2d"
+  },
+  "backend/tests/test_retention.py": {
+    "count": 2,
+    "keys": "a963fe6a1bc235c53a9cc3b63e5e67920146f8005f5f92d2a88bbf6884ad7a4a"
+  },
+  "backend/tests/test_vee44_core.py": {
+    "count": 42,
+    "keys": "860f1f87a52cec9426c3a9e979e49d50865a11801ef9a269897395cc3bcfc11d"
+  },
+  "backend/tests/test_vee_auto_miss.py": {
+    "count": 25,
+    "keys": "27bcac2370d1c38c8127dfd16949eb641cb7a16163feb1e1dea6eb4bb0d58ea8"
+  },
+  "backend/tests/test_vee_auto_stability.py": {
+    "count": 9,
+    "keys": "e9aa9926457c8faa8a4205e50801116854e4fc3af0dbcd105aa79528ee4c770c"
+  },
+  "backend/tests/test_vee_card_probes.py": {
+    "count": 126,
+    "keys": "9eab19b02b29d9c2d759633489bf9911e8d1fd0d8916d72e9a387b288dee2330"
+  },
+  "backend/tests/test_vee_context_retrieval.py": {
+    "count": 7,
+    "keys": "aa99894de73d1040a6b979255cda11e33dba924a8268fd78c726f99d28c60231"
+  },
+  "backend/tests/test_vee_early_pause.py": {
+    "count": 5,
+    "keys": "61c9750c2487245daf496c1b39bc9848f71b136e5903078d1915b68bf69d5a11"
+  },
+  "backend/tests/test_vee_explain.py": {
+    "count": 9,
+    "keys": "084defbb0f020ebf52c7fdaca4a0db7ab12e411047b8cf4f14ddaaf6ef011a25"
+  },
+  "backend/tests/test_vee_explain_acceptance.py": {
+    "count": 37,
+    "keys": "c18fadf268b0f9fb81c59f8c4359fa5607b20955c8e61ae64cf65e06ea0cfba6"
+  },
+  "backend/tests/test_vee_flex.py": {
+    "count": 128,
+    "keys": "e35f235bb2b70d5a24c45c1b43840d8f3db9d05f7ac3ca42891a70db049c3304"
+  },
+  "backend/tests/test_vee_local_context.py": {
+    "count": 4,
+    "keys": "20ad28df4ad071f8b13c8ac765a32b8190dfc9ff3d76780a2543247d3002ab81"
+  },
+  "backend/tests/test_vee_ml0.py": {
+    "count": 37,
+    "keys": "6a0f38c3630a7f79de044e115bfa4e77675e68fc71a7a37693f702875ade5966"
+  },
+  "backend/tests/test_vee_monitoring.py": {
+    "count": 2,
+    "keys": "e8cb6e66c93f0fa1de12d8b2b8362cfe0ee1b0c2c3ba03fe2d04c8843643a2d8"
+  },
+  "backend/tests/test_vee_monitoring_access.py": {
+    "count": 9,
+    "keys": "044007679af24c4f54e193af06ee25aaece40fcc83a0289039b2c8af8ef380d9"
+  },
+  "backend/tests/test_vee_monitoring_counts.py": {
+    "count": 12,
+    "keys": "896a28c623b799a84105d6564dbdf2bd6d28cfee4da79f3e5e82c4f0a23362f4"
+  },
+  "backend/tests/test_vee_monitoring_limits.py": {
+    "count": 1,
+    "keys": "5b1624c167e125d640aab762bf4ebb2e204853c14992d6e59d10e69bcaea75e2"
+  },
+  "backend/tests/test_vee_monitoring_storage.py": {
+    "count": 1,
+    "keys": "8e6cfb1f17078d27a7d5511476d37b3f3e7b4b88155492838104a6ec566a3ceb"
+  },
+  "backend/tests/test_vee_or24.py": {
+    "count": 24,
+    "keys": "dcec9ec96890abe1cd9a62f839a66fa08bf15ee1aa2cc21383862c648aeb7deb"
+  },
+  "backend/tests/test_vee_protocol.py": {
+    "count": 3,
+    "keys": "36be5dad6bd8b297c047182ddcaf59c0d503775cf70d73b7b60d551f65ada47a"
+  },
+  "backend/tests/test_vee_published_knowledge.py": {
+    "count": 7,
+    "keys": "4d63382e2e7bb0cc71cd5148de72464b39a33ec276549ae1da017925de8328ab"
+  },
+  "backend/tests/test_vee_retrieval.py": {
+    "count": 28,
+    "keys": "51f10029d57ff3d74cd306f9dabed55ee1d738e9b8b3130823569cb8d246a8e1"
+  },
+  "backend/tests/test_vee_risk.py": {
+    "count": 44,
+    "keys": "3e929271cdd8c178116d51265e75b33586695c67b5eb5b820e7f4c4224548df7"
+  },
+  "backend/tests/test_vee_risk_shadow.py": {
+    "count": 13,
+    "keys": "3ec209b2a47c2f2c304c08d4b06c27753c46fe41d6de1307f0fe63736d56cf6e"
+  },
+  "backend/tests/test_vee_sample_knowledge.py": {
+    "count": 6,
+    "keys": "fbb36ce88c22c2d3734ac65467bb4047465c752a2a07c1f19ec7bbdcffdb3e24"
+  },
+  "backend/tests/test_vee_session_api.py": {
+    "count": 13,
+    "keys": "014a0dd01586931aba3013562508dc714ef411bb438936a17c4f7e195a0453eb"
+  },
+  "backend/tests/test_vee_stability_summary.py": {
+    "count": 3,
+    "keys": "72926d47f51bb27a76cc6d108caf7b65a4e40a54e3172069d824bd0bb15f80e8"
+  },
+  "tests/contracts/test_analysis_api.py": {
+    "count": 1,
+    "keys": "f38521f91e3c2b9cbc4c46de4ca73ef8bbc38ec197306fbcca2e6fb6d7fa9a12"
+  },
+  "tests/contracts/test_backend_compatibility.py": {
+    "count": 2,
+    "keys": "0cc4a0e6588145cfc1952a6ddf19566c74970fc6d9594b1ea143d0e92b510e46"
+  },
+  "tests/contracts/test_case_search_schema.py": {
+    "count": 1,
+    "keys": "7c1c7a9d7403243cf047f74820f59ceaf4a7348ef9d6730a05204e7091b9d7b3"
+  },
+  "tests/contracts/test_human_review_schema.py": {
+    "count": 1,
+    "keys": "9aea8db7ea9ceba70715897efece3eeac8ed3dee32b6988c1438b41e3bc5c2fa"
+  },
+  "tests/contracts/test_knowledge_workflow_schema.py": {
+    "count": 1,
+    "keys": "ea2b78f3ef8d548632f758158413c615b25fc1492b0f16c3ee445489553a9ef5"
+  },
+  "tests/contracts/test_manual_knowledge_schema.py": {
+    "count": 1,
+    "keys": "f9cb8c49afcd9ee085c765dd0bef5f844db698d19494c9d22fba2ccac8d9d82f"
+  },
+  "tests/contracts/test_monitoring_schema.py": {
+    "count": 2,
+    "keys": "49d1f2ab082b9f011056dd7814d562dcbc83af3d699eadb677943c2f788f0bed"
+  }
+}

@@ -31,7 +31,8 @@ QUERIES = {
     row_number() over (partition by request_id,evidence_revision,action_ref order by operation) op
     FROM vee_risk_shadow s WHERE request_id=ANY(:ids) ORDER BY request_id,evidence_revision,work,op""",
     "explain": """SELECT request_id,version,reserved_at,dispatched_at,completed_at,used_at,
-    expires_at,status,reason FROM vee_explain_attempts WHERE request_id=ANY(:ids)""",
+    least(expires_at,dispatched_at+interval '2.5 seconds') expires_at,status,reason
+    FROM vee_explain_attempts WHERE request_id=ANY(:ids)""",
 }
 
 

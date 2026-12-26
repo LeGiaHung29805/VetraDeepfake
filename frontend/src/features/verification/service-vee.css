@@ -69,6 +69,25 @@
   min-height: 44px;
   white-space: normal;
 }
+.vee-v2-explanation {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+  min-width: 0;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.vee-v2-explanation > :is(h3, p, small) {
+  margin: 0;
+  max-width: 100%;
+}
+.vee-v2-explanation button,
+.service-vee-v2 .actions button {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
 .vee-v2-explain-options {
   width: 100%;
   display: grid;

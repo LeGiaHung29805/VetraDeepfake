@@ -6,13 +6,24 @@ import json
 from dataclasses import asdict, replace
 from functools import cache, partial
 from time import perf_counter_ns
+from uuid import uuid5
+
+from sqlalchemy.exc import SQLAlchemyError
 
 from ..access.auth import bearer
 from ..access.scope import owner
 from ..monitoring import vee_steps as monitor
 from ..storage.db import execute, one
 from ..storage.transactions import Intent, Problem, mac, now
-from . import explain, explain_response, published_knowledge, risk, sample_knowledge
+from . import (
+    auto_inputs,
+    auto_miss,
+    explain,
+    explain_response,
+    published_knowledge,
+    risk,
+    sample_knowledge,
+)
 from .api_inputs import initial_scopes, technical, with_current_evidence
 from .api_models import VeeSessionView
 from .bundle import PROFILE, load_bundle
@@ -30,6 +41,7 @@ def _encode(state):
         "sample_kb_digest",
         "published_kb_id",
         "explain_profile",
+        "auto",
         "risk_policy",
         "risk_revision",
     ):
@@ -61,6 +73,30 @@ def _decode(row, bundle):
         )
         if raw["version"] != row.version or raw["bundle_digest"] != row.bundle_digest:
             raise ValueError("Inconsistent session row")
+        if "auto" in raw:
+            pin = raw["auto"]
+            if (
+                not isinstance(pin, dict)
+                or not {
+                    "mode",
+                    "format",
+                    "pin",
+                    "source",
+                    "observed",
+                    "topic",
+                    "source_revision",
+                    "evidence_revision",
+                    "guidance_revision",
+                }
+                <= pin.keys()
+                or pin["source"] not in auto_inputs.FIXTURES
+                or any(
+                    type(pin[k]) is not int or pin[k] < 0
+                    for k in ("source_revision", "evidence_revision", "guidance_revision")
+                )
+                or not isinstance(pin.get("lookup", {}), dict)
+            ):
+                raise ValueError("Inconsistent fixture pin")
         return Session(
             **(
                 raw
@@ -142,6 +178,8 @@ def _question(questions, issue):
 
 def _sample_reader(c, case, state, enabled):
     # Use one rights snapshot for both the hypothetical choices and the rendered cards.
+    if state.auto:
+        return auto_miss.reader(c, case, state, enabled)
     return cache(partial(sample_knowledge.projection, c, case, enabled, state.sample_kb_digest))
 
 
@@ -171,6 +209,7 @@ def _view(
     published_kb=False,
     explain_enabled=False,
     sample_reader=None,
+    prepared=None,
     include_pause_knowledge=False,
 ):
     current = with_current_evidence(c, case, state)
@@ -189,10 +228,22 @@ def _view(
     # second read may wait on the card catalog or its revocation lock.
     early_pause = winner.action == "PAUSE" and not include_pause_knowledge
     deferred = False
+    proof = None
     if early_pause:
         deferred = (published_kb and state.published_kb_id is not None) or (
             sample_kb and not published_kb and state.sample_kb_digest is not None
         )
+    elif current.auto:
+        proof = (
+            prepared
+            if prepared is not None
+            else auto_miss.lookup(
+                current, winner, scope, sample_reader, extra=include_pause_knowledge
+            )
+        )
+        knowledge = sample_reader.render(proof)
+        if not proof and (batch := monitor.current.get()):
+            batch.lookup = ("NOT_RUN", "NOT_NEEDED")
     elif state.published_kb_id is not None:
         knowledge = published_knowledge.projection(
             c, case, published_kb, state.published_kb_id, scope, winner.action
@@ -214,6 +265,8 @@ def _view(
                 ],
             }
     lookup_ms = (perf_counter_ns() - lookup_started) // 1_000_000
+    if current.auto:
+        lookup_ms = sample_reader.lookup_ms if proof else None
     questions = {row["id"]: row for row in bundle.questions}
     issue = state.open_issue
     active_visible = _active_question_visible(
@@ -262,7 +315,9 @@ def _view(
         technical=technical(c, case),
         knowledge=knowledge,
         knowledge_deferred=deferred,
-        explanation=explain.project(c, case, current, bundle, explain_enabled),
+        explanation=auto_miss.project(c, case, current, bundle, explain_enabled, proof)
+        if current.auto
+        else explain.project(c, case, current, bundle, explain_enabled),
         decision=_advice(hits[0]),
         decisions=[_advice(hit) for hit in hits],
         question=question,
@@ -284,15 +339,16 @@ def _view(
         raise Problem(404, "NOT_FOUND")
     try:
         monitor.decision(state, value, hits, scope_order, rule_ms, rule_time, active_visible)
-        monitor.guidance(
-            state,
-            winner.action,
-            knowledge,
-            include_pause_knowledge,
-            deferred,
-            lookup_ms,
-            scope_order[winner.action_ref],
-        )
+        if not (proof and proof.reused):
+            monitor.guidance(
+                state,
+                winner.action,
+                knowledge,
+                include_pause_knowledge,
+                deferred,
+                lookup_ms,
+                scope_order[winner.action_ref],
+            )
     except Exception:  # noqa: BLE001  # Keep telemetry failures out of the owner response.
         monitor.log.warning("VEE_OBSERVATION_INVALID")
     if defer_risk and state.risk_policy == risk.POLICY:
@@ -355,10 +411,12 @@ def start(
     base = initial_scopes(topic) or (Scope("ACT_UNKNOWN"),)
     row = _latest(c, request_id)
     sample_reader = None
+    prepared = None
     if row is None:
         pin_risk = defer_risk is not None and case.synthetic
         pilot = (
             explain_enabled
+            and auto_inputs.pilot_allowed()
             and topic == "PAYMENT"
             and explain.ready(c)
             and explain.payment_fixture(c, case)
@@ -374,18 +432,23 @@ def start(
             ),
             published_kb_id=published_knowledge.new_pin(c, case, published_kb),
         )
+        if explain_enabled and sample_kb and not published_kb:
+            seed = auto_inputs.bind(c, case, topic, seed)
         sample_reader = _sample_reader(c, case, seed, sample_kb and not published_kb)
         observed = with_current_evidence(c, case, seed)
         opened = Session.start(
             bundle, observed.base, select_cards=partial(_sample_card_ids, sample_reader)
         )
         state = replace(seed, open_issue=opened.open_issue, asked=opened.asked, seen=opened.seen)
+        if state.auto:
+            state, prepared = auto_miss.prepare(state, bundle, sample_reader)
         _save(c, request_id, state)
         if batch := monitor.current.get():
             batch.transition = True
     else:
         state = _decode(row, bundle)
-        if state.base != base:
+        same_start = state.auto["topic"] == topic if state.auto else state.base == base
+        if not same_start:
             raise Problem(409, "VEE_SESSION_ALREADY_STARTED", current=state.version)
     if not intent.old:
         intent.save("VEE_SESSION", request_id, 0, request_id)
@@ -395,6 +458,7 @@ def start(
         bundle,
         state,
         accepted=0,
+        prepared=prepared,
         defer_risk=defer_risk if row is None else None,
         sample_kb=sample_kb,
         published_kb=published_kb,
@@ -484,7 +548,21 @@ def command(
     if changed:
         # Advance even when disabled, so an old score cannot be resurrected.
         updated = replace(updated, risk_revision=updated.version)
+    prepared = None
+    if updated.auto:
+        if body.op in {"answer", "replace"} and technical(c, case)["attachment"] != "ATTACHED":
+            raise Problem(409, "VEE_TECHNICAL_PENDING", current=state.version)
+        if body.op in {"replace", "retract"} and updated.answers != state.answers:
+            updated = updated._offer(bundle, partial(_sample_card_ids, sample_reader))
+        updated, prepared = auto_miss.prepare(updated, bundle, sample_reader, state)
     _save(c, request_id, updated, event=body.client_event_id, fingerprint=fingerprint)
+    if (
+        updated.auto
+        and body.op in {"answer", "replace"}
+        and state.answers != updated.answers
+        and body.selections != ["SKIP"]
+    ):
+        auto_miss.reserve(c, case, updated, bundle, prepared, explain_enabled, defer)
     intent.save("VEE_SESSION", request_id, updated.version, request_id)
     if pilot:
         monitor.note("EXPLAIN", "ELIGIBLE", mode="SIMULATION")
@@ -511,11 +589,82 @@ def command(
         bundle,
         updated,
         accepted=updated.version,
+        prepared=prepared,
         defer_risk=defer_risk if changed else None,
         sample_kb=sample_kb,
         published_kb=published_kb,
         explain_enabled=explain_enabled,
         sample_reader=sample_reader,
+    )
+
+
+def update_evidence(
+    c,
+    actor,
+    request_id,
+    source_revision,
+    *,
+    support=False,
+    pressure=False,
+    defer=None,
+    defer_risk=None,
+):
+    """Trusted fixture producer only, never a public route or a client command.
+
+    The local producer can add the verified support label or a same-work PRESS
+    signal. It cannot synthesize a confirmation, a target rule or a callback.
+    """
+    case = _owner(c, actor, request_id, write=True)
+    bundle = load_bundle()
+    row = _latest(c, request_id)
+    if row is None or type(source_revision) is not int or source_revision < 1:
+        raise Problem(409, "VEE_STALE_VERSION")
+    state = _decode(row, bundle)
+    if not (
+        state.auto
+        and auto_inputs.enabled()
+        and sample_knowledge.allowed(c, case, True)
+        and state.auto["source"] in {"SCREEN_ONLY", "SCREEN_GAP", "SCREEN", "INSTALL_GAP"}
+    ):
+        raise Problem(404, "NOT_FOUND")
+    if source_revision <= state.auto["source_revision"]:
+        return None
+    base = state.base[0]
+    observation = "SUPPORT_INTRO" if support else state.auto["observed"]
+    if pressure:
+        base = replace(base, direct=base.direct | {"PRESS"})
+    if observation == state.auto["observed"] and base == state.base[0]:
+        return None
+    meta = dict(state.auto, source_revision=source_revision, observed=observation)
+    updated = replace(state, base=(base,), auto=meta, version=state.version + 1)
+    if updated.result(bundle)[0].action == "PAUSE":
+        updated = replace(updated, open_issue=None)
+    if state.risk_policy and base != state.base[0]:
+        updated = replace(updated, risk_revision=updated.version)
+    catalog = _sample_reader(c, case, updated, True)
+    updated, proof = auto_miss.prepare(updated, bundle, catalog, state)
+    _save(
+        c,
+        request_id,
+        updated,
+        event=uuid5(case.request_id, f"vee-evidence:{source_revision}"),
+        fingerprint=mac(["EVIDENCE_UPDATE", source_revision, support, pressure], actor.test),
+    )
+    if batch := monitor.current.get():
+        batch.transition = True
+    if not updated.finalized and technical(c, case)["attachment"] == "ATTACHED":
+        auto_miss.reserve(c, case, updated, bundle, proof, True, defer)
+    return _view(
+        c,
+        case,
+        bundle,
+        updated,
+        accepted=updated.version,
+        sample_kb=True,
+        explain_enabled=True,
+        sample_reader=catalog,
+        prepared=proof,
+        defer_risk=defer_risk if state.risk_revision != updated.risk_revision else None,
     )
 
 
@@ -531,8 +680,20 @@ def _dispatch_context(c, token, test, request_id):
 
 def dispatch_explain(db, token, test, request_id):
     try:
+
+        def context(c):
+            return _dispatch_context(c, token, test, request_id)
+
         with db.begin() as c:
-            row = explain.claim(c, *_dispatch_context(c, token, test, request_id))
+            case, state, bundle = context(c)
+            if state.auto:
+                claim = auto_miss.claim(c, case, state, bundle)
+            else:
+                row = explain.claim(c, case, state, bundle)
+        if state.auto:
+            if claim:
+                auto_miss.dispatch(db, context, claim)
+            return
         if row is None:
             return
         data = explain_response.payload()
@@ -554,7 +715,7 @@ def dispatch_explain(db, token, test, request_id):
             explain.finish(c, *_dispatch_context(c, token, test, request_id), variants, reason)
         if reason is None:
             monitor.record_background("EXPLAIN", "SIMULATION", elapsed)
-    except Problem:
+    except (Problem, SQLAlchemyError):
         # A closed authorization context cannot publish. The stored attempt expires.
         return
 
@@ -568,7 +729,14 @@ def withdraw_explain(
         raise Problem(404, "NOT_FOUND")
     bundle = load_bundle()
     state = _decode(row, bundle)
-    if state.explain_profile != explain.PROFILE or not explain.ready(c):
+    if state.auto:
+        execute(
+            c,
+            """INSERT INTO vee_explain_withdrawals(request_id)
+            VALUES(:r) ON CONFLICT DO NOTHING""",
+            r=case.request_id,
+        )
+    elif state.explain_profile != explain.PROFILE or not explain.ready(c):
         raise Problem(404, "NOT_FOUND")
     explain.withdraw(c, case)
     return _view(
