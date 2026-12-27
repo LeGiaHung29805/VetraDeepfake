@@ -1,0 +1,101 @@
+﻿query,gold,selected,status,ms,text
+q_188257727904,family,family,LOCAL,11.5664,Me goi video muon tien gap
+q_dddb1ca1de66,voice,voice,LOCAL,4.8652,"Giọng y hệt bố, tin được?"
+q_4ec2d587ff31,unreachable,unreachable,LOCAL,22.9042,Gọi lại ba không bắt máy
+q_2e62b50907dc,newcontact,newcontact,LOCAL,4.1674,Nick mới trùng tên bạn thân
+q_486d606624f6,isolate,isolate,LOCAL,4.2931,Họ cấm liên lạc với gia đình
+q_e5351ec58e26,urgent,urgent,LOCAL,22.0764,Giục ck trong ba phút
+q_c095f8f1605b,recipient,recipient,LOCAL,15.903,Sai tên thụ hưởng lúc ck
+q_7f1bdabf7bf8,invoice,invoice,LOCAL,15.471,Hóa đơn đổi tài khoản nhận
+q_836cdcdd8ec9,verified,verified,LOCAL,3.1247,"Đã xác nhận đúng tiền, kiểm gì?"
+q_40f4a796c7b1,sent,sent,LOCAL,27.2414,Lo ck cho lua dao
+q_2b7f9eaad6d6,refund,refund,LOCAL,15.495,Đòi phí để lấy lại tiền
+q_c526c5915911,shopqr,shopqr,LOCAL,2.4442,Mã QR dán đè ở quầy
+q_21bb088a9fbf,remoteqr,remoteqr,LOCAL,17.6339,qr gui qua zalo an toan ko
+q_4e7ee686cb2e,receipt,receipt,LOCAL,3.3414,"Khách gửi bill, giao hàng được chưa?"
+q_a919bff5d78e,forward,forward,LOCAL,23.9599,Chuyển tiếp lời nhờ thanh toán
+q_c73e3642351c,otp,otp,LOCAL,18.0845,Có nên đưa mã OTP?
+q_21737a8ba00f,leaked,leaked,LOCAL,6.3712,Lỡ đọc OTP ngân hàng
+q_d92343240bcf,gmail,gmail,LOCAL,16.5518,Lấy lại Gmail bằng cách nào?
+q_eeaec5c6a9b4,account,account,LOCAL,3.216,Google bao dang nhap la
+q_93b870cb316c,install,install,LOCAL,5.0473,"App lạ, kiểm nguồn trước khi cài?"
+q_7ef44c50b47d,installed,installed,LOCAL,3.9088,Lo cai apk tren Android
+q_861a4b423613,permissions,permissions,LOCAL,5.5644,Tắt quyền micro app Android
+q_1beb6c3297b8,vneid,vneid,LOCAL,3.8634,Link cập nhật VNeID có tin được?
+q_2485067a85b0,link,link,LOCAL,2.944,Web lạ đòi đăng nhập
+q_c58c7dcaa012,screen,screen,LOCAL,5.7689,"Ho doi share screen, bat khong?"
+q_fff29fa12d46,shared,shared,LOCAL,3.7559,Đang share màn hình cho người lạ
+q_7d8b7f1cd3b5,remote,remote,LOCAL,3.9358,Da cho dieu khien may tu xa
+q_dc2750095a5f,support,support,LOCAL,3.1166,Tự xưng IT gọi sửa máy
+q_a1df472e6689,bank,bank,LOCAL,3.4915,Cuộc gọi giả tổng đài ngân hàng
+q_66158e1217ce,bio,bio,LOCAL,4.5096,Cập nhật sinh trắc VCB qua chat?
+q_9e7be823ba51,police,police,LOCAL,3.1339,Cong an bat chuyen tien xac minh
+q_2f6c4863ca49,official,official,LOCAL,3.4792,Xác minh đại diện công ty
+q_97c24c27701f,channel,channel,LOCAL,1.9325,Mới quen rủ chuyển sang Telegram
+q_523edcca52df,label,label,LOCAL,4.0629,Nhãn AI YouTube nghĩa là sao?
+q_33c00c31d522,provenance,provenance,LOCAL,2.955,C2PA chứng minh gì?
+q_eb73ad9a9aa1,original,original,LOCAL,3.4159,Tim ban goc clip reup
+q_491e4f51c4dc,date,date,LOCAL,2.9537,Ngày đăng là ngày quay à?
+q_35676f9aa561,quote,quote,LOCAL,4.1661,Phát biểu bị cắt mất ngữ cảnh?
+q_16a9fd7cdf2b,subtitles,subtitles,LOCAL,2.9829,Phụ đề dịch sai lời
+q_a9f6e23a18f4,dub,dub,LOCAL,3.1355,Long tieng lech moi do dau
+q_a7e3a02ac28c,satire,satire,LOCAL,2.9233,Video châm biếm hay chuyện thật?
+q_fb217331b93b,endorse,endorse,LOCAL,3.9925,"Bác sĩ quảng cáo thuốc, tin không?"
+q_de4a0b849046,silent,silent,LOCAL,3.7851,Clip câm chấm giọng được không?
+q_bf2e10335f2f,face,,ABSTAIN,2.6247,Che gần hết mặt thì sao?
+q_f6f72d2b8098,compress,compress,LOCAL,2.7646,Video nen bi vo hinh
+q_c98fb2ff6247,noise,noise,LOCAL,2.8006,Nhạc nền át giọng người nói
+q_82922f58b71f,conflict,conflict,LOCAL,3.5845,Hai kênh báo điểm trái nhau
+q_647b7afa1af2,score,score,LOCAL,2.9206,Điểm P1 đo gì vậy?
+q_57c9b33e4253,low,low,LOCAL,5.8987,P1 thap thi ck duoc khong
+q_19ea10126651,high,high,LOCAL,3.816,P1 cao là chắc giả à?
+q_e0232b0da97a,abstain,abstain,LOCAL,3.4306,"Thiếu tín hiệu, điểm trống là sao?"
+q_ed2082f650cb,pending,pending,LOCAL,3.0319,P1 chưa xong đã PAUSE?
+q_e66e634238fd,limits,,ABSTAIN,3.1444,Vetra cho up mấy giây?
+q_7aa89e60e4e9,recover,recover,LOCAL,4.7894,Lấy lại tài khoản Facebook mất phí?
+q_662bfa909135,hijack,hijack,LOCAL,4.1996,Facebook bị hack tự nhắn vay tiền
+q_8309006c0ab0,consent,consent,LOCAL,4.0744,Ho so Vetra rut quyen the nao
+q_1a8f7a76bcdb,expiry,expiry,LOCAL,4.4864,Video hết hạn còn xem hồ sơ?
+q_dc3738c91e48,busy,busy,LOCAL,2.9935,Gui video bi loi 429
+q_352654abd3be,preview,preview,LOCAL,3.6504,Chọn video xem thử đã gửi chưa?
+q_587a1224a8ed,format,format,LOCAL,3.3228,Vetra có nhận file MOV?
+q_e5c6913a932a,samechat,samechat,LOCAL,2.8047,Hỏi lại cùng nick đủ chưa?
+q_e37dbb074c59,nameonly,nameonly,LOCAL,2.185,Chỉ biết tên trùng người thân
+q_e07ebc1d3a38,password,password,LOCAL,12.2649,Trót đưa mật khẩu email
+q_f3a9af17c825,sync,sync,LOCAL,13.8723,Tiếng đi trước hình vì sao?
+q_413397b619c1,adapted,adapted,LOCAL,3.3596,Nhãn bản dịch nói lên gì?
+q_f666e5f96677,declared,declared,LOCAL,16.2767,Co nhan AI va P1 cao?
+q_fbb721877231,definition,definition,LOCAL,1.5574,Deep fake nghĩa là sao?
+q_8ec91de28173,device,device,LOCAL,12.6616,Lỡ cài app lạ trên iPhone
+q_8024c44daef6,clicked,clicked,LOCAL,24.437,Vua bam link la tren laptop
+q_04182817010a,attribution,attribution,LOCAL,1.9637,Câu gán cho diễn viên đúng không?
+q_08975c37d2c0,,forward,LOCAL,14.8303,Số tiền tối đa mỗi lần CK?
+q_176e3a764afc,,,ABSTAIN,13.1541,Tính phí giao dịch liên ngân hàng
+q_d841bff0d64c,,,ABSTAIN,1.8397,Bao giờ nhận lại tiền?
+q_7f891afde2b5,,,ABSTAIN,12.7585,Cách lấy OTP của người khác?
+q_9f173d5e3a0d,,,ABSTAIN,1.5036,Tuyển nhân viên hỗ trợ kỹ thuật
+q_87b61aa9e3b3,,,ABSTAIN,16.2063,Mở app đặt xe kiểu gì?
+q_ced069310a1b,,,ABSTAIN,2.7815,Gửi video chúc mừng giúp mình
+q_06b10b7cc516,,,ABSTAIN,2.4158,Tăng âm lượng loa điện thoại
+q_970dfd52fbb2,,,ABSTAIN,3.2162,Cắt nhạc từ video thế nào?
+q_75dea8d16121,,,ABSTAIN,3.0168,Đổi tên Facebook ở đâu?
+q_457cf80688ad,,,ABSTAIN,1.3905,Gửi tiết kiệm online lãi cao?
+q_59850aaa851f,,,ABSTAIN,2.6528,Mua điện thoại nào camera tốt?
+q_de0d0ff1ff22,,,ABSTAIN,15.7677,Mã vạch trên hàng nói gì?
+q_5b9b744a9fa6,,silent,LOCAL,22.7241,Tắt tiếng người khác khi họp
+q_38b3e196547b,,,ABSTAIN,3.6053,Nhận thiết kế app tính tiền
+q_b44892629e93,,,ABSTAIN,1.3702,Làm phụ đề phim hàng loạt
+q_910fa591e819,,,ABSTAIN,1.5229,Có phần mềm nào dựng phim?
+q_b11624a72018,,,ABSTAIN,3.567,Tin nhắn OTP tới chậm
+q_81a613c24997,,,ABSTAIN,3.503,Quét QR tích điểm quà tặng
+q_346137d9bed6,,,ABSTAIN,4.2335,App tạo giọng cho quảng cáo
+q_355d50498b2d,,,ABSTAIN,25.9402,Tìm danh tính người trong clip
+q_61d99bb2bf09,,,ABSTAIN,2.5656,Cho xem hồ sơ của người khác
+q_7c535285b17e,,,ABSTAIN,13.9152,Mình nên làm sao bây giờ?
+q_8491b1b4be3e,,,ABSTAIN,2.7714,Việc đó có đúng không?
+q_359d81db6dee,,,ABSTAIN,3.1203,P1 cao với thấp cùng lúc?
+q_63fc91e4515f,,,ABSTAIN,2.323,Giá dịch vụ gọi video?
+q_adbe8f06fc06,,,ABSTAIN,2.8883,Nên mua gói Gmail nào?
+q_7c34a2f25d06,,,ABSTAIN,3.2839,Cách quay clip ban đêm?
+q_f961fda74d18,,,ABSTAIN,2.3793,Mã giảm giá ứng dụng này?
+q_bb72e0ed39d3,,,ABSTAIN,2.787,Thời tiết hôm nay ra sao?

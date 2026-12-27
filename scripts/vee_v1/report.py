@@ -14,11 +14,12 @@ from collections import Counter, defaultdict
 from backend.app.vee.guide_search import decide, rank
 from backend.app.vee.guide_v1 import normalize
 from scripts.vee_rag_index import digest, save
-from scripts.vee_v1.audit import METHODS, fixed, questions
-from scripts.vee_v1.data import HERE, read_questions, run_dir
+from scripts.vee_v1.audit import AUDIT, METHODS, fixed
+from scripts.vee_v1.data import HERE, read_pinned, read_questions, run_dir
 from scripts.vee_v1.evaluate import pct95
 from scripts.vee_v1.library import library
 from scripts.vee_v1.pipeline import MODES
+from scripts.vee_v1.references import Reading
 from scripts.vee_v1.serve import PROBES, SELECTION
 from scripts.vee_v1.transfer import CUTS, decision, lock, read_transfer
 
@@ -73,7 +74,12 @@ def validate(condition):
 
 
 def all_queries():
-    rows = read_questions() + read_transfer() + questions()
+    # A historical checksum can still be verified after expiry. Never use
+    # this list for serving a guide or creating a new provider request.
+    audit = read_pinned("audit.json", AUDIT)
+    for row in audit:
+        row.update(id="q_" + digest(row["text"])[:12], split="audit")
+    rows = read_questions() + read_transfer() + audit
     mapping = {q["id"]: q for q in rows}
     validate(len(rows) == len(mapping) == len({normalize(q["text"]) for q in rows}))
     return mapping
@@ -211,15 +217,25 @@ def call_table(queries, first, live):
     table(CALLS, [*names, "text"], records)
 
 
-def source_table(catalog):
+def source_rows(catalog):
     rows = []
-    for k, data in catalog.sources.items():
-        sections = [name for name, item in catalog.cards.items() if k in item["refs"]]
+    reading = Reading(catalog)
+    for k, data in {**catalog.sources, **reading.extra}.items():
+        sections = data.get("sections") or [
+            name for name, item in catalog.cards.items() if k in item["refs"]
+        ]
         validate(sections)
         rows.append(
             {
                 "source": k,
-                **data,
+                "kind": "required" if k in catalog.sources else "additional",
+                "local_access": "UNCONFIRMED"
+                if k in reading.unconfirmed
+                else "BROWSER_GET_200",
+                **{
+                    name: data[name]
+                    for name in ["publisher", "title", "locator", "url"]
+                },
                 "guides": " ".join(sections),
                 **{
                     key: catalog.data[key]
@@ -227,7 +243,7 @@ def source_table(catalog):
                 },
             }
         )
-    table(SOURCES, list(rows[0]), rows)
+    return rows
 
 
 def export():
@@ -282,7 +298,8 @@ def export():
         )
     table(TABLE, [*FIELDS, "refs", "text"], rows)
     call_table(queries, first, live)
-    source_table(catalog)
+    sources = source_rows(catalog)
+    table(SOURCES, list(sources[0]), sources)
     save(
         MEASURES,
         {
@@ -378,7 +395,15 @@ def verify():
             vec["known_estimate_usd"], sum(b["cost_usd"] for b in vec["batches"])
         )
     )
-    validate(len(load_table(SOURCES)) == len(catalog.sources))
+    sources = source_rows(catalog)
+    validate(load_table(SOURCES) == sources)
+    opened = {
+        k
+        for src in sources
+        if src["local_access"] == "BROWSER_GET_200"
+        for k in src["guides"].split()
+    }
+    validate(opened == set(catalog.cards))
     print(
         len(queries),
         "unique questions",
@@ -388,7 +413,7 @@ def verify():
         "groups",
         len(load_table(CALLS)),
         "recorded cases",
-        len(catalog.sources),
+        len(sources),
         "references",
     )
 

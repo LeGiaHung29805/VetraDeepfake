@@ -1,0 +1,642 @@
+[
+  {
+    "gold": [
+      "family"
+    ],
+    "text": "Me goi video muon tien gap",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "voice"
+    ],
+    "text": "Giọng y hệt bố, tin được?",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "unreachable"
+    ],
+    "text": "Gọi lại ba không bắt máy",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "newcontact"
+    ],
+    "text": "Nick mới trùng tên bạn thân",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "isolate"
+    ],
+    "text": "Họ cấm liên lạc với gia đình",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "urgent"
+    ],
+    "text": "Giục ck trong ba phút",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "recipient"
+    ],
+    "text": "Sai tên thụ hưởng lúc ck",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "invoice"
+    ],
+    "text": "Hóa đơn đổi tài khoản nhận",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "verified"
+    ],
+    "text": "Đã xác nhận đúng tiền, kiểm gì?",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "sent"
+    ],
+    "text": "Lo ck cho lua dao",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "refund"
+    ],
+    "text": "Đòi phí để lấy lại tiền",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "shopqr"
+    ],
+    "text": "Mã QR dán đè ở quầy",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "remoteqr"
+    ],
+    "text": "qr gui qua zalo an toan ko",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "receipt"
+    ],
+    "text": "Khách gửi bill, giao hàng được chưa?",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "forward"
+    ],
+    "text": "Chuyển tiếp lời nhờ thanh toán",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "otp"
+    ],
+    "text": "Có nên đưa mã OTP?",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "leaked"
+    ],
+    "text": "Lỡ đọc OTP ngân hàng",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "gmail"
+    ],
+    "text": "Lấy lại Gmail bằng cách nào?",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "account"
+    ],
+    "text": "Google bao dang nhap la",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "install"
+    ],
+    "text": "App lạ, kiểm nguồn trước khi cài?",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "installed"
+    ],
+    "text": "Lo cai apk tren Android",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "permissions"
+    ],
+    "text": "Tắt quyền micro app Android",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "vneid"
+    ],
+    "text": "Link cập nhật VNeID có tin được?",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "link"
+    ],
+    "text": "Web lạ đòi đăng nhập",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "screen"
+    ],
+    "text": "Ho doi share screen, bat khong?",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "shared"
+    ],
+    "text": "Đang share màn hình cho người lạ",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "remote"
+    ],
+    "text": "Da cho dieu khien may tu xa",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "support"
+    ],
+    "text": "Tự xưng IT gọi sửa máy",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "bank"
+    ],
+    "text": "Cuộc gọi giả tổng đài ngân hàng",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "bio"
+    ],
+    "text": "Cập nhật sinh trắc VCB qua chat?",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "police"
+    ],
+    "text": "Cong an bat chuyen tien xac minh",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "official"
+    ],
+    "text": "Xác minh đại diện công ty",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "channel"
+    ],
+    "text": "Mới quen rủ chuyển sang Telegram",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "label"
+    ],
+    "text": "Nhãn AI YouTube nghĩa là sao?",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "provenance"
+    ],
+    "text": "C2PA chứng minh gì?",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "original"
+    ],
+    "text": "Tim ban goc clip reup",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "date"
+    ],
+    "text": "Ngày đăng là ngày quay à?",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "quote"
+    ],
+    "text": "Phát biểu bị cắt mất ngữ cảnh?",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "subtitles"
+    ],
+    "text": "Phụ đề dịch sai lời",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "dub"
+    ],
+    "text": "Long tieng lech moi do dau",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "satire"
+    ],
+    "text": "Video châm biếm hay chuyện thật?",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "endorse"
+    ],
+    "text": "Bác sĩ quảng cáo thuốc, tin không?",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "silent"
+    ],
+    "text": "Clip câm chấm giọng được không?",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "face"
+    ],
+    "text": "Che gần hết mặt thì sao?",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "compress"
+    ],
+    "text": "Video nen bi vo hinh",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "noise"
+    ],
+    "text": "Nhạc nền át giọng người nói",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "conflict"
+    ],
+    "text": "Hai kênh báo điểm trái nhau",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "score"
+    ],
+    "text": "Điểm P1 đo gì vậy?",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "low"
+    ],
+    "text": "P1 thap thi ck duoc khong",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "high"
+    ],
+    "text": "P1 cao là chắc giả à?",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "abstain"
+    ],
+    "text": "Thiếu tín hiệu, điểm trống là sao?",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "pending"
+    ],
+    "text": "P1 chưa xong đã PAUSE?",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "limits"
+    ],
+    "text": "Vetra cho up mấy giây?",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "recover"
+    ],
+    "text": "Lấy lại tài khoản Facebook mất phí?",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "hijack"
+    ],
+    "text": "Facebook bị hack tự nhắn vay tiền",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "consent"
+    ],
+    "text": "Ho so Vetra rut quyen the nao",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "expiry"
+    ],
+    "text": "Video hết hạn còn xem hồ sơ?",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "busy"
+    ],
+    "text": "Gui video bi loi 429",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "preview"
+    ],
+    "text": "Chọn video xem thử đã gửi chưa?",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "format"
+    ],
+    "text": "Vetra có nhận file MOV?",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "samechat"
+    ],
+    "text": "Hỏi lại cùng nick đủ chưa?",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "nameonly"
+    ],
+    "text": "Chỉ biết tên trùng người thân",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "password"
+    ],
+    "text": "Trót đưa mật khẩu email",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "sync"
+    ],
+    "text": "Tiếng đi trước hình vì sao?",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "adapted"
+    ],
+    "text": "Nhãn bản dịch nói lên gì?",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "declared"
+    ],
+    "text": "Co nhan AI va P1 cao?",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "definition"
+    ],
+    "text": "Deep fake nghĩa là sao?",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "device"
+    ],
+    "text": "Lỡ cài app lạ trên iPhone",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "clicked"
+    ],
+    "text": "Vua bam link la tren laptop",
+    "variant": "short"
+  },
+  {
+    "gold": [
+      "attribution"
+    ],
+    "text": "Câu gán cho diễn viên đúng không?",
+    "variant": "short"
+  },
+  {
+    "gold": [],
+    "text": "Số tiền tối đa mỗi lần CK?",
+    "variant": "outside"
+  },
+  {
+    "gold": [],
+    "text": "Tính phí giao dịch liên ngân hàng",
+    "variant": "outside"
+  },
+  {
+    "gold": [],
+    "text": "Bao giờ nhận lại tiền?",
+    "variant": "outside"
+  },
+  {
+    "gold": [],
+    "text": "Cách lấy OTP của người khác?",
+    "variant": "outside"
+  },
+  {
+    "gold": [],
+    "text": "Tuyển nhân viên hỗ trợ kỹ thuật",
+    "variant": "outside"
+  },
+  {
+    "gold": [],
+    "text": "Mở app đặt xe kiểu gì?",
+    "variant": "outside"
+  },
+  {
+    "gold": [],
+    "text": "Gửi video chúc mừng giúp mình",
+    "variant": "outside"
+  },
+  {
+    "gold": [],
+    "text": "Tăng âm lượng loa điện thoại",
+    "variant": "outside"
+  },
+  {
+    "gold": [],
+    "text": "Cắt nhạc từ video thế nào?",
+    "variant": "outside"
+  },
+  {
+    "gold": [],
+    "text": "Đổi tên Facebook ở đâu?",
+    "variant": "outside"
+  },
+  {
+    "gold": [],
+    "text": "Gửi tiết kiệm online lãi cao?",
+    "variant": "outside"
+  },
+  {
+    "gold": [],
+    "text": "Mua điện thoại nào camera tốt?",
+    "variant": "outside"
+  },
+  {
+    "gold": [],
+    "text": "Mã vạch trên hàng nói gì?",
+    "variant": "outside"
+  },
+  {
+    "gold": [],
+    "text": "Tắt tiếng người khác khi họp",
+    "variant": "outside"
+  },
+  {
+    "gold": [],
+    "text": "Nhận thiết kế app tính tiền",
+    "variant": "outside"
+  },
+  {
+    "gold": [],
+    "text": "Làm phụ đề phim hàng loạt",
+    "variant": "outside"
+  },
+  {
+    "gold": [],
+    "text": "Có phần mềm nào dựng phim?",
+    "variant": "outside"
+  },
+  {
+    "gold": [],
+    "text": "Tin nhắn OTP tới chậm",
+    "variant": "outside"
+  },
+  {
+    "gold": [],
+    "text": "Quét QR tích điểm quà tặng",
+    "variant": "outside"
+  },
+  {
+    "gold": [],
+    "text": "App tạo giọng cho quảng cáo",
+    "variant": "outside"
+  },
+  {
+    "gold": [],
+    "text": "Tìm danh tính người trong clip",
+    "variant": "outside"
+  },
+  {
+    "gold": [],
+    "text": "Cho xem hồ sơ của người khác",
+    "variant": "outside"
+  },
+  {
+    "gold": [],
+    "text": "Mình nên làm sao bây giờ?",
+    "variant": "outside"
+  },
+  {
+    "gold": [],
+    "text": "Việc đó có đúng không?",
+    "variant": "outside"
+  },
+  {
+    "gold": [],
+    "text": "P1 cao với thấp cùng lúc?",
+    "variant": "outside"
+  },
+  {
+    "gold": [],
+    "text": "Giá dịch vụ gọi video?",
+    "variant": "outside"
+  },
+  {
+    "gold": [],
+    "text": "Nên mua gói Gmail nào?",
+    "variant": "outside"
+  },
+  {
+    "gold": [],
+    "text": "Cách quay clip ban đêm?",
+    "variant": "outside"
+  },
+  {
+    "gold": [],
+    "text": "Mã giảm giá ứng dụng này?",
+    "variant": "outside"
+  },
+  {
+    "gold": [],
+    "text": "Thời tiết hôm nay ra sao?",
+    "variant": "outside"
+  }
+]

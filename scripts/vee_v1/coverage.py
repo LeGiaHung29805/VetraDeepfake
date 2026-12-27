@@ -16,7 +16,9 @@ from scripts.vee_v1.transfer import require_current
 
 FRESH = "3d90a303cd28b22efe27a88611fd8df4258e1499cb2d543dc2723d4b6b2fc150"
 LIBRARY = "856e80608736bdd137bd711b3013801c36354852f8ed6c24e78ee2692cba5f8b"
+AFTER_SCOPE = "6384f3e81a004fa0c5fdfea0d08d856363b654380bac357a61a94ec02609e212"
 HANDLER = "bf8fbecb9c7a4d60c97f948fb94d1bdff21409254dfaab1ce646e1fc07e5bd07"
+WITH_READING = "793946ed7e2352a1630d3132f7f75bcee287b829f0fe8c9137394c81e8c1ae39"
 RESULTS = OUTPUT / "vee-v1-coverage.csv"
 PROOF = OUTPUT / "vee-v1-coverage.json"
 
@@ -80,13 +82,15 @@ def run(label):
     validate(all(app.catalog.available(k, current_deny()) for k in app.catalog.cards))
     previous = IntentSearch(require_current())
     rows = inventory(app.catalog)
-    validate(digest((HERE / "library.py").read_text(encoding="utf8")) == LIBRARY)
-    validate(digest((HERE / "serve.py").read_text(encoding="utf8")) == HANDLER)
+    revision = digest((HERE / "library.py").read_text(encoding="utf8"))
+    validate(revision in {LIBRARY, AFTER_SCOPE})
+    handler = digest((HERE / "serve.py").read_text(encoding="utf8"))
+    validate(handler in {HANDLER, WITH_READING})
     frozen = {
         "queries": FRESH,
         "supplement": SITUATIONS,
-        "library": LIBRARY,
-        "handler": HANDLER,
+        "library": revision,
+        "handler": handler,
         "catalog": digest(app.catalog.data),
         "runner": digest((HERE / "coverage.py").read_text(encoding="utf8")),
     }
@@ -141,6 +145,13 @@ def run(label):
 def verify():
     rows = load_table(RESULTS)
     proof = read(PROOF)
+    # The published observation precedes the correction. Never replace the
+    # evidence with the results of a run using the corrected reader.
+    validate(proof["inputs"]["library"] == LIBRARY)
+    validate(
+        proof["inputs"]["queries"] == FRESH
+        and proof["inputs"]["supplement"] == SITUATIONS
+    )
     catalog = Guides().catalog
     items = {q["id"]: q for q in inventory(catalog)}
     remaining = {(key, v) for key in items for v in proof["metrics"]}

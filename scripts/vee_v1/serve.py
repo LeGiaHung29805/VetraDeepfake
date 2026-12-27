@@ -10,6 +10,7 @@ from scripts.vee_rag_index import digest
 from scripts.vee_v1.audit import AUDIT
 from scripts.vee_v1.data import HERE, load_catalog, read_pinned, read_questions
 from scripts.vee_v1.library import GuideScope, library
+from scripts.vee_v1.references import Reading
 from scripts.vee_v1.release import current_catalog, current_deny
 
 SELECTION = "284db2214239850719402a07fe1d6419765c7bcf151b43a1262d2d733bba4c85"
@@ -197,6 +198,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_error(413)
             body = json.loads(self.rfile.read(length).decode("utf8"))
             data = self.server.guides.request(self.path, body)
+            if data.get("answer"):
+                data = self.server.reading.attach(data, self.server.guides.deny())
         except (ValueError, RecursionError, TypeError):
             return self.send_error(400)
         except OSError:
@@ -207,6 +210,7 @@ class Handler(BaseHTTPRequestHandler):
 class Server(ThreadingHTTPServer):
     def __init__(self, port, deny=current_deny):
         self.guides = Guides(deny)
+        self.reading = Reading(self.guides.catalog)
         super().__init__(("127.0.0.1", port), Handler)
 
     def handle_error(self, request, client_address):

@@ -69,7 +69,9 @@ function showGuide(card, status) {
     a.href = source.url
     a.rel = 'noopener noreferrer'
     a.target = '_blank'
-    sources.append(a, node('small', source.locator))
+    const kind = source.primary ? 'Nguồn gốc' : 'Đọc thêm'
+    const notice = source.accessible ? '' : ' · Có thể khó mở từ mạng này'
+    sources.append(a, node('small', kind + ' · ' + source.locator + notice))
   }
   const origin = status === 'RECORDED' ? 'Kết quả đã lưu' : 'Hướng dẫn tại máy'
   section.append(ol, sources, node('small', origin + ' · ' + card.release))

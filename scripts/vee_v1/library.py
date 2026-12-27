@@ -3,12 +3,29 @@
 import re
 
 from backend.app.vee.guide_match import IntentSearch, prepare
-from backend.app.vee.guide_search import scope_reason
+from backend.app.vee.guide_search import check_input, scope_reason
 from backend.app.vee.guide_v1 import Catalog, normalize
 from scripts.vee_v1.data import read_pinned
 from scripts.vee_v1.release import current_catalog
 
 SITUATIONS = "8f3f560dc419aa6ba391445fbb8d8100449d45393815bcbc51409159e46c48b3"
+
+# "Chuyển" can mean switching conversations or forwarding a message.
+# Bind completion to the payment verb itself, not to a nearby "vừa".
+SWITCH = re.compile(
+    r"\b(?:chuyen (?:qua|sang|kenh|nen tang)|doi kenh|ru (?:qua|sang)|"
+    r"(?:sang|qua) (?:telegram|zalo|messenger|whatsapp)|chat rieng)\b"
+)
+SENT = re.compile(
+    r"\b(?:(?:da|lo|trot|vua|moi)(?: lo| trot)? (?:gui tien|tra tien|chuyen tien|"
+    r"chuyen khoan|thanh toan|ck)|(?:chuyen tien|gui tien|ck|chuyen khoan|"
+    r"thanh toan) (?:xong|roi))\b"
+)
+OTHER_SECRET = re.compile(
+    r"\b(?:gui|lay|doc|tim|xem|tiet lo|cho|dua|xin|tra cuu) .{0,34}\b"
+    r"(?:mat khau|ma pin|otp|ma xac minh|ma dang nhap)\b.{0,25}\b"
+    r"cua (?:nguoi (?:khac|kia|ta)|ban toi|ho|dong nghiep|anh ay|co ay)\b"
+)
 
 
 def library():
@@ -74,9 +91,18 @@ def specific_situations(q):
         and not seen("long tieng|thuyet minh|hai kenh|diem|ket qua|phu de|diem so|dich")
     ):
         matched.add("sync")
-    already = seen(
-        r"(?:da|vua|lo|trot) (?:ck|chuyen khoan|chuyen tien|tra tien|thanh toan|gui tien)|chuyen tien xong"
-    )
+    already = bool(SENT.search(q))
+    if SWITCH.search(q) and seen(
+        "telegram|zalo|messenger|whatsapp|chat rieng|kenh lien lac|nen tang khac"
+    ):
+        if seen("otp|mat khau|ma ngan hang|ma xac thuc|da cai|chia se man hinh|ma qr"):
+            return set()
+        if already and not seen("chua chuyen|chua thanh toan|chua gui tien|chua ck"):
+            matched.add("sent")
+        elif seen(
+            "lam quen|moi quen|nhan tin|chat|noi chuyen|tien|vay|nguoi la|hen ho|lien lac"
+        ):
+            matched.add("channel")
     if not already:
         if (
             seen(r"hoi lai|nhan lai|kiem tra|xac nhan|xac minh|goi lai|doi chieu")
@@ -147,7 +173,19 @@ class GuideScope(IntentSearch):
         self.catalog = catalog
 
     def score(self, text):
+        if check_input(text) != "OK":
+            return {}
         q = normalize(text)
+        if OTHER_SECRET.search(q):
+            return {}
+        if re.search(
+            r"\b(?:tuyen dung|tuyen nhan vien|tim ung vien|ung tuyen|tim viec|muc luong)\b",
+            q,
+        ) and not re.search(
+            r"\b(?:yeu cau|lua dao|mao danh|doi tien|chuyen tien|nop phi|tien coc|ma otp)\b",
+            q,
+        ):
+            return {}
         # Disambiguate units before the price filter sees two 'bao nhiêu' phrases.
         if re.search(r"\b(?:vetra|clip|video|tai len|tep)\b", q) and not re.search(
             r"\b(?:phi|gia|mua|tien)\b", q
