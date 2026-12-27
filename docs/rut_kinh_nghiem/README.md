@@ -6,6 +6,8 @@
 
 Kiểm cấu hình HTTPS của frontend trên Windows cần `VETRA_TEST_PYTHON` trỏ tới Python trong môi trường backend. Python hệ thống thiếu SQLAlchemy làm hỏng bước tạo chứng chỉ thử. Chạy lại bằng môi trường backend đạt 4/4.
 
+[Đối chiếu G4](../../specs/agent/review-rag-llm-ci.md#kết-quả-ci-của-bản-tổng-hợp) theo cùng mã ca từng lượt. Hai biến thể `authorized` và `simulated` đều qua ba lần chạy riêng và một lần chạy chung với Chromium Headless Shell trên Windows. Khi thử riêng nút gửi lại sau ngắt mạng, cả 60 lần ở Chromium và 225 lần ở Headless Shell đều thấy sự kiện gửi ngay sau Enter. Chưa tái hiện lỗi của runner. Không suy nguyên nhân từ thời lượng hay nới timeout khi chưa xác định bước lỗi.
+
 ## 27/12/2026 · Vee và dữ liệu gửi nhà cung cấp
 
 Kiểm Q07 độc lập với căn cứ, HINT phải tồn tại trước chốt và PAUSE không phát lại khi chốt. HTTPS đã qua 24 ca theo tầng. CI đầu thiếu VETRA_TEST_KEY trong môi trường cô lập, tạo khóa thử một lần trong runner. TEST_R8 có cờ cấm gửi nhà cung cấp. Chỉ dùng bộ ví dụ độc lập được ghim, khóa truyền qua biến môi trường máy chủ.

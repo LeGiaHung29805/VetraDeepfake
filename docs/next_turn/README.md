@@ -4,6 +4,8 @@
 
 [Đọc đặc tả 007](../../specs/agent/007-agent-evaluation/spec.md#vee-và-gemini) rồi [bảng 132 dòng](../../reports/vee-gemini.csv). Nhánh `docs/agent-vee-gemini-results` từ `b98a447` chỉ sửa tài liệu và thêm số đo edu03 đã lưu. Ba lượt có 36/48 câu qua kiểm nguồn, 9/16 câu qua cả ba lần. P95 đầu cuối hai lượt trực tiếp tăng từ 2,88 lên 5,05 giây. Ưu tiên đề xuất là xác định lỗi K07, so với lời cục bộ và kiểm truy hồi khi có nhiều nguồn khả dụng. Chưa nối Gemini vào hồ sơ, chưa đóng OR-T4. Không gửi TEST_R8 hoặc dữ liệu người dùng.
 
+[CI trên 660ea36](../../specs/agent/review-rag-llm-ci.md#kết-quả-ci-của-bản-tổng-hợp) đã xong ba lượt cùng danh mục. Mỗi lượt đạt 655/656 và trượt một ca trình duyệt G4. Chỉ dùng lại bằng chứng đã lưu theo yêu cầu của chủ dự án. Không chạy lại các lượt đã hoàn tất. Bản cập nhật kết quả CI giữ cục bộ vì đẩy nhánh sẽ kích hoạt workflow mới.
+
 ## 27/12/2026 · Vee m20 và chuyển ưu tiên sang Gemini
 
 [24 ca localhost và giới hạn](../../reports/vee-auto-miss.md) · Đã duyệt D01–D10. Theo yêu cầu mới, dừng mở rộng checklist, monitoring và giả lập. [Demo và hai lượt đo Gemini](../../reports/vee-gemini.md) đã chạy. Giữ kết quả riêng với các phép kiểm giả lập. Không gửi TEST_R8 ra ngoài. Tránh đưa khóa, log hoặc vector vào Git.

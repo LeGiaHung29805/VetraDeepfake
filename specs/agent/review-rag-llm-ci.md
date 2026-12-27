@@ -59,3 +59,17 @@ Các bài liên quan dưới đây được chọn từ bản tổng hợp 26 PD
 **Giới hạn nghiệm thu** · [OR-A23](001-agent-orchestration/review-24.md) đã chạy. Trong 21 phiên HTTPS có 8 lượt giao giả lập, 7 lời nhận và 1 lời bị loại đúng ở F4. E2/E4 kiểm luật. C4 có một lượt ở tầng hợp đồng, không có lượt trong DB. Không cộng lượt hợp đồng vào số giao HTTPS. [M11](../../reports/vee-pause-stability.md) thuộc mã cũ. Lượt đo m20 chưa hoàn thành nên OR-T4 còn mở.
 
 **D10** · [CI trên b98a447](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52018821330) có 49 ca G2, 598 ca G3 và 9 ca G4 đạt. Hiệu năng ghi NOT_RUN. Các kết quả này kiểm phần mềm. Bằng chứng gọi thật, chỉ số theo lượt và giới hạn của nhãn nằm trong [báo cáo Gemini](../../reports/vee-gemini.md).
+
+### Kết quả CI của bản tổng hợp
+
+Ba lần chạy trên `660ea36` dùng cùng danh sách kiểm. Bản này chỉ thay Markdown và CSV so với `b98a447`. G2 kiểm nền backend, G3 kiểm quyết định Vee và G4 kiểm trình duyệt. Mỗi lượt có một kết luận riêng.
+
+| Lượt GitHub Actions | G2 | G3 | G4 | Kết quả cần giữ |
+|---|---:|---:|---:|---|
+| [Lần 1](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52047448800/attempts/1) | 49/49 | 598/598 | 8/9 | Lỗi `test_vee_v2_website[authorized]` |
+| [Lần 2](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52047448800/attempts/2) | 49/49 | 598/598 | 8/9 | Lỗi `test_vee_v2_website[simulated]` |
+| [Lần 3](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52047448800/attempts/3) | 49/49 | 598/598 | 8/9 | Lỗi `test_vee_v2_website[authorized]` |
+
+Trên cả ba lượt, OR-A23 đạt 21 ca HTTP, 2 ca luật và 1 ca hợp đồng. Hiệu năng ghi NOT_RUN. Trên localhost, hai biến thể trình duyệt đều qua ba lần chạy riêng và một lần chạy chung bằng Chromium Headless Shell. Chưa xác định nguyên nhân ba lần trượt trên runner. [Bài kiểm chung](../../frontend/tests/vee-v2.mjs) trả mã lỗi tiến trình, còn [báo cáo CI](../../scripts/ci_vee.py) chỉ ghi nhóm lỗi `ASSERTION_OR_TEARDOWN`.
+
+**Điều còn thiếu để kết luận G4 ổn định** · Cần có mã bước và loại lỗi đã lọc để xác định thao tác đầu tiên trượt. Ba báo cáo hiện có chỉ cho phép khoanh vùng đến biến thể kiểm thử. Không đưa nội dung phiên, khóa, đầu vào thô hoặc ảnh người dùng lên CI. Giữ trạng thái G4 là FAIL cho cả ba lượt đã lưu. Không gộp các lượt để kết luận 656/656.

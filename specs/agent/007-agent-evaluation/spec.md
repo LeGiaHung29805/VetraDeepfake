@@ -12,7 +12,7 @@
 | [005 · Chọn nguồn](../005-agent-knowledge-base/spec.md#truy-hồi-tiếng-việt) | Trên 38 câu có đáp án, Dense đúng vị trí đầu 33 câu, BM25 22, RRF 28. Dense tìm đủ nguồn trong top 3 cho cả 38 câu. | Ba cách tìm theo chữ đều trả ứng viên cho 6/6 câu ngoài phạm vi. Bộ chọn theo dữ kiện có sẵn đã khớp nhãn cả 44 câu. Chưa đo lợi ích tăng thêm của Dense. |
 | [006 · Trả lời](../006-agent-response-templates/spec.md#trích-dẫn-với-gemini) | Đã gọi Gemini thật và giữ hướng dẫn Rule khi lỗi. Số câu trích qua kiểm tăng từ 10/16 lên 13/16 rồi giữ ở 13/16. | 9/48 lượt gặp HTTP 503, 3/48 bị loại ở K07. Chỉ 9/16 câu qua kiểm cả ba lượt. Chưa đo đúng nghĩa, đủ ý và dễ làm theo. |
 | 007 · Thời gian và chi phí | P95 embedding trực tiếp giảm từ 818 xuống 702 ms. Chi phí ước tính từ số token đã đo của ba lượt là 0,0071972 USD. | P95 đầu cuối máy chủ tăng từ 2,88 lên 5,05 giây. Số câu qua kiểm trước 3 giây giảm từ 13 xuống 5 trên 16. Thiếu phí của 9 lượt 503 và thời gian đến lúc người xem đọc được kết quả. |
-| [D10 · Kiểm tra mã](../review-rag-llm-ci.md) | [CI của b98a447](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52018821330) đạt 656 ca G2–G4. | Hiệu năng trên CI ghi NOT_RUN. Kết quả kiểm phần mềm chưa trả lời được câu hỏi về chất lượng AI và ích lợi với người xem. |
+| [D10 · Kiểm tra mã](../review-rag-llm-ci.md#kết-quả-ci-của-bản-tổng-hợp) | [CI của b98a447](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52018821330) đạt 656 ca G2–G4. Ba lượt trên `660ea36` đều đạt 655/656. | G4 trượt cả ba lượt, hai lần ở `authorized` và một lần ở `simulated`. Chưa rõ thao tác gây lỗi. CI chưa đo hiệu năng. |
 
 ### Điểm quyết định
 
