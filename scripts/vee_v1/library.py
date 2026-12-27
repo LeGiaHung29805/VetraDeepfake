@@ -26,6 +26,16 @@ OTHER_SECRET = re.compile(
     r"(?:mat khau|ma pin|otp|ma xac minh|ma dang nhap)\b.{0,25}\b"
     r"cua (?:nguoi (?:khac|kia|ta)|ban toi|ho|dong nghiep|anh ay|co ay)\b"
 )
+TRANSFER_LIMIT = re.compile(
+    r"\b(?:han muc|gioi han|toi da|toi thieu|moi (?:lan|ngay)|mot ngay|"
+    r"(?:ck|chuyen khoan|chuyen tien) (?:duoc )?(?:may trieu|bao nhieu))\b"
+)
+TRANSFER = re.compile(r"\b(?:ck|chuyen khoan|chuyen tien|gui tien|so tien|rut tien)\b")
+CONFERENCE = re.compile(
+    r"\b(?:cuoc hop|khi hop|phong hop|trong hop|zoom|google meet|"
+    r"microsoft teams|lop hoc|nguoi tham du)\b"
+)
+MUTE = re.compile(r"\b(?:tat|bat|khoa|mo|chinh) (?:tieng|mic|micro|loa|am thanh)\b")
 
 
 def library():
@@ -58,6 +68,22 @@ def specific_situations(q):
     ):
         return set()
     matched = set()
+    if (
+        seen("vetra|tai len|upload|up (?:video|clip)|gui (?:video|clip)")
+        and seen(
+            "may giay|may phut|may mib|may mb|bao nhieu (?:giay|phut|mib|mb)|toi da (?:may|bao nhieu)|do dai toi da|thoi luong toi da"
+        )
+        and not seen(
+            "mat bao lau|cho bao lau|phan tich mat|tinh phi|chi phi|gia tien|ton phi|gia bao nhieu|mua goi|nhan ket qua"
+        )
+    ):
+        matched.add("limits")
+    if seen(
+        r"(?:che|khuat) (?:(?:gan|het|gan het|phan lon|kin|mat|khuat|nua|ca|mot phan) ){0,3}(?:khuon )?mat|(?:khuon )?mat (?:bi )?(?:che|khuat)"
+    ) and not seen(
+        "che mat nguoi khac|phan mem|lam mo|cach che|muon che|ghep|huong dan che|che ten|tin nhan|mat khau|may anh"
+    ):
+        matched.add("face")
     if (
         seen("deep ?fake")
         and seen(
@@ -178,6 +204,17 @@ class GuideScope(IntentSearch):
         q = normalize(text)
         if OTHER_SECRET.search(q):
             return {}
+        if TRANSFER.search(q) and TRANSFER_LIMIT.search(q) and not SENT.search(q):
+            return {}
+        if (
+            CONFERENCE.search(q)
+            and MUTE.search(q)
+            and not re.search(
+                r"\b(?:nguoi la|nghi ngo|gia mao|lua dao|chia se man hinh|mat khau|otp|bi ep)\b",
+                q,
+            )
+        ):
+            return {}
         if re.search(
             r"\b(?:tuyen dung|tuyen nhan vien|tim ung vien|ung tuyen|tim viec|muc luong)\b",
             q,
@@ -195,6 +232,8 @@ class GuideScope(IntentSearch):
         # question about a suspicious installer even if it names an editor.
         creating = re.search(
             r"\b(?:(?:dung|bien tap|lam|cat ghep|chinh sua) (?:phim|clip|video)|"
+            r"(?:muon|cach|lam sao|huong dan|phan mem|app|cong cu) .{0,24}"
+            r"(?:che|lam mo|an) (?:khuon )?mat|"
             r"(?:tao|chen|lam|dich|ghep|xuat|sua|tao tu dong) (?:file )?phu de|"
             r"phu de (?:tu dong|hang loat|cho phim))\b",
             q,

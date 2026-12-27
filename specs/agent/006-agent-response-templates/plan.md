@@ -1,5 +1,7 @@
 # 006 · Kế hoạch kiểm chứng
 
+**[Đã thử chọn mã trên ba ứng viên](../../../reports/vee-v1.md#mô-hình-có-giúp-thêm-không)** · Lưu hai phép đo riêng cho vector có sẵn và nhúng trực tiếp. Tiếp theo cần cùng câu và nguồn có quyền, đối chứng hiện lời tại máy với chọn mã, chấm mù cả khi lỗi và khi người dùng phải chờ. Giữ 503, bỏ chọn và quá hạn trong mẫu số. Hai câu mới về cài đặt chưa phân lập được nguyên nhân của K07 cũ.
+
 ## So sánh cách trả lời
 
 **Đề xuất cho [006](spec.md#trích-dẫn-với-gemini) và [007](../007-agent-evaluation/plan.md#đối-chứng-gemini)** · Khóa cùng câu hỏi, Rule, nguồn sau lọc, phiên bản và quyền. So ba cách riêng trên bản thử. Bản cục bộ hiển thị hướng dẫn có nguồn. Hai bản Gemini lần lượt trích nguyên văn và chọn mã câu. Không lấy lời đã sinh làm đáp án. Mỗi lần thử độc lập, không gọi tiếp bản thứ hai để bù lỗi bản thứ nhất.

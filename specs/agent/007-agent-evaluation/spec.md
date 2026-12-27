@@ -1,8 +1,24 @@
 # Agent 007 · Đánh giá độc lập và điều kiện phát hành
 
+## Đánh giá hướng dẫn V1
+
+**Đã triển khai phép thử giáo dục ngày 27/12/2026.** [Báo cáo và cách kiểm lại](../../../reports/vee-v1.md) · [Đối chiếu 94 câu](../../../reports/vee-v1-coverage.json) · [100 câu ngắn](../../../reports/vee-v1-short.json). Đây là bằng chứng phát triển cho 005–006. Không đóng M007-01–04, OR-T4 hay điều kiện phát hành.
+
+| Phép đo | Kết quả | Điều rút ra |
+|---|---|---|
+| 136 phát triển và 136 câu khác cách viết, kho 53 | Dense đúng hạng đầu 102/106 nhưng trả cả 30 câu ngoài phạm vi. Hybrid có ngưỡng đạt 103/104 câu trả đúng. | Chia theo tình huống, giữ kiểm phạm vi. Không chọn bộ thắng chỉ theo thứ hạng. |
+| 88 rồi 90 câu mới, kho 60 | Ở tập 90, precision tại máy tăng từ 62/70 lên 67/69. Recall tăng từ 62/68 lên 67/68, bằng Hybrid. | Ưu tiên kiểm đối tượng, hành động và thời điểm. Chưa có lợi ích tăng thêm của vector ở tập này. |
+| 94 câu mới, so 60 với 70 hướng dẫn | Từ 58 lên 69 câu trả đúng trên 70 câu dương. Bản 1.2 đúng 37/38 chủ đề đối chiếu, từ chối 22/24 câu âm. | Đạt mốc số học M005-01 trên tập tự soạn. Chưa suy ra tỷ lệ giải đáp người dùng thật. Giữ nguyên ba sai lệch đã đo tại `63649d6`. |
+| 100 câu ngắn qua HTTP | Đúng 68/70 câu dương, từ chối đúng 28/30 câu âm. P95 22,72 ms trên máy thử. | Câu hỏi tối đa 8 từ. Tách giới hạn chuyển tiền khỏi khuyến nghị giao dịch, tách điều khiển mic khỏi tín hiệu video. [Bốn mã lỗi](../../../reports/vee-v1.md#kiểm-tra-câu-hỏi-ngắn-qua-http). |
+| LLM chọn một trong ba đoạn | 14/16 đúng kịp ở lượt có vector sẵn và 5/8 đúng kịp khi nhúng trực tiếp. Bước tại máy đúng 8/8 trên cùng lượt sau. | Không thêm yêu cầu mạng trên đường trả lời V1. Giữ nguyên biên đo và trạng thái lỗi của từng lượt. |
+
+**Điều kiện tiếp theo.** Khóa nguồn, phiên bản, phương pháp, ngưỡng, ngân sách và cách đếm trước khi mở nhãn. Đơn vị chia là họ nguồn và tình huống, giữ mọi biến thể cùng nhóm. Dùng câu đã được phép hoặc do người đánh giá độc lập soạn. Hai người chấm riêng mã chấp nhận được, ý bắt buộc, thời điểm, quyền và khi phải từ chối. Báo κ trước phân xử. Câu không rõ phải giữ trong mẫu số và báo riêng. Dùng tỷ trọng nhu cầu thực sau khi có dữ liệu đủ quyền. Không tự huấn luyện từ nội dung người dùng.
+
+Với lỗi mới, lưu mã thử, điều kiện, hạng, điểm, lý do dừng, phiên bản kho và độ trễ. Sau khi sửa chỉ dùng câu mới để đo khả năng khái quát. Kiểm thử hồi quy không được cộng vào điểm. Nếu có nhiều câu trả lời hợp lệ, chốt tập mã trước khi chấm. Khi cần đủ hai nguồn, chỉ khớp một nguồn không tính là trả đúng. Phân biệt tỷ lệ đúng trên mọi câu có đáp án, tỷ lệ đúng trên mọi lần trả và tỷ lệ từ chối đúng.
+
 ## Vee và Gemini
 
-**Bản tổng hợp ngày 27/12/2026 để review.** D01–D10 giữ nguyên. Ba bước thử tiếp là đề xuất, chưa triển khai. [Kết quả ba lượt Gemini](../../../reports/vee-gemini.md) · [132 dòng theo câu](../../../reports/vee-gemini.csv) · [Kế hoạch đo](plan.md#đối-chứng-gemini).
+**Bản đối chiếu ban đầu ngày 27/12/2026.** D01–D10 giữ nguyên. Phép thử V1 ở trên đã triển khai một phần hai đề xuất đầu. Các số bên dưới chỉ thuộc ba lượt cũ. [Kết quả ba lượt Gemini](../../../reports/vee-gemini.md) · [132 dòng theo câu](../../../reports/vee-gemini.csv) · [Kế hoạch đo](plan.md#đối-chứng-gemini).
 
 **Đề nghị giữ Vee V2 cục bộ cho hồ sơ người dùng.** Đã gọi được embedding và LLM thật bằng tiếng Việt. Dense đáng thử tiếp khi có nhiều tài liệu để chọn. Chưa chứng minh người xem được lợi khi thêm bước sinh vào một câu đã có sẵn hướng dẫn hợp lệ.
 

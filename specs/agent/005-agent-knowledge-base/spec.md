@@ -1,5 +1,14 @@
 # Agent 005 · Tri thức, thu thập và phát hành
 
+## Thư viện V1 và kiểm điều kiện truy hồi
+
+**Đã thử cục bộ ngày 27/12/2026.** [Kết quả theo câu và phiên bản](../../../reports/vee-v1.md) · [51 nguồn gốc và 11 tài liệu đọc thêm](../../../reports/vee-v1-sources.csv) · [Bộ đọc](../../../scripts/vee_v1/library.py). Thư viện có 70 tình huống, tách khỏi các thẻ trong bản phát hành Vee. Không đổi D08, TEST_R8 hoặc điều kiện phát sinh AUTO_MISS.
+
+1. **Đơn vị tìm.** Một mục gắn mã, tiêu đề, hai bước đi cùng nhau, cách gọi khác, chủ đề và danh sách nguồn bắt buộc. Nhúng tiêu đề và thân mục riêng cho bộ giáo dục 1.0–1.1. Giữ địa chỉ nguồn và tên thay thế tại máy. Không dùng tiêu đề cả chủ đề để quyết định tình huống. Nếu tìm từng câu phải quay về đúng mục gốc.
+2. **Điều kiện chọn.** Kiểm PAUSE trước tra cứu khi gọi hàm có hành động. Dữ liệu riêng, đường dẫn, câu ngoài phạm vi và mô tả mâu thuẫn không cấp quyền gọi mô hình. Tách yêu cầu chưa làm với việc đã xảy ra, điểm thấp với điểm cao, xác nhận cùng nick với liên hệ độc lập. Không suy ngân hàng từ một mật khẩu dịch vụ, không suy đã gửi tiền từ thao tác chuyển kênh. Khi không đủ căn cứ, yêu cầu mô tả một tình huống và cho đọc thư viện.
+3. **Quyền.** Bản 1.2 dùng bộ tìm trên 60 mục và 10 mục bổ sung chỉ khi có dấu hiệu tương ứng. Không gửi 10 mục, câu nhập tự do hay TEST_R8 ra ngoài. Đọc đúng hash, kiểm khoảng ngày UTC và danh sách chặn trước khi chọn và trước khi trả. Rút bất kỳ nguồn bắt buộc nào thì ẩn cả mục và bản ghi liên quan ở lần đọc tiếp theo. Không được lấy hạng hai thay cho mục mất quyền. Phân biệt nguồn bắt buộc với tài liệu đọc thêm. Khi nguồn bổ sung bị rút chỉ gỡ liên kết đó. Trạng thái kiểm HTTP không cấp quyền sử dụng. Phân biệt `ABSTAIN` với `UNAVAILABLE`, cả hai không phải `NO_CARD` của phiên.
+4. **Đánh giá.** Giữ [bảng so hai phiên bản](../../../reports/vee-v1-coverage.csv) và [đối chứng cùng kho](../../../reports/vee-v1-retrieval.csv). Cần đo tiếp câu có nhiều yêu cầu, không có câu trả lời và câu cần hai nguồn độc lập. Chấm đủ từng nguồn và đúng thời điểm. Nếu thiếu một căn cứ bắt buộc thì không tính đúng. Trước khi dùng trong hồ sơ vẫn cần điều kiện phát hành, kiểm thu hồi khi đang hiển thị, quyền lịch sử và M005-01/03/05 trên tập độc lập.
+
 ## Truy hồi tiếng Việt
 
 **Đã đo trên [edu-vi-v1](../../../reports/vee-gemini.md)** · Bộ so sánh dùng cùng 18 mã và 44 câu. BM25, Dense và RRF chỉ nhận văn bản. Bộ chọn hiện hành nhận dữ kiện đã gắn sẵn. Chỉ mã thẻ được đối chiếu tại máy. Nội dung giáo dục được viết riêng, TEST_R8 giữ nguyên quyền cấm gửi nhà cung cấp. [Quyết định sau ba lượt](../007-agent-evaluation/spec.md#vee-và-gemini).

@@ -1,5 +1,7 @@
 # 007 · Kế hoạch kiểm chứng
 
+**[Kết quả V1 và cách tái lập](../../../reports/vee-v1.md#tái-lập-không-gọi-lại-nhà-cung-cấp)** · 644 câu tự soạn không trùng sau chuẩn hóa. 450 câu có vector, 94 câu đối chiếu phạm vi và 100 câu ngắn qua HTTP. Các ca sinh lấy từ các tập đó. Không cộng thêm 29 ca vào số câu. Giữ mốc đo `63649d6` và `ec59bb5`, tách các phép kiểm phần sửa sau đo. Quyết định tiếp theo dựa trên [đánh giá độc lập](independent.md), chưa dùng cho kết luận thí điểm.
+
 ## Đối chứng Gemini
 
 [Đề xuất sau ba lượt](spec.md#vee-và-gemini) · Ưu tiên trả lời hai câu hỏi. Khi cùng nguồn, người đọc có lợi gì từ bước sinh? Khi cùng dữ kiện, cách tìm nào tăng số ca có đủ nguồn đúng? Thử riêng từng thay đổi để giải thích được chênh lệch.

@@ -1,5 +1,7 @@
 # 005 · Kế hoạch kiểm chứng
 
+**[Thực nghiệm 1.0–1.2](../../../reports/vee-v1.md#thuật-toán-và-mẫu-số)** · Giữ bộ truy hồi tại máy cho câu tự nhập. Dùng [phép so cùng kho](../../../scripts/vee_v1/audit.py) để kiểm thay đổi thuật toán, [phép so hai kho](../../../scripts/vee_v1/coverage.py) để đo thêm nội dung. Các nhóm K04, K05 không được dùng làm nhãn đối chiếu. Lượt tiếp theo cần giữ riêng cả họ tình huống giữa các tập và kiểm hai ý bắt buộc, nhất là khi một nguồn bị rút.
+
 ## So sánh bộ tìm nguồn
 
 **Đề xuất cho [005](spec.md#truy-hồi-tiếng-việt) và [007](../007-agent-evaluation/plan.md#đối-chứng-gemini)** · Tái chấm `edu-vi-v1` bằng `python -B -m scripts.vee_rag score` trên chỉ mục đã ghim. Báo riêng mọi thay đổi hash, nguồn bị rút và số câu không thể chấm. Không sao chép nhãn để tạo tập nguồn hợp lệ.

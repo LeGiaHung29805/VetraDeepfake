@@ -1,5 +1,7 @@
 # Danh mục đặc tả
 
+**[Vee V1 · kiểm nghiệm truy hồi](agent/007-agent-evaluation/spec.md#đánh-giá-hướng-dẫn-v1)** · [70 hướng dẫn, nguồn và kết quả](../reports/vee-v1.md). Thử tại máy, chưa gắn vào phiên hồ sơ.
+
 **[Vee và Gemini · tổng hợp và đặc tả thử tiếp](agent/007-agent-evaluation/spec.md#vee-và-gemini)** · [Kết quả ba lượt](../reports/vee-gemini.md) · [Bảng theo câu](../reports/vee-gemini.csv). Chưa bật nhà cung cấp cho phiên hồ sơ.
 
 **[Vee V2 · Giám sát trong Orchestrator 001](agent/001-agent-orchestration/implementation-review.md)** · Một luồng điều phối, không tách Supervisor.

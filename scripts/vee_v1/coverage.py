@@ -17,6 +17,7 @@ from scripts.vee_v1.transfer import require_current
 FRESH = "3d90a303cd28b22efe27a88611fd8df4258e1499cb2d543dc2723d4b6b2fc150"
 LIBRARY = "856e80608736bdd137bd711b3013801c36354852f8ed6c24e78ee2692cba5f8b"
 AFTER_SCOPE = "6384f3e81a004fa0c5fdfea0d08d856363b654380bac357a61a94ec02609e212"
+AFTER_SHORT = "c4788fd02405ad96e8aa2f010515adcd3d2956ee83bbca506d55fe4caa90cf96"
 HANDLER = "bf8fbecb9c7a4d60c97f948fb94d1bdff21409254dfaab1ce646e1fc07e5bd07"
 WITH_READING = "793946ed7e2352a1630d3132f7f75bcee287b829f0fe8c9137394c81e8c1ae39"
 RESULTS = OUTPUT / "vee-v1-coverage.csv"
@@ -83,7 +84,7 @@ def run(label):
     previous = IntentSearch(require_current())
     rows = inventory(app.catalog)
     revision = digest((HERE / "library.py").read_text(encoding="utf8"))
-    validate(revision in {LIBRARY, AFTER_SCOPE})
+    validate(revision in {LIBRARY, AFTER_SCOPE, AFTER_SHORT})
     handler = digest((HERE / "serve.py").read_text(encoding="utf8"))
     validate(handler in {HANDLER, WITH_READING})
     frozen = {

@@ -1,5 +1,14 @@
 # Agent 006 · Câu trả lời cục bộ, LLM và mẫu dự phòng
 
+## Chọn hướng dẫn V1 có nguồn
+
+**Đã thử trên dữ liệu giáo dục.** [Phép đo và các ca bị loại](../../../reports/vee-v1.md#mô-hình-có-giúp-thêm-không) · [Quyết định theo ca](../../../reports/vee-v1-generation.csv). Trang thử mặc định dựng hai bước từ mục đã chọn tại máy. Chỉ hiển thị lại các quyết định Gemini đã lưu cho câu có sẵn. Không suy ra quyền gọi mô hình từ việc mở trang hoặc xem hồ sơ.
+
+- **Đầu vào khi đo.** Chỉ câu tự soạn có mã ghim và ba đoạn còn hiệu lực. Đảo thứ tự theo mã thử. Không gửi nhãn, mã nguồn, URL, tên hồ sơ, lời của người dùng hoặc kết quả của 003. Ở phép đo kho 1.1 chốt một ứng viên qua điều kiện trước, hai phương án nhiễu lấy theo Dense.
+- **Đầu ra.** Một trường `choice` kiểu số nguyên. Giá trị 0 là không chọn. Các số 1–3 trỏ đến đúng vị trí đã gửi. Không cho phép lời tự sinh, nhãn lặp hoặc chỉ số vượt phạm vi. Chỉ nhận nếu mã trùng bên tìm, nguồn còn quyền và kết quả chưa chạm hạn 3 giây. Dựng lại hai câu gốc và nguồn kiểm chứng. Ghi riêng lỗi dịch vụ, bỏ chọn, sai mã, mất quyền và quá hạn.
+- **Giữ câu trả lời an toàn.** Nếu đã có căn cứ tại máy, giữ nguyên bước đó khi LLM lỗi. Nếu không có thì dừng, không nới ngưỡng hoặc tự gọi lại. Trong trang lưu kết quả, ca lỗi chỉ trình bày lý do cùng số đo, không hiện đáp án bị loại. PAUSE và hành động của 003 có ưu tiên cao hơn mọi giải thích.
+- **Còn thiếu trước khi áp dụng.** So cùng đầu vào giữa hiện ngay mục đúng và thêm LLM. Chỉ xem xét bước sinh nếu có ích lợi về hiểu hoặc thực hiện, 0 lỗi trọng yếu mới, 100% căn cứ bắt buộc và không vượt M006-05 tính đến giao diện. Đo cả khi mất kết nối, thu hồi trong lúc chờ và mô hình trả sau hạn. Chọn mã đúng không thay cho đánh giá từng mệnh đề. FLEX_V1 và AUTO_MISS tiếp tục theo D09.
+
 ## Trích dẫn với Gemini
 
 **Đã thử với dịch vụ thật** · [Adapter Gemini](../../../backend/app/vee/gemini.py) và [bộ kiểm câu trích](../../../backend/app/vee/rag_pilot.py) dùng bộ giáo dục tiếng Việt có mã cố định. [Kết quả](../../../reports/vee-gemini.md) tách thử nghiệm này khỏi AUTO_MISS và FLEX_V1 của m20. Chưa có câu trả lời Gemini trong phiên hồ sơ.

@@ -1,5 +1,13 @@
 # Tiếp tục train VetraDeepfake
 
+## 27/12/2026 · Hướng dẫn V1 trên máy
+
+[Đọc báo cáo, lệnh mở và kết quả theo câu](../../reports/vee-v1.md) rồi [điều kiện còn thiếu](../../specs/agent/007-agent-evaluation/spec.md#đánh-giá-hướng-dẫn-v1). Nhánh `feature/agent-vee-v1-retrieval` từ `b4de1e2`. Đã đo một lần từng tập `pilot01`, `choose01`, `transfer01`, `live01`, `audit01`, `scope01` và `short01`. Không chạy lại các phiên đã xong. Kiểm số liệu bằng `report verify`, `coverage verify` và `short verify` trong `scripts.vee_v1`. Không lưu khóa, cache hoặc vector trong Git.
+
+Bản 1.2 tại `63649d6` đúng 69/70 và từ chối 22/24. Sau sửa, `ec59bb5` đúng 68/70 và từ chối 28/30 trên tập ngắn mới. Các lỗi sau lần đo ngắn đã có kiểm thử riêng. Đã qua 66 kiểm thử V1. Giao diện thử tại `http://127.0.0.1:8791/`, 70 mục, 51 nguồn bắt buộc và 11 tài liệu đọc thêm. Người dùng nhập tự do tại máy. Bản ghi Gemini chỉ đọc, không tạo lại yêu cầu.
+
+Giữ thử nghiệm tách khỏi hồ sơ và không tự mở quyền TEST_R8. Chưa có căn cứ đóng OR-T4 hoặc M005–M007 trên mẫu độc lập. Việc tiếp là câu hỏi có quyền, phân nhóm theo nguồn và hai người chấm độc lập. Không thêm dịch vụ giám sát, deploy, ML/DL hoặc ASR/OCR.
+
 ## 27/12/2026 · Tổng hợp thực nghiệm Gemini và phạm vi Vee
 
 [Đọc đặc tả 007](../../specs/agent/007-agent-evaluation/spec.md#vee-và-gemini) rồi [bảng 132 dòng](../../reports/vee-gemini.csv). Nhánh `docs/agent-vee-gemini-results` từ `b98a447` chỉ sửa tài liệu và thêm số đo edu03 đã lưu. Ba lượt có 36/48 câu qua kiểm nguồn, 9/16 câu qua cả ba lần. P95 đầu cuối hai lượt trực tiếp tăng từ 2,88 lên 5,05 giây. Ưu tiên đề xuất là xác định lỗi K07, so với lời cục bộ và kiểm truy hồi khi có nhiều nguồn khả dụng. Chưa nối Gemini vào hồ sơ, chưa đóng OR-T4. Không gửi TEST_R8 hoặc dữ liệu người dùng.

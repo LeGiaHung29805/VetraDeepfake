@@ -132,6 +132,9 @@ def run(label):
 def verify(path):
     rows = load_table(path.with_suffix(".csv"))
     result = read(path.with_suffix(".json"))
+    validate(result["inputs"]["code"] == ORIGINAL)
+    validate(result["inputs"]["catalog"] == digest(library().data))
+    validate(result["inputs"]["links"] == PIN)
     validate(digest(rows) == result["table"] and result["metrics"] == summarize(rows))
     collection = {q["id"]: q for q in fresh()}
     for r in rows:

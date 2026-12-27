@@ -1,5 +1,11 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 27/12/2026 · Dùng câu mới để kiểm lỗi tìm hướng dẫn
+
+[Bảng truy hồi](../../reports/vee-v1.md#thuật-toán-và-mẫu-số) cho thấy Dense chọn được đúng mục đầu tiên 102/106 nhưng không tự từ chối 30 câu âm. Giữ nguyên hai bước mỗi tình huống, kiểm mục đích, thời điểm và đối tượng. Tách cùng nick khỏi xác minh độc lập, chuyển kênh khỏi chuyển tiền và giới hạn tệp khỏi hạn mức thanh toán. Dùng 94 câu mới để so kho rồi 100 câu ngắn qua HTTP để kiểm phần sửa. Không chấm đè số cũ. Một nguồn không mở được trên máy thử không tự mất quyền, một đường dẫn thay thế mở được cũng không cấp lại quyền bị rút.
+
+Trong 8 ca nhúng trực tiếp, bước tại máy đúng 8/8, gọi thêm Gemini giữ được 5/8. Ghi riêng lỗi 503, không chọn và đến muộn. [Tách giá và đồng hồ](../../reports/vee-v1.md#token-và-chi-phí-đã-biết) giữa lập chỉ mục, nhúng câu hỏi, chọn đoạn và HTTP để không quy nhầm lợi ích của cache cho LLM.
+
 ## 27/12/2026 · Phân biệt truy hồi, câu được nhận và câu kịp thời
 
 [Báo cáo Gemini](../../reports/vee-gemini.md) đối chiếu theo mã câu. Cả 16 VERIFY chỉ có một nguồn hợp lệ từng câu. 13/16 câu qua kiểm ở cả edu02 và edu03 nếu đếm riêng từng lượt, nhưng chỉ 12 câu cùng qua hai lần. Chỉ 5 câu edu03 về kịp trước 3 giây và qua kiểm. Tính lại token từ từng dòng vì tổng cũ của edu02 lẫn phần embedding. Cộng cả truy vấn trước lỗi sinh, chỉ tính chỉ mục chung một lần và để trống phí 503 chưa biết. Ba lỗi UNSUPPORTED đều ở K07, chưa đủ thông tin phân biệt nguyên nhân chi tiết.
