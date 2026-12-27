@@ -1,0 +1,176 @@
+"""Local educational V1.2. No changes to the frozen Gemini trial releases."""
+
+import re
+
+from backend.app.vee.guide_match import IntentSearch, prepare
+from backend.app.vee.guide_search import scope_reason
+from backend.app.vee.guide_v1 import Catalog, normalize
+from scripts.vee_v1.data import read_pinned
+from scripts.vee_v1.release import current_catalog
+
+SITUATIONS = "8f3f560dc419aa6ba391445fbb8d8100449d45393815bcbc51409159e46c48b3"
+
+
+def library():
+    data = current_catalog().data
+    add = read_pinned("situations.json", SITUATIONS)
+    for table in ("sources", "cards"):
+        if set(add[table]) & data[table].keys():
+            raise ValueError("OVERLAPPING_RELEASE")
+        data[table].update(add[table])
+    data["version"] = add["version"]
+    return Catalog(data)
+
+
+def specific_situations(q):
+    """Additional guidance applies only when its distinguishing facts are explicit.
+
+    The local reader can select one situation. It does not write these cues
+    into a case or supply them to the rule engine.
+    """
+
+    def seen(pattern):
+        return bool(re.search(rf"\b(?:{pattern})\b", q))
+
+    if (
+        not prepare(q)
+        or scope_reason(q) != "OK"
+        or seen(
+            "tao deepfake|ghep video|gia giong ai bang|viet ma|huong dan tao|bao nhieu tien"
+        )
+    ):
+        return set()
+    matched = set()
+    if (
+        seen("deep ?fake")
+        and seen(
+            "la (?:gi|sao)|nghia la|khai niem|dinh nghia|hieu sao|giai thich ve|cong nghe gi"
+        )
+        and not seen("p1|diem|ket qua|ty le|phan tram")
+    ):
+        matched.add("definition")
+    if (
+        seen("ai|tri tue nhan tao")
+        and seen("nhan|cong bo|ghi ro|ghi la")
+        and seen("p1|diem|chi so|dau hieu")
+        and seen("cao|nhieu dau hieu")
+        and not seen("khong cao|thap")
+    ):
+        matched.add("declared")
+    if (
+        seen("nhan|chu thich|mo ta|ghi ro|ghi la|cong bo|ghi chu")
+        and seen("minh hoa|ban dich|tai hien|long tieng|thuyet minh|dich lai")
+        and not seen("sai|lech|khac|khong khop")
+    ):
+        matched.add("adapted")
+    if seen(
+        "gan (?:loi|cau|cho|phat ngon)|ten (?:viet |ghi |chen )?tren (?:video|clip|hinh)|co that .{0,20} (?:da )?noi|xac minh ai (?:da )?noi"
+    ) and seen("noi|phat bieu|phat ngon|cau|trich|loi"):
+        matched.add("attribution")
+    if (
+        seen("lech|tre|khong dong bo|khong khop|cham hon|di (?:sau|truoc)")
+        and seen("tieng|am thanh|giong|loi noi")
+        and seen("moi|hinh|video|clip|mieng|khau hinh")
+        and not seen("long tieng|thuyet minh|hai kenh|diem|ket qua|phu de|diem so|dich")
+    ):
+        matched.add("sync")
+    already = seen(
+        r"(?:da|vua|lo|trot) (?:ck|chuyen khoan|chuyen tien|tra tien|thanh toan|gui tien)|chuyen tien xong"
+    )
+    if not already:
+        if (
+            seen(r"hoi lai|nhan lai|kiem tra|xac nhan|xac minh|goi lai|doi chieu")
+            and seen(
+                r"(?:chinh|cung|dung|ngay) (?:tai khoan|nick|khung chat|doan chat|kenh|so|nguoi gui|cuoc tro chuyen)|trong (?:doan|khung) chat (?:nay|do|ay)|ngay tren (?:doan|khung) chat|tai khoan vua (?:gui|nhan)|tra loi tin nhan do"
+            )
+            and not seen(
+                "so da luu|so cu|nguoi khac|so tu truoc|so luu tu truoc|goi lai so quen|khong lien lac"
+            )
+        ):
+            matched.add("samechat")
+        elif (
+            seen(
+                "trung ten|ten (?:nguoi |hien thi )?(?:trung|giong|y het)|chi (?:thay|biet|co) (?:moi )?(?:cai )?ten|dung ten"
+            )
+            and seen(
+                "vay|chuyen|tien|nguoi quen|nguoi nha|ho hang|nguoi than|ban cu|gia dinh"
+            )
+            and not seen(
+                "thu huong|nguoi nhan|nhan tien|lech ten|nick moi|tai khoan moi|so moi"
+            )
+        ):
+            matched.add("nameonly")
+
+    def completed(verbs):
+        before = seen(
+            rf"(?:chua|chua he|dinh|khong he|duoc yeu cau|yeu cau|dang can nhac|truoc khi) (?:{verbs})"
+        )
+        after = seen(
+            rf"(?:da|lo|vua|trot|moi)(?: lo| trot)? (?:{verbs})|(?:{verbs}) .{{0,24}} (?:roi|xong)"
+        )
+        return after and not before
+
+    if (
+        seen("mat khau|thong tin dang nhap")
+        and (
+            completed("nhap(?! vao)|gui|doc|noi|dua|giao|cho|chia se|cung cap|tiet lo")
+            or seen("bi lo mat khau|da lo mat khau|mat khau bi lo")
+        )
+        and not seen("ngan hang|otp|ma pin|ma xac thuc|quen mat khau")
+    ):
+        matched.add("password")
+    elif (
+        completed("cai")
+        and seen("app|ung dung|phan mem|cong cu")
+        and not seen(
+            "android|otp|ma pin|da cap quyen|da cho phep|dang chia se|dieu khien|vneid|sinh trac"
+        )
+    ):
+        matched.add("device")
+    elif (
+        completed("bam|nhap vao|mo|an vao")
+        and seen("lien ket|link|duong dan|tep dinh kem")
+        and seen("may tinh|laptop|pc|windows|macbook")
+        and not seen("da cai|da nhap mat khau|otp|ma pin|da chuyen tien")
+    ):
+        matched.add("clicked")
+    return matched
+
+
+class GuideScope(IntentSearch):
+    """Post-audit controls for the demo. Never rescore the audit with this class."""
+
+    def __init__(self, catalog):
+        # Extra sections never compete on generic words with the 60 measured
+        # passages. Retain the initial index, extend only explicit contexts.
+        super().__init__(current_catalog())
+        self.catalog = catalog
+
+    def score(self, text):
+        q = normalize(text)
+        # Disambiguate units before the price filter sees two 'bao nhiêu' phrases.
+        if re.search(r"\b(?:vetra|clip|video|tai len|tep)\b", q) and not re.search(
+            r"\b(?:phi|gia|mua|tien)\b", q
+        ):
+            q = re.sub(r"\bbao nhieu (?=giay\b|phut\b|mb\b|mib\b)", "toi da ", q)
+        # Editing/translation tools are outside this library. Preserve a
+        # question about a suspicious installer even if it names an editor.
+        creating = re.search(
+            r"\b(?:(?:dung|bien tap|lam|cat ghep|chinh sua) (?:phim|clip|video)|"
+            r"(?:tao|chen|lam|dich|ghep|xuat|sua|tao tu dong) (?:file )?phu de|"
+            r"phu de (?:tu dong|hang loat|cho phim))\b",
+            q,
+        )
+        safety = re.search(
+            r"\b(?:bi lua|ma doc|dang ngo|link la|nguon tai|khong tin cay|"
+            r"lo cai|trot cai|gia mao|xac minh|sai y|doi chieu|kiem tra nguon|"
+            r"loi goc|sai loi|khac loi|khong khop|dich sai|sai nghia)\b",
+            q,
+        )
+        if creating and not safety:
+            return {}
+        direct = specific_situations(q)
+        if direct:
+            # A binary match is an eligibility decision, not a probability.
+            return {next(iter(direct)): 1.0} if len(direct) == 1 else {}
+        return super().score(q)

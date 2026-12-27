@@ -1,0 +1,1345 @@
+{
+  "version": "vi-guide-1.0",
+  "scope": "V1_LOCAL_EDUCATION",
+  "checked_on": "2026-12-27",
+  "expires_on": "2027-03-27",
+  "review": "AI_SCREENED_LOCAL_ONLY",
+  "external_source_text": false,
+  "owner_sessions": false,
+  "sources": {
+    "VCB": {
+      "publisher": "Vietcombank",
+      "title": "Nguyên tắc giao dịch an toàn",
+      "locator": "Bảo mật mã, liên kết và liên hệ giả danh",
+      "url": "https://www.vietcombank.com.vn/vi-VN/KHCN/Danh-sach-nguyen-tac-GDAT"
+    },
+    "CALL": {
+      "publisher": "Trường Cao đẳng CSND I",
+      "title": "Cuộc gọi giả hình ảnh người quen",
+      "locator": "Biện pháp phòng tránh",
+      "url": "https://cdcsnd1.bocongan.gov.vn/print/11478/canh-giac-truoc-cuoc-goi-lua-dao-deepfake"
+    },
+    "ISO": {
+      "publisher": "Bộ Công an",
+      "title": "Ngăn chặn bắt cóc trực tuyến",
+      "locator": "Khuyến cáo của Công an TP Hồ Chí Minh với gia đình",
+      "url": "https://www.bocongan.gov.vn/bai-viet/canh-bao-thu-doan-lua-dao-bat-coc-online-nham-vao-nguoi-tre-1793524412"
+    },
+    "FCA": {
+      "publisher": "FCA",
+      "title": "Rủi ro khi chia sẻ màn hình",
+      "locator": "Dấu hiệu bị yêu cầu chia sẻ từ xa",
+      "url": "https://www.fca.org.uk/consumers/screen-sharing-scams"
+    },
+    "SENT": {
+      "publisher": "FTC",
+      "title": "Ứng phó sau khi chuyển tiền",
+      "locator": "Xử lý khoản đã chuyển qua ngân hàng",
+      "url": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed"
+    },
+    "IT": {
+      "publisher": "FTC",
+      "title": "Hỗ trợ kỹ thuật giả mạo",
+      "locator": "Cuộc gọi bất ngờ và cửa sổ cảnh báo giả",
+      "url": "https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams"
+    },
+    "LOGIN": {
+      "publisher": "Google",
+      "title": "Bảo vệ tài khoản bị xâm nhập",
+      "locator": "Bước 2 và 3 về thiết bị và bảo mật",
+      "url": "https://support.google.com/accounts/answer/6294825?hl=vi"
+    },
+    "CLEAN": {
+      "publisher": "Google",
+      "title": "Loại bỏ phần mềm không an toàn",
+      "locator": "Gỡ phần mềm, kiểm tra tài khoản",
+      "url": "https://support.google.com/accounts/answer/9924802?hl=vi"
+    },
+    "REC": {
+      "publisher": "Google",
+      "title": "Khôi phục tài khoản Google hoặc Gmail",
+      "locator": "Đăng nhập và cảnh báo về dịch vụ bên ngoài",
+      "url": "https://support.google.com/accounts/answer/7682439?hl=vi"
+    },
+    "LABEL": {
+      "publisher": "YouTube",
+      "title": "Công bố việc sử dụng AI",
+      "locator": "Nội dung cần công bố và phạm vi nhãn",
+      "url": "https://support.google.com/youtube/answer/14328491?hl=vi"
+    },
+    "SAT": {
+      "publisher": "Full Fact",
+      "title": "Video châm biếm được chia sẻ lại",
+      "locator": "Chú thích ở bản đăng ban đầu",
+      "url": "https://fullfact.org/online/satirical-video-wef-davos-swearing/"
+    },
+    "AD": {
+      "publisher": "FTC",
+      "title": "Quảng cáo mạo nhận sự ủng hộ của người nổi tiếng",
+      "locator": "Tìm và kiểm chứng việc xác nhận sản phẩm",
+      "url": "https://consumer.ftc.gov/consumer-alerts/2024/04/did-celebrity-really-endorse-maybe-not"
+    },
+    "CONTEXT": {
+      "publisher": "AFP Fact Check",
+      "title": "Ví dụ kiểm chứng đoạn cắt bài phát biểu",
+      "locator": "Tìm khung hình và đối chiếu bản dài",
+      "url": "https://factcheck.afp.com/doc.afp.com.36JN9JC"
+    },
+    "SUB": {
+      "publisher": "AFP Fact Check",
+      "title": "Ví dụ kiểm chứng phụ đề gắn sai",
+      "locator": "Đối chiếu bài phát biểu gốc",
+      "url": "https://factcheck.afp.com/doc.afp.com.36X39BM"
+    },
+    "DATE": {
+      "publisher": "AFP Fact Check",
+      "title": "Ví dụ dùng lại video cũ cho một sự kiện mới",
+      "locator": "Truy thời điểm bản quay trước đó",
+      "url": "https://factcheck.afp.com/doc.afp.com.33DR3EP"
+    },
+    "SEARCH": {
+      "publisher": "Google",
+      "title": "Tìm hình ảnh liên quan",
+      "locator": "Tìm bằng ảnh với Google Ống kính",
+      "url": "https://support.google.com/websearch/answer/1325808?hl=vi"
+    },
+    "REFUND": {
+      "publisher": "FTC",
+      "title": "Cảnh báo lừa đảo thu hồi tiền",
+      "locator": "Yêu cầu đóng tiền trước",
+      "url": "https://consumer.ftc.gov/articles/refund-and-recovery-scams"
+    },
+    "QRMAIL": {
+      "publisher": "FTC",
+      "title": "Rủi ro của mã QR gửi qua tin nhắn",
+      "locator": "Tin bất ngờ và đường dẫn giả",
+      "url": "https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information"
+    },
+    "CHECK": {
+      "publisher": "Scamwatch",
+      "title": "Dừng lại và xác minh độc lập",
+      "locator": "Tìm liên hệ chính thức và bảo vệ thông tin",
+      "url": "https://www.scamwatch.gov.au/stop-check-protect"
+    },
+    "STAFF": {
+      "publisher": "ASD ACSC",
+      "title": "Giả mạo bộ phận kỹ thuật",
+      "locator": "Xác minh độc lập trước khi cấp quyền",
+      "url": "https://www.cyber.gov.au/alert/australian-businesses-targeted-with-fake-it-support-calls"
+    },
+    "LOSS": {
+      "publisher": "Công an tỉnh Khánh Hòa",
+      "title": "Mạo danh người hỗ trợ lấy lại tiền",
+      "locator": "Khuyến cáo và cách trình báo",
+      "url": "https://congan.khanhhoa.gov.vn/vi/canh-giac-thu-doan-lua-dao-ho-tro-lay-lai-tien-bi-lua"
+    },
+    "VOICE": {
+      "publisher": "FTC",
+      "title": "Giả giọng người thân báo việc khẩn",
+      "locator": "Gọi lại và hỏi người khác trong gia đình",
+      "url": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+    },
+    "STORE": {
+      "publisher": "Google",
+      "title": "Nguồn tải ứng dụng Android",
+      "locator": "Ứng dụng trong và ngoài Google Play",
+      "url": "https://support.google.com/android/answer/9457058?hl=vi-VN"
+    },
+    "VNEID": {
+      "publisher": "Công an tỉnh Khánh Hòa",
+      "title": "Mạo danh hỗ trợ cập nhật VNeID",
+      "locator": "Kho ứng dụng chính thức và liên kết gửi riêng",
+      "url": "https://congan.khanhhoa.gov.vn/vi/cong-an-xa-van-hung-canh-giac-truoc-yeu-cau-cap-nhat-vneid"
+    },
+    "VIETQR": {
+      "publisher": "Công an tỉnh An Giang",
+      "title": "Cảnh báo về mã VietQR",
+      "locator": "Đối chiếu người nhận, số tiền và giao dịch",
+      "url": "https://congan.angiang.gov.vn/canh-bao-thu-doan-loi-dung-ma-vietqr-de-thuc-hien-hanh-vi-vi-pham-phap-luat"
+    },
+    "SHOP": {
+      "publisher": "UBND xã Đại Phước",
+      "title": "Mã thanh toán bị dán đè",
+      "locator": "Kiểm tra tại quầy trước khi trả",
+      "url": "https://daiphuoc.dongnai.gov.vn/vi/news/an-ninh-quoc-phong/cong-an-xa-dai-phuoc-canh-bao-thu-doan-dan-de-ma-qr-thanh-toan-gia-mao-tai-quan-an-cua-hang-bai-giu-xe-1920.html"
+    },
+    "NUMBER": {
+      "publisher": "Công an tỉnh Phú Thọ",
+      "title": "Đánh tráo tài khoản nhận tiền",
+      "locator": "Khác biệt giữa thông tin nhận tiền qua tin nhắn",
+      "url": "https://congan.phutho.gov.vn/article/CANH-GIAC-NGUY-CO-DANH-TRAO-THONG-TIN-TAI-KHOAN-36620-34"
+    },
+    "PROV": {
+      "publisher": "C2PA",
+      "title": "Phạm vi bằng chứng về nguồn gốc",
+      "locator": "Mục 3.3 về xuất xứ và tính đúng của nội dung",
+      "url": "https://spec.c2pa.org/specifications/specifications/1.4/explainer/Explainer.html"
+    },
+    "COMPRESS": {
+      "publisher": "Rössler và cộng sự",
+      "title": "FaceForensics++",
+      "locator": "Đánh giá với các mức nén khác nhau",
+      "url": "https://arxiv.org/abs/1901.08971"
+    },
+    "NOISE": {
+      "publisher": "Sen và cộng sự",
+      "title": "Đánh giá phát hiện âm thanh giả dưới nhiễu",
+      "locator": "Đánh giá theo mức tín hiệu trên nhiễu",
+      "url": "https://arxiv.org/abs/2512.13744"
+    },
+    "MODAL": {
+      "publisher": "Nhóm tác giả arXiv 2307.14491",
+      "title": "Giả mạo theo từng kênh",
+      "locator": "Đặt vấn đề về can thiệp riêng từng kênh",
+      "url": "https://arxiv.org/abs/2307.14491"
+    },
+    "DUB": {
+      "publisher": "Brannon và cộng sự",
+      "title": "Nghiên cứu lồng tiếng",
+      "locator": "Ảnh hưởng của bản gốc và cách khớp lời",
+      "url": "https://aclanthology.org/2023.tacl-1.25/"
+    },
+    "PERM": {
+      "publisher": "Google",
+      "title": "Quản lý quyền trên Android",
+      "locator": "Thay đổi quyền của ứng dụng",
+      "url": "https://support.google.com/googleplay/answer/9431959?hl=vi-gb"
+    },
+    "BEC": {
+      "publisher": "FBI IC3",
+      "title": "Giả mạo thư giao dịch",
+      "locator": "Kiểm tra thay đổi tài khoản qua kênh thứ hai",
+      "url": "https://www.ic3.gov/CrimeInfo/BEC"
+    },
+    "INVOICE": {
+      "publisher": "Scamwatch",
+      "title": "Hóa đơn bị thay hướng thanh toán",
+      "locator": "Gọi lại đơn vị theo số tự tìm",
+      "url": "https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-fake-business-invoice-scams"
+    },
+    "BIO": {
+      "publisher": "Cổng thông tin Bộ KH&CN",
+      "title": "Mạo danh cập nhật sinh trắc học",
+      "locator": "Cảnh báo của ngân hàng về liên hệ giả danh",
+      "url": "https://mst.gov.vn/moi-bat-buoc-xac-thuc-sinh-trac-hoc-da-co-chieu-thuc-lua-dao-moi-xuat-hien-197240704133319375.htm"
+    },
+    "PLAY": {
+      "publisher": "Google",
+      "title": "Google Play Protect",
+      "locator": "Kiểm tra ứng dụng có nguy cơ gây hại",
+      "url": "https://support.google.com/googleplay/answer/2812853?hl=vi"
+    },
+    "REMOTE": {
+      "publisher": "ASD ACSC",
+      "title": "Ứng phó khi đã cho điều khiển từ xa",
+      "locator": "Bảo vệ tài khoản sau khi cấp quyền",
+      "url": "https://www.cyber.gov.au/advisory/protect-yourself-from-remote-access-scams"
+    },
+    "AUDIO": {
+      "publisher": "YouTube",
+      "title": "Bản âm thanh tự động",
+      "locator": "Đổi sang bản gốc và kiểm tra sai lệch",
+      "url": "https://support.google.com/youtube/answer/15569972?hl=vi"
+    },
+    "REL": {
+      "publisher": "Scamwatch",
+      "title": "Lừa đảo qua quan hệ cá nhân",
+      "locator": "Chuyển sang kênh riêng và yêu cầu tiền",
+      "url": "https://www.scamwatch.gov.au/types-of-scams/relationship-scams"
+    },
+    "VEE": {
+      "publisher": "Vetra",
+      "title": "Vai trò của Vee và P1",
+      "locator": "Yêu cầu chức năng 1–5 của Agent 001",
+      "url": "https://github.com/LeGiaHung29805/VetraDeepfake/blob/b98a44754a720df7dbda2df6ff815e2d9a7af498/specs/agent/001-agent-orchestration/spec.md"
+    },
+    "TECH": {
+      "publisher": "Vetra",
+      "title": "Phân tích theo kênh",
+      "locator": "US2, US3 và FR-04 của Backend 010",
+      "url": "https://github.com/LeGiaHung29805/VetraDeepfake/blob/b98a44754a720df7dbda2df6ff815e2d9a7af498/specs/backend/010-inference-integration/spec.md"
+    }
+  },
+  "cards": {
+    "family": {
+      "topic": "Người gọi và danh tính",
+      "title": "Người thân gọi video mượn tiền gấp",
+      "aliases": [
+        "giả mặt",
+        "video call",
+        "ba mẹ",
+        "bố mẹ",
+        "con",
+        "người nhà",
+        "cứu gấp"
+      ],
+      "steps": [
+        "Dừng chuyển tiền khi cuộc gọi bất ngờ thúc bạn phải giúp ngay, kể cả khi nhìn thấy gương mặt quen.",
+        "Hãy tự gọi lại cho người đó qua số đã lưu từ trước và xác nhận cả lý do lẫn người nhận tiền."
+      ],
+      "refs": [
+        "CALL",
+        "VOICE"
+      ]
+    },
+    "voice": {
+      "topic": "Người gọi và danh tính",
+      "title": "Giọng nói rất giống người quen",
+      "aliases": [
+        "giả giọng",
+        "nhân bản giọng nói",
+        "ghi âm",
+        "gọi thoại",
+        "giống hệt",
+        "nhái giọng"
+      ],
+      "steps": [
+        "Một đoạn giọng giống người quen vẫn có thể được tạo bằng máy.",
+        "Dùng số bạn biết trước để gọi lại cho chính người đó, thay vì dựa vào giọng nói làm bằng chứng danh tính."
+      ],
+      "refs": [
+        "VOICE",
+        "CALL"
+      ]
+    },
+    "unreachable": {
+      "topic": "Người gọi và danh tính",
+      "title": "Không liên lạc được với người thân",
+      "aliases": [
+        "không bắt máy",
+        "máy bận",
+        "gọi không được",
+        "chưa nghe máy",
+        "không liên hệ được",
+        "mất liên lạc"
+      ],
+      "steps": [
+        "Nếu chưa gặp được người thân đang nhờ tiền, hãy tạm dừng giao dịch.",
+        "Hỏi một người thân khác có thể kiểm tra tình hình trực tiếp, đừng xem sự im lặng là xác nhận hay phủ nhận."
+      ],
+      "refs": [
+        "VOICE",
+        "CALL"
+      ]
+    },
+    "newcontact": {
+      "topic": "Người gọi và danh tính",
+      "title": "Tài khoản mới mang tên người quen",
+      "aliases": [
+        "đổi số",
+        "ảnh đại diện",
+        "nick mới",
+        "trùng tên",
+        "nick lạ",
+        "bạn bè",
+        "giống ảnh"
+      ],
+      "steps": [
+        "Tên hiển thị và ảnh đại diện trên tài khoản mới chưa xác nhận người đứng sau.",
+        "Hỏi người quen qua kênh cũ mà bạn kiểm soát trước khi gửi tiền hoặc thông tin riêng."
+      ],
+      "refs": [
+        "CALL",
+        "CHECK"
+      ]
+    },
+    "isolate": {
+      "topic": "Người gọi và danh tính",
+      "title": "Bị ép giữ bí mật hoặc tách khỏi gia đình",
+      "aliases": [
+        "bắt cóc online",
+        "ở một mình",
+        "cấm gọi",
+        "không cho liên lạc",
+        "đe dọa",
+        "không được kể"
+      ],
+      "steps": [
+        "Khi người gọi ép bạn ở một mình hoặc cắt liên lạc với gia đình, hãy dừng làm theo họ.",
+        "Tìm ngay người tin cậy ở gần để hỗ trợ và liên hệ công an địa phương nếu bạn bị đe dọa."
+      ],
+      "refs": [
+        "ISO",
+        "CHECK"
+      ]
+    },
+    "urgent": {
+      "topic": "Chuyển tiền và hóa đơn",
+      "title": "Bị thúc chuyển tiền ngay",
+      "aliases": [
+        "chuyển gấp",
+        "chốt ngay",
+        "thanh toán vội",
+        "đếm ngược",
+        "gấp trong vài phút",
+        "giục trả tiền"
+      ],
+      "steps": [
+        "Tạm dừng thanh toán khi bị ép quyết định trong ít phút.",
+        "Tự tìm kênh liên hệ đáng tin để xác minh khoản cần trả trước khi xem xét giao dịch."
+      ],
+      "refs": [
+        "CHECK",
+        "CALL"
+      ]
+    },
+    "recipient": {
+      "topic": "Chuyển tiền và hóa đơn",
+      "title": "Tên hoặc tài khoản người nhận khác dự kiến",
+      "aliases": [
+        "sai tên",
+        "lệch tên",
+        "số tài khoản khác",
+        "thụ hưởng lạ",
+        "tên không khớp",
+        "tên lạ"
+      ],
+      "steps": [
+        "Nếu tên hay tài khoản nhận tiền khác điều bạn đã thống nhất, đừng xác nhận lệnh chuyển.",
+        "Hỏi bên cần nhận tiền qua kênh đã biết, chỉ riêng khác biệt này chưa đủ kết luận có lừa đảo."
+      ],
+      "refs": [
+        "NUMBER",
+        "VIETQR"
+      ]
+    },
+    "invoice": {
+      "topic": "Chuyển tiền và hóa đơn",
+      "title": "Hóa đơn thay đổi thông tin thanh toán",
+      "aliases": [
+        "đổi tài khoản",
+        "đổi số tiền",
+        "học phí",
+        "báo giá",
+        "thông báo thu",
+        "thay đổi thỏa thuận",
+        "nhà cung cấp"
+      ],
+      "steps": [
+        "Khi hóa đơn mới đổi số tiền hoặc nơi nhận, hãy giữ lại cả hai bản để so sánh.",
+        "Gọi cho đơn vị thu qua thông tin liên hệ độc lập để xác nhận thay đổi trước khi trả."
+      ],
+      "refs": [
+        "INVOICE",
+        "BEC"
+      ]
+    },
+    "verified": {
+      "topic": "Chuyển tiền và hóa đơn",
+      "title": "Đã xác minh đúng khoản thanh toán",
+      "aliases": [
+        "đã gọi xác nhận",
+        "người nhận khớp",
+        "xác nhận là đúng",
+        "trùng khớp",
+        "đúng như đã hẹn",
+        "đúng thỏa thuận"
+      ],
+      "steps": [
+        "Khi đã tự liên hệ đúng người, đối chiếu một lần nữa tên, số tiền và nội dung trên ứng dụng trước khi xác nhận.",
+        "Kết quả đối chiếu khoản tiền không chứng minh video là thật và Vee không quyết định giao dịch thay bạn."
+      ],
+      "refs": [
+        "VIETQR",
+        "VEE"
+      ]
+    },
+    "sent": {
+      "topic": "Chuyển tiền và hóa đơn",
+      "title": "Đã chuyển tiền và nghi bị lừa",
+      "aliases": [
+        "chuyển nhầm",
+        "trót chuyển",
+        "lỡ trả",
+        "đã thanh toán",
+        "vừa gửi tiền",
+        "mất tiền",
+        "giao dịch xong",
+        "đã ck"
+      ],
+      "steps": [
+        "Nếu đã chuyển tiền và nghi có vấn đề, hãy liên hệ ngay ngân hàng qua kênh chính thức để báo giao dịch và hỏi cách xử lý.",
+        "Giữ lại thông tin giao dịch để trình báo công an, đừng tin lời bảo đảm sẽ lấy lại được tiền."
+      ],
+      "refs": [
+        "SENT",
+        "LOSS"
+      ]
+    },
+    "refund": {
+      "topic": "Chuyển tiền và hóa đơn",
+      "title": "Đòi phí trước để thu hồi tiền",
+      "aliases": [
+        "lấy lại tiền bị lừa",
+        "hoàn tiền",
+        "phí luật sư",
+        "chuộc tiền",
+        "thu hồi vốn",
+        "nộp thêm phí"
+      ],
+      "steps": [
+        "Không nộp thêm tiền cho người bất ngờ hứa thu hồi khoản đã mất.",
+        "Hãy trình báo trực tiếp với cơ quan công an và tránh gửi thông tin tài khoản cho dịch vụ tự xưng."
+      ],
+      "refs": [
+        "LOSS",
+        "REFUND"
+      ]
+    },
+    "shopqr": {
+      "topic": "Mã QR và xác nhận giao dịch",
+      "title": "Quét QR thanh toán ở cửa hàng",
+      "aliases": [
+        "tại quầy",
+        "mã dán đè",
+        "dán chồng",
+        "quán ăn",
+        "thu ngân",
+        "thanh toán tại chỗ"
+      ],
+      "steps": [
+        "Tại quầy, kiểm tra xem có tem khác dán chồng lên mã QR hay không.",
+        "Sau khi quét, nếu tên hoặc số tiền chưa khớp, dừng lại và nhờ người bán xác nhận trước khi trả."
+      ],
+      "refs": [
+        "SHOP",
+        "VIETQR"
+      ]
+    },
+    "remoteqr": {
+      "topic": "Mã QR và xác nhận giao dịch",
+      "title": "Mã QR được gửi qua tin nhắn",
+      "aliases": [
+        "qr từ xa",
+        "qr nhận quà",
+        "mã gửi riêng",
+        "ảnh mã",
+        "mã qua zalo",
+        "mã quét online"
+      ],
+      "steps": [
+        "Không quét mã QR gửi bất ngờ qua tin nhắn để nộp phí, nhận quà hoặc đăng nhập.",
+        "Liên hệ nơi được nhắc tới qua kênh bạn tự tìm, kể cả khi ảnh mã đến từ một cuộc trò chuyện quen."
+      ],
+      "refs": [
+        "QRMAIL",
+        "NUMBER"
+      ]
+    },
+    "receipt": {
+      "topic": "Mã QR và xác nhận giao dịch",
+      "title": "Ảnh biên lai và thông báo đã trả tiền",
+      "aliases": [
+        "bill chuyển khoản",
+        "ảnh chụp giao dịch",
+        "đã nhận được tiền chưa",
+        "hóa đơn chuyển tiền",
+        "khách báo đã trả"
+      ],
+      "steps": [
+        "Nếu bạn là người bán, hãy tự kiểm tra khoản tiền đã vào tài khoản trên kênh của ngân hàng.",
+        "Đối chiếu số tiền và nội dung trước khi giao hàng, ảnh chụp bên mua gửi chưa đủ để xác nhận."
+      ],
+      "refs": [
+        "VIETQR"
+      ]
+    },
+    "forward": {
+      "topic": "Mã QR và xác nhận giao dịch",
+      "title": "Yêu cầu trả tiền được chuyển tiếp",
+      "aliases": [
+        "tin nhắn chuyển tiếp",
+        "người khác gửi lại",
+        "chuyển hộ",
+        "chuyển khoản hộ",
+        "chuyển lời",
+        "người trung gian"
+      ],
+      "steps": [
+        "Khi nhận lời nhờ trả tiền qua người trung gian, hãy tạm dừng trước khi chuyển.",
+        "Tự liên hệ người yêu cầu ban đầu qua kênh đã biết và kiểm tra đúng nơi nhận tiền."
+      ],
+      "refs": [
+        "CHECK",
+        "BEC"
+      ]
+    },
+    "otp": {
+      "topic": "Mã xác minh và tài khoản",
+      "title": "Có người yêu cầu đọc OTP hoặc mật khẩu",
+      "aliases": [
+        "mã xác thực",
+        "mã dùng một lần",
+        "mã sms",
+        "mã đăng nhập",
+        "mã pin",
+        "gửi mã",
+        "mã bảo mật"
+      ],
+      "steps": [
+        "Không đọc, nhập hộ hay chuyển mã OTP, mã PIN hoặc mật khẩu cho người liên hệ với bạn.",
+        "Dừng cuộc trao đổi và tự mở ứng dụng chính thức nếu cần kiểm tra yêu cầu của ngân hàng."
+      ],
+      "refs": [
+        "VCB",
+        "CHECK"
+      ]
+    },
+    "leaked": {
+      "topic": "Mã xác minh và tài khoản",
+      "title": "Đã lộ OTP hoặc thông tin ngân hàng",
+      "aliases": [
+        "đã đọc mã",
+        "lỡ gửi otp",
+        "lộ mã",
+        "đã đưa mã pin",
+        "trót cung cấp",
+        "lỡ nhập mật khẩu",
+        "tiết lộ thông tin thẻ"
+      ],
+      "steps": [
+        "Nếu đã cung cấp mã hoặc thông tin bảo mật ngân hàng, dừng trao đổi và báo ngay cho ngân hàng qua kênh chính thức.",
+        "Đề nghị họ hướng dẫn bảo vệ tài khoản và kiểm tra xem có giao dịch lạ hay chưa."
+      ],
+      "refs": [
+        "CHECK",
+        "VCB",
+        "SENT"
+      ]
+    },
+    "gmail": {
+      "topic": "Mã xác minh và tài khoản",
+      "title": "Mất quyền truy cập Google hoặc Gmail",
+      "aliases": [
+        "quên mật khẩu",
+        "khôi phục tài khoản",
+        "không đăng nhập",
+        "lấy lại nick",
+        "lấy lại gmail",
+        "phí mở khóa",
+        "đặt cọc lấy lại tài khoản"
+      ],
+      "steps": [
+        "Với Gmail hoặc tài khoản Google, hãy tự mở trang trợ giúp khôi phục và làm theo bước xác nhận chủ tài khoản.",
+        "Đừng đặt cọc cho người tự xưng có thể mở khóa hộ hay đưa họ mật khẩu và mã xác minh."
+      ],
+      "refs": [
+        "REC"
+      ]
+    },
+    "account": {
+      "topic": "Mã xác minh và tài khoản",
+      "title": "Phát hiện người lạ đăng nhập Google",
+      "aliases": [
+        "bị hack gmail",
+        "thiết bị lạ",
+        "hoạt động bất thường",
+        "đăng nhập lạ",
+        "chiếm tài khoản",
+        "đổi mật khẩu google"
+      ],
+      "steps": [
+        "Nếu còn vào được tài khoản Google, hãy xem lại sự kiện bảo mật và thiết bị đã đăng nhập.",
+        "Đánh dấu hoạt động không phải của bạn, đổi mật khẩu trên thiết bị tin cậy và bật xác minh hai bước."
+      ],
+      "refs": [
+        "LOGIN"
+      ]
+    },
+    "install": {
+      "topic": "Ứng dụng và liên kết",
+      "title": "Kiểm tra nguồn trước khi cài ứng dụng",
+      "aliases": [
+        "link tải",
+        "app lạ",
+        "apk",
+        "tải phần mềm",
+        "chưa cài",
+        "công cụ thi",
+        "phần mềm học tập",
+        "đường dẫn tải",
+        "cài đặt"
+      ],
+      "steps": [
+        "Trước khi cài phần mềm theo lời mời, hãy tự tìm trang chính thức của đơn vị cung cấp để kiểm tra đúng ứng dụng.",
+        "Với Android, ưu tiên Google Play và dừng nếu bên gửi yêu cầu dùng tệp cài ngoài nguồn tin cậy."
+      ],
+      "refs": [
+        "STORE",
+        "STAFF",
+        "VCB"
+      ]
+    },
+    "installed": {
+      "topic": "Ứng dụng và liên kết",
+      "title": "Đã cài ứng dụng đáng ngờ trên Android",
+      "aliases": [
+        "lỡ cài app",
+        "trót tải về và cài",
+        "đã cài đặt",
+        "điện thoại dính mã độc",
+        "mới cài xong",
+        "phần mềm độc hại"
+      ],
+      "steps": [
+        "Nếu đã cài ứng dụng Android đáng ngờ, hãy ngừng sử dụng và kiểm tra máy với Google Play Protect.",
+        "Gỡ ứng dụng không an toàn và rà soát bảo mật tài khoản từ thiết bị tin cậy."
+      ],
+      "refs": [
+        "CLEAN",
+        "PLAY"
+      ]
+    },
+    "permissions": {
+      "topic": "Ứng dụng và liên kết",
+      "title": "Kiểm tra quyền của ứng dụng Android",
+      "aliases": [
+        "camera",
+        "danh bạ",
+        "micro",
+        "truy cập vị trí",
+        "thu hồi quyền",
+        "tắt quyền",
+        "cấp quyền"
+      ],
+      "steps": [
+        "Trên Android, mở phần ứng dụng trong cài đặt máy, chọn ứng dụng và xem mục quyền.",
+        "Từ chối quyền không cần thiết như truy cập danh bạ, vị trí hoặc micrô, tên mục có thể khác tùy máy."
+      ],
+      "refs": [
+        "PERM"
+      ]
+    },
+    "vneid": {
+      "topic": "Ứng dụng và liên kết",
+      "title": "Nhận liên kết cài hoặc cập nhật VNeID",
+      "aliases": [
+        "định danh điện tử",
+        "căn cước",
+        "vneid",
+        "đồng bộ định danh",
+        "vne id"
+      ],
+      "steps": [
+        "Không cài VNeID qua đường dẫn riêng hay mã QR do người gọi gửi.",
+        "Tự mở App Store hoặc Google Play để tìm ứng dụng, nếu cần hỗ trợ hãy hỏi công an địa phương."
+      ],
+      "refs": [
+        "VNEID"
+      ]
+    },
+    "link": {
+      "topic": "Ứng dụng và liên kết",
+      "title": "Đường dẫn đăng nhập hoặc trang web lạ",
+      "aliases": [
+        "bấm link",
+        "tin nhắn đường link",
+        "web giả",
+        "đăng nhập qua link",
+        "đường dẫn ngân hàng",
+        "url",
+        "liên kết lạ"
+      ],
+      "steps": [
+        "Tránh mở liên kết bất ngờ yêu cầu đăng nhập hoặc nhập thông tin tài chính.",
+        "Tự vào trang hoặc ứng dụng chính thức để kiểm tra thông báo, thay vì dùng địa chỉ người gửi cung cấp."
+      ],
+      "refs": [
+        "VCB",
+        "CHECK"
+      ]
+    },
+    "screen": {
+      "topic": "Hỗ trợ và điều khiển thiết bị",
+      "title": "Được đề nghị chia sẻ màn hình",
+      "aliases": [
+        "bật chia sẻ",
+        "trình chiếu",
+        "share screen",
+        "xem màn hình",
+        "chưa chia sẻ",
+        "yêu cầu chia sẻ",
+        "gửi màn hình"
+      ],
+      "steps": [
+        "Nếu người lạ tự xưng hỗ trợ yêu cầu xem màn hình, hãy từ chối và kết thúc liên hệ đó.",
+        "Tự liên hệ bộ phận hỗ trợ theo kênh bạn đã biết, không mở ứng dụng ngân hàng cho người khác xem."
+      ],
+      "refs": [
+        "FCA",
+        "STAFF"
+      ]
+    },
+    "shared": {
+      "topic": "Hỗ trợ và điều khiển thiết bị",
+      "title": "Đã hoặc đang chia sẻ màn hình",
+      "aliases": [
+        "đang chiếu",
+        "trót chia sẻ",
+        "đã share",
+        "màn hình đang phát",
+        "lỡ chia sẻ",
+        "đang trình chiếu",
+        "đã bật chia sẻ"
+      ],
+      "steps": [
+        "Nếu màn hình vẫn đang được chia sẻ với người đáng ngờ, hãy kết thúc chia sẻ và cuộc gọi.",
+        "Rà lại thông tin có thể đã lộ, nếu có dữ liệu ngân hàng hãy liên hệ ngân hàng ngay qua kênh chính thức."
+      ],
+      "refs": [
+        "FCA",
+        "CHECK"
+      ]
+    },
+    "remote": {
+      "topic": "Hỗ trợ và điều khiển thiết bị",
+      "title": "Đã cho phép điều khiển thiết bị từ xa",
+      "aliases": [
+        "anydesk",
+        "teamviewer",
+        "đã cấp quyền điều khiển",
+        "chuột tự di chuyển",
+        "truy cập máy tính từ xa",
+        "máy bị điều khiển"
+      ],
+      "steps": [
+        "Khi người lạ đã điều khiển được máy, hãy ngắt phiên hỗ trợ và tìm trợ giúp kỹ thuật qua kênh tin cậy.",
+        "Dùng thiết bị an toàn khác để bảo vệ các tài khoản quan trọng và báo ngay cho ngân hàng nếu có nguy cơ lộ thông tin tài chính."
+      ],
+      "refs": [
+        "REMOTE",
+        "STAFF",
+        "CHECK"
+      ]
+    },
+    "support": {
+      "topic": "Hỗ trợ và điều khiển thiết bị",
+      "title": "Người tự xưng kỹ thuật viên nhờ cài công cụ",
+      "aliases": [
+        "nhân viên IT",
+        "tự xưng hỗ trợ",
+        "gọi sửa máy",
+        "bộ phận kỹ thuật",
+        "cảnh báo có virus",
+        "tổng đài hỗ trợ giả"
+      ],
+      "steps": [
+        "Với cuộc gọi bất ngờ báo lỗi máy, không cài công cụ hoặc cấp quyền truy cập theo hướng dẫn của người gọi.",
+        "Tự tìm số hỗ trợ của đơn vị phụ trách thiết bị để xác minh yêu cầu."
+      ],
+      "refs": [
+        "IT",
+        "STAFF"
+      ]
+    },
+    "bank": {
+      "topic": "Mạo danh tổ chức",
+      "title": "Người gọi nhận là nhân viên ngân hàng",
+      "aliases": [
+        "tổng đài ngân hàng",
+        "gọi từ ngân hàng",
+        "giả ngân hàng",
+        "khóa thẻ",
+        "báo tài khoản lỗi",
+        "số máy ngân hàng"
+      ],
+      "steps": [
+        "Nếu người gọi tự nhận là ngân hàng và yêu cầu thao tác bất thường, kết thúc cuộc gọi trước.",
+        "Tự tìm thông tin liên hệ trong ứng dụng hoặc website ngân hàng để gọi lại, đừng dùng số do họ chỉ định."
+      ],
+      "refs": [
+        "VCB",
+        "CALL"
+      ]
+    },
+    "bio": {
+      "topic": "Mạo danh tổ chức",
+      "title": "Nhân viên mời cập nhật sinh trắc học",
+      "aliases": [
+        "quét mặt",
+        "xác thực khuôn mặt ngân hàng",
+        "cập nhật sinh trắc",
+        "vietcombank",
+        "chụp căn cước",
+        "vcb"
+      ],
+      "steps": [
+        "Không gửi ảnh khuôn mặt, giấy tờ hay mã xác minh cho người gọi tự xưng hỗ trợ cập nhật sinh trắc học ngân hàng.",
+        "Hãy tự mở ứng dụng chính thức của ngân hàng hoặc đến điểm giao dịch để hỏi cách thực hiện."
+      ],
+      "refs": [
+        "BIO",
+        "VCB"
+      ]
+    },
+    "police": {
+      "topic": "Mạo danh tổ chức",
+      "title": "Người xưng công an yêu cầu chuyển tiền",
+      "aliases": [
+        "điều tra",
+        "tòa án",
+        "viện kiểm sát",
+        "chứng minh tài sản",
+        "an toàn tài khoản",
+        "cảnh sát",
+        "vụ án"
+      ],
+      "steps": [
+        "Nếu người xưng là cán bộ điều tra yêu cầu chuyển tiền để chứng minh tài sản, dừng cuộc gọi và không chuyển.",
+        "Liên hệ công an địa phương qua kênh độc lập để kiểm tra nội dung được thông báo."
+      ],
+      "refs": [
+        "ISO",
+        "VCB"
+      ]
+    },
+    "official": {
+      "topic": "Mạo danh tổ chức",
+      "title": "Xác minh người tự nhận đại diện tổ chức",
+      "aliases": [
+        "đại diện công ty",
+        "nhân viên nhà trường",
+        "cơ quan",
+        "kiểm tra nguồn liên hệ",
+        "liên lạc độc lập",
+        "kênh chính thức",
+        "tổng đài thật"
+      ],
+      "steps": [
+        "Hãy tự tìm website hoặc ứng dụng chính thức của tổ chức và dùng thông tin liên hệ ở đó.",
+        "Hỏi đơn vị có thực sự đưa ra yêu cầu này hay không trước khi cung cấp thông tin cá nhân."
+      ],
+      "refs": [
+        "CHECK",
+        "VCB"
+      ]
+    },
+    "channel": {
+      "topic": "Mạo danh tổ chức",
+      "title": "Bị rủ chuyển sang kênh liên lạc riêng",
+      "aliases": [
+        "qua telegram",
+        "chuyển nền tảng",
+        "sang zalo",
+        "rủ chat riêng",
+        "đổi kênh liên lạc",
+        "làm quen online",
+        "người yêu qua mạng"
+      ],
+      "steps": [
+        "Nếu người mới quen muốn chuyển nhanh sang trò chuyện riêng rồi nhờ tiền, hãy dừng và kiểm tra thêm.",
+        "Tham khảo người bạn tin tưởng, không dựa vào ảnh hay lời kể trong kênh chat mới để gửi tiền."
+      ],
+      "refs": [
+        "REL",
+        "CHECK"
+      ]
+    },
+    "label": {
+      "topic": "Nguồn gốc và nhãn video",
+      "title": "Nhãn tạo hoặc chỉnh sửa bằng AI",
+      "aliases": [
+        "youtube ghi ai",
+        "công bố ai",
+        "có nhãn ai",
+        "nội dung tổng hợp",
+        "ai generated",
+        "nhãn sử dụng ai"
+      ],
+      "steps": [
+        "Nhãn AI trên YouTube cho biết có thông tin về việc tạo hoặc chỉnh sửa nội dung bằng AI.",
+        "Mở phần mô tả để xem phạm vi công bố, nhãn riêng lẻ chưa cho biết mọi chi tiết trong video có đúng hay không."
+      ],
+      "refs": [
+        "LABEL",
+        "PROV"
+      ]
+    },
+    "provenance": {
+      "topic": "Nguồn gốc và nhãn video",
+      "title": "Chứng nhận nguồn gốc và lịch sử chỉnh sửa",
+      "aliases": [
+        "content credentials",
+        "c2pa",
+        "siêu dữ liệu",
+        "metadata",
+        "chữ ký xuất xứ",
+        "xác thực nguồn gốc"
+      ],
+      "steps": [
+        "Thông tin xuất xứ có thể giúp bạn kiểm tra lịch sử hình thành và chỉnh sửa của tệp.",
+        "Hãy đối chiếu thêm với nguồn độc lập khi đánh giá sự kiện trong video, vì nguồn gốc tệp chỉ là một phần bằng chứng."
+      ],
+      "refs": [
+        "PROV"
+      ]
+    },
+    "original": {
+      "topic": "Nguồn gốc và nhãn video",
+      "title": "Tìm bản gốc của video đăng lại",
+      "aliases": [
+        "đăng lại",
+        "clip reup",
+        "tìm nguồn video",
+        "tìm ngược hình ảnh",
+        "ai đăng đầu tiên",
+        "tìm bản đầy đủ",
+        "bản gốc ở đâu"
+      ],
+      "steps": [
+        "Chọn một khung hình đặc trưng để tìm những bản đăng trước đó, chỉ dùng ảnh được phép chia sẻ với dịch vụ tìm kiếm.",
+        "So sánh tác giả, mô tả và độ dài của các bản tìm được trước khi chọn bản để đối chiếu."
+      ],
+      "refs": [
+        "CONTEXT",
+        "SEARCH"
+      ]
+    },
+    "date": {
+      "topic": "Nguồn gốc và nhãn video",
+      "title": "Video cũ bị gắn với sự kiện mới",
+      "aliases": [
+        "ngày đăng",
+        "quay khi nào",
+        "thời điểm xảy ra",
+        "clip cũ",
+        "ngày quay",
+        "sự kiện hôm nay"
+      ],
+      "steps": [
+        "Ngày video được đăng lại có thể khác thời điểm ghi hình.",
+        "Hãy tìm các phiên bản xuất hiện trước đó và so sánh địa điểm, sự kiện cùng thông tin thời gian từ nguồn gốc."
+      ],
+      "refs": [
+        "DATE",
+        "CONTEXT"
+      ]
+    },
+    "quote": {
+      "topic": "Ngữ cảnh và lời nói",
+      "title": "Câu nói có bị cắt khỏi ngữ cảnh",
+      "aliases": [
+        "trích đoạn",
+        "cắt ghép phát biểu",
+        "câu bị cắt",
+        "gán lời",
+        "bỏ mất phần trước",
+        "phát biểu đầy đủ",
+        "sai ngữ cảnh"
+      ],
+      "steps": [
+        "Tìm bản phát biểu dài hơn và nghe cả phần trước lẫn sau câu được trích.",
+        "Đối chiếu người nói, đối tượng họ nhắc đến và điều kiện đi kèm trước khi chia sẻ kết luận."
+      ],
+      "refs": [
+        "CONTEXT"
+      ]
+    },
+    "subtitles": {
+      "topic": "Ngữ cảnh và lời nói",
+      "title": "Phụ đề khác lời nói gốc",
+      "aliases": [
+        "sai phụ đề",
+        "bản dịch chữ",
+        "caption",
+        "chữ chạy",
+        "dịch sai lời",
+        "lời dịch",
+        "phụ đề tự động"
+      ],
+      "steps": [
+        "Hãy so phụ đề với âm thanh gốc hoặc bản ghi lời từ nơi phát hành đáng tin.",
+        "Nếu không hiểu ngôn ngữ gốc, tìm thêm một bản dịch độc lập trước khi gán câu chữ đó cho người nói."
+      ],
+      "refs": [
+        "SUB",
+        "AUDIO"
+      ]
+    },
+    "dub": {
+      "topic": "Ngữ cảnh và lời nói",
+      "title": "Lồng tiếng và lệch khẩu hình",
+      "aliases": [
+        "lời không khớp môi",
+        "lệch tiếng",
+        "track âm thanh",
+        "đổi ngôn ngữ",
+        "tiếng đi sau hình",
+        "nhép môi",
+        "bản thuyết minh"
+      ],
+      "steps": [
+        "Bản lồng tiếng có thể khiến chuyển động môi và lời nghe được không trùng nhau.",
+        "Nếu có lựa chọn âm thanh, chuyển về bản gốc để so sánh trước khi suy từ độ lệch sang việc video bị làm giả."
+      ],
+      "refs": [
+        "AUDIO",
+        "DUB"
+      ]
+    },
+    "satire": {
+      "topic": "Ngữ cảnh và lời nói",
+      "title": "Video châm biếm hoặc tái dựng",
+      "aliases": [
+        "parody",
+        "diễn lại",
+        "cảnh minh họa",
+        "trào phúng",
+        "hài chế",
+        "mô phỏng",
+        "tiểu phẩm"
+      ],
+      "steps": [
+        "Tìm chú thích của người đăng bản ban đầu xem cảnh quay có phải châm biếm hoặc minh họa hay không.",
+        "Khi chia sẻ lại, giữ thông tin về mục đích dựng cảnh để người xem hiểu đúng bối cảnh."
+      ],
+      "refs": [
+        "SAT",
+        "CONTEXT"
+      ]
+    },
+    "endorse": {
+      "topic": "Ngữ cảnh và lời nói",
+      "title": "Quảng cáo mượn tên chuyên gia hoặc người nổi tiếng",
+      "aliases": [
+        "bác sĩ",
+        "nghệ sĩ",
+        "người nổi tiếng",
+        "quảng cáo thuốc",
+        "giới thiệu sản phẩm",
+        "mạo danh chuyên gia"
+      ],
+      "steps": [
+        "Đừng mua hàng chỉ vì video có gương mặt hoặc giọng của người nổi tiếng.",
+        "Tìm xác nhận từ kênh chính thức của người được nhắc tên và kiểm tra thông tin sản phẩm qua nguồn độc lập."
+      ],
+      "refs": [
+        "AD",
+        "VOICE"
+      ]
+    },
+    "silent": {
+      "topic": "Giới hạn của hình và tiếng",
+      "title": "Video không có âm thanh",
+      "aliases": [
+        "không có tiếng",
+        "mất tiếng",
+        "tắt tiếng",
+        "không có giọng",
+        "chỉ hình",
+        "thiếu kênh tiếng",
+        "clip câm"
+      ],
+      "steps": [
+        "Nếu video không có tiếng dùng được, phần phân tích hình không thể xác nhận đặc điểm giọng nói.",
+        "Xem rõ kênh nào đã được phân tích, muốn đối chiếu giọng thì cần bản có âm thanh được phép sử dụng."
+      ],
+      "refs": [
+        "TECH",
+        "MODAL"
+      ]
+    },
+    "face": {
+      "topic": "Giới hạn của hình và tiếng",
+      "title": "Thiếu vùng mặt nhìn rõ",
+      "aliases": [
+        "mặt nhỏ",
+        "che mặt",
+        "không thấy mặt",
+        "không nhận ra khuôn mặt",
+        "quay lưng",
+        "chỉ có tiếng",
+        "thiếu kênh hình"
+      ],
+      "steps": [
+        "Nếu không có khuôn mặt đủ rõ để phân tích, kết quả từ âm thanh chỉ phản ánh phần tiếng.",
+        "Khi có quyền sử dụng, chọn đoạn nhìn rõ mặt người nói và kiểm tra lại tình trạng từng kênh."
+      ],
+      "refs": [
+        "TECH",
+        "MODAL"
+      ]
+    },
+    "compress": {
+      "topic": "Giới hạn của hình và tiếng",
+      "title": "Ảnh mờ do video bị nén",
+      "aliases": [
+        "vỡ hình",
+        "nhòe",
+        "nén nhiều lần",
+        "độ phân giải thấp",
+        "mờ pixel",
+        "giảm chất lượng",
+        "gửi qua zalo bị mờ"
+      ],
+      "steps": [
+        "Nén hoặc chuyển mã nhiều lần có thể làm mất chi tiết cần quan sát.",
+        "Tìm bản gần tệp gốc hơn để so sánh, tránh dùng riêng hiện tượng vỡ hình kết luận thật giả."
+      ],
+      "refs": [
+        "COMPRESS",
+        "TECH"
+      ]
+    },
+    "noise": {
+      "topic": "Giới hạn của hình và tiếng",
+      "title": "Âm thanh nhiễu hoặc giọng quá nhỏ",
+      "aliases": [
+        "tiếng ồn",
+        "rè",
+        "lẫn nhạc",
+        "nhạc nền lấn tiếng",
+        "nói quá nhỏ",
+        "giọng không rõ",
+        "tạp âm"
+      ],
+      "steps": [
+        "Tệp có kênh âm thanh vẫn có thể thiếu phần giọng đủ rõ để phân tích khi tiếng ồn lấn át.",
+        "Nếu được phép, hãy tìm bản có lời nói rõ hơn và xem lại giới hạn của kết quả âm thanh."
+      ],
+      "refs": [
+        "TECH",
+        "NOISE"
+      ]
+    },
+    "conflict": {
+      "topic": "Giới hạn của hình và tiếng",
+      "title": "Kết quả hình và tiếng không thống nhất",
+      "aliases": [
+        "hai kênh trái nhau",
+        "điểm khác nhau",
+        "hình thật tiếng giả",
+        "hình giả tiếng thật",
+        "mâu thuẫn kênh",
+        "lệch điểm"
+      ],
+      "steps": [
+        "Hình ảnh và giọng nói có thể chịu tác động khác nhau, nên dấu hiệu của hai kênh có thể không khớp.",
+        "Kiểm tra chất lượng từng kênh và đối chiếu bản gốc, đừng tự lấy trung bình hai điểm để kết luận danh tính."
+      ],
+      "refs": [
+        "MODAL",
+        "TECH"
+      ]
+    },
+    "score": {
+      "topic": "Đọc kết quả Vetra",
+      "title": "Điểm P1 nói lên điều gì",
+      "aliases": [
+        "điểm kỹ thuật",
+        "điểm deepfake",
+        "tỷ lệ phần trăm",
+        "p1 là gì",
+        "xác suất lừa đảo",
+        "thang điểm"
+      ],
+      "steps": [
+        "P1 phản ánh dấu hiệu can thiệp kỹ thuật trên các kênh dùng được của video.",
+        "Kiểm tra riêng nội dung yêu cầu và danh tính người liên hệ trước khi hành động, P1 không xác nhận ý định của họ."
+      ],
+      "refs": [
+        "VEE",
+        "TECH"
+      ]
+    },
+    "low": {
+      "topic": "Đọc kết quả Vetra",
+      "title": "Điểm thấp có bảo đảm giao dịch an toàn",
+      "aliases": [
+        "p1 thấp",
+        "điểm thấp",
+        "ít dấu hiệu",
+        "video thật vẫn lừa",
+        "rủi ro thấp",
+        "an toàn chuyển tiền"
+      ],
+      "steps": [
+        "Ít dấu hiệu can thiệp kỹ thuật chưa bảo đảm yêu cầu chuyển tiền là an toàn.",
+        "Hãy đối chiếu yêu cầu với người liên quan qua một kênh khác trước khi giao dịch."
+      ],
+      "refs": [
+        "VEE",
+        "CALL"
+      ]
+    },
+    "high": {
+      "topic": "Đọc kết quả Vetra",
+      "title": "Điểm cao có kết luận giả mạo không",
+      "aliases": [
+        "p1 cao",
+        "điểm cao",
+        "nghi deepfake",
+        "chắc chắn giả",
+        "dấu hiệu cao",
+        "cảnh báo kỹ thuật cao"
+      ],
+      "steps": [
+        "Điểm kỹ thuật cao là lý do để kiểm tra thêm bản gốc và chất lượng các kênh.",
+        "Kết quả này chưa đủ để kết luận người xuất hiện trong video là kẻ lừa đảo."
+      ],
+      "refs": [
+        "VEE",
+        "TECH"
+      ]
+    },
+    "abstain": {
+      "topic": "Đọc kết quả Vetra",
+      "title": "Không đủ tín hiệu để chấm điểm",
+      "aliases": [
+        "không có kết quả",
+        "không hiện điểm",
+        "abstain",
+        "không đánh giá được",
+        "cả hai kênh",
+        "thiếu dữ liệu kỹ thuật"
+      ],
+      "steps": [
+        "Khi cả hai kênh đều thiếu căn cứ, hệ thống có thể không đưa ra điểm kỹ thuật.",
+        "Xem lý do thiếu tín hiệu trước khi chọn bản khác, đừng hiểu ô điểm trống là điểm bằng không."
+      ],
+      "refs": [
+        "TECH",
+        "VEE"
+      ]
+    },
+    "pending": {
+      "topic": "Đọc kết quả Vetra",
+      "title": "Phân tích đang chờ nhưng đã có cảnh báo",
+      "aliases": [
+        "đang xử lý",
+        "p1 chưa xong",
+        "chưa có p1",
+        "tại sao dừng",
+        "pause",
+        "chưa phân tích xong"
+      ],
+      "steps": [
+        "Khi có yêu cầu cần dừng ngay, Vee có thể cảnh báo trong lúc phần phân tích kỹ thuật vẫn đang xử lý.",
+        "Hãy làm theo cảnh báo hiện tại và xem riêng kết quả kỹ thuật khi có, không cần đợi P1 mới dừng thao tác."
+      ],
+      "refs": [
+        "VEE"
+      ]
+    },
+    "limits": {
+      "topic": "Đọc kết quả Vetra",
+      "title": "Độ dài và dung lượng video Vetra",
+      "aliases": [
+        "video bao nhiêu giây",
+        "giới hạn upload",
+        "tệp quá lớn",
+        "kích thước video",
+        "tải lên",
+        "30 mib"
+      ],
+      "steps": [
+        "Phạm vi thử của Vetra là clip nói tiếng Việt dài tối đa 30 giây và dung lượng tối đa 30 MiB.",
+        "Khi chuẩn bị đoạn ngắn, giữ đủ bối cảnh lời nói và chỉ dùng video bạn có quyền sử dụng."
+      ],
+      "refs": [
+        "VEE",
+        "CONTEXT"
+      ]
+    }
+  }
+}

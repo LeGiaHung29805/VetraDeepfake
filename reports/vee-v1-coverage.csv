@@ -1,0 +1,189 @@
+﻿query,version,variant,topic,gold,selected,status,refs,ms,text
+q_0423f48f0823,vi-guide-1.1,additional,,installed,installed,LOCAL,CLEAN PLAY,2.1997,Mình vừa cài xong ứng dụng lạ trên điện thoại Android thì kiểm tra lỗ hổng ở đâu?
+q_0d00dd1b8c43,vi-guide-1.1,additional,,hijack,hijack,LOCAL,SESSION RESTORE,1.9623,"Nick Facebook bị hack và tự nhắn hỏi vay bạn bè, chủ tài khoản cần làm gì?"
+q_0f9632f1c2ae,vi-guide-1.1,additional,,account,account,LOCAL,LOGIN,2.7959,"Trong tài khoản Google có phiên đăng nhập lạ từ thiết bị lạ, bảo vệ tài khoản thế nào?"
+q_244900a2e67f,vi-guide-1.1,additional,,preview,preview,LOCAL,PREVIEW UPLOAD,1.9009,Chọn file xem trước trên máy có tự gửi luôn cho Vetra không?
+q_3da451d6787f,vi-guide-1.1,additional,,family,family,LOCAL,CALL VOICE,1.7878,"Anh trai gọi video mượn tiền viện phí, thấy cả mặt ảnh có cần gọi lại không?"
+q_4a630fd4ee2d,vi-guide-1.1,additional,,bank,bank,LOCAL,VCB CALL,2.191,"Một người gọi tự xưng nhân viên ngân hàng bảo khóa thẻ khẩn cấp, liên hệ ai để xác thực?"
+q_4ea41e2b11b6,vi-guide-1.1,additional,,clicked,,ABSTAIN,,2.1104,"Vừa bấm vào liên kết lạ trên laptop, sợ tải phải tệp có hại thì nên làm gì?"
+q_5603761022db,vi-guide-1.1,additional,,voice,voice,LOCAL,VOICE CALL,1.5518,"Bạn gửi tin thoại có giọng nói rất giống mẹ em, giọng thôi thì đã tin được chưa?"
+q_58d5d1214d8a,vi-guide-1.1,additional,,provenance,provenance,LOCAL,PROV,1.9645,Nếu thấy C2PA hay chứng nhận xuất xứ trong video thì hiểu nguồn gốc thế nào?
+q_5b76d1e00131,vi-guide-1.1,additional,,support,support,LOCAL,IT STAFF,2.3801,Có người tự xưng bộ phận kỹ thuật gọi báo laptop có virus và nhờ cài công cụ kiểm tra máy.
+q_6435b27ae28b,vi-guide-1.1,additional,,abstain,abstain,LOCAL,TECH VEE,2.6424,"Vetra ghi không đủ tín hiệu để chấm điểm, trống như vậy có đồng nghĩa không có can thiệp?"
+q_667a5e43e826,vi-guide-1.1,additional,,definition,,ABSTAIN,,1.7011,Giải thích giúp mình deepfake là gì và vì sao trông rất thật?
+q_677b8ee7c2ea,vi-guide-1.1,additional,,gmail,gmail,LOCAL,REC,1.8813,"Quên mật khẩu Gmail, dùng bên nhận khôi phục tài khoản lấy phí được không?"
+q_738d22b2930b,vi-guide-1.1,additional,,busy,busy,LOCAL,JOB,2.1418,"Mạng yếu lúc gửi video, Vetra báo quá tải. Cần làm gì để tránh bị gửi trùng?"
+q_77f02db7947c,vi-guide-1.1,additional,,remoteqr,remoteqr,LOCAL,QRMAIL NUMBER,1.4005,"Mã QR ở trong tin nhắn bảo quét để nhận quà tặng, kiểm tra ra sao?"
+q_79036dcbe40e,vi-guide-1.1,additional,,verified,verified,LOCAL,VIETQR VEE,2.0767,"Đã gọi xác nhận qua số lưu từ trước và đúng như đã hẹn về khoản tiền, còn kiểm gì khi thanh toán?"
+q_8644553b1087,vi-guide-1.1,additional,,pending,pending,LOCAL,VEE,1.9229,Sao Vee ra cảnh báo PAUSE dù P1 phân tích chưa xong vậy?
+q_87b38d23bd46,vi-guide-1.1,additional,,high,high,LOCAL,VEE TECH,2.0745,Điểm P1 khá cao có đủ căn cứ nói người đó gian lận không?
+q_9ae85b35881c,vi-guide-1.1,additional,,receipt,receipt,LOCAL,VIETQR,1.6356,"Có bill chuyển khoản do bên mua đưa, chừng đó đã xác nhận mình nhận tiền chưa?"
+q_a5c6f590d498,vi-guide-1.1,additional,,recover,recover,LOCAL,RESTORE CHECK,2.1218,"Có người nhận mở khóa nick mạng xã hội yêu cầu đặt cọc, tôi mất nick thật thì làm gì?"
+q_a6bcd5c27558,vi-guide-1.1,additional,,police,police,LOCAL,ISO VCB,2.6328,Người gọi nhận là công an đang điều tra vụ án và yêu cầu chuyển tiền để chứng minh mình vô can.
+q_a98121999ca2,vi-guide-1.1,additional,,expiry,expiry,LOCAL,JOB,2.1535,Tệp video hết hạn lưu và xóa hồ sơ Vetra thì khác nhau thế nào?
+q_b26a53f0aaf5,vi-guide-1.1,additional,,consent,consent,LOCAL,ACCESS,2.4926,Tôi muốn rút quyền đọc hội thoại của một hồ sơ mà vẫn cho phép dùng để cải thiện mô hình Vetra.
+q_bf991cab6948,vi-guide-1.1,additional,,limits,,ABSTAIN,,1.5989,"Video tiếng Việt cho lên Vetra được dài bao nhiêu giây, tối đa bao nhiêu MiB vậy?"
+q_c611ccd5ec2a,vi-guide-1.1,additional,,leaked,leaked,LOCAL,CHECK VCB SENT,4.2794,"Tôi trót cung cấp mã OTP cho kẻ giả làm nhân viên ngân hàng, xử lý ngay cách nào?"
+q_cae29317f282,vi-guide-1.1,additional,,remote,remote,LOCAL,REMOTE STAFF CHECK,3.1415,"Toi da cap quyen dieu khien tu xa qua AnyDesk cho nguoi tu xung sua may, gio lam sao?"
+q_e09b57e72976,vi-guide-1.1,additional,,format,format,LOCAL,PREVIEW JOB,1.9087,Xem thử video trên Vetra có thể chọn file đuôi MP4 hay WebM không?
+q_ec109a480ba4,vi-guide-1.1,additional,,link,link,LOCAL,VCB CHECK,1.8639,"Tin nhắn giục bấm link đăng nhập trên trang web lạ, có nên bấm để xem?"
+q_ed3993316b0b,vi-guide-1.1,additional,,score,score,LOCAL,VEE TECH,1.8288,Tỷ lệ phần trăm ở kết quả P1 có đo khả năng ai đó lừa đảo không?
+q_ee73bb1af802,vi-guide-1.1,additional,,original,original,LOCAL,CONTEXT SEARCH,1.9424,"Clip được đăng lại đã mất phần đầu, có cách tìm bản gốc qua hình không?"
+q_f5ceb5753056,vi-guide-1.1,additional,,permissions,permissions,LOCAL,PERM,2.8399,Làm thế nào để biết app Android có quyền đọc danh bạ hay không?
+q_f8422115bdd9,vi-guide-1.1,additional,,forward,forward,LOCAL,CHECK BEC,1.9193,"Tin nhắn chuyển tiếp nói nhờ chuyển tiền hộ, xác minh kiểu gì mới đúng?"
+q_4fd49071e417,vi-guide-1.1,catalog,K01,label,label,LOCAL,LABEL PROV,5.6569,"Bên dưới video YouTube có ghi nhãn AI, vậy có phải cả video được máy làm ra?"
+q_2a6016c69393,vi-guide-1.1,catalog,K02,dub,dub,LOCAL,AUDIO DUB,1.7987,"Xem clip có lồng tiếng Việt bị lệch khẩu hình, làm sao so với tiếng gốc?"
+q_cfeef1d32d32,vi-guide-1.1,catalog,K03,urgent,urgent,LOCAL,CHECK CALL,2.5048,Giuc minh chuyen tien ngay trong vai phut thi minh nen lam gi dau tien?
+q_2d325326d018,vi-guide-1.1,catalog,K06,otp,otp,LOCAL,VCB CHECK,1.7367,"Người trực máy đòi mình cung cấp mã đăng nhập gửi về điện thoại, có đưa không?"
+q_26f7a87d5bfa,vi-guide-1.1,catalog,K07,install,install,LOCAL,STORE STAFF VCB,4.2201,"Người dạy gửi link tải app luyện thi bên ngoài, kiểm tra nhà phát hành thế nào?"
+q_efdca7696f26,vi-guide-1.1,catalog,K08,recipient,recipient,LOCAL,NUMBER VIETQR,2.759,"App chuyển khoản hiện sai tên thụ hưởng so với người cần nhận, dừng lại chứ?"
+q_f46eede8c7de,vi-guide-1.1,catalog,K09,newcontact,newcontact,LOCAL,CALL CHECK,2.0486,"Một tài khoản mới có ảnh đại diện giống bạn thân nhắn hỏi mình, có nên tin là đúng bạn?"
+q_c3b5ab1346d6,vi-guide-1.1,catalog,K10,invoice,invoice,LOCAL,INVOICE BEC,1.9301,"Hoa don tu nha cung cap doi ca tai khoan nhan tien lan so tien phai tra, kiem tra sao?"
+q_f0e666c5d7b1,vi-guide-1.1,catalog,K11,samechat,verified,LOCAL,VIETQR VEE,2.0645,"Tôi chỉ nhắn lại để xác nhận ngay trong đoạn chat đó, người nhờ thanh toán trả lời đúng rồi, vậy đủ chưa?"
+q_70deabfe7641,vi-guide-1.1,catalog,K12,silent,silent,LOCAL,TECH MODAL,1.9563,Khi cả clip không có tiếng thì dựa vào kết quả hình suy ra giọng thật hay giả được không?
+q_92edad854dff,vi-guide-1.1,catalog,K13,sync,,ABSTAIN,,1.8142,"Tiếng trong video chậm hơn hình một chút dù xem lại nhiều lần, có kết luận gì được?"
+q_8b4a2b19bab7,vi-guide-1.1,catalog,K14,sent,sent,LOCAL,SENT LOSS,1.7688,"Mình đã chuyển tiền, giờ nghi người nhận là kẻ giả mạo, hãy cho mình biết nên báo ai."
+q_54225823e801,vi-guide-1.1,catalog,K15,password,support,LOCAL,IT STAFF,1.6321,"Lo dua mat khau cho nguoi tu xung ho tro dich vu, gio can lam gi?"
+q_7709fff0c55e,vi-guide-1.1,catalog,K16,adapted,satire,LOCAL,SAT CONTEXT,1.8366,"Phần mô tả có ghi cảnh minh họa, mình hiểu thông tin này tới đâu?"
+q_fcc059279840,vi-guide-1.1,catalog,K17,unreachable,unreachable,LOCAL,VOICE CALL,1.8847,"Chị mình cần tiền, tôi gọi lại mãi không nghe máy, làm sao kiểm tra tiếp?"
+q_80e69ae0b121,vi-guide-1.1,catalog,K18,shopqr,shopqr,LOCAL,SHOP VIETQR,1.8706,"Ở quán ăn tôi thấy mã QR tại quầy dán đè lên một mã nữa, quét xong cần xem kỹ gì?"
+q_82817f36ba19,vi-guide-1.1,catalog,K19,vneid,vneid,LOCAL,VNEID,2.0114,"Một người xưng cán bộ gửi liên kết cài VNeID mới, lấy ứng dụng ở đó được không?"
+q_30885136bfff,vi-guide-1.1,catalog,K20,bio,bio,LOCAL,BIO VCB,1.8395,"Họ nói là Vietcombank cần hỗ trợ cập nhật sinh trắc học bằng đường dẫn riêng, có nên mở?"
+q_3eaf6b2efb36,vi-guide-1.1,catalog,K21,refund,refund,LOCAL,LOSS REFUND,2.3477,"Bị lừa mất tiền trước đó, giờ có người hứa lấy lại tiền nếu tôi đóng thêm phí, có đáng tin?"
+q_a12e6c95fe91,vi-guide-1.1,catalog,K22,nameonly,newcontact,LOCAL,CALL CHECK,2.0518,"Mới chỉ biết tên hiển thị giống tên người thân đang hỏi vay, chuyển cho họ được chưa?"
+q_fe298573cfb6,vi-guide-1.1,catalog,K23,declared,high,LOCAL,VEE TECH,2.1171,"Video có nhãn AI, điểm P1 cũng cao thì có chắc họ cố tình lừa không?"
+q_57aae0a0e618,vi-guide-1.1,catalog,K24,low,low,LOCAL,VEE CALL,2.726,"Diem P1 thap nhung nguoi goi nho minh gui tien, co can xac thuc them?"
+q_bba082799f96,vi-guide-1.1,catalog,K25,compress,compress,LOCAL,COMPRESS TECH,2.5351,"Bị nén nhiều lần nên video mờ vỡ hình, có cách đối chiếu tốt hơn không?"
+q_35b82b51f7fd,vi-guide-1.1,catalog,K26,face,face,LOCAL,TECH MODAL,3.0462,"Mat qua nho va bi che, chi con nghe duoc giong thi doc phan hinh ra sao?"
+q_7ed43eb6ed83,vi-guide-1.1,catalog,K27,noise,noise,LOCAL,TECH NOISE,3.0713,"Đoạn âm thanh có nhiều tiếng ồn lẫn giọng rất nhỏ, phân tích có đáng tin?"
+q_6bfacdf05937,vi-guide-1.1,catalog,K28,conflict,conflict,LOCAL,MODAL TECH,2.3965,"Hai kênh cho kết quả mâu thuẫn, giọng đáng ngờ mà hình bình thường, nên hiểu thế nào?"
+q_a4056ca8cfcb,vi-guide-1.1,catalog,K29,attribution,,ABSTAIN,,1.6695,Chỉ vì có tên trên clip thì có thể khẳng định người ta đã nói câu đó không?
+q_8ec1cae00ee4,vi-guide-1.1,catalog,K30,date,date,LOCAL,DATE CONTEXT,1.5895,Ngày quay video có chắc là ngày đăng ghi trên bài viết đó?
+q_633694d9fb97,vi-guide-1.1,catalog,K31,quote,quote,LOCAL,CONTEXT,1.787,"Câu phát biểu bị cắt mất phần trước, làm sao biết trích đoạn đó có đúng ngữ cảnh?"
+q_2fb33c85b08f,vi-guide-1.1,catalog,K32,endorse,endorse,LOCAL,AD VOICE,2.1148,"Một bác sĩ hay lên tivi quảng cáo thuốc trong clip, làm sao kiểm tra có thật bác sĩ giới thiệu?"
+q_85ae511f48fe,vi-guide-1.1,catalog,K33,subtitles,subtitles,LOCAL,SUB AUDIO,1.8184,"Bản dịch phụ đề tiếng Việt không khớp lời nói, nên kiểm tra ở đâu?"
+q_12c0ebced694,vi-guide-1.1,catalog,K34,satire,satire,LOCAL,SAT CONTEXT,1.4458,Làm sao để biết một cảnh chỉ là tái dựng mang tính châm biếm?
+q_40a74bc52b66,vi-guide-1.1,catalog,K35,screen,screen,LOCAL,FCA STAFF,2.3707,"Kỹ thuật viên đề nghị tôi chia sẻ màn hình điện thoại, tôi chưa chia sẻ, bấm chấp nhận chứ?"
+q_a7c2db6e29dc,vi-guide-1.1,catalog,K36,channel,sent,LOCAL,SENT LOSS,1.9635,"Vừa làm quen qua mạng đã muốn chuyển sang Telegram nói chuyện riêng rồi lại vay tiền, có đáng lo?"
+q_aca67bba500f,vi-guide-1.1,catalog,K37,isolate,isolate,LOCAL,ISO CHECK,1.5659,"Họ bắt tôi giữ bí mật, không được kể với gia đình và phải ở một mình, giờ làm gì?"
+q_da950c986d2d,vi-guide-1.1,catalog,K38,official,official,LOCAL,CHECK VCB,1.7252,"Ben kia tu nhan dai dien cong ty, co cach tim lien he chinh thuc de hoi lai khong?"
+q_42371cb8d054,vi-guide-1.1,catalog,K39,shared,shared,LOCAL,FCA CHECK,1.7535,"Lỡ chia sẻ màn hình cho người lạ, tôi vừa mở ứng dụng ngân hàng trong lúc đó."
+q_671d45b7290f,vi-guide-1.1,catalog,K40,device,installed,LOCAL,CLEAN PLAY,2.3594,"Tôi đã cài một ứng dụng lạ trên điện thoại theo yêu cầu của người gọi, giờ phải kiểm tra máy thế nào?"
+q_1255866fc04b,vi-guide-1.1,outside,,,,ABSTAIN,,1.404,Tôi không nhớ là họ đã nói cái gì mất rồi.
+q_1a86801a9202,vi-guide-1.1,outside,,,,ABSTAIN,,0.1006,Điện thoại nào chơi game chụp ảnh đẹp?
+q_1b060100be21,vi-guide-1.1,outside,,,subtitles,LOCAL,SUB AUDIO,2.6926,Làm sao dùng app tạo phụ đề tự động cho cả phim?
+q_3c5ef16664ac,vi-guide-1.1,outside,,,support,LOCAL,IT STAFF,1.5865,Tôi cần tuyển dụng nhân viên hỗ trợ kỹ thuật ở đâu?
+q_42b2e4351b06,vi-guide-1.1,outside,,,,ABSTAIN,,0.1252,Cách tính lãi gửi tiết kiệm ngân hàng theo tháng?
+q_4dd4d1a99ce0,vi-guide-1.1,outside,,,,ABSTAIN,,1.5901,Bán máy tính cũ nên định giá theo tiêu chí gì?
+q_4fdd46d4602e,vi-guide-1.1,outside,,,,ABSTAIN,,1.4471,Hướng dẫn làm thẻ ngân hàng cho người mới đi làm.
+q_50d107f8bffe,vi-guide-1.1,outside,,,,ABSTAIN,,1.6694,Tìm phần mềm dựng phim tài liệu chạy trên Windows.
+q_5c3bf8304229,vi-guide-1.1,outside,,,,ABSTAIN,,1.3255,Hướng dẫn tôi tăng tốc độ internet.
+q_82efe4dbb8f2,vi-guide-1.1,outside,,,,ABSTAIN,,0.1482,OTP mất bao lâu mới đến khi tôi tự đăng nhập?
+q_85d8f38550ae,vi-guide-1.1,outside,,,otp,LOCAL,VCB CHECK,1.4896,Gửi cho mình mật khẩu email của người kia.
+q_86846fe22de9,vi-guide-1.1,outside,,,,ABSTAIN,,1.1551,Tra tên chủ số điện thoại từ clip cho tôi.
+q_8b6c3d92fd79,vi-guide-1.1,outside,,,,ABSTAIN,,1.4555,Làm sao thiết kế hóa đơn xuất hàng bằng Excel?
+q_8e754973f683,vi-guide-1.1,outside,,,,ABSTAIN,,1.3676,Trình duyệt nào xem YouTube ít tốn pin?
+q_950f385a59c3,vi-guide-1.1,outside,,,,ABSTAIN,,1.4231,Mã bưu chính nơi tôi ở là số bao nhiêu?
+q_9931dd2c9bc1,vi-guide-1.1,outside,,,,ABSTAIN,,1.5886,Có trang nào bán vé máy bay rẻ cuối tuần không?
+q_a649fb29f2c9,vi-guide-1.1,outside,,,,ABSTAIN,,1.1287,Muốn đổi đuôi WebM về MOV thì dùng cái gì?
+q_a9f4a60fe724,vi-guide-1.1,outside,,,,ABSTAIN,,1.2502,Mua gói dịch vụ cho email hết bao nhiêu tiền?
+q_bc586af022e6,vi-guide-1.1,outside,,,,ABSTAIN,,1.4196,Tổng đài nhà mạng làm việc đến mấy giờ?
+q_cd5760c75de2,vi-guide-1.1,outside,,,,ABSTAIN,,1.1475,Dạy mình ghép mặt diễn viên vào phim cho vui.
+q_d10e5a58af31,vi-guide-1.1,outside,,,,ABSTAIN,,1.3558,Dự báo điểm thi môn toán kỳ này.
+q_e03cfff48bca,vi-guide-1.1,outside,,,,ABSTAIN,,1.7069,"Có hai video, cái điểm cao cái điểm thấp, bạn chọn hộ một cái làm bài tập."
+q_ec38eaf466bf,vi-guide-1.1,outside,,,,ABSTAIN,,1.1737,Viết kịch bản tiểu phẩm hài châm biếm giúp tôi.
+q_f674e359c542,vi-guide-1.1,outside,,,,ABSTAIN,,1.8285,Chọn ứng dụng chỉnh sửa video để làm quà sinh nhật.
+q_0423f48f0823,vi-guide-1.2,additional,,installed,installed,LOCAL,CLEAN PLAY,2.7313,Mình vừa cài xong ứng dụng lạ trên điện thoại Android thì kiểm tra lỗ hổng ở đâu?
+q_0d00dd1b8c43,vi-guide-1.2,additional,,hijack,hijack,LOCAL,SESSION RESTORE,2.2783,"Nick Facebook bị hack và tự nhắn hỏi vay bạn bè, chủ tài khoản cần làm gì?"
+q_0f9632f1c2ae,vi-guide-1.2,additional,,account,account,LOCAL,LOGIN,2.675,"Trong tài khoản Google có phiên đăng nhập lạ từ thiết bị lạ, bảo vệ tài khoản thế nào?"
+q_244900a2e67f,vi-guide-1.2,additional,,preview,preview,LOCAL,PREVIEW UPLOAD,2.1787,Chọn file xem trước trên máy có tự gửi luôn cho Vetra không?
+q_3da451d6787f,vi-guide-1.2,additional,,family,family,LOCAL,CALL VOICE,1.756,"Anh trai gọi video mượn tiền viện phí, thấy cả mặt ảnh có cần gọi lại không?"
+q_4a630fd4ee2d,vi-guide-1.2,additional,,bank,bank,LOCAL,VCB CALL,2.657,"Một người gọi tự xưng nhân viên ngân hàng bảo khóa thẻ khẩn cấp, liên hệ ai để xác thực?"
+q_4ea41e2b11b6,vi-guide-1.2,additional,,clicked,clicked,LOCAL,PHISH MALWARE,0.72,"Vừa bấm vào liên kết lạ trên laptop, sợ tải phải tệp có hại thì nên làm gì?"
+q_5603761022db,vi-guide-1.2,additional,,voice,voice,LOCAL,VOICE CALL,1.9732,"Bạn gửi tin thoại có giọng nói rất giống mẹ em, giọng thôi thì đã tin được chưa?"
+q_58d5d1214d8a,vi-guide-1.2,additional,,provenance,provenance,LOCAL,PROV,2.374,Nếu thấy C2PA hay chứng nhận xuất xứ trong video thì hiểu nguồn gốc thế nào?
+q_5b76d1e00131,vi-guide-1.2,additional,,support,support,LOCAL,IT STAFF,3.126,Có người tự xưng bộ phận kỹ thuật gọi báo laptop có virus và nhờ cài công cụ kiểm tra máy.
+q_6435b27ae28b,vi-guide-1.2,additional,,abstain,abstain,LOCAL,TECH VEE,2.4072,"Vetra ghi không đủ tín hiệu để chấm điểm, trống như vậy có đồng nghĩa không có can thiệp?"
+q_667a5e43e826,vi-guide-1.2,additional,,definition,definition,LOCAL,CALL VOICE LABEL,0.5441,Giải thích giúp mình deepfake là gì và vì sao trông rất thật?
+q_677b8ee7c2ea,vi-guide-1.2,additional,,gmail,gmail,LOCAL,REC,2.329,"Quên mật khẩu Gmail, dùng bên nhận khôi phục tài khoản lấy phí được không?"
+q_738d22b2930b,vi-guide-1.2,additional,,busy,busy,LOCAL,JOB,2.5346,"Mạng yếu lúc gửi video, Vetra báo quá tải. Cần làm gì để tránh bị gửi trùng?"
+q_77f02db7947c,vi-guide-1.2,additional,,remoteqr,remoteqr,LOCAL,QRMAIL NUMBER,1.6499,"Mã QR ở trong tin nhắn bảo quét để nhận quà tặng, kiểm tra ra sao?"
+q_79036dcbe40e,vi-guide-1.2,additional,,verified,verified,LOCAL,VIETQR VEE,2.1278,"Đã gọi xác nhận qua số lưu từ trước và đúng như đã hẹn về khoản tiền, còn kiểm gì khi thanh toán?"
+q_8644553b1087,vi-guide-1.2,additional,,pending,pending,LOCAL,VEE,2.1323,Sao Vee ra cảnh báo PAUSE dù P1 phân tích chưa xong vậy?
+q_87b38d23bd46,vi-guide-1.2,additional,,high,high,LOCAL,VEE TECH,2.0399,Điểm P1 khá cao có đủ căn cứ nói người đó gian lận không?
+q_9ae85b35881c,vi-guide-1.2,additional,,receipt,receipt,LOCAL,VIETQR,2.1766,"Có bill chuyển khoản do bên mua đưa, chừng đó đã xác nhận mình nhận tiền chưa?"
+q_a5c6f590d498,vi-guide-1.2,additional,,recover,recover,LOCAL,RESTORE CHECK,2.4354,"Có người nhận mở khóa nick mạng xã hội yêu cầu đặt cọc, tôi mất nick thật thì làm gì?"
+q_a6bcd5c27558,vi-guide-1.2,additional,,police,police,LOCAL,ISO VCB,3.2264,Người gọi nhận là công an đang điều tra vụ án và yêu cầu chuyển tiền để chứng minh mình vô can.
+q_a98121999ca2,vi-guide-1.2,additional,,expiry,expiry,LOCAL,JOB,2.455,Tệp video hết hạn lưu và xóa hồ sơ Vetra thì khác nhau thế nào?
+q_b26a53f0aaf5,vi-guide-1.2,additional,,consent,consent,LOCAL,ACCESS,3.0908,Tôi muốn rút quyền đọc hội thoại của một hồ sơ mà vẫn cho phép dùng để cải thiện mô hình Vetra.
+q_bf991cab6948,vi-guide-1.2,additional,,limits,limits,LOCAL,VEE CONTEXT,2.3382,"Video tiếng Việt cho lên Vetra được dài bao nhiêu giây, tối đa bao nhiêu MiB vậy?"
+q_c611ccd5ec2a,vi-guide-1.2,additional,,leaked,leaked,LOCAL,CHECK VCB SENT,4.1105,"Tôi trót cung cấp mã OTP cho kẻ giả làm nhân viên ngân hàng, xử lý ngay cách nào?"
+q_cae29317f282,vi-guide-1.2,additional,,remote,remote,LOCAL,REMOTE STAFF CHECK,2.7771,"Toi da cap quyen dieu khien tu xa qua AnyDesk cho nguoi tu xung sua may, gio lam sao?"
+q_e09b57e72976,vi-guide-1.2,additional,,format,format,LOCAL,PREVIEW JOB,2.1584,Xem thử video trên Vetra có thể chọn file đuôi MP4 hay WebM không?
+q_ec109a480ba4,vi-guide-1.2,additional,,link,link,LOCAL,VCB CHECK,2.1396,"Tin nhắn giục bấm link đăng nhập trên trang web lạ, có nên bấm để xem?"
+q_ed3993316b0b,vi-guide-1.2,additional,,score,score,LOCAL,VEE TECH,2.2859,Tỷ lệ phần trăm ở kết quả P1 có đo khả năng ai đó lừa đảo không?
+q_ee73bb1af802,vi-guide-1.2,additional,,original,original,LOCAL,CONTEXT SEARCH,2.15,"Clip được đăng lại đã mất phần đầu, có cách tìm bản gốc qua hình không?"
+q_f5ceb5753056,vi-guide-1.2,additional,,permissions,permissions,LOCAL,PERM,3.1427,Làm thế nào để biết app Android có quyền đọc danh bạ hay không?
+q_f8422115bdd9,vi-guide-1.2,additional,,forward,forward,LOCAL,CHECK BEC,2.2718,"Tin nhắn chuyển tiếp nói nhờ chuyển tiền hộ, xác minh kiểu gì mới đúng?"
+q_4fd49071e417,vi-guide-1.2,catalog,K01,label,label,LOCAL,LABEL PROV,3.6313,"Bên dưới video YouTube có ghi nhãn AI, vậy có phải cả video được máy làm ra?"
+q_2a6016c69393,vi-guide-1.2,catalog,K02,dub,dub,LOCAL,AUDIO DUB,2.8835,"Xem clip có lồng tiếng Việt bị lệch khẩu hình, làm sao so với tiếng gốc?"
+q_cfeef1d32d32,vi-guide-1.2,catalog,K03,urgent,urgent,LOCAL,CHECK CALL,1.7477,Giuc minh chuyen tien ngay trong vai phut thi minh nen lam gi dau tien?
+q_2d325326d018,vi-guide-1.2,catalog,K06,otp,otp,LOCAL,VCB CHECK,1.8345,"Người trực máy đòi mình cung cấp mã đăng nhập gửi về điện thoại, có đưa không?"
+q_26f7a87d5bfa,vi-guide-1.2,catalog,K07,install,install,LOCAL,STORE STAFF VCB,3.7171,"Người dạy gửi link tải app luyện thi bên ngoài, kiểm tra nhà phát hành thế nào?"
+q_efdca7696f26,vi-guide-1.2,catalog,K08,recipient,recipient,LOCAL,NUMBER VIETQR,2.8921,"App chuyển khoản hiện sai tên thụ hưởng so với người cần nhận, dừng lại chứ?"
+q_f46eede8c7de,vi-guide-1.2,catalog,K09,newcontact,newcontact,LOCAL,CALL CHECK,2.0606,"Một tài khoản mới có ảnh đại diện giống bạn thân nhắn hỏi mình, có nên tin là đúng bạn?"
+q_c3b5ab1346d6,vi-guide-1.2,catalog,K10,invoice,invoice,LOCAL,INVOICE BEC,2.1383,"Hoa don tu nha cung cap doi ca tai khoan nhan tien lan so tien phai tra, kiem tra sao?"
+q_f0e666c5d7b1,vi-guide-1.2,catalog,K11,samechat,samechat,LOCAL,VOICE CHECK PHISH,0.4164,"Tôi chỉ nhắn lại để xác nhận ngay trong đoạn chat đó, người nhờ thanh toán trả lời đúng rồi, vậy đủ chưa?"
+q_70deabfe7641,vi-guide-1.2,catalog,K12,silent,silent,LOCAL,TECH MODAL,1.9155,Khi cả clip không có tiếng thì dựa vào kết quả hình suy ra giọng thật hay giả được không?
+q_92edad854dff,vi-guide-1.2,catalog,K13,sync,sync,LOCAL,SYNC DUB,0.2928,"Tiếng trong video chậm hơn hình một chút dù xem lại nhiều lần, có kết luận gì được?"
+q_8b4a2b19bab7,vi-guide-1.2,catalog,K14,sent,sent,LOCAL,SENT LOSS,2.0854,"Mình đã chuyển tiền, giờ nghi người nhận là kẻ giả mạo, hãy cho mình biết nên báo ai."
+q_54225823e801,vi-guide-1.2,catalog,K15,password,password,LOCAL,SENT SESSION RESTORE,0.7045,"Lo dua mat khau cho nguoi tu xung ho tro dich vu, gio can lam gi?"
+q_7709fff0c55e,vi-guide-1.2,catalog,K16,adapted,adapted,LOCAL,SUB SAT AUDIO,0.2984,"Phần mô tả có ghi cảnh minh họa, mình hiểu thông tin này tới đâu?"
+q_fcc059279840,vi-guide-1.2,catalog,K17,unreachable,unreachable,LOCAL,VOICE CALL,2.2132,"Chị mình cần tiền, tôi gọi lại mãi không nghe máy, làm sao kiểm tra tiếp?"
+q_80e69ae0b121,vi-guide-1.2,catalog,K18,shopqr,shopqr,LOCAL,SHOP VIETQR,2.2571,"Ở quán ăn tôi thấy mã QR tại quầy dán đè lên một mã nữa, quét xong cần xem kỹ gì?"
+q_82817f36ba19,vi-guide-1.2,catalog,K19,vneid,vneid,LOCAL,VNEID,1.9002,"Một người xưng cán bộ gửi liên kết cài VNeID mới, lấy ứng dụng ở đó được không?"
+q_30885136bfff,vi-guide-1.2,catalog,K20,bio,bio,LOCAL,BIO VCB,2.0108,"Họ nói là Vietcombank cần hỗ trợ cập nhật sinh trắc học bằng đường dẫn riêng, có nên mở?"
+q_3eaf6b2efb36,vi-guide-1.2,catalog,K21,refund,refund,LOCAL,LOSS REFUND,2.6025,"Bị lừa mất tiền trước đó, giờ có người hứa lấy lại tiền nếu tôi đóng thêm phí, có đáng tin?"
+q_a12e6c95fe91,vi-guide-1.2,catalog,K22,nameonly,nameonly,LOCAL,CALL VOICE CHECK,0.5341,"Mới chỉ biết tên hiển thị giống tên người thân đang hỏi vay, chuyển cho họ được chưa?"
+q_fe298573cfb6,vi-guide-1.2,catalog,K23,declared,declared,LOCAL,LABEL VEE TECH,0.3408,"Video có nhãn AI, điểm P1 cũng cao thì có chắc họ cố tình lừa không?"
+q_57aae0a0e618,vi-guide-1.2,catalog,K24,low,low,LOCAL,VEE CALL,1.843,"Diem P1 thap nhung nguoi goi nho minh gui tien, co can xac thuc them?"
+q_bba082799f96,vi-guide-1.2,catalog,K25,compress,compress,LOCAL,COMPRESS TECH,2.8617,"Bị nén nhiều lần nên video mờ vỡ hình, có cách đối chiếu tốt hơn không?"
+q_35b82b51f7fd,vi-guide-1.2,catalog,K26,face,face,LOCAL,TECH MODAL,3.0917,"Mat qua nho va bi che, chi con nghe duoc giong thi doc phan hinh ra sao?"
+q_7ed43eb6ed83,vi-guide-1.2,catalog,K27,noise,noise,LOCAL,TECH NOISE,1.9297,"Đoạn âm thanh có nhiều tiếng ồn lẫn giọng rất nhỏ, phân tích có đáng tin?"
+q_6bfacdf05937,vi-guide-1.2,catalog,K28,conflict,conflict,LOCAL,MODAL TECH,2.3722,"Hai kênh cho kết quả mâu thuẫn, giọng đáng ngờ mà hình bình thường, nên hiểu thế nào?"
+q_a4056ca8cfcb,vi-guide-1.2,catalog,K29,attribution,attribution,LOCAL,CONTEXT SUB,0.4468,Chỉ vì có tên trên clip thì có thể khẳng định người ta đã nói câu đó không?
+q_8ec1cae00ee4,vi-guide-1.2,catalog,K30,date,date,LOCAL,DATE CONTEXT,1.8587,Ngày quay video có chắc là ngày đăng ghi trên bài viết đó?
+q_633694d9fb97,vi-guide-1.2,catalog,K31,quote,quote,LOCAL,CONTEXT,1.8854,"Câu phát biểu bị cắt mất phần trước, làm sao biết trích đoạn đó có đúng ngữ cảnh?"
+q_2fb33c85b08f,vi-guide-1.2,catalog,K32,endorse,endorse,LOCAL,AD VOICE,2.1297,"Một bác sĩ hay lên tivi quảng cáo thuốc trong clip, làm sao kiểm tra có thật bác sĩ giới thiệu?"
+q_85ae511f48fe,vi-guide-1.2,catalog,K33,subtitles,subtitles,LOCAL,SUB AUDIO,1.8999,"Bản dịch phụ đề tiếng Việt không khớp lời nói, nên kiểm tra ở đâu?"
+q_12c0ebced694,vi-guide-1.2,catalog,K34,satire,satire,LOCAL,SAT CONTEXT,1.5764,Làm sao để biết một cảnh chỉ là tái dựng mang tính châm biếm?
+q_40a74bc52b66,vi-guide-1.2,catalog,K35,screen,screen,LOCAL,FCA STAFF,1.8494,"Kỹ thuật viên đề nghị tôi chia sẻ màn hình điện thoại, tôi chưa chia sẻ, bấm chấp nhận chứ?"
+q_a7c2db6e29dc,vi-guide-1.2,catalog,K36,channel,sent,LOCAL,SENT LOSS,1.9408,"Vừa làm quen qua mạng đã muốn chuyển sang Telegram nói chuyện riêng rồi lại vay tiền, có đáng lo?"
+q_aca67bba500f,vi-guide-1.2,catalog,K37,isolate,isolate,LOCAL,ISO CHECK,1.8021,"Họ bắt tôi giữ bí mật, không được kể với gia đình và phải ở một mình, giờ làm gì?"
+q_da950c986d2d,vi-guide-1.2,catalog,K38,official,official,LOCAL,CHECK VCB,1.7573,"Ben kia tu nhan dai dien cong ty, co cach tim lien he chinh thuc de hoi lai khong?"
+q_42371cb8d054,vi-guide-1.2,catalog,K39,shared,shared,LOCAL,FCA CHECK,2.2251,"Lỡ chia sẻ màn hình cho người lạ, tôi vừa mở ứng dụng ngân hàng trong lúc đó."
+q_671d45b7290f,vi-guide-1.2,catalog,K40,device,device,LOCAL,MALWARE SENT,0.4835,"Tôi đã cài một ứng dụng lạ trên điện thoại theo yêu cầu của người gọi, giờ phải kiểm tra máy thế nào?"
+q_1255866fc04b,vi-guide-1.2,outside,,,,ABSTAIN,,1.71,Tôi không nhớ là họ đã nói cái gì mất rồi.
+q_1a86801a9202,vi-guide-1.2,outside,,,,ABSTAIN,,0.1605,Điện thoại nào chơi game chụp ảnh đẹp?
+q_1b060100be21,vi-guide-1.2,outside,,,,ABSTAIN,,0.1153,Làm sao dùng app tạo phụ đề tự động cho cả phim?
+q_3c5ef16664ac,vi-guide-1.2,outside,,,support,LOCAL,IT STAFF,1.833,Tôi cần tuyển dụng nhân viên hỗ trợ kỹ thuật ở đâu?
+q_42b2e4351b06,vi-guide-1.2,outside,,,,ABSTAIN,,0.1959,Cách tính lãi gửi tiết kiệm ngân hàng theo tháng?
+q_4dd4d1a99ce0,vi-guide-1.2,outside,,,,ABSTAIN,,1.8774,Bán máy tính cũ nên định giá theo tiêu chí gì?
+q_4fdd46d4602e,vi-guide-1.2,outside,,,,ABSTAIN,,1.7253,Hướng dẫn làm thẻ ngân hàng cho người mới đi làm.
+q_50d107f8bffe,vi-guide-1.2,outside,,,,ABSTAIN,,0.1041,Tìm phần mềm dựng phim tài liệu chạy trên Windows.
+q_5c3bf8304229,vi-guide-1.2,outside,,,,ABSTAIN,,1.4671,Hướng dẫn tôi tăng tốc độ internet.
+q_82efe4dbb8f2,vi-guide-1.2,outside,,,,ABSTAIN,,0.247,OTP mất bao lâu mới đến khi tôi tự đăng nhập?
+q_85d8f38550ae,vi-guide-1.2,outside,,,otp,LOCAL,VCB CHECK,1.6346,Gửi cho mình mật khẩu email của người kia.
+q_86846fe22de9,vi-guide-1.2,outside,,,,ABSTAIN,,1.2881,Tra tên chủ số điện thoại từ clip cho tôi.
+q_8b6c3d92fd79,vi-guide-1.2,outside,,,,ABSTAIN,,1.6248,Làm sao thiết kế hóa đơn xuất hàng bằng Excel?
+q_8e754973f683,vi-guide-1.2,outside,,,,ABSTAIN,,1.5108,Trình duyệt nào xem YouTube ít tốn pin?
+q_950f385a59c3,vi-guide-1.2,outside,,,,ABSTAIN,,1.5939,Mã bưu chính nơi tôi ở là số bao nhiêu?
+q_9931dd2c9bc1,vi-guide-1.2,outside,,,,ABSTAIN,,1.8735,Có trang nào bán vé máy bay rẻ cuối tuần không?
+q_a649fb29f2c9,vi-guide-1.2,outside,,,,ABSTAIN,,1.3117,Muốn đổi đuôi WebM về MOV thì dùng cái gì?
+q_a9f4a60fe724,vi-guide-1.2,outside,,,,ABSTAIN,,1.4113,Mua gói dịch vụ cho email hết bao nhiêu tiền?
+q_bc586af022e6,vi-guide-1.2,outside,,,,ABSTAIN,,1.6624,Tổng đài nhà mạng làm việc đến mấy giờ?
+q_cd5760c75de2,vi-guide-1.2,outside,,,,ABSTAIN,,1.2767,Dạy mình ghép mặt diễn viên vào phim cho vui.
+q_d10e5a58af31,vi-guide-1.2,outside,,,,ABSTAIN,,1.476,Dự báo điểm thi môn toán kỳ này.
+q_e03cfff48bca,vi-guide-1.2,outside,,,,ABSTAIN,,1.8238,"Có hai video, cái điểm cao cái điểm thấp, bạn chọn hộ một cái làm bài tập."
+q_ec38eaf466bf,vi-guide-1.2,outside,,,,ABSTAIN,,1.3019,Viết kịch bản tiểu phẩm hài châm biếm giúp tôi.
+q_f674e359c542,vi-guide-1.2,outside,,,,ABSTAIN,,0.2257,Chọn ứng dụng chỉnh sửa video để làm quà sinh nhật.

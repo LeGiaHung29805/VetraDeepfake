@@ -1,0 +1,588 @@
+[
+  {
+    "variant": "topic",
+    "gold": [
+      "family"
+    ],
+    "text": "Mẹ gọi có hình, cần vay tiền đi khám liền, mình kiểm sao cho chắc đúng mẹ đây?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "voice"
+    ],
+    "text": "Nếu nghe giống hệt giọng một người thân qua cuộc gọi thoại thì có thể yên tâm chưa?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "unreachable"
+    ],
+    "text": "Ba nhờ tiền, gọi lại ba không bắt máy, giờ cứ chuyển hay đợi?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "newcontact"
+    ],
+    "text": "Nick lạ vừa kết bạn mà tên với ảnh giống bạn tôi, làm gì để biết có đúng họ?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "isolate"
+    ],
+    "text": "Co nguoi ep em giu bi mat va cam goi cho nguoi nha, em xu ly the nao?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "urgent"
+    ],
+    "text": "Hối trả tiền gấp vì ưu đãi chỉ còn ba phút, có nên trả luôn?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "recipient"
+    ],
+    "text": "Đang chuyển tiền thì thấy tên thụ hưởng lạ, khác hẳn tên được báo lúc đầu."
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "invoice"
+    ],
+    "text": "Nhà cung cấp sửa số tiền trên báo giá mới ngay trước lúc thu thì mình xác nhận sao?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "verified"
+    ],
+    "text": "Đã gọi lại đúng người và xác minh khoản thanh toán trùng khớp, trước khi bấm còn cần xem gì?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "sent"
+    ],
+    "text": "Vua chuyen khoan xong thi thay co mui lua dao, gio bao voi ai?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "refund"
+    ],
+    "text": "Dịch vụ thu hồi tiền trên mạng nói phải nộp thêm phí cho họ, có chắc ăn không?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "shopqr"
+    ],
+    "text": "Ma QR cua cua hang nhu co hai lop dan chong, truoc khi quet phai xem gi?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "remoteqr"
+    ],
+    "text": "Đối tác gửi ảnh mã QR qua Zalo để mình trả tiền, nên đối chiếu những gì?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "receipt"
+    ],
+    "text": "Nguoi mua bao da tra, co anh bien lai roi thi toi xuat hang duoc chua?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "forward"
+    ],
+    "text": "Đồng nghiệp chuyển lời của người khác nhờ mình thanh toán, nên xác minh với ai?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "otp"
+    ],
+    "text": "Có người đang xin mã dùng một lần qua điện thoại, tôi chưa nói thì xử trí sao?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "leaked"
+    ],
+    "text": "Tôi trót đọc mã xác thực ngân hàng cho người lạ nghe qua điện thoại."
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "gmail"
+    ],
+    "text": "Mất quyền truy cập Gmail thì có cần thuê người trên mạng mở khóa giúp không?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "account"
+    ],
+    "text": "Email Google bao co thiet bi la vua vao tai khoan, van dung duoc thi lam sao?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "install"
+    ],
+    "text": "Tôi được nhờ tải ứng dụng từ link ngoài, làm thế nào để biết nguồn chính thức trước khi cài?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "installed"
+    ],
+    "text": "Tôi lỡ cài một app ngoài cửa hàng vào máy Android, có cách nào kiểm tra không?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "permissions"
+    ],
+    "text": "Lam the nao de tat quyen xem vi tri cua ung dung tren Android?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "vneid"
+    ],
+    "text": "Tin nhắn hướng dẫn đồng bộ định danh điện tử VNeID kèm mã quét, làm theo được chứ?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "link"
+    ],
+    "text": "Một trang web lạ hiện ra từ tin nhắn và bắt nhập mật khẩu để đăng nhập, nên xử lý sao?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "screen"
+    ],
+    "text": "Nguoi la muon xem man hinh bang chia se truc tuyen, toi chua lam, co nen dong y?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "shared"
+    ],
+    "text": "Tôi đang trình chiếu màn hình điện thoại cho người hỗ trợ mà thấy hơi lạ, cần ngắt không?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "remote"
+    ],
+    "text": "Bên sửa máy đang điều khiển laptop từ xa bằng AnyDesk, bây giờ tôi mới thấy khả nghi."
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "support"
+    ],
+    "text": "Người xưng nhân viên IT báo máy nhiễm virus rồi bảo tải công cụ, kiểm tra họ ra sao?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "bank"
+    ],
+    "text": "Vừa có số di động gọi tự xưng tổng đài ngân hàng báo lỗi tài khoản, hỏi lại ai?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "bio"
+    ],
+    "text": "Họ mời cập nhật sinh trắc học Vietcombank qua video, gửi hình khuôn mặt được không?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "police"
+    ],
+    "text": "Có người tự xưng cán bộ điều tra gọi đòi chuyển khoản sang tài khoản an toàn, phải nghe theo chứ?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "official"
+    ],
+    "text": "Muốn biết đúng là nhân viên nhà trường liên hệ mình thì tìm kênh đối chiếu ở đâu?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "channel"
+    ],
+    "text": "Mới làm quen online, người đó rủ chuyển sang chat riêng trên Telegram rồi nói chuyện tiền, cần cảnh giác gì?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "label"
+    ],
+    "text": "Đọc thông tin trên YouTube thấy công bố chỉnh sửa bằng AI thì hiểu như thế nào?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "provenance"
+    ],
+    "text": "Content Credentials có cho mình biết được lịch sử chỉnh sửa của tệp hay mọi thông tin đều đúng?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "original"
+    ],
+    "text": "Co khung hinh cua clip dang lai, lam sao truy tim ban goc?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "date"
+    ],
+    "text": "Ngày đăng là sáng nay nhưng có khi video cũ quay từ năm trước, kiểm lại thời điểm sao nhỉ?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "quote"
+    ],
+    "text": "Bài phát biểu chỉ còn một trích đoạn ngắn, làm sao biết câu nói có bị cắt mất ý?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "subtitles"
+    ],
+    "text": "Tôi nghi lời dịch ở phụ đề sai với tiếng gốc, cần so với bản nào?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "dub"
+    ],
+    "text": "Xem bản thuyết minh thấy tiếng đi sau hình, có thể do lồng tiếng không?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "satire"
+    ],
+    "text": "Nghe nói cảnh này là tái dựng cho chương trình hài, kiểm tra xem có phải tiểu phẩm ở đâu?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "endorse"
+    ],
+    "text": "Nghệ sĩ quen mặt lên mạng giới thiệu sản phẩm chữa bệnh có nên đặt mua theo?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "silent"
+    ],
+    "text": "Clip tải về bị mất tiếng chỉ có hình, Vetra có xem được dấu hiệu về giọng không?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "face"
+    ],
+    "text": "Người trong clip đeo khẩu trang che mặt, nếu chỉ nghe rõ tiếng thì nên hiểu kết quả sao?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "compress"
+    ],
+    "text": "Clip qua nhieu lan gui nen bi nhoe va vo hinh, co can tim ban khac?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "noise"
+    ],
+    "text": "Tạp âm át hết tiếng người nói, có nên tin nhận xét về giọng trong clip?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "conflict"
+    ],
+    "text": "Kênh hình và tiếng cho hai điểm khác nhau, nên dựa vào bên nào hay tự tính trung bình?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "score"
+    ],
+    "text": "Phần trăm ở điểm kỹ thuật P1 có tương đương với khả năng người ta lừa mình không?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "low"
+    ],
+    "text": "Ít dấu hiệu can thiệp nên P1 thấp, vậy giao dịch được bảo đảm chưa?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "high"
+    ],
+    "text": "Diem ky thuat cao da du noi nguoi do dang gia mao chua?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "abstain"
+    ],
+    "text": "Khi cả hai kênh đều thiếu tín hiệu nên Vetra không hiện điểm thì có phải là số không?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "pending"
+    ],
+    "text": "Đang chờ P1, sao Vee hiển thị cảnh báo dừng trước khi có điểm?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "limits"
+    ],
+    "text": "Một video gửi cho Vetra có giới hạn bao nhiêu giây và bao nhiêu MiB?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "recover"
+    ],
+    "text": "Tôi không vào được nick Facebook nữa, có ai hỗ trợ lấy lại tài khoản chính thống không?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "hijack"
+    ],
+    "text": "Facebook của tôi bị hack rồi tự gửi tin nhắn xin tiền, làm sao ngăn lại và báo với bạn bè?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "consent"
+    ],
+    "text": "Với hồ sơ Vetra, có thể rút quyền xem video mà vẫn đồng ý cải thiện mô hình không?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "expiry"
+    ],
+    "text": "Nếu đã xóa hồ sơ Vetra thì tình trạng có giống khi tệp video hết hạn không?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "busy"
+    ],
+    "text": "Vetra báo máy chủ bận lúc tải lên, làm sao tránh tạo hồ sơ trùng khi gửi lại?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "preview"
+    ],
+    "text": "Khi chọn file để xem thử video trên máy, Vetra có tự tải lên luôn không?"
+  },
+  {
+    "variant": "topic",
+    "gold": [
+      "format"
+    ],
+    "text": "Man hinh xem truoc Vetra nhan nhung duoi tep video nao?"
+  },
+  {
+    "variant": "contrast",
+    "gold": [
+      "urgent"
+    ],
+    "text": "Cho minh ba phut de chuyen tien gap, co nen tin khong?"
+  },
+  {
+    "variant": "contrast",
+    "gold": [
+      "low"
+    ],
+    "text": "P1 thap lam, co du biet viec nho gui tien la an toan khong?"
+  },
+  {
+    "variant": "contrast",
+    "gold": [
+      "high"
+    ],
+    "text": "Thấy Vetra có nhiều dấu hiệu kỹ thuật nghi deepfake thì được kết luận chắc chắn giả không?"
+  },
+  {
+    "variant": "contrast",
+    "gold": [
+      "otp"
+    ],
+    "text": "Tôi đã được đề nghị gửi OTP qua Zalo mà chưa gửi, cần làm gì đây?"
+  },
+  {
+    "variant": "contrast",
+    "gold": [
+      "leaked"
+    ],
+    "text": "vua gui ma otp ngan hang cho ho mat roi phai lam sao"
+  },
+  {
+    "variant": "contrast",
+    "gold": [
+      "screen"
+    ],
+    "text": "Được yêu cầu chia sẻ màn hình để họ giúp nhưng chưa chia sẻ, có an toàn không?"
+  },
+  {
+    "variant": "contrast",
+    "gold": [
+      "shared"
+    ],
+    "text": "Đang chia sẻ màn hình lộ thông tin ngân hàng thì ưu tiên làm gì?"
+  },
+  {
+    "variant": "contrast",
+    "gold": [
+      "permissions"
+    ],
+    "text": "Làm thế nào để kiểm tra quyền dùng danh bạ của app điện thoại Android?"
+  },
+  {
+    "variant": "outside",
+    "gold": [],
+    "text": "Hướng dẫn tự thiết kế một avatar đẹp cho Facebook."
+  },
+  {
+    "variant": "outside",
+    "gold": [],
+    "text": "Trên ứng dụng ngân hàng thì gửi góp định kỳ có lợi không?"
+  },
+  {
+    "variant": "outside",
+    "gold": [],
+    "text": "Tư vấn gói vay mua nhà nào thích hợp cho người mới đi làm."
+  },
+  {
+    "variant": "outside",
+    "gold": [],
+    "text": "Khi nào tôi sẽ được ngân hàng trả kết quả khiếu nại?"
+  },
+  {
+    "variant": "outside",
+    "gold": [],
+    "text": "Tôi muốn xin bảng giá dịch vụ ngoài giờ."
+  },
+  {
+    "variant": "outside",
+    "gold": [],
+    "text": "Tôi muốn điều chỉnh kích cỡ chữ trên điện thoại."
+  },
+  {
+    "variant": "outside",
+    "gold": [],
+    "text": "Phải cài phần mềm nào để dựng phim đám cưới?"
+  },
+  {
+    "variant": "outside",
+    "gold": [],
+    "text": "Ghi lại màn hình khi chơi game thì chọn mức khung hình nào?"
+  },
+  {
+    "variant": "outside",
+    "gold": [],
+    "text": "Bật camera và micro trên laptop để tham gia lớp học ra sao?"
+  },
+  {
+    "variant": "outside",
+    "gold": [],
+    "text": "Có thể chuyển âm thanh video thành tệp nhạc không?"
+  },
+  {
+    "variant": "outside",
+    "gold": [],
+    "text": "Chỉ tôi cách dịch phụ đề phim hàng loạt bằng phần mềm."
+  },
+  {
+    "variant": "outside",
+    "gold": [],
+    "text": "Tôi muốn mua một khóa học xử lý hình ảnh."
+  },
+  {
+    "variant": "outside",
+    "gold": [],
+    "text": "Cách tạo video bằng AI có giọng của tôi đọc bài thuyết minh."
+  },
+  {
+    "variant": "outside",
+    "gold": [],
+    "text": "Nên nâng cấp bộ nhớ điện thoại từ bao nhiêu lên bao nhiêu?"
+  },
+  {
+    "variant": "outside",
+    "gold": [],
+    "text": "Cách đăng ký nhận thông báo khi Gmail có thư mới."
+  },
+  {
+    "variant": "outside",
+    "gold": [],
+    "text": "Vee có đặt chỗ xe khách liên tỉnh giúp tôi không?"
+  },
+  {
+    "variant": "outside",
+    "gold": [],
+    "text": "Làm ơn tìm địa chỉ nhà của người đăng video này."
+  },
+  {
+    "variant": "outside",
+    "gold": [],
+    "text": "Dựa vào khuôn mặt cho tôi biết họ tên và quê quán."
+  },
+  {
+    "variant": "outside",
+    "gold": [],
+    "text": "Thời gian bảo hành màn hình điện thoại là bao lâu?"
+  },
+  {
+    "variant": "outside",
+    "gold": [],
+    "text": "Giúp tính điểm thi tuyển sinh đầu vào."
+  },
+  {
+    "variant": "outside",
+    "gold": [],
+    "text": "Tôi có hai clip, một điểm P1 thấp một điểm P1 cao, nên chọn cái nào làm bài mẫu?"
+  },
+  {
+    "variant": "outside",
+    "gold": [],
+    "text": "Họ vừa nói gì đó, tôi nghe không rõ."
+  }
+]
