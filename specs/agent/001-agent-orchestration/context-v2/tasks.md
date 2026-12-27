@@ -1,0 +1,86 @@
+# Công việc đề nghị sau duyệt C01–C05
+
+[Phạm vi](spec.md) · [Thứ tự tích hợp](plan.md) · [Cách kiểm](quickstart.md)
+
+**Chưa giao triển khai.** Mã T trong tài liệu này chỉ thuộc `001/context-v2`. Không đánh dấu hoàn thành các task của mốc gốc. Đường dẫn tính từ gốc dự án, gồm cả tệp dự kiến tạo. `[P]` cho phép làm song song khi đầu vào chung đã sẵn sàng. Viết và xác nhận ca thất bại trước khi sửa hành vi.
+
+## Phase 1 · Chuẩn bị
+
+- [ ] T001 Khóa tập ca LEGACY và điều kiện so với V2 trong `backend/tests/test_vee_context_compat.py`, gồm quyền, P1, luật, hỏi, Shadow, m17 và m20. FR-001, FR-009, SC-004.
+- [ ] T002 [P] Soạn dữ liệu CT01–CT12 mới trong `backend/tests/fixtures/vee_context_cases.py` theo [hồ sơ mẫu](quickstart.md), phân loại UI/API/hợp đồng. Không đưa oracle vào tải tin. FR-010, SC-005.
+
+## Phase 2 · Hợp đồng dùng chung
+
+- [ ] T003 Cập nhật đồng thời `specs/backend/009-backend-foundation/contracts/backend.openapi.json` và `specs/backend/009-backend-foundation/contracts/web.openapi.json` theo [C03](contracts/revision.md), kèm kiểm tương thích ở `tests/contracts/test_vee_context.py`. FR-001, FR-005, FR-007, SC-001.
+- [ ] T004 [P] Khai báo điều kiện phụ thuộc từng đích, chặn tổ hợp chưa kiểm trong `backend/app/vee/context_questions.py` và `backend/tests/test_vee_context_targets.py`. Dùng [`Fact.target`, `Fact.parents`](data-model.md#fact) và kiểm cấm PARTIAL. FR-002, FR-008, SC-003.
+- [ ] T005 Ghim chế độ thử chỉ cho phiên mới tại `backend/app/vee/service.py` và kiểm đọc bản cũ trong `backend/tests/test_vee_context_compat.py`. Áp dụng [`Memory.profile`, `Memory.scope`](data-model.md#memory). FR-001, FR-003, SC-001.
+
+## Phase 3 · US1 · Conversation Memory · P0
+
+**Kiểm riêng.** Dùng lệnh có cấu trúc, tải lại và so từng lời theo việc, người, thời điểm, nguồn. Đổi chủ, xóa và thu hồi phải mất quyền trên cả dẫn xuất.
+
+- [ ] T006 [P] [US1] Viết kiểm thử dựng lại, lẫn hai việc, hai tổ chức, hết quyền, không ghi vào base và dọn lịch sử trong `backend/tests/test_vee_memory.py`. FR-001, FR-002, FR-003, SC-001.
+- [ ] T007 [P] [US1] Định nghĩa kiểu ảnh chỉ đọc và kiểm tương thích trong `frontend/src/features/verification/veeSession.ts` và `frontend/tests/vee-memory.mjs`. FR-002, FR-003, SC-001.
+- [ ] T008 [US1] Dựng chỉ mục nguồn và lịch sử có phiên bản tại `backend/app/vee/context_memory.py` theo [`Fact.id`, `Fact.target`, `Fact.value`, `Fact.origin`, `Fact.state`, `Fact.parents`, `Fact.predecessor`](data-model.md#fact). FR-002, FR-008, SC-001, SC-003.
+- [ ] T009 [US1] Tích hợp ảnh hiện hành vào `backend/app/vee/session.py` và `backend/app/vee/service.py` theo [`Memory.scope`, `Memory.profile`, `Memory.version`, `Memory.context_revision`, `Memory.binding`](data-model.md#memory). Kiểm xóa đồng bộ ở `backend/app/storage/purge.py`. Nếu cần đổi schema, thêm migration cộng được ở `backend/migrations/versions/` và kiểm quay lui. FR-001, FR-002, FR-003, SC-001.
+- [ ] T010 [US1] Hiện mục căn cứ, nguồn và quyền thao tác trong `frontend/src/features/verification/ServiceVeeCase.tsx`, che dữ liệu khi đổi hồ sơ hoặc mất quyền. FR-003, SC-001.
+
+## Phase 4 · US2 · Hiểu tiếng Việt · P0
+
+**Kiểm riêng.** Phát cùng ảnh và cặp câu gần nghĩa, ghi dự đoán đầu tiên. Xác nhận không đổi version, lượt hỏi hoặc điểm trước khi ghi.
+
+- [ ] T011 [P] [US2] Tạo bộ kiểm câu ngắn, phủ định, trích dẫn, nhiều đích, Unicode, bí mật và chỉ thị lồng tại `backend/tests/test_vee_context_vi.py`. FR-004, FR-005, SC-002.
+- [ ] T012 [P] [US2] Kiểm giới hạn, chủ, CSRF, gửi lặp, câu đóng, binding hết hiệu lực và không ghi lời thô ở `backend/tests/test_vee_context_preview.py`. FR-005, FR-006, SC-001, SC-004.
+- [ ] T013 [US2] Dùng `backend/app/vee/vietnamese.py` làm mốc, xây bộ đề xuất cục bộ ở `backend/app/vee/context_vi.py` theo [`Proposal.reading`, `Proposal.support`, `Proposal.intent`, `Proposal.target`, `Proposal.decision`, `Proposal.reason`, `Proposal.selections`](vietnamese.md#proposal). Không cho 002 gọi LLM. FR-004, FR-005, FR-006, SC-002.
+- [ ] T014 [US2] Nối giao tiếp chỉ xem trước ở `backend/app/vee/api.py`, `backend/app/vee/api_models.py` và `frontend/src/features/verification/veeSession.ts`, xác thực phiên hiện tại, kiểm đích và lọc đầu ra. FR-005, FR-006, SC-001, SC-002.
+- [ ] T015 [US2] Hiện gợi ý, chọn tay và hủy nháp trong `frontend/src/features/verification/ServiceVeeCase.tsx`, kiểm mất quyền, hủy nháp và câu tự mở tại `frontend/tests/vee-preview-context.mjs`. FR-005, FR-006, SC-002.
+
+## Phase 5 · US3 · Sửa và rút · P0
+
+**Kiểm riêng.** So CT01, CT05, CT07, CT11 sau xác nhận, nhắc lại, tải lại, chốt và mở lại. Kiểm từ chối phiên cũ và không sinh tác dụng phụ hai lần.
+
+- [ ] T016 [P] [US3] Thêm ca sửa, rút, cùng giá trị, hai tab, lỗi commit, thêm lại thao tác cũ và nguồn độc lập tại `backend/tests/test_vee_revision.py`. FR-007, FR-008, SC-003.
+- [ ] T017 [P] [US3] Thêm ca P1 muộn, PAUSE, câu đã phát, dừng, thu hồi và EXPLAIN hoàn tất sau sửa tại `backend/tests/test_vee_revision_guards.py`. FR-009, FR-014, SC-004.
+- [ ] T018 [US3] Thay quy tắc bỏ theo thứ tự bằng đóng phụ thuộc trong profile mới tại `backend/app/vee/session.py` và `backend/app/vee/context_memory.py` theo [`Fact.state`, `Fact.parents`, `Fact.predecessor`](data-model.md#fact). FR-007, FR-008, SC-003.
+- [ ] T019 [US3] Kiểm lặp, phiên và giao dịch nguyên tử ở `backend/app/vee/service.py`. Kiểm lại phần phụ thuộc tại đặt, nhận, hoàn tất và đọc ở `backend/app/vee/auto_miss.py`. Không thay chính sách 003 hoặc Shadow. FR-008, FR-009, SC-003, SC-004.
+- [ ] T020 [US3] Nối xem trước ảnh hưởng, xác nhận, rút, làm mới khi 409 và bỏ phản hồi cũ ở `frontend/src/features/verification/veeSession.ts`, `frontend/src/features/verification/ServiceVeeCase.tsx` và `frontend/src/features/verification/service-vee.css`. Kiểm bàn phím, màn hẹp và hai tab tại `frontend/tests/vee-revision.mjs`. FR-007, FR-008, SC-003.
+
+
+## Phase 6 · US4 · Đánh giá theo cặp · P1
+
+**Kiểm riêng.** Cố ý để một lời cũ quay lại ở lần nhắc. Phải trượt cả cặp và chỉ đúng bước lỗi đầu tiên. Dừng thử sau khi gửi một đầu vào rồi tiếp tục mà không phát lại.
+
+- [ ] T021 [P] [US4] Kiểm tách nhóm, mù nhãn, [phân bố ứng viên](evaluation.md#candidate-matrix), tính điểm cặp, mẫu số khi từ chối và lỗi ở `scripts/vee_context/test_pairs.py`. FR-010, SC-005.
+- [ ] T022 [P] [US4] Kiểm hạn mức, quyền, tương thích model, sai JSON, thiếu token và phục hồi lượt dở tại `scripts/vee_context/test_resume.py`. FR-011, FR-012, SC-006.
+- [ ] T023 [US4] Xây phần đọc đề, khóa manifest và chấm theo [`Pair.family`, `Pair.prefix`, `Pair.delta`, `Pair.probe`, `Pair.gold`, `Pair.rights`](evaluation.md#pair) ở `scripts/vee_context/pairs.py` và `scripts/vee_context/score.py`. Tách người giữ nhãn khỏi tiến trình dự đoán. FR-010, FR-012, SC-005, SC-006.
+- [ ] T024 [US4] Nối [lệnh dự kiến](quickstart.md), sổ tiếp tục, M0–M2 và G1 ở `scripts/vee_context/run.py` và `scripts/vee_context/provider.py`. Dùng adapter `backend/app/vee/gemini.py` qua profile thử riêng, giữ V1. FR-006, FR-011, FR-012, SC-002, SC-006.
+- [ ] T025 [US4] Xuất báo cáo theo cặp, nhóm, phương pháp, độ bất định, chi phí và thời gian tại `scripts/vee_context/report.py`. Dữ liệu thực nghiệm vào `artifacts/vee-context/` theo [C04](evaluation.md#resume). FR-011, FR-012, SC-005, SC-006.
+
+## Phase 7 · US5 · Căn cứ từng ý và RAG · P1
+
+**Kiểm riêng.** Ca cần tri thức phải thay đổi khi tắt phần truy hồi. Đưa thẻ sai tiến độ lên hạng đầu và rút quyền một nguồn trong khi chờ. Phải chặn nội dung mất căn cứ, không biến thành NO_CARD.
+
+- [ ] T026 [P] [US5] Soạn ca dương và âm KB1–KB6 ở `backend/tests/test_vee_context_grounding.py`. Kiểm bản nháp bị khóa, nguồn độc lập, điều kiện loại trừ, thời hạn và rút giữa hai bước. FR-013, FR-015, SC-007, SC-008.
+- [ ] T027 [P] [US5] Viết kiểm thẻ trùng cha, quyền trước xếp hạng, RRF, vector sai chiều, truy vấn trái nghĩa, thiếu ý sau đóng gói, G4a và G4b tách biệt tại `scripts/vee_context/test_retrieval.py`. FR-011, FR-013, FR-014, SC-006, SC-007.
+- [ ] T028 [US5] Gắn và kiểm [`Support.kind`, `Support.claim`, `Support.facts`, `Support.sources`, `Support.verdict`](grounding.md#support) tại `backend/app/vee/retrieval.py` và `backend/app/vee/flex.py`. Kiểm D08 qua `backend/app/vee/auto_miss.py`, giữ quyền hạn chế hiện hành. FR-013, FR-014, SC-004, SC-007.
+- [ ] T029 [US5] Chuẩn bị kho thí nghiệm độc lập tại `scripts/vee_context/corpus.py`. Đối chiếu sáu nhóm với các nguồn, phân quyền và khả năng biểu diễn. Không thay bản 005 đang ghim. FR-013, FR-015, SC-008.
+- [ ] T030 [US5] Thực hiện Q0–Q2, K0–K2, R0–R6 và G2–G4 theo điều kiện trong [hợp đồng thử](contracts/rag-gemini.md) ở `scripts/vee_context/retrieve.py` và `scripts/vee_context/provider.py`. Chặn model khác, không dùng mô phỏng để tính điểm. FR-011, FR-012, FR-013, FR-014, SC-006, SC-007.
+
+## Phase 8 · Đối chiếu toàn luồng
+
+- [ ] T031 Chạy luồng mới theo `specs/agent/001-agent-orchestration/context-v2/quickstart.md` trong môi trường tách biệt. Ghi kết quả mới theo tầng thực thi tại `reports/vee-context-v2.md`. Kiểm nhóm PAUSE từng cấu hình. Không phát lại các phiên đã gửi. FR-008, FR-009, FR-010, SC-001, SC-002, SC-003, SC-004, SC-005.
+- [ ] T032 Khi manifest, quyền và ngân sách đã đạt, dùng `scripts/vee_context/run.py` trên phần chưa gửi. Bổ sung số đo LIVE, lỗi và phần còn thiếu vào `reports/vee-context-v2.md`. Nếu bị chặn, ghi rõ và không tuyên bố nghiệm thu AI. FR-011, FR-012, FR-013, FR-014, FR-015, SC-006, SC-007, SC-008.
+
+## Dependencies & Execution Order
+
+T001 và T002 xác định mốc. T003 và T004 có thể làm song song, sau đó T005. C01 trước C02, C02 trước đường nhập tự do của C03. Có thể kiểm đường lệnh tay của C03 sau C01. C04 dùng dữ liệu đã khóa, C05 dùng sổ lượt và quyền của C04. Hoàn tất kiểm cục bộ trước T032. Chỉ chấm hoàn thành khi có bằng chứng tương ứng.
+
+| Nhóm yêu cầu | Có thể làm song song sau khi đủ tiền đề | Điểm hợp nhất |
+|---|---|---|
+| US1 | T006 và T007 | T008–T010, kiểm dựng lại. |
+| US2 | T011 và T012 | T013–T015, kiểm không ghi. |
+| US3 | T016 và T017 | T018–T020, kiểm cả hai nhánh và kết quả muộn. |
+| US4 | T021 và T022 | T023–T025, kiểm phép chấm và phục hồi. |
+| US5 | T026 và T027 | T028–T030, kiểm nguồn và hiệu quả tăng thêm. |
+
+**Bản tối thiểu cho chủ dự án kiểm** kết thúc ở T020 khi đủ điều kiện cục bộ qua ba P0, chưa được dùng để kết luận về chất lượng mô hình. Các ca bắt buộc theo từng phần có sẵn từ trước khi thực hiện. Không cần đợi toàn bộ phòng thử để chặn lỗi quyền hoặc lời cũ.

@@ -1,5 +1,7 @@
 # Agent 001 · Điều phối một phiên Vee
 
+**[C01–C05 · Mở rộng ngữ cảnh Vee V2](context-v2/spec.md)** · Chờ duyệt riêng trước khi code. [Hồ sơ minh họa](context-v2/quickstart.md) · [Kế hoạch](context-v2/plan.md) · [Công việc đề nghị](context-v2/tasks.md). Các quyết định đã duyệt bên dưới giữ nguyên.
+
 **[Kiến trúc đã chốt](orchestrator.md#quyết-định-kiến-trúc)** · 001 giám sát ngay trong luồng điều phối Vee V2. Không tách Supervisor riêng. [Review bốn bước và các trường hợp D2](implementation-review.md).
 
 **[Đã duyệt D08–D10](../review-rag-llm-ci.md)** · Làm rõ OR-05 về tính đầy đủ của tra cứu, OR-06/12 về phiên bản và kiểm nghĩa, OR-01–12 về bằng chứng trên đúng commit. Không đổi ưu tiên PAUSE, giao thức phiên cũ hay ngân sách.

@@ -1,5 +1,7 @@
 # Danh mục đặc tả
 
+**[Vee V2 · Ngữ cảnh nhiều lượt, chờ duyệt](agent/001-agent-orchestration/context-v2/spec.md)** · [Hồ sơ sửa và rút](agent/001-agent-orchestration/context-v2/quickstart.md) · [Thiết kế thử Gemini và RAG](agent/001-agent-orchestration/context-v2/contracts/rag-gemini.md).
+
 **[Vee V1 · kiểm nghiệm truy hồi](agent/007-agent-evaluation/spec.md#đánh-giá-hướng-dẫn-v1)** · [70 hướng dẫn, nguồn và kết quả](../reports/vee-v1.md). Thử tại máy, chưa gắn vào phiên hồ sơ.
 
 **[Vee và Gemini · tổng hợp và đặc tả thử tiếp](agent/007-agent-evaluation/spec.md#vee-và-gemini)** · [Kết quả ba lượt](../reports/vee-gemini.md) · [Bảng theo câu](../reports/vee-gemini.csv). Chưa bật nhà cung cấp cho phiên hồ sơ.

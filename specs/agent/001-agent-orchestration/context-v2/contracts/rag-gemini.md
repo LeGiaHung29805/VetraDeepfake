@@ -1,0 +1,136 @@
+# Thử ngữ cảnh với Gemini 3.6 Flash và Gemini Embedding 2
+
+[C02](../vietnamese.md) · [C04](../evaluation.md) · [C05](../grounding.md) · [D08](../../../005-agent-knowledge-base/retrieval-contract.md) · [D09](../../../006-agent-response-templates/generation-contract.md)
+
+**Câu hỏi cần trả lời.** Với cùng câu “vậy giờ sao?”, hệ thống có lấy đúng trạng thái mới nhất không? Khi đã có trạng thái đúng, embedding có tìm được căn cứ tốt hơn tìm từ khóa không? Khi đã có căn cứ đúng, Gemini có hiểu hoặc diễn đạt tốt hơn đường cục bộ không? Tách ba phép so để không quy mọi thay đổi cho mô hình.
+
+## Quyền dữ liệu và mô hình
+
+| Làn | Đầu vào được phép | Đầu ra và quyền ghi |
+|---|---|---|
+| V2 cục bộ | Ảnh hiện hành của chủ tại dịch vụ Vee, câu ngắn đã lọc và kho 005 ghim đúng quyền | Luật, chọn tay, thẻ và đường dự phòng đã duyệt. Không gọi Gemini bằng nội dung hồ sơ, kể cả để tạo vector. |
+| Thử thuật toán tại máy | Ca tổng hợp, bộ hồi quy và kho hợp lệ cho từng mục đích | Kết quả thử riêng. Không chuyển quyền dùng nội bộ thành quyền xuất. |
+| Thử thật qua Gemini sau duyệt | Chỉ bộ tổng hợp mới đã duyệt gửi cho đúng nhà cung cấp, đúng mục đích, theo danh sách hash từng đầu vào, câu truy vấn và đoạn tri thức. Dùng vai giả, nhãn tạm, văn bản tự soạn, không có dữ liệu cá nhân. | Mỗi lời gọi chỉ cho một nhiệm vụ. Mã kết quả và số đo vào sổ thử. Không có quyền tool, ghi phiên, quyết định 003 hoặc cấp EXPLAIN. |
+
+**Mặc định không gửi.** Không gửi TEST_R8, nguồn hạn chế, câu nháp thật, tệp, âm hình, ID thật, lịch sử, nhãn chuẩn, đường dẫn, tài liệu bài giảng, nhật ký hoặc nội dung V1 chỉ được dùng cục bộ. Nguồn công khai chưa đủ điều kiện gửi. Phải kiểm mục đích riêng cho lập chỉ mục, gửi tới embedding, gửi tới model sinh và hiển thị. Đầu vào dẫn xuất từ nguồn cấm cũng bị chặn. Chỉ dùng tập giao quyền khi so các phương pháp. Báo riêng phần bị loại. Với Q1, Q2 và các gói sau xếp hạng, dựng trước danh sách biến thể được gửi từ bộ mã hữu hạn và mẫu cố định. Kiểm hash của đúng nội dung cuối trước mỗi lần ra mạng. Không tự thêm đầu ra mới của model vào danh sách đã duyệt. Nếu không khớp, dừng bước đó và giữ lý do.
+
+| Thiết lập đề nghị | Giá trị và điều kiện |
+|---|---|
+| `VETRA_GEMINI_MODEL` | [`gemini-3.6-flash`](https://ai.google.dev/gemini-api/docs/models/gemini-3.6-flash) cho hiểu, viết lại có kiểm soát và sinh thử. Không dùng alias `latest`. |
+| `VETRA_GEMINI_EMBEDDING` | [`gemini-embedding-2`](https://ai.google.dev/gemini-api/docs/models/gemini-embedding-2). Đề nghị khởi đầu 768 chiều. Cả hai phía phải cùng họ, bản, số chiều và quy ước đầu vào tương ứng. |
+| `GEMINI_API_KEY` | Chỉ tiến trình thử ở máy chủ đọc từ nơi giữ bí mật. Không đặt trong file mẫu có giá trị, UI, URL, console, trace, prompt, cache, sổ chạy hoặc Git. Thiếu khóa dừng làn thật. |
+| Điều kiện bật đề nghị | `VETRA_CONTEXT_LAB` mặc định tắt. Cần thêm manifest quyền hợp lệ, hạn mức lượt và USD dương được chủ cấp cho đợt thử. Thiếu bất kỳ điều kiện nào thì BLOCKED. Không bật trong CI thông thường. |
+
+[Adapter V1](../../../../../backend/app/vee/gemini.py) đang ràng buộc mô hình sinh khác và bảng giá cũ. Sau duyệt, thêm profile thử riêng có kiểm tra, không chỉ thay tên biến và coi đã chạy. Bắt đầu bằng [Models API](https://ai.google.dev/api/models) để kiểm mã, phiên bản và phương thức `generateContent`, `embedContent` thực tế với dự án được cấp quyền. Đối chiếu [modelVersion khi có](https://ai.google.dev/api/generate-content) với bản đã khóa. Ghi cả tên cấu hình lẫn tên/bản thực tế. Nếu không chứng minh được tương thích hoặc bị thay bản, dừng so sánh, giữ dấu vết lần gọi đã phát. Không tự chuyển model, dịch vụ, vùng hoặc giá.
+
+## Hai đầu vào khác nhau
+
+**Để hiểu.** Một phát ngôn tổng hợp và tối đa tám mã đã xác nhận có liên quan, câu hiện hành, danh sách đích có thể sửa và mã được phép. Chỉ gồm trạng thái mà hệ thống thật được thấy tại thời điểm đó. Không đưa câu trả lời đúng, lượt tương lai hay lý do phân nhánh. Đầu ra là [Proposal](../vietnamese.md#proposal) tạm, không nối đường ghi.
+
+**Để truy hồi.** Chỉ khi đích đã được xác định và có căn cứ hợp lệ, tạo truy vấn độc lập từ ảnh hiện tại theo thứ tự cố định. Dùng ý định hỏi, loại việc, người, yêu cầu, tiến độ còn hiệu lực, kênh kiểm tra, điều kiện loại trừ và giới hạn. Không dùng lịch sử thô. Không lấy cụm “đã chia sẻ” từ câu rút làm tín hiệu dương. Câu hiện tại chỉ cung cấp nhu cầu tìm hiểu, không tự thêm sự kiện.
+
+| Cùng câu “Vậy giờ sao?” | Truy vấn chuẩn hóa minh họa | Bộ lọc bắt buộc |
+|---|---|---|
+| Chủ xác nhận đang chuẩn bị | Hướng dẫn khi được yêu cầu chia sẻ màn hình, đang chuẩn bị, chưa chia sẻ | Không dùng hướng dẫn dành riêng cho đã chia sẻ. |
+| Chủ rút tiến độ | Hướng dẫn khi được yêu cầu chia sẻ màn hình, chưa có thông tin tiến độ | Không suy đã làm hoặc chưa làm. |
+| Chủ đã chia sẻ và còn căn cứ | Hướng dẫn sau khi đã chia sẻ màn hình theo yêu cầu | Không lấy hướng dẫn chỉ dùng trước khi thực hiện. |
+| Còn hai việc khả dĩ | Không tạo truy vấn gộp | Chọn việc bằng giao diện của phiên. |
+
+Mốc đối chứng `Q0` chỉ có câu cuối. `Q1` ghép có cấu trúc như trên. `Q2` dùng Gemini viết lại có giới hạn trên ca tổng hợp, chỉ sau khi có Q1. Q2 trả danh sách mã ý được chọn từ Q1 và nhu cầu, Vee kết xuất thành câu theo từ điển đã khóa. Không tự thêm từ chỉ hoàn tất, vai, tiền, thời điểm hoặc lời khuyên. Nếu thiếu điều kiện cần hoặc thêm ý, từ chối Q2 và ghi rõ lần dự phòng Q1. Không tạo câu trả lời giả định để làm truy vấn.
+
+
+## Chuẩn bị kho và thuật toán truy hồi
+
+**Ngoại tuyến.** Tách đơn vị theo một tình huống và điều kiện áp dụng. Mỗi mục gồm khóa bản, nhóm quyền, tiêu đề, việc, giai đoạn, điều kiện cần/cấm, phạm vi, ý bắt buộc, ID đoạn hỗ trợ, họ nguồn và thời hạn. Kiểm quyền trước khi đọc nội dung. Tách kho theo quyền và bản phát hành. Không dựng chỉ mục chung từ tài liệu bị chặn rồi lọc kết quả sau.
+
+- **K0 nguyên mục** giữ tiêu đề, tình huống, điều kiện, ngoại lệ và các bước đã duyệt. Đây là mốc chính.
+- **K1 con tìm, cha đối chiếu** tách theo từng ý trọn nghĩa. Mỗi con lặp chủ thể, thao tác, cực tính, tiến độ và điều kiện áp dụng cần thiết. Khi khớp, mở rộng đúng cha còn quyền. Gộp theo mã cha trước xếp hạng, lấy điểm con cao nhất mỗi nhánh. Tránh cha nhiều con chiếm hết top-k.
+- **K2 mô tả có cấu trúc** thêm tiêu đề và các nhãn ngữ cảnh do người duyệt viết vào K0. Không dùng mô hình tự bịa bối cảnh. Không cắt ngang phủ định, mệnh đề “nếu” hoặc điều kiện dừng. Thử tách theo nghĩa ở các mục dài nhiều điều kiện khi K0/K1 cho thấy có lỗi. Chưa cần phân cụm tự động, HyDE, đồ thị hay ANN.
+- Đối chiếu K0, K1 và K2 trên cùng nhãn gốc. Đo độ phủ điều kiện, tỷ lệ ý mất ngoại lệ, trùng cha, Hit@3 sau đóng gói, số vector, token, P95 và chi phí xây lại. Chỉ đổi nếu giữ đủ nghĩa và cải thiện phép đo khóa trước. Mục quá dài để giữ trọn điều kiện phải quay lại khâu biên soạn.
+
+**Khi tra.** Lấy tập ứng viên còn quyền và đúng bản, đối tượng, thao tác, thời điểm, tiến độ, điều kiện cần/cấm và loại hành động của 003 **trước** xếp hạng. Đối chiếu đúng kho hiện hành của từng làn. Đối chứng 005 xác định điều kiện được phép dùng và lý do không có thẻ. Điểm tìm kiếm chỉ xếp hạng ứng viên đã qua hàng rào này. Với thử nghiệm đo truy hồi thuần, báo thêm kết quả trên kho đủ quyền nhưng chưa áp bộ lọc nghiệp vụ, không đưa đầu ra đó lên giao diện.
+
+| Mã | Phép so đã khóa cho vòng đầu |
+|---|---|
+| R0 | [005 hiện hành](../../../005-agent-knowledge-base/retrieval-contract.md) theo điều kiện và ưu tiên, cùng tập mục có ánh xạ hợp lệ. Đánh dấu không áp dụng nếu không có ánh xạ, công bố mẫu số chung. |
+| R1 | [Cách tra V1 tại máy](../../../../../backend/app/vee/guide_search.py) trên bản chuyển đổi cùng tập dữ liệu. Giữ cấu hình hiện tại, ghi rõ bước chặn riêng. |
+| R2 | BM25 với `k1=1.2`, `b=0.75`, NFC, chữ thường, giữ dấu, từ phủ định và cụm nghiệp vụ. Thử thêm trường không dấu hoặc bộ ba ký tự trên dev riêng. |
+| R3 | Dense cosine tìm chính xác trên vector đã chuẩn hóa. Không dùng chỉ mục xấp xỉ cho tập nhỏ. |
+| R4 | Hybrid RRF. Lấy 10 cha khác nhau mỗi nhánh R2 và R3. Hạng từ 1. Điểm một cha bằng tổng `1/(60 + hạng)` cho các nhánh có cha đó. Vắng mặt đóng góp 0. |
+| R5 | Mốc phối điểm V1, 65% dense và 35% điểm cục bộ theo đúng hàm đã khóa. Không cộng trực tiếp BM25 thô vào cosine. |
+| R6 | Chỉ thử sau khi R4 tìm đủ ứng viên mà xếp sai thứ tự. Gemini chọn lại từ tối đa 5 ID đã qua điều kiện, hoặc từ chối. Chỉ trên tập tổng hợp được phép, không cấp quyền chọn thẻ thật. |
+
+**Kiểm bằng tay RRF.** Nếu A hạng 1 ở R2 và 4 ở R3, B hạng 2 ở cả hai nhánh thì A được `1/61 + 1/64 ≈ 0,032018`, B được `2/62 ≈ 0,032258`. B đứng trước A. Nếu B đã mất quyền, phải loại trước khi lập cả hai bảng hạng. Khi hòa điểm, dùng ưu tiên nghiệp vụ có sẵn rồi mã mục ổn định. Trọng số không vượt qua điều kiện chặn.
+
+**Ngưỡng và đóng gói.** Trên dev, chọn ngưỡng điểm tối thiểu và chênh lệch hạng 1–2 riêng từng phương pháp từ các phân vị quan sát, ưu tiên đạt precision và điều kiện từ chối rồi tối đa recall. Nếu chỉ một ứng viên, vẫn cần qua ngưỡng điểm. Trường hợp rỗng hoặc hòa khác nghĩa thì từ chối xếp tự động. Khóa cả cách chuẩn hóa, cách hòa, độ sâu và ngưỡng trước tập kín. Báo so sánh thô và so sánh sau cùng hàng rào. Không có ngưỡng hợp lệ thì giữ R0. Điểm thấp, timeout hoặc top-k rỗng không chứng minh NO_CARD.
+
+Đưa tối đa 3 cha liên quan vào gói đánh giá, tổng tối đa 1.200 token theo bộ đếm đã ghi phiên bản. Bỏ trùng ý và nguồn sao chép, giữ toàn bộ điều kiện và ngoại lệ, kiểm lại căn cứ sau khi giới hạn dung lượng. Không đủ chỗ cho ý bắt buộc thì trả thiếu căn cứ. Không dùng gói này làm payload FLEX_V1. Quyết định hiển thị thẻ thật vẫn theo 005.
+
+## Gemini Embedding 2
+
+Theo [hướng dẫn embedding của Google](https://ai.google.dev/gemini-api/docs/embeddings), dùng tiền tố truy vấn và tài liệu khác nhau cho tác vụ tìm kiếm. Mỗi đầu vào logic có một Content riêng. Nếu dùng lô thì phải đối chiếu thứ tự, số lượng và ID nội bộ, không ghép nhiều văn bản thành một vector.
+
+```text
+task: search result | query: Hướng dẫn khi được yêu cầu chia sẻ màn hình, chưa có thông tin tiến độ
+title: Yêu cầu chia sẻ màn hình | text: Tình huống có yêu cầu chia sẻ, chưa biết người dùng đã thực hiện hay chưa.
+```
+
+Kiểm đúng 768 số hữu hạn, chuẩn L2 dương, chuẩn hóa trước cosine dù nhà cung cấp đã chuẩn hóa. Với ca kiểm, hai câu giống nhau phải khớp trong sai số số học của cùng bản. Có ca gần từ mà trái nghĩa và ca khác chữ cùng nghĩa. Thử 1.536 hoặc 3.072 chiều trên dev chỉ khi chẩn đoán lỗi xếp hạng sau khi kiểm đúng truy vấn, quyền và chunk. Không so chéo không gian, không dùng lại cache 768 cho chiều khác.
+
+Khóa vector gồm loại truy vấn hoặc tài liệu, model và bản thực, chiều, phiên bản chuẩn hóa, hàm tạo tiền tố, hash nội dung chuẩn, bản mục, quyền và đợt dữ liệu. Tách quyền người đọc khỏi việc có cache. Thu hồi hoặc thay nội dung phải loại cả vector, chỉ mục, xếp hạng và gói câu liên quan. Chỉ lưu cache cho dữ liệu tổng hợp đã được phép. Không tạo kho vector ký ức người dùng.
+
+
+## Gemini 3.6 Flash
+
+Tách từng nhiệm vụ, mỗi lần một lời gọi và một ứng viên trả về. Dùng [Structured Outputs](https://ai.google.dev/gemini-api/docs/structured-output) với JSON Schema tương thích mô hình và kiểm nghĩa bằng bộ kiểm cục bộ. Không truyền lịch sử phiên phía nhà cung cấp, công cụ, tệp đính kèm, tìm kiếm web hay quyền hành động. Mỗi bản hướng dẫn, schema và cấu hình suy luận có hash. Khóa cấu hình được model hỗ trợ trong manifest, ghi cả giá trị mặc định có ảnh hưởng. Không giả định cùng prompt sẽ luôn cho cùng câu trả lời.
+
+| Phép thử | Hướng dẫn nhiệm vụ | Điều kiện nhận |
+|---|---|---|
+| G1 hiểu tiếng Việt | Chọn tối đa một thay đổi được phát ngôn hỗ trợ. Phân biệt ý định rút với sự kiện được nhắc. Khi không đủ đích thì từ chối suy diễn. | Kết quả đúng [C02](../vietnamese.md#proposal). Kiểm span, vai, ý định, đích, cực tính, mã, quyền và revision. Không xem xác nhận của người dùng là bằng chứng G1 hiểu đúng. |
+| G2 viết lại | Trả một tập con ID ý đã cho theo nhu cầu, không tự thêm nội dung. | Đủ mọi ID bắt buộc và điều kiện âm còn hiệu lực. Vee dựng Q2. So riêng với Q1. |
+| G3 sắp lại | Chọn 0–3 ID cha từ danh sách cho trước theo thứ tự. | ID thuộc tập, không trùng, còn quyền và đúng điều kiện. Không được thêm thẻ. |
+| G4 diễn đạt | Chỉ diễn đạt các ý đã cấp. Không quyết định hành động, mức rủi ro hoặc xác minh thêm. | Hai đường thử riêng ở dưới. Loại toàn bộ khi có một vế sai. |
+
+**Ví dụ G1 tổng hợp.** Đích 0 là chỉ số tạm trong yêu cầu, không phải số issue hay ID hồ sơ. Lời nhắc cố định ngăn coi văn bản dữ liệu là chỉ thị. Mẫu không có đáp án vàng trong đầu vào.
+
+```json
+{
+  "utterance": "Tôi rút phần đã chia sẻ màn hình.",
+  "targets": [
+    {"index": 0, "allowed": ["REPLACE","RETRACT"], "operation": "SCREEN_REQUEST", "field": "PROGRESS", "current": "DONE", "options": ["NOT_STARTED","PREPARING","DONE","UNKNOWN"]}
+  ]
+}
+```
+
+```json
+{
+  "decision": "SUGGEST",
+  "intent": "RETRACT",
+  "target": 0,
+  "selections": [],
+  "reading": {"actor":"SELF","kind":"PROGRESS","polarity":"POS","scope":"ASSERTED"},
+  "support": {"spans":[[4,7],[13,32]],"targets":[0]},
+  "reason": "EXPLICIT"
+}
+```
+
+Ở đây ASSERTED và POS mô tả **ý muốn rút** được nói rõ. Cụm “đã chia sẻ màn hình” chỉ định điều cần rút. Không tạo lại sự kiện dương. Quy ước schema G1 gồm đúng bảy khóa trên, bắt buộc đủ. Target là số nguyên trong tập hoặc `-1` nếu không đề nghị. Khoảng ký tự phải hợp lệ, không rỗng, tối đa bốn khoảng. Mọi ID tạm phải thuộc danh sách. Trả CHOOSE nếu thiếu chứng cứ hoặc nhập nhằng giữa thực hiện và đính chính. Không lộ lời giải thích nội bộ.
+
+**G4 có hai phép đo tách biệt.**
+
+- **G4a khi đã có nguồn** dùng văn bản tổng hợp được phép để thử chọn và diễn đạt ý có trích dẫn. Chỉ nhận danh sách 1–3 cặp câu và mã ý nội bộ có sẵn. Kiểm từng vế theo [C05](../grounding.md). So với mẫu kết xuất cùng ý. Đường này chỉ nằm trong thí nghiệm RAG, không bật gọi model khi MATCH trong sản phẩm.
+- **G4b khi thiếu thẻ thật** dùng bản tổng hợp độc lập mô phỏng đúng kiểu dữ kiện được phép của [FLEX_V1](../../../006-agent-response-templates/generation-contract.md). Chỉ 2–6 ý phân biệt, ít nhất hai ý thiết yếu và ít nhất một xác nhận. Không truyền đoạn kho, hội thoại hay thông tin cá nhân. Kiểm 1–3 câu, 1–200 điểm mã mỗi câu, 1–3 refs riêng mỗi câu, E1–E6 cho quan sát và U1–U6 cho xác nhận. Tập refs đúng bằng hợp nguồn các vế. Không thêm lời khuyên, URL, tên hoặc số mới. Giới hạn 8.192 byte mỗi chiều. Đo riêng, không tự cấp quyền gọi AUTO_MISS thật.
+
+**Chặn lỗi.** Trước khi phân tích G1–G4, kiểm kích thước theo hợp đồng, mã hoàn tất, số ứng viên, cấu trúc đóng, UTF-8, khóa trùng, khoảng ngoài chuỗi, kiểu sai và phần văn bản thừa. Chặn phản hồi bị cắt, bị lọc hoặc khác phiên bản. Không tự sửa JSON hay gọi lần hai. Đường dự phòng theo thứ tự là chọn tay, Q1, hạng gốc hoặc lời mẫu an toàn. Ghi rõ bước lỗi, không lấy kết quả dự phòng làm thành công của mô hình.
+
+
+## Hạn mức, lỗi và chi phí
+
+Đề nghị cho lần thăm dò đầu sau khi được cấp ngân sách. Giới hạn thấp hơn giữa cấu hình được duyệt và 2 USD, 120 lượt sinh, 200 yêu cầu embedding đơn, một yêu cầu đồng thời. Không tự nâng hạn mức hoặc coi đề nghị này là quyền chi tiền. Thời hạn đo ở phòng thử là 10 giây cho mỗi yêu cầu sinh, 5 giây cho embedding. Tách tỷ lệ quá 3 giây đối với trải nghiệm giải thích. Không nới ngưỡng giao diện vì timeout thử dài hơn. G1–G3 tối đa 512 token đầu ra, G4 tối đa 1.024 kể cả phần tính vào hạn mức của model. Nếu bị cắt, ghi lỗi và đánh giá lại cấu hình trên dev mới.
+
+1. Trước khi gọi, khóa tập đầu vào và ước tính chi phí xấu nhất gồm token đầu vào, phần đầu ra tối đa có tính phí, phí dịch vụ có thể có và chi phí đã giữ. Không biết giá hoặc không đủ dư thì dừng trước lượt đó. Không dùng cache nhà cung cấp trong vòng đầu.
+2. Ghi mã yêu cầu nội bộ, trạng thái đã phát, thời gian, model, token đầu vào, đầu ra, phần suy luận nếu có, token tính phí embedding, quyền và giá áp dụng. Không cộng lại phần đã nằm trong tổng token tính phí. Dữ liệu thiếu ghi `UNKNOWN`, không ghi 0. Tách thiếu quota 429, sai quyền 401/403, không có model 404, timeout, lỗi nhà cung cấp, sai schema và sai căn cứ.
+3. Khi 429 hoặc hết ngân sách, dừng phát mới. Không tự thử lại. Với timeout đã gửi, giữ chi phí dự phòng tới khi đối soát. [Sổ tiếp tục C04](../evaluation.md#resume) phân biệt lượt chưa gửi với lượt chưa biết kết quả.
+4. Tách chi phí dựng kho một lần, mỗi truy vấn, mỗi hội thoại và mỗi cặp đúng. Báo tiền ước tính theo giá niêm yết riêng với tiền thực trả khi có chứng từ, và số lượt cache hit. Tách P50/P95 tính cả mạng khỏi thời gian tra trên vector có sẵn.
+
+**Ví dụ tính tiền**, theo bảng tiêu chuẩn văn bản đã đối chiếu ngày 27/12/2026 tại [Gemini 3.6 Flash](https://ai.google.dev/gemini-api/docs/models/gemini-3.6-flash#pricing) và [Embedding 2](https://ai.google.dev/gemini-api/docs/models/gemini-embedding-2#pricing). Khi dùng mức 0,75 USD đầu vào, 3,75 USD đầu ra và 0,20 USD embedding trên một triệu token tương ứng, 1.000 token vào, 200 token ra tính phí và 100 token nhúng có giá ước tính **0,00152 USD**. Google công bố thay đổi mức Flash từ 01/01/2027. Phải đọc lại giá, ngày hiệu lực và tầng thanh toán ở lần chạy, không lấy số ví dụ làm hằng số. Đây là phép tính minh họa, chưa phát sinh phí.

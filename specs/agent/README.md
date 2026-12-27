@@ -1,5 +1,7 @@
 # Vee · Agent 001–008
 
+**[Đề nghị C01–C05 trong 001](001-agent-orchestration/context-v2/spec.md)** · Ưu tiên bộ nhớ theo hồ sơ, hiểu tiếng Việt và sửa/rút. [Đọc 12 cặp ví dụ](001-agent-orchestration/context-v2/quickstart.md) trước khi duyệt. Chưa triển khai.
+
 **[V1 · kết quả và việc còn thiếu](007-agent-evaluation/spec.md#đánh-giá-hướng-dẫn-v1)** · [005 · cách tìm](005-agent-knowledge-base/spec.md#thư-viện-v1-và-kiểm-điều-kiện-truy-hồi) · [006 · điều kiện hiển thị](006-agent-response-templates/spec.md#chọn-hướng-dẫn-v1-có-nguồn) · [Bản thử và dữ liệu đối chiếu](../../reports/vee-v1.md).
 
 **[Vee và Gemini · đã cải thiện gì, còn thiếu gì](007-agent-evaluation/spec.md#vee-và-gemini)** · [Ba lượt trên cùng 44 câu](../../reports/vee-gemini.md) và [kế hoạch đối chứng](007-agent-evaluation/plan.md#đối-chứng-gemini). Thử nghiệm dùng 18 bài viết riêng. Không gửi nội dung TEST_R8 hoặc hồ sơ người dùng.

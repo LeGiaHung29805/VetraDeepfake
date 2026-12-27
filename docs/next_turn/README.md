@@ -1,5 +1,11 @@
 # Tiếp tục train VetraDeepfake
 
+## 27/12/2026 · Ngữ cảnh nhiều lượt trong Orchestrator 001, chờ duyệt
+
+[Đọc C01–C05](../../specs/agent/001-agent-orchestration/context-v2/spec.md) và [hồ sơ chia sẻ màn hình](../../specs/agent/001-agent-orchestration/context-v2/quickstart.md). Nhánh `feature/agent-vee-context-v2` dựa trên `feature/agent-vee-v1-retrieval` tại `3609f70`. Chưa code, không đổi OpenAPI hoặc kho đang dùng, không gọi Gemini, không chạy lại phiên AI. Kiểm tĩnh đạt 42 tệp tham chiếu, 46 cặp schema, 1.471 dòng, 73 chỉ số. Đối chiếu tài liệu đủ 15 yêu cầu, 8 tiêu chí, 32 công việc và 12 cặp minh họa. Đây chưa phải kết quả đo các ca mới.
+
+Chờ chủ dự án duyệt. Sau đó làm [P0 theo thứ tự T001–T020](../../specs/agent/001-agent-orchestration/context-v2/tasks.md) trong 001, giữ P1 kỹ thuật, 003 và PAUSE. [Phòng thử Gemini 3.6 Flash và Embedding 2](../../specs/agent/001-agent-orchestration/context-v2/contracts/rag-gemini.md) cần dữ liệu tổng hợp có quyền và hạn mức. Chỉ tiếp tục phần chưa gửi, giữ nguyên kết quả đã có.
+
 ## 27/12/2026 · G4 trên nhánh hướng dẫn V1
 
 [CI `78cde88`](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52072766837) trượt 2 ca trình duyệt. Đã bổ sung [điều kiện chờ và định vị lỗi](../../specs/agent/review-rag-llm-ci.md#g4-trên-nhánh-hướng-dẫn-v1) trên cùng nhánh. Đạt 10/10 tự kiểm CI, Ruff và cú pháp Node. Xem artifact đúng SHA sau push. Giữ kết quả từng lượt, không chạy lại phiên cũ. Không đổi chỉ số V1 hoặc quyền phát hành.

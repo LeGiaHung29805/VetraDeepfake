@@ -1,5 +1,11 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 27/12/2026 · Kiểm sau sửa và kiểm lợi ích của truy hồi
+
+Đọc [các điểm tích hợp](../../specs/agent/001-agent-orchestration/context-v2/research.md) cho thấy sửa một câu chủ động có thể gỡ cả đáp án đến sau cùng việc dù chưa xác định quan hệ. Đề nghị [gắn phụ thuộc theo phiên bản](../../specs/agent/001-agent-orchestration/context-v2/data-model.md) và kiểm cả lượt nhắc lại. Câu “chưa bấm chia sẻ” chưa phân biệt đang chuẩn bị với chưa bắt đầu. Rút tiến độ là bỏ lời khai, không phải phủ định.
+
+Trong [bộ giáo dục 44 câu](../../reports/vee-gemini.md), cả 16 câu VERIFY chỉ còn một nguồn hợp lệ sau lọc. [Phép thử đề nghị](../../specs/agent/001-agent-orchestration/context-v2/evaluation.md#candidate-matrix) tách trường hợp một, nhiều, thiếu nguồn và đối chứng tắt truy hồi. Đã kiểm các ví dụ JSON và liên kết trong specs, chưa có số đo mới cho mô hình.
+
 ## 27/12/2026 · G4 phải kiểm đúng phản hồi và trạng thái đã hiển thị
 
 `78cde88` có hai tiến trình Node lỗi nhưng báo cáo cũ không ghi dòng. Thử 95 lần trên thành phần React cô lập không tái hiện lỗi, kể cả khi giảm tốc CPU. Sau chỉnh, 24 thao tác thử lại kiểm đúng 48 yêu cầu. Hai lỗi chủ động trong thư mục tạm được phân loại đúng theo dòng và không lộ chuỗi đánh dấu. [Giới hạn bằng chứng](../../specs/agent/review-rag-llm-ci.md#g4-trên-nhánh-hướng-dẫn-v1) vẫn áp dụng. Không dùng phép thử cô lập để đổi kết quả CI hay chấm AI.
