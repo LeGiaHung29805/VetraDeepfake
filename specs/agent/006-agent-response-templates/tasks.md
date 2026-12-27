@@ -1,5 +1,7 @@
 # 006 · Công việc sau duyệt
 
+**T006-2/3/4** · [Ba lần thử Gemini](../../../reports/vee-gemini.md) đã có kết quả theo câu. [Phép so đề xuất](plan.md#so-sánh-cách-trả-lời) cần xác định lỗi K07, tỷ lệ trả đúng kịp thời, chi phí thiếu và ích lợi so với hướng dẫn cục bộ. FX-T3 và LLM-T1/3/4 vẫn cần bằng chứng theo hợp đồng phiên.
+
 [Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M006](../metrics.md#m006) · [Đọc 29 mẫu](catalog.md)
 
 - [ ] T006-1 · Duyệt lời dẫn, thư viện mệnh đề, giới hạn và thứ tự theo action.

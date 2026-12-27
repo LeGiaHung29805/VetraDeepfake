@@ -1,5 +1,25 @@
 # Agent 006 · Câu trả lời cục bộ, LLM và mẫu dự phòng
 
+## Trích dẫn với Gemini
+
+**Đã thử với dịch vụ thật** · [Adapter Gemini](../../../backend/app/vee/gemini.py) và [bộ kiểm câu trích](../../../backend/app/vee/rag_pilot.py) dùng bộ giáo dục tiếng Việt có mã cố định. [Kết quả](../../../reports/vee-gemini.md) tách thử nghiệm này khỏi AUTO_MISS và FLEX_V1 của m20. Chưa có câu trả lời Gemini trong phiên hồ sơ.
+
+### Hành vi đã có
+
+- Máy chủ đọc `GEMINI_API_KEY` và tên mô hình từ môi trường. Lượt thử dùng `gemini-embedding-2` và `gemini-3.5-flash-lite`. Cổng thử không nhận văn bản tự do. Gửi câu mẫu cùng tiêu đề, đoạn nội dung mới và số nguồn tạm. Không gửi nhãn, mã hồ sơ, nội dung TEST_R8, lời Rule, P1, Shadow hay media.
+- Trả lời chỉ gồm 1–2 câu trích trọn vẹn. Kiểm JSON, số nguồn, câu nguyên văn và lặp. Loại toàn bộ nếu một vế sai. Phân biệt không có bằng chứng, sai định dạng, sai nguồn, nội dung không khớp, thu hồi và lỗi dịch vụ. Khi lỗi, giữ hướng dẫn của Rule, không tự gọi lại. Không dùng LLM thứ hai để sửa hoặc chấm.
+- Bộ kiểm chỉ xác nhận quan hệ giữa câu và đoạn được gửi. Nhãn tài liệu chỉ dùng để chấm sau chạy. Câu có thể trích đúng nhưng thiếu điều kiện, bỏ sót bước, sai thời điểm hoặc không giúp người đọc. M006-01/03/04 cần chấm riêng.
+
+### Đối chứng K07 đề xuất
+
+Với câu hỏi về một lời mời cài phần mềm, K07 có hai ý kiểm danh sách công cụ và kiểm nhà phát hành. Cố định hai mã `q_080eb88cadf5` và `q_1f8f9c9541e0` trong tập phát triển. Cả 6 lượt đều tìm thấy K07, gồm 3 lỗi 503 và 3 lần UNSUPPORTED. Không quy tất cả cho lỗi truy hồi hay bịa nội dung.
+
+1. Giữ cách trích nguyên văn làm đối chứng. Phân loại riêng sai kiểu, trích thiếu hoặc khác chữ, lặp câu và sai số nguồn. Chỉ lưu mã lỗi cùng số đo, không lưu phản hồi bị loại.
+2. Thử biến thể chỉ trả cặp số nguồn và số câu. Máy chủ tra ngược trong chính đoạn đã gửi. Sai số, trùng, vượt hai câu, sai phiên bản hoặc hết quyền đều loại. Không sửa gần đúng, không tự chọn câu thay khi mô hình sai. Biến thể này chỉ thử việc chọn câu trong nguồn giáo dục.
+3. So với hướng dẫn cục bộ không gọi dịch vụ. Hai người chấm độc lập xác định đúng ngữ cảnh, đủ ý cần thiết và không đổi hành động. Báo cả số câu đúng nhưng đến muộn. [Kế hoạch so sánh](plan.md#so-sánh-cách-trả-lời).
+
+D09 giữ nguyên hợp đồng FLEX_V1. Câu nhận từ demo không đủ điều kiện ghi vào phiên. Không lấy chi phí và thời gian demo để đóng M006-05.
+
 ## Bổ sung D09
 
 [Chủ dự án đã duyệt D09 ngày 27/12/2026](../review-rag-llm-ci.md) · [LLM-01 đến LLM-06](generation-contract.md). Ghim chỉ dẫn và bộ kiểm trước khi đặt lượt. Chỉ nhận lời đúng từng ý và đúng nguồn trên cùng căn cứ còn hiệu lực. Bất kỳ vế sai nào cũng loại cả lời bổ sung.

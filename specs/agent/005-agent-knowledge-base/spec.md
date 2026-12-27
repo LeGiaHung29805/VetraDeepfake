@@ -1,5 +1,27 @@
 # Agent 005 · Tri thức, thu thập và phát hành
 
+## Truy hồi tiếng Việt
+
+**Đã đo trên [edu-vi-v1](../../../reports/vee-gemini.md)** · Bộ so sánh dùng cùng 18 mã và 44 câu. BM25, Dense và RRF chỉ nhận văn bản. Bộ chọn hiện hành nhận dữ kiện đã gắn sẵn. Chỉ mã thẻ được đối chiếu tại máy. Nội dung giáo dục được viết riêng, TEST_R8 giữ nguyên quyền cấm gửi nhà cung cấp. [Quyết định sau ba lượt](../007-agent-evaluation/spec.md#vee-và-gemini).
+
+### Hành vi đã có
+
+1. [Thử ngoại tuyến](../../../scripts/vee_rag_eval.py) xếp hạng cả 44 câu để đánh giá cách tìm. [Demo trực tiếp](../../../scripts/vee_rag.py) chỉ nhận mã câu trong bộ đã ghim. Với mỗi yêu cầu tương tác, dừng tại Rule trước khi nhúng truy vấn nếu PAUSE, INSUFFICIENT hoặc NO_MATCH. Khi khởi tạo chỉ mục mới, cả 44 câu giáo dục vẫn được nhúng theo lô cho phép so ngoại tuyến. Với VERIFY không còn nguồn được phép, giữ lời cục bộ.
+2. Demo lấy giao của Dense top 3 với danh sách bộ chọn cho phép và nguồn còn hiệu lực. Khi giao rỗng, bỏ bước sinh. Lỗi embedding về hướng dẫn Rule. Kiểm lại quyền nguồn sau phản hồi. Cả 16 VERIFY của bộ hiện tại chỉ có một mã hợp lệ từng câu.
+3. Khi dùng trong Vee, 005 phải chứng minh đã xét đủ bản ghim theo D08. Kết quả ngoài top 3 vẫn có thể đúng. Xếp hạng không quyết định MATCH, HINT, NO_CARD hoặc quyền đặt lượt. Dữ kiện thiếu, thu hồi và lỗi tra cứu tiếp tục có lý do riêng.
+
+### Điều kiện thử tiếp đề xuất
+
+| Đầu vào đối chứng | Kết quả cần quan sát |
+|---|---|
+| Một nguồn hợp lệ và rõ nghĩa | So trực tiếp mã nguồn do bộ chọn trả với thứ hạng sau lọc. Ghi riêng ca bị mất nguồn do cắt top 3. |
+| Nhiều nguồn cùng có quyền, chỉ một nguồn đúng thời điểm | Tách quyền sử dụng khỏi nhãn liên quan. Ví dụ K35 trước khi chia sẻ và K39 khi đang chia sẻ. Ghi hạng trước lọc và kết quả cuối. |
+| Phải đọc đủ hai nguồn | Tìm được một nguồn chỉ tính Hit. Chấm thêm tỷ lệ tìm đủ và kiểm đủ ý ở 006. |
+| VERIFY nhưng tài liệu chỉ gần chủ đề | Đo từ chối sau lọc dù có ứng viên. Không giao LLM khi không có đoạn đủ căn cứ. Không tự phát AUTO_MISS từ kết quả tìm rỗng. |
+| Nguồn bị rút, bản ghim lệch hoặc tra dở | Chặn đoạn phụ thuộc, giữ hướng dẫn được phép. Kiểm lúc nạp, trước gửi, khi nhận và khi đọc lại. Không để rollback khôi phục quyền. |
+
+Các ca này thuộc [phép so đề xuất](plan.md#so-sánh-bộ-tìm-nguồn). Không tính Hit@3 của tập phát triển thành M005-01, M005-03 hoặc M005-05 đã đạt.
+
 ## Bổ sung D08
 
 [Đã duyệt ngày 27/12/2026](../review-rag-llm-ci.md) · [RAG-01 đến RAG-06](retrieval-contract.md). Bắt buộc kiểm quyền và độ đầy đủ trước MISS/NO_CARD. Nguồn bị rút, lỗi đọc và thiếu dữ kiện có kết quả riêng. Giữ nguyên luồng hỏi, thẻ có quyền và PAUSE.

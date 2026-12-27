@@ -1,6 +1,36 @@
 # Agent 007 · Đánh giá độc lập và điều kiện phát hành
 
-**Bản bổ sung để review** · [EV-01–04 · Nhãn độc lập, phiếu khảo sát và chỉ số](evaluation-review.md). Chưa triển khai các đề xuất mới.
+## Vee và Gemini
+
+**Bản tổng hợp ngày 27/12/2026 để review.** D01–D10 giữ nguyên. Ba bước thử tiếp là đề xuất, chưa triển khai. [Kết quả ba lượt Gemini](../../../reports/vee-gemini.md) · [132 dòng theo câu](../../../reports/vee-gemini.csv) · [Kế hoạch đo](plan.md#đối-chứng-gemini).
+
+**Đề nghị giữ Vee V2 cục bộ cho hồ sơ người dùng.** Đã gọi được embedding và LLM thật bằng tiếng Việt. Dense đáng thử tiếp khi có nhiều tài liệu để chọn. Chưa chứng minh người xem được lợi khi thêm bước sinh vào một câu đã có sẵn hướng dẫn hợp lệ.
+
+| Khâu | Đã kiểm được | Còn thiếu để quyết định |
+|---|---|---|
+| [001 · Điều phối](../001-agent-orchestration/spec.md) | OR-T1–T3 đã chạy trên localhost. Trong 24 ca m20 có 21 phiên từ upload đến chốt và trace, 2 ca luật, 1 ca hợp đồng. | C4 bị chặn trên HTTP và giao diện vì bỏ cả K17 lẫn K22 làm mất điều kiện hỏi Q16. OR-T4 thiếu bằng chứng đủ 28 nhóm, đo thời gian và thẩm định độc lập. |
+| [005 · Chọn nguồn](../005-agent-knowledge-base/spec.md#truy-hồi-tiếng-việt) | Trên 38 câu có đáp án, Dense đúng vị trí đầu 33 câu, BM25 22, RRF 28. Dense tìm đủ nguồn trong top 3 cho cả 38 câu. | Ba cách tìm theo chữ đều trả ứng viên cho 6/6 câu ngoài phạm vi. Bộ chọn theo dữ kiện có sẵn đã khớp nhãn cả 44 câu. Chưa đo lợi ích tăng thêm của Dense. |
+| [006 · Trả lời](../006-agent-response-templates/spec.md#trích-dẫn-với-gemini) | Đã gọi Gemini thật và giữ hướng dẫn Rule khi lỗi. Số câu trích qua kiểm tăng từ 10/16 lên 13/16 rồi giữ ở 13/16. | 9/48 lượt gặp HTTP 503, 3/48 bị loại ở K07. Chỉ 9/16 câu qua kiểm cả ba lượt. Chưa đo đúng nghĩa, đủ ý và dễ làm theo. |
+| 007 · Thời gian và chi phí | P95 embedding trực tiếp giảm từ 818 xuống 702 ms. Chi phí ước tính từ số token đã đo của ba lượt là 0,0071972 USD. | P95 đầu cuối máy chủ tăng từ 2,88 lên 5,05 giây. Số câu qua kiểm trước 3 giây giảm từ 13 xuống 5 trên 16. Thiếu phí của 9 lượt 503 và thời gian đến lúc người xem đọc được kết quả. |
+| [D10 · Kiểm tra mã](../review-rag-llm-ci.md) | [CI của b98a447](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52018821330) đạt 656 ca G2–G4. | Hiệu năng trên CI ghi NOT_RUN. Kết quả kiểm phần mềm chưa trả lời được câu hỏi về chất lượng AI và ích lợi với người xem. |
+
+### Điểm quyết định
+
+- **Khi đã có thẻ đúng**, Vee dùng hướng dẫn cục bộ. Trong demo, mỗi VERIFY chỉ có một nguồn hợp lệ. Gemini chọn câu trong nguồn ấy. Cần so với cách hiện trực tiếp hướng dẫn cùng nguồn và cùng hành động.
+- **Khi kho thật sự thiếu thẻ**, demo không có đoạn được phép để gửi. AUTO_MISS của m20 diễn giải từ dữ kiện đã xác nhận bằng FLEX_V1 giả lập. Chưa có phép thử Gemini trên đường này. Không chuyển lỗi tìm kiếm, thu hồi hay thiếu dữ kiện thành lý do gọi sinh.
+- **Khi người xem cần dừng**, 003 quyết định PAUSE trước tra kho và mạng. P1 độc lập, Shadow chỉ ghi nội bộ, 001 giám sát ngay trong phiên. Việc chốt, đọc lại hay sửa dữ kiện không cấp thêm lượt.
+
+### Thứ tự đề xuất
+
+1. **Cô lập lỗi K07 và độ trễ.** Giữ nguyên nguồn, câu hỏi và mô hình. So trích nguyên văn với chọn mã câu rồi máy chủ dựng lại câu. Báo riêng lỗi dịch vụ, lỗi kiểm nguồn và số trả đúng kịp thời. Dừng phương án nếu phải nới kiểm nguồn mới tăng tỷ lệ trả.
+2. **Đo giá trị của truy hồi trên tập khó hơn.** Thêm tình huống VERIFY có nhiều nguồn cùng hợp lệ, nguồn gần đúng nhưng sai thời điểm và không có câu trả lời. Khóa dữ kiện, quyền và nhãn trước khi chấm. Chỉ giữ bước tìm bằng vector nếu cải thiện so với cùng đầu vào, gồm cả phương án bỏ bước này.
+3. **Chấm ích lợi đối với người xem.** So mù với bản cục bộ trên cùng ca, kể cả khi Gemini lỗi. Chỉ cân nhắc kết nối hồ sơ nếu đạt điều kiện [đánh giá độc lập](independent.md), quyền dữ liệu, an toàn và thời hạn của 001. Chưa có phép đo nào ở đây cho phép bật Gemini cho người dùng.
+
+Giữ riêng nghiên cứu trên bộ giáo dục được phép. Không mở thêm monitoring, tầng giả lập hoặc dịch vụ Supervisor. Deploy, ML/DL và ASR/OCR để sau.
+
+## Phạm vi đánh giá chung
+
+[EV-01–04 · Nhãn độc lập, phiếu khảo sát và chỉ số](evaluation-review.md) vẫn chờ thực hiện trên tập độc lập. Bộ bài tập Gemini ở trên chỉ dùng cho DEV_ONLY.
 
 **[Tiến độ 23/12 và bằng chứng M007](../metric-review.md#m007)** · T007-4 đã xong trên mẫu. Tiếp theo khóa thiết kế và nhãn độc lập theo T007-1, T007-R8-1 và T007-R8-2.
 

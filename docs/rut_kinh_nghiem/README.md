@@ -1,5 +1,11 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 27/12/2026 · Phân biệt truy hồi, câu được nhận và câu kịp thời
+
+[Báo cáo Gemini](../../reports/vee-gemini.md) đối chiếu theo mã câu. Cả 16 VERIFY chỉ có một nguồn hợp lệ từng câu. 13/16 câu qua kiểm ở cả edu02 và edu03 nếu đếm riêng từng lượt, nhưng chỉ 12 câu cùng qua hai lần. Chỉ 5 câu edu03 về kịp trước 3 giây và qua kiểm. Tính lại token từ từng dòng vì tổng cũ của edu02 lẫn phần embedding. Cộng cả truy vấn trước lỗi sinh, chỉ tính chỉ mục chung một lần và để trống phí 503 chưa biết. Ba lỗi UNSUPPORTED đều ở K07, chưa đủ thông tin phân biệt nguyên nhân chi tiết.
+
+Kiểm cấu hình HTTPS của frontend trên Windows cần `VETRA_TEST_PYTHON` trỏ tới Python trong môi trường backend. Python hệ thống thiếu SQLAlchemy làm hỏng bước tạo chứng chỉ thử. Chạy lại bằng môi trường backend đạt 4/4.
+
 ## 27/12/2026 · Vee và dữ liệu gửi nhà cung cấp
 
 Kiểm Q07 độc lập với căn cứ, HINT phải tồn tại trước chốt và PAUSE không phát lại khi chốt. HTTPS đã qua 24 ca theo tầng. CI đầu thiếu VETRA_TEST_KEY trong môi trường cô lập, tạo khóa thử một lần trong runner. TEST_R8 có cờ cấm gửi nhà cung cấp. Chỉ dùng bộ ví dụ độc lập được ghim, khóa truyền qua biến môi trường máy chủ.

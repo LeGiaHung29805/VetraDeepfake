@@ -1,5 +1,13 @@
 # 005 · Kế hoạch kiểm chứng
 
+## So sánh bộ tìm nguồn
+
+**Đề xuất cho [005](spec.md#truy-hồi-tiếng-việt) và [007](../007-agent-evaluation/plan.md#đối-chứng-gemini)** · Tái chấm `edu-vi-v1` bằng `python -B -m scripts.vee_rag score` trên chỉ mục đã ghim. Báo riêng mọi thay đổi hash, nguồn bị rút và số câu không thể chấm. Không sao chép nhãn để tạo tập nguồn hợp lệ.
+
+1. **Cùng đầu vào.** Giữ riêng phép so BM25, Dense và RRF chỉ đọc văn bản. Với dữ kiện cấu trúc, so bộ chọn nguyên trạng với chính bộ chọn kết hợp lần lượt từng cách xếp hạng. Dùng cùng ảnh chụp dữ kiện, quyền và tài liệu. Giữ cách lấy giao sau top 3 làm mốc. Thử lọc trước xếp hạng trên cùng mã câu để tìm ca mất nguồn do cắt sớm. Không gửi tài liệu bị cấm để làm phép so.
+2. **Khóa trước khi chấm.** Người gắn nhãn xác định nguồn đúng, nguồn bắt buộc và trường hợp phải từ chối độc lập với luật chọn. Giữ các câu cùng họ, câu diễn đạt lại, có hoặc thiếu dấu và biến thể thời điểm trong cùng một tập. Chỉ chỉnh tham số hoặc ngưỡng từ chối trên tập phát triển. Nếu chưa có cơ chế từ chối, ghi rõ số lần vẫn trả ứng viên.
+3. **Quyết định.** Với từng nhóm, báo Hit@1/3, Recall@3, MRR, nDCG@3, tìm đủ nguồn bắt buộc, trả sai khi cần từ chối và mất nguồn đúng sau lọc. Báo riêng P50/P95 xếp hạng cục bộ, nhúng truy vấn, dựng chỉ mục và chi phí. Nếu cách mới không tăng số ca đủ nguồn đúng trên tập độc lập hoặc gây lỗi quyền, giữ bộ chọn cũ. Chỉ chọn RRF khi số liệu chứng minh lợi ích so với từng nhánh thành phần.
+
 [Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M005](../metrics.md#m005) · [Đọc 40 thẻ](catalog.md)
 
 1. Chốt sổ nguồn, phạm vi, lịch kiểm và quy trình đồng ý. Chốt đầu vào sources, cards, intake, crawl, release và quyền truy cập với người phụ trách.

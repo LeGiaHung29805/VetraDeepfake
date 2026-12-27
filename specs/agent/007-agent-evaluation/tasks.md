@@ -1,5 +1,7 @@
 # 007 · Công việc sau duyệt
 
+**Đọc trước [tổng hợp Gemini](spec.md#vee-và-gemini) và [kế hoạch đo](plan.md#đối-chứng-gemini)** · Ba lượt hiện có thuộc DEV_ONLY. T007-1 và T007-R8-2 còn thiếu tập nguồn độc lập, ca phải từ chối và nhãn đã khóa. T007-2 và T007-7 cần so mù với bản cục bộ. T007-3 và T007-8 phải báo đầy đủ số ca lỗi, đến muộn, không có số token và kết quả theo nhóm. Không đổi trạng thái các mục này từ kết quả demo.
+
 [Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M007](../metrics.md#m007) · [60 ca](../examples.md)
 
 - [ ] T007-1 · Khóa kịch bản, nhãn độc lập, phiên bản và tiêu chí chặn.

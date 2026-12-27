@@ -1,5 +1,14 @@
 # 006 · Kế hoạch kiểm chứng
 
+## So sánh cách trả lời
+
+**Đề xuất cho [006](spec.md#trích-dẫn-với-gemini) và [007](../007-agent-evaluation/plan.md#đối-chứng-gemini)** · Khóa cùng câu hỏi, Rule, nguồn sau lọc, phiên bản và quyền. So ba cách riêng trên bản thử. Bản cục bộ hiển thị hướng dẫn có nguồn. Hai bản Gemini lần lượt trích nguyên văn và chọn mã câu. Không lấy lời đã sinh làm đáp án. Mỗi lần thử độc lập, không gọi tiếp bản thứ hai để bù lỗi bản thứ nhất.
+
+1. Dùng hai câu K07 để xác định lớp lỗi, sau đó kiểm lại toàn bộ 16 VERIFY nhằm phát hiện hồi quy. Tách lỗi nhúng, không có nguồn, lỗi mạng, sai câu, quá hạn và mất quyền. Không tính HTTP 503 là sai nghĩa. Đối với câu đã qua kiểm, chấm đúng việc, thời điểm, phủ định, đủ điều kiện và bước tiếp theo.
+2. Đo hai tỷ lệ trên toàn bộ ca có quyền đã đăng ký, gồm cả lỗi và câu không trả được. Tử số thứ nhất là số lượt qua kiểm với nguồn đúng. Tử số thứ hai chỉ giữ các lượt như vậy về trước mốc đã khóa. Cả hai dùng cùng mẫu số. Báo thêm theo từng câu qua tất cả các lần lặp và tỷ lệ thiếu số đo. Không thay đổi mốc khi biết kết quả.
+3. Tách thời gian nhúng, sinh, kiểm, tổng phía máy chủ và đến lúc hiển thị. Timeout kết nối của adapter thử là 14 giây. Nếu thử trong phiên sau này, dùng [hạn của 001](../001-agent-orchestration/implementation-review.md) ở cả lúc nhận và trước khi chấp nhận. Mốc sớm hơn giữa giữ + 3 giây và giao + 2,5 giây quyết định. Đến đúng hạn cũng loại. Không tăng hạn để nhận câu muộn.
+4. Nếu chỉ đạt trích nguyên văn mà người xem không hiểu bước tiếp theo tốt hơn, giữ lời cục bộ. Kiểm nguồn, bất biến hành động, quyền và ngân sách là điều kiện chặn độc lập với điểm chất lượng.
+
 [Hợp đồng và bằng chứng FLEX_V1](flex-review.md) · FX-T1 khóa căn cứ, FX-T2 kiểm đầu ra, FX-T3 ghép vòng đời với OR-T3 và nghiệm thu OR-T4.
 
 [Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M006](../metrics.md#m006) · [Đọc 29 mẫu](catalog.md)
@@ -18,4 +27,4 @@ Thay ý mà giữ trích dẫn, thêm URL, tự đổi hành động, lặp lờ
 
 ## Bổ sung D09
 
-[LLM-01 đến LLM-06](generation-contract.md) · Đọc lại V2 và pilot trước khi thử gói mới. Khóa ca D2 cùng biến thể sai, kiểm đầu vào trước đặt rồi kiểm phản hồi giả lập và các cuộc đua. Chấm riêng tập phát triển và tập độc lập. Không gọi mô hình thật. So hai mốc nhận và chấp nhận, thử đọc lời hợp lệ sau hạn nhận và chặn lời cũ khi PAUSE đến trong lúc kiểm. [D09 đã được duyệt](../review-rag-llm-ci.md).
+[LLM-01 đến LLM-06](generation-contract.md) · Đọc lại V2 và pilot trước khi thử gói mới. Khóa ca D2 cùng biến thể sai, kiểm đầu vào trước đặt rồi kiểm phản hồi giả lập và các cuộc đua. Chấm riêng tập phát triển và tập độc lập. Trong phiên m20 chỉ dùng bộ giả lập. Phép thử Gemini ở trên chạy tách khỏi hồ sơ. So hai mốc nhận và chấp nhận, thử đọc lời hợp lệ sau hạn nhận và chặn lời cũ khi PAUSE đến trong lúc kiểm. [D09 đã được duyệt](../review-rag-llm-ci.md).

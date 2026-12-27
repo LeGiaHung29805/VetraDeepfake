@@ -1,6 +1,6 @@
 # Vee · Agent 001–008
 
-**[Gemini thật · edu-vi-v1](../../reports/vee-gemini.md)** · Thử nghiệm riêng trên 18 tài liệu mới và 44 câu hỏi tiếng Việt. Cổng quyền, Rule 003 và PAUSE nằm ở máy chủ. Không gửi nội dung TEST_R8 hoặc hồ sơ người dùng.
+**[Vee và Gemini · đã cải thiện gì, còn thiếu gì](007-agent-evaluation/spec.md#vee-và-gemini)** · [Ba lượt trên cùng 44 câu](../../reports/vee-gemini.md) và [kế hoạch đối chứng](007-agent-evaluation/plan.md#đối-chứng-gemini). Thử nghiệm dùng 18 bài viết riêng. Không gửi nội dung TEST_R8 hoặc hồ sơ người dùng.
 
 **[Giám sát trong 001](001-agent-orchestration/implementation-review.md)** · Đã duyệt D01–D10, giữ một Orchestrator.
 

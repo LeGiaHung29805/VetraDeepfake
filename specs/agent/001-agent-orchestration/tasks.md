@@ -19,7 +19,7 @@
 - [x] OR-T3 · OR-05/06/08/12. Tích hợp [Lookup.status, Lookup.reason, Attempt.state, Attempt.guidance_revision, Attempt.evidence_revision](data-model.md#ràng-buộc-điều-phối-lần-3), một lượt AUTO_MISS với FLEX_V1, chốt, thu hồi và dự phòng. Thử [lỗi đồng thời](contracts/orchestrator-local.md#thứ-tự-khi-nhiều-điều-kiện-cùng-sai), tiến trình chết sau khi thắng quyền giao và callback lặp.
 - [ ] OR-T4 · OR-01–12. Chạy 28 nhóm nghiệm thu, gồm 24 tình huống tại OR-A23 và [RP01–36 và H01–12](risk-score.md#ca-đối-chiếu-cho-or-a26) tại OR-A26. Kiểm Shadow theo [M001-05–12](../metrics.md#risk-policy-v10). Đối chiếu độ trễ, chi phí và chất lượng với V2 và pilot. Đánh dấu phần cần dữ liệu thật riêng. [Đối soát phiên, lượt và trace](implementation-review.md#or-t4--kiểm-quyết-định-và-bằng-chứng) kể cả khi thiếu nguồn. Kiểm đường đọc operator không đổi nghiệp vụ.
 
-T001-1 và T001-2 đã có [API phiên Vee v2](contracts/session-api.md) và [bộ kiểm HTTP/PostgreSQL](../../../backend/tests/test_vee_session_api.py) cho luồng cục bộ. Đã kiểm P1 đến muộn, phiên bản lệnh, hai tab, phản hồi gửi lại và mất quyền. Lượt hồi quy chung ngày 21/12/2026 đạt 102/102. Phần gọi dịch vụ ngoài và chỉ số thực nghiệm theo T001-3 và T001-4 vẫn chờ.
+T001-1 và T001-2 đã có [API phiên Vee v2](contracts/session-api.md) và [bộ kiểm HTTP/PostgreSQL](../../../backend/tests/test_vee_session_api.py) cho luồng cục bộ. Đã kiểm P1 đến muộn, phiên bản lệnh, hai tab, phản hồi gửi lại và mất quyền. Lượt hồi quy chung ngày 21/12/2026 đạt 102/102. T001-3 và T001-4 vẫn mở cho phiên người dùng. [Demo giáo dục gọi Gemini thật](../007-agent-evaluation/spec.md#vee-và-gemini) nằm ngoài phiên và không cấp quyền nối dịch vụ vào hồ sơ.
 
 **Thử lỗi** · Bấm chốt hai lần, đổi thiết bị, tắt trợ lý, rút nguồn khi đang sinh, hết quyền khi xem lịch sử.
 Kiểm mẫu tài liệu không đóng các task triển khai.
@@ -35,11 +35,11 @@ Kiểm mẫu tài liệu không đóng các task triển khai.
 - [x] T001-5 · Sửa [ca PAUSE bị chậm khi đọc kho](../007-agent-evaluation/local-regression.md#pause-kb) trong OR-T2/OR-T4. Giữ kiểm quyền hồ sơ trước khi trả. Khi đủ căn cứ, trả hành động, lời dẫn an toàn và trạng thái P1 mà không phụ thuộc kết quả đọc thẻ. Chỉ bổ sung thẻ còn quyền trên bản ghim sau đó. Kiểm cả kho chậm, lỗi và thu hồi giữa hai thời điểm.
 - [x] T001-6 · Kiểm hồi quy HTTP và UI với P1 chờ và đã gắn. Yêu cầu PAUSE nhìn thấy khi kho còn bị giữ, 0 câu chủ động, 0 lượt EXPLAIN, cùng P1 và hành động sau cập nhật. Đo lại M001-04 trên hai cấu hình kết nối. Nếu đổi trình tự đọc hay hợp đồng, đồng bộ schema, frontend và ca tương thích trong cùng thay đổi.
 
-[Bằng chứng OR-A01 và M001-04](../../../reports/vee-early-pause.md) · Đạt trên mẫu. Giữ OR-T2/OR-T4 mở cho các nhóm khác và thẩm định độc lập.
+[Bằng chứng OR-A01 và M001-04](../../../reports/vee-early-pause.md) · Đạt trên mẫu. OR-T2 đã hoàn tất trên mẫu. OR-T4 còn mở cho các nhóm khác và thẩm định độc lập.
 
 ## Công việc liên quan D08–D10
 
-[Chờ chốt](../review-rag-llm-ci.md) · Các dòng dưới phân công bằng chứng cho bốn task đang mở. Chúng không tạo thêm lượt, API hoặc nhóm OR-A.
+[Đã duyệt D08–D10](../review-rag-llm-ci.md) · Các dòng dưới phân công bằng chứng cho bốn bước. Trạng thái của từng phần xem tại bảng công việc tương ứng. Chúng không tạo thêm lượt, API hoặc nhóm OR-A.
 
 | Bước | [005](../005-agent-knowledge-base/tasks.md#bổ-sung-d08) | [006](../006-agent-response-templates/tasks.md#bổ-sung-d09) | [Operations](../../operations/001-operations-acceptance/tasks.md#bổ-sung-d10) | Nhóm cần đối chiếu chính |
 |---|---|---|---|---|

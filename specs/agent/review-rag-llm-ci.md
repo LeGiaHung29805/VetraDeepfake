@@ -1,6 +1,6 @@
 # Vee V2 · Ba quyết định bổ sung cho Orchestrator
 
-**Đã duyệt ngày 27/12/2026** · Phạm vi OR-T1–OR-T4 đã duyệt. Ba quyết định dưới đây bổ sung tiêu chí cho [D01–D07](review-vee-v2.md), đã được duyệt cho thử nghiệm local. Mã đối chứng là `develop@34353cb`, bản thiết kế gốc là `87b51eb`. Chỉ sửa tài liệu. Không đổi API, DB, GitHub Actions, quyền nhánh hay cách chạy Vee.
+**Đã duyệt ngày 27/12/2026** · Phạm vi OR-T1–OR-T4 đã duyệt. Ba quyết định dưới đây bổ sung tiêu chí cho [D01–D07](review-vee-v2.md), đã được duyệt cho thử nghiệm local. Mã đối chứng là `develop@34353cb`, bản thiết kế gốc là `87b51eb`. [Bản triển khai m20](../../reports/vee-auto-miss.md) đã có kiểm thử localhost và CI. Quyền nhánh giữ nguyên.
 
 **Đã chốt về kiến trúc** · [Giám sát nằm trong Orchestrator 001](001-agent-orchestration/implementation-review.md). Không tách Supervisor riêng. Quyết định này áp dụng chung cho ba dòng dưới. Chủ dự án đã duyệt D01–D10. Nghiệm thu theo bằng chứng từng tầng.
 
@@ -12,7 +12,7 @@
 | D09 · [LLM và kiểm nghĩa](006-agent-response-templates/generation-contract.md) | 006 kiểm từng vế theo gói đã ghim. 001 kiểm lại quyền, căn cứ và hạn trước khi chấp nhận. Một vế sai thì loại cả lời sinh. [Xem ca sát hạn](006-agent-response-templates/generation-contract.md#phân-quyền-khi-nhận-kết-quả). | Chưa trả FLEX_V1. Không đổi cách đọc pilot m17. | Đã duyệt |
 | D10 · [DevOps CI](../operations/001-operations-acceptance/vee-ci.md) | Trên đúng commit, đối soát giao dịch với bộ giả lập và trace. Tách lỗi xử lý khỏi thiếu quan sát. Đo P95 trên máy riêng. [Xem ca kiểm chéo](../operations/001-operations-acceptance/vee-ci.md#kiểm-giám-sát-ngay-trong-001). | Giữ Project checks hiện tại. Chưa thể dùng kết quả xanh để nghiệm thu hành vi Vee. | Đã duyệt |
 
-D08 làm rõ D02/D04, D09 làm rõ D01–D03 và D06, D10 làm rõ D04–D07. Chưa có quyền dùng nguồn thật, gọi nhà cung cấp, mở điểm Shadow cho người xem hoặc thay đổi quy tắc bảo vệ nhánh. Deploy, ML/DL, ASR/OCR và thu thập tự động ngoài phạm vi.
+D08 làm rõ D02/D04, D09 làm rõ D01–D03 và D06, D10 làm rõ D04–D07. Phạm vi phiên Vee vẫn cấm gửi TEST_R8 hoặc hồ sơ cho nhà cung cấp, mở điểm Shadow cho người xem hay đổi bảo vệ nhánh. [Thử nghiệm Gemini](007-agent-evaluation/spec.md#vee-và-gemini) dùng bộ giáo dục riêng. Deploy, ML/DL, ASR/OCR và thu thập tự động ngoài phạm vi.
 
 ## Xem trước một hồ sơ D2
 
@@ -56,4 +56,6 @@ Các bài liên quan dưới đây được chọn từ bản tổng hợp 26 PD
 | Pha 2 B4 tr. 4 và B11 tr. 2–8, 12–13 | Ghim bản dữ liệu, prompt, bộ kiểm và cấu hình. Nối quyết định với đúng bằng chứng của từng lượt |
 | Pha 1 B12 tr. 12–14, B14 tr. 37–45 và pha 2 B10 tr. 5–7, B12 tr. 5–6, 11 | Tiêu chí kiểm có mã, lỗi bắt buộc chặn, ngưỡng có mẫu số, phân biệt trace lấy mẫu với số đếm ngân sách |
 
-**Giới hạn nghiệm thu** · Mốc này dừng ở review. Kết quả trước đây của [M11](../../reports/vee-pause-stability.md) thuộc PAUSE, Shadow và quan sát trên mã cũ. 15 ca không giao, 9 lượt giả lập, 8 lời đúng và 1 bị loại của OR-A23 vẫn là kỳ vọng.
+**Giới hạn nghiệm thu** · [OR-A23](001-agent-orchestration/review-24.md) đã chạy. Trong 21 phiên HTTPS có 8 lượt giao giả lập, 7 lời nhận và 1 lời bị loại đúng ở F4. E2/E4 kiểm luật. C4 có một lượt ở tầng hợp đồng, không có lượt trong DB. Không cộng lượt hợp đồng vào số giao HTTPS. [M11](../../reports/vee-pause-stability.md) thuộc mã cũ. Lượt đo m20 chưa hoàn thành nên OR-T4 còn mở.
+
+**D10** · [CI trên b98a447](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52018821330) có 49 ca G2, 598 ca G3 và 9 ca G4 đạt. Hiệu năng ghi NOT_RUN. Các kết quả này kiểm phần mềm. Bằng chứng gọi thật, chỉ số theo lượt và giới hạn của nhãn nằm trong [báo cáo Gemini](../../reports/vee-gemini.md).

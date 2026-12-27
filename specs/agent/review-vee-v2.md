@@ -52,4 +52,4 @@ D01–D07 đã duyệt cho localhost. Quyền dùng nguồn, gửi dữ kiện v
 3. OR-T4 trả lại danh sách hồ sơ đọc được, biên bản từng ca, đối chiếu trace, tỷ lệ, thời gian và danh sách chưa chạy. Các trang 007, 008 và Operations là phần thiết kế tiếp nối, không gộp kết quả vào 24 ca.
 4. Chỉ mở nghiên cứu độc lập, khảo sát hoặc nhà cung cấp thật theo phê duyệt tương ứng. Không tự nâng Shadow lên chế độ quyết định.
 
-**Tình trạng hồ sơ này** · Chỉ có đặc tả, tiêu chí và mẫu biên bản. Bản [M01 đã duyệt](../../reports/vee-monitoring.md) và số đo P95 cũ không phải bằng chứng chạy AUTO_MISS.
+**Trạng thái ngày 27/12/2026** · [OR-T1–T3](001-agent-orchestration/tasks.md) đã chạy trên mẫu, [OR-A23](001-agent-orchestration/review-24.md) có kết quả từng tầng. OR-T4 còn mở. Giữ riêng số đo P95 của [M01](../../reports/vee-monitoring.md) và [thí nghiệm Gemini](007-agent-evaluation/spec.md#vee-và-gemini) khi đánh giá AUTO_MISS.

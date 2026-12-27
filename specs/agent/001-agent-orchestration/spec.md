@@ -30,6 +30,10 @@ Người xem nhận được hướng dẫn ngay cả khi không trả lời câ
 
 [Phiếu chốt chi tiết](../review-vee-v2.md) · [Hành vi và hợp đồng](implementation-review.md) · [Nghiệm thu 24 ca](review-24.md). [Đối chiếu cục bộ m20](../../../reports/vee-auto-miss.md).
 
+**Trạng thái ngày 27/12/2026** · OR-T1–T3 đã triển khai trên mẫu. OR-T4 còn mở. 21 phiên đi đủ từ upload đến chốt và đọc trace, E2/E4 kiểm luật, C4 kiểm hợp đồng. Tất cả dùng 0 lượt gọi nhà cung cấp. Mốc P95 của thử nghiệm PAUSE trước đây không thay thế phép đo m20.
+
+**Ranh giới với [demo Gemini](../007-agent-evaluation/spec.md#vee-và-gemini)** · Demo chỉ trích dẫn khi có nguồn giáo dục được phép. Trong hồ sơ, MATCH vẫn trả thẻ cục bộ. Chỉ VERIFY + MISS/NO_CARD đã kiểm đầy đủ mới được xét AUTO_MISS giả lập theo D06 và D08. Tập giao rỗng sau tìm kiếm, lỗi dịch vụ hoặc rút quyền đều không tự cấp lượt. Giữ P1, Rule, PAUSE và giới hạn một lượt trên hồ sơ gốc.
+
 [Thiết kế Orchestrator lần 3](orchestrator.md) cho phiên mới ghim AUTO_MISS. Sau upload, hai luồng dữ kiện nội dung và phân tích kỹ thuật độc lập. Vee hỏi khi thiếu dữ kiện có ích. Với VERIFY và kho thiếu thẻ thật sự, tự diễn giải ngay khi cập nhật đủ căn cứ lần đầu, tối đa một lượt cho hồ sơ. [Ví dụ Q15 thiếu K35](orchestrator.md#q15-khi-kho-thiếu-k35) minh họa thời điểm giao trước khi chốt. [Hợp đồng nội bộ và ma trận ca](contracts/orchestrator-local.md) mô tả phiên bản, trạng thái và hành vi khi sai quyền hoặc dữ kiện về muộn.
 
 ### Phạm vi lần 3

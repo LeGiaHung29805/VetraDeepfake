@@ -1,5 +1,7 @@
 # 005 · Công việc sau duyệt
 
+**T005-4 và RAG-T4** · [So sánh bốn cách truy hồi](../../../reports/vee-gemini.md) đã chạy trên dữ liệu giáo dục tự soạn. Việc còn thiếu là [đối chứng cùng đầu vào](plan.md#so-sánh-bộ-tìm-nguồn) trên nguồn đủ quyền, có ca gần đúng, nhiều nguồn và VERIFY cần từ chối. Giữ riêng bằng chứng TEST_R8 và 36 ca hợp đồng.
+
 [Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M005](../metrics.md#m005) · [Đọc 40 thẻ](catalog.md)
 
 - [ ] T005-1 · Chốt sổ nguồn, phạm vi, lịch kiểm và quy trình đồng ý.
