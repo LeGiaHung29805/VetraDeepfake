@@ -39,8 +39,12 @@ export type Preview = {
 }
 
 export function hasCurrentPreview(session: Session | undefined, rid: string, preview: Preview) {
-  return !!session?.context && session.request_id === rid && session.version === preview.version
-    && session.context.binding === preview.binding
+  return (
+    !!session?.context &&
+    session.request_id === rid &&
+    session.version === preview.version &&
+    session.context.binding === preview.binding
+  )
 }
 
 export function commandBody(session: Session, command: Command, event: string) {
@@ -77,11 +81,22 @@ export function previewBody(session: Session, draft: PreviewRequest) {
   const { mode, issue } = draft
   if (mode === 'TEXT') {
     const text = draft.text.normalize('NFC')
-    if (!text.trim() || textLength(text) > 512 || new TextEncoder().encode(draft.text).length > 2048
-      || /[\p{Cc}\p{Cf}\p{Cs}]/u.test(text)) return
+    if (
+      !text.trim() ||
+      textLength(text) > 512 ||
+      new TextEncoder().encode(draft.text).length > 2048 ||
+      /[\p{Cc}\p{Cf}\p{Cs}]/u.test(text)
+    )
+      return
     return { ...scope, mode, text, ...(issue !== undefined ? { issue } : {}) }
   }
-  return { ...scope, mode, issue, op: draft.op, ...(draft.op === 'retract' ? {} : { selections: draft.selections }) }
+  return {
+    ...scope,
+    mode,
+    issue,
+    op: draft.op,
+    ...(draft.op === 'retract' ? {} : { selections: draft.selections }),
+  }
 }
 
 export function supportParts(text: string, spans: Preview['spans']) {
@@ -89,7 +104,14 @@ export function supportParts(text: string, spans: Preview['spans']) {
   const parts: { value: string; hit: boolean }[] = []
   let offset = 0
   for (const [start, end] of spans) {
-    if (!Number.isInteger(start) || !Number.isInteger(end) || start < offset || end <= start || end > points.length) return []
+    if (
+      !Number.isInteger(start) ||
+      !Number.isInteger(end) ||
+      start < offset ||
+      end <= start ||
+      end > points.length
+    )
+      return []
     if (start > offset) parts.push({ value: points.slice(offset, start).join(''), hit: false })
     parts.push({ value: points.slice(start, end).join(''), hit: true })
     offset = end
@@ -99,18 +121,28 @@ export function supportParts(text: string, spans: Preview['spans']) {
 }
 
 export function confirmedEdit(session: Session | undefined, rid: string, result: Preview): Edit | undefined {
-  if (!session || !hasCurrentPreview(session, rid, result) || session.state === 'FINALIZED'
-    || result.decision !== 'SUGGEST' || result.issue === null || !result.impact) return
+  if (
+    !session ||
+    !hasCurrentPreview(session, rid, result) ||
+    session.state === 'FINALIZED' ||
+    result.decision !== 'SUGGEST' ||
+    result.issue === null ||
+    !result.impact
+  )
+    return
   const { issue, selections, intent } = result
-  const q = intent === 'ANSWER' ? session.question
-    : session.answers.find((a) => a.issue === issue)?.edit_question
+  const q =
+    intent === 'ANSWER' ? session.question : session.answers.find((a) => a.issue === issue)?.edit_question
   if (!q || q.issue !== issue) return
   if (intent === 'RETRACT') return selections.length === 0 ? { op: 'retract', issue } : undefined
   if (intent !== 'REPLACE' && intent !== 'ANSWER') return
   const skip = intent === 'ANSWER' && selections.length === 1 && selections[0] === 'SKIP'
-  if (!skip && (!selections.length || !selections.every(
-    (code) => code !== 'PARTIAL' && q.options.some((option) => option.code === code),
-  ))) return
+  if (
+    !skip &&
+    (!selections.length ||
+      !selections.every((code) => code !== 'PARTIAL' && q.options.some((option) => option.code === code)))
+  )
+    return
   return { op: intent === 'ANSWER' ? 'answer' : 'replace', issue, selections }
 }
 

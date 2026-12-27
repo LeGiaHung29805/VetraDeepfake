@@ -3,7 +3,7 @@
 import asyncio
 import hmac
 import json
-from dataclasses import asdict, replace
+from dataclasses import fields, replace
 from functools import cache, partial
 from time import perf_counter_ns
 from uuid import uuid5
@@ -37,8 +37,29 @@ from .session import Answer, Issue, Session
 SCOPE_SETS = ("direct", "negated", "confirmed", "denied", "flags")
 
 
+@cache
+def _field_names(cls):
+    return tuple(f.name for f in fields(cls))
+
+
+def _record(record):
+    # Snapshot only declared fields. No deep copy of immutable evidence or
+    # lookup results is needed for synchronous JSON serialization.
+    if type(record) not in (
+        Session,
+        Scope,
+        Answer,
+        Issue,
+        context_memory.Fact,
+        context_memory.Memory,
+    ):
+        raise TypeError("Unexpected session record")
+    return {key: getattr(record, key) for key in _field_names(type(record))}
+
+
 def _encode(state):
-    result = asdict(state)
+    result = _record(state)
+    result["base"] = [_record(scope) for scope in state.base]
     for key in (
         "sample_kb_digest",
         "published_kb_id",
@@ -59,7 +80,7 @@ def _encode(state):
         for name in (*SCOPE_SETS, "contexts"):
             scope[name] = sorted(scope[name])
     result["seen"] = sorted(state.seen)
-    return json.dumps(result, ensure_ascii=False)
+    return json.dumps(result, ensure_ascii=False, default=_record, separators=(",", ":"))
 
 
 def _decode(row, bundle):

@@ -1,8 +1,10 @@
 """Opt-in CI-05 worker. Invoke through scripts/vee_auto_stability.py only."""
 
+import asyncio
 import json
 import os
 import re
+from contextlib import ExitStack
 from time import perf_counter_ns
 
 from fastapi.testclient import TestClient
@@ -31,6 +33,13 @@ from .test_vee_session_api import API, open_session
 
 class FirstBodyTimer(ResponseTimer):
     async def __call__(self, scope, receive, send_message):
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send_message)
+        if self.reuse_client:
+            loop = asyncio.get_running_loop()
+            if self.loop is None:
+                self.loop = loop
+            assert loop is self.loop
         self.received_ns = perf_counter_ns()
         await super().__call__(scope, receive, send_message)
 
@@ -88,11 +97,18 @@ def test_paired_first_action(env, monkeypatch, request):
     modes = CONTEXT_MODES if context else MODES
     # The context profile is chosen at app construction. Pin both apps outside
     # measured intervals, with identical database, holder and feature switches.
+    reuse_client = os.getenv("VETRA_AUTO_REUSE_CLIENT") == "1"
+    lifespans = ExitStack()
+    request.addfinalizer(lifespans.close)
     clients = {}
     for mode in modes:
         monkeypatch.setenv("VETRA_VEE_CONTEXT_V2", str(int(mode == "CONTEXT_V2")))
         timer = FirstBodyTimer(create_app(db, test=True))
+        timer.reuse_client = reuse_client
+        timer.loop = None
         web = TestClient(timer, base_url="https://testserver")
+        if reuse_client:
+            lifespans.enter_context(web)
         web.cookies.update(enrollment.cookies)
         clients[mode] = (timer, web)
     connect = db.connect
@@ -183,6 +199,7 @@ def test_paired_first_action(env, monkeypatch, request):
     metadata = {
         "fixture": fixture,
         "context_comparison": context,
+        "reuse_client": reuse_client,
         "pooled": pooled,
         "postgres": version,
         "p1": "PENDING",

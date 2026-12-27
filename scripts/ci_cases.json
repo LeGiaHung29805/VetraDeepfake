@@ -55,6 +55,14 @@
     "count": 3,
     "keys": "9d95e9620db1c192f36b5ecc85679b102580901842c76ad87c78d4a34fa891ac"
   },
+  "backend/tests/test_vee_context_encoding.py": {
+    "count": 3,
+    "keys": "74df898fdef343a8da1f3ba1a46b13341649282e3333d1771fe7b107b758f7da"
+  },
+  "backend/tests/test_vee_context_language.py": {
+    "count": 88,
+    "keys": "191bb3da5822cf083fed33858d78227219bbe0898f021a4d7a6ecc52e99d44ed"
+  },
   "backend/tests/test_vee_context_preview.py": {
     "count": 2,
     "keys": "e95af8d2eaa0e5f5e29aca098b30f822f3efb3f0919779fcc0be999f94c822ee"
@@ -66,6 +74,10 @@
   "backend/tests/test_vee_context_targets.py": {
     "count": 1,
     "keys": "4b33e21a0e3a651a410cb5b83671df01b74c85a80e081a13bf3b53ed611ed769"
+  },
+  "backend/tests/test_vee_context_timing.py": {
+    "count": 2,
+    "keys": "b9b024634dd158d91453ddecf4318c6a9ce777baa6fcdd97547857b2b36c73fd"
   },
   "backend/tests/test_vee_context_vi.py": {
     "count": 98,

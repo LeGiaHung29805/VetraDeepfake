@@ -1,6 +1,11 @@
 import type { MemoryView } from './veeContext'
 
-export function VeeMemory({ memory, disabled, edit, retract }: {
+export function VeeMemory({
+  memory,
+  disabled,
+  edit,
+  retract,
+}: {
   memory: MemoryView
   disabled: boolean
   edit: (issue: number) => void
@@ -24,19 +29,33 @@ export function VeeMemory({ memory, disabled, edit, retract }: {
               </div>
               {issue !== null && fact.editable && fact.source === 'SELF_REPORT' && (
                 <div className="actions">
-                  <button type="button" className="link" disabled={disabled}
+                  <button
+                    type="button"
+                    className="link"
+                    disabled={disabled}
                     aria-label={'Sửa ' + fact.label}
-                    onClick={() => edit(issue)}>Sửa</button>
-                  <button type="button" className="link" disabled={disabled}
+                    onClick={() => edit(issue)}
+                  >
+                    Sửa
+                  </button>
+                  <button
+                    type="button"
+                    className="link"
+                    disabled={disabled}
                     aria-label={'Rút ' + fact.label}
-                    onClick={() => retract(issue)}>Rút</button>
+                    onClick={() => retract(issue)}
+                  >
+                    Rút
+                  </button>
                 </div>
               )}
             </li>
           )
         })}
       </ul>
-      {memory.missing_progress.map((text) => <p key={text}>{text}</p>)}
+      {memory.missing_progress.map((text) => (
+        <p key={text}>{text}</p>
+      ))}
     </section>
   )
 }

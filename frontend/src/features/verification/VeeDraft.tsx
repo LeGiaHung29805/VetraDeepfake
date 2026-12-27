@@ -20,12 +20,26 @@ function Facts({ label, items }: { label: string; items: string[] }) {
   return (
     <div>
       <h4>{label}</h4>
-      <ul>{items.map((item, index) => <li key={index}>{item}</li>)}</ul>
+      <ul>
+        {items.map((item, index) => (
+          <li key={index}>{item}</li>
+        ))}
+      </ul>
     </div>
   )
 }
 
-export function VeeDraft({ session, draft, disabled, cancel, preview, confirm, touch, choose, openQuestion }: {
+export function VeeDraft({
+  session,
+  draft,
+  disabled,
+  cancel,
+  preview,
+  confirm,
+  touch,
+  choose,
+  openQuestion,
+}: {
   session: Session
   draft: Draft
   disabled: boolean
@@ -41,7 +55,9 @@ export function VeeDraft({ session, draft, disabled, cancel, preview, confirm, t
   const [text, setText] = useState('')
   const result = draft.preview
   const impact = result?.impact
-  const fact = session.context?.facts.find((f) => f.issue !== null && f.issue === (result?.issue ?? draft.issue))
+  const fact = session.context?.facts.find(
+    (f) => f.issue !== null && f.issue === (result?.issue ?? draft.issue),
+  )
   const pending = draft.mode === 'TEXT'
   const label = fact?.label ?? session.question?.prompt
   useEffect(() => {
@@ -62,10 +78,23 @@ export function VeeDraft({ session, draft, disabled, cancel, preview, confirm, t
       {pending ? (
         <>
           <label htmlFor="vee-draft-text">{label ?? 'Bạn muốn điều chỉnh mục nào?'}</label>
-          <p id="vee-draft-help">Chỉ viết về một việc. Đừng nhập mã, mật khẩu, số tài khoản hoặc đường dẫn.</p>
-          <textarea ref={input} id="vee-draft-text" rows={3} autoComplete="off" spellCheck={false}
-            value={text} disabled={disabled} aria-describedby="vee-draft-help vee-draft-count"
-            onChange={(event) => { setText(event.target.value); touch() }} />
+          <p id="vee-draft-help">
+            Chỉ viết về một việc. Đừng nhập mã, mật khẩu, số tài khoản hoặc đường dẫn.
+          </p>
+          <textarea
+            ref={input}
+            id="vee-draft-text"
+            rows={3}
+            autoComplete="off"
+            spellCheck={false}
+            value={text}
+            disabled={disabled}
+            aria-describedby="vee-draft-help vee-draft-count"
+            onChange={(event) => {
+              setText(event.target.value)
+              touch()
+            }}
+          />
           <small id="vee-draft-count">
             {length}/512 ký tự{invalid && length > 0 && ' · Hãy kiểm tra độ dài và ký tự đặc biệt.'}
           </small>
@@ -77,51 +106,80 @@ export function VeeDraft({ session, draft, disabled, cancel, preview, confirm, t
           <h4>{label}</h4>
           {draft.parts?.length ? (
             <p className="vee-support">
-              {draft.parts.map(({ value, hit }, i) => hit
-                ? <mark key={i}>{value}</mark> : <span key={i}>{value}</span>)}
+              {draft.parts.map(({ value, hit }, i) =>
+                hit ? <mark key={i}>{value}</mark> : <span key={i}>{value}</span>,
+              )}
             </p>
           ) : null}
           <dl>
-            <div><dt>Hiện tại</dt><dd>{impact.before ?? 'Chưa trả lời'}</dd></div>
-            <div><dt>Sau khi xác nhận</dt><dd>{impact.after}</dd></div>
+            <div>
+              <dt>Hiện tại</dt>
+              <dd>{impact.before ?? 'Chưa trả lời'}</dd>
+            </div>
+            <div>
+              <dt>Sau khi xác nhận</dt>
+              <dd>{impact.after}</dd>
+            </div>
           </dl>
           <Facts label="Sẽ mất căn cứ" items={impact.removed_facts} />
           <Facts label="Vẫn giữ" items={impact.kept_facts} />
           {impact.closes_progress && (
             <p className="vee-draft-warning">
-              Tiến độ sẽ để trống. Bạn không thể mở lại câu hỏi này cho cùng việc.
-              Nếu muốn đổi câu trả lời, hãy hủy nháp rồi chọn Sửa.
+              Tiến độ sẽ để trống. Bạn không thể mở lại câu hỏi này cho cùng việc. Nếu muốn đổi câu trả lời,
+              hãy hủy nháp rồi chọn Sửa.
             </p>
           )}
         </>
       ) : (
-        <p role="status">{reasons[result?.reason ?? ''] ??
-          'Chưa xem trước được thay đổi. Vee chưa ghi gì. Hãy dùng các nút có sẵn.'}</p>
+        <p role="status">
+          {reasons[result?.reason ?? ''] ??
+            'Chưa xem trước được thay đổi. Vee chưa ghi gì. Hãy dùng các nút có sẵn.'}
+        </p>
       )}
       {result?.decision === 'CHOOSE' && (
         <div className="vee-draft-fields" role="group" aria-label="Chọn một mục để kiểm tra">
           {openQuestion !== undefined && (
-            <button type="button" className="secondary" disabled={disabled}
-              onClick={() => choose(openQuestion)}>Trả lời câu đang mở</button>
+            <button
+              type="button"
+              className="secondary"
+              disabled={disabled}
+              onClick={() => choose(openQuestion)}
+            >
+              Trả lời câu đang mở
+            </button>
           )}
           {session.context?.facts.map((f) => {
             const issue = f.issue
             if (issue === null || !f.editable || f.source !== 'SELF_REPORT') return null
             return (
-              <button key={issue} type="button" className="secondary" disabled={disabled}
-                onClick={() => choose(issue)}>Chọn · {f.label}</button>
+              <button
+                key={issue}
+                type="button"
+                className="secondary"
+                disabled={disabled}
+                onClick={() => choose(issue)}
+              >
+                Chọn · {f.label}
+              </button>
             )
           })}
         </div>
       )}
       <div className="actions">
         {pending && (
-          <button type="button" className="primary" disabled={disabled || invalid}
-            onClick={() => preview(line)}>Xem đề xuất</button>
+          <button
+            type="button"
+            className="primary"
+            disabled={disabled || invalid}
+            onClick={() => preview(line)}
+          >
+            Xem đề xuất
+          </button>
         )}
         {suggest && (
-          <button type="button" className="primary" disabled={disabled}
-            onClick={confirm}>{result?.intent === 'RETRACT' ? 'Xác nhận rút' : 'Xác nhận thay đổi'}</button>
+          <button type="button" className="primary" disabled={disabled} onClick={confirm}>
+            {result?.intent === 'RETRACT' ? 'Xác nhận rút' : 'Xác nhận thay đổi'}
+          </button>
         )}
         <button type="button" className="secondary" disabled={disabled} onClick={cancel}>
           {pending || suggest || draft.mode === 'BUSY' ? 'Hủy nháp' : 'Trở lại hồ sơ'}

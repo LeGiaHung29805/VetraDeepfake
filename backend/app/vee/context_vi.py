@@ -126,7 +126,55 @@ def _compatible(target, kind, ops, text, multiple):
     return {"Q14": "INSTALL_REQUEST", "Q15": "SCREEN_REQUEST"}.get(q) in ops
 
 
+def _self_action(text, predicate):
+    # An implicit first person is safe only at the start of the clause. A verb
+    # elsewhere can be an instruction, a notification or someone else's act.
+    return (
+        re.match(
+            rf"^(?:{PERSON} )?(?:(?:chi|cung|da|vua|moi|trot|lo) ){{0,3}}(?:{predicate})\b", text
+        )
+        is not None
+    )
+
+
+# A selected question can supply an omitted object, never replace an explicit
+# incompatible one. Only operations with an ambiguous short verb need this check.
+_OBJECTS = {
+    "AUTH": (r"gui|doc|chuyen|dua|chia se|cung cap", r"ma|mat khau|otp|pin"),
+    "PAY": (r"chuyen|tra", r"tien|khoan|hoa don|no"),
+    "SCREEN_REQUEST": (r"chia se|share", "man hinh"),
+    "INSTALL_REQUEST": ("cai", r"dat|app|ung dung|phan mem"),
+}
+
+
+def _wrong_object(text, operation):
+    if operation not in _OBJECTS:
+        return False
+    if operation == "AUTH" and _has(text, r"ma (?:qr|don|giam|khuyen|dat|giao hang|san pham)"):
+        return True
+    verbs, objects = _OBJECTS[operation]
+    for match in words(verbs).finditer(text):
+        tail = text[match.end() :].lstrip()
+        if (
+            tail
+            and tail[0].isalnum()
+            and not re.match(
+                rf"(?:{objects}|roi|xong|cho|qua|theo|de|di|luon|ngay|nua|thoi|va|hay|hoac)\b", tail
+            )
+        ):
+            return True
+    return False
+
+
 def _progress(text, operation):
+    # A completed button press, failed attempt or inbound transfer is not
+    # evidence that the selected operation itself completed.
+    if _has(
+        text,
+        rf"cho {PERSON}|loi|that bai|hoan tien|bi chan|tu choi|cho duyet|xu ly|thu lai|"
+        r"lan truoc|khoan truoc|hom qua|lan khac|khoan sau|truoc day|roi moi|roi lai|nhung",
+    ):
+        return None
     if _has(
         text,
         r"mot phan|mot nua|tung phan|dang lam|dinh lam|chua ro|sap|(?<!chia )se|du dinh|chua xong",
@@ -140,7 +188,7 @@ def _progress(text, operation):
         )
     if _has(text, r"dang chuan bi|chuan bi roi"):
         return "PREPARING" if not _has(text, r"da lam|da gui|da chuyen|xong") else None
-    if _has(text, rf"{NEG}|dung|cam|khong phai"):
+    if _has(text, rf"{NEG}|(?<!ung )dung|cam|khong phai"):
         return None
     if text.strip(" .!,") == "roi":
         return "DONE"
@@ -149,29 +197,51 @@ def _progress(text, operation):
         "FIRST": r"tra|chuyen|thanh toan|dong|nop",
         "SCREEN_REQUEST": r"chia se|share",
         "INSTALL_REQUEST": r"cai|cai dat",
-        "AUTH": r"gui|doc|chia se|dua|cung cap",
+        "AUTH": r"gui|doc|chuyen ma|chia se|dua|cung cap",
     }
-    if _has(text, rf"{verbs.get(operation, '(?!)')}|lam xong|thuc hien xong") and _has(
-        text, r"da|xong|roi"
-    ):
+    action = verbs.get(operation, "(?!)")
+    if _self_action(text, rf"{action}|lam xong|thuc hien xong") and _has(text, r"da|xong|roi"):
         return "DONE"
     return None
 
 
 def _check(text):
+    # Distinguish intended verification, actual contact, then the response.
+    # A familiar channel alone never proves successful verification.
     if _has(text, r"chua (?:thu )?(?:lien he|kiem tra|goi|doi chieu)"):
-        return "NOT_YET"
+        if _self_action(text, "chua") and not _has(text, r"nhung|vi|ma|duoc|roi"):
+            return "NOT_YET"
+        return None
+    if not _self_action(text, r"goi|nhan lai|kiem tra|hoi lai|lien he|doi chieu"):
+        return None
     if _has(text, r"(?:dung|chinh|cung) (?:nick|tai khoan|kenh)|nick (?:do|da nhan)"):
-        return "SAME" if _has(text, r"hoi|kiem tra|nhan lai|goi lai") else None
+        return "SAME" if not _has(text, NEG) else None
     if not _has(text, r"so (?:dien thoai )?quen|kenh (?:quen|khac da biet)|so da biet"):
         return None
-    if _has(text, r"khong (?:ai )?(?:nghe|bat may|goi duoc|lien he duoc)|khong thay tra loi"):
-        return "UNREACHABLE"
-    if _has(text, r"phu nhan|noi la gia|bao khong phai"):
-        return "DENIED"
-    if _has(text, r"xac nhan") and not _has(text, NEG):
-        return "CONFIRMED"
-    return None
+    response = re.sub(r"\b(?:de|nham|xin) xac nhan\b", "", text)
+    if _has(response, r"se|sap|cho|muon|co the|chua|yeu cau|mong|cho doi"):
+        return None
+    outcomes = [
+        value
+        for pattern, value in (
+            (
+                r"khong (?:ai )?(?:nghe|bat may|goi duoc|lien he duoc)|khong thay tra loi",
+                "UNREACHABLE",
+            ),
+            (r"phu nhan|noi la gia|bao khong phai", "DENIED"),
+            (r"xac nhan", "CONFIRMED"),
+        )
+        if _has(response, pattern)
+    ]
+    if len(outcomes) != 1:
+        return None
+    if outcomes[0] == "CONFIRMED" and (
+        _has(response, NEG) or not _has(response, rf"(?:{OTHER}|nguoi than) (?:da )?xac nhan")
+    ):
+        return None
+    if outcomes[0] == "DENIED" and _has(response, rf"{NEG} (?:he )?phu nhan"):
+        return None
+    return outcomes[0]
 
 
 def _source(text):
@@ -194,6 +264,12 @@ def _source(text):
 
 
 def _request(text, q):
+    # Q01/Q13–15 ask what *the other party* requested, not what the
+    # person talking to Vee asked a bank or a support agent to do.
+    if _has(text, rf"{PERSON} (?:da |vua |moi )?(?:bao|yeu cau|nho|keu|de nghi|huong dan)"):
+        return None
+    if q == "Q15" and _has(text, "man hinh") and not _has(text, r"chia se|share"):
+        return None
     negative = _has(text, rf"{NEG} (?:he )?(?:{REQUEST}|co yeu cau|can)")
     request = _has(text, REQUEST)
     if q == "Q01":
@@ -267,7 +343,7 @@ def _unsafe_reading(line, text):
         return True
     if _has(
         text,
-        rf"{NEG} (?:muon |dinh |can |nen )?rut|cam|mien|go cai|tat chia se|dung (?:cai|chia se|share|doc|gui|chuyen|rut)",
+        rf"{NEG} (?:muon |dinh |can |nen )?rut|cam|mien|go cai|tat chia se|chan|tranh|(?:thoi|ngat) (?:chia se|share|gui|doc|cai|chuyen)|dung (?:cai|chia se|share|doc|gui|chuyen|rut)",
     ):
         return True
     if _has(
@@ -388,12 +464,36 @@ def interpret(line, targets, *, selected=None):
         and any(t.answered for t in possible)
     ):
         return Proposal("CHOOSE", "AMBIGUOUS_TARGET")
+    if kind == "PROGRESS" and selected is None:
+        # PAY and FIRST can both be called "chuyển tiền". Do not let the
+        # most recently opened issue resolve two distinct payments.
+        matches = [
+            t
+            for t in choices
+            if t.question == "Q11"
+            and (t in possible or (ops == {"PAY"} and t.operation == "FIRST"))
+        ]
+        if len(matches) > 1 and possible:
+            return Proposal("CHOOSE", "AMBIGUOUS_TARGET")
     if len(possible) > 1 and not short:
         possible = [t for t in possible if not t.answered] or possible
     if len(possible) != 1:
         return Proposal("CHOOSE", "AMBIGUOUS_TARGET")
     target = possible[0]
+    # A withdrawal needs the very same evidence of target identity as an edit.
+    operation = target.operation or {
+        "Q01": "AUTH",
+        "Q13": "PAY",
+        "Q14": "INSTALL_REQUEST",
+        "Q15": "SCREEN_REQUEST",
+    }.get(target.question)
+    if _wrong_object(text, operation):
+        return Proposal("CHOOSE", "AMBIGUOUS_VALUE")
     if retract:
+        if target.question == "Q11" and _has(text, r"ngan hang|nhan vien|nguoi la|tin nhan"):
+            return Proposal("CHOOSE", "AMBIGUOUS_VALUE")
+        if target.question == "Q10" and _has(text, REQUEST):
+            return Proposal("CHOOSE", "AMBIGUOUS_VALUE")
         if kind == "OTHER" or _has(text, r"khong rut|chua rut|dung rut|muon hoi"):
             return Proposal("CHOOSE", "AMBIGUOUS_VALUE")
         codes = ()

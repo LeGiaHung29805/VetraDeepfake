@@ -9,6 +9,7 @@ import platform
 import subprocess
 import sys
 from datetime import UTC, datetime
+from functools import partial
 from pathlib import Path
 
 if __package__:
@@ -90,12 +91,13 @@ def _stamp():
     return digest.hexdigest()
 
 
-def _measure(path, number, code, pairs, *, context=False):
+def _measure(path, number, code, pairs, *, context=False, reuse_client=False):
     tag = f"{number}-{code}"
     env = dict(
         os.environ,
         VETRA_AUTO_BENCH="1",
         VETRA_CONTEXT_BENCH=str(int(context)),
+        VETRA_AUTO_REUSE_CLIENT=str(int(reuse_client)),
         VETRA_AUTO_RUN=path.name,
         VETRA_AUTO_SAMPLE=tag,
         VETRA_AUTO_PAIRS=str(pairs),
@@ -130,6 +132,7 @@ def _measure(path, number, code, pairs, *, context=False):
         raw["fixture"] != FIXTURES[code[0]]
         or raw["pooled"] != (code[1] == "1")
         or raw["context_comparison"] != context
+        or raw["reuse_client"] is not reuse_client
     ):
         raise ValueError("Configuration mismatch")
     return {
@@ -141,7 +144,7 @@ def _measure(path, number, code, pairs, *, context=False):
     }
 
 
-def run(label, rounds=ROUNDS, pairs=PAIRS, context=False):
+def run(label, rounds=ROUNDS, pairs=PAIRS, context=False, reuse_client=False):
     if (
         not label.isascii()
         or not label.replace("-", "").isalnum()
@@ -162,6 +165,7 @@ def run(label, rounds=ROUNDS, pairs=PAIRS, context=False):
         "platform": platform.platform(),
         "cpu_count": os.cpu_count(),
         "modes": CONTEXT_MODES if context else MODES,
+        "reuse_client": reuse_client,
         "warmup_pairs": WARMUP,
         "pairs": pairs,
         "rounds": rounds,
@@ -175,9 +179,14 @@ def run(label, rounds=ROUNDS, pairs=PAIRS, context=False):
         )
 
     save()
+    measure = (
+        partial(_measure, context=context, reuse_client=reuse_client)
+        if context or reuse_client
+        else _measure
+    )
     for n in range(rounds):
         for code in ORDERS[n % len(ORDERS)]:
-            record = _measure(path, n + 1, code, pairs, context=context)
+            record = measure(path, n + 1, code, pairs)
             records.append(record)
             save()
             if _stamp() != report["code_sha256"]:
@@ -207,6 +216,11 @@ if __name__ == "__main__":
         "--context",
         action="store_true",
         help="Compare LEGACY and CONTEXT_V2, holding AUTO_MISS on in both arms.",
+    )
+    parser.add_argument(
+        "--reuse-client",
+        action="store_true",
+        help="Supplementary comparison with one active ASGI lifespan per arm.",
     )
     parser.add_argument("--rounds", type=int, default=ROUNDS)
     parser.add_argument("--pairs", type=int, default=PAIRS)
