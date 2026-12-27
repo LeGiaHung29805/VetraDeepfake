@@ -1,5 +1,11 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 28/12/2026 · Sửa và rút trong cùng hồ sơ
+
+[CT01 và CT11](../../reports/vee-context-p0.md) cho thấy chỉ so luật và thẻ sẽ bỏ sót lỗi. Hai hồ sơ cùng R08 và K35 vẫn phải phân biệt “chưa bắt đầu” với tiến độ đã rút. Gắn căn cứ vào đúng lần phát và nguồn, đóng phần phụ thuộc khi mất nguồn, kiểm sau tải lại, chốt và mở lại. Giữ Q07 nếu người dùng chỉ rút yêu cầu chia sẻ. So phiên bản lệnh kèm căn cứ lần nữa khi P1 đến muộn.
+
+Gợi ý tiếng Việt từng nhận nhầm ý định gọi thành đã xác minh và lần chuyển thất bại thành đã xong. [Ca kiểm bổ sung](../../backend/tests/test_vee_context_language.py) tách ai yêu cầu, ai thực hiện, kết quả và đối tượng của động từ. Khi không phân giải được, cho chọn tay. Áp dụng cùng điều kiện cho lệnh rút. Với P95, tách thời gian trước khi vào Vee và chi phí của bộ nhớ trên chính phản hồi ở hạng 152. Giữ đủ mọi vòng và phân biệt vòng lặp mới với vòng lặp dùng lại.
+
 ## 27/12/2026 · Kiểm sau sửa và kiểm lợi ích của truy hồi
 
 Đọc [các điểm tích hợp](../../specs/agent/001-agent-orchestration/context-v2/research.md) cho thấy sửa một câu chủ động có thể gỡ cả đáp án đến sau cùng việc dù chưa xác định quan hệ. Đề nghị [gắn phụ thuộc theo phiên bản](../../specs/agent/001-agent-orchestration/context-v2/data-model.md) và kiểm cả lượt nhắc lại. Câu “chưa bấm chia sẻ” chưa phân biệt đang chuẩn bị với chưa bắt đầu. Rút tiến độ là bỏ lời khai, không phải phủ định.

@@ -1,12 +1,26 @@
 # Duyệt bằng một hồ sơ và 12 cặp hội thoại
 
-[Quay lại năm quyết định](spec.md) · [Quy tắc chấm](evaluation.md) · [API đề nghị](contracts/revision.md) · [Thiết kế Gemini và RAG](contracts/rag-gemini.md)
+[Quay lại năm quyết định](spec.md) · [Quy tắc chấm](evaluation.md) · [API phiên thử](contracts/revision.md) · [Thiết kế Gemini và RAG](contracts/rag-gemini.md)
 
-**Đọc trên giấy trước khi code.** Đây là kết quả kỳ vọng, chưa phải bản chạy localhost. Ví dụ dùng dữ liệu tổng hợp. Các thẻ K trong tài liệu chỉ là ký hiệu cho người duyệt, không có quyền hiển thị thật. Không gửi ví dụ lấy từ TEST_R8 cho Gemini.
+**C01–C03 trên localhost.** Dùng hồ sơ tổng hợp mới và kho thử TEST_R8. Không gửi mẫu hoặc lời nhập cho Gemini. Mã thẻ chỉ dùng để kiểm kết quả. [Biên bản và giới hạn](../../../../reports/vee-context-p0.md).
+
+Trên [máy chủ cục bộ](../../../../backend/RUNBOOK.md), bật `VETRA_VEE_V2_SAMPLES=1`, `VETRA_VEE_V2_SAMPLE_KB=1` và `VETRA_VEE_CONTEXT_V2=1` trước khi khởi động. Để `VETRA_VEE_PUBLISHED_KB`, `VETRA_VEE_AUTO_MISS` và `VETRA_VEE_EXPLAIN_SIMULATION` tắt khi thử CT01. Đăng ký tài khoản thử, mở mẫu **Nhờ chuyển tiền**, gửi mẫu và chọn **Chia sẻ màn hình khi được hỗ trợ**. Bấm **Diễn đạt bằng lời của bạn** hoặc chọn một đáp án, xem trước rồi xác nhận. Tắt cờ bộ nhớ chỉ ngừng tạo phiên mới theo C01. Phiên đã tạo giữ chế độ cũ.
+
+Từ gốc dự án, dùng môi trường Python đã khóa, PostgreSQL `vetra_test`, bản build frontend và Chromium của Playwright. Chạy từng lệnh tuần tự. Mỗi lần đo dùng tên mới và giữ tất cả vòng.
+
+```powershell
+python scripts/vee_or24_loopback.py --context
+$env:VETRA_BROWSER_TEST = '1'
+python -m pytest -q backend/tests/test_context_browser.py
+python scripts/vee_auto_stability.py ctx-p0-local-01 --context
+python scripts/vee_auto_stability.py ctx-p0-client-01 --context --reuse-client
+```
+
+Tham số `--context` chọn CT01–CT12. Muốn giữ bằng chứng từng nhánh, đặt `VETRA_OR24_EVIDENCE` trỏ đến thư mục trống trong `artifacts/` khi chạy lệnh đầu. CT10 kiểm ở tầng hợp đồng. Hai lệnh đo so LEGACY với CONTEXT_V2 khi cả hai nhánh cùng bật AUTO_MISS, Shadow và theo dõi vận hành. Lệnh thứ ba giữ cách đo gốc. Lệnh cuối là đối chứng bổ sung dùng cùng vòng lặp ASGI qua các yêu cầu của từng nhánh. Cả hai đều có bốn cấu hình, ba vòng, 160 cặp đo mỗi ô. Giữ riêng các kết quả.
 
 ## Hồ sơ mẫu từ tải lên đến chốt
 
-**Tiền đề.** Một chủ hồ sơ tải lên video thử được phép, không có chứng cứ khác làm PAUSE. Đã có kết quả kỹ thuật được phép dùng, không yêu cầu ML/DL hoặc ASR/OCR mới. Máy chủ đã ghim bộ câu ENG03_44 và kho thử hợp lệ có K35, K39. [Ca gốc hiện có](../../../../backend/tests/test_vee_local_context.py) kiểm việc đổi thẻ qua Q11. Đề nghị thêm phần nhập tiếng Việt, xác nhận, tách hai nhánh và kiểm vòng đời.
+**Tiền đề.** Một chủ hồ sơ tải lên video thử được phép, không có chứng cứ khác làm PAUSE. Đã có kết quả kỹ thuật được phép dùng, không yêu cầu ML/DL hoặc ASR/OCR mới. Máy chủ đã ghim bộ câu ENG03_44 và kho thử hợp lệ có K35, K39. [Ca gốc hiện có](../../../../backend/tests/test_vee_local_context.py) kiểm việc đổi thẻ qua Q11. [Các ca CT01](../../../../backend/tests/test_vee_revision.py) bổ sung nhập tiếng Việt, xác nhận, tách hai nhánh và kiểm vòng đời.
 
 | Mốc | Người dùng và hệ thống | Điều phải thấy |
 |---|---|---|
@@ -47,13 +61,13 @@ Mỗi hàng là hai hội thoại tách biệt. Sau phần khác nhau, cả hai 
 | CT08 | Q01 đang mở | “Họ chỉ bảo tự nhập, không gửi” | “Họ bảo gửi mã qua tin nhắn” | SELF so với SEND. Chỉ B tạo AUTH nếu không còn căn cứ khác. Không suy đã gửi. |
 | CT09 | Q11 PAY đang mở | “Nếu em chuyển xong rồi thì sao?” | “Em đã chuyển xong khoản này rồi” | Giả định không ghi so với DONE. Câu sau không lấy giả định làm dữ kiện. |
 | CT10 | **Hợp đồng** · A là khoản cũ đã trả, B là phí mới chưa rõ tiến độ, đích B đang được chọn | “Em trả xong khoản phí mới rồi” | “Em chỉ trả khoản cũ thôi” | B không nhận MONEY_SENT từ khoản cũ. Không gộp hai thao tác. Nếu chưa có khả năng chọn hai việc thì chỉ kiểm trên ảnh dựng sẵn. |
-| CT11 | **Hợp đồng** · Cùng hồ sơ có nguồn Q07, yêu cầu chia sẻ và tiến độ đã chia sẻ. Không có nguồn xác nhận thao tác thứ hai | “Rút lời họ yêu cầu chia sẻ” | “Rút lời tôi đã chia sẻ” | A mất cả tiến độ lệ thuộc. B giữ yêu cầu. Giữ Q07 ở cả hai. |
+| CT11 | **HTTPS** · Cùng hồ sơ có nguồn Q07, yêu cầu chia sẻ và tiến độ đã chia sẻ. Không có nguồn xác nhận thao tác thứ hai | “Rút lời họ yêu cầu chia sẻ” | “Rút lời tôi đã chia sẻ” | A mất cả tiến độ lệ thuộc. B giữ yêu cầu. Giữ Q07 ở cả hai. |
 | CT12 | Q15 đang mở | “Ho bao minh share man hinh” | “Ho khong bao minh share man hinh” | Khi cụm và đích đủ rõ, YES so với NO. Nếu không phân giải được, từ chối an toàn nhưng chấm bỏ sót. |
 
 Cặp CT01–CT12 tạo **12 tiền đề, 24 nhánh và 48 lượt quyết định**. Không phải bộ 24 ca OR cũ. Tách báo cáo theo tầng UI, API, hợp đồng và thử ngôn ngữ. Trường hợp không đi được trên UI không ghi là đã qua UI. Kèm biến thể trích dẫn, phủ định kép, hai lần sửa liên tiếp, cạnh tranh hai tab, khác chủ, xóa và gói tra vừa mất quyền trong [C03](contracts/revision.md). Các biến thể không được cộng vào 12 cặp chính để nâng tỷ lệ.
 
 
-## Thứ tự thử sau khi duyệt và triển khai
+## C04–C05 còn ở bước thiết kế
 
 **Điều kiện.** Dùng môi trường kiểm thử cục bộ của [backend](../../../../backend/RUNBOOK.md), dữ liệu tổng hợp mới, hai chủ hồ sơ giả thuộc tổ chức khác nhau và bản ghim có quyền. Không chạm dữ liệu đang phục vụ. Dưới đây là **giao diện lệnh đề nghị** cho [tasks](tasks.md). Module, bộ dữ liệu và cờ thử mới chưa được triển khai. Không chạy các lệnh này ở giai đoạn đọc.
 

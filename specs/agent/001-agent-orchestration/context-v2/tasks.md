@@ -1,49 +1,51 @@
-# Công việc đề nghị sau duyệt C01–C05
+# Tiến độ C01–C05 trong Vee V2
 
 [Phạm vi](spec.md) · [Thứ tự tích hợp](plan.md) · [Cách kiểm](quickstart.md)
 
-**Chưa giao triển khai.** Mã T trong tài liệu này chỉ thuộc `001/context-v2`. Không đánh dấu hoàn thành các task của mốc gốc. Đường dẫn tính từ gốc dự án, gồm cả tệp dự kiến tạo. `[P]` cho phép làm song song khi đầu vào chung đã sẵn sàng. Viết và xác nhận ca thất bại trước khi sửa hành vi.
+**C01–C03 đã triển khai cho hồ sơ mẫu bật thử.** [Biên bản P0](../../../../reports/vee-context-p0.md) ghi kết quả CT01–CT12, kiểm giao diện và từng lần đo P95. Dấu hoàn thành chỉ áp dụng cho mã và phép kiểm của T001–T020. Phần đánh giá độc lập và Gemini chưa chạy. T021–T032 còn mở.
+
+Mã T chỉ thuộc `001/context-v2`. Đường dẫn tính từ gốc dự án. `[P]` cho phép làm song song khi đầu vào chung đã sẵn sàng. Viết và xác nhận ca thất bại trước khi sửa hành vi.
 
 ## Phase 1 · Chuẩn bị
 
-- [ ] T001 Khóa tập ca LEGACY và điều kiện so với V2 trong `backend/tests/test_vee_context_compat.py`, gồm quyền, P1, luật, hỏi, Shadow, m17 và m20. FR-001, FR-009, SC-004.
-- [ ] T002 [P] Soạn dữ liệu CT01–CT12 mới trong `backend/tests/fixtures/vee_context_cases.py` theo [hồ sơ mẫu](quickstart.md), phân loại UI/API/hợp đồng. Không đưa oracle vào tải tin. FR-010, SC-005.
+- [X] T001 Khóa tập ca LEGACY và điều kiện so với V2 trong `backend/tests/test_vee_context_compat.py`, gồm quyền, P1, luật, hỏi, Shadow, m17 và m20. FR-001, FR-009, SC-004.
+- [X] T002 [P] Soạn dữ liệu CT01–CT12 mới trong `backend/tests/fixtures/vee_context_cases.py` theo [hồ sơ mẫu](quickstart.md), phân loại UI/API/hợp đồng. Không đưa oracle vào tải tin. FR-010, SC-005.
 
 ## Phase 2 · Hợp đồng dùng chung
 
-- [ ] T003 Cập nhật đồng thời `specs/backend/009-backend-foundation/contracts/backend.openapi.json` và `specs/backend/009-backend-foundation/contracts/web.openapi.json` theo [C03](contracts/revision.md), kèm kiểm tương thích ở `tests/contracts/test_vee_context.py`. FR-001, FR-005, FR-007, SC-001.
-- [ ] T004 [P] Khai báo điều kiện phụ thuộc từng đích, chặn tổ hợp chưa kiểm trong `backend/app/vee/context_questions.py` và `backend/tests/test_vee_context_targets.py`. Dùng [`Fact.target`, `Fact.parents`](data-model.md#fact) và kiểm cấm PARTIAL. FR-002, FR-008, SC-003.
-- [ ] T005 Ghim chế độ thử chỉ cho phiên mới tại `backend/app/vee/service.py` và kiểm đọc bản cũ trong `backend/tests/test_vee_context_compat.py`. Áp dụng [`Memory.profile`, `Memory.scope`](data-model.md#memory). FR-001, FR-003, SC-001.
+- [X] T003 Cập nhật đồng thời `specs/backend/009-backend-foundation/contracts/backend.openapi.json` và `specs/backend/009-backend-foundation/contracts/web.openapi.json` theo [C03](contracts/revision.md), kèm kiểm tương thích ở `tests/contracts/test_vee_context.py`. FR-001, FR-005, FR-007, SC-001.
+- [X] T004 [P] Khai báo điều kiện phụ thuộc từng đích, chặn tổ hợp chưa kiểm trong `backend/app/vee/context_questions.py` và `backend/tests/test_vee_context_targets.py`. Dùng [`Fact.target`, `Fact.parents`](data-model.md#fact) và kiểm cấm PARTIAL. FR-002, FR-008, SC-003.
+- [X] T005 Ghim chế độ thử chỉ cho phiên mới tại `backend/app/vee/service.py` và kiểm đọc bản cũ trong `backend/tests/test_vee_context_compat.py`. Áp dụng [`Memory.profile`, `Memory.scope`](data-model.md#memory). FR-001, FR-003, SC-001.
 
 ## Phase 3 · US1 · Conversation Memory · P0
 
 **Kiểm riêng.** Dùng lệnh có cấu trúc, tải lại và so từng lời theo việc, người, thời điểm, nguồn. Đổi chủ, xóa và thu hồi phải mất quyền trên cả dẫn xuất.
 
-- [ ] T006 [P] [US1] Viết kiểm thử dựng lại, lẫn hai việc, hai tổ chức, hết quyền, không ghi vào base và dọn lịch sử trong `backend/tests/test_vee_memory.py`. FR-001, FR-002, FR-003, SC-001.
-- [ ] T007 [P] [US1] Định nghĩa kiểu ảnh chỉ đọc và kiểm tương thích trong `frontend/src/features/verification/veeSession.ts` và `frontend/tests/vee-memory.mjs`. FR-002, FR-003, SC-001.
-- [ ] T008 [US1] Dựng chỉ mục nguồn và lịch sử có phiên bản tại `backend/app/vee/context_memory.py` theo [`Fact.id`, `Fact.target`, `Fact.value`, `Fact.origin`, `Fact.state`, `Fact.parents`, `Fact.predecessor`](data-model.md#fact). FR-002, FR-008, SC-001, SC-003.
-- [ ] T009 [US1] Tích hợp ảnh hiện hành vào `backend/app/vee/session.py` và `backend/app/vee/service.py` theo [`Memory.scope`, `Memory.profile`, `Memory.version`, `Memory.context_revision`, `Memory.binding`](data-model.md#memory). Kiểm xóa đồng bộ ở `backend/app/storage/purge.py`. Nếu cần đổi schema, thêm migration cộng được ở `backend/migrations/versions/` và kiểm quay lui. FR-001, FR-002, FR-003, SC-001.
-- [ ] T010 [US1] Hiện mục căn cứ, nguồn và quyền thao tác trong `frontend/src/features/verification/ServiceVeeCase.tsx`, che dữ liệu khi đổi hồ sơ hoặc mất quyền. FR-003, SC-001.
+- [X] T006 [P] [US1] Viết kiểm thử dựng lại, lẫn hai việc, hai tổ chức, hết quyền, không ghi vào base và dọn lịch sử trong `backend/tests/test_vee_memory.py`. FR-001, FR-002, FR-003, SC-001.
+- [X] T007 [P] [US1] Định nghĩa kiểu ảnh chỉ đọc và kiểm tương thích trong `frontend/src/features/verification/veeSession.ts` và `frontend/tests/vee-memory.mjs`. FR-002, FR-003, SC-001.
+- [X] T008 [US1] Dựng chỉ mục nguồn và lịch sử có phiên bản tại `backend/app/vee/context_memory.py` theo [`Fact.id`, `Fact.target`, `Fact.value`, `Fact.origin`, `Fact.state`, `Fact.parents`, `Fact.predecessor`](data-model.md#fact). FR-002, FR-008, SC-001, SC-003.
+- [X] T009 [US1] Tích hợp ảnh hiện hành vào `backend/app/vee/session.py` và `backend/app/vee/service.py` theo [`Memory.scope`, `Memory.profile`, `Memory.version`, `Memory.context_revision`, `Memory.binding`](data-model.md#memory). Kiểm xóa đồng bộ ở `backend/app/storage/purge.py`. Nếu cần đổi schema, thêm migration cộng được ở `backend/migrations/versions/` và kiểm quay lui. FR-001, FR-002, FR-003, SC-001.
+- [X] T010 [US1] Hiện mục căn cứ, nguồn và quyền thao tác trong `frontend/src/features/verification/ServiceVeeCase.tsx`, che dữ liệu khi đổi hồ sơ hoặc mất quyền. FR-003, SC-001.
 
 ## Phase 4 · US2 · Hiểu tiếng Việt · P0
 
 **Kiểm riêng.** Phát cùng ảnh và cặp câu gần nghĩa, ghi dự đoán đầu tiên. Xác nhận không đổi version, lượt hỏi hoặc điểm trước khi ghi.
 
-- [ ] T011 [P] [US2] Tạo bộ kiểm câu ngắn, phủ định, trích dẫn, nhiều đích, Unicode, bí mật và chỉ thị lồng tại `backend/tests/test_vee_context_vi.py`. FR-004, FR-005, SC-002.
-- [ ] T012 [P] [US2] Kiểm giới hạn, chủ, CSRF, gửi lặp, câu đóng, binding hết hiệu lực và không ghi lời thô ở `backend/tests/test_vee_context_preview.py`. FR-005, FR-006, SC-001, SC-004.
-- [ ] T013 [US2] Dùng `backend/app/vee/vietnamese.py` làm mốc, xây bộ đề xuất cục bộ ở `backend/app/vee/context_vi.py` theo [`Proposal.reading`, `Proposal.support`, `Proposal.intent`, `Proposal.target`, `Proposal.decision`, `Proposal.reason`, `Proposal.selections`](vietnamese.md#proposal). Không cho 002 gọi LLM. FR-004, FR-005, FR-006, SC-002.
-- [ ] T014 [US2] Nối giao tiếp chỉ xem trước ở `backend/app/vee/api.py`, `backend/app/vee/api_models.py` và `frontend/src/features/verification/veeSession.ts`, xác thực phiên hiện tại, kiểm đích và lọc đầu ra. FR-005, FR-006, SC-001, SC-002.
-- [ ] T015 [US2] Hiện gợi ý, chọn tay và hủy nháp trong `frontend/src/features/verification/ServiceVeeCase.tsx`, kiểm mất quyền, hủy nháp và câu tự mở tại `frontend/tests/vee-preview-context.mjs`. FR-005, FR-006, SC-002.
+- [X] T011 [P] [US2] Tạo bộ kiểm câu ngắn, phủ định, trích dẫn, nhiều đích, Unicode, bí mật và chỉ thị lồng tại `backend/tests/test_vee_context_vi.py` và `backend/tests/test_vee_context_language.py`. FR-004, FR-005, SC-002.
+- [X] T012 [P] [US2] Kiểm giới hạn, chủ, CSRF, gửi lặp, câu đóng, binding hết hiệu lực và không ghi lời thô ở `backend/tests/test_vee_context_preview.py`. FR-005, FR-006, SC-001, SC-004.
+- [X] T013 [US2] Dùng `backend/app/vee/vietnamese.py` làm mốc, xây bộ đề xuất cục bộ ở `backend/app/vee/context_vi.py` theo [`Proposal.reading`, `Proposal.support`, `Proposal.intent`, `Proposal.target`, `Proposal.decision`, `Proposal.reason`, `Proposal.selections`](vietnamese.md#proposal). Không cho 002 gọi LLM. FR-004, FR-005, FR-006, SC-002.
+- [X] T014 [US2] Nối giao tiếp chỉ xem trước ở `backend/app/vee/api.py`, `backend/app/vee/api_models.py` và `frontend/src/features/verification/veeSession.ts`, xác thực phiên hiện tại, kiểm đích và lọc đầu ra. FR-005, FR-006, SC-001, SC-002.
+- [X] T015 [US2] Hiện gợi ý, chọn tay và hủy nháp trong `frontend/src/features/verification/ServiceVeeCase.tsx`, kiểm mất quyền, hủy nháp và câu tự mở tại `frontend/tests/vee-preview-context.mjs`. FR-005, FR-006, SC-002.
 
 ## Phase 5 · US3 · Sửa và rút · P0
 
 **Kiểm riêng.** So CT01, CT05, CT07, CT11 sau xác nhận, nhắc lại, tải lại, chốt và mở lại. Kiểm từ chối phiên cũ và không sinh tác dụng phụ hai lần.
 
-- [ ] T016 [P] [US3] Thêm ca sửa, rút, cùng giá trị, hai tab, lỗi commit, thêm lại thao tác cũ và nguồn độc lập tại `backend/tests/test_vee_revision.py`. FR-007, FR-008, SC-003.
-- [ ] T017 [P] [US3] Thêm ca P1 muộn, PAUSE, câu đã phát, dừng, thu hồi và EXPLAIN hoàn tất sau sửa tại `backend/tests/test_vee_revision_guards.py`. FR-009, FR-014, SC-004.
-- [ ] T018 [US3] Thay quy tắc bỏ theo thứ tự bằng đóng phụ thuộc trong profile mới tại `backend/app/vee/session.py` và `backend/app/vee/context_memory.py` theo [`Fact.state`, `Fact.parents`, `Fact.predecessor`](data-model.md#fact). FR-007, FR-008, SC-003.
-- [ ] T019 [US3] Kiểm lặp, phiên và giao dịch nguyên tử ở `backend/app/vee/service.py`. Kiểm lại phần phụ thuộc tại đặt, nhận, hoàn tất và đọc ở `backend/app/vee/auto_miss.py`. Không thay chính sách 003 hoặc Shadow. FR-008, FR-009, SC-003, SC-004.
-- [ ] T020 [US3] Nối xem trước ảnh hưởng, xác nhận, rút, làm mới khi 409 và bỏ phản hồi cũ ở `frontend/src/features/verification/veeSession.ts`, `frontend/src/features/verification/ServiceVeeCase.tsx` và `frontend/src/features/verification/service-vee.css`. Kiểm bàn phím, màn hẹp và hai tab tại `frontend/tests/vee-revision.mjs`. FR-007, FR-008, SC-003.
+- [X] T016 [P] [US3] Thêm ca sửa, rút, cùng giá trị, hai tab, lỗi commit, thêm lại thao tác cũ và nguồn độc lập tại `backend/tests/test_vee_revision.py`. FR-007, FR-008, SC-003.
+- [X] T017 [P] [US3] Thêm ca P1 muộn, PAUSE, câu đã phát, dừng, thu hồi và EXPLAIN hoàn tất sau sửa tại `backend/tests/test_vee_revision_guards.py`. FR-009, FR-014, SC-004.
+- [X] T018 [US3] Thay quy tắc bỏ theo thứ tự bằng đóng phụ thuộc trong profile mới tại `backend/app/vee/session.py` và `backend/app/vee/context_memory.py` theo [`Fact.state`, `Fact.parents`, `Fact.predecessor`](data-model.md#fact). FR-007, FR-008, SC-003.
+- [X] T019 [US3] Kiểm lặp, phiên và giao dịch nguyên tử ở `backend/app/vee/service.py`. Kiểm lại phần phụ thuộc tại đặt, nhận, hoàn tất và đọc ở `backend/app/vee/auto_miss.py`. Không thay chính sách 003 hoặc Shadow. FR-008, FR-009, SC-003, SC-004.
+- [X] T020 [US3] Nối xem trước ảnh hưởng, xác nhận, rút, làm mới khi 409 và bỏ phản hồi cũ ở `frontend/src/features/verification/veeSession.ts`, `frontend/src/features/verification/ServiceVeeCase.tsx` và `frontend/src/features/verification/service-vee.css`. Kiểm bàn phím, màn hẹp và hai tab tại `frontend/tests/vee-revision.mjs`. FR-007, FR-008, SC-003.
 
 
 ## Phase 6 · US4 · Đánh giá theo cặp · P1
@@ -83,4 +85,4 @@ T001 và T002 xác định mốc. T003 và T004 có thể làm song song, sau đ
 | US4 | T021 và T022 | T023–T025, kiểm phép chấm và phục hồi. |
 | US5 | T026 và T027 | T028–T030, kiểm nguồn và hiệu quả tăng thêm. |
 
-**Bản tối thiểu cho chủ dự án kiểm** kết thúc ở T020 khi đủ điều kiện cục bộ qua ba P0, chưa được dùng để kết luận về chất lượng mô hình. Các ca bắt buộc theo từng phần có sẵn từ trước khi thực hiện. Không cần đợi toàn bộ phòng thử để chặn lỗi quyền hoặc lời cũ.
+**Bản kiểm thủ công** đến T020 theo [CT01](quickstart.md). Đối chiếu các mục còn chờ trong [kết quả P0](../../../../reports/vee-context-p0.md) trước khi kết luận nghiệm thu. Không dùng các ví dụ mở để suy rộng chất lượng mô hình.

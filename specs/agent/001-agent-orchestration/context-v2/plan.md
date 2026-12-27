@@ -1,8 +1,8 @@
 # Kế hoạch tích hợp ngữ cảnh vào Orchestrator V2
 
-[Đề nghị C01–C05](spec.md) · [Cơ sở lựa chọn](research.md) · [Công việc sau duyệt](tasks.md) · [Mẫu để đọc](quickstart.md)
+[Phạm vi C01–C05](spec.md) · [Cơ sở lựa chọn](research.md) · [Tiến độ thực hiện](tasks.md) · [Mẫu để đọc](quickstart.md)
 
-**Ngày 27/12/2026 · Nhánh `feature/agent-vee-context-v2` · Chờ duyệt.** Đây là kế hoạch cho một phần mở rộng dưới 001. Các đường dẫn đến tệp dự kiến trong tasks mô tả vị trí sẽ làm sau duyệt.
+**P0 · Nhánh `feature/agent-vee-context-p0`**. [T001–T020](tasks.md) áp dụng cho hồ sơ thử trong 001. Phần C04–C05 bên dưới là kế hoạch tách biệt.
 
 ## Summary
 
@@ -33,8 +33,8 @@ Sơ đồ thể hiện ranh giới trách nhiệm. Bản xem trước chạy the
 | Thành phần | Lựa chọn |
 |---|---|
 | Nền | [Backend](../../../../backend/pyproject.toml) Python 3.11–3.13, FastAPI, Pydantic, PostgreSQL, SQLAlchemy, Alembic. [Frontend](../../../../frontend/package.json) React 19, TypeScript, Vite. Thử trên localhost. |
-| Lưu trữ | Phiên V2, biên nhận và bộ dữ kiện theo hồ sơ. Ưu tiên bổ sung chỉ mục phiên bản trong ảnh phiên dưới profile mới. Nếu schema lưu hiện tại không đủ, làm migration cộng thêm có kiểm đi và về. Không tự chuyển phiên cũ. |
-| Giao tiếp | [API phiên](../contracts/session-api.md) với [phần mở rộng đề nghị](contracts/revision.md). Cập nhật song song bearer, web, máy chủ và kiểu giao diện khi thực hiện. |
+| Lưu trữ | Phiên V2, biên nhận và bộ dữ kiện theo hồ sơ. Chỉ mục theo phiên bản nằm trong ảnh `vee_session_versions`. Không cần migration. Giữ nguyên phiên cũ. |
+| Giao tiếp | [API phiên](../contracts/session-api.md) với [phần mở rộng C03](contracts/revision.md). Đã cập nhật bearer, web, máy chủ và kiểu giao diện. |
 | Tìm và sinh | Đường nghiệp vụ cục bộ. Phòng thử riêng dùng [hợp đồng Gemini và RAG](contracts/rag-gemini.md) khi đủ quyền, tối đa 12 cặp thăm dò trong lượt đầu. Không cần dịch vụ vector mới. |
 | Xác minh | Kiểm đơn vị, hợp đồng, API với DB cô lập, hai tab, trình duyệt và [đánh giá theo cặp](evaluation.md). Tách ca lỗi giả lập, kiểm thực thi, điểm AI thật và đánh giá kín. |
 | Hiệu năng | So P95 từng cấu hình với V2 theo [OPS-L2](../../../operations/001-operations-acceptance/local-review.md#ops-l2--đo-thời-gian-và-tải). Mục tiêu hành động đầu tăng không quá 10%, PAUSE không chờ KB/LLM. Thời gian đến giải thích tính cả timeout, P95 ≤3 giây. |
@@ -59,20 +59,20 @@ Sau thiết kế, cả năm nguyên tắc có đường kiểm. Chưa thể kế
 - [C03](contracts/revision.md) quy định API, giao dịch, xung đột và kết quả muộn. [C04](evaluation.md) quy định nhãn, điểm và tiếp tục. [C05](grounding.md) quy định nguồn, ca thiếu và ý phải chặn.
 - [Bản thử](quickstart.md) cho phép chủ dự án đọc luồng và kết quả dự kiến. [Hợp đồng thử model](contracts/rag-gemini.md) tách lưu lượng, quyền và chi phí.
 
-### Vị trí dự kiến trong repo
+### Vị trí triển khai
 
 | Đường dẫn | Trách nhiệm khi thực hiện |
 |---|---|
-| `backend/app/vee/session.py`, `service.py`, `context_questions.py` | Chiếu theo phiên bản và phụ thuộc, kiểm đích, xử lý lệnh một lần. |
-| `backend/app/vee/vietnamese.py`, `ml0.py` và bộ phân tích đề xuất cục bộ | Hiểu theo phiên, không ghi thay 001, giữ 002 không gọi sinh. |
+| `backend/app/vee/session.py`, `service.py`, `context_questions.py` và [context_memory.py](../../../../backend/app/vee/context_memory.py) | Chiếu theo phiên bản và phụ thuộc, kiểm đích, xử lý lệnh một lần. |
+| [context_vi.py](../../../../backend/app/vee/context_vi.py) và [context_preview.py](../../../../backend/app/vee/context_preview.py) | Hiểu theo phiên, không ghi thay 001, giữ 002 không gọi sinh. |
 | `backend/app/vee/api.py`, `api_models.py`, `specs/backend/009-backend-foundation/contracts/` | Ràng buộc hình dạng, quyền, version và kết quả xem trước. |
 | `backend/app/vee/auto_miss.py`, `retrieval.py`, `flex.py` | Kiểm lại điều kiện, thời hạn, nguồn và phiên bản. Giữ ranh giới quyền hiện tại. |
 | `frontend/src/features/verification/` | Mục căn cứ, lựa chọn, xác nhận một thay đổi, xử lý cập nhật từ tab khác. |
-| `scripts/vee_context/` và `artifacts/vee-context/` | Công cụ phòng thử và kết quả ngoài Git. Tách khỏi tiến trình phục vụ hồ sơ. |
+| `scripts/vee_context/` và `artifacts/vee-context/` | Dự kiến cho C04–C05. Công cụ phòng thử và kết quả ngoài Git. Tách khỏi tiến trình phục vụ hồ sơ. |
 | `backend/tests/`, `tests/contracts/`, `frontend/tests/` | Ca bất biến và ca lỗi, không dùng mạng nhà cung cấp trong CI. |
 
 
-## Trình tự triển khai sau khi duyệt
+## Trình tự triển khai
 
 | Mốc | Phần sẽ làm | Điều kiện đi tiếp |
 |---|---|---|

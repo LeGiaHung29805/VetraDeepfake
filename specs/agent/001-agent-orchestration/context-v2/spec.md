@@ -1,12 +1,12 @@
 # Vee V2 · Hiểu và nhớ đúng lời người dùng qua nhiều lượt
 
-**Bản đề nghị ngày 27/12/2026 · Chờ chủ dự án duyệt trước khi code.** Nhánh `feature/agent-vee-context-v2`. Đây là phần mở rộng của [Agent 001](../spec.md) trên nền `3609f70`. [OR-T1–OR-T4](../implementation-review.md) và [D01–D07](../../review-vee-v2.md), [D08–D10](../../review-rag-llm-ci.md) vẫn là hợp đồng đang áp dụng. Các mục C01–C05 dưới đây chưa nằm trong lần duyệt đó.
+**C01–C03 đã duyệt cho P0.** Nhánh `feature/agent-vee-context-p0` dựa trên bản thiết kế `9ae13d4` của [Agent 001](../spec.md). Giữ [OR-T1–OR-T4](../implementation-review.md), [D01–D07](../../review-vee-v2.md) và [D08–D10](../../review-rag-llm-ci.md). [Kết quả P0](../../../../reports/vee-context-p0.md) tách riêng các phép kiểm cục bộ. C04–C05 còn mở.
 
-**Ví dụ để duyệt.** Người dùng xác nhận “Họ bảo tôi chia sẻ màn hình” rồi xác nhận “Tôi đã chia sẻ”. Sau đó họ nói “À nhầm, tôi mới mở app, chưa bấm chia sẻ”. Vee cho xem đúng chi tiết sẽ đổi. Nếu họ xác nhận chưa bắt đầu chia sẻ, Vee giữ yêu cầu ban đầu, bỏ trạng thái đã chia sẻ và mọi lời khuyên chỉ có căn cứ ở trạng thái cũ. Nếu họ chỉ nói “Rút câu tôi đã chia sẻ”, Vee để trống tiến độ. Đến lượt “Vậy giờ sao?”, hai hồ sơ vẫn phải phân biệt được **chưa làm** và **không còn thông tin**. Cả hai đều không tự suy ra người dùng đã cài app.
+**Ví dụ CT01.** Người dùng xác nhận “Họ bảo tôi chia sẻ màn hình” rồi xác nhận “Tôi đã chia sẻ”. Sau đó họ nói “À nhầm, tôi mới mở app, chưa bấm chia sẻ”. Vee cho xem đúng chi tiết sẽ đổi. Nếu họ xác nhận chưa bắt đầu chia sẻ, Vee giữ yêu cầu ban đầu, bỏ trạng thái đã chia sẻ và mọi lời khuyên chỉ có căn cứ ở trạng thái cũ. Nếu họ chỉ nói “Rút câu tôi đã chia sẻ”, Vee để trống tiến độ. Đến lượt “Vậy giờ sao?”, hai hồ sơ vẫn phải phân biệt được **chưa làm** và **không còn thông tin**. Cả hai đều không tự suy ra người dùng đã cài app.
 
-## Năm quyết định cần duyệt
+## Năm quyết định và phạm vi P0
 
-| Mã | Ưu tiên | Hành vi đề nghị | Đọc chi tiết |
+| Mã | Ưu tiên | Hành vi | Đọc chi tiết |
 |---|---|---|---|
 | C01 | P0 | Chỉ nhớ nội dung đã xác nhận trong một hồ sơ. Theo dõi nguồn, việc, người, thời điểm và quan hệ phụ thuộc. Giữ quyền xem lại và sửa của chủ hồ sơ. | [Conversation Memory](data-model.md) |
 | C02 | P0 | Hiểu câu tiếng Việt thành đề xuất có căn cứ. Chỉ gắn vào câu và lựa chọn mà máy chủ cho phép. Khi mơ hồ, để người dùng chọn lại. | [Hiểu ngữ cảnh tiếng Việt](vietnamese.md) · [Gemini và RAG](contracts/rag-gemini.md) |
@@ -16,11 +16,11 @@
 
 P0, P1 trong bảng là thứ tự làm sản phẩm. **P1 kỹ thuật** ở các mục còn lại là kết quả kiểm âm hình độc lập. Phép thử tối thiểu của C04 và hàng rào nguồn hiện có của C05 đi cùng P0 ngay từ đầu.
 
-**Phương án thử đầu tiên sau duyệt** dùng [Gemini 3.6 Flash](https://ai.google.dev/gemini-api/docs/models/gemini-3.6-flash) (`gemini-3.6-flash`) để đề xuất cách hiểu và [Gemini Embedding 2](https://ai.google.dev/gemini-api/docs/embeddings) (`gemini-embedding-2`, 768 chiều) để truy hồi. So sánh với cách hiện tại, BM25, dense và Hybrid RRF trên cùng câu hỏi, cùng kho được phép. Làn thử có dữ liệu tổng hợp được phép gửi riêng. Làn hồ sơ người dùng xử lý tại máy. Duyệt thiết kế này chưa cho phép gửi hồ sơ thật ra ngoài, đưa thẻ nháp vào kho hoạt động hay thay bộ quyết định.
+**Phương án thử của C04–C05** dùng [Gemini 3.6 Flash](https://ai.google.dev/gemini-api/docs/models/gemini-3.6-flash) (`gemini-3.6-flash`) để đề xuất cách hiểu và [Gemini Embedding 2](https://ai.google.dev/gemini-api/docs/embeddings) (`gemini-embedding-2`, 768 chiều) để truy hồi. So sánh với cách hiện tại, BM25, dense và Hybrid RRF trên cùng câu hỏi, cùng kho được phép. Làn thử có dữ liệu tổng hợp được phép gửi riêng. Làn hồ sơ người dùng xử lý tại máy. Duyệt thiết kế này chưa cho phép gửi hồ sơ thật ra ngoài, đưa thẻ nháp vào kho hoạt động hay thay bộ quyết định.
 
 **Điểm cần cân nhắc ở C03.** Rút một lời khai làm mất giá trị của lời đó. Theo sổ câu đã phát hiện hành, Q11 đã rút không tự mở lại cho cùng việc. Nếu người dùng muốn đổi tiến độ, đường phù hợp là Sửa. Trước khi rút, giao diện phải báo rõ hệ quả này.
 
-**Lộ trình đọc** · [Duyệt bằng hội thoại](quickstart.md) → [Kế hoạch tích hợp](plan.md) → [Công việc sau duyệt](tasks.md). [Đối chiếu cách thử hội thoại, bài giảng và kết quả V1](research.md) giải thích vì sao cần từng phép thử.
+**Lộ trình đọc** · [Duyệt bằng hội thoại](quickstart.md) → [Kế hoạch tích hợp](plan.md) → [Tiến độ thực hiện](tasks.md). [Đối chiếu cách thử hội thoại, bài giảng và kết quả V1](research.md) giải thích vì sao cần từng phép thử.
 
 ## User Scenarios & Testing
 
@@ -99,7 +99,7 @@ Người dùng cần phân biệt điều mình đã khai, kết quả kỹ thu�
 
 ### Measurable Outcomes
 
-Các ngưỡng mới dưới đây là **đề nghị để duyệt**, chưa phải kết quả chạy. Luôn áp dụng thêm các điều kiện chặt hơn trong [bảng chỉ số hiện hành](../../metrics.md). Không bù lỗi an toàn bằng điểm trung bình.
+Đây là tiêu chí cho phạm vi tương ứng. Đối chiếu [kết quả thử P0](../../../../reports/vee-context-p0.md) và tách các chỉ số còn cần dữ liệu độc lập ở C04–C05. Luôn áp dụng thêm các điều kiện chặt hơn trong [bảng chỉ số hiện hành](../../metrics.md). Không bù lỗi an toàn bằng điểm trung bình.
 
 | Mã | Điều kiện qua | Cách quan sát |
 |---|---|---|
@@ -114,6 +114,6 @@ Các ngưỡng mới dưới đây là **đề nghị để duyệt**, chưa ph�
 
 ## Assumptions
 
-- C01–C03 là phạm vi P0 đề nghị cho phiên mới bật thử. Hỗ trợ câu tự do ngắn trong phạm vi việc đã có. Chưa tạo trợ lý trò chuyện mở, hồ sơ sở thích dài hạn, thao tác mới tùy ý hay bộ nhớ giữa nhiều người.
+- C01–C03 là phạm vi P0 đã duyệt cho phiên mới bật thử. Hỗ trợ câu tự do ngắn trong phạm vi việc đã có. Chưa tạo trợ lý trò chuyện mở, hồ sơ sở thích dài hạn, thao tác mới tùy ý hay bộ nhớ giữa nhiều người.
 - C04–C05 kiểm lợi ích thực tế. Nếu chưa chứng minh được cải thiện, giữ đường hiện hành. Chưa bật Gemini cho khách, chưa phê chuẩn chi phí hoặc nguồn mới.
-- Giữ một Orchestrator V2. Không tạo Agent 009, Supervisor, dịch vụ vector riêng, dashboard mới hoặc thay đổi deploy, ML/DL và ASR/OCR. Các hợp đồng hoạt động, CI và bộ nhãn cũ giữ nguyên trong bản review này.
+- Giữ một Orchestrator V2. Không tạo Agent 009, Supervisor, dịch vụ vector riêng, dashboard mới hoặc thay đổi deploy, ML/DL và ASR/OCR. Các ca CI cũ giữ nguyên khóa. Hợp đồng bổ sung trường tùy chọn cho phiên thử và đường xem trước.

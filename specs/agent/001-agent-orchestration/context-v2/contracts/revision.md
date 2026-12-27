@@ -2,7 +2,7 @@
 
 [P0 · FR-005–009 · SC-001–004](../spec.md) · [API phiên đang chạy](../../contracts/session-api.md) · [Ma trận 001](../../contracts/orchestrator-local.md) · [Mô hình C01](../data-model.md)
 
-**Đề nghị cho phiên thử mới.** Chưa có endpoint xem trước hoặc trường mới trong OpenAPI hiện hành. Mọi ghi nghiệp vụ vẫn qua `/commands`. Giữ đường thủ công có cấu trúc. Không cho mô hình trực tiếp gọi bất cứ API nào.
+**Phiên thử CONTEXT_V2.** [Web](../../../../backend/009-backend-foundation/contracts/web.openapi.json) và [bearer](../../../../backend/009-backend-foundation/contracts/backend.openapi.json) dùng chung đầu vào và đầu ra. Chỉ `/commands` ghi nghiệp vụ. Đường chọn tay luôn có sẵn. Không cho mô hình gọi API.
 
 ## Từ màn hình đến xác nhận
 
@@ -12,11 +12,11 @@
 4. Xác nhận một lần. Trong lúc gửi, khóa nút gửi lặp. Hủy nháp chưa gửi chỉ xóa tại tab. Sau khi lệnh đã gửi, mất mạng không đồng nghĩa hủy thành công. Đọc lại hoặc gửi nguyên lệnh với cùng khóa, không sinh lệnh ngược. Khi tải lại gỡ lời cũ trước khi hiển thị ảnh mới.
 5. Tab đang có nháp giữ nhãn “Chưa xác nhận”. Không để phần nháp che PAUSE hoặc ngăn người dùng dừng. Ẩn phần giải thích phụ đang thay đổi tại tab đó. Chỉ hiển thị lại khi bỏ nháp và kiểm phiên hoặc nhận kết quả đúng phiên bản. Không gắn khóa toàn hệ thống vì một tab đang gõ.
 
-## Biên API đề xuất
+## Biên API
 
 Gốc `/api/v1/deepfake/vee/v2/sessions/{request_id}` cho bearer, thêm `/web` cho web cùng origin. Giữ kiểm chủ và tổ chức cả khi đọc, gửi lại và ngay trước trả. Mọi POST dùng `Idempotency-Key`. Web cần `Origin` và `X-CSRF-Token`. Dùng `Cache-Control: no-store`. Đầu vào đóng, từ chối khóa không biết, cấm client tự khai scope, điểm, source, Fact, rule hoặc thông tin quyền.
 
-| Giao tiếp | Phạm vi đề nghị |
+| Giao tiếp | Phạm vi P0 |
 |---|---|
 | GET phiên | Khi ghim CONTEXT_V2, có thể trả khối tùy chọn `context` gồm revision, binding mờ, nhãn dữ kiện và liên kết tới issue được sửa, quyền, lựa chọn. Không chứa văn bản gốc, lịch sử vô hiệu, ID bên thứ ba, toàn bộ đồ thị hay nội dung hệ thống. |
 | POST `/context-preview` mới, cục bộ | Đọc ảnh có quyền. Nhận một trong hai dạng TEXT hoặc CHOICE. TEXT có câu ngắn và issue tùy chọn. CHOICE có issue, op và lựa chọn nếu cần để kiểm ảnh hưởng trước xác nhận thủ công. Cùng cần version, bundle và binding. Không phát câu, đặt lượt, ghi lịch sử hoặc đọc kho ngoài. |
@@ -29,7 +29,7 @@ Gốc `/api/v1/deepfake/vee/v2/sessions/{request_id}` cho bearer, thêm `/web` c
 
 **Dạng hợp lệ của preview.** Khóa chung gồm `mode`, `expected_version`, `bundle_digest` và `binding` của ảnh. TEXT chỉ thêm `text` và `issue` nếu đã chọn đích. CHOICE cần `issue` và `op` là answer, replace hoặc retract. Hai trường hợp đầu cần `selections` theo đích, trường hợp cuối cấm trường này. Không nhận text và selections cùng nhau. Gợi ý không gửi `client_event_id` của lệnh tương lai. Thời gian nháp tối đa 5 phút không hoạt động theo C01. Với preview có văn bản nhạy cảm, cho phép từ chối trước khi tạo bất kỳ dấu chống lặp nào.
 
-**Ví dụ đề nghị cho phiên mới**, dùng định danh minh họa. Câu văn chỉ đi vào bộ xử lý cục bộ. `binding` trong ví dụ được rút gọn.
+**Ví dụ cho phiên mới**, dùng định danh minh họa. Câu văn chỉ đi vào bộ xử lý cục bộ. `binding` trong ví dụ được rút gọn.
 
 ```json
 {
@@ -59,7 +59,7 @@ Gốc `/api/v1/deepfake/vee/v2/sessions/{request_id}` cho bearer, thêm `/web` c
 }
 ```
 
-Các mã trong impact dùng ánh xạ nhãn, không hiện mã thô. Chỉ khi người dùng đồng ý mới gửi lệnh chuẩn với khóa gửi khác bước xem trước.
+Ví dụ trên rút gọn `impact`. Giao diện đọc `before`, `after`, `removed_facts`, `kept_facts` và `closes_progress` để hiện nhãn từng phần. `spans` dùng chỉ số theo điểm mã Unicode của chuỗi NFC. Chỉ khi người dùng đồng ý mới gửi lệnh chuẩn với khóa gửi khác bước xem trước.
 
 ```json
 {
@@ -90,7 +90,7 @@ Các mã trong impact dùng ánh xạ nhãn, không hiện mã thô. Chỉ khi n
 
 **Phép rút.** Chỉ đánh dấu RETRACTED trên đáp án còn hiệu lực của người dùng. Loại đầu vào tự khai đó khỏi ảnh. Không ghi đáp án phủ định, UNKNOWN, SKIP hoặc phục hồi giá trị trước lần sửa. Không xóa bằng chứng DIRECT hay lịch sử tối thiểu theo chính sách.
 
-**Đóng phụ thuộc.** Lập hàng đợi từ ID đã mất hoặc từ điều kiện loại trừ mới phát sinh. Duyệt liên kết ngược theo thứ tự ổn định. Kiểm lại toàn bộ nhóm cha, cùng thao tác, việc, vai và mốc theo [C01](../data-model.md#fact). Còn đủ căn cứ độc lập đã gắn thì giữ. Thiếu một nhóm bắt buộc thì đánh dấu INVALIDATED, loại cờ dẫn xuất, đưa con vào hàng đợi. Đến khi không còn thay đổi. Không xóa theo quy tắc “mọi câu về sau cùng việc”. Nếu cùng một thao tác xuất hiện lại với bằng chứng mới, không tự nối đáp án đã mất. Không tự cấp lại Q11 đã thấy. Khi chưa có đường hợp lệ để xác nhận lại thì hiển thị chưa biết.
+**Đóng phụ thuộc.** Ở P0, lần phát được đánh số tăng dần và con chỉ được trỏ về cha có trước. [Bộ nhớ](../../../../../backend/app/vee/context_memory.py) duyệt theo thứ tự đó, nên chỉ một lượt đã đủ loại hết các con mất căn cứ. Kiểm lại toàn bộ nhóm cha, cùng thao tác, việc, vai và mốc theo [C01](../data-model.md#fact). Còn đủ căn cứ độc lập đã gắn thì giữ. Thiếu một nhóm bắt buộc thì đánh dấu INVALIDATED, loại cờ dẫn xuất và không cấp căn cứ đó cho các con xét sau. Không xóa theo quy tắc “mọi câu về sau cùng việc”. Nếu cùng một thao tác xuất hiện lại với bằng chứng mới, không tự nối đáp án đã mất. Không tự cấp lại Q11 đã thấy. Khi chưa có đường hợp lệ để xác nhận lại thì hiển thị chưa biết.
 
 ### Phản ứng theo thay đổi
 
@@ -105,7 +105,7 @@ Các mã trong impact dùng ánh xạ nhãn, không hiện mã thô. Chỉ khi n
 
 ## Lỗi và cạnh tranh
 
-- **404** theo 001 khi hồ sơ bị xóa, hết hạn, sai chủ hoặc tổ chức. Không trả chi tiết phiên. **409** với mã hiện hành cho sai bundle, phiên bản cũ, sự kiện xung đột, câu đóng, đáp án đã mất, phiên chốt hoặc điều kiện kỹ thuật chưa đạt. Đề nghị thêm `VEE_CONTEXT_CHANGED` cho binding cũ ở phiên thử. Không ghi, gỡ nháp, đọc lại nếu còn quyền.
+- **404** theo 001 khi hồ sơ bị xóa, hết hạn, sai chủ hoặc tổ chức. Không trả chi tiết phiên. **409** với mã hiện hành cho sai bundle, phiên bản cũ, sự kiện xung đột, câu đóng, đáp án đã mất, phiên chốt hoặc điều kiện kỹ thuật chưa đạt. Dùng `VEE_CONTEXT_CHANGED` cho binding cũ ở phiên thử. Không ghi, gỡ nháp, đọc lại nếu còn quyền.
 - **422** cho hình dạng sai, lựa chọn cấm hoặc vượt giới hạn. Không phản chiếu giá trị. **503** cho trạng thái không thể đọc an toàn. Dừng chức năng bổ sung. Không dựng câu trả lời giả. Lỗi ngữ nghĩa của câu hợp lệ trả kết quả CHOOSE hoặc READ_ONLY, không biến thành lỗi máy chủ.
 - Hai lệnh khác ID cùng version chỉ một lệnh được chấp nhận. Replay lệnh thành công sau một sửa tiếp theo không được trả ảnh cũ. Khác nội dung cùng mã trả xung đột. Không vẽ lại nháp đã hủy do phản hồi preview chậm.
 - Trên mỗi lần gửi mới, đổi việc, nhận phiên bản mới hoặc mất quyền, tăng số thứ tự yêu cầu tại tab và hủy lượt đọc cũ. Khi nhận phản hồi so quyền, request, thứ tự và binding trước khi hiển thị. Khi tab lấy lại tiêu điểm, kiểm GET trước khi giữ phần bổ sung. Không hứa thu hồi tức thời dữ liệu đã hiển thị trên một thiết bị ngoại tuyến.

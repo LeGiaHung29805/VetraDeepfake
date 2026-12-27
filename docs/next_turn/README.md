@@ -1,5 +1,11 @@
 # Tiếp tục train VetraDeepfake
 
+## 28/12/2026 · Ngữ cảnh Vee V2 cho hồ sơ mẫu
+
+Trên `feature/agent-vee-context-p0` từ `9ae13d4`, đã làm [T001–T020](../../specs/agent/001-agent-orchestration/context-v2/tasks.md) cho C01–C03. [Biên bản](../../reports/vee-context-p0.md) có kết quả cục bộ, P95 theo cấu hình và giới hạn. Mã `aeb3446` đạt 244/244 ca P0 và 24/24 nhánh CT trên hồ sơ mới, 22 qua HTTPS, 2 ở tầng hợp đồng. Lượt P95 gốc `ctx-p0-measure-01` đạt 10/12 và `ctx-p0-measure-02` trên mã mới đạt 12/12, cao nhất +4,516%. Đối chứng `ctx-p0-loop-01` đạt 12/12, cao nhất +4,486%. [Thử CT01](../../specs/agent/001-agent-orchestration/context-v2/quickstart.md) để thấy sửa khác rút. Cờ `VETRA_VEE_CONTEXT_V2` tắt mặc định, không chuyển phiên đã có.
+
+Trước tích hợp cần rà độc lập phần bổ sung danh sách 900 ca và nhóm G4 theo [D10](../../specs/operations/001-operations-acceptance/vee-ci.md). Đối chiếu artifact CI đúng SHA với 52 ca G2, 838 ca G3 và 10 ca G4. T021–T032, thử Gemini và nguồn mới vẫn mở. Không phát lại phiên AI cũ. Chưa đổi kho, deploy, ML/DL hay ASR/OCR.
+
 ## 27/12/2026 · Ngữ cảnh nhiều lượt trong Orchestrator 001, chờ duyệt
 
 [Đọc C01–C05](../../specs/agent/001-agent-orchestration/context-v2/spec.md) và [hồ sơ chia sẻ màn hình](../../specs/agent/001-agent-orchestration/context-v2/quickstart.md). Nhánh `feature/agent-vee-context-v2` dựa trên `feature/agent-vee-v1-retrieval` tại `3609f70`. Chưa code, không đổi OpenAPI hoặc kho đang dùng, không gọi Gemini, không chạy lại phiên AI. Kiểm tĩnh đạt 42 tệp tham chiếu, 46 cặp schema, 1.471 dòng, 73 chỉ số. Đối chiếu tài liệu đủ 15 yêu cầu, 8 tiêu chí, 32 công việc và 12 cặp minh họa. Đây chưa phải kết quả đo các ca mới.

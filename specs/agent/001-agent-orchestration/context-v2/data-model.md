@@ -14,9 +14,9 @@
 
 `MANUAL` là lời thoại được nhập để xem xét. Lời khai người dùng chỉ trở thành `SELF_REPORT` từ lựa chọn hợp lệ đã xác nhận. Một ý đọc được trong văn bản, dù ngôn ngữ rất rõ, không được nâng thành `DIRECT` trong hồ sơ. Bằng chứng độc lập đi qua [hợp đồng dữ kiện](../../002-agent-data-foundation/data-model.md). Giữ nguồn và quan hệ trùng lặp của chúng.
 
-## Từ điển logic đề nghị
+## Từ điển logic
 
-Đây là ràng buộc thiết kế. Không bắt buộc mỗi thực thể có bảng riêng. Trường dẫn xuất không lưu thêm nếu tái dựng được. Tên dạng `Entity.field` dùng chung với [công việc](tasks.md).
+[Phiên thử](../../../../backend/app/vee/context_memory.py) lưu mã trong ảnh bất biến `vee_session_versions` hiện có. Không cần migration mới. Mỗi hàng gắn với một hồ sơ. `memory.facts` là các giá trị đang có căn cứ. `closed` giữ mã và trạng thái đóng của lần thay đổi gần nhất. Đọc các phiên bản liên tiếp để truy lịch sử. `issue_support` giữ những căn cứ đã có khi phát câu hỏi. Câu mới cùng mã không thể dùng lại căn cứ của lần trước. Tên dạng `Entity.field` dùng chung với [công việc](tasks.md).
 
 <a id="memory"></a>
 
@@ -82,6 +82,6 @@ Ví dụ `[[p1,p2],[r1]]` yêu cầu ít nhất một trong p1, p2 cùng với r
 4. Phân biệt `signals` cho luật với `guidance_signals` cho thẻ và lời dẫn. Q11 DONE thêm cờ đúng thao tác. Q07 đổi chỉ dẫn về nguồn. Cả hai không tự đổi quyết định 003. Không ghép áp lực ở A với trả tiền ở B. Chỉ dùng liên kết PAY/FIRST đã được máy chủ chứng minh.
 5. Chỉ đưa việc được chọn và các đích hợp lệ vào bước hiểu. Ưu tiên đích người dùng vừa chọn, sau đó câu đang mở, sau đó tham chiếu duy nhất tương thích. Nếu hai căn cứ tranh nhau, quay về lựa chọn thủ công. Không dùng tóm tắt sinh để cắt mất phủ định. Không cắt bớt bằng chứng khi xét luật.
 
-**Giới hạn đề nghị.** Bản đóng gói để hiểu chứa tối đa 8 mã căn cứ có liên quan và một câu đang xử lý. Nếu còn căn cứ bắt buộc chưa đưa vào được, chuyển chọn tay. Không chọn tùy tiện 8 mục đầu. Ràng buộc này chỉ áp dụng đầu vào bước hiểu, không giới hạn dữ liệu đúng của phiên. Giới hạn lưu do chính sách hồ sơ hiện có quyết định, không kéo dài nhờ đọc lại. Nháp không vào localStorage, URL, công cụ phân tích, trace, model cache hoặc hàng đợi.
+**Giới hạn P0.** Bộ diễn giải cục bộ nhận tối đa 8 đích hợp lệ và một câu đang xử lý. Nếu còn căn cứ bắt buộc chưa đưa vào được, chuyển chọn tay. Không chọn tùy tiện 8 mục đầu. Ràng buộc này chỉ áp dụng đầu vào bước hiểu, không giới hạn dữ liệu đúng của phiên. Giới hạn lưu do chính sách hồ sơ hiện có quyết định, không kéo dài nhờ đọc lại. Nháp không vào localStorage, URL, công cụ phân tích, trace, model cache hoặc hàng đợi.
 
 **Xóa và khôi phục.** Khi mất quyền, chặn đọc ngay, loại ảnh, cache và đầu việc liên quan. Khi xóa vật lý, xóa lịch sử phụ thuộc, ánh xạ và bản tạm theo hồ sơ cùng cơ chế hiện hữu. Chỉ lưu biên nhận tối thiểu trong thời hạn cho phép. Rút một lời là vô hiệu hóa nghiệp vụ, khác thao tác xóa hồ sơ. Replay thông qua biên nhận phải dựng ảnh còn quyền hiện tại. Mất bản ghim thì dùng lỗi tương thích của 001, không tự lấy kho mới hoặc phục dựng từ hội thoại.
