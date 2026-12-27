@@ -7,6 +7,9 @@ import { InferenceSignals } from '../evidence/InferenceSignals'
 import { hasDirectAuth } from '../history/server'
 import { scopes } from './Consent'
 import { Vee } from './Vee'
+import { VeeMemory } from './VeeMemory'
+import { VeeDraft } from './VeeDraft'
+import { canSuggest, type Edit } from './veeContext'
 import { resultState } from './veeStates'
 import { useVeeSession, type ExplainScenario, type VeeQuestion, type VeeTopic } from './veeSession'
 import './service-vee.css'
@@ -76,9 +79,12 @@ export function ServiceVeeCase({
 
   const data = session.data
   const emergency = hasDirectAuth(item.events) || data?.decision.action === 'PAUSE'
-  const explanation = emergency ? null : data?.explanation
+  const draft = session.draft
+  const picking = draft?.mode === 'PICK'
+  const hideDetails = !!data?.context && (!!draft || session.busy)
+  const explanation = emergency || hideDetails ? null : data?.explanation
   const originalQuestion = data?.question
-  const editing = data?.answers.find((answer) => answer.issue === editIssue)
+  const editing = data?.answers.find((answer) => answer.issue === (picking ? draft.issue : editIssue))
   const editQuestion = editing?.edit_question
   const question =
     editQuestion ??
@@ -240,7 +246,7 @@ export function ServiceVeeCase({
                     {data.state === 'FINALIZED' && <p>Đã chốt hướng dẫn.</p>}
                     {data.state === 'STOPPED' && <p>Đã dừng hỏi thêm.</p>}
                   </div>
-                  {!emergency && session.refreshNeeded ? (
+                  {!emergency && !hideDetails && session.refreshNeeded ? (
                     <div className="vee-v2-explanation">
                       <p role="status">
                         Chưa có cập nhật về lời giải thích. Bạn vẫn có thể dùng hướng dẫn hiện tại.
@@ -290,8 +296,8 @@ export function ServiceVeeCase({
                       {explainFallback[explanation.reason] ?? 'Vee dùng hướng dẫn hiện tại.'}
                     </p>
                   )}
-                  {data.source_hint && <p>{data.source_hint}</p>}
-                  {data.knowledge && (
+                  {!hideDetails && data.source_hint && <p>{data.source_hint}</p>}
+                  {!hideDetails && data.knowledge && (
                     <section className="vee-v2-decision" aria-labelledby="vee-knowledge-heading">
                       <h3 id="vee-knowledge-heading">
                         {data.knowledge.simulated ? 'Tri thức mô phỏng' : 'Tri thức đã duyệt'}
@@ -331,27 +337,56 @@ export function ServiceVeeCase({
                       ))}
                     </section>
                   )}
-                  {question && (
-                    <Question
-                      key={editQuestion ? 'edit-' + question.issue : question.issue}
-                      question={question}
-                      disabled={disabled}
-                      initial={editQuestion ? editing?.selections : undefined}
-                      cancel={editQuestion ? () => {
-                        setEditIssue(undefined)
-                        editTrigger.current?.focus()
-                      } : undefined}
-                      answer={(selections) => {
-                        setEditIssue(undefined)
-                        session.send({
-                          op: editQuestion ? 'replace' : 'answer',
-                          issue: question.issue,
-                          selections,
-                        })
-                      }}
-                    />
+                  {draft && !picking ? (
+                    <VeeDraft session={data} draft={draft} disabled={disabled}
+                      touch={session.touchDraft}
+                      choose={(issue) => session.beginDraft('PICK', issue)}
+                      openQuestion={originalQuestion && (!originalQuestion.active || (!emergency && askByDefault))
+                        ? originalQuestion.issue : undefined}
+                      cancel={session.cancelDraft}
+                      preview={(text) => void session.preview({ mode: 'TEXT', text, issue: draft.issue })}
+                      confirm={session.confirmDraft} />
+                  ) : (
+                    <>
+                      {question && (
+                        <Question
+                          key={editQuestion ? 'edit-' + question.issue : question.issue}
+                          question={question}
+                          disabled={disabled}
+                          review={!!data.context}
+                          touch={picking ? session.touchDraft : undefined}
+                          initial={editQuestion && !data.context ? editing?.selections : undefined}
+                          previous={picking ? data.context?.facts.find((f) => f.issue === draft.issue)?.value : undefined}
+                          cancel={editQuestion || picking ? () => {
+                            if (picking) session.cancelDraft()
+                            else {
+                              setEditIssue(undefined)
+                              editTrigger.current?.focus()
+                            }
+                          } : undefined}
+                          answer={(selections) => {
+                            const edit: Edit = {
+                              op: editQuestion ? 'replace' : 'answer',
+                              issue: question.issue,
+                              selections,
+                            }
+                            if (data.context) void session.preview({ mode: 'CHOICE', ...edit })
+                            else {
+                              setEditIssue(undefined)
+                              session.send(edit)
+                            }
+                          }}
+                        />
+                      )}
+                      {canSuggest(data, editQuestion?.issue) && (question || data.answers.length > 0) && (
+                        <button type="button" className="secondary" disabled={disabled}
+                          onClick={() => session.beginDraft('TEXT', editQuestion?.issue)}>
+                          {editQuestion ? 'Viết lời đính chính' : 'Diễn đạt bằng lời của bạn'}
+                        </button>
+                      )}
+                    </>
                   )}
-                  {!question && !!data.context_options?.length && (
+                  {!draft && !question && !!data.context_options?.length && (
                     <details>
                       <summary>Tự bổ sung ngữ cảnh</summary>
                       <div className="actions">
@@ -369,7 +404,13 @@ export function ServiceVeeCase({
                       </div>
                     </details>
                   )}
-                  {data.answers.length > 0 && (
+                  {data.context && (
+                    <VeeMemory memory={data.context} disabled={disabled || !!draft}
+                      edit={(issue) => session.beginDraft('PICK', issue)}
+                      retract={(issue) => void session.preview({ mode: 'CHOICE', op: 'retract', issue })}
+                    />
+                  )}
+                  {!data.context && data.answers.length > 0 && (
                     <section aria-label="Câu trả lời đã lưu">
                       <h3>Câu trả lời đã lưu</h3>
                       <ul className="vee-v2-answers">
@@ -453,7 +494,7 @@ export function ServiceVeeCase({
                     ) : (
                       <button
                         className="primary"
-                        disabled={disabled}
+                        disabled={disabled || !!draft}
                         onClick={() =>
                           session.send({
                             op: 'finalize',
@@ -522,7 +563,13 @@ function Question({
   answer,
   initial,
   cancel,
+  review,
+  previous,
+  touch,
 }: {
+  review: boolean
+  previous?: string
+  touch?: () => void
   question: VeeQuestion
   disabled: boolean
   answer: (codes: string[]) => void
@@ -537,6 +584,7 @@ function Question({
   }, [isEditing])
   const single = question.max_choices === 1
   function change(code: string, checked: boolean) {
+    touch?.()
     if (!checked) {
       setCodes(codes.filter((value) => value !== code))
     } else if (single || question.exclusive.includes(code)) {
@@ -559,6 +607,12 @@ function Question({
         aria-describedby="vee-v2-why vee-v2-help"
       >
         <legend>{question.prompt}</legend>
+        {review && cancel && (
+          <p className="vee-choice-current">
+            <strong>Chưa xác nhận</strong>
+            {previous && <span>Hiện tại · {previous}</span>}
+          </p>
+        )}
         <p>
           {question.action_ref === 'ACT_CONTEXT'
             ? 'Về yêu cầu bạn chọn để xác minh.'
@@ -586,7 +640,7 @@ function Question({
       </fieldset>
       <div className="actions">
         <button className="primary" disabled={disabled || codes.length < question.min_choices}>
-          {cancel ? 'Lưu câu trả lời đã sửa' : 'Gửi câu trả lời'}
+          {review ? 'Xem trước thay đổi' : cancel ? 'Lưu câu trả lời đã sửa' : 'Gửi câu trả lời'}
         </button>
         <button
           type="button"
@@ -594,7 +648,7 @@ function Question({
           disabled={disabled}
           onClick={cancel ?? (() => answer(['SKIP']))}
         >
-          {cancel ? 'Hủy sửa' : 'Bỏ qua'}
+          {cancel ? (review ? 'Hủy nháp' : 'Hủy sửa') : 'Bỏ qua'}
         </button>
       </div>
     </form>

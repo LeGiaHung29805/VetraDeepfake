@@ -19,6 +19,7 @@ class Scope:
     contexts: frozenset[tuple[str, str]] = EMPTY
     quoted: bool = False
     same_payment: bool = False  # Only a trusted, explicit PAY/FIRST link.
+    origin_ref: str | None = None  # Identity of the trusted occurrence, never a rule signal.
 
     @property
     def known(self):

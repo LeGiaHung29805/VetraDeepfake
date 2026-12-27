@@ -1,5 +1,7 @@
 """One-shot, server-pinned EXPLAIN for synthetic STANDARD sessions."""
 
+import hashlib
+import json
 import logging
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
@@ -11,6 +13,7 @@ from ..monitoring import vee_steps as monitor
 from ..storage.db import execute, one
 from ..storage.transactions import Problem, now
 from . import auto_inputs, explain, flex, retrieval
+from .engine import evaluate
 from .step_context import current as observation
 from .step_context import note
 
@@ -24,8 +27,9 @@ def reader(c, case, state, enabled):
 
 
 def selection(state, bundle):
-    hit = state.result(bundle)[0]
-    scope = next(s for s in state.project(bundle) if s.action_ref == hit.action_ref)
+    scopes = state.project(bundle)
+    hit = evaluate(bundle, scopes)[0]
+    scope = next(s for s in scopes if s.action_ref == hit.action_ref)
     # Q07 changes the independent source hint, never the trusted action or KB key.
     return hit, guidance_scope(scope)
 
@@ -52,10 +56,23 @@ def lookup(state, hit, scope, catalog, *, extra=False):
     )
 
 
+def _support_key(state, scope):
+    """Bind this explanation to the occurrences used by auto_inputs, never to UI version."""
+    facts = [
+        (fact.id, fact.event, fact.question, fact.operation, fact.code, fact.parents)
+        for fact in state.memory.facts
+        if fact.action_ref == scope.action_ref and fact.question != "Q07"
+    ]
+    value = (scope.action_ref, scope.origin_ref, facts)
+    return hashlib.sha256(json.dumps(value, separators=(",", ":")).encode()).hexdigest()
+
+
 def prepare(state, bundle, catalog, previous=None):
     """Make the cache proof part of the same immutable version as the command."""
     hit, scope = selection(state, bundle)
     meta = state.auto.copy()
+    if state.memory:
+        meta["context_support"] = _support_key(state, scope)
     if previous is not None:
         old, before = selection(previous, bundle)
         if (
@@ -65,7 +82,11 @@ def prepare(state, bundle, catalog, previous=None):
             and scope == before
         ):
             batch.repeat_pause = True
-        if (hit, scope, meta["source_revision"]) != (old, before, previous.auto["source_revision"]):
+        if (hit, scope, meta["source_revision"]) != (
+            old,
+            before,
+            previous.auto["source_revision"],
+        ) or meta.get("context_support") != previous.auto.get("context_support"):
             meta.update(evidence_revision=state.version, guidance_revision=state.version)
     state = replace(state, auto=meta)
     proof = lookup(state, hit, scope, catalog)
@@ -136,8 +157,16 @@ def eligibility(c, case, state, bundle, proof, enabled, *, pending=False):
         proof.complete and proof.no_card and proof.status == "MISS" and proof.reason == "NO_CARD"
     ):
         return "NEEDS_EVIDENCE" if proof.status == "MISS" else proof.status, None
-    if scope.signals & {"CONFLICT", "PENDING", "NO_RIGHTS", "REVIEW_SCOPE"}:
+    if (scope.signals | scope.flags) & {
+        "CONFLICT",
+        "PENDING",
+        "NO_RIGHTS",
+        "REVIEW_SCOPE",
+        "CLOSED",
+    }:
         return "CONFLICT", None
+    if state.memory and pin.get("context_support") != _support_key(state, scope):
+        return "STALE_REVISION", None
     data = auto_inputs.payload(state, scope)
     return ("ELIGIBLE", data) if data else ("NEEDS_EVIDENCE", None)
 
@@ -178,6 +207,7 @@ def check(c, case, state, bundle, row, enabled, proof):
         not original
         or not original.pin
         or data[0] != row.source_issue
+        or original.pin.get("context_support") != state.auto.get("context_support")
         or any(original.pin.get(key) != state.auto[key] for key in keys)
     ):
         return "STALE_REVISION", None

@@ -49,6 +49,12 @@ def transport(app, cert, key, requests, record):
         if response.status_code != 200:
             return
         path = response.request.url.path
+        if path.endswith("/context-preview"):
+            proposal = response.json()
+            record.setdefault("previews", []).append(
+                {k: proposal[k] for k in ("version", "decision", "intent", "reason")}
+            )
+            return
         if "/vee/v2/sessions/" in path:
             view = response.json()
             question = view.get("question") or {}
@@ -128,7 +134,13 @@ def loopback(request, env, tmp_path, monkeypatch):
     from backend.tests.test_vee_risk_benchmark import use_local_pools
 
     use_local_pools(env, monkeypatch, request)
-    label = request.node.callspec.params["label"]
+    params = request.node.callspec.params
+    if "label" in params:
+        label = params["label"]
+    else:
+        case = params.get("case_id") or request.node.name.split("_")[1].upper()
+        assert case in {f"CT{index:02d}" for index in range(1, 13)}
+        label = case + "-" + params["arm"]
     record = {"case": label, "views": [], "events": []}
     requests = []
     # Keep create_app lazy, after setup_auto configures this case's flags.
@@ -148,10 +160,23 @@ def loopback(request, env, tmp_path, monkeypatch):
         with (out / f"{label}.json").open("x", encoding="utf8") as file:
             json.dump(record | {"requests": len(requests)}, file, indent=2)
     print(label, "https_requests", len(requests))
-    assert bool(requests) == (label not in {"E2", "E4"})
+    assert bool(requests) == (label not in {"E2", "E4", "CT10-a", "CT10-b"})
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--context"]:
+        cases = [
+            "backend/tests/test_vee_revision.py::test_ct01_screen_lifecycle",
+            "backend/tests/test_vee_revision.py::test_ct05_correct_or_withdraw_check",
+            "backend/tests/test_vee_revision_guards.py::test_ct07_direct_auth_survives_progress_edit",
+            "backend/tests/test_vee_revision.py::test_ct10_selected_new_fee_contract",
+            "backend/tests/test_vee_revision.py::test_ct11_removing_parent_vs_progress_keeps_q07",
+            "backend/tests/test_vee_revision.py::test_other_context_branches_http",
+        ]
+    elif not sys.argv[1:]:
+        cases = ["backend/tests/test_vee_or24.py::test_scenario"]
+    else:
+        raise SystemExit("Use --context for CT01-CT12 or no arguments for OR24")
     sys.exit(
         pytest.main(
             [
@@ -160,7 +185,7 @@ if __name__ == "__main__":
                 "--capture=tee-sys",
                 "--tb=short",
                 "-v",
-                "backend/tests/test_vee_or24.py::test_scenario",
+                *cases,
             ],
             plugins=[sys.modules[__name__]],
         )

@@ -9,7 +9,7 @@ from ..access.http import user_transaction
 from ..monitoring.vee_steps import observe
 from ..storage.transactions import Problem
 from . import risk_shadow, service
-from .api_models import VeeCommandInput, VeeSessionView, VeeStart
+from .api_models import VeeCommandInput, VeePreviewInput, VeePreviewResult, VeeSessionView, VeeStart
 
 PATH = "/vee/v2/sessions/{request_id}"
 
@@ -23,6 +23,7 @@ def mount(
     published_kb=False,
     explain_enabled=False,
     risk_local=False,
+    context_enabled=False,
 ):
     Access = user_transaction(db, test)
 
@@ -71,6 +72,7 @@ def mount(
             request_id,
             request.headers["idempotency-key"],
             body.topic,
+            context_enabled=context_enabled,
             defer_risk=after_response(background, access.token, request_id),
         )
 
@@ -87,6 +89,20 @@ def mount(
             service.read,
             request_id,
             include_pause_knowledge=include_pause_knowledge,
+        )
+
+    @router.post(PATH + "/context-preview", response_model=VeePreviewResult)
+    def preview_vee_context(
+        request_id: UUID, body: VeePreviewInput, request: Request, access: Access
+    ):
+        # Read-only. No command observation, provider, durable intent or background task.
+        return service.preview(
+            access.connection,
+            access.actor,
+            request_id,
+            request.headers["idempotency-key"],
+            body,
+            sample_kb=sample_kb and not published_kb,
         )
 
     @router.post(PATH + "/commands", response_model=VeeSessionView)
@@ -119,7 +135,13 @@ def mount(
 
     # Restrict the shared checkout to these endpoints, all using Access. Derive
     # matching from registered routes so a similar prefix cannot opt out of the gate.
-    endpoints = {start_vee_session, read_vee_session, command_vee_session, withdraw_vee_explanation}
+    endpoints = {
+        preview_vee_context,
+        start_vee_session,
+        read_vee_session,
+        command_vee_session,
+        withdraw_vee_explanation,
+    }
     routes = [r for r in router.routes if getattr(r, "endpoint", None) in endpoints]
 
     def checks_recovery_in_transaction(method, path):

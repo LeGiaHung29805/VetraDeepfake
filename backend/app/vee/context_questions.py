@@ -46,3 +46,23 @@ def question_for_issue(questions, issue):
         "prompt": f"Bạn đã {OPERATIONS[issue.operation]} theo yêu cầu này chưa?",
         "options": [option for option in question["options"] if option["code"] != "PARTIAL"],
     }
+
+
+# A bundle change must review dependencies before this profile can write an answer.
+CONTEXT_TARGETS = frozenset(f"Q{i:02d}" for i in range(1, 20) if i != 6)
+
+
+def requirements(row, issue):
+    """Each group needs one surviving witness on the same work item."""
+    qid = issue.question_id
+    if qid not in CONTEXT_TARGETS or qid != row["id"] or issue.active != (row["mode"] == "ACTIVE"):
+        raise ValueError("Unreviewed question")
+    if qid == "Q11":
+        if issue.operation not in OPERATIONS:
+            raise ValueError("Missing operation")
+        return ((issue.operation,),)
+    if issue.operation is not None:
+        raise ValueError("Unexpected operation")
+    if qid == "Q07":
+        return ()
+    return tuple((key,) for key in row["all"]) + ((tuple(row["any"]),) if row["any"] else ())

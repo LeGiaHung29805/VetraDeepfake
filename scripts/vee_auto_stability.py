@@ -19,15 +19,16 @@ else:
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "artifacts/vee-auto"
 MODES = ("V2", "AUTO_MISS")
+CONTEXT_MODES = ("LEGACY", "CONTEXT_V2")
 FIXTURES = {"0": "OTP", "1": "AGREEMENT"}
 WARMUP = 5
 PAIRS = 160
 ROUNDS = 3
 
 
-def summarize(samples, pairs=PAIRS):
+def summarize(samples, pairs=PAIRS, *, modes=MODES):
     """Check pair integrity, then report each distribution and the *same* P95 response."""
-    if set(samples) != set(MODES) or any(
+    if set(samples) != set(modes) or any(
         len(rows) != pairs for rows in samples.values()
     ):
         raise ValueError("Incomplete comparison")
@@ -36,7 +37,7 @@ def summarize(samples, pairs=PAIRS):
         for i, row in enumerate(rows):
             if (
                 row["pair"] != i + 1
-                or row["position"] != 1 + (i + MODES.index(mode)) % 2
+                or row["position"] != 1 + (i + modes.index(mode)) % 2
             ):
                 raise ValueError("Expected alternating paired observations")
             if row["connections"] != 1:
@@ -59,11 +60,11 @@ def summarize(samples, pairs=PAIRS):
         }
         ranked = sorted(rows, key=lambda row: row["response"])
         stats[mode]["at_response_p95"] = ranked[math.ceil(pairs * 0.95) - 1]
-    left, right = (stats[mode]["response"]["p95_ms"] for mode in MODES)
+    left, right = (stats[mode]["response"]["p95_ms"] for mode in modes)
     if min(left, right) <= 0:
         raise ValueError("Missing or zero P95")
     delta = p95_delta_pct(left, right)
-    shadow_ok = all(p95(samples[mode], "shadow") <= 50 for mode in MODES)
+    shadow_ok = all(p95(samples[mode], "shadow") <= 50 for mode in modes)
     return {
         "pairs": pairs,
         "delta_pct": round(delta, 3),
@@ -89,11 +90,12 @@ def _stamp():
     return digest.hexdigest()
 
 
-def _measure(path, number, code, pairs):
+def _measure(path, number, code, pairs, *, context=False):
     tag = f"{number}-{code}"
     env = dict(
         os.environ,
         VETRA_AUTO_BENCH="1",
+        VETRA_CONTEXT_BENCH=str(int(context)),
         VETRA_AUTO_RUN=path.name,
         VETRA_AUTO_SAMPLE=tag,
         VETRA_AUTO_PAIRS=str(pairs),
@@ -124,18 +126,22 @@ def _measure(path, number, code, pairs):
     if result.returncode or not sample.is_file():
         raise RuntimeError(f"Benchmark incomplete, see {log}")
     raw = json.loads(sample.read_text(encoding="utf8"))
-    if raw["fixture"] != FIXTURES[code[0]] or raw["pooled"] != (code[1] == "1"):
+    if (
+        raw["fixture"] != FIXTURES[code[0]]
+        or raw["pooled"] != (code[1] == "1")
+        or raw["context_comparison"] != context
+    ):
         raise ValueError("Configuration mismatch")
     return {
         "round": number,
         "config": code,
         "fixture": raw["fixture"],
         "pooled": raw["pooled"],
-        **summarize(raw["samples"], pairs),
+        **summarize(raw["samples"], pairs, modes=CONTEXT_MODES if context else MODES),
     }
 
 
-def run(label, rounds=ROUNDS, pairs=PAIRS):
+def run(label, rounds=ROUNDS, pairs=PAIRS, context=False):
     if (
         not label.isascii()
         or not label.replace("-", "").isalnum()
@@ -155,6 +161,7 @@ def run(label, rounds=ROUNDS, pairs=PAIRS):
         "python": platform.python_version(),
         "platform": platform.platform(),
         "cpu_count": os.cpu_count(),
+        "modes": CONTEXT_MODES if context else MODES,
         "warmup_pairs": WARMUP,
         "pairs": pairs,
         "rounds": rounds,
@@ -170,12 +177,15 @@ def run(label, rounds=ROUNDS, pairs=PAIRS):
     save()
     for n in range(rounds):
         for code in ORDERS[n % len(ORDERS)]:
-            record = _measure(path, n + 1, code, pairs)
+            record = _measure(path, n + 1, code, pairs, context=context)
             records.append(record)
             save()
             if _stamp() != report["code_sha256"]:
                 raise RuntimeError("Measured code changed during the run")
-            print({k: v for k, v in record.items() if k not in MODES}, flush=True)
+            print(
+                {k: v for k, v in record.items() if k not in MODES + CONTEXT_MODES},
+                flush=True,
+            )
     passed = all(r["pass"] for r in records)
     report["status"] = (
         "DIAGNOSTIC"
@@ -193,6 +203,11 @@ def run(label, rounds=ROUNDS, pairs=PAIRS):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("label")
+    parser.add_argument(
+        "--context",
+        action="store_true",
+        help="Compare LEGACY and CONTEXT_V2, holding AUTO_MISS on in both arms.",
+    )
     parser.add_argument("--rounds", type=int, default=ROUNDS)
     parser.add_argument("--pairs", type=int, default=PAIRS)
     sys.exit(0 if run(**vars(parser.parse_args())) else 1)

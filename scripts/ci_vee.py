@@ -37,7 +37,7 @@ G2 = [
         )
     ),
 ]
-G4 = ["backend/tests/test_browser.py"]
+G4 = ["backend/tests/test_browser.py", "backend/tests/test_context_browser.py"]
 ROLES = ("migrate", "app", "worker", "purge")
 CASE = re.compile(r"test_vee_or24\.py::test_scenario\[([A-F][1-4])\]$")
 EXPECTED = {f"{c}{n}" for c in "ABCDEF" for n in range(1, 5)}
@@ -299,6 +299,8 @@ def browser_failure(node, captured):
     case = node.partition("::")[2]
     if case in {"test_vee_v2_website[simulated]", "test_vee_v2_website[authorized]"}:
         name, script = "VEE", "vee-v2.mjs"
+    elif case == "test_vee_context_website":
+        name, script = "CONTEXT", "vee-revision.mjs"
     elif case == "test_knowledge_workflow_website":
         name, script = "KB", "knowledge-workflow.mjs"
     else:
@@ -494,9 +496,14 @@ def plan():
             "contracts": manifest(Path("specs").glob("**/contracts/*.json")),
             "fixtures": manifest(Path("specs/agent").glob("*/samples/*.json")),
             "vee": manifest(Path("backend/app/vee").glob("*.py")),
-            "tests": manifest(Path("backend/tests").glob("test_vee*.py")),
+            "tests": manifest(
+                [
+                    *Path("backend/tests").glob("test_vee*.py"),
+                    Path("backend/tests/fixtures/vee_context_cases.py"),
+                ]
+            ),
             "browser_tests": manifest(
-                [Path(G4[0]), *Path("frontend/tests").glob("*.mjs")]
+                [*map(Path, G4), *Path("frontend/tests").glob("*.mjs")]
             ),
             "requested": "FIXTURE_ONLY",
             "effective": "NOT_RUN",

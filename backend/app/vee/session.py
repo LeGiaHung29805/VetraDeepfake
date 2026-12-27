@@ -3,7 +3,14 @@
 from dataclasses import dataclass, replace
 from time import perf_counter_ns
 
-from .context_questions import DONE_FLAGS, issue_key, offered_operations, question_for_issue
+from . import context_memory
+from .context_questions import (
+    DONE_FLAGS,
+    issue_key,
+    offered_operations,
+    question_for_issue,
+    requirements,
+)
 from .engine import Scope, apply_choices, evaluate, next_question, no_cards, validate_selection
 from .step_context import current
 
@@ -45,6 +52,8 @@ class Session:
     auto: dict | None = None  # Local pins, revision and lookup evidence. Never on the wire.
     risk_policy: str | None = None
     risk_revision: int | None = None
+    memory: context_memory.Memory | None = None
+    issue_support: tuple[tuple[str, ...], ...] | None = None
 
     @classmethod
     def start(cls, bundle, scopes, *, select_cards=no_cards):
@@ -57,9 +66,13 @@ class Session:
         return {row["id"]: row for row in bundle.questions}
 
     def project(self, bundle):
+        if not self.answers and bundle.digest == self.bundle_digest:
+            return self.base
         questions = self._questions(bundle)
         by_ref = {scope.action_ref: scope for scope in self.base}
-        for answer in self.answers:
+        # A new source can have the same action and code but a different occurrence.
+        # Recheck support even for a direct projection outside the HTTP service.
+        for answer in context_memory.effective(self, bundle).answers:
             issue = answer.issue
             scope = by_ref.get(issue.action_ref)
             if scope is None:
@@ -104,8 +117,13 @@ class Session:
                     open_issue=Issue(self.version, ref, row["id"], mode == "ACTIVE"),
                     seen=self.seen | {row["id"]},
                     asked=self.asked + (mode == "ACTIVE"),
-                )
+                )._bind_issue(bundle)
         return self
+
+    def _bind_issue(self, bundle):
+        if not self.memory:
+            return self
+        return replace(self, issue_support=context_memory.issue_support(self, bundle))
 
     def _change(self, bundle, expected_version):
         self._questions(bundle)
@@ -115,7 +133,7 @@ class Session:
             raise ValueError("Finalized Vee session")
         return replace(self, version=self.version + 1)
 
-    def context_options(self, bundle, *, active_visible=True):
+    def context_options(self, bundle, *, active_visible=True, scopes=None):
         if self.finalized or (self.open_issue and (not self.open_issue.active or active_visible)):
             return ()
         result = []
@@ -123,7 +141,9 @@ class Session:
             result.append(("Q07", self.base[0].action_ref, None))
         result.extend(
             ("Q11", ref, operation)
-            for ref, operation in offered_operations(self.project(bundle))
+            for ref, operation in offered_operations(
+                self.project(bundle) if scopes is None else scopes
+            )
             if issue_key("Q11", ref, operation) not in self.seen
         )
         return tuple(result)
@@ -138,9 +158,19 @@ class Session:
             updated,
             open_issue=Issue(updated.version, action_ref, question_id, False, operation),
             seen=self.seen | {key},
-        )
+        )._bind_issue(bundle)
 
-    def answer(self, bundle, expected_version, issue_number, codes, *, select_cards=no_cards):
+    def answer(
+        self,
+        bundle,
+        expected_version,
+        issue_number,
+        codes,
+        *,
+        select_cards=no_cards,
+        event=None,
+        offer=True,
+    ):
         updated = self._change(bundle, expected_version)
         issue = self.open_issue
         if issue is None or issue.number != issue_number:
@@ -148,10 +178,14 @@ class Session:
         row = question_for_issue(self._questions(bundle), issue)
         selected = validate_selection(row, codes)
         answer = Answer(issue, tuple(option["code"] for option in selected) or ("SKIP",))
-        answered = replace(updated, open_issue=None, answers=self.answers + (answer,))
-        return answered._offer(bundle, select_cards) if issue.active else answered
+        answered = replace(
+            updated, open_issue=None, issue_support=None, answers=self.answers + (answer,)
+        )
+        if self.memory and selected:
+            answered = context_memory.record(answered, bundle, issue, answer, event)
+        return answered._offer(bundle, select_cards) if issue.active and offer else answered
 
-    def edit_answer(self, bundle, expected_version, issue_number, codes):
+    def edit_answer(self, bundle, expected_version, issue_number, codes, *, event=None):
         if "SKIP" in codes:
             raise ValueError("Use retract to remove an answer")
         prior = next(
@@ -169,18 +203,32 @@ class Session:
         changed = Answer(prior.issue, tuple(option["code"] for option in selected))
         if changed == prior:
             return self._change(bundle, expected_version)
-        return self._replace_answer(bundle, expected_version, prior, changed)
+        return self._replace_answer(bundle, expected_version, prior, changed, event)
 
-    def retract(self, bundle, expected_version, issue_number):
+    def retract(self, bundle, expected_version, issue_number, *, event=None):
         prior = next(
             (answer for answer in self.answers if answer.issue.number == issue_number), None
         )
         if prior is None or prior.codes == ("SKIP",):
             raise ValueError("No active answer at this issue")
-        return self._replace_answer(bundle, expected_version, prior, None)
+        return self._replace_answer(bundle, expected_version, prior, None, event)
 
-    def _replace_answer(self, bundle, expected_version, prior, replacement):
+    def _replace_answer(self, bundle, expected_version, prior, replacement, event):
         updated = self._change(bundle, expected_version)
+        if self.memory:
+            remaining = tuple(
+                replacement if a == prior else a
+                for a in self.answers
+                if a != prior or replacement is not None
+            )
+            updated = context_memory.record(
+                replace(updated, answers=remaining),
+                bundle,
+                prior.issue,
+                replacement,
+                event,
+            )
+            return updated.recheck_issue(bundle)
         # A dependent answer in this action is invalidated. Self-opened source
         # access is independent. It neither affects policy nor enables a later question.
         answers = []
@@ -197,6 +245,35 @@ class Session:
                 answers.append(answer)
         return replace(updated, open_issue=None, answers=tuple(answers))
 
+    def recheck_issue(self, bundle):
+        issue = self.open_issue
+        if not issue or not self.memory:
+            return self
+        scopes = self.project(bundle)
+        if not context_memory.question_still_supported(self, bundle):
+            return replace(self, open_issue=None, issue_support=None)
+        keep = False
+        if issue.active:
+            scope = next((s for s in scopes if s.action_ref == issue.action_ref), None)
+            row = self._questions(bundle)[issue.question_id]
+            if scope and not self.stopped and evaluate(bundle, scopes)[0].action != "PAUSE":
+                flags = context_memory.issue_signals(self, scope)
+                keep = (
+                    not flags.intersection(row["blocks"])
+                    and not flags.intersection(
+                        {"PENDING", "CONFLICT", "NO_RIGHTS", "CLOSED", "REVIEW_SCOPE"}
+                    )
+                    and not ("PERSONAL" in row["all"] and flags & {"GENERAL", "QUOTED_ONLY"})
+                    and all(flags.intersection(g) for g in requirements(row, issue))
+                    and row["target"] not in scope.known
+                    and row["context_key"] not in scope.known
+                )
+        elif issue.question_id == "Q07":
+            keep = True
+        elif issue.question_id == "Q11":
+            keep = (issue.action_ref, issue.operation) in offered_operations(scopes)
+        return self if keep else replace(self, open_issue=None, issue_support=None)
+
     def reopen(self, bundle, expected_version):
         self._questions(bundle)
         if self.version != expected_version:
@@ -206,7 +283,17 @@ class Session:
         return replace(self, version=self.version + 1, finalized=False, stopped=True)
 
     def stop(self, bundle, expected_version):
-        return replace(self._change(bundle, expected_version), stopped=True, open_issue=None)
+        return replace(
+            self._change(bundle, expected_version),
+            stopped=True,
+            open_issue=None,
+            issue_support=None,
+        )
 
     def finalize(self, bundle, expected_version):
-        return replace(self._change(bundle, expected_version), finalized=True, open_issue=None)
+        return replace(
+            self._change(bundle, expected_version),
+            finalized=True,
+            open_issue=None,
+            issue_support=None,
+        )

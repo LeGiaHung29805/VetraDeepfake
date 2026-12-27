@@ -263,6 +263,11 @@ def create_app(
     media.mount(user_api, db, test, token)
     verification.mount(user_api, db, test, token)
     vee_config = {
+        "context_enabled": (
+            vee_v2_samples
+            and os.environ.get("VETRA_VEE_CONTEXT_V2") == "1"
+            and (test or origin.partition("://")[2].split(":")[0] in {"localhost", "127.0.0.1"})
+        ),
         "sample_kb": vee_v2_samples and os.environ.get("VETRA_VEE_V2_SAMPLE_KB") == "1",
         "published_kb": os.environ.get("VETRA_VEE_PUBLISHED_KB") == "1",
         "risk_local": vee_v2_samples

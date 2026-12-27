@@ -7,6 +7,10 @@
     "count": 9,
     "keys": "bf453983737781560a4f4bbb22b055ac97df681bf8af8a8e34fea9787e179ba1"
   },
+  "backend/tests/test_context_browser.py": {
+    "count": 1,
+    "keys": "e07a9c4630536e5f246b2d743a784d6961b825b08827de914097ea92d8332f8c"
+  },
   "backend/tests/test_foundation.py": {
     "count": 5,
     "keys": "3edaa19636573854d1e264e34154533378ba94b91eb2e656777341b5ee9469e0"
@@ -47,9 +51,25 @@
     "count": 126,
     "keys": "9eab19b02b29d9c2d759633489bf9911e8d1fd0d8916d72e9a387b288dee2330"
   },
+  "backend/tests/test_vee_context_compat.py": {
+    "count": 3,
+    "keys": "9d95e9620db1c192f36b5ecc85679b102580901842c76ad87c78d4a34fa891ac"
+  },
+  "backend/tests/test_vee_context_preview.py": {
+    "count": 2,
+    "keys": "e95af8d2eaa0e5f5e29aca098b30f822f3efb3f0919779fcc0be999f94c822ee"
+  },
   "backend/tests/test_vee_context_retrieval.py": {
     "count": 7,
     "keys": "aa99894de73d1040a6b979255cda11e33dba924a8268fd78c726f99d28c60231"
+  },
+  "backend/tests/test_vee_context_targets.py": {
+    "count": 1,
+    "keys": "4b33e21a0e3a651a410cb5b83671df01b74c85a80e081a13bf3b53ed611ed769"
+  },
+  "backend/tests/test_vee_context_vi.py": {
+    "count": 98,
+    "keys": "ce6ca781400e4d5047d2659ff94dc034c87b0504988d08a77e7f294ef3bed1b4"
   },
   "backend/tests/test_vee_early_pause.py": {
     "count": 5,
@@ -70,6 +90,10 @@
   "backend/tests/test_vee_local_context.py": {
     "count": 4,
     "keys": "20ad28df4ad071f8b13c8ac765a32b8190dfc9ff3d76780a2543247d3002ab81"
+  },
+  "backend/tests/test_vee_memory.py": {
+    "count": 5,
+    "keys": "4bb0c6c170a3b09245659c0b1b5c16115451eb8396c5fbd9b0a89f8efe0d417c"
   },
   "backend/tests/test_vee_ml0.py": {
     "count": 37,
@@ -110,6 +134,14 @@
   "backend/tests/test_vee_retrieval.py": {
     "count": 28,
     "keys": "51f10029d57ff3d74cd306f9dabed55ee1d738e9b8b3130823569cb8d246a8e1"
+  },
+  "backend/tests/test_vee_revision.py": {
+    "count": 28,
+    "keys": "8da2f5eaa0b2ec2f0eec4d3c0a97c9ff766103332de1c0c187116c03694691cf"
+  },
+  "backend/tests/test_vee_revision_guards.py": {
+    "count": 10,
+    "keys": "d9e0e727975a7bae6f5d688f90363d0d04b8325ed342e86200e8c9aa81ce6153"
   },
   "backend/tests/test_vee_risk.py": {
     "count": 44,
@@ -158,5 +190,9 @@
   "tests/contracts/test_monitoring_schema.py": {
     "count": 2,
     "keys": "49d1f2ab082b9f011056dd7814d562dcbc83af3d699eadb677943c2f788f0bed"
+  },
+  "tests/contracts/test_vee_context.py": {
+    "count": 3,
+    "keys": "62d13dc45239828b1ec5e9445f7736fb07273391cf0cf0824ecc2553607a4c46"
   }
 }

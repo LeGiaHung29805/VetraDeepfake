@@ -6,7 +6,7 @@ import re
 from time import perf_counter_ns
 
 from fastapi.testclient import TestClient
-from scripts.vee_auto_stability import FIXTURES, MODES, OUT, WARMUP
+from scripts.vee_auto_stability import CONTEXT_MODES, FIXTURES, MODES, OUT, WARMUP
 
 from backend.app.main import create_app
 from backend.app.storage.db import execute, one
@@ -40,6 +40,7 @@ def verify_saved(env, rid, mode, fixture):
         state = service._decode(service._latest(c, rid), load_bundle())
         assert state.base == (auto_inputs.FIXTURES[fixture].scope(),)
         assert state.version == 0 and not state.explain_profile
+        assert bool(state.memory) == (mode == "CONTEXT_V2")
         if mode == "V2":
             assert state.auto is None
             assert state.sample_kb_digest == sample_knowledge.SAMPLE_DIGEST
@@ -83,9 +84,17 @@ def test_paired_first_action(env, monkeypatch, request):
     monkeypatch.setattr(service, "initial_scopes", lambda _: (scope,))
     enrollment = client(env)
     user = signup(enrollment, "auto-timing")
-    timer = FirstBodyTimer(create_app(db, test=True))
-    web = TestClient(timer, base_url="https://testserver")
-    web.cookies.update(enrollment.cookies)
+    context = os.getenv("VETRA_CONTEXT_BENCH") == "1"
+    modes = CONTEXT_MODES if context else MODES
+    # The context profile is chosen at app construction. Pin both apps outside
+    # measured intervals, with identical database, holder and feature switches.
+    clients = {}
+    for mode in modes:
+        monkeypatch.setenv("VETRA_VEE_CONTEXT_V2", str(int(mode == "CONTEXT_V2")))
+        timer = FirstBodyTimer(create_app(db, test=True))
+        web = TestClient(timer, base_url="https://testserver")
+        web.cookies.update(enrollment.cookies)
+        clients[mode] = (timer, web)
     connect = db.connect
     score = risk.score
     costs, scores, forbidden = [], [], []
@@ -115,11 +124,12 @@ def test_paired_first_action(env, monkeypatch, request):
         monkeypatch.setattr(sample_knowledge, "load_sample_kb", unexpected)
         monkeypatch.setattr(sample_knowledge, "projection", unexpected)
         monkeypatch.setattr(retrieval.Reader, "lookup", unexpected)
-    samples = {mode: [] for mode in MODES}
+    samples = {mode: [] for mode in modes}
     for i in range(-WARMUP, pairs):
         pair = []
-        for mode in reversed(MODES) if i % 2 else MODES:
-            monkeypatch.setenv("VETRA_VEE_AUTO_MISS", str(int(mode == "AUTO_MISS")))
+        for mode in reversed(modes) if i % 2 else modes:
+            timer, web = clients[mode]
+            monkeypatch.setenv("VETRA_VEE_AUTO_MISS", str(int(mode != "V2")))
             costs.clear()
             scores.clear()
             timer.last_ms = 0  # provisioning is outside both ASGI measurements
@@ -154,6 +164,15 @@ def test_paired_first_action(env, monkeypatch, request):
                     }
                 )
             assert data.pop("request_id") == rid
+            if mode == "CONTEXT_V2":
+                memory = data.pop("context")
+                assert (
+                    memory["profile"] == "CONTEXT_V2"
+                    and memory["revision"] == 0
+                    and memory["binding"]
+                )
+            else:
+                assert "context" not in data
             pair.append(data)
             verify_saved(env, rid, mode, fixture)
             with env.purge.begin() as c:
@@ -163,6 +182,7 @@ def test_paired_first_action(env, monkeypatch, request):
         version = c.exec_driver_sql("SHOW server_version_num").scalar_one()
     metadata = {
         "fixture": fixture,
+        "context_comparison": context,
         "pooled": pooled,
         "postgres": version,
         "p1": "PENDING",

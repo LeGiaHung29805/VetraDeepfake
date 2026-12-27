@@ -61,7 +61,13 @@ def with_current_evidence(c, case, session):
                 return session
             scopes = tuple(scope for scope in session.base if scope.action_ref != "ACT_UNKNOWN")
             return replace(
-                session, base=scopes + (replace(evidence[0], action_ref="ACT_OBSERVED"),)
+                session,
+                base=scopes
+                + (
+                    replace(
+                        evidence[0], action_ref="ACT_OBSERVED", origin_ref=str(segment.evidence_id)
+                    ),
+                ),
             )
     return session
 

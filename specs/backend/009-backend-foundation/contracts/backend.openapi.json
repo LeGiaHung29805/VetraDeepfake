@@ -8177,6 +8177,156 @@
           }
         }
       }
+    },
+    "/api/v1/deepfake/vee/v2/sessions/{request_id}/context-preview": {
+      "post": {
+        "summary": "Preview Vee Context",
+        "operationId": "preview_vee_context_api_v1_deepfake_vee_v2_sessions__request_id__context_preview_post",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Request Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/VeeTextPreview"
+                  },
+                  {
+                    "$ref": "#/components/schemas/VeeChoicePreview"
+                  }
+                ],
+                "discriminator": {
+                  "propertyName": "mode",
+                  "mapping": {
+                    "TEXT": "#/components/schemas/VeeTextPreview",
+                    "CHOICE": "#/components/schemas/VeeChoicePreview"
+                  }
+                },
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VeePreviewResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -15700,6 +15850,18 @@
             "maxItems": 5,
             "minItems": 1,
             "title": "Selections"
+          },
+          "binding": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Binding"
           }
         },
         "additionalProperties": false,
@@ -15923,6 +16085,18 @@
             "maximum": 9.223372036854776e+18,
             "minimum": 0.0,
             "title": "Issue"
+          },
+          "binding": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Binding"
           }
         },
         "additionalProperties": false,
@@ -16085,6 +16259,16 @@
             "type": "boolean",
             "title": "Knowledge Deferred",
             "default": false
+          },
+          "context": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VeeMemoryView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false,
@@ -18260,6 +18444,454 @@
         ],
         "title": "VeeCoverage",
         "type": "object"
+      },
+      "VeeChoicePreview": {
+        "properties": {
+          "expected_version": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "minimum": 0.0,
+            "title": "Expected Version"
+          },
+          "bundle_digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Bundle Digest"
+          },
+          "binding": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Binding"
+          },
+          "mode": {
+            "type": "string",
+            "const": "CHOICE",
+            "title": "Mode"
+          },
+          "issue": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "minimum": 0.0,
+            "title": "Issue"
+          },
+          "op": {
+            "type": "string",
+            "enum": [
+              "answer",
+              "replace",
+              "retract"
+            ],
+            "title": "Op"
+          },
+          "selections": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "maxLength": 40,
+                  "minLength": 1,
+                  "pattern": "^[A-Z][A-Z0-9_]*$"
+                },
+                "type": "array",
+                "maxItems": 5,
+                "minItems": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selections"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expected_version",
+          "bundle_digest",
+          "binding",
+          "mode",
+          "issue",
+          "op"
+        ],
+        "title": "VeeChoicePreview"
+      },
+      "VeeContextFact": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "DIRECT",
+              "SELF_REPORT"
+            ],
+            "title": "Source"
+          },
+          "issue": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 9.223372036854776e+18,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issue"
+          },
+          "action_ref": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1,
+            "pattern": "^[A-Z][A-Z0-9_]*$",
+            "title": "Action Ref"
+          },
+          "operation": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "AUTH",
+                  "PAY",
+                  "FIRST",
+                  "INSTALL_REQUEST",
+                  "SCREEN_REQUEST"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Operation"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "editable": {
+            "type": "boolean",
+            "title": "Editable"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "issue",
+          "action_ref",
+          "operation",
+          "label",
+          "value",
+          "editable"
+        ],
+        "title": "VeeContextFact"
+      },
+      "VeeImpact": {
+        "properties": {
+          "remove": {
+            "items": {
+              "type": "string",
+              "maxLength": 40,
+              "minLength": 1,
+              "pattern": "^[A-Z][A-Z0-9_]*$"
+            },
+            "type": "array",
+            "title": "Remove"
+          },
+          "keep": {
+            "items": {
+              "type": "string",
+              "maxLength": 40,
+              "minLength": 1,
+              "pattern": "^[A-Z][A-Z0-9_]*$"
+            },
+            "type": "array",
+            "title": "Keep"
+          },
+          "progress_after": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 40,
+                "minLength": 1,
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Progress After"
+          },
+          "removed_facts": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Removed Facts"
+          },
+          "kept_facts": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Kept Facts"
+          },
+          "before": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Before"
+          },
+          "after": {
+            "type": "string",
+            "title": "After"
+          },
+          "closes_progress": {
+            "type": "boolean",
+            "title": "Closes Progress"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "remove",
+          "keep",
+          "progress_after",
+          "removed_facts",
+          "kept_facts",
+          "before",
+          "after",
+          "closes_progress"
+        ],
+        "title": "VeeImpact"
+      },
+      "VeeMemoryView": {
+        "properties": {
+          "profile": {
+            "type": "string",
+            "const": "CONTEXT_V2",
+            "title": "Profile"
+          },
+          "revision": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "minimum": 0.0,
+            "title": "Revision"
+          },
+          "binding": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Binding"
+          },
+          "facts": {
+            "items": {
+              "$ref": "#/components/schemas/VeeContextFact"
+            },
+            "type": "array",
+            "title": "Facts"
+          },
+          "missing_progress": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missing Progress"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "profile",
+          "revision",
+          "binding",
+          "facts",
+          "missing_progress"
+        ],
+        "title": "VeeMemoryView"
+      },
+      "VeePreviewResult": {
+        "properties": {
+          "decision": {
+            "type": "string",
+            "enum": [
+              "SUGGEST",
+              "CHOOSE",
+              "READ_ONLY",
+              "BLOCK"
+            ],
+            "title": "Decision"
+          },
+          "intent": {
+            "type": "string",
+            "enum": [
+              "ANSWER",
+              "REPLACE",
+              "RETRACT",
+              "FOLLOW_UP",
+              "NONE"
+            ],
+            "title": "Intent"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "EXPLICIT",
+              "UNIQUE_REFERENCE",
+              "AMBIGUOUS_TARGET",
+              "AMBIGUOUS_VALUE",
+              "MULTIPLE_CHANGES",
+              "OTHER_ACTOR",
+              "QUOTED_ONLY",
+              "HYPOTHETICAL",
+              "NO_ELIGIBLE_TARGET",
+              "UNSUPPORTED",
+              "FOLLOW_UP",
+              "SENSITIVE",
+              "STALE",
+              "UNAVAILABLE",
+              "INVALID_OUTPUT"
+            ],
+            "title": "Reason"
+          },
+          "issue": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 9.223372036854776e+18,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issue"
+          },
+          "selections": {
+            "items": {
+              "type": "string",
+              "maxLength": 40,
+              "minLength": 1,
+              "pattern": "^[A-Z][A-Z0-9_]*$"
+            },
+            "type": "array",
+            "title": "Selections"
+          },
+          "version": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "minimum": 0.0,
+            "title": "Version"
+          },
+          "binding": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Binding"
+          },
+          "impact": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VeeImpact"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "spans": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "integer",
+                  "maximum": 9.223372036854776e+18,
+                  "minimum": 0.0
+                },
+                {
+                  "type": "integer",
+                  "maximum": 9.223372036854776e+18,
+                  "minimum": 0.0
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "maxItems": 4,
+            "title": "Spans"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "decision",
+          "intent",
+          "reason",
+          "version",
+          "binding"
+        ],
+        "title": "VeePreviewResult"
+      },
+      "VeeTextPreview": {
+        "properties": {
+          "expected_version": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "minimum": 0.0,
+            "title": "Expected Version"
+          },
+          "bundle_digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Bundle Digest"
+          },
+          "binding": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Binding"
+          },
+          "mode": {
+            "type": "string",
+            "const": "TEXT",
+            "title": "Mode"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 2048,
+            "minLength": 1,
+            "title": "Text"
+          },
+          "issue": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 9.223372036854776e+18,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issue"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expected_version",
+          "bundle_digest",
+          "binding",
+          "mode",
+          "text"
+        ],
+        "title": "VeeTextPreview"
       }
     },
     "securitySchemes": {

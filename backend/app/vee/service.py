@@ -18,6 +18,8 @@ from ..storage.transactions import Intent, Problem, mac, now
 from . import (
     auto_inputs,
     auto_miss,
+    context_memory,
+    context_preview,
     explain,
     explain_response,
     published_knowledge,
@@ -25,10 +27,10 @@ from . import (
     sample_knowledge,
 )
 from .api_inputs import initial_scopes, technical, with_current_evidence
-from .api_models import VeeSessionView
+from .api_models import VeePreviewResult, VeeSessionView
 from .bundle import PROFILE, load_bundle
 from .context_questions import OPERATIONS, SOURCE_HINTS, question_for_issue
-from .engine import Scope, changes_primary_card
+from .engine import Scope, changes_primary_card, evaluate
 from .protocol import require_protocol
 from .session import Answer, Issue, Session
 
@@ -44,10 +46,14 @@ def _encode(state):
         "auto",
         "risk_policy",
         "risk_revision",
+        "memory",
+        "issue_support",
     ):
         if result[key] is None:
             result.pop(key)
     for scope in result["base"]:
+        if scope["origin_ref"] is None:
+            scope.pop("origin_ref")
         if not scope["same_payment"]:
             scope.pop("same_payment")
         for name in (*SCOPE_SETS, "contexts"):
@@ -97,11 +103,15 @@ def _decode(row, bundle):
                 or not isinstance(pin.get("lookup", {}), dict)
             ):
                 raise ValueError("Inconsistent fixture pin")
-        return Session(
+        state = Session(
             **(
                 raw
                 | {
                     "base": base,
+                    "memory": context_memory.restore(raw["memory"]) if "memory" in raw else None,
+                    "issue_support": tuple(tuple(group) for group in raw["issue_support"])
+                    if "issue_support" in raw
+                    else None,
                     "seen": frozenset(raw["seen"]),
                     "open_issue": Issue(**raw["open_issue"]) if raw["open_issue"] else None,
                     "answers": tuple(
@@ -111,7 +121,9 @@ def _decode(row, bundle):
                 }
             )
         )
-    except (ValueError, KeyError, TypeError):
+        context_memory.validate(state, bundle)
+        return state
+    except (ValueError, KeyError, TypeError, AttributeError, IndexError):
         raise Problem(503, "VEE_SESSION_INVALID") from None
 
 
@@ -197,12 +209,44 @@ def _active_question_visible(issue, question, winner, scope, select_cards):
     )
 
 
+def _current(c, case, state, bundle):
+    observed = with_current_evidence(c, case, state)
+    if not state.memory:
+        return observed
+    return context_memory.effective(observed, bundle).recheck_issue(bundle)
+
+
+def _bound(c, case, actor, state, bundle, body, select_cards):
+    if not state.memory:
+        if getattr(body, "binding", None) is not None:
+            raise Problem(409, "VEE_CONTEXT_UNAVAILABLE", current=state.version)
+        return
+    issue = state.open_issue
+    visible = True
+    if issue and issue.active:
+        q = question_for_issue({r["id"]: r for r in bundle.questions}, issue)
+        # Active PAUSE issues were already closed by _current. Only the three
+        # card-gated targets need a second visibility check against the catalog.
+        if q["card_gates"]:
+            scopes = state.project(bundle)
+            winner = evaluate(bundle, scopes)[0]
+            scope = next(s for s in scopes if s.action_ref == winner.action_ref)
+            visible = _active_question_visible(issue, q, winner, scope, select_cards)
+    expected = context_memory.binding(
+        case, state, technical(c, case), actor.test, active_visible=visible
+    )
+    if not body.binding or not hmac.compare_digest(body.binding, expected):
+        raise Problem(409, "VEE_CONTEXT_CHANGED", current=state.version)
+    return visible
+
+
 def _view(
     c,
     case,
     bundle,
     state,
     *,
+    test=False,
     accepted=None,
     defer_risk=None,
     sample_kb=False,
@@ -212,13 +256,15 @@ def _view(
     prepared=None,
     include_pause_knowledge=False,
 ):
-    current = with_current_evidence(c, case, state)
+    current = _current(c, case, state, bundle)
+    if state.memory:
+        state = current
     rule_started = perf_counter_ns()
-    hits = current.result(bundle)
+    scopes = current.project(bundle)
+    hits = evaluate(bundle, scopes)
     rule_ms = (perf_counter_ns() - rule_started) // 1_000_000
     rule_time = now()
     winner = hits[0]
-    scopes = current.project(bundle)
     scope = next(item for item in scopes if item.action_ref == winner.action_ref)
     if sample_reader is None:
         sample_reader = _sample_reader(c, case, state, sample_kb and not published_kb)
@@ -280,7 +326,7 @@ def _view(
         _question(questions, issue) if issue and (active_visible or not issue.active) else None
     )
     scope_order = {scope.action_ref: i for i, scope in enumerate(scopes, 1)}
-    context = current.context_options(bundle, active_visible=active_visible)
+    context = current.context_options(bundle, active_visible=active_visible, scopes=scopes)
     repeated = {
         operation
         for _, _, operation in context
@@ -304,7 +350,19 @@ def _view(
     access = next(
         (answer.codes[0] for answer in state.answers if answer.issue.question_id == "Q07"), None
     )
+    technical_view = technical(c, case)
+    memory = None
+    if current.memory:
+        memory = context_memory.details(current, bundle, scopes=scopes)
+        memory["binding"] = context_memory.binding(
+            case,
+            current,
+            technical_view,
+            test,
+            active_visible=active_visible if issue and issue.active else True,
+        )
     value = VeeSessionView(
+        context=memory,
         request_id=case.request_id,
         profile=PROFILE,
         bundle_digest=bundle.digest,
@@ -312,7 +370,7 @@ def _view(
         accepted_version=accepted,
         state="FINALIZED" if state.finalized else "STOPPED" if state.stopped else "ACTIVE",
         asked_count=state.asked,
-        technical=technical(c, case),
+        technical=technical_view,
         knowledge=knowledge,
         knowledge_deferred=deferred,
         explanation=auto_miss.project(
@@ -394,6 +452,7 @@ def read(
         case,
         bundle,
         _decode(row, bundle),
+        test=actor.test,
         include_pause_knowledge=include_pause_knowledge,
         sample_kb=sample_kb,
         published_kb=published_kb,
@@ -408,6 +467,7 @@ def start(
     key,
     topic,
     *,
+    context_enabled=False,
     defer_risk=None,
     sample_kb=False,
     published_kb=False,
@@ -433,6 +493,7 @@ def start(
         seed = Session(
             bundle.digest,
             base,
+            memory=context_memory.Memory() if context_enabled and case.synthetic else None,
             explain_profile=explain.PROFILE if pilot else None,
             risk_policy=risk.POLICY if pin_risk else None,
             risk_revision=0 if pin_risk else None,
@@ -445,10 +506,14 @@ def start(
             seed = auto_inputs.bind(c, case, topic, seed)
         sample_reader = _sample_reader(c, case, seed, sample_kb and not published_kb)
         observed = with_current_evidence(c, case, seed)
-        opened = Session.start(
-            bundle, observed.base, select_cards=partial(_sample_card_ids, sample_reader)
+        opened = observed._offer(bundle, partial(_sample_card_ids, sample_reader))
+        state = replace(
+            seed,
+            open_issue=opened.open_issue,
+            issue_support=opened.issue_support,
+            asked=opened.asked,
+            seen=opened.seen,
         )
-        state = replace(seed, open_issue=opened.open_issue, asked=opened.asked, seen=opened.seen)
         if state.auto:
             state, prepared = auto_miss.prepare(state, bundle, sample_reader)
         _save(c, request_id, state)
@@ -466,6 +531,7 @@ def start(
         case,
         bundle,
         state,
+        test=actor.test,
         accepted=0,
         prepared=prepared,
         defer_risk=defer_risk if row is None else None,
@@ -474,6 +540,50 @@ def start(
         explain_enabled=explain_enabled,
         sample_reader=sample_reader,
     )
+
+
+def preview(c, actor, request_id, key, body, *, sample_kb=False):
+    if not key or len(key) > 200:
+        raise Problem(400, "INVALID_KEY")
+    case = _owner(c, actor, request_id, write=False)
+    row = _latest(c, request_id)
+    if not row:
+        raise Problem(404, "VEE_SESSION_NOT_FOUND")
+    bundle = load_bundle()
+    state = _decode(row, bundle)
+    if not state.memory or not case.synthetic:
+        raise Problem(409, "VEE_CONTEXT_UNAVAILABLE", current=state.version)
+    if body.bundle_digest != state.bundle_digest:
+        raise Problem(409, "VEE_BUNDLE_MISMATCH", current=state.version)
+    if body.expected_version != state.version:
+        raise Problem(409, "VEE_STALE_VERSION", current=state.version)
+    if state.finalized:
+        raise Problem(409, "VEE_FINALIZED", current=state.version)
+    current = _current(c, case, state, bundle)
+    select_cards = partial(_sample_card_ids, _sample_reader(c, case, state, sample_kb))
+    visible = _bound(c, case, actor, current, bundle, body, select_cards)
+    proposal = context_preview.propose(current, body, visible)
+    if proposal.decision != "BLOCK":
+        context_preview.KEYS.check(actor, request_id, key, body)
+    impact = None
+    if proposal.decision == "SUGGEST":
+        command_body = context_preview.command(body, proposal)
+        after = _apply(command_body, current, bundle, select_cards, preview=True)
+        impact = context_preview.impact(current, after, bundle, proposal.issue)
+    result = VeePreviewResult(
+        decision=proposal.decision,
+        reason=proposal.reason,
+        intent=proposal.intent,
+        issue=proposal.issue,
+        selections=proposal.selections,
+        version=current.version,
+        binding=body.binding,
+        impact=impact,
+        spans=proposal.spans,
+    )
+    if case.expires_at <= now():
+        raise Problem(404, "NOT_FOUND")
+    return result
 
 
 def command(
@@ -496,6 +606,8 @@ def command(
     bundle = load_bundle()
     state = _decode(row, bundle)
     payload = body.model_dump(mode="json")
+    if payload.get("binding") is None:
+        payload.pop("binding", None)  # Preserve legacy idempotency fingerprints.
     if body.op == "finalize" and body.explain is None:
         # An older V2 client can replay an already recorded FINALIZE.
         payload.pop("explain")
@@ -527,6 +639,7 @@ def command(
                 case,
                 bundle,
                 state,
+                test=actor.test,
                 accepted=prior.version,
                 sample_kb=sample_kb,
                 published_kb=published_kb,
@@ -540,7 +653,7 @@ def command(
         raise Problem(409, "VEE_BUNDLE_MISMATCH", current=state.version)
     if body.expected_version != state.version:
         raise Problem(409, "VEE_STALE_VERSION", current=state.version)
-    current = with_current_evidence(c, case, state)
+    current = _current(c, case, state, bundle)
     pilot = (
         body.op == "finalize"
         and body.explain is not None
@@ -548,8 +661,12 @@ def command(
         and explain.can_reserve(c, case, current, bundle, explain_enabled)
     )
     sample_reader = _sample_reader(c, case, state, sample_kb and not published_kb)
+    select_cards = partial(_sample_card_ids, sample_reader)
+    if body.op in {"answer", "replace", "retract"}:
+        _bound(c, case, actor, current, bundle, body, select_cards)
     monitor.command(state, body)
-    updated = _apply(body, current, bundle, partial(_sample_card_ids, sample_reader))
+    updated = _apply(body, current, bundle, select_cards)
+    updated = context_memory.materialize(state, current, updated)
     updated = replace(updated, base=state.base)
     changed = state.risk_policy == risk.POLICY and risk.evidence_answers(
         state
@@ -598,6 +715,7 @@ def command(
         case,
         bundle,
         updated,
+        test=actor.test,
         accepted=updated.version,
         prepared=prepared,
         defer_risk=defer_risk if changed else None,
@@ -646,9 +764,11 @@ def update_evidence(
     if observation == state.auto["observed"] and base == state.base[0]:
         return None
     meta = dict(state.auto, source_revision=source_revision, observed=observation)
-    updated = replace(state, base=(base,), auto=meta, version=state.version + 1)
+    updated = replace(state, base=(base, *state.base[1:]), auto=meta, version=state.version + 1)
+    if updated.memory:
+        updated = context_memory.effective(updated, bundle).recheck_issue(bundle)
     if updated.result(bundle)[0].action == "PAUSE":
-        updated = replace(updated, open_issue=None)
+        updated = replace(updated, open_issue=None, issue_support=None)
     if state.risk_policy and base != state.base[0]:
         updated = replace(updated, risk_revision=updated.version)
     catalog = _sample_reader(c, case, updated, True)
@@ -669,6 +789,7 @@ def update_evidence(
         case,
         bundle,
         updated,
+        test=actor.test,
         accepted=updated.version,
         sample_kb=True,
         explain_enabled=True,
@@ -685,7 +806,7 @@ def _dispatch_context(c, token, test, request_id):
     if row is None:
         raise Problem(404, "VEE_SESSION_NOT_FOUND")
     bundle = load_bundle()
-    return case, with_current_evidence(c, case, _decode(row, bundle)), bundle
+    return case, _current(c, case, _decode(row, bundle), bundle), bundle
 
 
 def dispatch_explain(db, token, test, request_id):
@@ -754,13 +875,14 @@ def withdraw_explain(
         case,
         bundle,
         state,
+        test=actor.test,
         sample_kb=sample_kb,
         published_kb=published_kb,
         explain_enabled=explain_enabled,
     )
 
 
-def _apply(body, state, bundle, select_cards):
+def _apply(body, state, bundle, select_cards, *, preview=False):
     if body.op == "reopen":
         if not state.finalized:
             raise Problem(409, "VEE_NOT_FINALIZED", current=state.version)
@@ -771,8 +893,9 @@ def _apply(body, state, bundle, select_cards):
     active_visible = True
     if body.op in ("open_context", "answer") and issue and issue.active:
         question = next(row for row in bundle.questions if row["id"] == issue.question_id)
-        winner = state.result(bundle)[0]
-        scope = next(item for item in state.project(bundle) if item.action_ref == winner.action_ref)
+        scopes = state.project(bundle)
+        winner = evaluate(bundle, scopes)[0]
+        scope = next(item for item in scopes if item.action_ref == winner.action_ref)
         active_visible = _active_question_visible(issue, question, winner, scope, select_cards)
     if body.op == "open_context":
         choice = (body.question_id, body.action_ref, body.operation)
@@ -787,7 +910,17 @@ def _apply(body, state, bundle, select_cards):
             raise Problem(409, "VEE_CONTEXT_UNAVAILABLE", current=state.version) from None
     if body.op == "replace":
         try:
-            return state.edit_answer(bundle, body.expected_version, body.issue, body.selections)
+            if state.memory and not any(
+                a.issue.number == body.issue and a.codes != ("SKIP",) for a in state.answers
+            ):
+                raise Problem(409, "VEE_ANSWER_NOT_ACTIVE", current=state.version)
+            return state.edit_answer(
+                bundle,
+                body.expected_version,
+                body.issue,
+                body.selections,
+                event=body.client_event_id,
+            )
         except ValueError:
             raise Problem(422, "VEE_INVALID_SELECTION") from None
     if body.op == "answer":
@@ -800,12 +933,16 @@ def _apply(body, state, bundle, select_cards):
                 body.issue,
                 body.selections,
                 select_cards=select_cards,
+                event=body.client_event_id,
+                offer=not preview,
             )
         except ValueError:
             raise Problem(422, "VEE_INVALID_SELECTION") from None
     if body.op == "retract":
         try:
-            return state.retract(bundle, body.expected_version, body.issue)
+            return state.retract(
+                bundle, body.expected_version, body.issue, event=body.client_event_id
+            )
         except ValueError:
             raise Problem(409, "VEE_ANSWER_NOT_ACTIVE", current=state.version) from None
     if body.op == "stop":
