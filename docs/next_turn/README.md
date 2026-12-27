@@ -1,5 +1,9 @@
 # Tiếp tục train VetraDeepfake
 
+## 27/12/2026 · G4 trên nhánh hướng dẫn V1
+
+[CI `78cde88`](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52072766837) trượt 2 ca trình duyệt. Đã bổ sung [điều kiện chờ và định vị lỗi](../../specs/agent/review-rag-llm-ci.md#g4-trên-nhánh-hướng-dẫn-v1) trên cùng nhánh. Đạt 10/10 tự kiểm CI, Ruff và cú pháp Node. Xem artifact đúng SHA sau push. Giữ kết quả từng lượt, không chạy lại phiên cũ. Không đổi chỉ số V1 hoặc quyền phát hành.
+
 ## 27/12/2026 · Hướng dẫn V1 trên máy
 
 [Đọc báo cáo, lệnh mở và kết quả theo câu](../../reports/vee-v1.md) rồi [điều kiện còn thiếu](../../specs/agent/007-agent-evaluation/spec.md#đánh-giá-hướng-dẫn-v1). Nhánh `feature/agent-vee-v1-retrieval` từ `b4de1e2`. Đã đo một lần từng tập `pilot01`, `choose01`, `transfer01`, `live01`, `audit01`, `scope01` và `short01`. Không chạy lại các phiên đã xong. Kiểm số liệu bằng `report verify`, `coverage verify` và `short verify` trong `scripts.vee_v1`. Không lưu khóa, cache hoặc vector trong Git.

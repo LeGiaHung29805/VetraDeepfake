@@ -35,7 +35,13 @@ try {
     await p.locator('[aria-busy="false"]').waitFor()
   }
   const refresh = async (p) => {
-    await button(p, 'Tải lại dữ liệu')
+    const [response] = await Promise.all([
+      p.waitForResponse(
+        (r) => r.request().method() === 'GET' && r.url().endsWith('/knowledge/workspace'),
+      ),
+      button(p, 'Tải lại dữ liệu'),
+    ])
+    assert.equal(response.status(), 200)
     await ready(p)
   }
   await editor.getByLabel('Mã nguồn', { exact: true }).fill('S03')
@@ -57,6 +63,7 @@ try {
     await button(reviewer, 'Đề xuất')
     await reviewer.locator('.knowledge-card').first().click()
     await button(reviewer, 'Xác nhận đã kiểm riêng tư')
+    await reviewer.locator('.knowledge-card').filter({ hasText: 'Bản nháp' }).waitFor()
     await reviewer.getByRole('button', { name: 'Chạy kiểm thử', exact: true }).waitFor()
     await ready(reviewer)
     await button(reviewer, 'Chạy kiểm thử')
@@ -77,19 +84,22 @@ try {
         exact: true,
       })
       .check()
-    const result = publisher.waitForResponse(
-      (r) => r.url().endsWith('/knowledge/publish') && r.status() === 200,
-    )
-    await button(publisher, 'Phát hành bản dựng')
-    return (await (await result).json()).release_id
+    const [result] = await Promise.all([
+      publisher.waitForResponse(
+        (r) => r.request().method() === 'POST' && r.url().endsWith('/knowledge/publish'),
+      ),
+      button(publisher, 'Phát hành bản dựng'),
+    ])
+    assert.equal(result.status(), 200)
+    const id = (await result.json()).release_id
+    // Publishing commits first; the refreshed workspace renders later, for both releases.
+    await publisher
+      .getByRole('heading', { name: 'Bản ' + id.slice(0, 8) + ' · Hiện hành', exact: true })
+      .waitFor()
+    await ready(publisher)
+    return id
   }
   const r1 = await release()
-  await publisher
-    .getByRole('heading', {
-      name: 'Bản ' + r1.slice(0, 8) + ' · Hiện hành',
-      exact: true,
-    })
-    .waitFor()
   await refresh(editor)
   await button(editor, 'Đề xuất')
   await editor.locator('.knowledge-card').first().click()
@@ -121,6 +131,7 @@ try {
     }
   }
   await publisher.getByRole('button', { name: /^Thu hồi thẻ / }).click()
+  await publisher.getByRole('button', { name: /^Thu hồi thẻ / }).waitFor({ state: 'hidden' })
   await ready(publisher)
   const old = publisher.locator('.knowledge-release').filter({ hasText: r1.slice(0, 8) })
   await old.getByRole('button', { name: 'Chọn quay lui về bản này', exact: true }).click()

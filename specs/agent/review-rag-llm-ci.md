@@ -73,3 +73,11 @@ Ba lần chạy trên `660ea36` dùng cùng danh sách kiểm. Bản này chỉ 
 Trên cả ba lượt, OR-A23 đạt 21 ca HTTP, 2 ca luật và 1 ca hợp đồng. Hiệu năng ghi NOT_RUN. Trên localhost, hai biến thể trình duyệt đều qua ba lần chạy riêng và một lần chạy chung bằng Chromium Headless Shell. Chưa xác định nguyên nhân ba lần trượt trên runner. [Bài kiểm chung](../../frontend/tests/vee-v2.mjs) trả mã lỗi tiến trình, còn [báo cáo CI](../../scripts/ci_vee.py) chỉ ghi nhóm lỗi `ASSERTION_OR_TEARDOWN`.
 
 **Điều còn thiếu để kết luận G4 ổn định** · Cần có mã bước và loại lỗi đã lọc để xác định thao tác đầu tiên trượt. Ba báo cáo hiện có chỉ cho phép khoanh vùng đến biến thể kiểm thử. Không đưa nội dung phiên, khóa, đầu vào thô hoặc ảnh người dùng lên CI. Giữ trạng thái G4 là FAIL cho cả ba lượt đã lưu. Không gộp các lượt để kết luận 656/656.
+
+## G4 trên nhánh hướng dẫn V1
+
+[Lượt đầu tại `78cde88`](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52072766837) đạt G1, 49/49 G2 và 598/598 G3. G4 đạt 7/9. `vee_v2_website[simulated]` trượt sau 39,445 giây, `knowledge_workflow_website` sau 45,019 giây. Cả hai trả lỗi tiến trình Node. Không suy ra thao tác gây lỗi từ thời lượng. Giữ nguyên kết quả FAIL và hiệu năng NOT_RUN.
+
+Sau lần đo, [bài Vee](../../frontend/tests/vee-v2.mjs) kiểm đúng GET đã giữ, phản hồi của POST gửi lại và chỉ lấy mẫu COMPLETED khi đã có kết quả kỹ thuật. Kiểm PAUSE vẫn diễn ra trước đó. [Bài kho](../../frontend/tests/knowledge-workflow.mjs) chờ trạng thái bản nháp, cả hai bản hiện hành theo thứ tự và thẻ ẩn sau thu hồi. Giữ danh sách ca, đáp án và hạn chờ.
+
+[Bộ chấm](../../scripts/ci_vee.py) ghi hash các tệp kiểm trình duyệt. Nếu nhận được vị trí lỗi thuộc đúng tệp, trường `reason` chỉ giữ nhóm, loại lỗi và tối đa hai số dòng theo SHA. Không có vị trí hợp lệ thì giữ lý do chung. Lỗi dọn môi trường được phân biệt khi chưa có lỗi trong ca. [Kiểm bảo mật](../../scripts/ci_test.py) bao gồm chuỗi cấm và khung lỗi ngoài danh mục. Cần rà độc lập thay đổi bài kiểm. Một lần đạt sau sửa chưa chứng minh G4 ổn định.

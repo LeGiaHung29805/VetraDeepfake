@@ -294,12 +294,42 @@ def safe_json(report):
     return data
 
 
+def browser_failure(node, captured):
+    """Extract fixed codes and at most two source lines, never a stack or page text."""
+    case = node.partition("::")[2]
+    if case in {"test_vee_v2_website[simulated]", "test_vee_v2_website[authorized]"}:
+        name, script = "VEE", "vee-v2.mjs"
+    elif case == "test_knowledge_workflow_website":
+        name, script = "KB", "knowledge-workflow.mjs"
+    else:
+        return "ASSERTION_OR_TEARDOWN"
+    path = ROOT / "frontend" / "tests" / script
+    locations = "|".join(re.escape(x) for x in (str(path), path.as_uri()))
+    # Playwright prints both named helpers and top-level awaits. The second
+    # location identifies which call to a shared helper failed.
+    tail = captured[-16384:]
+    lines = re.findall(
+        rf"(?m)^[ \t]+at (?:async )?(?:[^\r\n(]{{1,140}} \()?(?:{locations})"
+        r":([1-9][0-9]{0,3}):[0-9]{1,4}\)?(?: \{)?\r?$",
+        tail,
+    )
+    if not lines:
+        return "ASSERTION_OR_TEARDOWN"
+    kind = "ERROR"
+    if "ERR_ASSERTION" in tail:
+        kind = "ASSERT"
+    elif "TimeoutError" in tail or re.search(r"Timeout [0-9]+ms exceeded", tail):
+        kind = "TIMEOUT"
+    return f"G4_{name}_{kind}" + "".join(f"_L{n}" for n in lines[:2])
+
+
 class Results:
     """Track all test phases including blocked setup, teardown errors and skips."""
 
     def __init__(self):
         self.nodes = []
         self.events = collections.defaultdict(list)
+        self.browser_reasons = {}
 
     def pytest_collection_finish(self, session):
         self.nodes = [item.nodeid for item in session.items]
@@ -308,6 +338,13 @@ class Results:
         self.events[report.nodeid].append(
             (report.when, report.outcome, report.duration)
         )
+        if report.outcome == "failed" and group(report.nodeid) == "G4":
+            if report.when == "call":
+                self.browser_reasons[report.nodeid] = browser_failure(
+                    report.nodeid, report.capstderr
+                )
+            elif report.when == "teardown":
+                self.browser_reasons.setdefault(report.nodeid, "G4_TEARDOWN")
 
     def summarize(self, report):
         for g in ALL[1:]:
@@ -346,7 +383,7 @@ class Results:
                         "reason": "CHECKED"
                         if status == "PASS"
                         else (
-                            "ASSERTION_OR_TEARDOWN"
+                            self.browser_reasons.get(node, "ASSERTION_OR_TEARDOWN")
                             if status == "FAIL"
                             else "INCOMPLETE"
                         ),
@@ -358,6 +395,7 @@ class Results:
                         status,
                         Path(node.split("::")[0]).name,
                         digest(node.encode())[:12],
+                        report["cases"][-1]["reason"],
                     )
             report["groups"][g] = (
                 "FAIL"
@@ -457,6 +495,9 @@ def plan():
             "fixtures": manifest(Path("specs/agent").glob("*/samples/*.json")),
             "vee": manifest(Path("backend/app/vee").glob("*.py")),
             "tests": manifest(Path("backend/tests").glob("test_vee*.py")),
+            "browser_tests": manifest(
+                [Path(G4[0]), *Path("frontend/tests").glob("*.mjs")]
+            ),
             "requested": "FIXTURE_ONLY",
             "effective": "NOT_RUN",
             "approved": APPROVED,
@@ -465,7 +506,15 @@ def plan():
         },
         "review_policy_diff": not paths
         or any(
-            p.startswith((".github/", "scripts/ci_", "backend/tests/", "specs/agent/"))
+            p.startswith(
+                (
+                    ".github/",
+                    "scripts/ci_",
+                    "backend/tests/",
+                    "frontend/tests/",
+                    "specs/agent/",
+                )
+            )
             for p in paths
         ),
         "required": required,

@@ -3,6 +3,7 @@
 import json
 import os
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from scripts import ci_vee as gate
@@ -76,6 +77,49 @@ class Tests(unittest.TestCase):
             self.assertRaisesRegex(ValueError, "^REPORT_TOO_LARGE$"),
         ):
             gate.safe_json({"report": "long"})
+
+    def test_cg05_browser_failure_only_keeps_codes(self):
+        node = gate.G4[0] + "::test_vee_v2_website[simulated]"
+        script = (gate.ROOT / "frontend/tests/vee-v2.mjs").as_uri()
+        raw = (
+            "PRIVATE-008-CANARY\nAssertionError [ERR_ASSERTION]\n"
+            f"    at retryKeyboard ({script}:73:12)\n"
+            f"    at async {script}:184:7\n"
+            "  password: never-publish\n"
+        )
+        result = gate.Results()
+        result.nodes = [node]
+        for step in ("setup", "call", "teardown"):
+            result.pytest_runtest_logreport(
+                SimpleNamespace(
+                    nodeid=node,
+                    when=step,
+                    duration=1,
+                    capstderr=raw,
+                    outcome="passed" if step == "setup" else "failed",
+                )
+            )
+        report = {"counts": {}, "groups": {}, "cases": []}
+        with patch("builtins.print"):
+            result.summarize(report)
+        self.assertEqual(report["groups"]["G4"], "FAIL")
+        self.assertEqual(report["cases"][0]["reason"], "G4_VEE_ASSERT_L73_L184")
+        self.assertNotIn(b"publish", gate.safe_json(report))
+        self.assertNotIn("CANARY", repr(vars(result)))
+
+    def test_cg05_browser_timeout_rejects_unknown_frames(self):
+        node = gate.G4[0] + "::test_knowledge_workflow_website"
+        path = gate.ROOT / "frontend/tests/knowledge-workflow.mjs"
+        raw = f"    at {path}:90:11 {{\r\n  name: 'TimeoutError'\r\n}}"
+        self.assertEqual(gate.browser_failure(node, raw), "G4_KB_TIMEOUT_L90")
+        for bad in (
+            "",
+            raw.replace(":90:", ":999999:"),
+            raw.replace("workflow", "else"),
+            raw.replace("11", "11 text"),
+        ):
+            self.assertEqual(gate.browser_failure(node, bad), "ASSERTION_OR_TEARDOWN")
+        self.assertEqual(gate.browser_failure("other", raw), "ASSERTION_OR_TEARDOWN")
 
     def test_cg06_no_averaging(self):
         ok = (160, 10000, 11000)

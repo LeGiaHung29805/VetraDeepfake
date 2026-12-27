@@ -1,5 +1,6 @@
 import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
+import { EventEmitter, once } from 'node:events'
 import fs from 'node:fs'
 import path from 'node:path'
 
@@ -17,7 +18,8 @@ try {
     viewport: { width: 360, height: 780 },
   })
   const page = await context.newPage()
-  page.setDefaultTimeout(18000)
+  const stepTimeout = 18000
+  page.setDefaultTimeout(stepTimeout)
   const errors = []
   page.on('pageerror', (error) => errors.push(error.message))
   const button = (name, tab = page) => tab.getByRole('button', { name, exact: true })
@@ -63,11 +65,22 @@ try {
     await keyButton(name)
     const retry = button('Thử lại thao tác')
     await retry.waitFor()
+    // React moves focus in an effect after the retry control is mounted.
+    await page.waitForFunction(
+      () => document.activeElement?.getAttribute('aria-describedby') === 'vee-v2-error',
+    )
     assert.equal(await retry.evaluate((node) => node === document.activeElement), true)
     assert.equal(await retry.getAttribute('aria-describedby'), 'vee-v2-error')
-    await page.keyboard.press('Enter')
+    assert.equal(writes.length, previous + 1)
+    const target = writes[previous].url()
+    const [reply] = await Promise.all([
+      page.waitForResponse((r) => r.request().method() === 'POST' && r.url() === target),
+      page.keyboard.press('Enter'),
+    ])
+    assert.equal(reply.status(), 200)
     assert.equal(writes.length, previous + 2)
     const [sent, repeated] = writes.slice(previous)
+    assert.ok(reply.request() === repeated)
     assert.equal(sent.headers()['idempotency-key'], repeated.headers()['idempotency-key'])
     assert.deepEqual(sent.postDataJSON(), repeated.postDataJSON())
   }
@@ -175,15 +188,22 @@ try {
     await edit.focus()
     let resumeRead
     const slowRead = new Promise((resolve) => { resumeRead = resolve })
+    // A request event alone does not establish that the route actually held this GET.
+    const barrier = new EventEmitter()
+    const heldRead = once(barrier, 'held', { signal: AbortSignal.timeout(stepTimeout) })
     await page.route('**' + sessionPath, async (route) => {
+      barrier.emit('held', route.request())
       await slowRead
       await route.abort().catch(() => {})
     }, { times: 1 })
     try {
-      await page.waitForRequest((request) => request.method() === 'GET' && request.url().endsWith(sessionPath))
+      const [read] = await heldRead
+      assert.equal(read.method(), 'GET')
+      assert.ok(read.url().endsWith(sessionPath))
       assert.equal(await edit.isEnabled(), true)
       await keyFocus('Sửa câu trả lời Q11')
       await page.keyboard.press('Enter')
+      await progress.waitFor()
       assert.equal(await progress.evaluate((node) => node === document.activeElement), true)
       await keyButton('Hủy sửa')
       await keyFocus('Sửa câu trả lời Q11')
@@ -452,9 +472,13 @@ try {
   await warning.waitFor()
   assert.equal(await warning.locator('p').textContent(), urgent.decision.text)
 
-  // Replay the real urgent view against both job states without the OTP banner.
+  // PAUSE was checked above, before waiting for the optional technical result.
+  // The COMPLETED projection below needs a finished fixture, even on a slow worker.
+  await technical.getByText(/Phiên bản mô hình ·/).waitFor()
   const urgentJob = await page.evaluate(async (id) =>
     (await fetch('/web/api/v1/deepfake/jobs/' + id)).json(), urgentId)
+  assert.equal(urgentJob.state, 'COMPLETED')
+  assert.ok(urgentJob.technical)
   for (const pending of [true, false]) {
     const job = '**/jobs/' + urgentId
     await page.route(job, (route) => route.fulfill({ json: {
@@ -474,7 +498,7 @@ try {
     await advice().getByText('Đã hỏi 0/3 câu', { exact: true }).waitFor()
     assert.equal(await warning.locator('p').textContent(), urgent.decision.text)
     if (pending) await technical.getByText('Đang chờ kết quả phân tích video.').waitFor()
-    else assert.ok(urgentJob.technical)
+    else await technical.getByText(/Phiên bản mô hình ·/).waitFor()
     const before = await technical.innerText()
     resume()
     const result = await (await request.response()).json()

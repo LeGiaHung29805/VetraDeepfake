@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 27/12/2026 · G4 phải kiểm đúng phản hồi và trạng thái đã hiển thị
+
+`78cde88` có hai tiến trình Node lỗi nhưng báo cáo cũ không ghi dòng. Thử 95 lần trên thành phần React cô lập không tái hiện lỗi, kể cả khi giảm tốc CPU. Sau chỉnh, 24 thao tác thử lại kiểm đúng 48 yêu cầu. Hai lỗi chủ động trong thư mục tạm được phân loại đúng theo dòng và không lộ chuỗi đánh dấu. [Giới hạn bằng chứng](../../specs/agent/review-rag-llm-ci.md#g4-trên-nhánh-hướng-dẫn-v1) vẫn áp dụng. Không dùng phép thử cô lập để đổi kết quả CI hay chấm AI.
+
 ## 27/12/2026 · Dùng câu mới để kiểm lỗi tìm hướng dẫn
 
 [Bảng truy hồi](../../reports/vee-v1.md#thuật-toán-và-mẫu-số) cho thấy Dense chọn được đúng mục đầu tiên 102/106 nhưng không tự từ chối 30 câu âm. Giữ nguyên hai bước mỗi tình huống, kiểm mục đích, thời điểm và đối tượng. Tách cùng nick khỏi xác minh độc lập, chuyển kênh khỏi chuyển tiền và giới hạn tệp khỏi hạn mức thanh toán. Dùng 94 câu mới để so kho rồi 100 câu ngắn qua HTTP để kiểm phần sửa. Không chấm đè số cũ. Một nguồn không mở được trên máy thử không tự mất quyền, một đường dẫn thay thế mở được cũng không cấp lại quyền bị rút.
