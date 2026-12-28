@@ -55,6 +55,32 @@ class SpecificBoundaries(unittest.TestCase):
                 result = self.service.request("/ask", {"text": text})
                 self.assertNotEqual(result.get("answer", {}).get("id"), key)
 
+    def test_invoice_viewer_is_not_a_change_in_payment_details(self):
+        for text in (
+            "Đổi trình duyệt để xem hóa đơn như thế nào?",
+            "Cách in hóa đơn từ ứng dụng mới?",
+            "Toi muon doi may doc hoa don tien dien",
+            "Tôi đổi tài khoản đăng nhập để xem hóa đơn được không?",
+            "Hướng dẫn sửa tên trên hóa đơn điện tử",
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(
+                    self.service.request("/ask", {"text": text}), {"status": "ABSTAIN"}
+                )
+
+    def test_invoice_evidence_and_exposure_survive_viewer_words(self):
+        for text, key in (
+            ("Tôi đổi ứng dụng để xem hóa đơn, bên bán đổi tài khoản nhận", "invoice"),
+            ("Hóa đơn báo số tiền khác khi xem trên máy mới", "invoice"),
+            ("Hóa đơn báo đổi tài khoản", "invoice"),
+            ("Hóa đơn ghi tài khoản khác trên ứng dụng mới", "invoice"),
+            ("Nha cung cap sua thong tin chuyen khoan tren hoa don", "invoice"),
+            ("Đổi ứng dụng xem hóa đơn, đã lỡ đọc mã OTP thì sao?", "leaked"),
+        ):
+            with self.subTest(text=text):
+                result = self.service.request("/ask", {"text": text})
+                self.assertEqual(result.get("answer", {}).get("id"), key)
+
     def test_withdrawn_condition_has_no_substitute(self):
         app = Guides(lambda: {"PHISH"})
         self.assertEqual(

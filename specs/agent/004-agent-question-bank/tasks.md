@@ -22,4 +22,6 @@ Kiểm mẫu tài liệu không đóng các task triển khai.
 - [ ] Duyệt gợi ý Q15 và Q18, kiểm tra mất quyền KB, rút thẻ giữa phiên và gửi trùng ở hai tab.
 - [ ] Đo M004-01 đến M004-07 trên tập độc lập trước khi thay QB-C.1.
 
-- [ ] ENG03 v4.4 · Dùng questions44 thay trọn ba dòng của bộ thử, tách cách đọc theo phiên bản. Kiểm im lặng khi đã đủ căn cứ, cả khi có HINT. Không gọi LLM khi hỏi.
+- [x] ENG03 v4.4 · Dùng questions44 thay trọn ba dòng của bộ thử, tách cách đọc theo phiên bản. Kiểm im lặng khi đã đủ căn cứ, cả khi có HINT. Không gọi LLM khi hỏi.
+
+[Đối chiếu bản ghim 004](../../../reports/vee-grounding.md) · Q04, Q14, Q15 trên TEST_R7 và TEST_R8. Kiểm đủ dữ kiện, gợi ý bật/tắt, lựa chọn cũ và lượt đã trả lời. Chưa chấm với người dùng.

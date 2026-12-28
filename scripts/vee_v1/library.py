@@ -3,7 +3,7 @@
 import re
 
 from backend.app.vee.guide_match import IntentSearch, prepare
-from backend.app.vee.guide_search import check_input, scope_reason
+from backend.app.vee.guide_search import check_input, decide, scope_reason
 from backend.app.vee.guide_v1 import Catalog, normalize
 from scripts.vee_v1.data import read_pinned
 from scripts.vee_v1.release import current_catalog
@@ -31,6 +31,17 @@ TRANSFER_LIMIT = re.compile(
     r"(?:ck|chuyen khoan|chuyen tien) (?:duoc )?(?:may trieu|bao nhieu))\b"
 )
 TRANSFER = re.compile(r"\b(?:ck|chuyen khoan|chuyen tien|gui tien|so tien|rut tien)\b")
+INVOICE_EDIT = re.compile(
+    r"\b(?:ung dung|app|phan mem|thiet bi|trinh duyet|dien thoai|may|"
+    r"dang nhap|mat khau|(?:sua|doi) (?:ho )?ten|(?:xem|in|mo|doc|tai|tra cuu) hoa don)\b"
+)
+INVOICE_TERMS = re.compile(
+    r"\b(?:so tien|muc (?:thu|phi)|khoan (?:thu|phai tra)|tong (?:tien|cong)|"
+    r"don gia|phai tra|so tai khoan|stk|tai khoan (?:nhan|thu|ngan hang|thanh toan)|"
+    r"tai khoan (?:khac|moi|thay doi)|doi tai khoan(?! (?:dang nhap|de |xem))|"
+    r"(?:noi|ben|nguoi|don vi) nhan tien|thu huong|thong tin thanh toan|"
+    r"chuyen khoan|ma qr|dia chi nhan tien)\b"
+)
 CONFERENCE = re.compile(
     r"\b(?:cuoc hop|khi hop|phong hop|trong hop|zoom|google meet|"
     r"microsoft teams|lop hoc|nguoi tham du)\b"
@@ -250,4 +261,13 @@ class GuideScope(IntentSearch):
         if direct:
             # A binary match is an eligibility decision, not a probability.
             return {next(iter(direct)): 1.0} if len(direct) == 1 else {}
-        return super().score(q)
+        scores = super().score(q)
+        # “Đổi” may refer to the viewer or login. Only veto this winner
+        # in that context and never promote a weaker runner-up.
+        if (
+            INVOICE_EDIT.search(q)
+            and not INVOICE_TERMS.search(q)
+            and decide(scores, 0, 0) == "invoice"
+        ):
+            return {}
+        return scores

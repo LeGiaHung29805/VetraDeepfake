@@ -2,7 +2,7 @@
 
 ## 29/12/2026 · Ngữ cảnh, RAG và kiểm EXPLAIN
 
-[Bằng chứng](../../reports/vee-grounding.md) trên `feature/agent-vee-grounding`, gốc `1846825`. M2 18 → 22/24 lần đầu trên tập mới. Phối hợp Lite cũ 34 → 35/36. Truy hồi đủ nguồn 2 → 8/8, nhưng G4a trong 3 giây vẫn 0/8. Không gửi lại. Tách C4 hợp đồng, M11 trượt 1/12, HOLDOUT 007 và rà soát CI độc lập. Giữ V2, xác nhận tay và quyền nguồn hiện tại. Bản kê có 1.316 ca, kiểm lượt cuối theo SHA.
+[Bằng chứng](../../reports/vee-grounding.md) trên `feature/agent-vee-grounding`, gốc `1846825`. M2 18 → 22/24 lần đầu trên tập mới. Phối hợp Lite cũ 34 → 35/36. Truy hồi đủ nguồn 2 → 8/8, nhưng G4a trong 3 giây vẫn 0/8. Không gửi lại. Tách C4 hợp đồng, M11 trượt 1/12, HOLDOUT 007 và rà soát CI độc lập. Giữ V2, xác nhận tay và quyền nguồn hiện tại. [CI tại `dc39249`](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52346045572) qua G1–G4, đối chiếu 1.316/1.316 ca. Đã kiểm ENG03 của 004 và T005-R8-2 tại máy. Đã sửa lỗi V1 chọn sai thẻ khi đổi ứng dụng xem hóa đơn, 17/17 có thẻ, 7/7 ngoài phạm vi sau sửa. Đối chiếu CI theo SHA mới nhất.
 
 ## 28/12/2026 · Câu hỏi nối tiếp, M2 và Flash-Lite
 
