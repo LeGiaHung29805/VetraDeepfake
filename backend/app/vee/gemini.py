@@ -155,3 +155,63 @@ class Gemini:
             return "".join(p["text"] for p in parts if not p.get("thought")), measurement
         except (KeyError, IndexError, TypeError, ValueError, AttributeError):
             raise ProviderError("INVALID_RESPONSE") from None
+
+
+CONTEXT_MODEL = "gemini-3.6-flash"
+
+
+class ContextGemini:
+    """Separate opt-in adapter. No automatic retries, redirects, aliases or V1 defaults."""
+
+    def __init__(self):
+        if os.getenv("VETRA_CONTEXT_LAB") != "1" or os.getenv("CI"):
+            raise ProviderError("LAB_DISABLED")
+        self._key = os.environ.pop("GEMINI_API_KEY", "").strip()
+        if not self._key:
+            raise ProviderError("NO_CREDENTIAL")
+        if (
+            os.getenv("VETRA_GEMINI_MODEL", CONTEXT_MODEL) != CONTEXT_MODEL
+            or os.getenv("VETRA_GEMINI_EMBEDDING", EMBEDDING) != EMBEDDING
+        ):
+            raise ProviderError("MODEL_NOT_ALLOWED")
+        self._tls = ssl.create_default_context()
+
+    def request(self, model: str, body: bytes | None = None) -> bytes:
+        """Return a bounded wire receipt. The caller must check version, JSON and usage."""
+        if model not in (CONTEXT_MODEL, EMBEDDING):
+            raise ProviderError("MODEL_NOT_ALLOWED")
+        operation = "embedContent" if model == EMBEDDING else "generateContent"
+        path = f"/v1beta/models/{model}"
+        if body is not None:
+            if type(body) is not bytes or not 0 < len(body) <= 8192:
+                raise ProviderError("INPUT_LIMIT")
+            path += ":" + operation
+        budget = 5 if model == EMBEDDING else 10
+        start = perf_counter()
+        conn = http.client.HTTPSConnection(HOST, timeout=budget, context=self._tls)
+        try:
+            conn.request(
+                "GET" if body is None else "POST",
+                path,
+                body=body,
+                headers={"x-goog-api-key": self._key, "Content-Type": "application/json"},
+            )
+            if conn.sock:
+                conn.sock.settimeout(max(0.001, budget - (perf_counter() - start)))
+            response = conn.getresponse()
+            if response.status != 200:
+                raise ProviderError(f"HTTP_{response.status}")
+            if conn.sock:
+                conn.sock.settimeout(max(0.001, budget - (perf_counter() - start)))
+            data = response.read(65537)
+            if len(data) > 65536:
+                raise ProviderError("RESPONSE_LIMIT")
+            if perf_counter() - start > budget:
+                raise ProviderError("TIMEOUT")
+            return data
+        except TimeoutError:
+            raise ProviderError("TIMEOUT") from None
+        except (http.client.HTTPException, OSError, ValueError):
+            raise ProviderError("TRANSPORT_ERROR") from None
+        finally:
+            conn.close()
