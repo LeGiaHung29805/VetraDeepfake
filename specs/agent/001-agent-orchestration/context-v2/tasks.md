@@ -73,6 +73,12 @@ Mã T chỉ thuộc `001/context-v2`. Đường dẫn tính từ gốc dự án.
 - [X] T031 Chạy luồng mới theo `specs/agent/001-agent-orchestration/context-v2/quickstart.md` trong môi trường tách biệt. Ghi kết quả mới theo tầng thực thi tại `reports/vee-context-v2.md`. Kiểm nhóm PAUSE từng cấu hình. Không phát lại các phiên đã gửi. FR-008, FR-009, FR-010, SC-001, SC-002, SC-003, SC-004, SC-005.
 - [X] T032 Khi manifest, quyền và ngân sách đã đạt, dùng `scripts/vee_context/run.py` trên phần chưa gửi. Đợt tiếp nối dùng [bộ chạy Lite](../../../../scripts/vee_context/lite/__main__.py) cho bốn cặp chưa gửi theo [hợp đồng](contracts/rag-gemini.md#lite-only). Bổ sung số đo LIVE, lỗi và phần còn thiếu vào `reports/vee-context-v2.md`. Nếu bị chặn, ghi rõ và không tuyên bố nghiệm thu AI. FR-011, FR-012, FR-013, FR-014, FR-015, SC-006, SC-007, SC-008.
 
+## Phase 9 · Câu hỏi nối tiếp trên tập dev mới
+
+- [X] T033 [US2] Tách câu hỏi tiếp khỏi khai, sửa, rút ở [bộ đọc M2](../../../../backend/app/vee/followup.py). Kiểm dấu, chủ thể, thao tác, phiên bản và việc không ghi bằng [66 ca](../../../../backend/tests/test_vee_followup.py), gồm API của chủ hồ sơ. Xem [quy tắc](vietnamese.md#followup-v2).
+- [X] T034 [US4] Khóa [phép thử theo cặp](evaluation.md#dev-followup), [hai chỉ dẫn và cách chọn M2](../../../../scripts/vee_context/followup/methods.py). Kiểm mất quyền, phản hồi bị loại, chặn gửi trùng và đối chiếu sổ bằng [20 ca](../../../../scripts/vee_context/test_followup.py). Không dùng kiểm thử phần mềm làm điểm mô hình.
+- [X] T035 [US4] Đo hai bản Flash-Lite trên 36 lượt mỗi bản. Chấm ngoại tuyến các lượt khớp, ghi cả thay đổi bất lợi, tách hiệu quả chỉ dẫn khỏi hiệu quả dự phòng và đối chiếu đủ biên nhận ở [báo cáo dev](../../../../reports/vee-followup-dev.md). Không mở lại phiên cũ hoặc thay đổi điều kiện nghiệm thu 007.
+
 ## Dependencies & Execution Order
 
 T001 và T002 xác định mốc. T003 và T004 có thể làm song song, sau đó T005. C01 trước C02, C02 trước đường nhập tự do của C03. Có thể kiểm đường lệnh tay của C03 sau C01. C04 dùng dữ liệu đã khóa, C05 dùng sổ lượt và quyền của C04. Hoàn tất kiểm cục bộ trước T032. Chỉ chấm hoàn thành khi có bằng chứng tương ứng.

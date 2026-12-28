@@ -4,6 +4,17 @@
 
 **Mục tiêu.** Từ một phát ngôn ngắn và ảnh đã xác nhận, trả ra một đề xuất có thể kiểm tra hoặc nói rõ vì sao cần chọn tay. Một câu như “em chưa gửi” chưa phân biệt được gửi tiền, gửi mã hay gửi ảnh. Không gửi câu đó thẳng vào kho để đoán việc theo thẻ có điểm cao.
 
+<a id="followup-v2"></a>
+
+## Câu hỏi nối tiếp và M2 dự phòng
+
+[Đường xem trước](../../../../backend/app/vee/context_preview.py) chỉ đưa đích còn quyền và giá trị hiện hành vào [bộ đọc cục bộ](../../../../backend/app/vee/followup.py). Máy chủ giữ các bước kiểm chủ hồ sơ, phiên bản, binding và trạng thái trước khi phân tích. Chọn tay vẫn đi theo luồng cũ. Không gắn khóa Gemini hoặc gọi ra ngoài ở đường này.
+
+- Xét cả câu, gồm lược chủ ngữ, từ xưng hô, từ đệm, cách gõ không dấu và vị trí của “bước tiếp theo”. Tách hỏi cách xử trí, kiểm chứng hay rủi ro khỏi khai một việc đã làm. Không dùng riêng dấu hỏi hoặc một từ “sao” làm căn cứ. Câu hỏi về một thao tác cụ thể cần khớp phạm vi hiện hành. Không suy người dùng đã làm điều họ vừa hỏi.
+- Câu hỏi tiếp rõ nghĩa trả `READ_ONLY / FOLLOW_UP`, không có đích, mã chọn, đoạn đánh dấu hoặc tác động. Giao diện quay lại hướng dẫn hiện hành qua kiểm quyền đã có. Không yêu cầu đích có thể ghi chỉ để xem hướng dẫn. Với bí mật, lời trích, giả định, người khác thực hiện hoặc nhiều đích, giữ từ chối tương ứng. Chỉ đề xuất sửa một giá trị khác giá trị đã xác nhận.
+- Phân biệt “chỉ” với “chị” khi đọc lời đính chính có dấu. Ánh xạ lại đoạn trích về vị trí NFC ban đầu. Nếu một người rút lời về việc đã xong, chỉ xét đích từng trả lời `DONE` và còn hiệu lực. Từ chối khi không có đích hoặc còn nhiều đích khớp. Không đồng nhất rút tiền với rút lời.
+- [Bộ chọn của phòng thử](../../../../scripts/vee_context/followup/methods.py) chỉ xét đúng một phản hồi Lite đã kiểm trên cùng ảnh với M2. Khi tắt, quá hạn, lỗi gửi hoặc sai hợp đồng, dùng kết quả M2 đã có. Bảo vệ câu hỏi tiếp rõ nghĩa và các trường hợp chỉ đọc. Một gợi ý thay đổi từ Lite phải trùng đề xuất cục bộ về đích, ý định, giá trị, chủ thể, loại dữ kiện, phạm vi và cực tính. Nếu khác thì trả về M2. Nếu gặp tín hiệu dữ liệu nhạy cảm thì chặn. Kết quả dù hợp lệ cũng chỉ là đề xuất. Không có lượt gọi thứ hai, tự ghi, sửa P1, Rule hoặc trì hoãn PAUSE.
+
 ## Trình tự xử lý tại Vee
 
 1. **Chặn đầu vào không phù hợp.** Người dùng tự mở ô nhập. Chỉ xử lý câu UTF-8 ngắn, 1–512 điểm mã Unicode sau chuẩn NFC và tối đa 2.048 byte ở đầu vào. Chặn trước ghi log, không cắt ngang. Khi có mã bí mật, thông tin tài khoản, đường dẫn, tệp hoặc chuỗi giống thông tin định danh, hướng dẫn dùng lựa chọn có sẵn. Không nhắc lại đoạn bị chặn.

@@ -9,7 +9,8 @@ from uuid import uuid4
 from ..storage.transactions import Problem, mac
 from . import context_memory
 from .api_models import VeeAnswerInput, VeeImpact, VeeRetractInput
-from .context_vi import Proposal, Target, interpret
+from .context_vi import Proposal, Target
+from .followup import interpret
 
 
 class PreviewKeys:
@@ -58,7 +59,12 @@ def propose(state, body, visible):
     ]
     if len(targets) > 8:
         return Proposal("CHOOSE", "AMBIGUOUS_TARGET")
-    return interpret(body.text, targets, selected=body.issue)
+    values = {
+        a.issue.number: a.codes[0]
+        for a in state.answers
+        if len(a.codes) == 1 and a.issue.number in by_issue
+    }
+    return interpret(body.text, targets, selected=body.issue, current=values)
 
 
 def command(body, proposal):

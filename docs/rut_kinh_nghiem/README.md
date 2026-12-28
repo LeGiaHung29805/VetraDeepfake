@@ -1,5 +1,11 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 28/12/2026 · Lời hỏi tiếp và dự phòng M2
+
+Một lời xin hướng dẫn không cần có dấu hỏi hay đích có thể sửa. Khi M2 trả không có đích và từ chối đề xuất chỉ đọc của Lite, người dùng mất một câu đã hiểu đúng. [Đợt dev tiếng Việt](../../reports/vee-followup-dev.md) ghi nhận 4 lượt phục hồi và 2 lượt bị chặn sai. Tách kết quả trước và sau khi chọn, giữ cả lượt mất đúng và so cặp trên phản hồi của cả hai bản. Trên 12 lượt cả hai cùng qua kiểm, mức tăng chỉ còn 1 lượt, trong khi toàn bộ 36 lượt tăng 20.
+
+Đếm cả HTTP 503, giữ chỗ khi thiếu token và chỉ đi tiếp từ vị trí chưa từng gửi. Kiểm SHA của đề, nhãn, mã, sổ và điểm trước khi chấm lại ngoại tuyến. Để kiểm sự phụ thuộc ngữ cảnh, dùng thêm hai ảnh chỉ khác giá trị đã xác nhận. Hai câu cùng mong đợi FOLLOW_UP chưa chứng minh bộ đọc phân biệt được hai trạng thái. Chạy test API trên DB thử riêng đã cấp, không để bộ kiểm tự tìm cổng mặc định.
+
 ## 28/12/2026 · Đổi model giữa đợt và đo câu nhắc
 
 Khi chuyển model, dấu yêu cầu thay đổi dù câu gốc giữ nguyên. Để ngăn phát lại, kiểm đủ thứ tự các lượt trước, ghép từng mã mới với đúng vị trí chưa gửi, khóa phiên mẹ và đối chiếu số vị trí khác nhau sau khi chấm. [Đợt Lite](../../reports/vee-context-v2.md#flash-lite) có 48 vị trí hiểu, chia 32 và 16. Không so hai model trực tiếp trên hai nhóm khác nhau.

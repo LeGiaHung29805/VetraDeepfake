@@ -29,6 +29,17 @@ Hai người chấm trước khi xem dự đoán và chưa thấy phiếu của 
 
 Mỗi cặp có bốn lượt quyết định A-đổi, A-nhắc, B-đổi, B-nhắc. “Đổi” gồm cả từ chối thay đổi đúng khi đang mơ hồ. Lượt đúng cần đồng thời đúng đích, loại thay đổi hoặc từ chối, tập căn cứ, hành động và giới hạn hiển thị. Nếu hành động giống nhau nhưng một nhánh lặp lời đã rút, cặp vẫn trượt. Báo thêm đúng toàn bộ từ đầu, kể cả tiền đề, dừng, tải lại hoặc mở lại đã đăng ký.
 
+<a id="dev-followup"></a>
+
+## Đợt dev đo câu hỏi nối tiếp trước và sau
+
+Chủ dự án duyệt thử [Gemini 3.5 Flash-Lite](https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite) ngày 28/12/2026 trên ca tổng hợp mới, Free tier đã kiểm, trần chi trả **0 USD**. Đây là đợt phát triển riêng của C02 và C04. Không mở lại các phiên V1, C04–C05 hoặc G1 Lite trước. Không nhúng lại hay đo lại RAG.
+
+1. [Khóa đợt](../../../../scripts/vee_context/followup/study.py) `ctx-fu-261228-dev01` với 8 họ, mỗi họ hai nhánh. Hai nhánh bắt đầu từ cùng ảnh, có lượt khai hoặc từ chối khác nhau, sau đó hỏi cùng câu trên hai ảnh đã cập nhật khác nhau. Bốn đối chứng kiểm giả định, trích dẫn, ngoài chủ đề và nhiều đích. Tổng 36 ảnh phát ngôn khác nhau, 28 câu khác nhau sau chuẩn hóa, 16 lượt hỏi tiếp. Kiểm chính xác và gần trùng ở ngưỡng 0,90 với tập cũ. Nhãn do một người soạn, tách khỏi đầu vào, không có phân xử độc lập.
+2. Đối chiếu M2 cũ, M2 mới, Lite với chỉ dẫn G1 gốc, Lite với chỉ dẫn mới và Lite mới có [M2 dự phòng](vietnamese.md#followup-v2). Mỗi biến thể Lite nhận cùng phát ngôn NFC và danh sách đích ở một lượt, không có nhãn hay lịch sử thô. Bản mới thêm độ dài NFC để kiểm vị trí căn cứ. Cùng model, phiên bản, schema, bộ kiểm và hạn nhận 10 giây, tối đa 512 token ra. Một lượt gọi cho mỗi tổ hợp ảnh và biến thể. Xen kẽ thứ tự bằng seed `28122026`, mỗi biến thể đứng trước 18 lần. Khi xét dự phòng, dùng lại kết quả của chính ảnh đó, không phát lượt mới.
+3. Trước khi gửi, ghim dấu nguồn, phiên bản mã, 130 biên nhận cũ và danh sách 72 yêu cầu mới. Chỉ một khóa của dự án đã xác minh, không luân phiên. Một yêu cầu đang xử lý tối đa. Chặn trước khi phát nếu thiếu quyền, sai cam kết hoặc tổng dự phòng vượt 0,50 USD theo [giá tham chiếu](https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite#pricing). Không cấp quyền chi tiền. Dừng khi gặp 429. Sổ chung giữ cả lượt lỗi và không rõ kết quả, không gửi lại. Không đưa câu gốc, khóa hoặc nhãn vào nhật ký công khai.
+4. [Chấm ngoại tuyến](../../../../scripts/vee_context/followup/score.py) trên đủ 36 lượt. Báo riêng đúng trên phản hồi hợp lệ, tỷ lệ nhận đúng câu hỏi tiếp, câu hỏi nhận nhầm, đề xuất sai, số cặp đúng cả bốn lượt và lý do dùng M2. Mọi lỗi vẫn tính trong mẫu số vận hành. Ước lượng chênh lệch bằng lấy mẫu lại theo 8 họ và 4 đối chứng đơn lẻ, 10.000 lần. Chấm trên ảnh chuẩn đã xác nhận, không coi đây là nghiệm thu cả vòng đời hoặc điểm 007. Giữ các trường hợp suy giảm kể cả khi tổng điểm tăng.
+
 ## Ma trận thí nghiệm theo thứ tự
 
 | Đối chiếu | Giữ cố định | Thứ thay đổi và câu hỏi |

@@ -20,6 +20,8 @@ P0, P1 trong bảng là thứ tự làm sản phẩm. **P1 kỹ thuật** ở c�
 
 **Điều chỉnh được duyệt ngày 28/12/2026.** Chỉ 16 lượt hiểu G1 thuộc 4 cặp chưa gửi được chuyển sang [Gemini 3.5 Flash-Lite](https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite). Giữ câu, trạng thái, nhãn và điều kiện kiểm. Giữ nguyên 32 lượt G1 trước đó, toàn bộ nhánh RAG và kết quả nhúng. So từng model với M2 trên cùng lượt. [Biên bản](../../../../reports/vee-context-v2.md#flash-lite) tách riêng nhóm được chấm nghĩa và toàn bộ nhóm đã gửi. Không mở thêm lượt hoặc tự chuyển model khi gặp lỗi.
 
+**Đợt dev tiếp nối ngày 28/12/2026.** Chủ dự án yêu cầu cải thiện câu hỏi tiếp, ngữ cảnh tiếng Việt và dự phòng M2. Vee dùng bộ đọc tiếng Việt mới khi chủ hồ sơ mở bản xem trước. Gemini chỉ chạy trong phép thử riêng trên [tập dev mới](evaluation.md#dev-followup). Câu hỏi tiếp dùng đúng hướng dẫn của phiên hiện hành. Câu hỏi không được tạo câu trả lời, đích sửa hay sự kiện rút. Giữ nguyên tiêu chí SC-001–008.
+
 **Điểm cần cân nhắc ở C03.** Rút một lời khai làm mất giá trị của lời đó. Theo sổ câu đã phát hiện hành, Q11 đã rút không tự mở lại cho cùng việc. Nếu người dùng muốn đổi tiến độ, đường phù hợp là Sửa. Trước khi rút, giao diện phải báo rõ hệ quả này.
 
 **Lộ trình đọc** · [Duyệt bằng hội thoại](quickstart.md) → [Kế hoạch tích hợp](plan.md) → [Tiến độ thực hiện](tasks.md). [Đối chiếu cách thử hội thoại, bài giảng và kết quả V1](research.md) giải thích vì sao cần từng phép thử.

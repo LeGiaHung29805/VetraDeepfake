@@ -1,5 +1,9 @@
 # Tiếp tục train VetraDeepfake
 
+## 28/12/2026 · Câu hỏi nối tiếp, M2 và Flash-Lite
+
+Nhánh `feature/agent-vee-follow-up` nối tiếp `87d114b`. [Đợt dev mới](../../reports/vee-followup-dev.md) đã đóng 72 lượt trên Free tier, không trùng 130 lượt trước. Trên cùng 36 trạng thái, Lite đạt 10 → 30 lượt đúng, M2 đạt 19 → 27. Phối hợp Lite mới với M2 đúng 32 lượt. M2 khôi phục cả 4 lượt bị lỗi hoặc bị loại, nhưng bác nhầm 2 câu xin hướng dẫn không dấu hỏi. Trước khi thay đổi bộ đọc, lưu mốc này. Đối chiếu thay đổi tiếp theo bằng biên nhận niêm phong tại máy, không gửi lại Gemini. Không dùng tập đã mở để tuyên bố nghiệm thu. Giữ xác nhận tay và chờ kiểm độc lập 007, D10.
+
 ## 28/12/2026 · C04–C05 đã gửi hết lượt, Flash-Lite xử lý 4 cặp cuối
 
 Nhánh `feature/agent-vee-flash-lite` nối tiếp `c11987f` trên `feature/agent-vee-context-lab`. Chủ dự án chọn Gemini 3.5 Flash-Lite cho 16 lượt G1 chưa gửi. [Kết quả theo model](../../reports/vee-context-v2.md#flash-lite) ghi 15 phản hồi Lite trong hạn, 7 hợp lệ, 5 đúng. M2 đúng 4/16 trên cùng nhóm. Điểm yếu là 0/8 câu nhắc đúng. Hai lượt qua kiểm cùng trả `BLOCK / NONE`. Chưa có cặp hiểu đúng cả bốn lượt ở cả hai nhóm. Giữ xác nhận tay. Trước khi chỉnh prompt, chuẩn bị dev mới để phân biệt câu hỏi tiếp với yêu cầu sửa và kiểm riêng các điều kiện `UNSUPPORTED`, `BAD_CODE`. Không chỉnh trên đợt đã mở.

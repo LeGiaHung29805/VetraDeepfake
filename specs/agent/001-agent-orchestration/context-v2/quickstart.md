@@ -85,6 +85,17 @@ python -m scripts.vee_context.lite report --parent ctx-c05-261228-a --anchor $an
 
 **Đối chiếu mã không cần khóa.** Dùng `python -m pytest -q scripts/vee_context backend/tests/test_vee_context_grounding.py`. Không dùng kết quả kiểm thử này để tính điểm chất lượng AI. Đo độ trễ trên DB thử theo giao thức P0 với tên đo mới. Đừng dùng lại tên lượt đo đã có.
 
+### Xem đợt dev câu hỏi tiếp
+
+Dùng worktree của đợt này có dữ liệu riêng. Hai lệnh dưới đây không gọi nhà cung cấp. `report` chỉ chạy khi đủ 72 biên nhận và đúng cam kết. Đối chiếu [quy ước chấm](evaluation.md#dev-followup) và [điều kiện dự phòng](vietnamese.md#followup-v2).
+
+```powershell
+python -m scripts.vee_context.followup status
+python -m scripts.vee_context.followup report
+```
+
+Bản chạy đầu dùng `plan` để khóa đề và dự đoán cục bộ, sau đó dùng `execute --only-unsent` của cùng mô-đun. Chỉ bật tại máy thử với `VETRA_CONTEXT_LAB=1`, `VETRA_CONTEXT_TIER=FREE`, `VETRA_GEMINI_MODEL=gemini-3.5-flash-lite`, dấu `VETRA_CONTEXT_APPROVED_MANIFEST` đã đối chiếu, thông tin xác nhận đúng dự án như C05 và khóa chỉ tồn tại trong tiến trình. Không thực hiện bước phát để xem số đã có. Giữ nguyên mã nguồn của mỗi đợt khi chấm. Bản Lite cũ và ảnh C04–C05 ban đầu dùng `87d114b`.
+
 ### Khi chuẩn bị một đợt mới
 
 1. Đọc [quy tắc C04](evaluation.md). Soạn ca tổng hợp chưa dùng và khóa theo họ. Chạy CT01, kiểm chủ, sửa, rút, hai tab và PAUSE trên môi trường [backend thử](../../../../backend/RUNBOOK.md). Không đưa dữ liệu đang phục vụ vào bộ thử.
