@@ -76,7 +76,19 @@ def corpus_pin():
     return digest([c.frozen() for c in inventory()])
 
 
-def config():
+def quota_parent(version):
+    """Only the exact, recorded accounting upgrade can continue an old lab plan."""
+    upgrade = read(Path(__file__).with_name("quota-release.json"))
+    if (
+        version == upgrade["after"]
+        and upgrade["before"]
+        == "582cd0836b2744a12b0ddd4b325795cd93e3b5081d98c0c6ab79c1468c4e1bdc"
+    ):
+        return upgrade["before"]
+    return None
+
+
+def config(version=None):
     return digest(
         [
             TARIFF,
@@ -94,7 +106,7 @@ def config():
             "nfc-bigram",
             "max-child",
             "rrf60-depth10",
-            implementation(),
+            version or implementation(),
         ]
     )
 
@@ -149,8 +161,10 @@ def freeze(rows, *, source, directory):
 def estimate(rows, m):
     for purpose in GRANTS:
         rights(m["rights"], purpose)
+    version = implementation()
+    parent = quota_parent(version) if m["config"] != config(version) else None
     require(
-        m["config"] == config()
+        m["config"] == config(parent or version)
         and m["corpus"] == corpus_pin()
         and digest(rows) == m["inputs"],
         "INPUT_CHANGE",
@@ -227,7 +241,22 @@ def status_lab(name):
                 (name,),
             )
         )
+        present = conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='project_usage'"
+        ).fetchone()
+        snapshots = []
+        if present:
+            snapshots = [
+                dict(
+                    zip(["day", "generation", "embedding", "watermark"], t, strict=True)
+                )
+                for t in conn.execute(
+                    "SELECT day,generation,embedding,watermark FROM project_usage WHERE run=? ORDER BY day",
+                    (name,),
+                )
+            ]
         return {
+            "project_usage": snapshots,
             "sent": sum(x[2] for x in steps),
             "breakdown": steps,
             "halt": row[0] if row else None,
@@ -462,4 +491,10 @@ def lab_report(rows, m, folder):
                 and delivery["calls"] == digest(trials),
                 "INCOMPLETE_RECEIPT",
             )
-        return evaluate(rows, m, folder, trials)
+        result = evaluate(rows, m, folder, trials)
+        if snapshots := db.usage_history():
+            result["quota"] = {
+                "runner": implementation(),
+                "observations": snapshots,
+            }
+        return result

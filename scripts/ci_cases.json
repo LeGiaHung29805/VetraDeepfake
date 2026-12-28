@@ -187,6 +187,10 @@
     "count": 6,
     "keys": "1f1f3341065f83f63a8da82ae661c41d6225985030d5c7cd4477464db2bd2974"
   },
+  "scripts/vee_context/test_project_usage.py": {
+    "count": 13,
+    "keys": "fcd43c3064119e2be79ba57839981bf3730f51bdd165e7c20d790bb66978b99a"
+  },
   "scripts/vee_context/test_resume.py": {
     "count": 19,
     "keys": "4b470a24512b3de3d26b86fc4ba1ea0329999800ac93a9f46c5058e016f07444"

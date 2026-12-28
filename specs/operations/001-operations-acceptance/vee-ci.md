@@ -15,7 +15,7 @@
 
 **Kiểm cục bộ** · Ngày 27/12/2026, `python -m unittest scripts.ci_test` đạt 8/8 [ca tự kiểm](../../../scripts/ci_test.py), gồm đổi phạm vi, mất hoặc lặp ca, sai vai trò, sai đáp án hoặc SHA, lọc dữ liệu cấm, biên P95, kỳ vọng F4 và đảo nguồn D2 bằng bộ kiểm thật. Đã kiểm Ruff, phân tích YAML, cú pháp Bash và so OpenAPI tạm. CG06 dùng mẫu dựng để kiểm ngưỡng. Chưa dùng kết quả này làm số đo độ trễ hay thử lỗi toàn bộ GitHub Actions.
 
-**Phạm vi C04–C05** · Giữ 900 ca từ mốc C01–C03, bổ sung 14 ca căn cứ và 42 ca thử cục bộ vào G3. [Bản kê](../../../scripts/ci_cases.json) có 956 ca, gồm 52 G2, 894 G3 và 10 G4. Cần rà độc lập thay đổi phạm vi và đối chiếu từng mã kiểm với artifact của đúng SHA.
+**Phạm vi C04–C05** · Giữ 900 ca từ mốc C01–C03, bổ sung 14 ca căn cứ và 42 ca thử cục bộ vào G3. Bản đối soát hạn mức bổ sung [13 ca](../../../scripts/vee_context/test_project_usage.py), giữ đủ 956 ca trước. [Bản kê](../../../scripts/ci_cases.json) có 969 ca, gồm 52 G2, 907 G3 và 10 G4. Dấu mã phòng thử gồm cả tệp liên kết bản nâng cấp sổ. Cần rà độc lập thay đổi phạm vi và đối chiếu từng mã kiểm với artifact của đúng SHA.
 
 **Kết quả runner** · Chờ SHA sau push và kết quả G1–G4. [Bản kê](../../../scripts/ci_cases.json) ghi số ca và hash tập khóa từng tệp. Đối chiếu bằng `python -m scripts.ci_vee inventory` tại gốc repo trong môi trường backend đã khóa. Lệnh chỉ thu danh sách, không chạy ca. Ghi nhận khác biệt trước khi xét cập nhật chuẩn độc lập.
 

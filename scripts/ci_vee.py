@@ -503,7 +503,12 @@ def plan():
             "contracts": manifest(Path("specs").glob("**/contracts/*.json")),
             "fixtures": manifest(Path("specs/agent").glob("*/samples/*.json")),
             "vee": manifest(Path("backend/app/vee").glob("*.py")),
-            "context_lab": manifest(Path("scripts/vee_context").glob("*.py")),
+            "context_lab": manifest(
+                [
+                    *Path("scripts/vee_context").glob("*.py"),
+                    Path("scripts/vee_context/quota-release.json"),
+                ]
+            ),
             "tests": manifest(
                 [
                     *Path("backend/tests").glob("test_vee*.py"),

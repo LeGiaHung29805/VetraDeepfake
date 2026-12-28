@@ -6,6 +6,8 @@
 
 RRF xếp đúng 8/8 sau lọc mà giữ 2/8 vì chênh điểm hiệu chỉnh trên bốn câu dev lớn hơn toàn bộ chênh điểm của các ca nhiều ứng viên. Khi Dense tăng từ 7/8 lên 8/8 với đoạn con, giữ chung ngưỡng K0 xóa mức tăng ấy. Đo hạng thô, hạng sau lọc, ngưỡng, đủ ý và ý ra được theo cùng mẫu số. Không chọn ngưỡng trên tập đã xem.
 
+Sai sót ban đầu là trộn tổng đã gửi của thí nghiệm với số lượt theo ngày của dự án. Bộ đếm tại máy đạt 20 khi Studio của dự án đang chọn là 8/20. Chỉ dùng số Studio sau khi khớp đúng hàng và đợi qua độ trễ cập nhật. Khóa một bản đối soát, cộng tất cả lượt sau đó, bảo toàn 81 biên nhận và các khoản giữ. Kiểm cả việc dùng hai khóa chung dự án qua cùng một số đếm.
+
 Với nhà cung cấp, sổ phải giữ trạng thái trước khi gửi, kể cả khi dừng giữa chừng. Đếm cả 503 và timeout vào số lượt đã dùng. Không tự gửi lại khi chưa có biên nhận, giữ dự toán, ghi token chưa biết. Chỉ chấm phản hồi có thật và báo riêng lỗi trên tổng lượt đã gửi. Đối chiếu cùng hash khi chặn mạng. Kiểm cả với biến CI của runner, thử biên đổi ngày theo giờ Thái Bình Dương. Xác định gói bằng cột Billing Tier của đúng khóa. Models API không thay thế bước này.
 
 Khi kiểm `test:local-config` trên Windows, Node cần gọi đúng Python của backend để dựng chứng thư thử. Python toàn máy thiếu SQLAlchemy làm cả bốn ca dừng ở khâu chuẩn bị. Đặt `VETRA_TEST_PYTHON` tới trình thông dịch của môi trường backend rồi kiểm lại 4/4.

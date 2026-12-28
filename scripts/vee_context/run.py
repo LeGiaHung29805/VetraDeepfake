@@ -70,12 +70,64 @@ def resolve(folder):
     return p, manifest, verify_commitment(path, manifest)
 
 
+def compatible(plan, lane):
+    current = implementation()
+    if current == plan["implementation"]:
+        return True
+    if lane != "gemini":
+        return False
+    from .experiment import config, quota_parent
+
+    parent = quota_parent(current)
+    return bool(
+        parent
+        and plan["implementation"] == parent
+        and plan["manifest"]["config"] == config(parent)
+    )
+
+
+def reconcile_usage(folder, args):
+    """No network. Bind the first verified daily Studio reading to an existing outbox."""
+    from .experiment import estimate, ledger
+    from .provider import free_access
+
+    plan, m, rows = resolve(folder)
+    require(m["lane"] == "gemini" and compatible(plan, "gemini"), "CODE_CHANGED")
+    require(m["previous"] == digest(previous_runs()), "HISTORY_CHANGED")
+    require(
+        not os.getenv("CI")
+        and os.getenv("VETRA_CONTEXT_LAB") == "1"
+        and os.getenv("VETRA_CONTEXT_APPROVED_MANIFEST") == plan["digest"],
+        "UNAPPROVED_MANIFEST",
+    )
+    require(
+        (ROOT / "outbox.sqlite3").is_file()
+        and not (folder / "completed.json").exists()
+        and not (ROOT / "STOP").exists()
+        and not (folder / "revoked").exists()
+        and not (ROOT / plan["path"]).parent.joinpath("revoked").exists()
+        and not (ROOT / "runs" / m["source"]["run"] / "revoked").exists(),
+        "CLOSED",
+    )
+    estimate(rows, m)
+    free_access()
+    with ledger(folder.name, m) as db:
+        db.reconcile(
+            checked=datetime.fromisoformat(os.environ["VETRA_CONTEXT_VERIFIED_UTC"]),
+            generation=args.generation_used,
+            embedding=args.embedding_used,
+            previous_checks=args.previous_check,
+            anchor=args.anchor,
+        )
+        return {"generation": db.free_day("G1"), "embedding": db.free_day("EMB")}
+
+
 def execute(folder, lane):
     p, m, rows = resolve(folder)
     require(lane == m["lane"], "WRONG_LANE")
     if (folder / "completed.json").exists():
         return {"event": "ALREADY_COMPLETE", "sent_now": 0}
-    require(p["implementation"] == implementation(), "CODE_CHANGED")
+    require(compatible(p, lane), "CODE_CHANGED")
     require(m["previous"] == digest(previous_runs()), "HISTORY_CHANGED")
     if lane == "local":
         os.environ.pop("GEMINI_API_KEY", None)
@@ -144,11 +196,16 @@ def status(folder):
 def main(argv=None):
     cli = argparse.ArgumentParser()
     sub = cli.add_subparsers(dest="action", required=True)
-    for name in ("plan", "status", "execute", "report"):
+    for name in ("plan", "status", "execute", "report", "reconcile-usage"):
         a = sub.add_parser(name)
         a.add_argument("--run", required=True)
         if name == "plan":
             a.add_argument("--manifest", type=Path, required=True)
+        if name == "reconcile-usage":
+            a.add_argument("--generation-used", type=int, required=True)
+            a.add_argument("--embedding-used", type=int, required=True)
+            a.add_argument("--previous-check", action="append", required=True)
+            a.add_argument("--anchor", required=True)
         if name == "execute":
             a.add_argument("--lane", choices=("local", "gemini"), required=True)
             a.add_argument("--only-unsent", action="store_true", required=True)
@@ -165,6 +222,8 @@ def main(argv=None):
             result = plan(args.manifest, folder)
         elif args.action == "status":
             result = status(folder)
+        elif args.action == "reconcile-usage":
+            result = reconcile_usage(folder, args)
         elif args.action == "execute":
             result = execute(folder, args.lane)
         else:

@@ -7,7 +7,7 @@ from contextlib import contextmanager
 from datetime import UTC, datetime, timedelta
 from zoneinfo import ZoneInfo
 
-from .pairs import HEXDIGEST, NAME, dump
+from .pairs import HEXDIGEST, NAME, digest, dump
 
 
 class Stop(Exception):
@@ -27,6 +27,7 @@ class Journal:
             raise Stop("INVALID_LIMIT")
         root.mkdir(parents=True, exist_ok=True)
         self.run = run
+        self._verified_usage = None
         self.db = sqlite3.connect(
             root / "outbox.sqlite3", timeout=8, isolation_level=None
         )
@@ -37,6 +38,10 @@ class Journal:
             CREATE TABLE IF NOT EXISTS runs(
                 run TEXT PRIMARY KEY, pin TEXT NOT NULL, budget INTEGER NOT NULL,
                 generation INTEGER NOT NULL, embedding INTEGER NOT NULL, halt TEXT);
+            CREATE TABLE IF NOT EXISTS project_usage(
+                day TEXT PRIMARY KEY, run TEXT NOT NULL, profile TEXT NOT NULL,
+                checked TEXT NOT NULL, generation INTEGER NOT NULL, embedding INTEGER NOT NULL,
+                watermark INTEGER NOT NULL, anchor TEXT NOT NULL, checks TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS calls(
                 task TEXT PRIMARY KEY, run TEXT NOT NULL, wire TEXT NOT NULL UNIQUE,
                 step TEXT NOT NULL, state TEXT NOT NULL, pid INTEGER NOT NULL,
@@ -108,6 +113,95 @@ class Journal:
             )
         ]
 
+    def reconcile(self, *, checked, generation, embedding, previous_checks, anchor):
+        """Seal one Studio observation, without editing a call or releasing its hold.
+
+        The operator verifies one project and the legacy verification times that belong
+        to it. All usage after the snapshot is charged locally, even after restarts.
+        No credential or key suffix is kept. Other runs retain the conservative count.
+        """
+        profile = os.environ.get("VETRA_CONTEXT_PROJECT", "")
+        now = datetime.now(UTC)
+        if (
+            not NAME.fullmatch(profile)
+            or checked.tzinfo is None
+            or not 0 <= (now - checked).total_seconds() < 3600
+            or type(generation) is not int
+            or not 0 <= generation <= 20
+            or type(embedding) is not int
+            or not 0 <= embedding <= 1000
+            or not previous_checks
+            or len(set(previous_checks)) != len(previous_checks)
+        ):
+            raise Stop("UNVERIFIED_QUOTA")
+        with self.lock():
+            if halt := self.settings()["halt"]:
+                raise Stop(halt)
+            current = self.free_day("G1", now)
+            if current.get("snapshot"):
+                raise Stop("QUOTA_ALREADY_LOCKED")
+            day = current["day"]
+            if day != self.free_day("G1", checked)["day"]:
+                raise Stop("STALE_QUOTA")
+            # Studio can lag by 15 minutes. A settled snapshot never releases holds
+            # for missing receipts or unblocks a wire whose state is uncertain.
+            recent = (checked - timedelta(minutes=15)).astimezone(UTC)
+            last = self.db.execute(
+                "SELECT max(rowid),max(done),count(*) FROM calls"
+            ).fetchone()
+            calls = self.rows()
+            if (
+                not calls
+                or len(calls) != last[2]
+                or digest(calls) != anchor
+                or not last[1]
+                or last[1] >= recent.strftime("%Y-%m-%d %H:%M:%S")
+                or any(
+                    c["state"]
+                    not in {"SUCCEEDED", "UNKNOWN_SENT", "FAILED", "REJECTED"}
+                    or not c["done"]
+                    or c["data"].get("kind") != "LIVE"
+                    or c["data"].get("access") != "FREE"
+                    or not c["data"].get("verified_utc")
+                    for c in calls
+                )
+            ):
+                raise Stop("UNSETTLED_QUOTA")
+            today = [
+                c
+                for c in calls
+                if current["from_utc"] <= c["sent"] < current["until_utc"]
+            ]
+            local = [c for c in today if c["data"]["verified_utc"] in previous_checks]
+            if (
+                {c["data"]["verified_utc"] for c in local} != set(previous_checks)
+                or sum(c["step"] != "EMB" for c in local) > generation
+                or sum(c["step"] == "EMB" for c in local) > embedding
+            ):
+                raise Stop("INCONSISTENT_USAGE")
+            self.db.execute(
+                "INSERT INTO project_usage VALUES(?,?,?,?,?,?,?,?,?)",
+                (
+                    day,
+                    self.run,
+                    digest(profile),
+                    checked.isoformat(),
+                    generation,
+                    embedding,
+                    last[0],
+                    anchor,
+                    json.dumps(sorted(previous_checks)),
+                ),
+            )
+
+    def usage_history(self):
+        return [
+            dict(r)
+            for r in self.db.execute(
+                "SELECT * FROM project_usage WHERE run=? ORDER BY day", (self.run,)
+            )
+        ]
+
     def free_day(self, step, now=None):
         zone = ZoneInfo("America/Los_Angeles")
         day = (
@@ -120,13 +214,39 @@ class Journal:
             t.astimezone(UTC).strftime("%Y-%m-%d %H:%M:%S") for t in (day, until)
         )
         embed = int(step == "EMB")
-        used = self.db.execute(
-            """SELECT count(*) FROM calls WHERE
+        snap = self.db.execute(
+            "SELECT * FROM project_usage WHERE day=?",
+            (day.date().isoformat(),),
+        ).fetchone()
+        observed = watermark = 0
+        if snap and snap["run"] == self.run:
+            if digest(os.environ.get("VETRA_CONTEXT_PROJECT", "")) != snap["profile"]:
+                raise Stop("PROJECT_MISMATCH")
+            watermark = snap["watermark"]
+            if self._verified_usage != snap["anchor"]:
+                prior = [
+                    dict(r) | {"data": json.loads(r["data"])}
+                    for r in self.db.execute(
+                        "SELECT * FROM calls WHERE rowid <= ? ORDER BY rowid",
+                        (watermark,),
+                    )
+                ]
+                if digest(prior) != snap["anchor"]:
+                    raise Stop("INVALID_USAGE_RECEIPTS")
+                self._verified_usage = snap["anchor"]
+            observed = snap["embedding" if embed else "generation"]
+        used = (
+            observed
+            + self.db.execute(
+                """SELECT count(*) FROM calls WHERE rowid>? AND
             (step='EMB')=? AND sent>=? AND sent<?""",
-            (embed, start, end),
-        ).fetchone()[0]
+                (watermark, embed, start, end),
+            ).fetchone()[0]
+        )
         return {
             "day": day.date().isoformat(),
+            "from_utc": start,
+            "snapshot": bool(snap),
             "limit": 1000 if embed else 20,
             "used": used,
             "until_utc": end,
