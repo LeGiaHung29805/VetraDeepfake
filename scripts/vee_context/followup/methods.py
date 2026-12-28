@@ -114,6 +114,17 @@ def choose(local_value, row):
         or other["decision"] != local_value["decision"]
     ):
         return local_value, "M2_SCOPE"
+    # A locally unrecognized question must stay a question. A different
+    # read-only scope from the provider cannot establish reported speech,
+    # a hypothetical or an assertion. Never turn this disagreement into a write.
+    if (
+        local_value["decision"] == "READ_ONLY"
+        and local_value["scope"] == "QUESTION"
+        and local_value["reason"] == "UNSUPPORTED"
+        and other["decision"] == "READ_ONLY"
+        and other["scope"] != "QUESTION"
+    ):
+        return local_value, "M2_SCOPE"
     if other["intent"] == "FOLLOW_UP":
         if (
             other["decision"] != "READ_ONLY"

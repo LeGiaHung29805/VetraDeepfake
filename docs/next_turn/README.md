@@ -1,5 +1,9 @@
 # Tiếp tục train VetraDeepfake
 
+## 29/12/2026 · Ngữ cảnh, RAG và kiểm EXPLAIN
+
+[Bằng chứng](../../reports/vee-grounding.md) trên `feature/agent-vee-grounding`, gốc `1846825`. M2 18 → 22/24 lần đầu trên tập mới. Phối hợp Lite cũ 34 → 35/36. Truy hồi đủ nguồn 2 → 8/8, nhưng G4a trong 3 giây vẫn 0/8. Không gửi lại. Tách C4 hợp đồng, M11 trượt 1/12, HOLDOUT 007 và rà soát CI độc lập. Giữ V2, xác nhận tay và quyền nguồn hiện tại. Bản kê có 1.316 ca, kiểm lượt cuối theo SHA.
+
 ## 28/12/2026 · Câu hỏi nối tiếp, M2 và Flash-Lite
 
 [CI ở `2e9f94c`](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52299460902) phát hiện lỗi CT07 khi hai người xuất hiện trong một câu. [Bản sửa](../../backend/tests/test_vee_followup_clauses.py) qua 30 ca mới và hai nhánh CT07 trên API. Chủ hồ sơ xác nhận thay đổi tiến độ vẫn giữ `AUTH` trực tiếp và `PAUSE` của R01. Bản kê hiện có 1.200 ca. Đối chiếu lượt CI cuối theo SHA trên nhánh. Điểm dev không đổi và không phát sinh lượt Gemini.

@@ -36,7 +36,9 @@ Kiểm mẫu tài liệu không đóng các task triển khai.
 
 - [x] RAG-T1 · OR-T1 · RAG-01 · Khóa nguồn và danh mục thử theo [ReleaseProof.digest, ReleaseProof.lineage](data-model.md#bằng-chứng-tra-cứu). Thử nạp lặp và đọc phiên cũ. OR-A09/10, RG07.
 - [x] RAG-T2 · OR-T2 · RAG-02, RAG-03 · Kiểm [LookupProof.scope, LookupProof.audit, LookupProof.complete](data-model.md#bằng-chứng-tra-cứu) và đối chiếu PAUSE, HINT không lặp, thẻ, MISS và lỗi. Buộc chặn NO_CARD thiếu bằng chứng. OR-A01/05/06/13–17, RG01–05.
-- [ ] RAG-T3 · OR-T3 · RAG-04 · Kiểm [LookupProof.checked_at, LookupProof.reused](data-model.md#bằng-chứng-tra-cứu) khi thay dữ kiện, rút nguồn và đọc tab cũ. OR-A08/09/16/17/19, RG04/06.
+- [x] RAG-T3 · OR-T3 · RAG-04 · Kiểm [LookupProof.checked_at, LookupProof.reused](data-model.md#bằng-chứng-tra-cứu) khi thay dữ kiện, rút nguồn và đọc tab cũ. OR-A08/09/16/17/19, RG04/06.
 - [ ] RAG-T4 · OR-T4 · RAG-05, RAG-06 · Đối chiếu RG01–07, OR-A23/28 và M005-01/03/05 theo bộ nhãn cố định. Tách phần cần thẩm định độc lập.
 
 **Phần còn mở** · RAG-T3 đã kiểm việc dùng lại theo hồ sơ, thay đổi căn cứ và thu hồi tại bộ đọc. Phần tab cũ cần bằng chứng qua trình duyệt. RAG-T4 đã chạy RG01–07 và 144 phép kiểm thẻ TEST_R8. C4 còn chặn tại HTTP/UI. M005-01/03/05 chưa có tập thẩm định độc lập.
+
+[Kiểm RAG-T3 bằng HTTP và PostgreSQL](../../../backend/tests/test_vee_grounding_races.py) · Đối chiếu thời điểm kiểm quyền và việc dùng lại ở K35, sau đổi tiến độ sang K39, khi rút thẻ hoặc nguồn D02, cả tab cũ và lệnh gửi lại. [Kết quả và giới hạn RAG-T4](../../../reports/vee-grounding.md).

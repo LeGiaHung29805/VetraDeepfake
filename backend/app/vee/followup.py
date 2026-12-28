@@ -27,10 +27,10 @@ _VERB = r"(?:lam|xu ly|giai quyet|ung pho|kiem tra|kiem chung|xac minh|doi chieu
 _REFERENT = r"(?:(?:vu|viec|chuyen|buoc|tinh huong|truong hop|yeu cau|khoan|giao dich|cai) (?:nay|do|vua roi)|nhu vay|nhu the|nhu the nay)"
 _HOW = r"(?:sao|ra sao|the nao|nhu the nao|bang cach nao|kieu gi)"
 _GUIDE = r"(?:huong dan|loi khuyen|chi dan|khuyen cao|buoc (?:ke tiep|tiep theo|ke den))"
-_TAIL = r"(?:(?: tiep| nua| bay gio| gio| vay| day| nhi| ne| a| voi| nhe| ha| nhe ban| di| nhen| truoc| ban| duoc khong)){0,4}"
+_TAIL = r"(?:(?: tiep| nua| bay gio| gio| vay| day| nhi| ne| a| voi| nhe| ha| nhe ban| di| nhen| truoc| ban| vee| duoc khong)){0,4}"
 _INTRO = (
-    rf"(?:(?:roi|the|vay|the thi|vay thi|the con|con|cho (?:{_PERSON} )?(?:xin )?hoi|lam on|vui long|(?:{_PERSON} )?xin hoi|cam on(?: ban| vee)?|xin cho {_PERSON} biet) ){{0,2}}"
-    rf"(?:(?:trong |voi )?{_REFERENT} (?:thi )?)?(?:{_TIME} )?(?:{_PERSON} )?(?:{_TIME} )?"
+    rf"(?:(?:roi|the|vay|the thi|vay thi|the con|con|cho (?:{_PERSON} )?(?:xin )?hoi|lam on|vui long|theo (?:ban|vee)(?: thi)?|(?:{_PERSON} )?xin hoi|cam on(?: ban| vee)?|xin cho {_PERSON} biet) ){{0,2}}"
+    rf"(?:(?:trong |voi )?{_REFERENT} (?:thi )?)?(?:{_TIME} (?:thi )?)?(?:{_PERSON} )?(?:{_TIME} )?"
 )
 _FOLLOW = re.compile(
     _INTRO
@@ -49,7 +49,8 @@ _FOLLOW = re.compile(
 _SAFETY = re.compile(
     _INTRO
     + rf"(?:(?:co )?(?:phai )?(?:{_PERSON} )?(?:dang )?(?:bi lua(?: dao)?|la lua dao|co dau hieu lua dao)(?: khong| ko| a| chua)"
-    rf"|(?:{_MODAL} )?{_VERB} (?:gi|{_HOW}) (?:de|cho) (?:duoc )?an toan"
+    rf"|(?:{_MODAL} )?{_VERB} (?:gi|{_HOW})(?: {_TIME}| truoc(?: tien)?)? "
+    rf"(?:(?:de|cho) (?:duoc )?an toan|cho chac|de (?:tranh|giam|khong gap) rui ro)(?: trong {_REFERENT})?"
     rf"|(?:{_MODAL} )?(?:xac minh|lien he|goi|kiem tra|doi chieu)(?: lai)? (?:bang|qua) (?:kenh|so) (?:nao|gi)"
     rf"|(?:co )?(?:con )?(?:can|nen|phai) (?:goi|kiem tra|lien he|doi chieu|xac minh)(?: lai)? "
     rf"(?:(?:bang|qua) )?(?:so|kenh|so dien thoai) (?:khac|quen|da biet)(?: nua)? (?:khong|ko|k|khum))"
@@ -71,7 +72,9 @@ _ASSISTANCE = re.compile(
     _INTRO
     + rf"(?:(?:cho (?:{_PERSON} )?(?:xin xem lai|xin|xem lai|xem)|(?:muon )?xin|muon xem lai) "
     rf"{_GUIDE}(?: tiep theo| ke tiep| vua roi| hien gio| hien tai| ve {_REFERENT})?"
-    rf"|nhac (?:lai )?(?:giup|ho) (?:cho )?{_PERSON} (?:lai )?(?:phan )?{_GUIDE}"
+    rf"|co the (?:huong dan|chi giup) (?:cho )?{_PERSON} {_GUIDE}"
+    rf"|(?:nho (?:ban|vee) )?nhac (?:lai )?(?:giup|ho) (?:cho )?{_PERSON} (?:lai )?(?:phan )?"
+    rf"(?:{_GUIDE}|cach {_VERB}(?: tiep)?)"
     rf"(?: hien tai| vua roi| do)?"
     rf"|(?:con |co |con co )?cach nao (?:khac )?(?:de )?(?:{_PERSON} )?"
     rf"(?:kiem tra|kiem chung|xac minh|doi chieu|lien he)(?: lai)?"
@@ -79,14 +82,28 @@ _ASSISTANCE = re.compile(
     rf"|(?:con )?buoc nao (?:{_PERSON} )?(?:{_MODAL} )?(?:lam|thuc hien|kiem tra)"
     rf"(?: truoc| tiep theo| tiep)(?: khong| ko| k| khum)?)" + _TAIL
 )
-# The channel is a modifier of an explicit request, not an independent claim
-# that the user contacted somebody or already disclosed a code.
+# In a single reported request, the communication channel and stated purpose
+# are modifiers. Neither establishes Q10 contact, Q11 progress or a second fact.
+_REQUESTER = r"(?:ho|ben (?:kia|do|ay|ho tro)|nguoi (?:goi|ta|do|ben kia|nhan cuoc goi|tu xung (?:la )?ho tro))"
+_AUTH_CONTEXT = r"(?:trao doi|dang ky|xac nhan don(?: hang)?|kiem tra don(?: hang)?|chot lich hen)"
 _AUTH_REQUEST = re.compile(
-    rf"(?:ho|ben kia|ben do|nguoi goi|nguoi ta) (?:da |vua |co )?"
-    rf"(?:dan|bao|nho|yeu cau|de nghi|keu) {_PERSON} (?P<verb>doc|gui) (?:lai )?"
-    r"(?:ma xac thuc|ma xac nhan|ma bao mat|ma otp|otp)"
-    r"(?: (?:qua|trong|bang) (?:cuoc goi|dien thoai|tin nhan))?"
-    r"(?: cho ho| cho ben kia)?(?: a)?"
+    rf"(?:(?:(?:trong )?(?:khi|luc) {_AUTH_CONTEXT}|qua (?:dien thoai|zalo)) )?"
+    rf"{_REQUESTER} (?:da |vua |co )?"
+    rf"(?:(?:dan|bao|nho|yeu cau|de nghi|keu|bat) {_PERSON} (?:phai )?|noi {_PERSON} phai )"
+    r"(?P<verb>doc|gui|chuyen) (?:lai |to )?"
+    r"(?:ma xac thuc|ma xac nhan|ma bao mat|ma dang nhap|ma otp|chuoi otp|otp)"
+    r"(?: vua nhan duoc)?"
+    r"(?: (?:qua|trong|bang) (?:cuoc goi|dien thoai|tin nhan)| vao (?:khung tro chuyen|hop thu rieng))?"
+    r"(?: (?:cho|toi) (?:ho|ben ho|ben kia|nhan vien)(?: nghe)?)?"
+    rf"(?: (?:khi|luc) {_AUTH_CONTEXT}| de (?:doi chieu thong tin|kiem tra don(?: hang)?))?(?: a)?"
+)
+# “Mã” alone is allowed for Q01. A following noun can make it a parcel,
+# coupon or membership code. Require an authentication qualifier or an
+# explicit continuation of the verb instead of enumerating unrelated codes.
+_UNBOUND_CODE = re.compile(
+    r"\b(?:doc|gui|chup|chuyen) (?:lai |to )?ma "
+    r"(?!(?:otp|pin|xac thuc|xac nhan|bao mat|dang nhap|dung mot lan|sms|"
+    r"cho|qua|bang|roi|xong|va|hay|hoac|ngay|luon|nua|thoi|di|vua nhan|a|nhe)\b)"
 )
 _OPERATIONS = {
     "PAY": ("Q13", r"chuyen tien|chuyen khoan|tra tien"),
@@ -296,7 +313,25 @@ def interpret(line: str, targets: list[Target], *, current=None, selected=None) 
         r"khong (?:he )?(?:noi|xac nhan|muon rut)|chua (?:muon |dinh )?rut|rut tien|nguoi khac|khong phai la",
     ):
         return Proposal("CHOOSE", "AMBIGUOUS_VALUE")
-    if request := _AUTH_REQUEST.fullmatch(text):
+    # Do not turn a request addressed to a relative into the owner's answer.
+    # A second assertion of progress needs a separate confirmation from Q01.
+    if not own_correction and _has(text, r"otp|ma xac (?:nhan|thuc)|ma bao mat|ma dang nhap"):
+        if _has(
+            text,
+            r"(?:bao|bat|nho|dan|keu|yeu cau|de nghi) (?:em|anh|chi|con|chau|bo|me|ban)"
+            r"(?: trai| gai| ho)?(?: cua)? (?:toi|minh|em|chau|to) (?:phai )?(?:doc|gui|chuyen)"
+            r"|nguoi (?:bao|bat|nho|dan|keu|yeu cau|de nghi) .+ la (?:me|bo|ba|anh|chi|ban) (?:toi|minh|em)",
+        ):
+            return Proposal("READ_ONLY", "OTHER_ACTOR", reading=Reading(actor="OTHER"))
+        if _has(text, rf"(?:roi|va|nhung) {_PERSON} (?:da|vua|dang|chua)"):
+            return Proposal("CHOOSE", "MULTIPLE_CHANGES")
+        if re.search(r"\bmà (?:xác|bảo|đăng)\b", line, re.IGNORECASE):
+            return Proposal("CHOOSE", "AMBIGUOUS_VALUE")
+    # The accepted question abbreviations must not synthesize first-person authority.
+    raw_words = " ".join(re.findall(r"[^\W_]+", _fold(line)))
+    if raw_words != text and _AUTH_REQUEST.fullmatch(text):
+        return Proposal("CHOOSE", "AMBIGUOUS_VALUE")
+    if request := _AUTH_REQUEST.fullmatch(raw_words):
         eligible = [t for t in scoped if t.question == "Q01"]
         if not eligible:
             return Proposal("READ_ONLY", "NO_ELIGIBLE_TARGET")
@@ -348,6 +383,10 @@ def interpret(line: str, targets: list[Target], *, current=None, selected=None) 
         and current.get(out.issue) != "DONE"
     ):
         return Proposal("CHOOSE", "AMBIGUOUS_TARGET")
+    if _UNBOUND_CODE.search(raw_words) and any(
+        t.issue == out.issue and (t.question == "Q01" or t.operation == "AUTH") for t in scoped
+    ):
+        return Proposal("CHOOSE", "AMBIGUOUS_VALUE")
     if out.selections and current.get(out.issue) in out.selections:
         return Proposal("READ_ONLY", "NO_ELIGIBLE_TARGET")
     if start:

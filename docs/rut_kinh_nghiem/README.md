@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 29/12/2026 · Ngữ cảnh, RAG và kiểm EXPLAIN
+
+[Kết quả và cách kiểm](../../reports/vee-grounding.md). Không dùng khoảng cách giữa hai nguồn đều cần cho câu trả lời để loại một câu hỏi nhiều ý. So nguồn yếu nhất trong tập với ứng viên ngoài tập và thử rút từng nguồn. Ở M11 phải tách thời gian lấy kết nối ngay trên phản hồi ở hạng P95. Đếm 8 và 18 lượt chậm cho thấy vì sao P95 nhảy bậc dù trung vị gần như cũ. Khi đọc Q01, giữ rõ ai được yêu cầu và chặn suy diễn mã bưu gửi thành OTP.
+
 ## 28/12/2026 · Lời hỏi tiếp và dự phòng M2
 
 [CT07](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52299460902) cho thấy không thể dùng chủ thể đầu câu cho mọi vế. Cần kiểm cả người thực hiện và hành động trước ranh giới vế. Ví dụ “chuyển lời” không chứng minh có chuyển tiền. [Các ca về chủ thể](../../backend/tests/test_vee_followup_clauses.py) kiểm đoạn NFC, lời trích, thiếu đích và nhiều đích. Kiểm riêng hai nhánh CT07 qua API để chắc chỉ bỏ `SECRET_SHARED` sau xác nhận mà vẫn giữ `AUTH` trực tiếp.

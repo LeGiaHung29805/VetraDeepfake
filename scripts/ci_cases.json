@@ -111,6 +111,14 @@
     "count": 30,
     "keys": "abefb230accdf4c9fdd9ecd507b1f33cf32397b334b172233530aff30a7c6c27"
   },
+  "backend/tests/test_vee_followup_requests.py": {
+    "count": 39,
+    "keys": "428de9ebf6eab008c9968717c8cede74dcb32be033aba743bdd01cfc145ca750"
+  },
+  "backend/tests/test_vee_grounding_races.py": {
+    "count": 5,
+    "keys": "317ad49104fd18430729dc918655512746c7a727042847a28a2ded7d7fc2bbb9"
+  },
   "backend/tests/test_vee_local_context.py": {
     "count": 4,
     "keys": "20ad28df4ad071f8b13c8ac765a32b8190dfc9ff3d76780a2543247d3002ab81"
@@ -190,6 +198,14 @@
   "scripts/vee_context/test_followup.py": {
     "count": 33,
     "keys": "ded6aa274c75adc5a8196b8ed2d523953ea921200b40f8d7f26672bf48d2da71"
+  },
+  "scripts/vee_context/test_grounding.py": {
+    "count": 56,
+    "keys": "e80b2c95e9f0129bd9ff53324de2ee015a8659e9e0b9f57a1e574d78ffbe5187"
+  },
+  "scripts/vee_context/test_grounding_regression.py": {
+    "count": 16,
+    "keys": "f1de5f672c189534ad8c51b7381065d85143a8a0c26cd98c450fd96379b487aa"
   },
   "scripts/vee_context/test_lite.py": {
     "count": 19,
