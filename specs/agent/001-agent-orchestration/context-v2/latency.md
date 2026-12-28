@@ -4,7 +4,7 @@
 
 ## Mốc đối chiếu
 
-[Lauren Tan tại AI Engineer CODE](https://ai.engineer/code/2026/talks/lauren-tan) trình bày cách nâng độ tin cậy của agent lập trình bằng thiết kế API, kiểm tra tự động và xác minh khi chạy. [gstack của Garry Tan](https://github.com/garrytan/gstack) nhấn mạnh kiểm sản phẩm và bằng chứng có thể xem lại. Áp dụng có chọn lọc cho Vee, một hệ thống hướng dẫn có luồng xác định. Đánh giá kết quả cuối và độ ổn định nhiều lần theo [hướng dẫn đánh giá agent của Anthropic](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents). Đây là tiêu chí nội bộ.
+[Lauren Tan tại AI Engineer CODE](https://ai.engineer/code/2026/talks/lauren-tan) được giới thiệu là Principal Engineer. Bà trình bày cách nâng độ tin cậy của agent lập trình bằng thiết kế API, kiểm tra tự động và xác minh khi chạy. [gstack](https://github.com/garrytan/gstack) của [Garry Tan, CEO của Y Combinator](https://www.ycombinator.com/people), đưa việc kiểm sản phẩm và lưu kết quả vào quy trình review. Áp dụng có chọn lọc cho Vee, một hệ thống hướng dẫn có luồng xác định. Đánh giá kết quả cuối và độ ổn định nhiều lần theo [hướng dẫn đánh giá agent của Anthropic](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents). Đây là tiêu chí nội bộ.
 
 | Rủi ro | Đã có | Phần cần chứng minh |
 |---|---|---|
@@ -17,7 +17,11 @@
 
 Mở phiên vẫn khóa hàng theo chủ và tổ chức, kiểm cổng phục hồi, giao thức cũ, schema, idempotency và hạn hồ sơ. Gộp kiểm tra độc lập sau khi đã có khóa. Dùng lại căn cứ OTP đã chiếu trong đúng lần mở dưới khóa. Không lưu bản chiếu vào dữ kiện tự khai. Lần đọc hoặc lệnh sau phải kiểm lại. Không đợi thẻ, lưu trace hay tính Shadow trước khi trả PAUSE. Không giữ cache quyền, bật hoặc tắt ghi nhận phải cho cùng kết quả.
 
-Giữ cả bốn phép 00, 01, 10, 11. 10/11 là hai đích chính, bật/tắt ghi nhận trên cùng Shadow với kết nối mới hoặc pool. 00/01 giữ ghi nhận để đối chiếu Shadow. Ba vòng tuần tự đảo thứ tự, 5 cặp làm nóng rồi 160 cặp đo, so hạng 152 mỗi nhánh. Từng lần tăng tối đa 10%. Đối chiếu tại chính phản hồi ở hạng P95 và trung vị chênh theo cặp. Phép có gắn bộ đếm riêng không tính vào cổng. Khi trượt lưu nguyên kết quả, tách lỗi kết nối, SQL và phần còn lại. Không đổi pool của nhánh so, thời điểm kết thúc hoặc giới hạn.
+Giữ cả bốn phép 00, 01, 10, 11. 10/11 là hai đích chính, bật/tắt ghi nhận trên cùng Shadow với kết nối mới hoặc pool. 00/01 giữ ghi nhận để đối chiếu Shadow. Ba vòng tuần tự đảo thứ tự, 5 cặp làm nóng rồi 160 cặp đo, so hạng 152 mỗi nhánh. Từng lần tăng tối đa 10%. Để đối chiếu với 18 phép trước, chạy thêm ba vòng chỉ gồm 11/10, 10/11, 11/10 trên cùng mã sau ba vòng đủ bốn cấu hình. Không loại kết quả của vòng chính. Đối chiếu tại chính phản hồi ở hạng P95 và trung vị chênh theo cặp. Phép có gắn bộ đếm riêng không tính vào cổng. Khi trượt lưu nguyên kết quả, tách lỗi kết nối, SQL và phần còn lại. Không đổi pool của nhánh so, thời điểm kết thúc hoặc giới hạn.
+
+### LT1b · Đăng ký ghi sau khi trả PAUSE
+
+Bản A trượt ở vòng bổ sung thứ hai của 11. Giữ đủ 18 phép A. Bản B bỏ tạo mã lô và đăng ký tác vụ ghi nhận khỏi đường trả PAUSE đầu tiên. Đo tại đúng mốc cũ. Chỉ phát PAUSE_SENT khi gửi thành công phần thân cuối của phản hồi 2xx. Khi mất kết nối, lỗi kiểm đầu ra hoặc lỗi cấp mã, không thay đổi quyết định, không ghi nhận nhầm. Kiểm thứ tự luật, PAUSE_SENT, Shadow và số lần ghi. Giữ cơ chế ghi nền sẵn có. Tái kiểm ba vòng chính, ba vòng bổ sung như A, đo riêng chi phí thu thập trên pool. Không thay điều kiện đạt nếu bản B còn trượt.
 
 ## LT2 · Sinh thật và từ chối an toàn
 
@@ -36,3 +40,13 @@ Chỉ gửi cách diễn đạt tiếng Việt tự soạn theo ngữ pháp đó
 ## LT3 · Bằng chứng
 
 Phải có kiểm thử tự động cho từ chối, lấy sai ý hoặc nguồn, trùng lượt, quyền và hạn. Lưu mã lỗi, số đo, mã dự đoán và hash, không ghi nội dung trả về thô. Báo riêng lượt thăm dò, vòng xác nhận, M11 và CI. Trả về V2 cục bộ nếu thiếu kiểm chứng. Không đổi P1, Rule, quyền phát hành, EXPLAIN thật hoặc hành vi phiên cũ.
+
+## Điều kiện còn thiếu trước khi dùng với người xem
+
+| Ưu tiên | Tình huống và cách kiểm | Điều kiện để chuyển mốc |
+|---|---|---|
+| P0 · Đường trả | [C4](../review-24.md) cần Q16 còn khả năng thay đổi thẻ. Dựng điều kiện hợp lệ bằng bản kho đã duyệt. Thử cả mất căn cứ, PAUSE trong lúc đợi, rút quyền và trả muộn. | Trace từ upload tới chốt, giao diện và lần đọc lại khớp nhau. Mỗi lần giữ chỗ phát tối đa một yêu cầu, không giữ câu bị loại. Khi thiếu điều kiện, báo BLOCKED, không mở Q16 bằng cờ thử. |
+| P0 · Chất lượng | Theo [007](../../007-agent-evaluation/independent.md) khóa tập kín theo họ tình huống và nguồn. Cách ly tác giả, hai người chấm riêng và phân xử. Hoán vị thứ tự V2 và Gemini khi chấm. Đưa mọi lượt về V2 vào mẫu số. | Đạt các ngưỡng đã duyệt của 007 và D09. Đo ích lợi, đủ ý, đúng người, đúng thời điểm và trích dẫn. Lưu riêng lỗi nghiêm trọng, không suy rộng từ DEV_ONLY, không đưa mẫu LT2 vào tập kín. |
+| P0 · Quyền và phiên bản | Kiểm quyền gửi, hiển thị, thời hạn và bản kho trước khi chọn nguồn, trước phát và trước giao. Trộn thẻ có câu gần đúng nhưng khác giai đoạn. Thử không có đáp án và câu nối tiếp sau sửa hoặc rút. | Không lọt thẻ cấm, không dùng dữ kiện đã rút. Phân biệt thiếu dữ kiện, MISS, REVOKED và lỗi. Ghi riêng độ phủ truy hồi và lỗi sinh. Chỉ giữ bước truy hồi nào cải thiện trên cùng tập khó. |
+| P1 · Độ trễ toàn luồng | Đo cùng mã lượt từ quyết định hỏi đến nhận và hiển thị, tách đợi, truy hồi, mạng, kiểm câu và kết xuất. Đo cả mạng chậm, kết nối nguội, trạng thái thay đổi giữa chừng, thiết bị nhỏ và hỗ trợ đọc. | Đối chiếu ngưỡng của 001/006, giới hạn tuyệt đối theo từng lượt, báo P95 từng vòng. Khi không kịp, giao bản cục bộ và bảo toàn PAUSE cùng quyền xác nhận. Không dùng thời gian của fallback làm thời gian sinh. |
+| P1 · Độc lập | Người khác kiểm diff, thay đổi bộ kiểm, SHA và bằng chứng D10. Kiểm lại 008 ở cửa sổ tải riêng khi thay pooling, giao thức hoặc cách ghi trace. | Tách CI, chất lượng hội thoại, hiệu năng và duyệt phát hành. Không mở mặc định nhà cung cấp, sửa luật hoặc tách Supervisor trong đợt này. |

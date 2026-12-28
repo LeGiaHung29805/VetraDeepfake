@@ -84,6 +84,11 @@ Mã T chỉ thuộc `001/context-v2`. Đường dẫn tính từ gốc dự án.
 
 **Đối chiếu tiếp T028/T030/T033–T037, 28–29/12.** [Lời hỏi tiếp, kiểm thẻ và phục hồi M2](../../../../reports/vee-grounding.md). Giữ riêng lần mở nhãn và hồi quy. Tập 24 câu mới được chấm tại máy. Phép so truy hồi và phối hợp Lite chỉ đọc biên nhận cũ.
 
+## Độ trễ và độ tin cậy
+
+- [x] LT2 Kiểm thời hạn và căn cứ G4a, G4b bằng hai sổ đã đóng. Đối chiếu [thiết kế](latency.md) và [biên nhận tổng hợp](../../../../reports/vee-latency.md). Lệnh xem kết quả không có đường gửi lại yêu cầu.
+- [ ] Kiểm ích lợi và thời gian toàn luồng theo 007, C4 và điều kiện phát hành ở cuối [LT3](latency.md). Giữ V2 trong hồ sơ.
+
 ## Dependencies & Execution Order
 
 T001 và T002 xác định mốc. T003 và T004 có thể làm song song, sau đó T005. C01 trước C02, C02 trước đường nhập tự do của C03. Có thể kiểm đường lệnh tay của C03 sau C01. C04 dùng dữ liệu đã khóa, C05 dùng sổ lượt và quyền của C04. Hoàn tất kiểm cục bộ trước T032. Chỉ chấm hoàn thành khi có bằng chứng tương ứng.

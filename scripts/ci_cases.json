@@ -155,6 +155,10 @@
     "count": 24,
     "keys": "dcec9ec96890abe1cd9a62f839a66fa08bf15ee1aa2cc21383862c648aeb7deb"
   },
+  "backend/tests/test_vee_pause_delivery.py": {
+    "count": 5,
+    "keys": "23ed6f241ef477b1ef7605e044e60d1fd77ca27f7c4f6d55bab5b9b4074b562d"
+  },
   "backend/tests/test_vee_protocol.py": {
     "count": 3,
     "keys": "36be5dad6bd8b297c047182ddcaf59c0d503775cf70d73b7b60d551f65ada47a"

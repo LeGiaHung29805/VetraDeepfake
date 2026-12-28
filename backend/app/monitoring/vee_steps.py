@@ -31,12 +31,34 @@ class PauseTiming:
         token = _response.set(timing)
 
         async def stamp(message):
-            if message["type"] == "http.response.body" and not message.get("more_body"):
-                step = timing.pop("pause", None)
-                if step is not None:
-                    step["duration_ms"] = (perf_counter_ns() - start) // 1_000_000
-                    step["at"] = datetime.now(UTC)
+            if message["type"] == "http.response.start":
+                timing["ok"] = 200 <= message["status"] < 300
+            if (
+                message["type"] != "http.response.body"
+                or message.get("more_body")
+                or not timing.get("ok")
+                or not (job := timing.pop("pause", None))
+            ):
+                return await send(message)
+
+            # Keep the original timestamp. Register telemetry only once the
+            # final body succeeds, before Starlette drains this response's jobs.
+            elapsed = (perf_counter_ns() - start) // 1_000_000
+            at = datetime.now(UTC)
             await send(message)
+            background, db, rid, version = job
+            batch = timing["batch"]
+            batch.steps.append(
+                {
+                    "kind": "SESSION",
+                    "reason": "PAUSE_SENT",
+                    "status": "OK",
+                    "context": {"mode": "V2"},
+                    "duration_ms": elapsed,
+                    "at": at,
+                }
+            )
+            background.add_task(persist, db, rid, version, batch)
 
         try:
             await self.app(scope, receive, stamp)
@@ -102,8 +124,9 @@ def preserve_acceptance(c, rid, row):
     optional(c, lambda: insert(c, rid, row.version, None, uuid4(), [step]))
 
 
-def persist(db, rid, version, identifier, batch):
+def persist(db, rid, version, batch):
     try:
+        identifier = uuid4()
         with db.begin() as c:
             execute(c, "SET LOCAL lock_timeout='150ms'")
             execute(c, "SET LOCAL statement_timeout='750ms'")
@@ -120,13 +143,13 @@ def observe(db, background, rid, operation, *args, **options):
     try:
         value = operation(*args, **options)
         timing = _response.get()
-        if timing is not None and batch.transition and not batch.repeat_pause and batch.pause_winner:
-            note("SESSION", "PAUSE_SENT", mode="V2")
-            timing["pause"] = batch.steps[-1]
         if batch.steps:
             if timing is not None:
                 timing["batch"] = batch
-            background.add_task(persist, db, rid, value.version, uuid4(), batch)
+                if batch.transition and not batch.repeat_pause and batch.pause_winner:
+                    timing["pause"] = (background, db, rid, value.version)
+                    return value
+            background.add_task(persist, db, rid, value.version, batch)
         return value
     finally:
         current.reset(token)
@@ -303,4 +326,4 @@ def failure(db, rid, state, reason):
             revision=state.risk_revision,
             steps=[{"kind": "SHADOW", "reason": reason, "status": status, "context": {}}],
         )
-        persist(db, rid, state.version, uuid4(), b)
+        persist(db, rid, state.version, b)
