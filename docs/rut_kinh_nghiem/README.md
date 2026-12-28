@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 29/12/2026 · Độ trễ Gemini và PAUSE
+
+[Đối chiếu các vòng](../../reports/vee-latency.md). Rút gọn đầu vào chưa đủ để giảm P95. Thử cùng câu, kiểm đủ nguồn, bấm giờ đến khi nhận trọn câu và xác nhận trên tập khác. Không tính lượt về V2 là câu Gemini đạt. M11 bản A qua 12/12 vòng chính nhưng trượt một lần ở pool khi đo thêm. Đăng ký ghi PAUSE sau khi gửi thành công thân phản hồi và tạo mã trong tác vụ nền. Bản B qua 18/18. Đo riêng chỉ cho thấy phần thu thập trong lệnh giảm 0,0181 ms ở P95 trên pool. Không gán toàn bộ biến động cho trace. Giữ ca hai tab chờ đăng xuất từng trượt CI để theo dõi.
+
 ## 29/12/2026 · Ngữ cảnh, RAG và kiểm EXPLAIN
 
 [Kết quả và cách kiểm](../../reports/vee-grounding.md). Không dùng khoảng cách giữa hai nguồn đều cần cho câu trả lời để loại một câu hỏi nhiều ý. So nguồn yếu nhất trong tập với ứng viên ngoài tập và thử rút từng nguồn. Ở M11 phải tách thời gian lấy kết nối ngay trên phản hồi ở hạng P95. Đếm 8 và 18 lượt chậm cho thấy vì sao P95 nhảy bậc dù trung vị gần như cũ. Khi đọc Q01, giữ rõ ai được yêu cầu và chặn suy diễn mã bưu gửi thành OTP.

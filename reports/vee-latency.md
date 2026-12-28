@@ -4,6 +4,8 @@
 
 **Đã đạt mục tiêu 3 giây cho hai bài thử sinh có giới hạn.** Sau khi chọn cấu hình, cả 60 lượt có sẵn nguồn và 24 lượt thiếu thẻ đều trả đủ câu có căn cứ trước hạn. Chưa có phép đo độc lập về ích lợi so với V2 hay P95 từ đầu đến cuối trên thiết bị. Giữ cổng sinh thật trong phiên đóng. P1, Rule, PAUSE, xác nhận tay và quyết định chốt giữ nguyên.
 
+**M11 đạt 18/18 ở bản B.** P95 khi bật ghi nhận tăng nhiều nhất +0,277% ở 10 và +1,102% ở 11. Ngưỡng từng phép là +10%. Bảng bên dưới giữ cả lượt trượt của bản A và hai lần trượt lịch sử. [Xem các phép đo](#m11--pause).
+
 ## Sinh thật tại ranh giới G4
 
 Thử trên cùng tám ca G4a mới, gồm ba ca hai nguồn. Đổi thứ tự ba phương án theo ca. Cùng điều kiện, câu hỏi, cách diễn đạt được phép và bộ kiểm. Mỗi phương án gửi một yêu cầu khác nhau cho mỗi ca. Đồng hồ bắt đầu khi đã có căn cứ, trước ghi giữ chỗ. Đo qua mạng tới khi kiểm xong và nhận câu trên HTTP 127.0.0.1. P95 theo hạng làm tròn lên. Với tám mẫu đó là lần chậm nhất.
@@ -88,8 +90,68 @@ Mỗi hàng dùng 5 cặp làm nóng rồi 160 cặp đo, luân phiên thứ t�
 
 Vòng đầu 11 còn dư 0,0209 ms dưới ngưỡng, có 8/160 lần bật vượt ngưỡng tính theo P95 tắt. Dịch sang hạng 153 cho chênh +10,023%. Đây là kiểm độ nhạy, vẫn chấm theo hạng 152. Cần theo dõi qua nhiều khung tải khác nhau. Các vòng chính có trùng một phần với lệnh cục bộ, thu thập danh sách kiểm thử và phép thử Gemini. Không chạy hai phép dùng PostgreSQL đồng thời. Ở ba vòng bổ sung không còn gọi Gemini. Hai đợt đo khác thời điểm. Không quy toàn bộ thay đổi tuyệt đối cho bản sửa.
 
-Cấu hình 11, bổ sung 2 có **9** lần bật so với **2** lần tắt vượt 13,3881 ms, ngưỡng của cặp phân bố này. Trong 9 lần bật có 4 ở vị trí đầu, 5 ở vị trí sau. Có 6 lần trong 64 cặp đầu. Lấy kết nối tại hạng 152 giảm 0,3374 → 0,3160 ms. Phần còn lại tăng 11,8334 → 13,2522 ms. P95 trượt 0,1799 ms dù trung vị chênh chỉ +0,1099 ms. Giữ nguyên lượt trượt. Đo riêng có gắn bộ đếm không tái hiện được độ trễ này. P95 của phần thu thập trước phản hồi khi bật ghi nhận trên pool chỉ 0,0582 ms, gồm 0,0390 ms cho phần bao quanh lệnh. Không quy toàn bộ chênh lệch cho trace.
+Cấu hình 11, bổ sung 2 có **9** lần bật so với **2** lần tắt vượt 13,3881 ms, ngưỡng của cặp phân bố này. Trong 9 lần bật có 4 ở vị trí đầu, 5 ở vị trí sau. Có 6 lần trong 64 cặp đầu. Lấy kết nối tại hạng 152 giảm 0,3374 → 0,3160 ms. Phần còn lại tăng 11,8334 → 13,2522 ms. P95 trượt 0,1799 ms dù trung vị chênh chỉ +0,1099 ms. Giữ nguyên lượt trượt. Đo riêng có gắn bộ đếm không tái hiện được độ trễ này. P95 của phần thu thập trước phản hồi khi bật ghi nhận trên pool chỉ 0,0582 ms, gồm 0,0391 ms cho phần bao quanh lệnh. Không quy toàn bộ chênh lệch cho trace.
 
 Hai phép đo riêng của bản A có tổng cộng 640 phản hồi sau làm nóng. Mỗi phản hồi cần 12 câu SQL và một lần đọc cấu hình, so với 14 câu SQL và một lần đọc ở phép chẩn đoán pool cũ. Ghi trace sau thân phản hồi 160 lần và chạy Shadow 320 lần ở mỗi cấu hình. P95 riêng của SQL ở 11 là 4,404 → 4,314 ms. Ở 10 là 38,295 → 39,021 ms. Đây là số đo ở lượt chẩn đoán, không xác định được câu SQL nào gây lần vượt.
 
 [Thay đổi tiếp theo](../backend/app/monitoring/vee_steps.py) giữ mốc thời gian lúc chuẩn bị gửi. Sau khi bộ gửi ASGI nhận thành công phần cuối của phản hồi 2xx, mới tạo sự kiện PAUSE_SENT và đăng ký ghi. Tạo mã lô trong tác vụ nền, trong cùng ranh giới xử lý lỗi với thao tác ghi. Năm [ca kiểm thứ tự](../backend/tests/test_vee_pause_delivery.py) gồm có và không có Shadow, lỗi gửi, HTTP 503 và lỗi cấp mã. Cả năm phát hiện việc cấp mã sớm hoặc lỗi lan sang xử lý yêu cầu trước khi sửa.
+
+### Bản B · đăng ký trace sau khi gửi
+
+Giữ cách đo, số mẫu và điều kiện đạt như bản A. Bảng so sánh cuối phần dùng bản A làm mốc.
+
+| Mã | Vòng | P95 tắt (ms) | P95 bật (ms) | Thay đổi | Trung vị chênh theo cặp (ms) | Đạt ≤ 10% |
+|---|---|---:|---:|---:|---:|---|
+| 00 | Chính 1 | 160,427 | 163,563 | +1,955% | −0,0332 | Có |
+| 00 | Chính 2 | 159,523 | 162,012 | +1,560% | +0,2337 | Có |
+| 00 | Chính 3 | 160,281 | 163,913 | +2,266% | −0,1164 | Có |
+| 01 | Chính 1 | 12,239 | 12,084 | −1,266% | −0,0019 | Có |
+| 01 | Chính 2 | 11,546 | 11,823 | +2,399% | −0,0319 | Có |
+| 01 | Chính 3 | 11,459 | 11,929 | +4,102% | −0,0103 | Có |
+| 10 | Chính 1 | 160,159 | 160,602 | +0,277% | +0,1820 | Có |
+| 10 | Chính 2 | 161,240 | 159,974 | −0,785% | −0,2106 | Có |
+| 10 | Chính 3 | 161,004 | 160,769 | −0,146% | −0,3442 | Có |
+| 10 | Bổ sung 1 | 162,900 | 161,250 | −1,013% | −0,3469 | Có |
+| 10 | Bổ sung 2 | 164,138 | 163,904 | −0,143% | +0,5522 | Có |
+| 10 | Bổ sung 3 | 162,144 | 157,681 | −2,752% | −0,0107 | Có |
+| 11 | Chính 1 | 11,614 | 11,693 | +0,680% | +0,0458 | Có |
+| 11 | Chính 2 | 11,572 | 11,678 | +0,916% | −0,0244 | Có |
+| 11 | Chính 3 | 11,737 | 11,768 | +0,264% | −0,0767 | Có |
+| 11 | Bổ sung 1 | 11,891 | 12,022 | +1,102% | +0,1059 | Có |
+| 11 | Bổ sung 2 | 11,527 | 11,307 | −1,909% | −0,0602 | Có |
+| 11 | Bổ sung 3 | 12,093 | 12,211 | +0,976% | +0,1723 | Có |
+
+**Vòng chính 12/12, bổ sung 6/6. Tổng 18/18, đợt trước 17/18.**
+
+| Mã | Số lần đạt trước → sau | Trung vị P95 bật trước → sau (ms) | Chênh P95 cao nhất trước → sau |
+|---|---:|---:|---:|
+| 10 | 6/6 → 6/6 | 165,984 → 160,686 | +1,607% → +0,277% |
+| 11 | 5/6 → 6/6 | 12,741 → 11,730 | +11,478% → +1,102% |
+
+
+Bản B dùng riêng PostgreSQL tại máy, không chạy thử Gemini hoặc bộ kiểm khác đồng thời. Cả sáu phép đo mỗi cấu hình 10 và 11 đều đạt. Mức tăng lớn nhất xét cả bốn cấu hình là 4,102% ở 01. Kết nối mới vẫn có chi phí tuyệt đối cao. Hai bản chạy khác khung giờ và tải nền. Không diễn giải chênh lệch A/B như một ước lượng nhân quả.
+
+Ở phép đo chẩn đoán riêng trên pool, khi bật ghi nhận, P95 phần bao quanh lệnh giảm từ 0,0391 xuống 0,0205 ms. Tổng của phần bao, thu luật và hướng dẫn trên từng phản hồi có P95 từ 0,0582 xuống 0,0401 ms, giảm 31,1%. Không gồm bước gửi ASGI hay công việc ghi sau phản hồi. Trên 320 phản hồi được chấm riêng, mỗi lần có 12 câu SQL và một lần đọc cấu hình trước khi trả. Không phát hiện lần ghi trace hoặc chạy Shadow sớm. Chưa thử tải đồng thời hay thiết bị thật.
+
+
+Bản B hoàn thành vào 02:10 ngày 29/12/2026 (UTC+7), mã `72560b0`. Ba vòng chính và ba vòng bổ sung đã được ấn định trước khi chạy. Không thay lượt trượt của bản A. Ngoài các phép tính giờ, đã chạy lại nguyên hai kịch bản Chromium của Vee V2 trên localhost sau M11, gồm TEST_R8 và kho đã duyệt trong môi trường thử. Cả hai qua trong 119,68 giây, gồm đăng xuất hai tab, không sửa thời hạn.
+
+## Cách đối chiếu không gọi AI
+
+- [Bản thăm dò G4a](https://github.com/LeGiaHung29805/VetraDeepfake/commit/81ca11c10761b4f4b712273d906e506cafbd51eb) và [bản G4b](https://github.com/LeGiaHung29805/VetraDeepfake/commit/99fc72ba6dcf4fc0df291d061f387376a95c1e24) ghi mã đã đo. Đọc sổ gốc tại máy bằng `python -B -m scripts.vee_context.latency report` và `python -B -m scripts.vee_context.latency miss-report`. Hai lệnh chỉ đọc, không nhận khóa. Máy khác không có biên nhận gốc không thể xác thực hai đợt này. Không cấp lại ngân sách từ manifest cũ.
+- Dữ liệu bàn giao tại máy trong `artifacts/vee-latency`. Với `gemini.csv`, tách `step`, `phase`, `arm` và `round`, đếm `on_time` trên toàn bộ dòng từng nhóm, sắp `loopback_ms` rồi lấy hạng làm tròn lên của 95% số mẫu. Giữ lỗi trong mẫu số. Đối chiếu `ready_ms`, `network_ms`, `valid`, `reason` và `reuse` riêng. Giá dùng token thực có báo cáo. Tệp không chứa câu gốc, khóa API hoặc định danh cá nhân.
+- Với `m11.csv`, tách `build`, `block`, `round`, `test` và `pool`. So hai giá trị P95 phản hồi làm tròn tới micro giây trên từng dòng. Giữ riêng kết nối tại chính phản hồi hạng 152 và P95 lấy kết nối. Đối chiếu mẫu gốc từng cấu hình bằng `observations_sha256` và [hàm summarize](../scripts/vee_pause_stability.py). Muốn đo *một đợt M11 mới* dùng [hướng dẫn 008](../specs/agent/008-vee-monitoring/quickstart.md#kiểm-độ-ổn-định-m11-sau-t023), không mở lại lượt sinh.
+- Kiểm tại máy có 422 ca qua, gồm 51 ca mới về độ trễ, căn cứ và giao PAUSE. Kiểm tĩnh qua 42 tệp gốc, 46 cặp schema và 1.471 dòng. Phép thử bằng dữ kiện cố định độc lập với kết quả Gemini thật.
+- [CI bản A](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52357011871) có 1/10 ca trình duyệt trượt khi tab hồ sơ chờ nhận đăng xuất ở dòng 532 của `vee-v2.mjs`. [CI bản B](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52360823661) tại `72560b0` qua G1 và 1.367 ca, gồm 52 G2, 1.305 G3, 10 G4. Không đổi kịch bản hoặc thời hạn. Lần trượt cũ chưa xác định được nguyên nhân. Cần người khác kiểm diff theo D10.
+
+| Bằng chứng | SHA-256 |
+|---|---|
+| LT2 kế hoạch / biên nhận | `62bf0eb740c41e4d578dd3079ead4a16c820ee71584321bc76cfeb707ce4124e` / `9197f65d9a36bf30e22d6fe49f788914633f95ac1c076cdf4b9a0c752d783ce1` |
+| LT2b kế hoạch / biên nhận | `e6149d43e9577a0debd4216be4edf975e6edfbd27d5b2552f6336c60b2c1c6aa` / `e6a8f1d475b5863be29183d17757b65b32862de519cad092eee4fafd5bd26bd1` |
+| Gemini 108 dòng | `46e6ff0acf2c6c38298a02d2fd7f0a0c2b07bafe4d668446b1c7839d3d703e35` |
+| Bộ mã M11 A | `20b70a35561a89d1e8e6abe75a1193bb492885744128c6b87116adf56f549962` |
+| Bộ mã M11 B | `a2c0436a55b4ca5017471b2f2c19732220e798ac47d0ef1e2560ea69f4de815e` |
+| M11 36 dòng | `efab1a7d532aad54d19ea4892ef5fd156611c5b701b57c8edf4d93ebb206c897` |
+| ZIP bằng chứng CI bản B | `f828d55bac46505910d9fbddbc6be65231d2e95a82dcae092ddf676040bef72e` |
+
+**Giới hạn.** Chưa mở Gemini trong hồ sơ. C4 mới kiểm ở tầng hợp đồng. 007 cần kho đã thẩm định và tập kín hai người chấm. Cần đo ích lợi của câu trả và độ trễ toàn luồng với thiết bị thật trước khi xem xét thay đổi V2. Không có thay đổi triển khai, ML/DL hay ASR/OCR.

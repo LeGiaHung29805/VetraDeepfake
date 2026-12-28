@@ -51,6 +51,7 @@
 ## Kiểm lại PAUSE sau thay đổi 001
 
 - [x] LT1 Gộp kiểm giao thức và schema dưới khóa, kiểm số lượt đọc bằng chứng và kiểm lại khi mở lần sau. [Thiết kế](../001-agent-orchestration/context-v2/latency.md) · [Số đo từng vòng](../../../reports/vee-latency.md). Tách lượt có gắn bộ đếm SQL khỏi M11.
+- [x] LT1b Dời đăng ký ghi và việc cấp mã lô ra khỏi đường trả PAUSE. Năm ca kiểm giao phản hồi qua, bản A đạt 17/18, bản B đạt 18/18. Ghi riêng sai số giữa các vòng và hai lượt vượt trước thay đổi.
 
 ## Phụ thuộc và cách chia việc
 

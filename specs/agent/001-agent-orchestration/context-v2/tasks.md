@@ -87,6 +87,7 @@ Mã T chỉ thuộc `001/context-v2`. Đường dẫn tính từ gốc dự án.
 ## Độ trễ và độ tin cậy
 
 - [x] LT2 Kiểm thời hạn và căn cứ G4a, G4b bằng hai sổ đã đóng. Đối chiếu [thiết kế](latency.md) và [biên nhận tổng hợp](../../../../reports/vee-latency.md). Lệnh xem kết quả không có đường gửi lại yêu cầu.
+- [x] LT3 Đối chiếu 108 biên nhận, thử từ chối, kiểm tệp tổng hợp và [CI của bản B](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52360823661).
 - [ ] Kiểm ích lợi và thời gian toàn luồng theo 007, C4 và điều kiện phát hành ở cuối [LT3](latency.md). Giữ V2 trong hồ sơ.
 
 ## Dependencies & Execution Order

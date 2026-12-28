@@ -1,5 +1,9 @@
 # Tiếp tục train VetraDeepfake
 
+## 29/12/2026 · Độ trễ Gemini và PAUSE
+
+[Kết quả LT1–LT3](../../reports/vee-latency.md) · [Điều kiện trước khi thử với người xem](../../specs/agent/001-agent-orchestration/context-v2/latency.md). Nhánh `fix/agent-vee-latency` dựa trên `71bb37a`. Gemini thật 108 yêu cầu mới, đã đóng cả hai sổ. Không phát lại. G4a xác nhận 60/60, G4b 24/24. P95 tới localhost 906 và 785,1 ms. M11 16/18 trước sửa, A 17/18, B 18/18. [CI mã `72560b0`](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52360823661) qua G1–G4, đã đối chiếu 1.367 mã. Giữ V2, C4 còn thiếu HTTP/UI, cần thẩm định nguồn, chấm kín 007, đánh giá ích lợi và review D10 độc lập. Chưa merge.
+
 ## 29/12/2026 · Ngữ cảnh, RAG và kiểm EXPLAIN
 
 [Bằng chứng](../../reports/vee-grounding.md) trên `feature/agent-vee-grounding`, gốc `1846825`. M2 18 → 22/24 lần đầu trên tập mới. Phối hợp Lite cũ 34 → 35/36. Truy hồi đủ nguồn 2 → 8/8, nhưng G4a trong 3 giây vẫn 0/8. Không gửi lại. Tách C4 hợp đồng, M11 trượt 1/12, HOLDOUT 007 và rà soát CI độc lập. Giữ V2, xác nhận tay và quyền nguồn hiện tại. [CI tại `dc39249`](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52346045572) qua G1–G4, đối chiếu 1.316/1.316 ca. Đã kiểm ENG03 của 004 và T005-R8-2 tại máy. Đã sửa lỗi V1 chọn sai thẻ khi đổi ứng dụng xem hóa đơn, 17/17 có thẻ, 7/7 ngoài phạm vi sau sửa. Đối chiếu CI theo SHA mới nhất.
