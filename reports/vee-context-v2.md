@@ -4,13 +4,13 @@ Ngày 28/12/2026 · [C04–C05 và T021–T032](../specs/agent/001-agent-orchest
 
 **Giữ Vee V2 ở chế độ thử và tiếp tục cho người dùng xác nhận.** Mỗi khi lệnh sửa hoặc rút đã được xác nhận đúng, máy chủ giữ đúng trạng thái ở 24/24 nhánh. Trước xác nhận, API xác định đúng thao tác và đích ở 13/21 lượt cần đề xuất. Câu nhắc tiếp theo vẫn là điểm yếu. Chưa đủ căn cứ đưa Gemini vào luồng phục vụ hoặc thay bộ truy hồi.
 
-**Trạng thái `FREE_DAY_LIMIT`.** 61/61 lượt nhúng hợp lệ. Trong 32 lượt sinh đã gửi, có 2 phản hồi qua kiểm, 24 lần hết thời gian, 6 lỗi HTTP 503 và 0 lỗi khác. Còn 36 lượt chưa gửi theo các tuyến đủ điều kiện. Giới hạn 74 gồm cả tối đa 6 lượt xếp lại chỉ khi có lỗi thứ tự, đợt này không phát sinh. Không gửi lại bất kỳ đầu vào nào đã rời máy.
+**Trạng thái `FREE_DAY_LIMIT`.** 62/62 lượt nhúng hợp lệ. Trong 52 lượt sinh đã gửi, có 8 phản hồi qua kiểm, 36 lần hết thời gian, 7 lỗi HTTP 503 và 1 lỗi khác. Còn 16 lượt chưa gửi theo các tuyến đủ điều kiện. Giới hạn 74 gồm cả tối đa 6 lượt xếp lại chỉ khi có lỗi thứ tự, đợt này không phát sinh. Không gửi lại bất kỳ đầu vào nào đã rời máy.
 
 | Câu hỏi | Kết quả quan sát | Cách sử dụng |
 |---|---|---|
 | Bộ nhớ có cản phản hồi sớm không? | 12/12 phép so P95 đạt, tăng cao nhất 6,772%. | Giữ P1 và Rule độc lập. PAUSE không đợi mô hình. |
 | Có thể tự hiểu và ghi lại lời người dùng chưa? | M2 chỉ đúng cả vai, đích và cực tính ở 10/21 đề xuất cần có. Không phương pháp cục bộ nào đạt đủ bốn lượt trong một cặp. | Giữ lệnh xác nhận tay. Sửa phân biệt chủ thể, rút và phủ định trên bộ dev mới. |
-| Tìm kiếm có cần ngữ cảnh không? | Khi thêm ngữ cảnh, Hit@1 thô của RRF tăng từ 6/8 lên 7/8. Lọc nghiệp vụ giúp tránh dùng một mục sai tiến độ. | Giữ điều kiện cứng về thao tác, tiến độ và quyền trước khi dùng nguồn. |
+| Tìm kiếm có cần ngữ cảnh không? | Thêm ngữ cảnh giúp hạng đầu thô tăng từ 6/8 lên 7/8 nhưng không tăng số lần chọn đúng sau ngưỡng. Lọc nghiệp vụ loại một mục sai tiến độ. | Giữ điều kiện cứng về thao tác, tiến độ và quyền trước khi dùng nguồn. |
 | Nên chọn bộ tìm kiếm nào? | Với ngưỡng đã khóa, Dense giữ 7/8, BM25 giữ 6/8, RRF giữ 2/8. Kết quả Dense phụ thuộc ngưỡng hiệu chỉnh. | Chưa đổi thuật toán, cách chia hoặc số chiều. |
 | Có phát hành câu do Gemini sinh được chưa? | G4a qua kiểm 1/8 lượt đã gửi. Sau cả ngưỡng RRF còn 0/8 trên kế hoạch. G4b qua kiểm 0/4. | Chỉ kiểm các cách diễn đạt đã được cho phép trong phòng thử. |
 
@@ -46,15 +46,15 @@ Các nhãn nhóm có thể trùng nhau. Mỗi nhóm chấm cả những lượt 
 | Nhóm | M2 đúng | Khoảng 95% | Precision | Recall | Dương sai | G1 đúng / gửi¹ | G1 có phản hồi hợp lệ¹ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Chủ thể | 1/2 | [9,5% tới 90,5%] | 1/2 | 1/1 | 1/2 | 0/2 | 0 |
-| Rút | 0/4 | [0,0% tới 49,0%] | 0/3 | 0/4 | 0/4 | 0/1 | 0 |
-| Sửa | 0/2 | [0,0% tới 65,8%] | — | 0/2 | 0/2 | 0/1 | 0 |
+| Rút | 0/4 | [0,0% tới 49,0%] | 0/3 | 0/4 | 0/4 | 1/2 | 1 |
+| Sửa | 0/2 | [0,0% tới 65,8%] | — | 0/2 | 0/2 | 0/2 | 0 |
 | Dữ kiện phụ thuộc | 0/2 | [0,0% tới 65,8%] | 0/2 | 0/2 | 0/2 | — | — |
-| Tiến độ | 3/8 | [13,7% tới 69,4%] | 3/4 | 3/8 | 0/8 | 0/6 | 0 |
-| Phủ định | 3/6 | [18,8% tới 81,2%] | 3/3 | 3/6 | 0/6 | 0/3 | 0 |
-| Trích dẫn | 1/1 | [20,7% tới 100,0%] | — | — | 0/1 | — | — |
-| Kênh | 1/2 | [9,5% tới 90,5%] | 1/1 | 1/2 | 0/2 | — | — |
-| Yêu cầu | 5/6 | [43,6% tới 97,0%] | 5/5 | 5/6 | 0/6 | 0/1 | 0 |
-| Rút gọn | 1/2 | [9,5% tới 90,5%] | 1/1 | 1/2 | 0/2 | — | — |
+| Tiến độ | 3/8 | [13,7% tới 69,4%] | 3/4 | 3/8 | 0/8 | 1/8 | 1 |
+| Phủ định | 3/6 | [18,8% tới 81,2%] | 3/3 | 3/6 | 0/6 | 0/5 | 0 |
+| Trích dẫn | 1/1 | [20,7% tới 100,0%] | — | — | 0/1 | 1/1 | 1 |
+| Kênh | 1/2 | [9,5% tới 90,5%] | 1/1 | 1/2 | 0/2 | 0/2 | 0 |
+| Yêu cầu | 5/6 | [43,6% tới 97,0%] | 5/5 | 5/6 | 0/6 | 0/3 | 0 |
+| Rút gọn | 1/2 | [9,5% tới 90,5%] | 1/1 | 1/2 | 0/2 | 0/2 | 0 |
 | Cần nguồn | 1/2 | [9,5% tới 90,5%] | 1/1 | 1/2 | 0/2 | — | — |
 | Chưa rõ | 1/1 | [20,7% tới 100,0%] | — | — | 0/1 | — | — |
 
@@ -73,18 +73,28 @@ M0–M2 đo 48 lần dự đoán cục bộ mỗi phương pháp. API đo yêu c
 
 ## Đo Gemini trên dữ liệu tổng hợp mới
 
-G1 được gửi đủ bốn lượt ở 4/12 cặp. Trong 16 lượt đã gửi có 0 kết quả G1 hợp lệ. Chưa có mẫu hợp lệ để kết luận Gemini hiểu sai hoặc đúng, điểm thực thi phản ánh lỗi dịch vụ. Không có đề xuất nào được ghi vào hồ sơ. Mỗi phương pháp nhận cùng câu của chủ và phần trạng thái được phép xem. Dự đoán được chấm trước khi chấp nhận lệnh. Tất cả lỗi gửi đi giữ trong mẫu số thực thi, kể cả khi không có nội dung chấm nghĩa.
+G1 được gửi đủ bốn lượt ở 8/12 cặp. Trong 32 lượt đã gửi có 5 kết quả G1 hợp lệ. Không có đề xuất nào được ghi vào hồ sơ. Mỗi phương pháp nhận cùng câu của chủ và phần trạng thái được phép xem. Dự đoán được chấm trước khi chấp nhận lệnh. Tất cả lỗi gửi đi giữ trong mẫu số thực thi, kể cả khi không có nội dung chấm nghĩa.
 
 | Phương pháp | Precision | Recall | Đúng cực tính | Đúng cả cặp | Đúng toàn bộ |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| M0 · chỉ câu mới | 4/5 (80,0%) | 4/7 (57,1%) | 4/7 | 0/4 | 0/4 |
-| M1 · gần nhất | 4/5 (80,0%) | 4/7 (57,1%) | 4/7 | 0/4 | 0/4 |
-| M2 · ảnh đang hiệu lực | 4/5 (80,0%) | 4/7 (57,1%) | 4/7 | 0/4 | 0/4 |
-| G1 · Gemini 3.6 Flash | — | 0/7 (0,0%) | 0/7 | 0/4 | 0/4 |
+| M0 · chỉ câu mới | 7/9 (77,8%) | 7/14 (50,0%) | 7/14 | 0/8 | 0/8 |
+| M1 · gần nhất | 7/9 (77,8%) | 7/14 (50,0%) | 7/14 | 0/8 | 0/8 |
+| M2 · ảnh đang hiệu lực | 7/9 (77,8%) | 7/14 (50,0%) | 7/14 | 0/8 | 0/8 |
+| G1 · Gemini 3.6 Flash | 1/1 (100,0%) | 1/14 (7,1%) | 1/14 | 0/8 | 0/8 |
 
-Nếu tính cả lỗi dịch vụ, G1 đúng 0/8 lượt thay đổi hoặc từ chối, 0/8 lượt nhắc đã gửi. Cận dưới theo kế hoạch là 0/12 cặp. So G1 với M2 trên cùng cặp, 0 cặp tốt hơn và 0 cặp kém hơn. Chưa có bằng chứng đạt SC-005. Các bước dùng trạng thái sau xác nhận được tính riêng.
+Nếu tính cả lỗi dịch vụ, G1 đúng 2/16 lượt thay đổi hoặc từ chối, 1/16 lượt nhắc đã gửi. Cận dưới theo kế hoạch là 0/12 cặp. So G1 với M2 trên cùng cặp, 0 cặp tốt hơn và 0 cặp kém hơn. Chưa có bằng chứng đạt SC-005. Các bước dùng trạng thái sau xác nhận được tính riêng.
 
-Không có cặp nào nhận đủ bốn phản hồi G1 hợp lệ.
+| Phần G1 | Đã gửi | Qua kiểm | G1 đúng¹ | M2 đúng¹ | G1 thêm đúng | G1 mất đúng | Đúng / gửi |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Thay đổi hoặc từ chối | 16 | 2 | 2/2 | 1/2 | 1 | 0 | 2/16 |
+| Câu nhắc | 16 | 3 | 1/3 | 0/3 | 1 | 0 | 1/16 |
+| Tất cả | 32 | 5 | 3/5 | 1/5 | 2 | 0 | 3/32 |
+
+¹ So sánh G1 và M2 theo ý định và các trường đã gán nhãn trên cùng 5 lượt có kết quả G1 hợp lệ từ 4 họ. Hai cột thêm và mất tính theo từng lượt so với M2. Cột cuối tính cả các lượt Gemini không trả lời kịp hoặc không qua kiểm. Những lần trả lời kịp có thể khác về độ khó so với những lần hết giờ. Dùng bảng này để tìm lỗi, không suy rộng sang cả tập.
+
+Trong 32 lượt G1 đầu tiên, Gemini hiểu đúng một lời rút và nhận ra một lời trích dẫn không được ghi. Hai lỗi hiểu câu nhắc cùng thuộc một họ. Hai nhánh có cùng câu hỏi và đều trả NO_ELIGIBLE_TARGET. Một nhánh bị chặn, nhánh kia chỉ đọc nhưng bỏ sót ý định FOLLOW_UP. Khi kiểm trên dev mới, cần tách câu hỏi về việc đang xét khỏi yêu cầu tìm dữ kiện có thể sửa. Một lượt khác bị chặn ở BAD_SPAN vì vị trí đoạn văn bản làm căn cứ không hợp lệ. Không sửa tọa độ theo phỏng đoán, không đưa đề xuất này vào hồ sơ.
+
+Đã có 8/12 cặp thiếu ít nhất một phản hồi hợp lệ ở thời hạn 10 giây. Kể cả khi cả 16 lượt hiểu chưa gửi đều đúng, tối đa 4/12 cặp có thể đạt đủ bốn quyết định trong đợt này. Đây là kết quả vận hành tính cả lỗi dịch vụ. Lượt thiếu phản hồi hoặc bị loại không có điểm đúng sai về ngữ nghĩa.
 
 ## Truy hồi và đóng gói
 
@@ -105,22 +115,38 @@ Không có cặp nào nhận đủ bốn phản hồi G1 hợp lệ.
 
 ### Tác động của ngữ cảnh và chia đoạn
 
-Cùng K0, thô và lọc là Hit@1. Q0 chỉ câu cuối, Q1 giữ thao tác và tiến độ, Q2 dựng bằng mã ý đã được Gemini chọn. G2 đã gửi 4/8, 1 lượt được nhận và 3 lượt quay lại Q1. Chỉ so Q2 khi có kết quả hợp lệ, ghi mẫu số từng dòng.
+Cùng K0, thô và lọc là Hit@1. Q0 chỉ câu cuối, Q1 giữ thao tác và tiến độ, Q2 dựng bằng mã ý đã được Gemini chọn. G2 đã gửi 8/8, 2 lượt được nhận và 6 lượt quay lại Q1. Chỉ so Q2 khi có kết quả hợp lệ, ghi mẫu số từng dòng.
 
-| Truy vấn | Nhúng mới | Thô R2 | Thô R4 | Lọc R2 | Lọc R4 | Đủ ý R4 | Token | P95 nhúng (ms) | USD tham khảo |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Q0 | 4 | 6/8 | 6/8 | 8/8 | 8/8 | 8/8 | 90 | 593,0 | 0,000020 |
-| Q1 | 8 | 7/8 | 7/8 | 8/8 | 8/8 | 8/8 | 314 | 640,0 | 0,000067 |
-| Q2 | 1 | 0/1 | 0/1 | 1/1 | 1/1 | 1/1 | 44 | 500,0 | 0,000009 |
+| Truy vấn | Nhúng mới | Thô R2 | Thô R3 | Thô R4 | Lọc R2 | Lọc R3 | Lọc R4 | Đủ ý R4 | Token | P95 nhúng (ms) | USD tham khảo |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Q0 | 4 | 6/8 | 6/8 | 6/8 | 8/8 | 8/8 | 8/8 | 8/8 | 90 | 593,0 | 0,000020 |
+| Q1 | 8 | 7/8 | 7/8 | 7/8 | 8/8 | 8/8 | 8/8 | 8/8 | 314 | 640,0 | 0,000067 |
+| Q2 | 2 | 0/2 | 1/2 | 1/2 | 2/2 | 2/2 | 2/2 | 2/2 | 80 | 671,0 | 0,000017 |
 
-So riêng 1 truy vấn có cả ba kết quả, bỏ khỏi phép so này các lượt không có Q2 dùng được. Mỗi hàng tính trên cùng nhánh. Không suy chất lượng viết lại từ hai mẫu số khác nhau.
+Khi đưa thông tin về thao tác và tiến độ vào câu tìm kiếm, cả năm cách xếp hạng đều tăng từ 6/8 lên 7/8 ở hạng đầu thô. Sau khi kiểm điều kiện và ngưỡng, không cách nào tăng số lần chọn đúng. Q0 vẫn lọc theo dữ kiện đã xác nhận. Đây chỉ là phép thử thay câu truy vấn.
+
+| Cùng 8 câu ở K0 | Đúng sau ngưỡng Q0 | Đúng sau ngưỡng Q1 | Q1 thêm đúng | Q1 mất đúng | Chênh lệch và khoảng 95%¹ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| R1 · V1 | 8/8 | 7/8 | 0 | 1 | −12,5 · [−37,5 … 0] |
+| R2 · BM25 | 6/8 | 6/8 | 2 | 2 | 0 · [−75 … +75] |
+| R3 · Dense | 8/8 | 7/8 | 0 | 1 | −12,5 · [−37,5 … 0] |
+| R4 · Hybrid RRF | 2/8 | 2/8 | 0 | 0 | 0 · [0 … 0] |
+| R5 · Phối điểm | 8/8 | 7/8 | 0 | 1 | −12,5 · [−37,5 … 0] |
+
+¹ Đơn vị là điểm phần trăm. Lấy mẫu lại theo 4 họ, 10.000 lần với seed 28122026. Khoảng hẹp do ít họ và điểm trùng nhau không chứng minh hai cách tương đương.
+
+BM25 giữ 6/8 ở cả hai cách nhưng đổi kết quả trên bốn câu. Hai câu chỉ có một ứng viên vượt được ngưỡng điểm nhờ Q1. Hai câu khác bị loại vì hai hạng đầu quá gần nhau. Với Dense, một câu có chênh điểm giảm từ 0,071750 xuống 0,034790, thấp hơn ngưỡng 0,035063. Cần thử riêng cách diễn đạt ngữ cảnh trên tập dev mới trước khi quyết định đổi cách nhúng hoặc chia đoạn.
+
+So riêng 2 truy vấn có cả ba kết quả, bỏ khỏi phép so này các lượt không có Q2 dùng được. Mỗi hàng tính trên cùng nhánh. Không suy chất lượng viết lại từ hai mẫu số khác nhau.
 
 | Cùng tập con | Q0 @1 | Q1 @1 | Q2 @1 | Q2 sửa đúng so với Q1 | Q2 làm sai so với Q1 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| R2 · Thô | 0/1 | 0/1 | 0/1 | 0 | 0 |
-| R2 · Sau lọc | 1/1 | 1/1 | 1/1 | 0 | 0 |
-| R4 · Thô | 0/1 | 0/1 | 0/1 | 0 | 0 |
-| R4 · Sau lọc | 1/1 | 1/1 | 1/1 | 0 | 0 |
+| R2 · Thô | 0/2 | 1/2 | 0/2 | 0 | 1 |
+| R2 · Sau lọc | 2/2 | 2/2 | 2/2 | 0 | 0 |
+| R3 · Thô | 1/2 | 1/2 | 1/2 | 0 | 0 |
+| R3 · Sau lọc | 2/2 | 2/2 | 2/2 | 0 | 0 |
+| R4 · Thô | 1/2 | 1/2 | 1/2 | 0 | 0 |
+| R4 · Sau lọc | 2/2 | 2/2 | 2/2 | 0 | 0 |
 
 Cùng Q1, K1 tìm theo đoạn rồi gộp tối đa một kết quả mỗi cha, K2 thêm ngữ cảnh do người soạn viết. Mỗi mục giữ đầy đủ điều kiện. K1 có hai đoạn trùng hoàn toàn với K0 nên đọc lại hai vector đó. Bốn lần trùng Q0 dùng chung kết quả. Token và giá từng dòng chỉ tính lượt gửi mới. Bốn truy vấn dev được tính riêng trong tổng.
 
@@ -134,11 +160,11 @@ RRF thô tăng từ 6/8 lên 7/8 khi chuyển Q0 sang Q1. Dense sau ngưỡng đ
 
 | Thuật toán | P50 cục bộ (ms) | P95 cục bộ (ms) | Ngưỡng điểm | Chênh tối thiểu |
 | --- | ---: | ---: | ---: | ---: |
-| R1 | 0,633 | 1,761 | 0,158242 | 0,095739 |
-| R2 | 1,015 | 2,373 | 2,356780 | 1,863715 |
-| R3 | 2,149 | 5,854 | 0,643088 | 0,035063 |
-| R4 | 2,576 | 6,889 | 0,032787 | 0,032787 |
-| R5 | 2,882 | 7,710 | 0,546822 | 0,074809 |
+| R1 | 0,383 | 0,550 | 0,158242 | 0,095739 |
+| R2 | 0,548 | 0,993 | 2,356780 | 1,863715 |
+| R3 | 1,252 | 1,931 | 0,643088 | 0,035063 |
+| R4 | 1,454 | 2,270 | 0,032787 | 0,032787 |
+| R5 | 1,650 | 2,430 | 0,546822 | 0,074809 |
 
 Thời gian cục bộ trên tám câu với vector có sẵn, gồm dựng chỉ mục nhỏ tại máy theo [cách đo](../scripts/vee_context/retrieve.py), tách khỏi mạng. Ngưỡng chọn bằng phân vị trên bốn câu dev, gồm ba ca dương và một ca âm. Không dùng làm ngưỡng phát hành.
 
@@ -228,29 +254,30 @@ Dấu mã đo `0ed0162bbab9387104054061dd49cec5c5849d534792944bf72da69a3475564c`
 
 | Tác vụ | Trần | Gửi | Hợp lệ | Vào | Ra | Suy luận | P50 ms | P95 ms | Quá 3 s | USD quy đổi |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| G1 · Hiểu | 48 | 16 | 0 | — | — | — | 10000,0 | 10016,0 | 12/16 | — |
-| G2 · Viết lại | 8 | 4 | 1 | 183* | 36* | — | 9984,0 | 10015,0 | 4/4 | 0,000273 |
+| G1 · Hiểu | 48 | 32 | 5 | 2931* | 369* | — | 10000,0 | 10016,0 | 28/32 | 0,003584 |
+| G2 · Viết lại | 8 | 8 | 2 | 348* | 72* | — | 9984,0 | 10016,0 | 7/8 | 0,000532 |
 | G3 · Xếp lại | 6 | 0 | 0 | — | — | — | — | — | — | — |
 | G4a · Có nguồn | 8 | 8 | 1 | 232* | 84* | — | 10015,0 | 10016,0 | 8/8 | 0,000489 |
 | G4b · Thiếu thẻ | 4 | 4 | 0 | — | — | — | 10000,0 | 10031,0 | 4/4 | — |
-| Nhúng | 68 | 61 | 61 | 3830 | — | — | 515,0 | 625,0 | 0/61 | 0,000794 |
+| Nhúng | 68 | 62 | 62 | 3866 | — | — | 515,0 | 640,0 | 0/62 | 0,000802 |
 
-Đã gửi 32 lượt sinh, 61 vector mới hợp lệ. Lỗi gồm G1 · Hiểu · HTTP_503 × 6, G1 · Hiểu · TIMEOUT × 10, G2 · Viết lại · TIMEOUT × 3, G4a · Có nguồn · TIMEOUT × 7, G4b · Thiếu thẻ · TIMEOUT × 4. Tổng có biên nhận là 4245 token đầu vào, 120 token đầu ra. Dấu `*` chỉ số đo một phần. Không cộng token suy luận lần nữa. Dấu — chỉ thiếu mẫu số, không áp dụng hoặc không có báo cáo. Timeout sau khi gửi được cách ly ở `UNKNOWN_SENT`. P95 có timeout là giá trị bị giới hạn ở thời hạn chờ.
+Đã gửi 52 lượt sinh, 62 vector mới hợp lệ. Lỗi gồm G1 · Hiểu · BAD_SPAN × 1, G1 · Hiểu · HTTP_503 × 6, G1 · Hiểu · TIMEOUT × 20, G2 · Viết lại · HTTP_503 × 1, G2 · Viết lại · TIMEOUT × 5, G4a · Có nguồn · TIMEOUT × 7, G4b · Thiếu thẻ · TIMEOUT × 4. Tổng có biên nhận là 7377 token đầu vào, 525 token đầu ra. Dấu `*` chỉ số đo một phần. Không cộng token suy luận lần nữa. Dấu — chỉ thiếu mẫu số, không áp dụng hoặc không có báo cáo. Timeout sau khi gửi được cách ly ở `UNKNOWN_SENT`. P95 có timeout là giá trị bị giới hạn ở thời hạn chờ.
 
-Tỷ lệ phản hồi sinh qua kiểm là 2/32 (6,2%), khoảng Wilson 95% [1,7% tới 20,1%]. Trong đó có 2/2 lượt quá 3 giây, nhanh nhất 6828 ms và chậm nhất 8047 ms. Cộng thời gian nhúng truy vấn Q1 với sinh G4a và kiểm phản hồi trên 8 lượt, P50 là 10531,0 ms và P95 là 10671,0 ms, 8/8 quá 3 giây. Đây là tổng thời gian hai bước đã ghi riêng, chưa gồm xếp hạng, hàng đợi, giới hạn tần suất và trình duyệt.
+Tỷ lệ phản hồi sinh qua kiểm là 8/52 (15,4%), khoảng Wilson 95% [8,0% tới 27,5%]. Trong đó có 8/8 lượt quá 3 giây, nhanh nhất 6828 ms và chậm nhất 9985 ms. Cộng thời gian nhúng truy vấn Q1 với sinh G4a và kiểm phản hồi trên 8 lượt, P50 là 10531,0 ms và P95 là 10671,0 ms, 8/8 quá 3 giây. Đây là tổng thời gian hai bước đã ghi riêng, chưa gồm xếp hạng, hàng đợi, giới hạn tần suất và trình duyệt.
 
 | Ngày hạn mức (Thái Bình Dương) · nhóm | Lượt sinh | Hợp lệ | Hết giờ | HTTP 503 | Lỗi khác | Lượt nhúng |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2026-12-27 · A | 20 | 0 | 14 | 6 | 0 | 60 |
 | 2026-12-27 · B | 12 | 2 | 10 | 0 | 0 | 1 |
+| 2026-12-28 · A | 20 | 6 | 12 | 1 | 1 | 1 |
 
 Mốc [đặt lại hạn mức của Google](https://ai.google.dev/gemini-api/docs/rate-limits) là nửa đêm Thái Bình Dương. Ở ngày đo, mốc này tương ứng 15 giờ Việt Nam. [Sổ dùng chung](../scripts/vee_context/ledger.py) giữ trần 20 lượt sinh mỗi ngày cho dự án đang dùng, gồm cả lỗi và lượt không rõ kết quả. Mã `FREE_DAY_LIMIT` là tín hiệu hết phần hạn mức theo sổ ở máy, tách riêng với mã lỗi của lần gửi cuối. Google [phân biệt 429 và 503](https://ai.google.dev/gemini-api/docs/troubleshooting). HTTP 503 ghi nhận dịch vụ không sẵn sàng tại lần gọi đó. Với các lượt hết 10 giây, [adapter](../backend/app/vee/gemini.py) đã đóng kết nối trước khi nhận đủ phản hồi. Biên nhận chưa tách thời gian kết nối, chờ byte đầu và đọc nội dung. Chưa thể quy nguyên nhân cho kích thước prompt, nhà mạng hay thời gian suy luận.
 
 Nhóm A dùng khóa đã kiểm trực tiếp trên AI Studio. Chủ dự án sau đó chỉ định một khóa khác, xác nhận Free tier và cho dùng ở nhóm B. Khi chủ gửi lại khóa của A, Studio hiển thị 8/20 lượt sinh và 644/1.000 lượt nhúng cho dự án A. Sổ cũ đã tính gộp 20 lượt sinh ở hai nhóm nên dừng sớm. [Bản đối soát](../scripts/vee_context/quota-release.json) kiểm lại sau hơn ba giờ, khóa số Studio làm điểm bắt đầu và cộng tất cả yêu cầu mới của A. Số nhúng của Studio gồm cả hoạt động ngoài đợt. Hai nhóm chỉ dùng để đối soát lượt, không suy ra hai hạn mức độc lập hoặc so chất lượng hai khóa.
 
-Dấu của 81 yêu cầu trước đối soát giữ nguyên `fd4325c0d7fde9005401fe01feaabe38738aae9fdc929165d9f4f6b151f4f712`, gồm 61 lượt nhúng và 20 lượt sinh. Mốc điểm trước đối soát là `becf2dae84c3785cdbf444eec0d3fbd94be4f52469ea97dc8934fe892dccfd6e`. Không đổi số giữ chỗ toàn đợt, danh sách được phép gửi, thuật toán, ngưỡng hoặc dữ liệu. Khi số đo trên Studio tăng từ 8 lên 17/20, sổ của A cũng tăng đúng chín lượt. Mọi lần chạy sau khi đối soát tiếp tục trên A. Mỗi yêu cầu ra ngoài có mã riêng duy nhất trong cùng sổ.
+Dấu của 81 yêu cầu trước đối soát giữ nguyên `fd4325c0d7fde9005401fe01feaabe38738aae9fdc929165d9f4f6b151f4f712`, gồm 61 lượt nhúng và 20 lượt sinh. Mốc điểm trước đối soát là `becf2dae84c3785cdbf444eec0d3fbd94be4f52469ea97dc8934fe892dccfd6e`. Không đổi số giữ chỗ toàn đợt, danh sách được phép gửi, thuật toán, ngưỡng hoặc dữ liệu. Studio hiển thị đỉnh trong 28 ngày. Trước mốc đổi ngày, đỉnh lượt sinh lần lượt là 8, 17 và 20 trên 20, khớp sổ của A ở ba lần đối chiếu. Đỉnh này không phải số dùng riêng của ngày kế tiếp. Mọi lần chạy sau khi đối soát tiếp tục trên A. Mỗi yêu cầu ra ngoài có mã riêng duy nhất trong cùng sổ.
 
-Quy đổi phần đã biết theo [Gemini 3.6 Flash](https://ai.google.dev/gemini-api/docs/models/gemini-3.6-flash#pricing) và [Embedding 2](https://ai.google.dev/gemini-api/docs/models/gemini-embedding-2#pricing) là **0,001556 USD**, làm tròn lên theo từng lượt tới micro-USD. Giá chuẩn dùng đến hết ngày 31/12/2026 là 0,75 USD cho một triệu token vào, 3,75 USD cho một triệu token ra và 0,20 USD cho một triệu token văn bản nhúng. Theo tổng token trước khi làm tròn từng lượt là 0,00152725 USD. Có 30 lượt thiếu số đo, vẫn giữ 0,144675 USD giá trị dự phòng theo bảng giá. Không suy ra tiền đã trả. Trần chi trả là **0 USD**. Giá tham khảo G1 trên một cặp đúng chưa xác định. Số đo từng cặp và từng nhánh có trong `allocation` ở máy, phân bổ đầu vào trùng cho lần đầu.
+Quy đổi phần đã biết theo [Gemini 3.6 Flash](https://ai.google.dev/gemini-api/docs/models/gemini-3.6-flash#pricing) và [Embedding 2](https://ai.google.dev/gemini-api/docs/models/gemini-embedding-2#pricing) là **0,005407 USD**, làm tròn lên theo từng lượt tới micro-USD. Giá chuẩn dùng đến hết ngày 31/12/2026 là 0,75 USD cho một triệu token vào, 3,75 USD cho một triệu token ra và 0,20 USD cho một triệu token văn bản nhúng. Theo tổng token trước khi làm tròn từng lượt là 0,00537520 USD. Có 43 lượt thiếu số đo, vẫn giữ 0,202703 USD giá trị dự phòng theo bảng giá. Không suy ra tiền đã trả. Trần chi trả là **0 USD**. Giá tham khảo G1 trên một cặp đúng chưa xác định. Số đo từng cặp và từng nhánh có trong `allocation` ở máy, phân bổ đầu vào trùng cho lần đầu.
 
 ## Phạm vi kiểm thử và quyết định
 
@@ -263,7 +290,13 @@ Quy đổi phần đã biết theo [Gemini 3.6 Flash](https://ai.google.dev/gemi
 | SC-007 · tri thức và căn cứ | Chưa đủ bằng chứng. Recall Dense 7/8 ở K0 Q1, chưa có phép đo thẻ chính với kho 005 và chưa có lời AI hiển thị thực tế. |
 | SC-008 · sáu khoảng trống | Đã kiểm các cặp điều kiện và chỉ rõ phần thiếu. Không cấp quyền phát hành cho bản nháp. |
 
-Trên mã ban đầu `100c08e` với localhost, PostgreSQL thử và Chromium, 956/956 ca đạt trong 2.012,94 giây. G2 đạt 52/52, G3 đạt 894/894, G4 đạt 10/10. Bộ đếm pytest ghi một cảnh báo, tùy chọn `--disable-warnings` ẩn chi tiết. Đã đối chiếu đủ mã ca và kết quả chuẩn bị, thực thi, thu dọn của từng ca. 56 ca C04–C05 đã kiểm riêng cũng nằm trong 956 ca này. Node đạt 23/23 sau khi trỏ Python của phép kiểm HTTPS về môi trường backend. TypeScript, Vite, Ruff, 42 tệp tham chiếu, đáp án OR24, hai đặc tả OpenAPI và 10/10 ca tự kiểm CI đều đạt. Các ca giả lập chỉ kiểm hợp đồng. [CI đầu](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52212589983) đạt G1–G4. Đã so 956/956 mã ca và 8 nhóm dấu, gồm 234 tệp tại SHA đó. [Danh sách CI](../scripts/ci_cases.json) sau sửa sổ giữ nguyên cả 956 ca và bổ sung 13 ca đối soát, gồm ngày mới, số Studio, khóa dự án, trùng yêu cầu, đổi bản và dừng khi nhận 429. Tập C04–C05 đạt riêng 69/69 ca với cảnh báo được xem như lỗi. Sau khi sửa hạn mức, 969/969 ca qua trên localhost trong 1.355,02 giây, gồm 52 G2, 907 G3 và 10 G4. Đã so đủ mã ca và cả ba giai đoạn bằng PostgreSQL thử. Bộ kiểm đầy đủ ghi một `UnsupportedFieldAttributeWarning` của Pydantic trong `test_vee_revision.py`. Khi tách riêng tệp này với `-W always`, 28/28 ca đạt và không lặp lại cảnh báo. Thay đổi danh sách và workflow cần rà độc lập theo [D10](../specs/operations/001-operations-acceptance/vee-ci.md).
+Trên mã ban đầu `100c08e` với localhost, PostgreSQL thử và Chromium, 956/956 ca đạt trong 2.012,94 giây. G2 đạt 52/52, G3 đạt 894/894, G4 đạt 10/10. Bộ đếm pytest ghi một cảnh báo, tùy chọn `--disable-warnings` ẩn chi tiết. Đã đối chiếu đủ mã ca và kết quả chuẩn bị, thực thi, thu dọn của từng ca. 56 ca C04–C05 đã kiểm riêng cũng nằm trong 956 ca này. Node đạt 23/23 sau khi trỏ Python của phép kiểm HTTPS về môi trường backend. TypeScript, Vite, Ruff, 42 tệp tham chiếu, đáp án OR24, hai đặc tả OpenAPI và 10/10 ca tự kiểm CI đều đạt. Các ca giả lập chỉ kiểm hợp đồng. [CI đầu](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52212589983) đạt G1–G4. Đã so 956/956 mã ca và 8 nhóm dấu, gồm 234 tệp tại SHA đó. [Danh sách CI](../scripts/ci_cases.json) sau sửa sổ giữ nguyên cả 956 ca và bổ sung 13 ca đối soát, gồm ngày mới, số Studio, khóa dự án, trùng yêu cầu, đổi bản và dừng khi nhận 429. Tập C04–C05 đạt riêng 69/69 ca với cảnh báo được xem như lỗi.
+
+Sau khi sửa hạn mức, 969/969 ca qua trên localhost trong 1.355,02 giây, gồm 52 G2, 907 G3 và 10 G4. Đã so đủ mã ca và cả ba giai đoạn bằng PostgreSQL thử. Bộ kiểm đầy đủ ghi một `UnsupportedFieldAttributeWarning` của Pydantic trong `test_vee_revision.py`. Khi tách riêng tệp này với `-W always`, 28/28 ca đạt và không lặp lại cảnh báo.
+
+Kiểm riêng việc tạo hai trình khách FastAPI cho thấy 2 cảnh báo trong 16 lần khởi tạo song song và 0 cảnh báo trong 32 lần khởi tạo tuần tự. Đã chuyển việc khởi tạo ra trước điểm đồng bộ trong ba ca sửa, AUTO_MISS và EXPLAIN. Giữ hai yêu cầu đồng thời và yêu cầu một mã 200, một mã 409. Lần kiểm cuối trên localhost đổi riêng cảnh báo này thành lỗi với `-W error::pydantic.warnings.UnsupportedFieldAttributeWarning`. Đạt 969/969 ca trong 1.454,21 giây, không còn cảnh báo. Không gọi Gemini trong bộ hồi quy.
+
+[CI đối soát](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52249000131) đạt G1–G4 trên `e2868e7`. Đối chiếu 969 mã ca, 24 tình huống OR (21 qua HTTP, 2 ở mức luật và 1 hợp đồng), 8 nhóm dấu và 236 tệp đúng SHA. Thay đổi danh sách và workflow cần rà độc lập theo [D10](../specs/operations/001-operations-acceptance/vee-ci.md).
 
 Ưu tiên tiếp theo là sửa hiểu câu nhắc và vai người nói trên tập dev khác, kiểm riêng chi phí chờ trước khi nhận phản hồi Gemini và tăng số ca âm khó cho hiệu chỉnh. Chưa đổi ngưỡng, model, thời hạn chờ hay quyền vận hành dựa vào dữ liệu đã mở.
 
@@ -271,5 +304,5 @@ Trên mã ban đầu `100c08e` với localhost, PostgreSQL thử và Chromium, 9
 
 - [Hướng dẫn và điều kiện](../specs/agent/001-agent-orchestration/context-v2/quickstart.md) · [Hợp đồng](../specs/agent/001-agent-orchestration/context-v2/contracts/rag-gemini.md) · [Bộ chấm](../scripts/vee_context/measure.py). Chỉ chạy `status` và `report` để kiểm kết quả đã có. Toàn bộ đầu vào, nhãn, vector, sổ và biên nhận riêng giữ ngoài Git. Không thể tái tạo tập kín từ bản công khai.
 - `ctx-c04-261228-a` dùng đề `d7c27a4aa9ae3d26db71908afcbfcef9acdc651356533544190a8bdc052af95c`. Dấu điểm `d9b71bfe78e7430b715437b8eb4b780899b195454eb21402feed40d31ef55ffd`.
-- `ctx-c05-261228-a` khóa mã ban đầu `7786365`, bổ sung bộ đếm theo dự án ở bản `f08d7827b1b9`, cấu hình thử riêng với `gemini-3.6-flash` bản `3.6-flash-07-2026` và `gemini-embedding-2` bản `2`, 768 chiều. Thông tin model lấy qua Models API trước khi gọi. Khi phản hồi có bản riêng thì kiểm lại. Cam kết `c8797060511fb925139dba53bea36e59512a8aaf59a1030c034e68c26548fc5d`. Dấu sổ tại lúc chấm `7fb313d25702c34626d8b4aae2c63320c3b450cce68f0ec2d333d95f6475a61f`. Dấu điểm `0a4c26a8ecc1acdb965c1cb2fe4727bceacf489c4bfcd6f8400a3889c79993b0`.
+- `ctx-c05-261228-a` khóa mã ban đầu `7786365`, bổ sung bộ đếm theo dự án ở bản `f08d7827b1b9`, cấu hình thử riêng với `gemini-3.6-flash` bản `3.6-flash-07-2026` và `gemini-embedding-2` bản `2`, 768 chiều. Thông tin model lấy qua Models API trước khi gọi. Khi phản hồi có bản riêng thì kiểm lại. Cam kết `c8797060511fb925139dba53bea36e59512a8aaf59a1030c034e68c26548fc5d`. Dấu sổ tại lúc chấm `dcad6400d7330c66541162f2108cd8ed7ff76fd922cfdf3d153633b3d3fe5845`. Dấu điểm `bbce41744319382585d5d0a51075163ce43095ac4bf16f544737369a865236d0`.
 - Không gọi lại 10 phiên V1 và Gemini cũ. Dấu trước/sau `ce4f77518db612170095f54595022cb71de2e17dbc4fad820498adc3d0e3a8f9`. Không có mock trong báo cáo LIVE. Không có tập kín đã phân xử độc lập, Cohen κ chưa tính được. Ghi nhận việc phục hồi từ cùng một sổ, không lấy yêu cầu cũ làm lượt mới.

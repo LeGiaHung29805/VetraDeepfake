@@ -120,10 +120,11 @@ def test_revoke_source_for_closed_session_and_deny_foreign_read(env):
 
 def test_concurrent_finalize_and_owner_withdraw(env):
     web, user, rid, path, checked = confirmed(env)
+    # Initialize FastAPI routes serially. Only the two requests should race.
+    tabs = (client(env), client(env))
     sync = Barrier(2)
 
-    def finish():
-        tab = client(env)
+    def finish(tab):
         tab.cookies.update(web.cookies)
         sync.wait(timeout=8)
         return tab.post(
@@ -133,7 +134,7 @@ def test_concurrent_finalize_and_owner_withdraw(env):
         ).status_code
 
     with ThreadPoolExecutor(max_workers=2) as threads:
-        results = list(threads.map(lambda _: finish(), range(2)))
+        results = list(threads.map(finish, tabs))
     assert sorted(results) == [200, 409]
     accepted = view(web, path)
     assert accepted["explanation"]["status"] == "READY"

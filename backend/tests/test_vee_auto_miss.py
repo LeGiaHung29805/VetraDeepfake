@@ -268,10 +268,11 @@ def test_q10_controls(env, monkeypatch, mode):
 def test_two_tabs_pending_progress(env, monkeypatch, queue):
     pending, dispatch = queue
     web, user, rid, path, state = setup_auto(env, monkeypatch, "SCREEN_GAP")
+    # Initialize FastAPI routes serially. Only the two requests should race.
+    tabs = (client(env), client(env))
     barrier = Barrier(2)
 
-    def compete(_):
-        tab = client(env)
+    def compete(tab):
         tab.cookies.update(web.cookies)
         barrier.wait(timeout=10)
         return tab.post(
@@ -281,7 +282,7 @@ def test_two_tabs_pending_progress(env, monkeypatch, queue):
         )
 
     with ThreadPoolExecutor(max_workers=2) as pool:
-        results = list(pool.map(compete, range(2)))
+        results = list(pool.map(compete, tabs))
     assert sorted(x.status_code for x in results) == [200, 409]
     assert len(pending) == 1
     current = web.get(path).json()

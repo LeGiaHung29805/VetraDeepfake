@@ -163,16 +163,17 @@ def test_rollback_race_and_replay_after_change(env, monkeypatch):
             == 503
         )
     assert web.get(path).json()["context"] == done["context"]
+    # Initialize FastAPI routes serially. Only the two requests should race.
+    tabs = (client(env), client(env))
     barrier = Barrier(2)
 
-    def change(data):
-        browser = client(env)
+    def change(browser, data):
         browser.cookies.update(web.cookies)
         barrier.wait(timeout=10)
         return browser.post(uri, headers=auth_headers(user), json=data)
 
     with ThreadPoolExecutor(max_workers=2) as pool:
-        results = list(pool.map(change, commands))
+        results = list(pool.map(change, tabs, commands))
     assert sorted(r.status_code for r in results) == [200, 409]
     winner = next(i for i, r in enumerate(results) if r.status_code == 200)
     first = results[winner].json()
