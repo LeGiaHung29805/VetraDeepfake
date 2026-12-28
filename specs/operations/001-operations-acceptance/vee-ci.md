@@ -10,10 +10,12 @@
 |---|---|
 | G1 | Kiểm tài liệu 001, bảng OR-A01–28, đáp án 24 ca theo digest từ `b93113c`, tham chiếu gốc, schema, Ruff, CG01–08, build frontend và bốn bộ Node. Xuất lại OpenAPI trong thư mục tạm, so nội dung JSON kể cả tệp thiếu hoặc mới, bỏ qua thứ tự khóa |
 | G2 | [Danh sách kiểm](../../../scripts/ci_vee.py) gồm tests/contracts, migration, danh tính, nền HTTP, quyền, kho và thời hạn lưu. Chạy tuần tự với schema riêng. Phạm vi chưa bao gồm toàn bộ test backend hoặc trình chạy riêng của Windows |
-| G3 | Chạy các tệp test_vee*.py trừ *_benchmark.py. Kiểm đủ A1–F4 theo khóa. Phân biệt E2/E4 tầng luật, C4 tầng hợp đồng và các ca HTTP. Việc chặn C4 ở HTTP/UI phải được ghi riêng. F4 đạt khi chặn đúng lời sai |
+| G3 | Chạy các tệp `test_vee*.py` trừ `*_benchmark.py` và [kiểm C04–C05](../../../scripts/vee_context/) bằng `test_*.py` cục bộ. CI không cấp khóa hay gọi Gemini. Kiểm đủ A1–F4 theo khóa. Phân biệt E2/E4 tầng luật, C4 tầng hợp đồng và các ca HTTP. Việc chặn C4 ở HTTP/UI phải được ghi riêng. F4 đạt khi chặn đúng lời sai |
 | G4 | Chạy [test_browser.py](../../../backend/tests/test_browser.py) với máy chủ HTTPS thử, Playwright và Chromium do phiên bản khóa cài. Không suy kết quả của mọi thiết bị chỉ từ một trình duyệt |
 
 **Kiểm cục bộ** · Ngày 27/12/2026, `python -m unittest scripts.ci_test` đạt 8/8 [ca tự kiểm](../../../scripts/ci_test.py), gồm đổi phạm vi, mất hoặc lặp ca, sai vai trò, sai đáp án hoặc SHA, lọc dữ liệu cấm, biên P95, kỳ vọng F4 và đảo nguồn D2 bằng bộ kiểm thật. Đã kiểm Ruff, phân tích YAML, cú pháp Bash và so OpenAPI tạm. CG06 dùng mẫu dựng để kiểm ngưỡng. Chưa dùng kết quả này làm số đo độ trễ hay thử lỗi toàn bộ GitHub Actions.
+
+**Phạm vi C04–C05** · Giữ 900 ca từ mốc C01–C03, bổ sung 14 ca căn cứ và 42 ca thử cục bộ vào G3. [Bản kê](../../../scripts/ci_cases.json) có 956 ca, gồm 52 G2, 894 G3 và 10 G4. Cần rà độc lập thay đổi phạm vi và đối chiếu từng mã kiểm với artifact của đúng SHA.
 
 **Kết quả runner** · Chờ SHA sau push và kết quả G1–G4. [Bản kê](../../../scripts/ci_cases.json) ghi số ca và hash tập khóa từng tệp. Đối chiếu bằng `python -m scripts.ci_vee inventory` tại gốc repo trong môi trường backend đã khóa. Lệnh chỉ thu danh sách, không chạy ca. Ghi nhận khác biệt trước khi xét cập nhật chuẩn độc lập.
 

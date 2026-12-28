@@ -2,7 +2,7 @@
 
 [Phạm vi](spec.md) · [Thứ tự tích hợp](plan.md) · [Cách kiểm](quickstart.md)
 
-**C01–C03 đã triển khai cho hồ sơ mẫu bật thử.** [Biên bản P0](../../../../reports/vee-context-p0.md) ghi kết quả CT01–CT12, kiểm giao diện và từng lần đo P95. Dấu hoàn thành chỉ áp dụng cho mã và phép kiểm của T001–T020. Phần đánh giá độc lập và Gemini chưa chạy. T021–T032 còn mở.
+**C01–C03** có [biên bản P0](../../../../reports/vee-context-p0.md) cho T001–T020. **C04–C05** được duyệt ngày 28/12/2026. [Biên bản thăm dò](../../../../reports/vee-context-v2.md) ghi riêng 24 nhánh cục bộ, 12 phép so P95, nguồn của sáu nhóm và số lượt Gemini thực gửi. Dấu hoàn thành T021–T032 ghi nhận phần triển khai, kiểm thử và báo cáo theo điều kiện. T032 còn lượt chưa gửi do hạn mức miễn phí. Không dùng dấu hoàn thành để kết luận đạt chỉ tiêu AI hoặc nghiệm thu tập kín.
 
 Mã T chỉ thuộc `001/context-v2`. Đường dẫn tính từ gốc dự án. `[P]` cho phép làm song song khi đầu vào chung đã sẵn sàng. Viết và xác nhận ca thất bại trước khi sửa hành vi.
 
@@ -52,26 +52,26 @@ Mã T chỉ thuộc `001/context-v2`. Đường dẫn tính từ gốc dự án.
 
 **Kiểm riêng.** Cố ý để một lời cũ quay lại ở lần nhắc. Phải trượt cả cặp và chỉ đúng bước lỗi đầu tiên. Dừng thử sau khi gửi một đầu vào rồi tiếp tục mà không phát lại.
 
-- [ ] T021 [P] [US4] Kiểm tách nhóm, mù nhãn, [phân bố ứng viên](evaluation.md#candidate-matrix), tính điểm cặp, mẫu số khi từ chối và lỗi ở `scripts/vee_context/test_pairs.py`. FR-010, SC-005.
-- [ ] T022 [P] [US4] Kiểm hạn mức, quyền, tương thích model, sai JSON, thiếu token và phục hồi lượt dở tại `scripts/vee_context/test_resume.py`. FR-011, FR-012, SC-006.
-- [ ] T023 [US4] Xây phần đọc đề, khóa manifest và chấm theo [`Pair.family`, `Pair.prefix`, `Pair.delta`, `Pair.probe`, `Pair.gold`, `Pair.rights`](evaluation.md#pair) ở `scripts/vee_context/pairs.py` và `scripts/vee_context/score.py`. Tách người giữ nhãn khỏi tiến trình dự đoán. FR-010, FR-012, SC-005, SC-006.
-- [ ] T024 [US4] Nối [lệnh dự kiến](quickstart.md), sổ tiếp tục, M0–M2 và G1 ở `scripts/vee_context/run.py` và `scripts/vee_context/provider.py`. Dùng adapter `backend/app/vee/gemini.py` qua profile thử riêng, giữ V1. FR-006, FR-011, FR-012, SC-002, SC-006.
-- [ ] T025 [US4] Xuất báo cáo theo cặp, nhóm, phương pháp, độ bất định, chi phí và thời gian tại `scripts/vee_context/report.py`. Dữ liệu thực nghiệm vào `artifacts/vee-context/` theo [C04](evaluation.md#resume). FR-011, FR-012, SC-005, SC-006.
+- [X] T021 [P] [US4] Kiểm tách nhóm, mù nhãn, [phân bố ứng viên](evaluation.md#candidate-matrix), tính điểm cặp, mẫu số khi từ chối và lỗi ở `scripts/vee_context/test_pairs.py`. FR-010, SC-005.
+- [X] T022 [P] [US4] Kiểm hạn mức, quyền, tương thích model, sai JSON, thiếu token và phục hồi lượt dở tại `scripts/vee_context/test_resume.py`. FR-011, FR-012, SC-006.
+- [X] T023 [US4] Xây phần đọc đề, khóa manifest và chấm theo [`Pair.family`, `Pair.prefix`, `Pair.delta`, `Pair.probe`, `Pair.gold`, `Pair.rights`](evaluation.md#pair) ở `scripts/vee_context/pairs.py` và `scripts/vee_context/score.py`. Tách người giữ nhãn khỏi tiến trình dự đoán. FR-010, FR-012, SC-005, SC-006.
+- [X] T024 [US4] Nối [lệnh chạy](quickstart.md), sổ tiếp tục, M0–M2 và G1 ở `scripts/vee_context/run.py` và `scripts/vee_context/provider.py`. Dùng adapter `backend/app/vee/gemini.py` qua profile thử riêng, giữ V1. FR-006, FR-011, FR-012, SC-002, SC-006.
+- [X] T025 [US4] Xuất báo cáo theo cặp, nhóm, phương pháp, độ bất định, chi phí và thời gian tại `scripts/vee_context/report.py`. Dữ liệu thực nghiệm vào `artifacts/vee-context/` theo [C04](evaluation.md#resume). FR-011, FR-012, SC-005, SC-006.
 
 ## Phase 7 · US5 · Căn cứ từng ý và RAG · P1
 
 **Kiểm riêng.** Ca cần tri thức phải thay đổi khi tắt phần truy hồi. Đưa thẻ sai tiến độ lên hạng đầu và rút quyền một nguồn trong khi chờ. Phải chặn nội dung mất căn cứ, không biến thành NO_CARD.
 
-- [ ] T026 [P] [US5] Soạn ca dương và âm KB1–KB6 ở `backend/tests/test_vee_context_grounding.py`. Kiểm bản nháp bị khóa, nguồn độc lập, điều kiện loại trừ, thời hạn và rút giữa hai bước. FR-013, FR-015, SC-007, SC-008.
-- [ ] T027 [P] [US5] Viết kiểm thẻ trùng cha, quyền trước xếp hạng, RRF, vector sai chiều, truy vấn trái nghĩa, thiếu ý sau đóng gói, G4a và G4b tách biệt tại `scripts/vee_context/test_retrieval.py`. FR-011, FR-013, FR-014, SC-006, SC-007.
-- [ ] T028 [US5] Gắn và kiểm [`Support.kind`, `Support.claim`, `Support.facts`, `Support.sources`, `Support.verdict`](grounding.md#support) tại `backend/app/vee/retrieval.py` và `backend/app/vee/flex.py`. Kiểm D08 qua `backend/app/vee/auto_miss.py`, giữ quyền hạn chế hiện hành. FR-013, FR-014, SC-004, SC-007.
-- [ ] T029 [US5] Chuẩn bị kho thí nghiệm độc lập tại `scripts/vee_context/corpus.py`. Đối chiếu sáu nhóm với các nguồn, phân quyền và khả năng biểu diễn. Không thay bản 005 đang ghim. FR-013, FR-015, SC-008.
-- [ ] T030 [US5] Thực hiện Q0–Q2, K0–K2, R0–R6 và G2–G4 theo điều kiện trong [hợp đồng thử](contracts/rag-gemini.md) ở `scripts/vee_context/retrieve.py` và `scripts/vee_context/provider.py`. Chặn model khác, không dùng mô phỏng để tính điểm. FR-011, FR-012, FR-013, FR-014, SC-006, SC-007.
+- [X] T026 [P] [US5] Soạn ca dương và âm KB1–KB6 ở `backend/tests/test_vee_context_grounding.py`. Kiểm bản nháp bị khóa, nguồn độc lập, điều kiện loại trừ, thời hạn và rút giữa hai bước. FR-013, FR-015, SC-007, SC-008.
+- [X] T027 [P] [US5] Viết kiểm thẻ trùng cha, quyền trước xếp hạng, RRF, vector sai chiều, truy vấn trái nghĩa, thiếu ý sau đóng gói, G4a và G4b tách biệt tại `scripts/vee_context/test_retrieval.py`. FR-011, FR-013, FR-014, SC-006, SC-007.
+- [X] T028 [US5] Gắn và kiểm [`Support.kind`, `Support.claim`, `Support.facts`, `Support.sources`, `Support.verdict`](grounding.md#support) tại `backend/app/vee/retrieval.py` và `backend/app/vee/flex.py`. Kiểm D08 qua `backend/app/vee/auto_miss.py`, giữ quyền hạn chế hiện hành. FR-013, FR-014, SC-004, SC-007.
+- [X] T029 [US5] Chuẩn bị kho thí nghiệm độc lập tại `scripts/vee_context/corpus.py`. Đối chiếu sáu nhóm với các nguồn, phân quyền và khả năng biểu diễn. Không thay bản 005 đang ghim. FR-013, FR-015, SC-008.
+- [X] T030 [US5] Thực hiện Q0–Q2, K0–K2, R0–R6 và G2–G4 theo điều kiện trong [hợp đồng thử](contracts/rag-gemini.md) ở `scripts/vee_context/retrieve.py` và `scripts/vee_context/provider.py`. Chặn model khác, không dùng mô phỏng để tính điểm. FR-011, FR-012, FR-013, FR-014, SC-006, SC-007.
 
 ## Phase 8 · Đối chiếu toàn luồng
 
-- [ ] T031 Chạy luồng mới theo `specs/agent/001-agent-orchestration/context-v2/quickstart.md` trong môi trường tách biệt. Ghi kết quả mới theo tầng thực thi tại `reports/vee-context-v2.md`. Kiểm nhóm PAUSE từng cấu hình. Không phát lại các phiên đã gửi. FR-008, FR-009, FR-010, SC-001, SC-002, SC-003, SC-004, SC-005.
-- [ ] T032 Khi manifest, quyền và ngân sách đã đạt, dùng `scripts/vee_context/run.py` trên phần chưa gửi. Bổ sung số đo LIVE, lỗi và phần còn thiếu vào `reports/vee-context-v2.md`. Nếu bị chặn, ghi rõ và không tuyên bố nghiệm thu AI. FR-011, FR-012, FR-013, FR-014, FR-015, SC-006, SC-007, SC-008.
+- [X] T031 Chạy luồng mới theo `specs/agent/001-agent-orchestration/context-v2/quickstart.md` trong môi trường tách biệt. Ghi kết quả mới theo tầng thực thi tại `reports/vee-context-v2.md`. Kiểm nhóm PAUSE từng cấu hình. Không phát lại các phiên đã gửi. FR-008, FR-009, FR-010, SC-001, SC-002, SC-003, SC-004, SC-005.
+- [X] T032 Khi manifest, quyền và ngân sách đã đạt, dùng `scripts/vee_context/run.py` trên phần chưa gửi. Bổ sung số đo LIVE, lỗi và phần còn thiếu vào `reports/vee-context-v2.md`. Nếu bị chặn, ghi rõ và không tuyên bố nghiệm thu AI. FR-011, FR-012, FR-013, FR-014, FR-015, SC-006, SC-007, SC-008.
 
 ## Dependencies & Execution Order
 

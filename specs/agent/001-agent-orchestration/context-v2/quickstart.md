@@ -67,26 +67,29 @@ Mỗi hàng là hai hội thoại tách biệt. Sau phần khác nhau, cả hai 
 Cặp CT01–CT12 tạo **12 tiền đề, 24 nhánh và 48 lượt quyết định**. Không phải bộ 24 ca OR cũ. Tách báo cáo theo tầng UI, API, hợp đồng và thử ngôn ngữ. Trường hợp không đi được trên UI không ghi là đã qua UI. Kèm biến thể trích dẫn, phủ định kép, hai lần sửa liên tiếp, cạnh tranh hai tab, khác chủ, xóa và gói tra vừa mất quyền trong [C03](contracts/revision.md). Các biến thể không được cộng vào 12 cặp chính để nâng tỷ lệ.
 
 
-## C04–C05 còn ở bước thiết kế
+## C04–C05 trên localhost
 
-**Điều kiện.** Dùng môi trường kiểm thử cục bộ của [backend](../../../../backend/RUNBOOK.md), dữ liệu tổng hợp mới, hai chủ hồ sơ giả thuộc tổ chức khác nhau và bản ghim có quyền. Không chạm dữ liệu đang phục vụ. Dưới đây là **giao diện lệnh đề nghị** cho [tasks](tasks.md). Module, bộ dữ liệu và cờ thử mới chưa được triển khai. Không chạy các lệnh này ở giai đoạn đọc.
-
-1. Từ gốc kho, dùng môi trường Python của dự án. Đặt tên lượt chưa từng dùng và kiểm đầu vào cục bộ. Không dùng bộ 12 cặp công khai làm nhãn kín. Bộ thử máy chủ có thể nhắc thẻ K, bộ thử có quyền gửi phải biên soạn độc lập, không chứa dữ liệu từ kho bị hạn chế.
-2. Đối chiếu CT01 thủ công trước. Chạy thử các đường cục bộ, đối chiếu quyền đọc/ghi và hai tab trên chính phiên giả. Chỉ tiếp tục nếu không lẫn chủ, không sai PAUSE, không ghi ngoài lệnh xác nhận và không còn lời cũ.
-3. Với làn Gemini, dùng một manifest khác chứa đúng các đầu vào tổng hợp được phép gửi, không có nhãn đáp án. Kiểm model, quyền, hạn dùng và dự toán trước khi bật. Tài khoản và ngân sách cần được cấp riêng. Nếu thiếu, trả BLOCKED cho làn thật.
-4. Khi gián đoạn, kiểm trạng thái và chỉ tiếp tục việc chưa phát. Mở bảng phân tích theo cặp và nguyên nhân lỗi, so đúng phạm vi mỗi làn.
+**Xem trước, không phát lại.** Dùng Python 3.12 trong môi trường backend tại gốc worktree thử nghiệm. [Biên bản](../../../../reports/vee-context-v2.md) công bố số tổng hợp. Đề, nhãn và sổ lượt chỉ ở máy thử. `report` đọc lại biên nhận, không khởi tạo Gemini. Mỗi báo cáo có hash riêng. Để bảo vệ quyền, chỉ chấm khi còn đúng bản mã, quyền và nguồn.
 
 ```powershell
-python -m scripts.vee_context.run plan --manifest artifacts/vee-context/local/manifest.json --run ctx-local-01
-python -m scripts.vee_context.run execute --run ctx-local-01 --lane local --only-unsent
-python -m scripts.vee_context.run plan --manifest artifacts/vee-context/lab/manifest.json --run ctx-lab-01
-python -m scripts.vee_context.run status --run ctx-lab-01
-python -m scripts.vee_context.run execute --run ctx-lab-01 --lane gemini --only-unsent
-python -m scripts.vee_context.run report --run ctx-lab-01
+python -m scripts.vee_context.run status --run ctx-c04-261228-a
+python -m scripts.vee_context.run report --run ctx-c04-261228-a
+python -m scripts.vee_context.run status --run ctx-c05-261228-a
+python -m scripts.vee_context.run report --run ctx-c05-261228-a
 ```
 
-`plan` chỉ kiểm tại máy và in dự toán, không phát yêu cầu. Tên trên chỉ minh họa. Khi tên đã có, đọc `status` và tiếp tục cùng manifest thay vì tạo lại. `execute` không gửi khi cờ hoặc quyền thiếu. `report` không gọi model. Mọi artifact nằm ngoài Git. Không nhập khóa API vào câu lệnh.
+**Đối chiếu mã không cần khóa.** Dùng `python -m pytest -q scripts/vee_context backend/tests/test_vee_context_grounding.py`. Không dùng kết quả kiểm thử này để tính điểm chất lượng AI. Đo độ trễ trên DB thử theo giao thức P0 với tên đo mới. Đừng dùng lại tên lượt đo đã có.
 
-**Đợt thăm dò có giới hạn.** Chọn 12 cặp tổng hợp mới theo cùng cấu trúc. G1 tối đa 48 phát ngôn quyết định. Chọn trước tám truy vấn đủ quyền cần kho để đo Q2 và G4a, sáu trong tám truy vấn có nhiều ứng viên cho G3 và bốn trường hợp thiếu thẻ đủ căn cứ để đo G4b theo [ma trận nguồn](evaluation.md#candidate-matrix). Tối đa 48 + 8 + 6 + 8 + 4 = 74 lời gọi sinh nếu đủ điều kiện và đến bước đó. Với K0 thử đầu bằng 12 mục tự soạn, tối đa 24 truy vấn Q0, 24 Q1 và 8 Q2, tổng không quá 68 đầu vào embedding trước gộp trùng. Cùng vector dùng chung giữa R3–R5 nếu khớp toàn bộ khóa. Không phát các lượt chưa cần, không mở rộng K1/K2 hoặc chiều khác trong cùng dự toán nếu không đủ hạn mức.
+### Khi chuẩn bị một đợt mới
 
-**Kết quả cần xem.** Bảng cho từng phương pháp có số lượt dự kiến, đã gọi, lỗi, cặp đúng, nhánh dùng lại dữ kiện cũ, thẻ đúng, ý đủ nguồn, P95, token và chi phí. Bảng lỗi cho biết lượt đầu tiên lệch và bản sửa/rút đã được xác nhận hay chưa. Khi một mục chỉ đạt ở tầng hợp đồng, đánh dấu rõ chưa kiểm UI. Chưa đủ nhãn hoặc thiếu model thì giữ trạng thái chưa kết luận.
+1. Đọc [quy tắc C04](evaluation.md). Soạn ca tổng hợp chưa dùng và khóa theo họ. Chạy CT01, kiểm chủ, sửa, rút, hai tab và PAUSE trên môi trường [backend thử](../../../../backend/RUNBOOK.md). Không đưa dữ liệu đang phục vụ vào bộ thử.
+2. Đặt đề tại `artifacts/vee-context/<tập>/inputs.json`, giữ nhãn ở `artifacts/vee-context/referee/<release>/gold.json`. Người giữ đề dùng [freeze_local](../../../../scripts/vee_context/controller.py) với quyền `local`. Dùng lệnh `plan --manifest <đường-dẫn-manifest> --run <tên-mới>` rồi `execute --run <tên-mới> --lane local --only-unsent` của `scripts.vee_context.run`. Đối chiếu `status` và `report`. Câu đã phải sửa tay vẫn trượt chỉ số hiểu.
+3. Làn Gemini của đợt này chỉ nhận **12 cặp thăm dò**. Dùng [freeze](../../../../scripts/vee_context/experiment.py) cho bản văn tự soạn được phép gửi. Mỗi nhánh có `ref`, hai `turns` độc lập gồm `utterance` và `targets`, cùng `withdrawn` chỉ để kiểm quyền ở máy. Đối chiếu khớp với bài tập đã cam kết. Chặn thay đổi văn bản, trạng thái hoặc bằng chứng. Không xuất mẫu TEST_R8, ID, nhãn, dữ kiện thật, lịch sử, bài giảng hay nguồn chưa được cấp quyền. Chạy `plan` trên manifest riêng trước khi mở cổng.
+4. Kiểm [Billing Tier](https://aistudio.google.com/api-keys) của đúng khóa và [hạn mức dự án](https://aistudio.google.com/rate-limit). Đợt này không sử dụng dự án trả phí. Bật `VETRA_CONTEXT_LAB=1` trong tiến trình thử với `VETRA_CONTEXT_TIER=FREE`, `VETRA_CONTEXT_VERIFIED_UTC` là mốc ISO đã đối chiếu trong 60 phút gần nhất, `VETRA_CONTEXT_VERIFIED_SUFFIX` là bốn ký tự cuối đã kiểm và `VETRA_CONTEXT_APPROVED_MANIFEST` là mã cam kết đã duyệt. Truyền `GEMINI_API_KEY` qua nơi giữ bí mật, không gõ khóa vào lệnh, log hay tệp. Các dấu xác nhận do người vận hành cấp sau khi kiểm tra. Biến môi trường và Models API không truy vấn hạng thanh toán. Nếu chủ khóa kiểm cột Billing Tier, ghi nhận bằng chứng của chủ kèm đợt được phép. Khi tiếp tục, đối chiếu lại đúng khóa, bằng chứng còn áp dụng, quyền và manifest. Phân biệt thời điểm đối chiếu với thời điểm chủ kiểm tra trên Studio. Nếu không xác minh được hoặc chủ thay đổi dự án thì dừng.
+5. Chỉ khi được mở đợt, dùng `execute --run <tên-đã-khóa> --lane gemini --only-unsent`. Dùng lại tên và manifest khi tiếp tục. Nếu bị chặn tại máy do hạn mức ngày, xác minh lại sau khi quota được làm mới. Nếu nhận HTTP 429, dừng gửi. Không đổi model, khóa, sổ hay tên để chạy lại. Nếu có `IN_FLIGHT` hoặc `UNKNOWN_SENT`, đối soát trước. Không xóa sổ SQLite để làm lại. Tạo `artifacts/vee-context/STOP` để đóng quyền sử dụng của phòng thử.
+
+### Phạm vi đợt đầu
+
+Mức chi trả 0 USD. G1 có 48 lượt, G2 và G4a tối đa 8 lượt mỗi loại, G3 tối đa 6 khi R4 xếp sai và G4b tối đa 4 khi đủ điều kiện. Giới hạn toàn đợt là 74 lượt sinh. Ưu tiên cặp trọn vẹn, đo riêng phần chưa chạy. K0, K1 và K2 cần 12, 22 và 12 vị trí, hai đoạn K1 giống nguyên mục K0 được dùng chung. Thêm 4 câu hiệu chỉnh, 4 Q0, 8 Q1, tối đa 8 Q2. Tổng tối đa 68 đầu vào nhúng khác nhau. Mỗi lần viết lại chỉ chọn một biến thể đã đăng ký. Các biến thể chưa được chọn không phát sinh lượt nhúng.
+
+Đọc hai bảng điểm song song. Một bảng giữ mẫu số đã đăng ký, bảng kia chỉ so các cặp mà hai phương pháp cùng được đo đủ. Khi chưa có hai người chấm độc lập hoặc chưa đủ số mẫu, kết luận dừng ở mức thăm dò.

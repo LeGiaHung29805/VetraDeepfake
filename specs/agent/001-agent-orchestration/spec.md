@@ -1,6 +1,6 @@
 # Agent 001 · Điều phối một phiên Vee
 
-**[C01–C05 · Mở rộng ngữ cảnh Vee V2](context-v2/spec.md)** · C01–C03 đã có chế độ thử cục bộ, tắt mặc định. [Hồ sơ minh họa](context-v2/quickstart.md) · [Kế hoạch](context-v2/plan.md) · [Công việc](context-v2/tasks.md).
+**[C01–C05 · Mở rộng ngữ cảnh Vee V2](context-v2/spec.md)** · C01–C03 đã có chế độ thử cục bộ, tắt mặc định. C04–C05 có [kết quả thăm dò](../../../reports/vee-context-v2.md). [Hồ sơ minh họa](context-v2/quickstart.md) · [Kế hoạch](context-v2/plan.md) · [Công việc](context-v2/tasks.md).
 
 **[Kiến trúc đã chốt](orchestrator.md#quyết-định-kiến-trúc)** · 001 giám sát ngay trong luồng điều phối Vee V2. Không tách Supervisor riêng. [Review bốn bước và các trường hợp D2](implementation-review.md).
 

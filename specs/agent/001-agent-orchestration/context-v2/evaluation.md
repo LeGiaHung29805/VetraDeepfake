@@ -2,7 +2,7 @@
 
 [P1 · FR-010–012 · SC-002–007](spec.md) · [Mười hai cặp duyệt](quickstart.md) · [Ngưỡng đang áp dụng](../../metrics.md) · [Quy trình đánh giá độc lập 007](../../007-agent-evaluation/independent.md)
 
-**Chưa chạy.** Thiết kế dùng một cặp làm đơn vị chính. Hai nhánh dùng tiền đề giống nhau, khác một thay đổi có chủ đích và kết thúc bằng chính câu nhắc lại đó. Một nhánh sai là cả cặp sai. Bắt buộc kiểm cả trường hợp đáp án cuối đúng nhưng cách gán dữ kiện trung gian sai.
+**Đã duyệt thăm dò ngày 28/12/2026.** [Biên bản](../../../../reports/vee-context-v2.md) phân biệt tập tổng hợp mới, tách khỏi lịch sử, với tập nghiệm thu hai người chấm. Chưa đủ điều kiện gắn `INDEPENDENT`. Thiết kế dùng một cặp làm đơn vị chính. Hai nhánh dùng tiền đề giống nhau, khác một thay đổi có chủ đích và kết thúc bằng chính câu nhắc lại đó. Một nhánh sai là cả cặp sai. Bắt buộc kiểm cả trường hợp đáp án cuối đúng nhưng cách gán dữ kiện trung gian sai.
 
 <a id="pair"></a>
 

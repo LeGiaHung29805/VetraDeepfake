@@ -10,18 +10,18 @@
 |---|---|---|
 | V2 cục bộ | Ảnh hiện hành của chủ tại dịch vụ Vee, câu ngắn đã lọc và kho 005 ghim đúng quyền | Luật, chọn tay, thẻ và đường dự phòng đã duyệt. Không gọi Gemini bằng nội dung hồ sơ, kể cả để tạo vector. |
 | Thử thuật toán tại máy | Ca tổng hợp, bộ hồi quy và kho hợp lệ cho từng mục đích | Kết quả thử riêng. Không chuyển quyền dùng nội bộ thành quyền xuất. |
-| Thử thật qua Gemini sau duyệt | Chỉ bộ tổng hợp mới đã duyệt gửi cho đúng nhà cung cấp, đúng mục đích, theo danh sách hash từng đầu vào, câu truy vấn và đoạn tri thức. Dùng vai giả, nhãn tạm, văn bản tự soạn, không có dữ liệu cá nhân. | Mỗi lời gọi chỉ cho một nhiệm vụ. Mã kết quả và số đo vào sổ thử. Không có quyền tool, ghi phiên, quyết định 003 hoặc cấp EXPLAIN. |
+| Thử Gemini trong phòng thử đã duyệt | Chỉ bộ tổng hợp mới đã duyệt gửi cho đúng nhà cung cấp, đúng mục đích, theo danh sách hash từng đầu vào, câu truy vấn và đoạn tri thức. Dùng vai giả, nhãn tạm, văn bản tự soạn, không có dữ liệu cá nhân. | Mỗi lời gọi chỉ cho một nhiệm vụ. Mã kết quả và số đo vào sổ thử. Không có quyền tool, ghi phiên, quyết định 003 hoặc cấp EXPLAIN. |
 
 **Mặc định không gửi.** Không gửi TEST_R8, nguồn hạn chế, câu nháp thật, tệp, âm hình, ID thật, lịch sử, nhãn chuẩn, đường dẫn, tài liệu bài giảng, nhật ký hoặc nội dung V1 chỉ được dùng cục bộ. Nguồn công khai chưa đủ điều kiện gửi. Phải kiểm mục đích riêng cho lập chỉ mục, gửi tới embedding, gửi tới model sinh và hiển thị. Đầu vào dẫn xuất từ nguồn cấm cũng bị chặn. Chỉ dùng tập giao quyền khi so các phương pháp. Báo riêng phần bị loại. Với Q1, Q2 và các gói sau xếp hạng, dựng trước danh sách biến thể được gửi từ bộ mã hữu hạn và mẫu cố định. Kiểm hash của đúng nội dung cuối trước mỗi lần ra mạng. Không tự thêm đầu ra mới của model vào danh sách đã duyệt. Nếu không khớp, dừng bước đó và giữ lý do.
 
-| Thiết lập đề nghị | Giá trị và điều kiện |
+| Thiết lập thăm dò | Giá trị và điều kiện |
 |---|---|
 | `VETRA_GEMINI_MODEL` | [`gemini-3.6-flash`](https://ai.google.dev/gemini-api/docs/models/gemini-3.6-flash) cho hiểu, viết lại có kiểm soát và sinh thử. Không dùng alias `latest`. |
-| `VETRA_GEMINI_EMBEDDING` | [`gemini-embedding-2`](https://ai.google.dev/gemini-api/docs/models/gemini-embedding-2). Đề nghị khởi đầu 768 chiều. Cả hai phía phải cùng họ, bản, số chiều và quy ước đầu vào tương ứng. |
+| `VETRA_GEMINI_EMBEDDING` | [`gemini-embedding-2`](https://ai.google.dev/gemini-api/docs/models/gemini-embedding-2). Đợt đầu dùng 768 chiều. Cả hai phía phải cùng họ, bản, số chiều và quy ước đầu vào tương ứng. |
 | `GEMINI_API_KEY` | Chỉ tiến trình thử ở máy chủ đọc từ nơi giữ bí mật. Không đặt trong file mẫu có giá trị, UI, URL, console, trace, prompt, cache, sổ chạy hoặc Git. Thiếu khóa dừng làn thật. |
-| Điều kiện bật đề nghị | `VETRA_CONTEXT_LAB` mặc định tắt. Cần thêm manifest quyền hợp lệ, hạn mức lượt và USD dương được chủ cấp cho đợt thử. Thiếu bất kỳ điều kiện nào thì BLOCKED. Không bật trong CI thông thường. |
+| Điều kiện bật | `VETRA_CONTEXT_LAB` mặc định tắt. Phải có manifest đã khóa, quyền cho từng mục đích, đúng phiên bản, xác nhận Free tier còn hiệu lực của đúng khóa và trần chi trả bằng 0 USD. CI không gọi nhà cung cấp. |
 
-[Adapter V1](../../../../../backend/app/vee/gemini.py) đang ràng buộc mô hình sinh khác và bảng giá cũ. Sau duyệt, thêm profile thử riêng có kiểm tra, không chỉ thay tên biến và coi đã chạy. Bắt đầu bằng [Models API](https://ai.google.dev/api/models) để kiểm mã, phiên bản và phương thức `generateContent`, `embedContent` thực tế với dự án được cấp quyền. Đối chiếu [modelVersion khi có](https://ai.google.dev/api/generate-content) với bản đã khóa. Ghi cả tên cấu hình lẫn tên/bản thực tế. Nếu không chứng minh được tương thích hoặc bị thay bản, dừng so sánh, giữ dấu vết lần gọi đã phát. Không tự chuyển model, dịch vụ, vùng hoặc giá.
+[Adapter Gemini](../../../../../backend/app/vee/gemini.py) có cấu hình riêng cho C04–C05, không thay đổi V1. Đối chiếu [Models API](https://ai.google.dev/api/models) trước khi gửi, kiểm thêm `modelVersion` khi phản hồi có trường này. Sai bản, giá, model hoặc phương thức thì dừng và giữ biên nhận. Không chuyển nhà cung cấp hay tự hạ phiên bản.
 
 ## Hai đầu vào khác nhau
 
@@ -126,7 +126,9 @@ Tách từng nhiệm vụ, mỗi lần một lời gọi và một ứng viên t
 
 ## Hạn mức, lỗi và chi phí
 
-Đề nghị cho lần thăm dò đầu sau khi được cấp ngân sách. Giới hạn thấp hơn giữa cấu hình được duyệt và 2 USD, 120 lượt sinh, 200 yêu cầu embedding đơn, một yêu cầu đồng thời. Không tự nâng hạn mức hoặc coi đề nghị này là quyền chi tiền. Thời hạn đo ở phòng thử là 10 giây cho mỗi yêu cầu sinh, 5 giây cho embedding. Tách tỷ lệ quá 3 giây đối với trải nghiệm giải thích. Không nới ngưỡng giao diện vì timeout thử dài hơn. G1–G3 tối đa 512 token đầu ra, G4 tối đa 1.024 kể cả phần tính vào hạn mức của model. Nếu bị cắt, ghi lỗi và đánh giá lại cấu hình trên dev mới.
+**Quyết định ngày 28/12/2026.** Chủ dự án chỉ cho phép [Free tier đã đối chiếu](https://ai.google.dev/gemini-api/docs/billing#verify-billing). Đợt này chi trả tối đa **0 USD**, 74 lượt sinh và 68 đầu vào nhúng khác nhau, một yêu cầu đồng thời. Sổ giữ tối đa 500.000 micro-USD theo giá niêm yết để kiểm dự toán, không cấp quyền thanh toán. Theo hạn mức dự án lúc kiểm, bộ chạy giới hạn 20 lượt sinh/ngày, cách các lượt sinh ít nhất 13 giây và các lượt nhúng ít nhất 1 giây. Ngày tính theo [giờ Thái Bình Dương](https://ai.google.dev/gemini-api/docs/rate-limits). Nếu bộ đếm tại máy chặn trước khi gửi, chỉ tiếp tục sau khi đối chiếu lại gói và hạn mức. Nếu Google trả 429, dừng hẳn đợt gửi.
+
+Giữ thời hạn 10 giây cho sinh và 5 giây cho nhúng. Đo riêng tỷ lệ quá 3 giây đối với giải thích. G1–G3 tối đa 512 token đầu ra, G4 tối đa 1.024 kể cả phần suy luận được tính phí. Nếu bị cắt, ghi lỗi và chỉ xem lại cấu hình trên dev mới.
 
 1. Trước khi gọi, khóa tập đầu vào và ước tính chi phí xấu nhất gồm token đầu vào, phần đầu ra tối đa có tính phí, phí dịch vụ có thể có và chi phí đã giữ. Không biết giá hoặc không đủ dư thì dừng trước lượt đó. Không dùng cache nhà cung cấp trong vòng đầu.
 2. Ghi mã yêu cầu nội bộ, trạng thái đã phát, thời gian, model, token đầu vào, đầu ra, phần suy luận nếu có, token tính phí embedding, quyền và giá áp dụng. Không cộng lại phần đã nằm trong tổng token tính phí. Dữ liệu thiếu ghi `UNKNOWN`, không ghi 0. Tách thiếu quota 429, sai quyền 401/403, không có model 404, timeout, lỗi nhà cung cấp, sai schema và sai căn cứ.

@@ -4,6 +4,8 @@
 
 **Đích kiểm tra.** Khi người dùng sửa “đã chia sẻ” thành “đang chuẩn bị”, một câu viết đúng ngữ pháp và trích đúng tài liệu vẫn có thể sai vì điều kiện của tài liệu đã mất. Cần chứng minh cả **hồ sơ này thỏa điều kiện** và **nguồn này hỗ trợ đúng lời hướng dẫn**. Điểm tương đồng chỉ giúp tìm ứng viên.
 
+**Đợt thử ngày 28/12/2026.** [KB1–KB6](../../../../backend/tests/test_vee_context_grounding.py) kiểm điều kiện thẻ và rút quyền. [Kho bài tập](../../../../scripts/vee_context/corpus.py) gồm 12 mục về một giao diện giả định với quyền riêng cho lập chỉ mục, nhúng và diễn đạt. Chỉ văn bản tự soạn được cấp quyền mới đi qua Gemini. Nội dung 005, bài viết bên ngoài và các câu nháp bên dưới vẫn bị chặn. Không suy quyền phát hành từ việc qua kiểm tra trong phòng thử.
+
 <a id="support"></a>
 
 ## Bản đối chiếu cho mỗi ý

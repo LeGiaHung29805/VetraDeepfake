@@ -1,5 +1,15 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 28/12/2026 · Phân biệt xếp đúng, đủ ý và qua ngưỡng
+
+Ở [C04–C05](../../reports/vee-context-v2.md), lưu đúng sau khi dùng lệnh chuẩn có thể che lỗi hiểu. Tách điểm trước xác nhận, điểm sau lệnh và cả cặp. Một phát ngôn rút dữ kiện không phải xác nhận trạng thái phủ định. Kiểm sai chủ thể trước khi nhận gợi ý. Đối chiếu hành động thực và số câu hỏi với mã dừng ở phòng thử. Ca INSUFFICIENT được gom vào `ambiguous` vẫn có thể không hỏi.
+
+RRF xếp đúng 8/8 sau lọc mà giữ 2/8 vì chênh điểm hiệu chỉnh trên bốn câu dev lớn hơn toàn bộ chênh điểm của các ca nhiều ứng viên. Khi Dense tăng từ 7/8 lên 8/8 với đoạn con, giữ chung ngưỡng K0 xóa mức tăng ấy. Đo hạng thô, hạng sau lọc, ngưỡng, đủ ý và ý ra được theo cùng mẫu số. Không chọn ngưỡng trên tập đã xem.
+
+Với nhà cung cấp, sổ phải giữ trạng thái trước khi gửi, kể cả khi dừng giữa chừng. Đếm cả 503 và timeout vào số lượt đã dùng. Không tự gửi lại khi chưa có biên nhận, giữ dự toán, ghi token chưa biết. Chỉ chấm phản hồi có thật và báo riêng lỗi trên tổng lượt đã gửi. Đối chiếu cùng hash khi chặn mạng. Kiểm cả với biến CI của runner, thử biên đổi ngày theo giờ Thái Bình Dương. Xác định gói bằng cột Billing Tier của đúng khóa. Models API không thay thế bước này.
+
+Khi kiểm `test:local-config` trên Windows, Node cần gọi đúng Python của backend để dựng chứng thư thử. Python toàn máy thiếu SQLAlchemy làm cả bốn ca dừng ở khâu chuẩn bị. Đặt `VETRA_TEST_PYTHON` tới trình thông dịch của môi trường backend rồi kiểm lại 4/4.
+
 ## 28/12/2026 · Sửa và rút trong cùng hồ sơ
 
 [CT01 và CT11](../../reports/vee-context-p0.md) cho thấy chỉ so luật và thẻ sẽ bỏ sót lỗi. Hai hồ sơ cùng R08 và K35 vẫn phải phân biệt “chưa bắt đầu” với tiến độ đã rút. Gắn căn cứ vào đúng lần phát và nguồn, đóng phần phụ thuộc khi mất nguồn, kiểm sau tải lại, chốt và mở lại. Giữ Q07 nếu người dùng chỉ rút yêu cầu chia sẻ. So phiên bản lệnh kèm căn cứ lần nữa khi P1 đến muộn.

@@ -1,10 +1,20 @@
 # Tiếp tục train VetraDeepfake
 
+## 28/12/2026 · C04–C05, thăm dò Gemini và hội thoại mới
+
+Nhánh `feature/agent-vee-context-lab` dựa trên `f1cd280` của P0. [T021–T032](../../specs/agent/001-agent-orchestration/context-v2/tasks.md) có [biên bản và số đo](../../reports/vee-context-v2.md). Các phần chính nằm ở `02eaf5b`, `3a66a7e` và `7786365`. C04 có 355 yêu cầu HTTPS, 24/24 nhánh đúng sau lệnh chuẩn, 0/12 cặp trọn vẹn ở M2 và 12/12 phép so P95 đạt trên `ctx-c05-measure-01`. C05 kiểm căn cứ từng ý và sáu nhóm thẻ. K0 Q1 sau ngưỡng có Dense 7/8, BM25 6/8 và RRF 2/8. Cùng ngưỡng K0, ba cách chia đều giữ 7/8 với Dense.
+
+Đợt Free tier `ctx-c05-261228-a` đã nhận 61/61 vector Gemini Embedding 2, còn 48 lượt sinh đủ điều kiện chưa gửi. Gemini 3.6 Flash có 2/20 phản hồi qua kiểm, 16 lượt hết giờ và 2 lỗi 503. Dấu điểm `becf2dae84c3`. Trần chi trả 0 USD. Không tính lượt thiếu biên nhận là sai nghĩa. Đã đối chiếu lại bằng cách chặn mạng và chấm từ sổ.
+
+[Chấm tại máy](../../specs/agent/001-agent-orchestration/context-v2/quickstart.md) bằng `status` và `report` trên `ctx-c04-261228-a` và `ctx-c05-261228-a`. Dùng đúng worktree giữ sổ, không gọi lại 10 lần chạy V1 và Gemini cũ. Không gửi lại cả lượt lỗi hoặc chưa xác định. Chỉ tiếp tục phần chưa gửi bằng `--only-unsent` sau khi xác minh Free tier, đúng khóa đã được chủ xác nhận, hạn mức, quyền và cam kết `c8797060511f`. Khi máy chặn `FREE_DAY_LIMIT`, đợi qua nửa đêm Thái Bình Dương. HTTP 429 dừng đợt. Không đổi tên phiên, mã, ngưỡng, nguồn, giá hay sổ giữa đợt. Giá và quyền đợt đầu có hạn đến 31/12/2026.
+
+Localhost đạt 956/956 ca, gồm 52 G2, 894 G3 và 10 G4 trong 2.012,94 giây, có một cảnh báo bị ẩn chi tiết. Đã kiểm riêng 56 ca mới nằm trong mẫu số này, 23/23 ca Node, TypeScript, Vite, Ruff, hợp đồng và 10/10 ca bộ chạy CI. [D10](../../specs/operations/001-operations-acceptance/vee-ci.md) cần rà độc lập phần đổi danh sách, bộ chọn và workflow, đối chiếu artifact đúng SHA trước tích hợp. Tiếp theo cần tập dev mới cho câu nhắc, sửa hoặc rút, chủ thể, ca âm cùng giai đoạn và thời gian chờ dịch vụ. Chưa có tập nghiệm thu đã phân xử theo 007. Chưa kích hoạt AI trong sản phẩm, thay kho 005, deploy, ML/DL hay ASR/OCR.
+
 ## 28/12/2026 · Ngữ cảnh Vee V2 cho hồ sơ mẫu
 
 Trên `feature/agent-vee-context-p0` từ `9ae13d4`, đã làm [T001–T020](../../specs/agent/001-agent-orchestration/context-v2/tasks.md) cho C01–C03. [Biên bản](../../reports/vee-context-p0.md) có kết quả cục bộ, P95 theo cấu hình và giới hạn. Mã `aeb3446` đạt 244/244 ca P0 và 24/24 nhánh CT trên hồ sơ mới, 22 qua HTTPS, 2 ở tầng hợp đồng. Lượt P95 gốc `ctx-p0-measure-01` đạt 10/12 và `ctx-p0-measure-02` trên mã mới đạt 12/12, cao nhất +4,516%. Đối chứng `ctx-p0-loop-01` đạt 12/12, cao nhất +4,486%. [Thử CT01](../../specs/agent/001-agent-orchestration/context-v2/quickstart.md) để thấy sửa khác rút. Cờ `VETRA_VEE_CONTEXT_V2` tắt mặc định, không chuyển phiên đã có.
 
-Trước tích hợp cần rà độc lập phần bổ sung danh sách 900 ca và nhóm G4 theo [D10](../../specs/operations/001-operations-acceptance/vee-ci.md). Đối chiếu artifact CI đúng SHA với 52 ca G2, 838 ca G3 và 10 ca G4. T021–T032, thử Gemini và nguồn mới vẫn mở. Không phát lại phiên AI cũ. Chưa đổi kho, deploy, ML/DL hay ASR/OCR.
+Trước tích hợp cần rà độc lập phần bổ sung danh sách 900 ca và nhóm G4 theo [D10](../../specs/operations/001-operations-acceptance/vee-ci.md). Đối chiếu artifact CI đúng SHA với 52 ca G2, 838 ca G3 và 10 ca G4. Tại mốc P0, T021–T032, thử Gemini và nguồn mới còn mở. Không phát lại phiên AI cũ. Chưa đổi kho, deploy, ML/DL hay ASR/OCR.
 
 ## 27/12/2026 · Ngữ cảnh nhiều lượt trong Orchestrator 001, chờ duyệt
 

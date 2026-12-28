@@ -1,6 +1,6 @@
 # Vee V2 · Hiểu và nhớ đúng lời người dùng qua nhiều lượt
 
-**C01–C03 đã duyệt cho P0.** Nhánh `feature/agent-vee-context-p0` dựa trên bản thiết kế `9ae13d4` của [Agent 001](../spec.md). Giữ [OR-T1–OR-T4](../implementation-review.md), [D01–D07](../../review-vee-v2.md) và [D08–D10](../../review-rag-llm-ci.md). [Kết quả P0](../../../../reports/vee-context-p0.md) tách riêng các phép kiểm cục bộ. C04–C05 còn mở.
+**C01–C03 đã duyệt cho P0.** Nhánh `feature/agent-vee-context-p0` dựa trên bản thiết kế `9ae13d4` của [Agent 001](../spec.md). Giữ [OR-T1–OR-T4](../implementation-review.md), [D01–D07](../../review-vee-v2.md) và [D08–D10](../../review-rag-llm-ci.md). [Kết quả P0](../../../../reports/vee-context-p0.md) tách riêng các phép kiểm cục bộ. C04–C05 đã duyệt cho [đợt thăm dò tách biệt](../../../../reports/vee-context-v2.md) trên nhánh `feature/agent-vee-context-lab`. Dùng văn bản tổng hợp mới và gói miễn phí đã đối chiếu. Chưa có tập nghiệm thu kín với hai người chấm.
 
 **Ví dụ CT01.** Người dùng xác nhận “Họ bảo tôi chia sẻ màn hình” rồi xác nhận “Tôi đã chia sẻ”. Sau đó họ nói “À nhầm, tôi mới mở app, chưa bấm chia sẻ”. Vee cho xem đúng chi tiết sẽ đổi. Nếu họ xác nhận chưa bắt đầu chia sẻ, Vee giữ yêu cầu ban đầu, bỏ trạng thái đã chia sẻ và mọi lời khuyên chỉ có căn cứ ở trạng thái cũ. Nếu họ chỉ nói “Rút câu tôi đã chia sẻ”, Vee để trống tiến độ. Đến lượt “Vậy giờ sao?”, hai hồ sơ vẫn phải phân biệt được **chưa làm** và **không còn thông tin**. Cả hai đều không tự suy ra người dùng đã cài app.
 
@@ -115,5 +115,5 @@ Người dùng cần phân biệt điều mình đã khai, kết quả kỹ thu�
 ## Assumptions
 
 - C01–C03 là phạm vi P0 đã duyệt cho phiên mới bật thử. Hỗ trợ câu tự do ngắn trong phạm vi việc đã có. Chưa tạo trợ lý trò chuyện mở, hồ sơ sở thích dài hạn, thao tác mới tùy ý hay bộ nhớ giữa nhiều người.
-- C04–C05 kiểm lợi ích thực tế. Nếu chưa chứng minh được cải thiện, giữ đường hiện hành. Chưa bật Gemini cho khách, chưa phê chuẩn chi phí hoặc nguồn mới.
+- C04–C05 kiểm lợi ích thực tế. Nếu chưa chứng minh được cải thiện, giữ đường hiện hành. Không bật Gemini cho khách. Ngân sách thanh toán là 0 USD, kho 005 giữ nguyên bản đã ghim.
 - Giữ một Orchestrator V2. Không tạo Agent 009, Supervisor, dịch vụ vector riêng, dashboard mới hoặc thay đổi deploy, ML/DL và ASR/OCR. Các ca CI cũ giữ nguyên khóa. Hợp đồng bổ sung trường tùy chọn cho phiên thử và đường xem trước.

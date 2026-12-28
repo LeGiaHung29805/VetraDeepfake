@@ -2,7 +2,7 @@
 
 [Phạm vi C01–C05](spec.md) · [Cơ sở lựa chọn](research.md) · [Tiến độ thực hiện](tasks.md) · [Mẫu để đọc](quickstart.md)
 
-**P0 · Nhánh `feature/agent-vee-context-p0`**. [T001–T020](tasks.md) áp dụng cho hồ sơ thử trong 001. Phần C04–C05 bên dưới là kế hoạch tách biệt.
+**P0 · Nhánh `feature/agent-vee-context-p0`**. [T001–T020](tasks.md) áp dụng cho hồ sơ thử trong 001. C04–C05 đã duyệt cho thử nghiệm riêng, chỉ dùng gói miễn phí đã xác minh. [Xem bằng chứng](../../../../reports/vee-context-v2.md) trước khi cân nhắc thay đổi sản phẩm.
 
 ## Summary
 
@@ -68,7 +68,7 @@ Sau thiết kế, cả năm nguyên tắc có đường kiểm. Chưa thể kế
 | `backend/app/vee/api.py`, `api_models.py`, `specs/backend/009-backend-foundation/contracts/` | Ràng buộc hình dạng, quyền, version và kết quả xem trước. |
 | `backend/app/vee/auto_miss.py`, `retrieval.py`, `flex.py` | Kiểm lại điều kiện, thời hạn, nguồn và phiên bản. Giữ ranh giới quyền hiện tại. |
 | `frontend/src/features/verification/` | Mục căn cứ, lựa chọn, xác nhận một thay đổi, xử lý cập nhật từ tab khác. |
-| `scripts/vee_context/` và `artifacts/vee-context/` | Dự kiến cho C04–C05. Công cụ phòng thử và kết quả ngoài Git. Tách khỏi tiến trình phục vụ hồ sơ. |
+| `scripts/vee_context/` và `artifacts/vee-context/` | C04–C05. Mã, kiểm thử và corpus giả định trong Git. Đề, nhãn, sổ lượt, vector và biên nhận từng nhánh ngoài Git. Tách khỏi tiến trình phục vụ hồ sơ. |
 | `backend/tests/`, `tests/contracts/`, `frontend/tests/` | Ca bất biến và ca lỗi, không dùng mạng nhà cung cấp trong CI. |
 
 
