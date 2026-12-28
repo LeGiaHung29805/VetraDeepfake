@@ -179,6 +179,10 @@
     "count": 3,
     "keys": "72926d47f51bb27a76cc6d108caf7b65a4e40a54e3172069d824bd0bb15f80e8"
   },
+  "scripts/vee_context/test_lite.py": {
+    "count": 19,
+    "keys": "96f31140a9028121e2c6c74e5f3ddd7c362754015988da8da9ec1da9d1330994"
+  },
   "scripts/vee_context/test_outbox.py": {
     "count": 4,
     "keys": "853e6b14eefc600947dbb553d1bc4962f85b13a5b6db2d81afbaf46a5fee4e78"

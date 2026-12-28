@@ -505,7 +505,7 @@ def plan():
             "vee": manifest(Path("backend/app/vee").glob("*.py")),
             "context_lab": manifest(
                 [
-                    *Path("scripts/vee_context").glob("*.py"),
+                    *Path("scripts/vee_context").rglob("*.py"),
                     Path("scripts/vee_context/quota-release.json"),
                 ]
             ),

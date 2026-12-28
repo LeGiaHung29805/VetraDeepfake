@@ -1,4 +1,4 @@
-# Thử ngữ cảnh với Gemini 3.6 Flash và Gemini Embedding 2
+# Thử ngữ cảnh với Gemini 3.6 Flash, 3.5 Flash-Lite và Embedding 2
 
 [C02](../vietnamese.md) · [C04](../evaluation.md) · [C05](../grounding.md) · [D08](../../../005-agent-knowledge-base/retrieval-contract.md) · [D09](../../../006-agent-response-templates/generation-contract.md)
 
@@ -16,7 +16,7 @@
 
 | Thiết lập thăm dò | Giá trị và điều kiện |
 |---|---|
-| `VETRA_GEMINI_MODEL` | [`gemini-3.6-flash`](https://ai.google.dev/gemini-api/docs/models/gemini-3.6-flash) cho hiểu, viết lại có kiểm soát và sinh thử. Không dùng alias `latest`. |
+| `VETRA_GEMINI_MODEL` | [`gemini-3.6-flash`](https://ai.google.dev/gemini-api/docs/models/gemini-3.6-flash) cho hiểu, viết lại có kiểm soát và sinh thử. `gemini-3.5-flash-lite` chỉ trong [đợt G1 đã tách](#lite-only). Không dùng alias `latest`. |
 | `VETRA_GEMINI_EMBEDDING` | [`gemini-embedding-2`](https://ai.google.dev/gemini-api/docs/models/gemini-embedding-2). Đợt đầu dùng 768 chiều. Cả hai phía phải cùng họ, bản, số chiều và quy ước đầu vào tương ứng. |
 | `GEMINI_API_KEY` | Chỉ tiến trình thử ở máy chủ đọc từ nơi giữ bí mật. Không đặt trong file mẫu có giá trị, UI, URL, console, trace, prompt, cache, sổ chạy hoặc Git. Thiếu khóa dừng làn thật. |
 | Điều kiện bật | `VETRA_CONTEXT_LAB` mặc định tắt. Phải có manifest đã khóa, quyền cho từng mục đích, đúng phiên bản, xác nhận Free tier còn hiệu lực của đúng khóa và trần chi trả bằng 0 USD. CI không gọi nhà cung cấp. |
@@ -124,9 +124,20 @@ Tách từng nhiệm vụ, mỗi lần một lời gọi và một ứng viên t
 **Chặn lỗi.** Trước khi phân tích G1–G4, kiểm kích thước theo hợp đồng, mã hoàn tất, số ứng viên, cấu trúc đóng, UTF-8, khóa trùng, khoảng ngoài chuỗi, kiểu sai và phần văn bản thừa. Chặn phản hồi bị cắt, bị lọc hoặc khác phiên bản. Không tự sửa JSON hay gọi lần hai. Đường dự phòng theo thứ tự là chọn tay, Q1, hạng gốc hoặc lời mẫu an toàn. Ghi rõ bước lỗi, không lấy kết quả dự phòng làm thành công của mô hình.
 
 
+<a id="lite-only"></a>
+
+## Chuyển bốn cặp chưa gửi sang Flash-Lite
+
+Ngày 28/12/2026, chủ dự án chọn [Gemini 3.5 Flash-Lite](https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite) để hoàn tất G1. [Bộ chạy riêng](../../../../../scripts/vee_context/lite/__init__.py) chỉ nhận `gemini-3.5-flash-lite` bản `3.5-flash-lite-07-2026`. Làn phục vụ và mọi tuyến khác giữ nguyên. Không tự động hạ model hoặc đổi khóa.
+
+1. Khớp cam kết cũ, quyền, dữ liệu và dấu 114 biên nhận đã kết thúc. Tái lập danh sách từ 62 vector và đối chiếu 52 yêu cầu sinh theo đúng thứ tự, gồm cả lỗi. Chỉ nhận 16 lượt cuối thuộc bốn họ nguyên vẹn, mỗi họ hai nhánh và hai lượt mỗi nhánh. Không chọn lại theo điểm.
+2. Khóa riêng dấu mã, từng cặp mã yêu cầu cũ và mới, giá, định mức, phiên mẹ. Trước khi gửi, kiểm `VETRA_CONTEXT_APPROVED_MANIFEST`, đúng model, Free tier của đúng khóa đã xác minh dưới 60 phút, ngày giá còn hiệu lực và tổng dự phòng. [Giá chuẩn](https://ai.google.dev/gemini-api/docs/pricing#gemini-3.5-flash-lite) dùng trong đợt là 0,30 USD vào và 2,50 USD ra mỗi triệu token. Trần trả phí vẫn 0 USD. Giới hạn riêng 16 lượt gồm cả lỗi, nằm trong 74 lượt tối đa chung. Không suy hạn mức còn lại từ việc đọc danh sách model.
+3. Chặn phiên mẹ bằng `G1_CONTINUED_IN_LITE` trong giao dịch kiểm lại dấu sổ. Dùng cùng sổ, ghi `IN_FLIGHT` và giữ chỗ trước khi phát. Chỉ nối tiếp từ phần chưa gửi, kể cả khi ứng dụng dừng bất ngờ. Dừng nếu còn lượt chưa biết đã gửi xong hay chưa. Không thử lại timeout hoặc 503. Khi 429, sai quyền, sai model hoặc vượt dự phòng, giữ trạng thái dừng qua lần khởi động sau.
+4. Giữ nguyên nội dung, ngưỡng 10 giây, tối đa 512 token ra, kiểm G1 và nhãn niêm phong. Thời gian thực đo có thể dài hơn hạn nhận. Loại phản hồi đến muộn và ghi thời gian thực. Chấm bằng biên nhận LIVE khớp model, bản, yêu cầu và dấu sổ của phiên con. So với M2 trên cùng lượt, nêu cả số hợp lệ và số đã gửi. Không gộp hai model thành một ước lượng chất lượng. Xem [kết quả](../../../../../reports/vee-context-v2.md#flash-lite).
+
 ## Hạn mức, lỗi và chi phí
 
-**Quyết định ngày 28/12/2026.** Chủ dự án chỉ cho phép [Free tier đã đối chiếu](https://ai.google.dev/gemini-api/docs/billing#verify-billing). Đợt này chi trả tối đa **0 USD**, 74 lượt sinh và 68 đầu vào nhúng khác nhau, một yêu cầu đồng thời. Sổ giữ tối đa 500.000 micro-USD theo giá niêm yết để kiểm dự toán, không cấp quyền thanh toán. Theo hạn mức dự án lúc kiểm, bộ chạy giới hạn 20 lượt sinh mỗi dự án mỗi ngày, cách các lượt sinh ít nhất 13 giây và các lượt nhúng ít nhất 1 giây. Ngày tính theo [giờ Thái Bình Dương](https://ai.google.dev/gemini-api/docs/rate-limits). Nếu bộ đếm tại máy chặn trước khi gửi, chỉ tiếp tục sau khi đối chiếu lại gói và hạn mức. Nếu Google trả 429, dừng hẳn đợt gửi.
+**Quyết định ngày 28/12/2026.** Chủ dự án chỉ cho phép [Free tier đã đối chiếu](https://ai.google.dev/gemini-api/docs/billing#verify-billing). Đợt này chi trả tối đa **0 USD**, 74 lượt sinh và 68 đầu vào nhúng khác nhau, một yêu cầu đồng thời. Sổ giữ tối đa 500.000 micro-USD theo giá niêm yết để kiểm dự toán, không cấp quyền thanh toán. Theo hạn mức dự án lúc kiểm, bộ chạy 3.6 Flash giới hạn 20 lượt sinh mỗi dự án mỗi ngày, cách các lượt sinh ít nhất 13 giây và các lượt nhúng ít nhất 1 giây. Ngày tính theo [giờ Thái Bình Dương](https://ai.google.dev/gemini-api/docs/rate-limits). Nếu bộ đếm tại máy chặn trước khi gửi, chỉ tiếp tục sau khi đối chiếu lại gói và hạn mức. Nếu Google trả 429, dừng hẳn đợt gửi.
 
 **Đối soát hạn mức khi tiếp tục.** Theo [Google](https://ai.google.dev/gemini-api/docs/rate-limits), hạn mức theo dự án. Nhiều khóa cùng dự án chia sẻ hạn mức. Mặc định cộng mọi yêu cầu đã phát trong sổ cho ngày đó. Khi chủ dự án đã chỉ định lại khóa và có bằng chứng số đếm khác, [đối soát một lần](../quickstart.md#project-usage) bằng số Studio trên đúng dự án. Không luân phiên khóa hoặc tạo dự án để tăng hạn mức. Số mới chỉ áp dụng cho kiểm hạn mức ngày. Không xóa lượt, lấy lại ngân sách thí nghiệm, gửi lại hoặc bỏ qua 429. Bản hiệu chỉnh sổ được liên kết với bản cũ bằng [hai dấu mã](../../../../../scripts/vee_context/quota-release.json).
 

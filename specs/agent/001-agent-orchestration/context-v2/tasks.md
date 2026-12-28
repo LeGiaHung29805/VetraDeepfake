@@ -2,7 +2,7 @@
 
 [Phạm vi](spec.md) · [Thứ tự tích hợp](plan.md) · [Cách kiểm](quickstart.md)
 
-**C01–C03** có [biên bản P0](../../../../reports/vee-context-p0.md) cho T001–T020. **C04–C05** được duyệt ngày 28/12/2026. [Biên bản thăm dò](../../../../reports/vee-context-v2.md) ghi riêng 24 nhánh cục bộ, 12 phép so P95, nguồn của sáu nhóm và số lượt Gemini thực gửi. Dấu hoàn thành T021–T032 ghi nhận phần triển khai, kiểm thử và báo cáo theo điều kiện. T032 còn lượt chưa gửi do hạn mức miễn phí. Không dùng dấu hoàn thành để kết luận đạt chỉ tiêu AI hoặc nghiệm thu tập kín.
+**C01–C03** có [biên bản P0](../../../../reports/vee-context-p0.md) cho T001–T020. **C04–C05** được duyệt ngày 28/12/2026. [Biên bản thăm dò](../../../../reports/vee-context-v2.md) ghi riêng 24 nhánh cục bộ, 12 phép so P95, nguồn của sáu nhóm và số lượt Gemini thực gửi. Dấu hoàn thành T021–T032 ghi nhận phần triển khai, kiểm thử và báo cáo theo điều kiện. T032 đã gửi đủ 68/68 lượt sinh có điều kiện áp dụng, gồm 52 lượt Flash và [16 lượt Flash-Lite](../../../../reports/vee-context-v2.md#flash-lite). G3 không có ca đủ điều kiện. Đã nhận 62/62 vector hợp lệ. Không dùng dấu hoàn thành để kết luận đạt chỉ tiêu AI hoặc nghiệm thu tập kín.
 
 Mã T chỉ thuộc `001/context-v2`. Đường dẫn tính từ gốc dự án. `[P]` cho phép làm song song khi đầu vào chung đã sẵn sàng. Viết và xác nhận ca thất bại trước khi sửa hành vi.
 
@@ -71,7 +71,7 @@ Mã T chỉ thuộc `001/context-v2`. Đường dẫn tính từ gốc dự án.
 ## Phase 8 · Đối chiếu toàn luồng
 
 - [X] T031 Chạy luồng mới theo `specs/agent/001-agent-orchestration/context-v2/quickstart.md` trong môi trường tách biệt. Ghi kết quả mới theo tầng thực thi tại `reports/vee-context-v2.md`. Kiểm nhóm PAUSE từng cấu hình. Không phát lại các phiên đã gửi. FR-008, FR-009, FR-010, SC-001, SC-002, SC-003, SC-004, SC-005.
-- [X] T032 Khi manifest, quyền và ngân sách đã đạt, dùng `scripts/vee_context/run.py` trên phần chưa gửi. Bổ sung số đo LIVE, lỗi và phần còn thiếu vào `reports/vee-context-v2.md`. Nếu bị chặn, ghi rõ và không tuyên bố nghiệm thu AI. FR-011, FR-012, FR-013, FR-014, FR-015, SC-006, SC-007, SC-008.
+- [X] T032 Khi manifest, quyền và ngân sách đã đạt, dùng `scripts/vee_context/run.py` trên phần chưa gửi. Đợt tiếp nối dùng [bộ chạy Lite](../../../../scripts/vee_context/lite/__main__.py) cho bốn cặp chưa gửi theo [hợp đồng](contracts/rag-gemini.md#lite-only). Bổ sung số đo LIVE, lỗi và phần còn thiếu vào `reports/vee-context-v2.md`. Nếu bị chặn, ghi rõ và không tuyên bố nghiệm thu AI. FR-011, FR-012, FR-013, FR-014, FR-015, SC-006, SC-007, SC-008.
 
 ## Dependencies & Execution Order
 

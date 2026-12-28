@@ -1,5 +1,13 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 28/12/2026 · Đổi model giữa đợt và đo câu nhắc
+
+Khi chuyển model, dấu yêu cầu thay đổi dù câu gốc giữ nguyên. Để ngăn phát lại, kiểm đủ thứ tự các lượt trước, ghép từng mã mới với đúng vị trí chưa gửi, khóa phiên mẹ và đối chiếu số vị trí khác nhau sau khi chấm. [Đợt Lite](../../reports/vee-context-v2.md#flash-lite) có 48 vị trí hiểu, chia 32 và 16. Không so hai model trực tiếp trên hai nhóm khác nhau.
+
+Nếu chỉ lấy bảy phản hồi hợp lệ, Lite đúng 5 còn M2 đúng 1. Tính cả 16 lượt thì còn 5 so với 4. Ba lượt M2 đúng bị bỏ khỏi phép so đầu vì Lite hết giờ hoặc bị loại. Tách lỗi kiểm hợp đồng `UNSUPPORTED` khỏi lý do `UNSUPPORTED` trong phản hồi hợp lệ nhưng hiểu sai. Trong cả hai trường hợp vẫn giữ xác nhận của người dùng.
+
+Một lượt vượt hạn nhận 10 giây nhưng đo thực tế tới 47.235 ms. Lưu giá trị gốc kể cả khi không nhận câu trả lời, tách P95 mọi lần gửi và P95 khi nhận được phản hồi. Nếu có đợt mới, đo riêng thời gian kết nối, byte đầu và đọc hết. Không kết luận thời gian suy luận của model từ đồng hồ ở máy.
+
 ## 28/12/2026 · Phân biệt xếp đúng, đủ ý và qua ngưỡng
 
 Ở [C04–C05](../../reports/vee-context-v2.md), lưu đúng sau khi dùng lệnh chuẩn có thể che lỗi hiểu. Tách điểm trước xác nhận, điểm sau lệnh và cả cặp. Một phát ngôn rút dữ kiện không phải xác nhận trạng thái phủ định. Kiểm sai chủ thể trước khi nhận gợi ý. Đối chiếu hành động thực và số câu hỏi với mã dừng ở phòng thử. Ca INSUFFICIENT được gom vào `ambiguous` vẫn có thể không hỏi.

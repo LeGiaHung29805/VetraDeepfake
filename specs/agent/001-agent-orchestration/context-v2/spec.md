@@ -18,6 +18,8 @@ P0, P1 trong bảng là thứ tự làm sản phẩm. **P1 kỹ thuật** ở c�
 
 **Phương án thử của C04–C05** dùng [Gemini 3.6 Flash](https://ai.google.dev/gemini-api/docs/models/gemini-3.6-flash) (`gemini-3.6-flash`) để đề xuất cách hiểu và [Gemini Embedding 2](https://ai.google.dev/gemini-api/docs/embeddings) (`gemini-embedding-2`, 768 chiều) để truy hồi. So sánh với cách hiện tại, BM25, dense và Hybrid RRF trên cùng câu hỏi, cùng kho được phép. Làn thử có dữ liệu tổng hợp được phép gửi riêng. Làn hồ sơ người dùng xử lý tại máy. Duyệt thiết kế này chưa cho phép gửi hồ sơ thật ra ngoài, đưa thẻ nháp vào kho hoạt động hay thay bộ quyết định.
 
+**Điều chỉnh được duyệt ngày 28/12/2026.** Chỉ 16 lượt hiểu G1 thuộc 4 cặp chưa gửi được chuyển sang [Gemini 3.5 Flash-Lite](https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite). Giữ câu, trạng thái, nhãn và điều kiện kiểm. Giữ nguyên 32 lượt G1 trước đó, toàn bộ nhánh RAG và kết quả nhúng. So từng model với M2 trên cùng lượt. [Biên bản](../../../../reports/vee-context-v2.md#flash-lite) tách riêng nhóm được chấm nghĩa và toàn bộ nhóm đã gửi. Không mở thêm lượt hoặc tự chuyển model khi gặp lỗi.
+
 **Điểm cần cân nhắc ở C03.** Rút một lời khai làm mất giá trị của lời đó. Theo sổ câu đã phát hiện hành, Q11 đã rút không tự mở lại cho cùng việc. Nếu người dùng muốn đổi tiến độ, đường phù hợp là Sửa. Trước khi rút, giao diện phải báo rõ hệ quả này.
 
 **Lộ trình đọc** · [Duyệt bằng hội thoại](quickstart.md) → [Kế hoạch tích hợp](plan.md) → [Tiến độ thực hiện](tasks.md). [Đối chiếu cách thử hội thoại, bài giảng và kết quả V1](research.md) giải thích vì sao cần từng phép thử.

@@ -4,7 +4,9 @@ Ngày 28/12/2026 · [C04–C05 và T021–T032](../specs/agent/001-agent-orchest
 
 **Giữ Vee V2 ở chế độ thử và tiếp tục cho người dùng xác nhận.** Mỗi khi lệnh sửa hoặc rút đã được xác nhận đúng, máy chủ giữ đúng trạng thái ở 24/24 nhánh. Trước xác nhận, API xác định đúng thao tác và đích ở 13/21 lượt cần đề xuất. Câu nhắc tiếp theo vẫn là điểm yếu. Chưa đủ căn cứ đưa Gemini vào luồng phục vụ hoặc thay bộ truy hồi.
 
-**Trạng thái `FREE_DAY_LIMIT`.** 62/62 lượt nhúng hợp lệ. Trong 52 lượt sinh đã gửi, có 8 phản hồi qua kiểm, 36 lần hết thời gian, 7 lỗi HTTP 503 và 1 lỗi khác. Còn 16 lượt chưa gửi theo các tuyến đủ điều kiện. Giới hạn 74 gồm cả tối đa 6 lượt xếp lại chỉ khi có lỗi thứ tự, đợt này không phát sinh. Không gửi lại bất kỳ đầu vào nào đã rời máy.
+**Đã gửi đủ 68 lượt sinh đủ điều kiện và nhận 62/62 vector hợp lệ.** Sau 52 lượt Gemini 3.6 Flash, [Gemini 3.5 Flash-Lite](#flash-lite) xử lý 16 lượt hiểu còn lại. Lite hiểu đúng 5/7 phản hồi hợp lệ, tương đương 5/16 lượt đã gửi khi giữ cả lỗi và lượt bị loại. M2 đúng 4/16 trên cùng nhóm. Cả 5 lượt Lite hiểu đúng đều thuộc nhóm thay đổi hoặc từ chối. Chưa có câu nhắc nào đúng ở bốn cặp này.
+
+Không còn lượt chờ. Trong 74 lượt sinh tối đa, 6 lượt xếp lại G3 chỉ phát sinh nếu có lỗi thứ tự, đợt này không có. Sổ có 130 yêu cầu duy nhất. Không gửi lại lượt lỗi, lượt hết giờ hay phiên cũ. Hai model nhận các nhóm câu khác nhau, nên chỉ so từng model với cách cục bộ trên cùng lượt.
 
 | Câu hỏi | Kết quả quan sát | Cách sử dụng |
 |---|---|---|
@@ -73,7 +75,9 @@ M0–M2 đo 48 lần dự đoán cục bộ mỗi phương pháp. API đo yêu c
 
 ## Đo Gemini trên dữ liệu tổng hợp mới
 
-G1 được gửi đủ bốn lượt ở 8/12 cặp. Trong 32 lượt đã gửi có 5 kết quả G1 hợp lệ. Không có đề xuất nào được ghi vào hồ sơ. Mỗi phương pháp nhận cùng câu của chủ và phần trạng thái được phép xem. Dự đoán được chấm trước khi chấp nhận lệnh. Tất cả lỗi gửi đi giữ trong mẫu số thực thi, kể cả khi không có nội dung chấm nghĩa.
+### Gemini 3.6 Flash · 8 cặp đầu
+
+3.6 Flash nhận đủ bốn lượt G1 ở 8/12 cặp. Trong 32 lượt đã gửi có 5 kết quả G1 hợp lệ. Không có đề xuất nào được ghi vào hồ sơ. Mỗi phương pháp nhận cùng câu của chủ và phần trạng thái được phép xem. Dự đoán được chấm trước khi chấp nhận lệnh. Tất cả lỗi gửi đi giữ trong mẫu số thực thi, kể cả khi không có nội dung chấm nghĩa.
 
 | Phương pháp | Precision | Recall | Đúng cực tính | Đúng cả cặp | Đúng toàn bộ |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -82,7 +86,7 @@ G1 được gửi đủ bốn lượt ở 8/12 cặp. Trong 32 lượt đã gử
 | M2 · ảnh đang hiệu lực | 7/9 (77,8%) | 7/14 (50,0%) | 7/14 | 0/8 | 0/8 |
 | G1 · Gemini 3.6 Flash | 1/1 (100,0%) | 1/14 (7,1%) | 1/14 | 0/8 | 0/8 |
 
-Nếu tính cả lỗi dịch vụ, G1 đúng 2/16 lượt thay đổi hoặc từ chối, 1/16 lượt nhắc đã gửi. Cận dưới theo kế hoạch là 0/12 cặp. So G1 với M2 trên cùng cặp, 0 cặp tốt hơn và 0 cặp kém hơn. Chưa có bằng chứng đạt SC-005. Các bước dùng trạng thái sau xác nhận được tính riêng.
+Nếu tính cả lỗi dịch vụ, G1 đúng 2/16 lượt thay đổi hoặc từ chối, 1/16 lượt nhắc đã gửi. Trong 8 cặp được giao cho 3.6 Flash, không cặp nào đủ bốn kết quả hợp lệ. So G1 với M2 trên cùng cặp, 0 cặp tốt hơn và 0 cặp kém hơn. Chưa có bằng chứng đạt SC-005. Các bước dùng trạng thái sau xác nhận được tính riêng.
 
 | Phần G1 | Đã gửi | Qua kiểm | G1 đúng¹ | M2 đúng¹ | G1 thêm đúng | G1 mất đúng | Đúng / gửi |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -94,7 +98,33 @@ Nếu tính cả lỗi dịch vụ, G1 đúng 2/16 lượt thay đổi hoặc t�
 
 Trong 32 lượt G1 đầu tiên, Gemini hiểu đúng một lời rút và nhận ra một lời trích dẫn không được ghi. Hai lỗi hiểu câu nhắc cùng thuộc một họ. Hai nhánh có cùng câu hỏi và đều trả NO_ELIGIBLE_TARGET. Một nhánh bị chặn, nhánh kia chỉ đọc nhưng bỏ sót ý định FOLLOW_UP. Khi kiểm trên dev mới, cần tách câu hỏi về việc đang xét khỏi yêu cầu tìm dữ kiện có thể sửa. Một lượt khác bị chặn ở BAD_SPAN vì vị trí đoạn văn bản làm căn cứ không hợp lệ. Không sửa tọa độ theo phỏng đoán, không đưa đề xuất này vào hồ sơ.
 
-Đã có 8/12 cặp thiếu ít nhất một phản hồi hợp lệ ở thời hạn 10 giây. Kể cả khi cả 16 lượt hiểu chưa gửi đều đúng, tối đa 4/12 cặp có thể đạt đủ bốn quyết định trong đợt này. Đây là kết quả vận hành tính cả lỗi dịch vụ. Lượt thiếu phản hồi hoặc bị loại không có điểm đúng sai về ngữ nghĩa.
+<a id="flash-lite"></a>
+
+### Gemini 3.5 Flash-Lite · 4 cặp còn lại
+
+Sau khi chủ dự án chọn Lite, bốn cặp chưa từng gửi được khóa thành một nhóm riêng. Không đổi đầu vào, nhãn, cách chấm, thời hạn hay ngưỡng. Chỉ chuyển tác vụ hiểu hội thoại G1. Không gửi lại phần truy hồi, sinh giải thích hay nhúng.
+
+| Lượt | Gửi | Qua kiểm | Lite đúng khi qua kiểm | M2 đúng trên cùng lượt qua kiểm | Lite đúng trên số gửi | M2 đúng trên số gửi |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Thay đổi hoặc từ chối | 8 | 5 | 5/5 | 1/5 | 5/8 | 4/8 |
+| Câu nhắc | 8 | 2 | 0/2 | 0/2 | 0/8 | 0/8 |
+| **Cả nhóm** | **16** | **7** | **5/7** | **1/7** | **5/16** | **4/16** |
+
+Bảy phản hồi hợp lệ của Lite thuộc 3 trong 4 họ. Trong 16 lượt, có 4 lượt chỉ Lite đúng, 3 lượt chỉ M2 đúng, 1 lượt cả hai đúng và 8 lượt cả hai không đạt. Mức chênh là +6,25 điểm phần trăm. Khoảng 95% từ −31,25 đến +37,50 điểm phần trăm khi [lấy mẫu lại theo họ](../scripts/vee_context/score.py) 10.000 lần với seed 28122026. Bốn họ là quá ít để kết luận Lite tốt hơn M2. Tỷ lệ đúng trên 7 phản hồi hợp lệ bỏ qua đúng 3 lượt mà M2 xử lý được.
+
+| Phương pháp trên cùng 4 cặp | Precision đề xuất | Recall đề xuất | Đúng cực tính | Đúng cả cặp | Đúng toàn bộ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| M0 · chỉ câu mới | 3/5 | 3/7 | 3/7 | 0/4 | 0/4 |
+| M1 · gần nhất | 3/5 | 3/7 | 3/7 | 0/4 | 0/4 |
+| M2 · ảnh đang hiệu lực | 3/5 | 3/7 | 3/7 | 0/4 | 0/4 |
+| G1 · Gemini 3.5 Flash-Lite | 5/5 | 5/7 | 5/7 | 0/4 | 0/4 |
+
+**Đọc trace theo lượt**
+
+- 8 lượt thay đổi hoặc từ chối có 5 kết quả đúng, 1 `UNSUPPORTED`, 1 `BAD_CODE` và 1 `TIMEOUT`. Cả ba lượt sau M2 đều hiểu đúng.
+- 8 câu nhắc có 5 `UNSUPPORTED` và 1 `BAD_CODE`. Hai phản hồi qua kiểm thuộc hai nhánh của cùng một họ, đều trả `BLOCK / NONE` với lý do `UNSUPPORTED`. Nhãn cần `READ_ONLY / FOLLOW_UP`. Đây là hai lỗi hiểu thực sự, tách khỏi 6 phản hồi bị loại.
+- [Bộ kiểm G1](../scripts/vee_context/provider.py) dùng `UNSUPPORTED` khi căn cứ, chủ thể hoặc tổ hợp hành động và ý định không thỏa hợp đồng. `BAD_CODE` cho biết lựa chọn không hợp lệ với trạng thái và thao tác hiện tại. Biên nhận bị loại chỉ lưu nhóm lỗi, chưa xác định được từng điều kiện con. Không suy đoán nội dung bị loại, không sửa nhãn hoặc nới điều kiện sau khi mở tập.
+- Chỉ một cặp nhận đủ bốn kết quả hợp lệ. Cặp đó sai cả hai câu nhắc. Đợt thử đã phủ 48/48 lượt hội thoại ở 12 cặp, mỗi lượt chỉ thuộc một model. Chưa có cặp nào đúng cả bốn quyết định. Không cộng điểm hai model để ước lượng chất lượng một model duy nhất.
 
 ## Truy hồi và đóng gói
 
@@ -252,6 +282,8 @@ Dấu mã đo `0ed0162bbab9387104054061dd49cec5c5849d534792944bf72da69a3475564c`
 
 ## Lượt thật, độ trễ và chi phí
 
+### Gemini 3.6 Flash và Embedding 2 · trước khi chuyển 16 lượt G1
+
 | Tác vụ | Trần | Gửi | Hợp lệ | Vào | Ra | Suy luận | P50 ms | P95 ms | Quá 3 s | USD quy đổi |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | G1 · Hiểu | 48 | 32 | 5 | 2931* | 369* | — | 10000,0 | 10016,0 | 28/32 | 0,003584 |
@@ -261,7 +293,7 @@ Dấu mã đo `0ed0162bbab9387104054061dd49cec5c5849d534792944bf72da69a3475564c`
 | G4b · Thiếu thẻ | 4 | 4 | 0 | — | — | — | 10000,0 | 10031,0 | 4/4 | — |
 | Nhúng | 68 | 62 | 62 | 3866 | — | — | 515,0 | 640,0 | 0/62 | 0,000802 |
 
-Đã gửi 52 lượt sinh, 62 vector mới hợp lệ. Lỗi gồm G1 · Hiểu · BAD_SPAN × 1, G1 · Hiểu · HTTP_503 × 6, G1 · Hiểu · TIMEOUT × 20, G2 · Viết lại · HTTP_503 × 1, G2 · Viết lại · TIMEOUT × 5, G4a · Có nguồn · TIMEOUT × 7, G4b · Thiếu thẻ · TIMEOUT × 4. Tổng có biên nhận là 7377 token đầu vào, 525 token đầu ra. Dấu `*` chỉ số đo một phần. Không cộng token suy luận lần nữa. Dấu — chỉ thiếu mẫu số, không áp dụng hoặc không có báo cáo. Timeout sau khi gửi được cách ly ở `UNKNOWN_SENT`. P95 có timeout là giá trị bị giới hạn ở thời hạn chờ.
+Riêng phần này đã gửi 52 lượt sinh, 62 vector mới hợp lệ. Lỗi gồm G1 · Hiểu · BAD_SPAN × 1, G1 · Hiểu · HTTP_503 × 6, G1 · Hiểu · TIMEOUT × 20, G2 · Viết lại · HTTP_503 × 1, G2 · Viết lại · TIMEOUT × 5, G4a · Có nguồn · TIMEOUT × 7, G4b · Thiếu thẻ · TIMEOUT × 4. Tổng có biên nhận là 7377 token đầu vào, 525 token đầu ra. Dấu `*` chỉ số đo một phần. Không cộng token suy luận lần nữa. Dấu — chỉ thiếu mẫu số, không áp dụng hoặc không có báo cáo. Timeout sau khi gửi được cách ly ở `UNKNOWN_SENT`. Các thời gian chờ bị ngắt không cho biết khi nào dịch vụ có thể trả lời thành công.
 
 Tỷ lệ phản hồi sinh qua kiểm là 8/52 (15,4%), khoảng Wilson 95% [8,0% tới 27,5%]. Trong đó có 8/8 lượt quá 3 giây, nhanh nhất 6828 ms và chậm nhất 9985 ms. Cộng thời gian nhúng truy vấn Q1 với sinh G4a và kiểm phản hồi trên 8 lượt, P50 là 10531,0 ms và P95 là 10671,0 ms, 8/8 quá 3 giây. Đây là tổng thời gian hai bước đã ghi riêng, chưa gồm xếp hạng, hàng đợi, giới hạn tần suất và trình duyệt.
 
@@ -271,13 +303,27 @@ Tỷ lệ phản hồi sinh qua kiểm là 8/52 (15,4%), khoảng Wilson 95% [8,
 | 2026-12-27 · B | 12 | 2 | 10 | 0 | 0 | 1 |
 | 2026-12-28 · A | 20 | 6 | 12 | 1 | 1 | 1 |
 
-Mốc [đặt lại hạn mức của Google](https://ai.google.dev/gemini-api/docs/rate-limits) là nửa đêm Thái Bình Dương. Ở ngày đo, mốc này tương ứng 15 giờ Việt Nam. [Sổ dùng chung](../scripts/vee_context/ledger.py) giữ trần 20 lượt sinh mỗi ngày cho dự án đang dùng, gồm cả lỗi và lượt không rõ kết quả. Mã `FREE_DAY_LIMIT` là tín hiệu hết phần hạn mức theo sổ ở máy, tách riêng với mã lỗi của lần gửi cuối. Google [phân biệt 429 và 503](https://ai.google.dev/gemini-api/docs/troubleshooting). HTTP 503 ghi nhận dịch vụ không sẵn sàng tại lần gọi đó. Với các lượt hết 10 giây, [adapter](../backend/app/vee/gemini.py) đã đóng kết nối trước khi nhận đủ phản hồi. Biên nhận chưa tách thời gian kết nối, chờ byte đầu và đọc nội dung. Chưa thể quy nguyên nhân cho kích thước prompt, nhà mạng hay thời gian suy luận.
+Mốc [đặt lại hạn mức của Google](https://ai.google.dev/gemini-api/docs/rate-limits) là nửa đêm Thái Bình Dương. Ở ngày đo, mốc này tương ứng 15 giờ Việt Nam. [Sổ dùng chung](../scripts/vee_context/ledger.py) giữ trần 20 lượt sinh 3.6 Flash mỗi ngày cho dự án đang dùng, gồm cả lỗi và lượt không rõ kết quả. Mã `FREE_DAY_LIMIT` là tín hiệu hết phần hạn mức theo sổ ở máy, tách riêng với mã lỗi của lần gửi cuối. Google [phân biệt 429 và 503](https://ai.google.dev/gemini-api/docs/troubleshooting). HTTP 503 ghi nhận dịch vụ không sẵn sàng tại lần gọi đó. Với các lượt hết 10 giây, [adapter](../backend/app/vee/gemini.py) đã đóng kết nối trước khi nhận đủ phản hồi. Biên nhận chưa tách thời gian kết nối, chờ byte đầu và đọc nội dung. Chưa thể quy nguyên nhân cho kích thước prompt, nhà mạng hay thời gian suy luận.
 
 Nhóm A dùng khóa đã kiểm trực tiếp trên AI Studio. Chủ dự án sau đó chỉ định một khóa khác, xác nhận Free tier và cho dùng ở nhóm B. Khi chủ gửi lại khóa của A, Studio hiển thị 8/20 lượt sinh và 644/1.000 lượt nhúng cho dự án A. Sổ cũ đã tính gộp 20 lượt sinh ở hai nhóm nên dừng sớm. [Bản đối soát](../scripts/vee_context/quota-release.json) kiểm lại sau hơn ba giờ, khóa số Studio làm điểm bắt đầu và cộng tất cả yêu cầu mới của A. Số nhúng của Studio gồm cả hoạt động ngoài đợt. Hai nhóm chỉ dùng để đối soát lượt, không suy ra hai hạn mức độc lập hoặc so chất lượng hai khóa.
 
-Dấu của 81 yêu cầu trước đối soát giữ nguyên `fd4325c0d7fde9005401fe01feaabe38738aae9fdc929165d9f4f6b151f4f712`, gồm 61 lượt nhúng và 20 lượt sinh. Mốc điểm trước đối soát là `becf2dae84c3785cdbf444eec0d3fbd94be4f52469ea97dc8934fe892dccfd6e`. Không đổi số giữ chỗ toàn đợt, danh sách được phép gửi, thuật toán, ngưỡng hoặc dữ liệu. Studio hiển thị đỉnh trong 28 ngày. Trước mốc đổi ngày, đỉnh lượt sinh lần lượt là 8, 17 và 20 trên 20, khớp sổ của A ở ba lần đối chiếu. Đỉnh này không phải số dùng riêng của ngày kế tiếp. Mọi lần chạy sau khi đối soát tiếp tục trên A. Mỗi yêu cầu ra ngoài có mã riêng duy nhất trong cùng sổ.
+Dấu của 81 yêu cầu trước đối soát giữ nguyên `fd4325c0d7fde9005401fe01feaabe38738aae9fdc929165d9f4f6b151f4f712`, gồm 61 lượt nhúng và 20 lượt sinh. Mốc điểm trước đối soát là `becf2dae84c3785cdbf444eec0d3fbd94be4f52469ea97dc8934fe892dccfd6e`. Không đổi số giữ chỗ toàn đợt, danh sách được phép gửi, thuật toán, ngưỡng hoặc dữ liệu. Studio hiển thị đỉnh trong 28 ngày. Trước mốc đổi ngày, đỉnh lượt sinh lần lượt là 8, 17 và 20 trên 20, khớp sổ của A ở ba lần đối chiếu. Đỉnh này không phải số dùng riêng của ngày kế tiếp. Phần 3.6 Flash sau đối soát tiếp tục trên A đến hết định mức ở máy. Chủ dự án sau đó chọn Lite cho 16 lượt chưa gửi. Các lượt Lite dùng một khóa duy nhất đã xác minh Free tier trong Studio. Mỗi yêu cầu ra ngoài có mã riêng duy nhất trong cùng sổ.
 
 Quy đổi phần đã biết theo [Gemini 3.6 Flash](https://ai.google.dev/gemini-api/docs/models/gemini-3.6-flash#pricing) và [Embedding 2](https://ai.google.dev/gemini-api/docs/models/gemini-embedding-2#pricing) là **0,005407 USD**, làm tròn lên theo từng lượt tới micro-USD. Giá chuẩn dùng đến hết ngày 31/12/2026 là 0,75 USD cho một triệu token vào, 3,75 USD cho một triệu token ra và 0,20 USD cho một triệu token văn bản nhúng. Theo tổng token trước khi làm tròn từng lượt là 0,00537520 USD. Có 43 lượt thiếu số đo, vẫn giữ 0,202703 USD giá trị dự phòng theo bảng giá. Không suy ra tiền đã trả. Trần chi trả là **0 USD**. Giá tham khảo G1 trên một cặp đúng chưa xác định. Số đo từng cặp và từng nhánh có trong `allocation` ở máy, phân bổ đầu vào trùng cho lần đầu.
+
+### Gemini 3.5 Flash-Lite · hội thoại G1
+
+| Mẫu tính thời gian tại máy | Số lượt | P50 (ms) | P95 (ms) | Quá 3 giây |
+| --- | ---: | ---: | ---: | ---: |
+| Mọi lần gửi | 16 | 1.125 | 47.235 | 2/16 |
+| Nhận được phản hồi trong hạn | 15 | 1.125 | 8.157 | 1/15 |
+| Qua kiểm G1 | 7 | 1.157 | 8.157 | 1/7 |
+
+P95 tính theo thứ hạng làm tròn lên, ở 16 lượt là giá trị lớn nhất. Lượt thứ ba ghi 47.235 ms tại máy và kết thúc `UNKNOWN_SENT / TIMEOUT`. Mốc 10 giây là hạn chấp nhận của [bộ gọi](../scripts/vee_context/lite/client.py). Thời gian thực đo có thể dài hơn khi hàm đang chờ kết nối hoặc luồng chưa được chạy lại. Không có số đo từng pha để gán 47.235 ms cho suy luận của Gemini. Không thay bằng 10.000 ms, không gọi lại. Đây là đo ở phòng thử, tách khỏi P95 phản hồi đầu tiên của Vee.
+
+- Lite báo 7.577 token vào và 1.633 token ra cho 15/16 lượt. [Đơn giá tham khảo](https://ai.google.dev/gemini-api/docs/pricing#gemini-3.5-flash-lite) là 0,30 và 2,50 USD mỗi triệu token. Tổng theo từng biên nhận làm tròn lên là 0,006364 USD. Còn 0,002446 USD dự phòng cho lượt chưa có số đo.
+- Cộng hai phần để kiểm hạn mức, có 14.954 token vào gồm 3.866 token nhúng, 2.158 token ra, 44 lượt thiếu số liệu. Tổng quy đổi đã biết 0,011771 USD, dự phòng 0,205149 USD. Tổng cộng 0,216920 USD dưới trần tham chiếu 0,50 USD. Dự phòng không phải chi tiêu. Chỉ dùng Free tier đã xác minh, trần chi trả 0 USD. Không có hóa đơn để đối soát.
+- Các biên nhận gốc giữ nguyên 114 lượt. Trước lượt Lite đầu tiên, bộ chạy đã chặn phát mới ở phiên mẹ bằng `G1_CONTINUED_IN_LITE`. Phiên con hoàn tất 16/16, không có 429. Đối chiếu 130 mã yêu cầu riêng và ghép lại 48 vị trí hội thoại cho thấy không có vị trí trùng hay thiếu.
 
 ## Phạm vi kiểm thử và quyết định
 
@@ -298,6 +344,8 @@ Kiểm riêng việc tạo hai trình khách FastAPI cho thấy 2 cảnh báo tr
 
 [CI đối soát](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52249000131) đạt G1–G4 trên `e2868e7`. Đối chiếu 969 mã ca, 24 tình huống OR (21 qua HTTP, 2 ở mức luật và 1 hợp đồng), 8 nhóm dấu và 236 tệp đúng SHA. Thay đổi danh sách và workflow cần rà độc lập theo [D10](../specs/operations/001-operations-acceptance/vee-ci.md).
 
+[CI trước Lite](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52253656244) đạt 969/969 trên `c11987f`. [19 ca Lite](../scripts/vee_context/test_lite.py) kiểm phần chưa gửi, chống gửi trùng, chuyển phiên, lỗi, chi phí và sổ. Tập C04–C05 hiện đạt 88/88 với cảnh báo được xem như lỗi. Bộ tự kiểm CI đạt 10/10. Các số này đo phần mềm và không tham gia điểm Gemini.
+
 Ưu tiên tiếp theo là sửa hiểu câu nhắc và vai người nói trên tập dev khác, kiểm riêng chi phí chờ trước khi nhận phản hồi Gemini và tăng số ca âm khó cho hiệu chỉnh. Chưa đổi ngưỡng, model, thời hạn chờ hay quyền vận hành dựa vào dữ liệu đã mở.
 
 ## Tái kiểm và giới hạn
@@ -305,4 +353,5 @@ Kiểm riêng việc tạo hai trình khách FastAPI cho thấy 2 cảnh báo tr
 - [Hướng dẫn và điều kiện](../specs/agent/001-agent-orchestration/context-v2/quickstart.md) · [Hợp đồng](../specs/agent/001-agent-orchestration/context-v2/contracts/rag-gemini.md) · [Bộ chấm](../scripts/vee_context/measure.py). Chỉ chạy `status` và `report` để kiểm kết quả đã có. Toàn bộ đầu vào, nhãn, vector, sổ và biên nhận riêng giữ ngoài Git. Không thể tái tạo tập kín từ bản công khai.
 - `ctx-c04-261228-a` dùng đề `d7c27a4aa9ae3d26db71908afcbfcef9acdc651356533544190a8bdc052af95c`. Dấu điểm `d9b71bfe78e7430b715437b8eb4b780899b195454eb21402feed40d31ef55ffd`.
 - `ctx-c05-261228-a` khóa mã ban đầu `7786365`, bổ sung bộ đếm theo dự án ở bản `f08d7827b1b9`, cấu hình thử riêng với `gemini-3.6-flash` bản `3.6-flash-07-2026` và `gemini-embedding-2` bản `2`, 768 chiều. Thông tin model lấy qua Models API trước khi gọi. Khi phản hồi có bản riêng thì kiểm lại. Cam kết `c8797060511fb925139dba53bea36e59512a8aaf59a1030c034e68c26548fc5d`. Dấu sổ tại lúc chấm `dcad6400d7330c66541162f2108cd8ed7ff76fd922cfdf3d153633b3d3fe5845`. Dấu điểm `bbce41744319382585d5d0a51075163ce43095ac4bf16f544737369a865236d0`.
+- `ctx-c05-261228-a-lite` dùng [Gemini 3.5 Flash-Lite](https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite) bản `3.5-flash-lite-07-2026`. Cam kết `07c782d9bb1b540cf830b42a8cf65ea9e34cbfcf1498563d66d1ae9c73f5e744`. Dấu sổ `c6b7dd8d700564700c0e030726dd5ccb2f1f195681e95d7fc26032add9a58a14`. Dấu điểm `e88f2c185dd3c74fabc2cacb77fffbda9cc95c1625aa2862d46a30bec0413547`. Chặn mạng và chấm lại tại máy thu được cùng ba dấu điểm.
 - Không gọi lại 10 phiên V1 và Gemini cũ. Dấu trước/sau `ce4f77518db612170095f54595022cb71de2e17dbc4fad820498adc3d0e3a8f9`. Không có mock trong báo cáo LIVE. Không có tập kín đã phân xử độc lập, Cohen κ chưa tính được. Ghi nhận việc phục hồi từ cùng một sổ, không lấy yêu cầu cũ làm lượt mới.

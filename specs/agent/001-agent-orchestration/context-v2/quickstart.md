@@ -76,7 +76,12 @@ python -m scripts.vee_context.run status --run ctx-c04-261228-a
 python -m scripts.vee_context.run report --run ctx-c04-261228-a
 python -m scripts.vee_context.run status --run ctx-c05-261228-a
 python -m scripts.vee_context.run report --run ctx-c05-261228-a
+$anchor = 'dcad6400d7330c66541162f2108cd8ed7ff76fd922cfdf3d153633b3d3fe5845'
+python -m scripts.vee_context.lite status --parent ctx-c05-261228-a --anchor $anchor
+python -m scripts.vee_context.lite report --parent ctx-c05-261228-a --anchor $anchor
 ```
+
+**Đợt này đã gửi xong.** Phiên mẹ khóa ở `G1_CONTINUED_IN_LITE` và giữ `done=false` do chưa từng gửi 16 lượt cuối bằng 3.6 Flash. Phiên con `ctx-c05-261228-a-lite` có `done=true` và 16 lượt. Hai bảng G1 có 32 và 16 lượt không trùng. Không xóa cờ, không gửi lại lượt bị loại hay hết giờ. Đối chiếu [ba dấu điểm](../../../../reports/vee-context-v2.md) trước khi so. Báo cáo ở máy cần đúng thư mục có sổ gốc, quyền còn hiệu lực và đúng mã nguồn.
 
 **Đối chiếu mã không cần khóa.** Dùng `python -m pytest -q scripts/vee_context backend/tests/test_vee_context_grounding.py`. Không dùng kết quả kiểm thử này để tính điểm chất lượng AI. Đo độ trễ trên DB thử theo giao thức P0 với tên đo mới. Đừng dùng lại tên lượt đo đã có.
 
