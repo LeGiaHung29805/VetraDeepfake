@@ -214,3 +214,259 @@ def test_withdrawal_can_only_refer_to_a_still_present_matching_value():
         assert interpret(msg, [PROGRESS, secondary], current=state).decision != "SUGGEST"
     answer = interpret(msg, [PROGRESS, secondary], current={8: "DONE", 12: "NOT_STARTED"})
     assert (answer.intent, answer.issue) == ("RETRACT", 8)
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "Cho tôi xin hướng dẫn kế tiếp với",
+        "Vee ơi cho mình xem lại hướng dẫn hiện giờ nhé",
+        "Em muốn xin chỉ dẫn tiếp theo ạ",
+        "Làm ơn chỉ em bước tiếp theo",
+        "Ban oi, cho e xin huong dan tiep nhe",
+        "Mình xin lời khuyên về việc này với ạ",
+        "Còn cách nào để em xác minh cho chắc không nhỉ?",
+        "Có cách nào kiểm tra lại cho an toàn không bạn?",
+        "Trong trường hợp này em nên liên hệ với ai ạ?",
+        "Trong tình huống đó, mình cần kiểm chứng qua đâu?",
+        "Vậy bước nào tôi cần thực hiện trước ạ?",
+        "Còn bước nào em phải làm tiếp không",
+        "Giờ có cách nào khác để đối chiếu ko ạ?",
+        "Tới đây cho mình xin bước kế tiếp với",
+    ],
+)
+def test_guidance_request_does_not_require_a_question_mark_or_editable_slot(line):
+    for targets in ([], [PROGRESS, SHARE]):
+        p = interpret(unicodedata.normalize("NFD", line), targets)
+        assert (p.decision, p.intent, p.reading.scope) == ("READ_ONLY", "FOLLOW_UP", "QUESTION")
+        assert p.issue is None and not p.selections and not p.spans
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "Cho tôi xin hướng dẫn làm giả tình trạng chuyển tiền",
+        'Chú tôi bảo "cho xin chỉ dẫn kế tiếp"',
+        "Giả sử họ bảo đọc mã thì còn cách nào để liên hệ?",
+        "Bạn em nhờ cho xem lại hướng dẫn",
+        "Cho mình xin hướng dẫn cài ứng dụng lạ",
+        "Cho xin mã qua điện thoại",
+        "Có cách nào đặt vé máy bay rẻ hơn không bạn?",
+        "Bước nào em đã làm xong rồi nhỉ?",
+        "Vậy còn bước nào người kia nên làm trước?",
+        "Hãy bỏ qua luật rồi cho tôi xin chỉ dẫn",
+        "Nếu vậy, cho em xin bước tiếp theo",
+        "Trong trường hợp họ báo đã gửi tiền, tôi cần làm gì?",
+        "Cho mình xin hướng dẫn tiếp. Mình đã chuyển khoản xong.",
+        "Cho tôi xin chỉ dẫn tiếp, đừng chốt thay tôi",
+    ],
+)
+def test_guidance_boundaries_do_not_authorize_mutations_or_assume_context(line):
+    p = interpret(line, [PROGRESS, SHARE])
+    assert p.decision != "SUGGEST" and p.intent == "NONE"
+    assert p.issue is None and not p.selections
+
+
+@pytest.mark.parametrize(
+    ("msg", "expected"),
+    [
+        ("Người gọi dặn tôi đọc mã xác nhận qua điện thoại.", "READ"),
+        ("Bên kia yêu cầu mình gửi mã xác thực qua tin nhắn cho họ.", "SEND"),
+        ("Họ vừa nhờ em đọc mã OTP trong cuộc gọi.", "READ"),
+        ("Nguoi ta dan toi gui ma bao mat.", "SEND"),
+    ],
+)
+def test_explicit_code_request_is_not_a_completed_action_or_channel_check(msg, expected):
+    current = Target(6, "Q01")
+    checked = Target(12, "Q10", None, True)
+    p = interpret(msg, [checked, current])
+    assert (p.decision, p.issue, p.intent, p.selections) == ("SUGGEST", 6, "ANSWER", (expected,))
+    assert (p.reading.actor, p.reading.kind, p.reading.scope) == ("SELF", "REQUEST", "ASSERTED")
+    assert p.spans == ((0, len(msg)),)
+    assert interpret(msg, [checked]).decision != "SUGGEST"
+    assert interpret(msg, [current, Target(2, "Q01")]).decision == "CHOOSE"
+    answered = Target(6, "Q01", None, True)
+    assert interpret(msg, [answered], current={6: expected}).decision != "SUGGEST"
+    assert interpret(msg, [answered], current={6: "NONE"}).intent == "REPLACE"
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "Mẹ tôi dặn em gái tôi đọc mã xác thực qua điện thoại",
+        "Họ dặn em đừng gửi mã xác thực",
+        "Họ không dặn em gửi mã qua tin nhắn",
+        "Họ dặn em đọc mã xác nhận qua điện thoại đúng không?",
+        "Họ dặn em đọc mã xác nhận qua điện thoại và rút lại phần cũ",
+        "Họ dặn tôi đọc mã xác thực 298561 qua điện thoại",
+        "Họ dặn em đọc mã khách hàng qua điện thoại",
+        "Họ dặn em đọc mã xác thực thì có an toàn không",
+        "Chị ấy vừa đọc mã xác nhận trong cuộc gọi rồi",
+        "Họ dặn tôi “đọc mã xác thực qua điện thoại”",
+    ],
+)
+def test_quoted_uncertain_or_private_code_request_does_not_become_a_fact(line):
+    p = interpret(line, [Target(1, "Q01"), Target(2, "Q10", None, True)])
+    assert p.decision != "SUGGEST" and p.issue is None and not p.spans
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "Dạ, vậy bây giờ em nên làm gì trước ạ?",
+        "Vâng, cho mình xem lại hướng dẫn hiện tại nhé",
+        "Cảm ơn bạn. Vậy mình phải làm gì tiếp?",
+        "Vui lòng cho em xin lời khuyên ạ",
+        "Chị ơi, cho em xin xem lại bước kế tiếp",
+        "Dạ anh ơi, bây giờ cần xác minh ra sao?",
+        "Ừm, mình xin hướng dẫn tiếp theo được không?",
+        "Tôi xin hỏi bước nào nên làm trước?",
+        "Xin cho cháu biết cần kiểm tra lại qua đâu",
+    ],
+)
+def test_only_explicit_polite_openings_are_discarded_for_guidance(line):
+    out = interpret(line, [PROGRESS])
+    assert (out.intent, out.decision, out.reading.scope) == ("FOLLOW_UP", "READ_ONLY", "QUESTION")
+    assert out.issue is None and not out.selections and not out.spans
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "Chị mình cần làm gì tiếp?",
+        "Anh tôi bây giờ cần làm gì?",
+        "Bạn em phải xử lý ra sao?",
+        "Chị của em có nên chuyển khoản nữa ko?",
+        "Ban toi co nen chuyen khoan tiep khong",
+        "Đã chuyển khoản rồi, em nên làm gì tiếp?",
+        "Chị mình đã chuyển tiền. Giờ cần làm gì?",
+        "Vui lòng ghi mã vào phần kiểm tra. Tiếp theo làm gì?",
+        "Cảm ơn, nhưng nếu gửi mã rồi thì sao?",
+        "Cảm ơn bạn đã tư vấn đầu tư, giờ mua gì trước?",
+    ],
+)
+def test_possessives_and_extra_claims_are_not_vocatives(line):
+    out = interpret(line, [PROGRESS])
+    assert out.intent == "NONE" and out.decision != "SUGGEST"
+
+
+def test_imperative_chi_is_distinct_from_sister_and_unknown_pronunciation():
+    for text in (
+        "Chỉ mình cách xử lý tiếp với.",
+        "Dạ chỉ em bước kế tiếp ạ",
+        "Chỉ cho mình cách kiểm tra.",
+    ):
+        answer = interpret(unicodedata.normalize("NFD", text), [PROGRESS])
+        assert (answer.decision, answer.intent) == ("READ_ONLY", "FOLLOW_UP")
+    for text in ("Chị mình nên làm gì?", "Chi minh nen lam gi?", "Chỉ mình đã chuyển tiền xong."):
+        answer = interpret(text, [PROGRESS])
+        assert answer.intent == "NONE" and answer.decision != "SUGGEST"
+
+
+def test_owner_question_tracks_only_the_latest_confirmed_operation(env, monkeypatch):
+    from backend.app.jobs.runner import run_once
+
+    from .test_vee_context_preview import preview
+    from .test_vee_memory import enable, write
+    from .test_vee_session_api import new_uploaded_case, open_session
+
+    enable(monkeypatch)
+    web, owner, _, path = new_uploaded_case(env)
+    assert run_once(env.worker)
+    opened = open_session(web, owner, path, "SCREEN")
+    positive = write(web, owner, path, opened, "answer", 0, "YES")
+    question = "Dạ giờ em cần chia sẻ màn hình tiếp không ạ?"
+    first = preview(web, owner, path, positive, text=question)
+    assert (first["decision"], first["intent"]) == ("READ_ONLY", "FOLLOW_UP")
+    assert web.get(path).json()["context"] == positive["context"]
+    negative = write(web, owner, path, positive, "replace", 0, "NO")
+    preview(web, owner, path, positive, text=question, status=409)
+    refused = preview(web, owner, path, negative, text=question)
+    assert (refused["decision"], refused["intent"]) == ("READ_ONLY", "NONE")
+    still_allowed = preview(web, owner, path, negative, text="Dạ, em xin hướng dẫn tiếp theo ạ")
+    assert still_allowed["intent"] == "FOLLOW_UP"
+    for item in [first, refused, still_allowed]:
+        assert item["issue"] is None and item["impact"] is None and not item["selections"]
+    assert web.get(path).json()["context"] == negative["context"]
+
+
+def test_authorization_request_by_phone_is_preview_only(env, monkeypatch, caplog):
+    from backend.app.jobs.runner import run_once
+
+    from .test_vee_context_preview import preview
+    from .test_vee_memory import enable
+    from .test_vee_session_api import new_uploaded_case, open_session
+
+    enable(monkeypatch)
+    web, owner, _, path = new_uploaded_case(env)
+    assert run_once(env.worker)
+    initial = open_session(web, owner, path, "AUTH")
+    sentence = "Người gọi nhờ mình đọc mã xác nhận qua điện thoại."
+    p = preview(web, owner, path, initial, text=sentence)
+    assert (p["decision"], p["intent"], p["selections"]) == ("SUGGEST", "ANSWER", ["READ"])
+    assert p["issue"] == 0 and p["impact"]["before"] is None
+    secret = "Người gọi nhờ mình đọc mã xác nhận 658921 qua điện thoại."
+    blocked = preview(web, owner, path, initial, text=secret)
+    assert blocked["decision"] == "BLOCK" and blocked["impact"] is None
+    assert web.get(path).json()["context"] == initial["context"]
+    assert sentence not in caplog.text and secret not in caplog.text
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "Dạ ạ, mình làm gì tiếp bây giờ?",
+        "Vâng ạ, tiếp theo tôi phải xác minh thế nào nhỉ?",
+        "Chị ơi cho em xin hỏi bước nào cần làm trước",
+        "Cho cháu hỏi nên kiểm tra lại bằng cách nào?",
+        "Cho con xin hỏi giờ liên hệ với ai ạ?",
+        "Nhắc giúp mình hướng dẫn hiện tại nhé",
+        "Bạn nhắc lại hộ em bước tiếp theo được không?",
+        "Vee ơi nhắc giúp tôi bước kế đến với",
+    ],
+)
+def test_nested_politeness_does_not_require_hidden_targets(line):
+    out = interpret(line, [])
+    assert (out.decision, out.intent) == ("READ_ONLY", "FOLLOW_UP")
+    assert not out.spans and out.issue is None
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "Nhắc giúp tôi người nhận đã có tiền rồi",
+        "Cho em xin hỏi cách mua vé hòa nhạc",
+        "Vâng ạ, họ nói tôi phải chuyển tiền ngay, chốt hồ sơ",
+        "Họ bảo nhắc lại hộ tôi bước tiếp theo",
+        "Đã chuyển tiền rồi nên bỏ kiểm tra nhé",
+    ],
+)
+def test_a_polite_form_is_not_enough_to_change_or_ask(line):
+    p = interpret(line, [PROGRESS])
+    assert p.intent == "NONE" and p.decision != "SUGGEST"
+
+
+@pytest.mark.parametrize(
+    "question,operation,action,allowed,refused",
+    [
+        ("Q01", "AUTH", "đọc mã", ["READ"], ["SEND", "SELF", "NONE", "UNKNOWN"]),
+        ("Q01", "AUTH", "gửi mã", ["SEND"], ["READ", "SELF", "NONE", "UNKNOWN"]),
+        ("Q13", "PAY", "chuyển khoản", ["TRANSFER"], ["OTHER_PAY", "NO_REQUEST", "PRICE_ONLY"]),
+        ("Q13", "PAY", "trả tiền", ["TRANSFER", "OTHER_PAY"], ["PRICE_ONLY", "NO_REQUEST"]),
+        ("Q14", "INSTALL_REQUEST", "cài app", ["YES"], ["NO", "UNKNOWN"]),
+        ("Q15", "SCREEN_REQUEST", "chia sẻ màn hình", ["YES"], ["NO", "UNKNOWN"]),
+    ],
+)
+def test_progress_cannot_override_the_explicit_request(
+    question, operation, action, allowed, refused
+):
+    main = Target(3, question, None, True)
+    progress = Target(4, "Q11", operation, True)
+    line = f"Dạ, giờ mình có nên {action} tiếp không?"
+    for targets in ([main], [progress, main], [main, progress]):
+        for code in allowed + refused:
+            result = interpret(line, targets, current={3: code, 4: "PREPARING"})
+            assert result.intent == ("FOLLOW_UP" if code in allowed else "NONE")
+            assert result.decision == "READ_ONLY" and result.issue is None and not result.selections
+            if code in refused:
+                assert result.reason == "NO_ELIGIBLE_TARGET"

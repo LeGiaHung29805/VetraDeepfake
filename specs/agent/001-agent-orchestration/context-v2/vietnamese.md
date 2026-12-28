@@ -15,6 +15,12 @@
 - Phân biệt “chỉ” với “chị” khi đọc lời đính chính có dấu. Ánh xạ lại đoạn trích về vị trí NFC ban đầu. Nếu một người rút lời về việc đã xong, chỉ xét đích từng trả lời `DONE` và còn hiệu lực. Từ chối khi không có đích hoặc còn nhiều đích khớp. Không đồng nhất rút tiền với rút lời.
 - [Bộ chọn của phòng thử](../../../../scripts/vee_context/followup/methods.py) chỉ xét đúng một phản hồi Lite đã kiểm trên cùng ảnh với M2. Khi tắt, quá hạn, lỗi gửi hoặc sai hợp đồng, dùng kết quả M2 đã có. Bảo vệ câu hỏi tiếp rõ nghĩa và các trường hợp chỉ đọc. Một gợi ý thay đổi từ Lite phải trùng đề xuất cục bộ về đích, ý định, giá trị, chủ thể, loại dữ kiện, phạm vi và cực tính. Nếu khác thì trả về M2. Nếu gặp tín hiệu dữ liệu nhạy cảm thì chặn. Kết quả dù hợp lệ cũng chỉ là đề xuất. Không có lượt gọi thứ hai, tự ghi, sửa P1, Rule hoặc trì hoãn PAUSE.
 
+### Xử lý khi hiểu khác phạm vi
+
+- Lời xin nhắc hướng dẫn không có dấu hỏi vẫn có thể là câu hỏi tiếp. Chỉ bỏ lời chào khi nhận đúng dấu. Giữ “đã” khi người dùng khai tiến độ, phân biệt “chỉ mình cách …” với “chị mình …” và “bạn ơi …” với “bạn em …”. Khi câu có thêm lời khai, lời trích hoặc giả định, không cắt lấy phần có vẻ là câu hỏi để cấp ý định.
+- Câu hỏi về thao tác cần căn cứ phù hợp. Khi có câu trả lời trực tiếp, ưu tiên câu ấy trước Q11. Q01 phân biệt đọc, gửi và tự nhập. Q13 phân biệt chuyển khoản, thanh toán khác và chỉ báo giá. Không dùng tiến độ để phủ định câu trả lời trực tiếp. Nếu mục không phù hợp, trả `READ_ONLY / NO_ELIGIBLE_TARGET`. Bộ chọn giữ kết quả này ngay cả khi Lite gán `FOLLOW_UP`. Câu hỏi chung về bước kế tiếp vẫn có thể đọc hướng dẫn hiện hành.
+- Với lời kể rõ ai nhờ người dùng đọc hoặc gửi mã xác thực qua một kênh, chỉ cân nhắc một Q01 còn quyền. Kênh liên lạc đi kèm chưa chứng minh người dùng đã kiểm chứng độc lập. Không suy có tiết lộ mã. Không nhận mã bí mật thật. Không đổi việc mô hình từ chối một lời trích thành thao tác ghi.
+
 ## Trình tự xử lý tại Vee
 
 1. **Chặn đầu vào không phù hợp.** Người dùng tự mở ô nhập. Chỉ xử lý câu UTF-8 ngắn, 1–512 điểm mã Unicode sau chuẩn NFC và tối đa 2.048 byte ở đầu vào. Chặn trước ghi log, không cắt ngang. Khi có mã bí mật, thông tin tài khoản, đường dẫn, tệp hoặc chuỗi giống thông tin định danh, hướng dẫn dùng lựa chọn có sẵn. Không nhắc lại đoạn bị chặn.

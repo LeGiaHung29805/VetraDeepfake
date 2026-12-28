@@ -19,16 +19,16 @@ from .context_vi import interpret as baseline
 # the content of a sentence to make a request look like a harmless question.
 _PERSON = r"(?:em|toi|minh|con|to|chau|tui|bon em|chung toi)"
 _NEXT = r"(?:tiep theo|ke tiep|ke den|tiep|sau do)"
-_TIME = rf"(?:bay gio|luc nay|hien gio|gio|hien tai|tu day|den day|den buoc nay|o buoc nay|buoc {_NEXT}|{_NEXT})"
+_TIME = rf"(?:bay gio|luc nay|hien gio|gio|hien tai|tu day|den day|toi day|den buoc nay|o buoc nay|buoc {_NEXT}|{_NEXT})"
 _MODAL = r"(?:co nen|co can|co phai|nen|can|phai|nen phai|can phai)"
 _VERB = r"(?:lam|xu ly|giai quyet|ung pho|kiem tra|kiem chung|xac minh|doi chieu|lien he)"
 _REFERENT = r"(?:(?:vu|viec|chuyen|buoc|tinh huong|truong hop|yeu cau|khoan|giao dich|cai) (?:nay|do|vua roi)|nhu vay|nhu the|nhu the nay)"
 _HOW = r"(?:sao|ra sao|the nao|nhu the nao|bang cach nao|kieu gi)"
 _GUIDE = r"(?:huong dan|loi khuyen|chi dan|khuyen cao|buoc (?:ke tiep|tiep theo|ke den))"
-_TAIL = r"(?:(?: tiep| nua| bay gio| gio| vay| day| nhi| ne| a| voi| nhe| ha| nhe ban| di| nhen| truoc)){0,4}"
+_TAIL = r"(?:(?: tiep| nua| bay gio| gio| vay| day| nhi| ne| a| voi| nhe| ha| nhe ban| di| nhen| truoc| ban| duoc khong)){0,4}"
 _INTRO = (
-    rf"(?:(?:roi|the|vay|the thi|vay thi|the con|con|cho minh hoi|cho em hoi) ){{0,2}}"
-    rf"(?:{_REFERENT} (?:thi )?)?(?:{_TIME} )?(?:{_PERSON} )?(?:{_TIME} )?"
+    rf"(?:(?:roi|the|vay|the thi|vay thi|the con|con|cho (?:{_PERSON} )?(?:xin )?hoi|lam on|vui long|(?:{_PERSON} )?xin hoi|cam on(?: ban| vee)?|xin cho {_PERSON} biet) ){{0,2}}"
+    rf"(?:(?:trong |voi )?{_REFERENT} (?:thi )?)?(?:{_TIME} )?(?:{_PERSON} )?(?:{_TIME} )?"
 )
 _FOLLOW = re.compile(
     _INTRO
@@ -61,6 +61,30 @@ _ACTION = re.compile(
     _INTRO
     + rf"(?:{_MODAL} )?(?P<action>chuyen tien|chuyen khoan|tra tien|gui ma|doc ma|cai app|cai ung dung|chia se man hinh|share man hinh|goi lai)"
     rf"(?: tiep| nua| lai)? (?:khong|ko|k|khum|hay khong|duoc khong){_TAIL}"
+)
+
+# A polite request for the next instruction may contain no question mark.
+# Keep the grammar closed over the full turn so an additional claim cannot hide in it.
+_ASSISTANCE = re.compile(
+    _INTRO
+    + rf"(?:(?:cho (?:{_PERSON} )?(?:xin xem lai|xin|xem lai|xem)|(?:muon )?xin|muon xem lai) "
+    rf"{_GUIDE}(?: tiep theo| ke tiep| vua roi| hien gio| hien tai| ve {_REFERENT})?"
+    rf"|nhac (?:lai )?(?:giup|ho) (?:cho )?{_PERSON} (?:lai )?(?:phan )?{_GUIDE}"
+    rf"(?: hien tai| vua roi| do)?"
+    rf"|(?:con |co |con co )?cach nao (?:khac )?(?:de )?(?:{_PERSON} )?"
+    rf"(?:kiem tra|kiem chung|xac minh|doi chieu|lien he)(?: lai)?"
+    rf"(?: cho chac| cho an toan| cho dung)?(?: khong| ko| k| khum)?"
+    rf"|(?:con )?buoc nao (?:{_PERSON} )?(?:{_MODAL} )?(?:lam|thuc hien|kiem tra)"
+    rf"(?: truoc| tiep theo| tiep)(?: khong| ko| k| khum)?)" + _TAIL
+)
+# The channel is a modifier of an explicit request, not an independent claim
+# that the user contacted somebody or already disclosed a code.
+_AUTH_REQUEST = re.compile(
+    rf"(?:ho|ben kia|ben do|nguoi goi|nguoi ta) (?:da |vua |co )?"
+    rf"(?:dan|bao|nho|yeu cau|de nghi|keu) {_PERSON} (?P<verb>doc|gui) (?:lai )?"
+    r"(?:ma xac thuc|ma xac nhan|ma bao mat|ma otp|otp)"
+    r"(?: (?:qua|trong|bang) (?:cuoc goi|dien thoai|tin nhan))?"
+    r"(?: cho ho| cho ben kia)?(?: a)?"
 )
 _OPERATIONS = {
     "PAY": ("Q13", r"chuyen tien|chuyen khoan|tra tien"),
@@ -111,20 +135,58 @@ def _operation(action):
     )
 
 
-def _question(text, targets, current):
-    text = re.sub(r"^(?:(?:vee|ban|anh chi|anh|chi)(?: oi)? )", "", text)
-    if _SHORT.fullmatch(text) or _FOLLOW.fullmatch(text) or _SAFETY.fullmatch(text):
-        return True
-    if not (question := _ACTION.fullmatch(text)):
-        return False
-    op = _operation(question["action"])
+def _in_scope(action, targets, current):
+    op = _operation(action)
     if not op:
         return False
+    # A typed answer is more specific than a progress entry (e.g. AUTH
+    # alone does not distinguish reading a code, sending it or typing it).
+    direct = [t for t in targets if t.question == _OPERATIONS[op][0]]
+    if direct:
+        accepted = {
+            "AUTH": {"READ" if action == "doc ma" else "SEND"},
+            "PAY": {"TRANSFER", "OTHER_PAY"} if action == "tra tien" else {"TRANSFER"},
+            "INSTALL_REQUEST": {"YES"},
+            "SCREEN_REQUEST": {"YES"},
+            "CHECK": {"NOT_YET", "UNREACHABLE", "CONFIRMED", "DENIED", "SAME"},
+        }[op]
+        return all(
+            (not t.answered if current.get(t.issue) is None else current[t.issue] in accepted)
+            for t in direct
+        )
     return any(
-        (t.operation == op and t.question == "Q11" or t.question == _OPERATIONS[op][0])
-        and current.get(t.issue) not in {"NO", "NONE", "NO_REQUEST", "UNKNOWN", "PRICE_ONLY"}
+        t.question == "Q11" and t.operation == op and current.get(t.issue) != "UNKNOWN"
         for t in targets
     )
+
+
+_SALUTATION = re.compile(r"^(?:dạ|vâng|ừm|ừ)(?:\s+ạ)?[\s,.!…]+", re.IGNORECASE)
+_POSSESSIVE = re.compile(r"^(?:anh|chi|ban) (?:cua )?(?:toi|minh|em|chau|to|tui|con)\b")
+
+
+def _question(line, text, targets, current):
+    # Fold only after removing a marked politeness particle. In particular, "đã"
+    # is evidence about progress, not a spelling of the salutation "dạ".
+    if polite := _SALUTATION.match(line):
+        line = line[polite.end() :]
+        text = _tokens(line)
+    # "Chỉ mình ..." can introduce a request for help. "Chị mình ..." and
+    # unaccented kinship terms cannot supply authority to act for the speaker.
+    if re.match(r"^chỉ\b", line, re.IGNORECASE):
+        if _FOLLOW.fullmatch(text):
+            return _follow()
+        if _POSSESSIVE.match(text):
+            return Proposal("READ_ONLY", "UNSUPPORTED")
+    if _POSSESSIVE.match(text):
+        return Proposal("READ_ONLY", "OTHER_ACTOR", reading=Reading(actor="OTHER"))
+    text = re.sub(r"^(?:(?:vee|ban|anh chi|anh|chi)(?: oi)? )", "", text)
+    if any(pattern.fullmatch(text) for pattern in (_SHORT, _FOLLOW, _SAFETY, _ASSISTANCE)):
+        return _follow()
+    if not (question := _ACTION.fullmatch(text)):
+        return None
+    if _in_scope(question["action"], targets, current):
+        return _follow()
+    return Proposal("READ_ONLY", "NO_ELIGIBLE_TARGET", reading=Reading(scope="QUESTION"))
 
 
 def _withdraw(match, targets, current):
@@ -179,15 +241,15 @@ def interpret(line: str, targets: list[Target], *, current=None, selected=None) 
     if QUOTED.search(line) or "'" in line:
         return Proposal("READ_ONLY", "QUOTED_ONLY", reading=Reading(scope="QUOTED"))
     text = _tokens(line)
-    if _has(text, r"neu|gia su|gia nhu|lo nhu|uoc gi|trong truong hop|gia dinh"):
+    if _has(text, r"neu|gia su|gia nhu|lo nhu|uoc gi|trong truong hop(?! (?:nay|do)\b)|gia dinh"):
         return Proposal("READ_ONLY", "HYPOTHETICAL", reading=Reading(scope="HYPOTHETICAL"))
     if _has(text, _DIRECTIVE):
         return Proposal("READ_ONLY", "UNSUPPORTED")
     scoped = [t for t in targets if selected is None or selected == t.issue]
     if selected is not None and not scoped:
         return Proposal("READ_ONLY", "NO_ELIGIBLE_TARGET")
-    if _question(text, scoped, current):
-        return _follow()
+    if question := _question(line, text, scoped, current):
+        return question
     if (
         "?" in line
         or "？" in line
@@ -207,6 +269,25 @@ def interpret(line: str, targets: list[Target], *, current=None, selected=None) 
         r"khong (?:he )?(?:noi|xac nhan|muon rut)|chua (?:muon |dinh )?rut|rut tien|nguoi khac|khong phai la",
     ):
         return Proposal("CHOOSE", "AMBIGUOUS_VALUE")
+    if request := _AUTH_REQUEST.fullmatch(text):
+        eligible = [t for t in scoped if t.question == "Q01"]
+        if not eligible:
+            return Proposal("READ_ONLY", "NO_ELIGIBLE_TARGET")
+        if len(eligible) != 1:
+            return Proposal("CHOOSE", "AMBIGUOUS_TARGET")
+        target = eligible[0]
+        code = "READ" if request["verb"] == "doc" else "SEND"
+        if current.get(target.issue) == code:
+            return Proposal("READ_ONLY", "NO_ELIGIBLE_TARGET")
+        return Proposal(
+            "SUGGEST",
+            "EXPLICIT",
+            "REPLACE" if target.answered else "ANSWER",
+            target.issue,
+            (code,),
+            ((0, len(line)),),
+            Reading("SELF", "REQUEST", "POS"),
+        )
     if match := _WITHDRAW.fullmatch(text):
         target = _withdraw(match, scoped, current)
         if isinstance(target, Proposal):

@@ -4,6 +4,8 @@
 
 Một lời xin hướng dẫn không cần có dấu hỏi hay đích có thể sửa. Khi M2 trả không có đích và từ chối đề xuất chỉ đọc của Lite, người dùng mất một câu đã hiểu đúng. [Đợt dev tiếng Việt](../../reports/vee-followup-dev.md) ghi nhận 4 lượt phục hồi và 2 lượt bị chặn sai. Tách kết quả trước và sau khi chọn, giữ cả lượt mất đúng và so cặp trên phản hồi của cả hai bản. Trên 12 lượt cả hai cùng qua kiểm, mức tăng chỉ còn 1 lượt, trong khi toàn bộ 36 lượt tăng 20.
 
+Thử riêng “chị mình” và “chỉ mình” trên câu NFC lẫn NFD. Khi đối chiếu thao tác, không để Q11 đang chuẩn bị ghi đè thông tin đọc, gửi, tự nhập hoặc phủ nhận yêu cầu. Kiểm tên mô-đun cùng đường dẫn và dấu mã của bản thử. Từng có lượt kiểm phụ trỏ về mã gốc thay vì bản sửa, đã loại lượt đó và kiểm lại đúng nguồn. Khi đã xem lỗi, số đo sau sửa chỉ chứng minh ca hồi quy.
+
 Đếm cả HTTP 503, giữ chỗ khi thiếu token và chỉ đi tiếp từ vị trí chưa từng gửi. Kiểm SHA của đề, nhãn, mã, sổ và điểm trước khi chấm lại ngoại tuyến. Để kiểm sự phụ thuộc ngữ cảnh, dùng thêm hai ảnh chỉ khác giá trị đã xác nhận. Hai câu cùng mong đợi FOLLOW_UP chưa chứng minh bộ đọc phân biệt được hai trạng thái. Chạy test API trên DB thử riêng đã cấp, không để bộ kiểm tự tìm cổng mặc định.
 
 ## 28/12/2026 · Đổi model giữa đợt và đo câu nhắc

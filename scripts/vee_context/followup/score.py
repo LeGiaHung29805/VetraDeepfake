@@ -84,7 +84,7 @@ def comparison(groups, controls, refs, predicted, labels):
     return metrics, correct, diffs
 
 
-def report(plan, frames, local):
+def report(plan, frames, local, *, expected=None):
     rows, done = checked(plan)
     require(done, "NOT_COMPLETE")
     calls = receipts(plan, rows)
@@ -151,6 +151,8 @@ def report(plan, frames, local):
             m: times(local["rows"][r][m]["ms"] for r in refs) for m in (LOCAL, REVISED)
         },
     }
+    if expected is not None:
+        require(digest(result) == expected, "SCORE_CHANGED")
     path = HOME / ("score-" + digest(result)[:12] + ".json")
     write_once(path, result)
     return {

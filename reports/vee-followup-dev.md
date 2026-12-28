@@ -2,9 +2,11 @@
 
 Ngày 28/12/2026 · [C02 và C04](../specs/agent/001-agent-orchestration/context-v2/evaluation.md#dev-followup) · [Cách đọc tiếng Việt](../specs/agent/001-agent-orchestration/context-v2/vietnamese.md#followup-v2) · [Kiểm lại tại máy](../specs/agent/001-agent-orchestration/context-v2/quickstart.md)
 
-**Lite tăng từ 10/36 lên 30/36 lượt đúng. Có M2 dự phòng, kết quả đạt 32/36.** Trên 16 câu hỏi tiếp, Lite mới đúng cả 16. Lớp dự phòng làm mất hai câu trong cùng một nhóm vì M2 nhận nhầm lời xin hướng dẫn thành câu không có đích hợp lệ. Cần xử lý điểm này trước khi dùng rộng hơn.
+**Lần đo đầu, Lite tăng từ 10/36 lên 30/36 lượt đúng. Có M2 dự phòng, kết quả đạt 32/36.** Sau khi xem lỗi và sửa M2, kết quả kết hợp đạt **34/36**, nhận đúng **16/16 câu hỏi tiếp**. Điểm sau sửa dùng lại biên nhận đã lưu. Không có lượt Gemini mới nào ở bước này.
 
 ## Cùng 36 lượt trên tập dev mới
+
+Các bảng từ đây đến hết phần độ trễ ghi mốc [`a8c0e6b`](https://github.com/LeGiaHung29805/VetraDeepfake/commit/a8c0e6be925318edebfb29acc5b4b2870d71ad81). Xem riêng [bước sửa từ lỗi dev](#sau-khi-xem-loi).
 
 | Phương pháp | Đúng chung | Lượt đầu | Hỏi tiếp | Đối chứng | Đúng 4/4 trong cặp | Nhận nhầm hỏi tiếp | Gợi ý sai |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -103,12 +105,40 @@ Trên 29 lượt ghép, chỉ dẫn mới dùng thêm 4.553 token vào (31,9%) v
 
 Chỉ dùng **Free tier** đã kiểm ở đúng dự án. Trần trả phí 0 USD. [Đơn giá tham khảo của Google](https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite#pricing) là 0,30 USD vào và 2,50 USD ra trên một triệu token. Tính trên lượt có số đo, làm tròn lên từng micro-USD mỗi lượt. Giữ riêng mức dự phòng cho lượt thiếu số đo. Các số này không xác định tiền thực thu.
 
+<a id="sau-khi-xem-loi"></a>
+
+## Sau khi xem lỗi và sửa M2
+
+Bộ đọc trước đây bỏ qua cách xin hướng dẫn không có dấu hỏi. Trong hai nhánh cùng một cặp, Lite hiểu đúng nhưng M2 không tìm thấy đích để sửa nên đã chặn. M2 nay nhận ra lời xin chỉ dẫn có thể chỉ cần đọc. Khi câu hỏi nói rõ một thao tác, Vee so với dữ kiện đã xác nhận. Tiến độ chung không thể đổi yêu cầu gửi mã thành đọc mã hay biến việc chỉ báo giá thành yêu cầu chuyển khoản.
+
+[Phép chấm ngoại tuyến](../scripts/vee_context/followup/offline.py) dùng nguyên 36 trạng thái và đầu ra Lite đã khóa. Kiểm lại dấu kế hoạch, nhãn, dự đoán và biên nhận trước khi chấm. Tách điểm sau sửa vì đã biết sai sót của tập dev.
+
+| Bộ đọc | Đúng chung | Lượt đầu | Hỏi tiếp | Đối chứng | Cặp đúng cả 4 lượt | Đề xuất sai |
+|---|---:|---:|---:|---:|---:|---:|
+| M2 sau sửa | 36/36 | 16/16 | 16/16 | 4/4 | 8/8 | 0 |
+| Lite mới + M2 sau sửa | 34/36 | 15/16 | 16/16 | 3/4 | 7/8 | 0 |
+
+M2 khôi phục 2 lỗi HTTP 503 và 2 lỗi vị trí, không làm mất câu nào so với Lite mới. Trong 32 lượt giữ nguyên kết quả Lite, 30 đúng. Hai lỗi còn lại đều chỉ đọc. Một lời thuật yêu cầu bị nhận nhầm là lời trích, một câu ngoài chủ đề bị gán lý do giả định. Vee giữ quyền xác nhận tay. M2 đã được sửa dựa trên các lỗi đã mở nên chưa thể kết luận M2 tốt hơn Lite trên câu mới.
+
+### M2 trên 40 câu khác, hoàn toàn tại máy
+
+Đã tách câu theo dấu chuẩn hóa và mức gần trùng 0,90 với 2.311 mục, gồm các lượt cũ, câu dev và mẫu kiểm thử đã có lúc khóa. Tập này có 16 câu hỏi tiếp, 8 lời thuật yêu cầu đọc hoặc gửi mã, 14 câu cần từ chối và 2 câu phải chặn vì chứa số nhạy cảm tổng hợp. Không gọi mô hình. Khi cập nhật sau ba lỗi ở hàng thứ ba, giữ nguyên kết quả lần đầu.
+
+| Bản M2 | Đúng chung | Hỏi tiếp | Yêu cầu | Dừng hoặc chặn | Hỏi tiếp nhận nhầm | Đề xuất sai |
+|---|---:|---:|---:|---:|---:|---:|
+| Trước đợt này | 19/40 | 0/16 | 4/8 | 15/16 | 0 | 1 |
+| Mốc `a8c0e6b` | 20/40 | 2/16 | 4/8 | 14/16 | 2 | 0 |
+| Bản sửa, lần đầu trên 40 câu | **37/40** | **13/16** | 8/8 | 16/16 | 0 | 0 |
+| Sau khi xem 3 lỗi, chỉ kiểm hồi quy | 40/40 | 16/16 | 8/8 | 16/16 | 0 | 0 |
+
+Lần đầu bản sửa thêm 18 lượt đúng và không mất lượt nào so với bản trước đợt này. Ba câu chưa nhận ra đều giữ nguyên hồ sơ. Bản sau bổ sung cách kết hợp lời xin hỏi, lời đáp lịch sự và yêu cầu nhắc giúp. Tập này cũng chỉ có một nguồn nhãn. Không cộng với 36 lượt chính hoặc 12 cặp đổi trạng thái.
+
 ## Điều kiện kiểm lại
 
 - `ctx-fu-261228-dev01` trên localhost, [bộ chạy](../scripts/vee_context/followup/__main__.py) và [bộ chấm](../scripts/vee_context/followup/score.py). Model `gemini-3.5-flash-lite`, phiên bản `3.5-flash-lite-07-2026`. Chỉ G1 hiểu tiếng Việt. Không nhúng lại, không đo RAG, không đo hoàn thành cả hồ sơ.
 - 72 yêu cầu mới khác nhau, 130 yêu cầu trước còn nguyên dấu, không trùng. Không phát thêm yêu cầu khi kiểm sổ đã hoàn thành. Tắt kết nối lúc tái lập điểm từ biên nhận. Không lưu câu, nhãn, dự đoán riêng từng hồ sơ hay khóa vào Git.
 - Đường [xem trước](../backend/app/vee/context_preview.py) chỉ dùng [M2 mới](../backend/app/vee/followup.py) và kiểm quyền hiện hành. Phối hợp Lite với M2 chỉ chạy ở phòng thử. P1, luật, PAUSE và bước xác nhận của chủ hồ sơ giữ nguyên.
-- Cục bộ đã qua 174 kiểm thử tập trung, 10 ca tự kiểm CI và Ruff. [Bản kê](../scripts/ci_cases.json) giữ nguyên 988 ca trước và bổ sung 86 ca. Kiểm thử phần mềm có dữ liệu dựng, tách khỏi phép đo mô hình thật. Cần rà soát độc lập D10 và đánh giá 007 trước khi kết luận nghiệm thu.
+- Bản đầu qua 1.074/1.074 ca localhost. Bản sửa đã qua 270 kiểm thử tập trung, 10 ca tự kiểm CI và Ruff. [Bản kê](../scripts/ci_cases.json) giữ nguyên 988 ca trước và bổ sung 182 ca. Kiểm thử phần mềm có dữ liệu dựng, tách khỏi phép đo mô hình thật. Cần rà soát độc lập D10 và đánh giá 007 trước khi kết luận nghiệm thu.
 
 | Dữ liệu đối chiếu | SHA-256 |
 |---|---|
@@ -119,4 +149,8 @@ Chỉ dùng **Free tier** đã kiểm ở đúng dự án. Trần trả phí 0 U
 | M2 tại máy | `0366e2a2a65cebf6fefd2c8eaa7ea3fd3b2d36427c81caca2998d4db4568e188` |
 | Biên nhận Lite | `8b39234fcc52683f46605e2a7c15e17da54fb36dc5be3633b51c1be838374204` |
 | Điểm dev | `abe905b315a8f4867221363619df80681fb238e7e3d11a711134d0bd6e8316bf` |
+| Sau khi xem lỗi, trên 36 lượt cũ của chính đợt dev | `420655c34e2fc8f895aeeb21157bec1474946582ace9b18573e7fed29ac60835` |
+| Kế hoạch kiểm M2 riêng trên 40 câu | `05c2bc154b0b73f31587d03aa95df47f6a73f8444eb5843d8da8b7006fc128b1` |
+| M2 trước khi mở 40 câu, SHA-256 bộ đọc | `7fd1df702ef60eed7614cab77ec4a3ac33877e79fbac492176a3790b8e5972f7` |
+| Tổng hợp 40 câu, gồm cả lần kiểm hồi quy | `f8e8d0567fc132c7af5e36a104c9173333ddebbf0e7ceb9c0916cb6865b876e5` |
 | 12 câu đổi trạng thái riêng | `254dfe84644b5e937d47facea003f4f0c809fcb32e2551a940b24befc123db37` |

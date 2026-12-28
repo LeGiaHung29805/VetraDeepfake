@@ -40,6 +40,12 @@ Chủ dự án duyệt thử [Gemini 3.5 Flash-Lite](https://ai.google.dev/gemin
 3. Trước khi gửi, ghim dấu nguồn, phiên bản mã, 130 biên nhận cũ và danh sách 72 yêu cầu mới. Chỉ một khóa của dự án đã xác minh, không luân phiên. Một yêu cầu đang xử lý tối đa. Chặn trước khi phát nếu thiếu quyền, sai cam kết hoặc tổng dự phòng vượt 0,50 USD theo [giá tham chiếu](https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite#pricing). Không cấp quyền chi tiền. Dừng khi gặp 429. Sổ chung giữ cả lượt lỗi và không rõ kết quả, không gửi lại. Không đưa câu gốc, khóa hoặc nhãn vào nhật ký công khai.
 4. [Chấm ngoại tuyến](../../../../scripts/vee_context/followup/score.py) trên đủ 36 lượt. Báo riêng đúng trên phản hồi hợp lệ, tỷ lệ nhận đúng câu hỏi tiếp, câu hỏi nhận nhầm, đề xuất sai, số cặp đúng cả bốn lượt và lý do dùng M2. Mọi lỗi vẫn tính trong mẫu số vận hành. Ước lượng chênh lệch bằng lấy mẫu lại theo 8 họ và 4 đối chứng đơn lẻ, 10.000 lần. Chấm trên ảnh chuẩn đã xác nhận, không coi đây là nghiệm thu cả vòng đời hoặc điểm 007. Giữ các trường hợp suy giảm kể cả khi tổng điểm tăng.
 
+### Đối chiếu sau khi mở nhãn
+
+Giữ nguyên [điểm lần đầu](../../../../reports/vee-followup-dev.md) ở `a8c0e6b`. Khi sửa cách đọc M2, dùng [bộ đối chiếu ngoại tuyến](../../../../scripts/vee_context/followup/offline.py) với đúng dấu kế hoạch, điểm gốc, ảnh, nhãn, đầu ra M2 và biên nhận Lite. Kiểm quyền cục bộ và tình trạng thu hồi. Không cấp phép phát qua đường này. Gắn `POST_HOC_DEV` và dấu mã mới cho điểm sau sửa. Không dùng điểm đó thay số đo đã đăng ký.
+
+Tách thêm 40 câu tổng hợp mới chỉ cho M2. Gồm 16 câu hỏi tiếp, 8 lời thuật yêu cầu về mã và 16 lượt phải từ chối hoặc chặn. Chấm hỏi tiếp theo ý định và phạm vi chỉ đọc. Chấm yêu cầu theo đúng đích Q01, mã, vai và cực tính. 14 câu cần dừng phải không đề xuất, không chọn đích và không nhận là hỏi tiếp. Hai câu chứa số bí mật tổng hợp phải bị chặn. Giữ nguyên kết quả lần đầu khi sửa tiếp từ lỗi. Không tính các ca này vào điểm Gemini hay số lượt gọi.
+
 ## Ma trận thí nghiệm theo thứ tự
 
 | Đối chiếu | Giữ cố định | Thứ thay đổi và câu hỏi |

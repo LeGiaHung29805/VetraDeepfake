@@ -115,7 +115,11 @@ def choose(local_value, row):
     ):
         return local_value, "M2_SCOPE"
     if other["intent"] == "FOLLOW_UP":
-        if other["decision"] != "READ_ONLY" or other["scope"] != "QUESTION":
+        if (
+            other["decision"] != "READ_ONLY"
+            or other["scope"] != "QUESTION"
+            or local_value["reason"] == "NO_ELIGIBLE_TARGET"
+        ):
             return local_value, "M2_SCOPE"
         if local_value["intent"] != "FOLLOW_UP" and local_value["scope"] != "QUESTION":
             return local_value, "M2_SCOPE"

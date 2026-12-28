@@ -320,3 +320,131 @@ def test_successful_transport_uses_original_validator_and_redacts_failed_codes(
     status, info, _ = obj.collect(*triplet)
     assert status == "REJECTED" and info["detail"] == "EXTRA_TARGET"
     assert "value" not in info and "utterance" not in str(info)
+
+
+def test_readonly_assistance_survives_when_no_target_is_editable():
+    f = {"utterance": "Em xin hướng dẫn kế tiếp với ạ", "targets": []}
+    same = methods.revised(f)
+    assert same["intent"] == "FOLLOW_UP"
+    assert methods.choose(same, valid(same))[1] == "LITE"
+    assert methods.choose(same, {"state": "FAILED", "data": {}}) == (
+        same,
+        "M2_TRANSPORT",
+    )
+
+
+def test_cannot_infer_active_operation_from_a_provider_question():
+    unknown = frame("Vậy tôi có nên cài app tiếp không ạ?")
+    denied = frame("Thế giờ mình có nên chia sẻ màn hình nữa ko?")
+    denied["targets"][0].update(
+        question="Q15", operation=None, current="NO", options=["YES", "NO", "UNKNOWN"]
+    )
+    question = valid(methods.revised(frame("Giờ tôi cần làm gì?")))
+    different = frame("Vậy giờ em nên đọc mã nữa không?")
+    different["targets"][0].update(
+        question="Q01",
+        operation=None,
+        current="SELF",
+        options=["READ", "SEND", "SELF", "NONE", "UNKNOWN"],
+    )
+    for f in [unknown, denied, different, frame("Anh tôi cần làm gì tiếp?")]:
+        locked = methods.revised(f)
+        assert locked["decision"] == "READ_ONLY" and locked["intent"] == "NONE"
+        assert methods.choose(locked, question) == (locked, "M2_SCOPE")
+
+
+def test_sealed_recount_refuses_revoked_permission(tmp_path, monkeypatch):
+    from .followup import offline
+
+    monkeypatch.setattr(offline, "ROOT", tmp_path)
+    monkeypatch.setattr(offline, "rights", lambda grant, purpose: None)
+    (tmp_path / "STOP").touch()
+    with pytest.raises(ValueError, match="REVOKED"):
+        offline.archive()
+
+
+def test_offline_evaluation_requires_the_same_frame_and_never_sends(monkeypatch):
+    from .followup import offline
+
+    def stop(*a, **kwargs):
+        pytest.fail("network access or label input")
+
+    monkeypatch.setattr(client.DevClient, "__init__", stop)
+    monkeypatch.setattr(offline, "read", stop)
+    f = frame("Vui lòng cho em xin lời khuyên ạ")
+    row = {"state": "FAILED", "data": {"frame": digest(f)}}
+    result, routes = offline.evaluate({"i": f}, {("i", methods.NEW): row})
+    assert result[methods.REVISED] == result[methods.COMBINED]
+    assert result[methods.REVISED]["i"]["intent"] == "FOLLOW_UP"
+    assert routes == {"i": "M2_TRANSPORT"}
+    other = frame("Em phải làm thế nào bây giờ?")
+    with pytest.raises(ValueError, match="WRONG_FRAME"):
+        offline.evaluate({"i": other}, {("i", methods.NEW): row})
+
+
+@pytest.mark.parametrize(
+    "bad", ["plan", "complete", "receipt", "score", "local", "labels", "seal", None]
+)
+def test_closed_dev_evidence_cannot_be_substituted(tmp_path, monkeypatch, bad):
+    from .followup import offline
+
+    plan = {"rights": offline.POLICY, "inputs": "synthetic"}
+    pin = digest(plan)
+    local = {"pin": pin}
+    seal = {"pin": pin, "receipt": digest(local)}
+    labels = {"labels": []}
+    rows = [{"state": "SUCCEEDED"}]
+    score = {"calls": digest(rows), "plan": pin, "local": digest(local)}
+    # Freeze commitments before the mutation.
+    monkeypatch.setattr(offline, "HOME", tmp_path)
+    monkeypatch.setattr(offline, "PLAN", pin)
+    monkeypatch.setattr(offline, "SCORE", digest(score))
+    monkeypatch.setattr(offline, "GOLD", digest(labels))
+    monkeypatch.setattr(offline, "LABELS", tmp_path / "labels.json")
+    monkeypatch.setattr(offline, "ORIGINAL", tmp_path / "score.json")
+    monkeypatch.setattr(offline, "access_local", lambda: None)
+    monkeypatch.setattr(offline, "check_prior", lambda: None)
+    monkeypatch.setattr(offline, "checked", lambda _: (rows, bad != "complete"))
+    monkeypatch.setattr(offline, "receipts", lambda p, r: r)
+    monkeypatch.setattr(offline, "dataset", dict)
+    if bad == "receipt":
+        rows[0]["state"] = "FAILED"
+    for tag, name, value in [
+        ("plan", "plan.json", plan),
+        ("score", "score.json", score),
+        ("local", "local.json", local),
+        ("seal", "local-seal.json", seal),
+        ("labels", "labels.json", labels),
+    ]:
+        (tmp_path / name).write_text(
+            json.dumps({} if bad == tag else value), encoding="utf8"
+        )
+    if bad:
+        with pytest.raises(
+            ValueError,
+            match="PLAN_CHANGED|NOT_COMPLETE|SCORE_CHANGED|BAD_LOCAL|LABEL_CHANGE",
+        ):
+            offline.archive()
+    else:
+        assert offline.archive() == (plan, {}, local, score, rows)
+
+
+def test_command_on_sealed_run_has_no_send_path(tmp_path, monkeypatch, capsys):
+    import sys
+
+    from .followup import __main__ as cli
+
+    (tmp_path / "completed.json").touch()
+    monkeypatch.setattr(cli, "HOME", tmp_path)
+    monkeypatch.setattr(cli, "archive", lambda: ({}, {}, {}, {}, {}))
+    monkeypatch.setattr(cli, "load", lambda: pytest.fail("must not rebuild requests"))
+    monkeypatch.setattr(cli, "execute", lambda *a: pytest.fail("must not send"))
+    monkeypatch.setattr(sys, "argv", ["run", "execute", "--only-unsent"])
+    assert cli.main() == 0
+    assert json.loads(capsys.readouterr().out) == {
+        "event": "ALREADY_COMPLETE",
+        "sent_now": 0,
+    }
+    monkeypatch.setattr(sys, "argv", ["run", "execute"])
+    assert cli.main() == 2
+    assert json.loads(capsys.readouterr().out)["reason"] == "UNSENT_ONLY"

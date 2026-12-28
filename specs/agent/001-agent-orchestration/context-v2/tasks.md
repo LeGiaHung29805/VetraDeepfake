@@ -79,6 +79,8 @@ Mã T chỉ thuộc `001/context-v2`. Đường dẫn tính từ gốc dự án.
 - [X] T034 [US4] Khóa [phép thử theo cặp](evaluation.md#dev-followup), [hai chỉ dẫn và cách chọn M2](../../../../scripts/vee_context/followup/methods.py). Kiểm mất quyền, phản hồi bị loại, chặn gửi trùng và đối chiếu sổ bằng [20 ca](../../../../scripts/vee_context/test_followup.py). Không dùng kiểm thử phần mềm làm điểm mô hình.
 - [X] T035 [US4] Đo hai bản Flash-Lite trên 36 lượt mỗi bản. Chấm ngoại tuyến các lượt khớp, ghi cả thay đổi bất lợi, tách hiệu quả chỉ dẫn khỏi hiệu quả dự phòng và đối chiếu đủ biên nhận ở [báo cáo dev](../../../../reports/vee-followup-dev.md). Không mở lại phiên cũ hoặc thay đổi điều kiện nghiệm thu 007.
 
+- [X] T036 [US2, US4] Sửa cách nhận lời xin hướng dẫn, hỏi về thao tác, đại từ và lời thuật yêu cầu. Kiểm xung đột giữa loại yêu cầu và tiến độ. Đối chiếu ngoại tuyến bằng [biên nhận đã khóa](../../../../scripts/vee_context/followup/offline.py), giữ nguyên số đo đầu và tách [40 ca M2 mới](../../../../reports/vee-followup-dev.md#sau-khi-xem-loi).
+
 ## Dependencies & Execution Order
 
 T001 và T002 xác định mốc. T003 và T004 có thể làm song song, sau đó T005. C01 trước C02, C02 trước đường nhập tự do của C03. Có thể kiểm đường lệnh tay của C03 sau C01. C04 dùng dữ liệu đã khóa, C05 dùng sổ lượt và quyền của C04. Hoàn tất kiểm cục bộ trước T032. Chỉ chấm hoàn thành khi có bằng chứng tương ứng.

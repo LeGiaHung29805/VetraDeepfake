@@ -87,12 +87,15 @@ python -m scripts.vee_context.lite report --parent ctx-c05-261228-a --anchor $an
 
 ### Xem đợt dev câu hỏi tiếp
 
-Dùng worktree của đợt này có dữ liệu riêng. Hai lệnh dưới đây không gọi nhà cung cấp. `report` chỉ chạy khi đủ 72 biên nhận và đúng cam kết. Đối chiếu [quy ước chấm](evaluation.md#dev-followup) và [điều kiện dự phòng](vietnamese.md#followup-v2).
+Dùng worktree của đợt này có dữ liệu riêng. Ba lệnh dưới đây không gọi nhà cung cấp. `report` chỉ chạy khi đủ 72 biên nhận và đúng cam kết. Đối chiếu [quy ước chấm](evaluation.md#dev-followup) và [điều kiện dự phòng](vietnamese.md#followup-v2).
 
 ```powershell
 python -m scripts.vee_context.followup status
 python -m scripts.vee_context.followup report
+python -m scripts.vee_context.followup review
 ```
+
+`report` đối chiếu điểm gốc đã khóa tại `a8c0e6b`, kể cả các lượt mất đúng. `review` phân tích lại M2 hiện hành và bộ chọn trên cùng phản hồi Lite, không phát sinh yêu cầu. Dấu điểm sau sửa và dấu mã khác dấu lần đầu. Cần dữ liệu riêng đúng quyền, sổ đủ và không có lệnh thu hồi. Với sổ đã đóng, `execute --only-unsent` trả `ALREADY_COMPLETE` và `sent_now=0`. Dùng `status` để xem trạng thái.
 
 Bản chạy đầu dùng `plan` để khóa đề và dự đoán cục bộ, sau đó dùng `execute --only-unsent` của cùng mô-đun. Chỉ bật tại máy thử với `VETRA_CONTEXT_LAB=1`, `VETRA_CONTEXT_TIER=FREE`, `VETRA_GEMINI_MODEL=gemini-3.5-flash-lite`, dấu `VETRA_CONTEXT_APPROVED_MANIFEST` đã đối chiếu, thông tin xác nhận đúng dự án như C05 và khóa chỉ tồn tại trong tiến trình. Không thực hiện bước phát để xem số đã có. Giữ nguyên mã nguồn của mỗi đợt khi chấm. Bản Lite cũ và ảnh C04–C05 ban đầu dùng `87d114b`.
 

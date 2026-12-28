@@ -10,6 +10,7 @@ from backend.app.vee.gemini import ProviderError
 from ..experiment import status_lab
 from ..ledger import Stop
 from ..pairs import require
+from .offline import SCORE, archive, review
 from .run import execute
 from .score import report
 from .study import HOME, RUN, load, plan_release
@@ -17,7 +18,9 @@ from .study import HOME, RUN, load, plan_release
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("action", choices=["plan", "status", "execute", "report"])
+    parser.add_argument(
+        "action", choices=["plan", "status", "execute", "report", "review"]
+    )
     parser.add_argument("--only-unsent", action="store_true")
     args = parser.parse_args()
     try:
@@ -25,6 +28,18 @@ def main():
             result = plan_release()
         elif args.action == "status":
             result = status_lab(RUN) | {"done": (HOME / "completed.json").is_file()}
+        elif args.action == "review":
+            result = review()
+        elif (HOME / "completed.json").is_file() and args.action in {
+            "report",
+            "execute",
+        }:
+            plan, frames, local, _saved, _receipts = archive()
+            if args.action == "execute":
+                require(args.only_unsent, "UNSENT_ONLY")
+                result = {"event": "ALREADY_COMPLETE", "sent_now": 0}
+            else:
+                result = report(plan, frames, local, expected=SCORE)
         else:
             plan, frames, tasks, local = load()
             if args.action == "execute":
