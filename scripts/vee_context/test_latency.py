@@ -173,6 +173,8 @@ def test_changed_payload_and_ci_block(call, monkeypatch):
 def test_fake_material_cannot_be_accepted_as_receipts(call):
     with pytest.raises(ValueError, match="BAD_RECEIPT"):
         results([{"run": "FAKE", "data": {}}])
+    with pytest.raises(ValueError, match="BAD_RECEIPT"):
+        results([{"run": plan.RUN, "data": {"kind": "LIVE"}}])
     with pytest.raises(ValueError, match="PILOT_INCOMPLETE"):
         plan.choose([])
 

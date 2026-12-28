@@ -6,7 +6,7 @@ from collections import Counter
 
 from ..pairs import digest, read, require
 from ..provider import decode
-from .plan import BUDGET, HOME, RUN, choose, registry
+from .plan import BUDGET, G4A_PIN, G4A_RECEIPTS, HOME, RUN, choose
 from .runtime import ARMS, charge
 
 
@@ -88,38 +88,10 @@ def validate(rows, planned, run):
 
 
 def results(rows):
-    pilot, arms = registry()
-    chosen = choose(rows[:24]) if len(rows) >= 24 else None
-    planned = pilot + (arms[chosen] if chosen else [])
-    require(0 < len(rows) <= len(planned), "BAD_SIZE")
-    for r, c in zip(rows, planned):
-        d = r["data"]
-        require(
-            r["run"] == RUN
-            and r["task"] == c.key
-            and r["wire"] == d["wire"] == c.wire
-            and r["step"] == "G4a"
-            and r["hold"] == c.hold
-            and r["done"]
-            and d["kind"] == "LIVE"
-            and d["arm"] == c.arm
-            and d["model"] == c.model
-            and d["group"] == c.case.group
-            and d["turn"] == c.case.turn
-            and d["required"] == len(c.case.cards),
-            "BAD_RECEIPT",
-        )
-        expected = d["valid"] and not d["deadline_hit"] and d["ready_ms"] < 3000
-        require(
-            (d["result"] == "ACCEPTED") == expected == (r["state"] == "SUCCEEDED")
-            and d["on_time"] == (expected and d["loopback_ms"] < 3000)
-            and (not expected or (d.get("proof") and "error" not in d)),
-            "BAD_OUTCOME",
-        )
-        if r["paid"] is not None:
-            u = d["usage"]
-            require(r["paid"] == charge(c.model, u["input"], u["output"]), "BAD_COST")
-    require(sum(r["hold"] for r in rows) <= BUDGET, "BUDGET")
+    # Both ledger contents and request registry were checked at close. A
+    # read-only report must still work after the generation grant expires.
+    require(digest(rows) == G4A_RECEIPTS, "BAD_RECEIPT")
+    chosen = choose(rows[:24])
     final = rows[24:]
     by_round = [stats([r for r in final if r["data"]["turn"] == n]) for n in (1, 2, 3)]
     reliable = Counter(r["data"]["group"] for r in final if r["data"]["on_time"])
@@ -162,6 +134,7 @@ def receipts(home, run):
 
 def checked():
     rows = receipts(HOME, RUN)
+    require(digest(read(HOME / "plan.json")) == G4A_PIN, "PLAN_CHANGED")
     if len(rows) > 24:
         require(
             read(HOME / "selected.json")
@@ -173,9 +146,3 @@ def checked():
             "SELECTION_CHANGED",
         )
     return results(rows)
-
-
-def report():
-    import json
-
-    print(json.dumps(checked(), indent=2))
