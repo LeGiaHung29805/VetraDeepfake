@@ -120,6 +120,121 @@ def _blocked(key, restrictions):
 
 
 @dataclass(frozen=True)
+class Source:
+    release: str
+    item: str
+    claim: str
+    revision: str
+    locator: str
+    digest: str
+    family: str
+    grants: frozenset[str]
+    until: datetime | None
+
+
+@dataclass(frozen=True)
+class Support:
+    """Ephemeral evidence only. Never persisted in an operator or provider payload."""
+
+    kind: str
+    claim: str
+    facts: tuple[str, ...]
+    sources: tuple[Source, ...]
+    verdict: str
+    errors: tuple[str, ...]
+    scope: str
+
+
+def evaluate_support(
+    *,
+    kind,
+    claim,
+    facts,
+    active,
+    scope,
+    current,
+    sources=(),
+    purpose="local",
+    stamp=None,
+    forbidden=(),
+    required_families=1,
+):
+    """Check both the occurrence and every cited source. No partial sentence acceptance."""
+    stamp = stamp or now()
+    errors = []
+    if kind not in {"CASE", "TECHNICAL", "RULE", "KNOWLEDGE", "LIMIT"} or not claim:
+        errors.append("UNVERIFIABLE")
+    if not scope or current != scope or not set(facts) <= set(active):
+        errors.append("STALE")
+    if set(facts).intersection(forbidden):
+        errors.append("CONTRADICTED")
+    if not facts or len(set(facts)) != len(facts) or not all(facts):
+        errors.append("MISSING")
+    if kind == "KNOWLEDGE":
+        if (
+            not sources
+            or required_families < 1
+            or min(len({s.family for s in sources}), len({s.digest for s in sources}))
+            < required_families
+        ):
+            errors.append("MISSING")
+        if len({(s.release, s.item, s.revision, s.locator, s.digest) for s in sources}) != len(
+            sources
+        ) or len({s.digest for s in sources}) != len({(s.digest, s.family) for s in sources}):
+            # Identical copied evidence cannot be attributed to distinct families.
+            errors.append("UNVERIFIABLE")
+    elif sources:
+        errors.append("UNVERIFIABLE")
+    for source in sources:
+        if (
+            purpose not in source.grants
+            or (source.until is None and purpose != "fixture")
+            or (source.until is not None and (source.until.tzinfo is None or source.until <= stamp))
+        ):
+            errors.append("DENIED")
+        if (
+            source.claim != claim
+            or not all(
+                (source.release, source.item, source.revision, source.family, source.locator)
+            )
+            or len(source.digest) != 64
+            or any(c not in "0123456789abcdef" for c in source.digest)
+        ):
+            errors.append("UNVERIFIABLE")
+    return Support(
+        kind,
+        claim,
+        tuple(facts),
+        tuple(sources),
+        errors[0] if errors else "SUPPORTED",
+        tuple(dict.fromkeys(errors)),
+        scope,
+    )
+
+
+@lru_cache(maxsize=1)
+def _fixture_sources():
+    mapping = {}
+    for claim, ver, ref, family, checked, locator, sha, _, status, until in manifest().lineage:
+        card = claim.removeprefix("CLAIM_")
+        # A non-public fixture may be rendered only in the already authorized test UI.
+        grants = frozenset({"fixture"}) if status == "PENDING" else frozenset()
+        item = Source(
+            CURRENT,
+            card,
+            claim,
+            str(ver) + "/" + str(checked),
+            locator,
+            sha,
+            family,
+            grants,
+            datetime.fromisoformat(until) if until else None,
+        )
+        mapping[(card, ref)] = item
+    return MappingProxyType(mapping)
+
+
+@dataclass(frozen=True)
 class LookupProof:
     status: str
     reason: str
@@ -384,13 +499,64 @@ class Reader:
             batch.excluded = bool(proof.audit and proof.audit.get("blocked"))
         self.lookup_ms = (perf_counter_ns() - started) // 1_000_000
         self._last = proof
+        self._basis = (scope.guidance_signals, action)
         return proof
+
+    def support(self, proof, *, purpose="fixture"):
+        if (
+            not proof
+            or proof is not self._last
+            or not proof.complete
+            or proof.status != "MATCH"
+            or proof.checked_at != self.checked_at
+            or not proof.cards
+        ):
+            return ()
+        kb = self._catalog
+        if not kb:
+            return ()
+        try:
+            with self.c.begin_nested():
+                if not sample_knowledge.allowed(self.c, self.case, self.enabled):
+                    return ()
+                blocked = sample_knowledge.restrictions(self.c, self.case.org_id, kb)
+            if ("RELEASE", kb.release) in blocked:
+                return ()
+            flags, action = self._basis
+            lineage = _fixture_sources()
+            records = []
+            for card in proof.cards:
+                if condition(card, flags, action) or block_key(card, blocked, kb.withdrawn):
+                    return ()
+                refs = tuple(lineage[(card["id"], sid)] for sid in card["sources"])
+                records.append(
+                    evaluate_support(
+                        kind="KNOWLEDGE",
+                        claim="CLAIM_" + card["id"],
+                        scope=proof.scope,
+                        current=self._last.scope,
+                        facts=tuple(card["requires"]),
+                        active=flags,
+                        forbidden=card["blocks"],
+                        sources=refs,
+                        purpose=purpose,
+                    )
+                )
+            return tuple(records)
+        except (SQLAlchemyError, OSError, ValueError, KeyError, TypeError):
+            return ()
 
     def render(self, proof):
         if not proof or proof is not self._last or proof.status != "MATCH" or not proof.complete:
             return None
         kb = self._catalog
-        if kb is None or proof.checked_at != self.checked_at:
+        bindings = self.support(proof)
+        if (
+            kb is None
+            or len(bindings) != len(proof.cards)
+            or not bindings
+            or any(item.verdict != "SUPPORTED" for item in bindings)
+        ):
             return None
         return {
             "release": kb.release,

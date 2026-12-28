@@ -216,6 +216,48 @@ def check(c, case, state, bundle, row, enabled, proof):
     return None, data[1]
 
 
+def _references(state, scope, observation):
+    # A corrected fact may have a newer event than an unchanged later answer.
+    # Resolve via the original issue and code in the same order as auto_inputs.payload.
+    by_issue = {
+        (f.issue, f.question, f.code): f.id
+        for f in state.memory.facts
+        if f.action_ref == scope.action_ref
+    }
+    refs = {"E1": observation}
+    for answer in state.answers:
+        issue = answer.issue
+        if issue.action_ref != scope.action_ref or issue.question_id == "Q07":
+            continue
+        if len(answer.codes) != 1:
+            raise ValueError("INVALID_GROUNDING")
+        key = (issue.number, issue.question_id, answer.codes[0])
+        if key not in by_issue:
+            raise ValueError("INVALID_GROUNDING")
+        refs[f"U{len(refs)}"] = by_issue[key]
+    return refs
+
+
+def _supported(state, bundle, payload, texts):
+    """Use the same event traversal as auto_inputs.payload. Never accept wire-supplied IDs."""
+    if not state.memory:
+        return flex.validate_saved(payload, texts)
+    _, scope = selection(state, bundle)
+    snapshot = _support_key(state, scope)
+    observation = "base:" + str(state.auto["source_revision"]) + ":" + scope.action_ref
+    refs = _references(state, scope, observation)
+    active = {
+        observation,
+        *(fact.id for fact in state.memory.facts if fact.action_ref == scope.action_ref),
+    }
+    evidence = flex.supports(
+        payload, texts, refs, state.auto.get("context_support"), active, snapshot
+    )
+    if not evidence or any(item.verdict != "SUPPORTED" for item in evidence):
+        raise ValueError("INVALID_GROUNDING")
+    return texts
+
+
 def project(c, case, state, bundle, enabled, proof, *, transition=False):
     if state.version == 0:  # No command or source update has been committed.
         return None
@@ -233,7 +275,7 @@ def project(c, case, state, bundle, enabled, proof, *, transition=False):
     if row.status != "ACCEPTED":
         return {"status": "PENDING"}
     try:
-        sentences = flex.validate_saved(payload, list(row.variants))
+        sentences = _supported(state, bundle, payload, list(row.variants))
     except (TypeError, ValueError):
         if transition:
             explain._fallback(c, case, row, "INVALID_GROUNDING")
@@ -290,6 +332,11 @@ def finish(c, case, state, bundle, payload, result, failure):
     row, current = active
     if payload != current:
         failure = "STALE_REVISION"
+    if not failure:
+        try:
+            result = _supported(state, bundle, current, result)
+        except (TypeError, ValueError):
+            failure = "INVALID_GROUNDING"
     if failure:
         explain._fallback(c, case, row, failure)
         return

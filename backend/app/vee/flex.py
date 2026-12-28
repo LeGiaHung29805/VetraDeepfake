@@ -221,3 +221,25 @@ def validate(payload: bytes, raw: bytes) -> list[str]:
 def validate_saved(payload: bytes, texts: list[str]) -> list[str]:
     """Rebind each saved assertion to a unique fact on the same live snapshot."""
     return _check(_facts(_parse(_Input, payload)), texts, None)
+
+
+def supports(payload, texts, refs, scope, active, current):
+    """Rebind the atoms in each complete sentence to live event occurrences in 001."""
+    from .retrieval import evaluate_support
+
+    atoms = _facts(_parse(_Input, payload))
+    if {c.ref for c in atoms.values()} != refs.keys() or len(set(refs.values())) != len(refs):
+        raise ValueError("INVALID_GROUNDING")
+    lines = _check(atoms, texts, None)
+    return tuple(
+        evaluate_support(
+            kind="CASE",
+            claim=meaning,
+            facts=(refs[atoms[meaning].ref],),
+            scope=scope,
+            active=active,
+            current=current,
+        )
+        for line in lines
+        for meaning in language.parse(line)
+    )
