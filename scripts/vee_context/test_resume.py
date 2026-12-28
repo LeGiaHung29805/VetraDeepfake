@@ -191,10 +191,17 @@ def test_envelope_rejects_cut_double_candidate_and_semantically_invalid():
 
 
 def test_no_egress_without_purpose_and_exact_bytes(tmp_path, monkeypatch):
-    from .pairs import rights
-    from .provider import Gate, embedding, wire_id
+    from datetime import UTC, datetime
 
+    from .pairs import rights
+    from .provider import TARIFF, Gate, embedding, wire_id
+
+    monkeypatch.setitem(TARIFF, "through", "2099-12-31")
+    monkeypatch.delenv("CI", raising=False)
     monkeypatch.setenv("VETRA_CONTEXT_LAB", "1")
+    monkeypatch.setenv("VETRA_CONTEXT_TIER", "FREE")
+    monkeypatch.setenv("VETRA_CONTEXT_VERIFIED_UTC", datetime.now(UTC).isoformat())
+    monkeypatch.setenv("VETRA_CONTEXT_VERIFIED_SUFFIX", "demo")
     body = embedding("task: search result | query: thông tin mới")
     policy = {
         "origin": "ORIGINAL_SYNTHETIC",
@@ -215,7 +222,8 @@ def test_no_egress_without_purpose_and_exact_bytes(tmp_path, monkeypatch):
             rights(policy | patch, "embed")
     with opened(tmp_path) as j:
         gate = Gate(j, policy, {wire_id("EMB", body)}, lambda: True)
-        with pytest.raises(Stop):
+        gate.authorize("EMB", body)
+        with pytest.raises(Stop, match="DENIED_OR_INPUT_CHANGED"):
             gate.authorize("G1", body)
         with pytest.raises(Stop):
             gate.authorize("EMB", body + b" ")
@@ -223,3 +231,52 @@ def test_no_egress_without_purpose_and_exact_bytes(tmp_path, monkeypatch):
         with pytest.raises(Stop):
             gate.authorize("EMB", body)
         assert not j.status()["states"]
+
+
+def test_free_tier_requires_fresh_matching_project_before_metadata(
+    tmp_path, monkeypatch
+):
+    from datetime import UTC, datetime, timedelta
+
+    from .provider import Gate, free_access
+
+    monkeypatch.setenv("VETRA_CONTEXT_VERIFIED_SUFFIX", "demo")
+    monkeypatch.setenv("VETRA_CONTEXT_VERIFIED_UTC", datetime.now(UTC).isoformat())
+    monkeypatch.setenv("VETRA_CONTEXT_TIER", "PAID")
+    with pytest.raises(Stop, match="BILLING_UNKNOWN"):
+        free_access()
+    monkeypatch.setenv("VETRA_CONTEXT_TIER", "FREE")
+    free_access()
+    monkeypatch.setenv("GEMINI_API_KEY", "different-test")
+    with opened(tmp_path) as j:
+        with pytest.raises(Stop, match="UNVERIFIED_PROJECT"):
+            Gate(j, {}, set(), lambda: True).connect()
+        assert not j.rows()
+    monkeypatch.setenv(
+        "VETRA_CONTEXT_VERIFIED_UTC",
+        (datetime.now(UTC) - timedelta(hours=2)).isoformat(),
+    )
+    with pytest.raises(Stop, match="BILLING_UNKNOWN"):
+        free_access()
+
+
+def test_reset_boundary_and_atomic_free_call_limit(tmp_path):
+    from datetime import UTC, datetime
+
+    with opened(tmp_path, generation=30) as j:
+        assert (
+            j.free_day("G1", datetime(2026, 12, 28, 7, 59, tzinfo=UTC))["day"]
+            == "2026-12-27"
+        )
+        assert (
+            j.free_day("G1", datetime(2026, 12, 28, 8, 0, tzinfo=UTC))["day"]
+            == "2026-12-28"
+        )
+        for i in range(20):
+            task = digest([i])
+            j.begin(task, "G1", 1, digest(i))
+            j.end(task, "REJECTED", {}, None)
+        assert j.free_day("G2")["used"] == 20 and j.free_day("EMB")["used"] == 0
+        with pytest.raises(Stop, match="FREE_DAY_LIMIT"):
+            j.begin(digest([21]), "G4a", 1, digest(21), free=True)
+        assert len(j.rows()) == 20

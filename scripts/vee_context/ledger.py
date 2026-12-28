@@ -4,6 +4,8 @@ import json
 import os
 import sqlite3
 from contextlib import contextmanager
+from datetime import UTC, datetime, timedelta
+from zoneinfo import ZoneInfo
 
 from .pairs import HEXDIGEST, NAME, dump
 
@@ -98,7 +100,51 @@ class Journal:
         )
         return dict(s) | {"states": states, "halt": self.settings()["halt"]}
 
-    def begin(self, key, step, amount, wire):
+    def rows(self):
+        return [
+            dict(r) | {"data": json.loads(r["data"])}
+            for r in self.db.execute(
+                "SELECT * FROM calls WHERE run=? ORDER BY rowid", (self.run,)
+            )
+        ]
+
+    def free_day(self, step, now=None):
+        zone = ZoneInfo("America/Los_Angeles")
+        day = (
+            (now or datetime.now(UTC))
+            .astimezone(zone)
+            .replace(hour=0, minute=0, second=0, microsecond=0)
+        )
+        until = day + timedelta(days=1)
+        start, end = (
+            t.astimezone(UTC).strftime("%Y-%m-%d %H:%M:%S") for t in (day, until)
+        )
+        embed = int(step == "EMB")
+        used = self.db.execute(
+            """SELECT count(*) FROM calls WHERE
+            (step='EMB')=? AND sent>=? AND sent<?""",
+            (embed, start, end),
+        ).fetchone()[0]
+        return {
+            "day": day.date().isoformat(),
+            "limit": 1000 if embed else 20,
+            "used": used,
+            "until_utc": end,
+        }
+
+    def delay(self, step):
+        # Space calls across process exits. SQLite timestamps are rounded down to seconds.
+        stamp = self.db.execute(
+            "SELECT max(sent) FROM calls WHERE (step='EMB')=?", (int(step == "EMB"),)
+        ).fetchone()[0]
+        if not stamp:
+            return 0
+        age = (
+            datetime.now(UTC) - datetime.fromisoformat(stamp).replace(tzinfo=UTC)
+        ).total_seconds()
+        return max(0, (2 if step == "EMB" else 14) - age)
+
+    def begin(self, key, step, amount, wire, *, free=False):
         if not (
             HEXDIGEST.fullmatch(key)
             and HEXDIGEST.fullmatch(wire)
@@ -115,6 +161,12 @@ class Journal:
                 "SELECT 1 FROM calls WHERE state='IN_FLIGHT'"
             ).fetchone():
                 raise Stop("BUSY_OR_UNCERTAIN")
+            if free:
+                daily = self.free_day(step)
+                if daily["used"] >= daily["limit"]:
+                    raise Stop("FREE_DAY_LIMIT")
+                if self.delay(step) > 0:
+                    raise Stop("RATE_GUARD")
             totals = self.status()
             counter = "embedding" if step == "EMB" else "generation"
             if (

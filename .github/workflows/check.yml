@@ -38,7 +38,7 @@ jobs:
           python scripts/reference.py
           python -m compileall -q training
           python specs/agent/validate_review.py
-          python -m ruff check backend scripts/ci_vee.py scripts/ci_test.py
+          python -m ruff check backend scripts/ci_vee.py scripts/ci_test.py scripts/vee_context
           python -m unittest scripts.ci_test
       - name: G1 · TypeScript, Vite and frontend unit tests
         working-directory: frontend

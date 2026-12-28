@@ -59,6 +59,10 @@
     "count": 3,
     "keys": "74df898fdef343a8da1f3ba1a46b13341649282e3333d1771fe7b107b758f7da"
   },
+  "backend/tests/test_vee_context_grounding.py": {
+    "count": 14,
+    "keys": "f075d5354f1472f0206e463d07b36548048f2740ce45d06bdd8274d16303b551"
+  },
   "backend/tests/test_vee_context_language.py": {
     "count": 88,
     "keys": "191bb3da5822cf083fed33858d78227219bbe0898f021a4d7a6ecc52e99d44ed"
@@ -174,6 +178,22 @@
   "backend/tests/test_vee_stability_summary.py": {
     "count": 3,
     "keys": "72926d47f51bb27a76cc6d108caf7b65a4e40a54e3172069d824bd0bb15f80e8"
+  },
+  "scripts/vee_context/test_outbox.py": {
+    "count": 4,
+    "keys": "853e6b14eefc600947dbb553d1bc4962f85b13a5b6db2d81afbaf46a5fee4e78"
+  },
+  "scripts/vee_context/test_pairs.py": {
+    "count": 6,
+    "keys": "1f1f3341065f83f63a8da82ae661c41d6225985030d5c7cd4477464db2bd2974"
+  },
+  "scripts/vee_context/test_resume.py": {
+    "count": 19,
+    "keys": "4b470a24512b3de3d26b86fc4ba1ea0329999800ac93a9f46c5058e016f07444"
+  },
+  "scripts/vee_context/test_retrieval.py": {
+    "count": 13,
+    "keys": "be24c05388a4f21aa9b023398a46578ec1e4fc3805fd65759e1906bfe80f5099"
   },
   "tests/contracts/test_analysis_api.py": {
     "count": 1,

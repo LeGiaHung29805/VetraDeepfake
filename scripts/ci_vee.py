@@ -227,14 +227,21 @@ def targets():
         for p in Path("backend/tests").glob("test_vee*.py")
         if not p.name.endswith("_benchmark.py")
     )
-    return [*G2, *vee, *G4]
+    context = sorted(
+        p.as_posix() for p in Path("scripts/vee_context").glob("test_*.py")
+    )
+    return [*G2, *vee, *context, *G4]
 
 
 def group(node):
     path = node.split("::", 1)[0]
     if path in G4:
         return "G4"
-    return "G3" if path.startswith("backend/tests/test_vee") else "G2"
+    return (
+        "G3"
+        if path.startswith(("backend/tests/test_vee", "scripts/vee_context/test_"))
+        else "G2"
+    )
 
 
 def inventory(nodes):
@@ -496,10 +503,12 @@ def plan():
             "contracts": manifest(Path("specs").glob("**/contracts/*.json")),
             "fixtures": manifest(Path("specs/agent").glob("*/samples/*.json")),
             "vee": manifest(Path("backend/app/vee").glob("*.py")),
+            "context_lab": manifest(Path("scripts/vee_context").glob("*.py")),
             "tests": manifest(
                 [
                     *Path("backend/tests").glob("test_vee*.py"),
                     Path("backend/tests/fixtures/vee_context_cases.py"),
+                    *Path("scripts/vee_context").glob("test_*.py"),
                 ]
             ),
             "browser_tests": manifest(
@@ -517,6 +526,7 @@ def plan():
                 (
                     ".github/",
                     "scripts/ci_",
+                    "scripts/vee_context/",
                     "backend/tests/",
                     "frontend/tests/",
                     "specs/agent/",
