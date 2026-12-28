@@ -4,7 +4,7 @@ import http.client
 from concurrent.futures import Future, ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from secrets import token_urlsafe
-from time import monotonic
+from time import perf_counter
 
 from ..pairs import digest, dump, require
 from ..provider import decode
@@ -19,6 +19,7 @@ class Readout(BaseHTTPRequestHandler):
         srv = self.server
         if (
             self.path != "/answer"
+            or not srv.once
             or self.headers.get("X-Once") != srv.once
             or self.headers.get("Host") != f"127.0.0.1:{srv.server_port}"
         ):
@@ -53,7 +54,7 @@ class Local(HTTPServer):
             conn.request("GET", "/answer", headers={"X-Once": once})
             reply = conn.getresponse()
             body = decode(reply.read())["answer"]
-            arrived = monotonic()
+            arrived = perf_counter()
             require(reply.status == 200, "LOOPBACK_FAILED")
             return arrived, digest(body["sentences"]) if body else None
         finally:
@@ -63,10 +64,10 @@ class Local(HTTPServer):
         self.once = token_urlsafe()
         self.result = Future()
         watcher = self.io.submit(self.handle_request)
-        start = monotonic()
+        start = perf_counter()
         consumer = self.io.submit(self._receive, self.once)
         try:
-            book.begin(call.key, "G4a", call.hold, call.wire)
+            book.begin(call.key, call.case.step, call.hold, call.wire)
             state, record, paid = measure(
                 call, client, self.io, live, self.result.set_result, started=start
             )

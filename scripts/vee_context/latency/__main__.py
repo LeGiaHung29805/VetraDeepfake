@@ -2,6 +2,7 @@
 
 import argparse
 import getpass
+import json
 import os
 import sys
 import time
@@ -9,38 +10,21 @@ import time
 from backend.app.vee.gemini import ProviderError
 
 from ..ledger import Stop
-from ..pairs import digest, exclusive, read, require
+from ..pairs import require
+from . import extension
 from .loopback import Local
-from .plan import HOME, choose, journal, lock, permitted, verify
+from .plan import permitted
 from .runtime import Transport
 
 
-def execute(pin, stage):
+def execute(pin):
     require(
         not os.environ.get("CI") and os.getenv("VETRA_LATENCY_CREDIT") == "1",
         "DISABLED",
     )
-    pilot, arms = verify(pin)
-    with journal(pin) as book:
+    series = extension.verify(pin)
+    with extension.journal(pin) as book:
         existing = book.rows()
-        if stage == "pilot":
-            series = pilot
-        else:
-            require(
-                [r["task"] for r in existing[: len(pilot)]] == [c.key for c in pilot],
-                "PILOT_INCOMPLETE",
-            )
-            selected = choose(existing[: len(pilot)])
-            selection = {
-                "arm": selected,
-                "pilot": digest(existing[: len(pilot)]),
-                "pin": pin,
-            }
-            file = HOME / "selected.json"
-            if not file.exists():
-                exclusive(file, selection)
-            require(read(file) == selection, "SELECTION_CHANGED")
-            series = pilot + arms[selected]
         require(
             [r["wire"] for r in existing] == [c.wire for c in series[: len(existing)]]
             and all(r["state"] != "IN_FLIGHT" for r in existing)
@@ -98,17 +82,21 @@ def execute(pin, stage):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("lock", "pilot", "confirm", "report"))
+    parser.add_argument(
+        "action", choices=("miss-lock", "miss", "miss-report", "report")
+    )
     parser.add_argument("--pin")
     args = parser.parse_args()
-    if args.action == "lock":
-        lock()
+    if args.action == "miss-lock":
+        extension.lock()
+    elif args.action == "miss-report":
+        print(json.dumps(extension.results(), indent=2))
     elif args.action == "report":
         from .report import report
 
         report()
     elif args.pin:
-        execute(args.pin, args.action)
+        execute(args.pin)
     else:
         parser.error("Supply the approved manifest digest")
 

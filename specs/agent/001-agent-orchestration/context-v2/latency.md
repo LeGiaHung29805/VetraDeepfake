@@ -27,6 +27,12 @@ Giữ cả bốn phép 00, 01, 10, 11. 10/11 là hai đích chính, bật/tắt 
 - Đo thời gian từ nhận gói đã có nguồn đến xong kiểm nội dung trên máy chủ, gồm cả mạng, mỗi lượt bắt đầu bằng đồng hồ đơn điệu. Kết quả hợp lệ phải có đúng câu, đúng refs, đúng tập nguồn, còn quyền, cùng trạng thái và dưới 3.000 ms. Khi không đủ điều kiện giữ V2, kiểm lại ở biên trả. Tách lỗi nhà cung cấp, timeout, dữ liệu sai, sai căn cứ và thay đổi quyền. So tổng số hợp lệ kịp / số đã phát, P50/P95 theo hạng làm tròn lên, số token và giá. Thiếu phản hồi là mẫu bị kiểm duyệt về thời gian, không gán là đáp án kịp.
 - Dùng lượt thăm dò riêng để chọn cách chạy. Khóa ít nhất ba vòng mới trước khi chấm xác nhận. Mục tiêu từng vòng P95 hoàn tất dưới 3 giây, ít nhất 95% đúng kịp và không lộ câu bị loại. Báo riêng tỷ lệ nhóm cùng chủ đề qua tất cả các vòng. Dừng phép thử khi không đảm bảo điều kiện. Phần thử này chưa đo từ upload đến hiển thị trên thiết bị thật.
 
+### LT2b · Thiếu thẻ và đủ căn cứ
+
+Sau khi chốt G4a, kiểm riêng G4b với Flash-Lite và cùng hạn, theo [FLEX_V1](../../006-agent-response-templates/generation-contract.md). Trước khi gửi phải có đúng 84 biên nhận vừa khóa, 24 tổ hợp mới không trùng bốn tổ hợp G4b trước đây, không vượt trần tổng của LT2. Dùng ba nhóm tám ca tổng hợp, mỗi ca có 2–3 ý bắt buộc, một quan sát và ít nhất một xác nhận. Xem đây là dữ kiện sau MISS, không chấm tra kho, kích hoạt hay độ đúng của Rule. Tách ba lần thử, công bố cả lỗi. Ở n = 8 P95 là giá trị lớn nhất và cần đủ 8/8 mỗi lần để đạt.
+
+Chỉ gửi cách diễn đạt tiếng Việt tự soạn theo ngữ pháp đóng và bí danh từng ý. Đối chiếu nguồn theo từng câu, dấu câu, chủ thể, khả năng dùng từng dữ kiện, yêu cầu giữ nguyên mọi ý và giới hạn 8.192 byte. Bắt buộc quay về V2 khi có PAUSE, thẻ đã có, quyền hoặc dữ kiện đổi. Không thay adapter cục bộ trong hồ sơ.
+
 ## LT3 · Bằng chứng
 
 Phải có kiểm thử tự động cho từ chối, lấy sai ý hoặc nguồn, trùng lượt, quyền và hạn. Lưu mã lỗi, số đo, mã dự đoán và hash, không ghi nội dung trả về thô. Báo riêng lượt thăm dò, vòng xác nhận, M11 và CI. Trả về V2 cục bộ nếu thiếu kiểm chứng. Không đổi P1, Rule, quyền phát hành, EXPLAIN thật hoặc hành vi phiên cũ.

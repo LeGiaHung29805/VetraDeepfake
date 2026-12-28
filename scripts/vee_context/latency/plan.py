@@ -13,7 +13,6 @@ from ..pairs import (
     ROOT,
     check_groups,
     digest,
-    exclusive,
     historical,
     implementation,
     read,
@@ -135,19 +134,6 @@ def manifest():
 
 def journal(pin):
     return Journal(HOME, run=RUN, pin=pin, budget=BUDGET, generation=CAP, embedding=1)
-
-
-def verify(pin):
-    locked = read(HOME / "plan.json")
-    require(digest(locked) == pin and manifest() == locked, "PLAN_CHANGED")
-    return registry()
-
-
-def lock():
-    locked = manifest()
-    require(not (HOME / "outbox.sqlite3").exists(), "EXISTING_RUN")
-    exclusive(HOME / "plan.json", locked)
-    print(RUN, digest(locked), "prior", locked["history"]["n"])
 
 
 def choose(rows):

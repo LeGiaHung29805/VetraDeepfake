@@ -146,7 +146,10 @@ def test_not_sent_twice_even_after_error(call, tmp_path, monkeypatch):
         raise ProviderError("TIMEOUT")
 
     client = SimpleNamespace(generate=fail)
-    live = lambda: (call.case.signals, ())
+
+    def live():
+        return call.case.signals, ()
+
     with plan.journal(digest("fixed")) as book, Local() as local:
         state, d, paid = local.trial(call, client, book, live)
         book.end(call.key, state, d, paid)
@@ -203,3 +206,109 @@ def test_exact_boundary_and_failed_attempts_are_counted():
     seq[0]["data"].update(ready_ms=3000, on_time=False)
     assert not stats(seq)["pass"]
     assert stats(seq)["timing"]["ready_ms"]["p95"] == 3000
+
+
+def flex_provider(case, alter=None):
+    from .latency.miss import FORMS
+
+    items = [
+        {"refs": [f"U{i}" if i else "E1"], "text": FORMS[m][0]}
+        for i, m in enumerate(case.facts)
+    ]
+    if alter:
+        alter(items)
+    value = {"format": "FLEX_V1", "sentences": items}
+    raw = {
+        "candidates": [
+            {
+                "finishReason": "STOP",
+                "content": {"parts": [{"text": dump(value).decode()}]},
+            }
+        ]
+    }
+    return SimpleNamespace(generate=lambda *_: (dump(raw), {"network_ms": 1}))
+
+
+def test_disjoint_miss_cases_no_transcripts_or_cards():
+    from .generation import REASONS
+    from .latency import extension
+
+    calls = extension.calls()
+    assert len({c.wire for c in calls}) == len({c.key for c in calls}) == extension.CAP
+    assert sum(c.hold for c in calls) <= extension.BUDGET
+    for c in calls:
+        assert c.case.facts not in REASONS.values()
+        body = runtime.payload(c.case, c.arm, c.case.signals)
+        assert all(
+            v not in body
+            for v in (
+                b"sources",
+                b"query",
+                b"meaning",
+                b"signals",
+                b"MISS",
+                c.case.group.encode(),
+            )
+        )
+        state, data, out = run(c, flex_provider(c.case))
+        assert state == "SUCCEEDED" and out["format"] == "FLEX_V1"
+        assert data["proof"] == digest(out["sentences"])
+        assert len(out["sentences"]) == c.case.required
+
+
+@pytest.mark.parametrize(
+    "alter",
+    [
+        lambda x: x.pop(),
+        lambda x: x[0].update(refs=["U1"]),
+        lambda x: x[0].update(text=x[1]["text"]),
+        lambda x: x[0].update(text=x[0]["text"] + " Hãy làm ngay."),
+        lambda x: x[1].update(text="Bạn cho biết mình chưa liên hệ được."),
+        lambda x: x[1].update(refs=["U1", "E1"]),
+        lambda x: x.append(x[0]),
+        lambda x: x[0].update(text=("a" * 8193)),
+    ],
+)
+def test_flex_single_safe_fallback(alter):
+    from .latency.extension import calls
+
+    c = calls()[0]
+    state, d, out = run(c, flex_provider(c.case, alter))
+    assert state == "REJECTED" and not d["valid"] and out is None
+    assert "proof" not in d
+
+
+@pytest.mark.parametrize("change", ["PAUSE", "MATCH", "REVOKED", "EMPTY"])
+@pytest.mark.parametrize("stage", [0, 1, 2])
+def test_flex_preflight_and_revalidation(change, stage):
+    from .latency.extension import calls
+
+    c = calls()[6]
+    initial = c.case.signals
+    different = {
+        "PAUSE": (initial - {"VERIFY"} | {"PAUSE"}, ()),
+        "MATCH": (initial - {"MISS"} | {"MATCH"}, ()),
+        "REVOKED": (initial, ("U1",)),
+        "EMPTY": (frozenset(), ()),
+    }
+    frames = iter([(initial, ())] * stage + [different[change]])
+    state, d, out = run(c, flex_provider(c.case), lambda: next(frames))
+    assert state == "REJECTED" and d["eligible"] == (stage > 0)
+    assert out is None and d["error"] in ("STALE", "DENIED")
+
+
+def test_only_reserved_g4b_is_emitted(tmp_path, monkeypatch):
+    from .latency import extension
+
+    c = extension.calls()[0]
+    monkeypatch.setattr(extension, "HOME", tmp_path)
+    with extension.journal(digest("test")) as book, Local() as local:
+        state, data, paid = local.trial(
+            c, flex_provider(c.case), book, lambda: (c.case.signals, ())
+        )
+        book.end(c.key, state, data, paid)
+        (row,) = book.rows()
+        assert row["step"] == "G4b" and row["state"] == "SUCCEEDED"
+        assert row["wire"] == c.wire and row["data"]["on_time"]
+        with pytest.raises(ValueError, match="BAD_ARM"):
+            runtime.Call.prepare(c.case, "compact")

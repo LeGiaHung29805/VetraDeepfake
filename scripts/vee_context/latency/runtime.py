@@ -5,7 +5,7 @@ import os
 import ssl
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
-from time import monotonic
+from time import perf_counter
 
 from backend.app.vee.gemini import HOST, ProviderError
 
@@ -27,6 +27,7 @@ from ..provider import (
     wire_id,
 )
 from .cases import Case
+from .miss import Miss
 
 VERSIONS = {FLASH: FLASH_VERSIONS[FLASH], LITE: LITE_VERSION}
 ARMS = {"original": FLASH, "compact": FLASH, "lite": LITE}
@@ -45,6 +46,9 @@ def wire_key(model, body):
 
 
 def payload(case, arm, current, denied=()):
+    if isinstance(case, Miss):
+        require(arm == "lite", "BAD_ARM")
+        return case.request(current, denied)
     pack = case.pack(current, denied)
     raw = generation("G4a", pack)
     if arm == "original":
@@ -72,6 +76,8 @@ def payload(case, arm, current, denied=()):
 
 
 def evaluate(case, response, current, denied=()):
+    if isinstance(case, Miss):
+        return case.evaluate(response, current, denied)
     case.pack(current, denied)
     value = candidate(response, "G4a")
     return value, grounded(
@@ -109,12 +115,12 @@ class Transport:
                 HOST, context=self._context, timeout=OBSERVE_SECONDS
             )
         c = self._conn
-        t0 = monotonic()
+        t0 = perf_counter()
         reuse = c.sock is not None
         try:
             if not reuse:
                 c.connect()
-            opened = monotonic()
+            opened = perf_counter()
             if deadline is not None and opened >= deadline:
                 raise ProviderError("CONNECT_DEADLINE")
             c.sock.settimeout(max(0.001, OBSERVE_SECONDS - (opened - t0)))
@@ -129,13 +135,13 @@ class Transport:
                 },
             )
             reply = c.getresponse()
-            headers = monotonic()
+            headers = perf_counter()
             if reply.status != 200:
                 raise ProviderError(f"HTTP_{reply.status}")
             if c.sock:
                 c.sock.settimeout(max(0.001, OBSERVE_SECONDS - (headers - t0)))
             raw = reply.read(65537)
-            end = monotonic()
+            end = perf_counter()
             return raw, {
                 "reuse": reuse,
                 "connect_ms": ms(opened - t0),
@@ -173,7 +179,7 @@ def ms(seconds):
 
 @dataclass(frozen=True)
 class Call:
-    case: Case
+    case: Case | Miss
     arm: str
     wire: str
     hold: int
@@ -214,7 +220,7 @@ def measure(
     deliver,
     *,
     started=None,
-    clock=monotonic,
+    clock=perf_counter,
 ):
     """live() is called before sending, on receipt and again at the decision boundary."""
     t0 = clock() if started is None else started
@@ -223,7 +229,7 @@ def measure(
         "turn": call.case.turn,
         "arm": call.arm,
         "model": call.model,
-        "required": len(call.case.cards),
+        "required": call.case.required,
         "wire": call.wire,
         "eligible": False,
         "valid": False,
@@ -298,6 +304,7 @@ def measure(
             "SCHEMA",
             "INCOMPLETE",
             "BAD_SIZE",
+            "SCHEMA_INVALID",
             "INVALID_USAGE",
             "RIGHTS_DENIED",
             "INVALID_JSON",

@@ -52,6 +52,12 @@ PHRASINGS = (
 
 @dataclass(frozen=True)
 class Case:
+    step = "G4a"
+
+    @property
+    def required(self):
+        return len(self.cards)
+
     group: str
     turn: int
     query: str

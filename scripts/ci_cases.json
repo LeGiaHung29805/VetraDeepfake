@@ -208,8 +208,8 @@
     "keys": "f1de5f672c189534ad8c51b7381065d85143a8a0c26cd98c450fd96379b487aa"
   },
   "scripts/vee_context/test_latency.py": {
-    "count": 24,
-    "keys": "52622cbd4469396fa8e8f99a81840d44a097e332d5f4f681a2e2b8e50e4ab1a6"
+    "count": 46,
+    "keys": "e7704e1f42698603611ac3406f470130824ff8b94184f17c1b492b9da8c51856"
   },
   "scripts/vee_context/test_lite.py": {
     "count": 19,
