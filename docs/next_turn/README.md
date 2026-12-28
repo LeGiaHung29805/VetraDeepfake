@@ -2,6 +2,8 @@
 
 ## 28/12/2026 · Câu hỏi nối tiếp, M2 và Flash-Lite
 
+[CI ở `2e9f94c`](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52299460902) phát hiện lỗi CT07 khi hai người xuất hiện trong một câu. [Bản sửa](../../backend/tests/test_vee_followup_clauses.py) qua 30 ca mới và hai nhánh CT07 trên API. Chủ hồ sơ xác nhận thay đổi tiến độ vẫn giữ `AUTH` trực tiếp và `PAUSE` của R01. Bản kê hiện có 1.200 ca. Đối chiếu lượt CI cuối theo SHA trên nhánh. Điểm dev không đổi và không phát sinh lượt Gemini.
+
 Nhánh `feature/agent-vee-follow-up` nối tiếp `87d114b`. [Đợt dev mới](../../reports/vee-followup-dev.md) đã đóng 72 lượt trên Free tier, không trùng 130 lượt trước. Trên cùng 36 trạng thái, Lite đạt 10 → 30 lượt đúng, M2 đạt 19 → 27. Phối hợp Lite mới với M2 đúng 32 lượt. M2 khôi phục cả 4 lượt bị lỗi hoặc bị loại, nhưng bác nhầm 2 câu xin hướng dẫn không dấu hỏi. Đã chốt mốc lần đầu ở `a8c0e6b`. Sau khi xem lỗi, [bản sửa](../../reports/vee-followup-dev.md#sau-khi-xem-loi) giữ 16/16 câu hỏi tiếp, đúng 34/36 lượt Lite kèm M2. Trên 40 câu mới chỉ cho M2, lần đầu đạt 37/40. Ba lỗi còn lại đã có ca hồi quy. Xem bằng `status`, `report` và `review` theo [hướng dẫn](../../specs/agent/001-agent-orchestration/context-v2/quickstart.md). Không gửi lại Gemini. Cần tập chưa mở để kiểm hai lỗi đọc nhầm loại lời kể và lý do dừng. Không dùng tập đã mở để tuyên bố nghiệm thu. Giữ xác nhận tay và chờ kiểm độc lập 007, D10.
 
 ## 28/12/2026 · C04–C05 đã gửi hết lượt, Flash-Lite xử lý 4 cặp cuối

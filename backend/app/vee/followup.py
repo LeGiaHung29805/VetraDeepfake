@@ -5,10 +5,12 @@ import unicodedata
 from dataclasses import replace
 
 from .context_vi import (
+    OTHER,
     QUOTED,
     Proposal,
     Reading,
     Target,
+    _clause,
     _fold,
     _has,
     sensitive,
@@ -164,6 +166,30 @@ _SALUTATION = re.compile(r"^(?:dạ|vâng|ừm|ừ)(?:\s+ạ)?[\s,.!…]+", re.I
 _POSSESSIVE = re.compile(r"^(?:anh|chi|ban) (?:cua )?(?:toi|minh|em|chau|to|tui|con)\b")
 
 
+# A word like "chuyển" can introduce speech ("chuyển lời") as well as a
+# payment. Only a complete action by another person can precede the edit.
+_PRIOR_ACTION = re.compile(
+    rf"(?:{OTHER}) (?:(?:thi|da|moi|vua|dang|chua|trot|lo|se|cung|van|chinh) ){{0,4}}"
+    r"(?:(?:gui|doc)(?: (?:lai )?(?:ma(?: otp| xac thuc| xac nhan)?|otp))?"
+    r"|chuyen(?: tien| khoan)?|tra tien|thanh toan|chia se man hinh|cai (?:app|ung dung)"
+    r"|lam|kiem tra|chuan bi)(?: xong)?(?: roi)?(?: nhung)?"
+)
+
+
+def _own_correction(line, text):
+    """Use the same clause boundary as the fact reader, preserving NFC offsets."""
+    if not (_POSSESSIVE.match(text) or _OTHER.match(text)):
+        return False
+    start, end = _clause(line)
+    if not start:
+        return False
+    if re.match(r"^\s*chỉ\b", line, re.IGNORECASE) or not _PRIOR_ACTION.fullmatch(
+        _tokens(line[:start])
+    ):
+        return False
+    return bool(re.match(rf"^{_PERSON} (?:thi|chua|da|dang|khong)\b", _tokens(line[start:end])))
+
+
 def _question(line, text, targets, current):
     # Fold only after removing a marked politeness particle. In particular, "đã"
     # is evidence about progress, not a spelling of the salutation "dạ".
@@ -248,7 +274,8 @@ def interpret(line: str, targets: list[Target], *, current=None, selected=None) 
     scoped = [t for t in targets if selected is None or selected == t.issue]
     if selected is not None and not scoped:
         return Proposal("READ_ONLY", "NO_ELIGIBLE_TARGET")
-    if question := _question(line, text, scoped, current):
+    own_correction = _own_correction(line, text)
+    if not own_correction and (question := _question(line, text, scoped, current)):
         return question
     if (
         "?" in line
@@ -262,7 +289,7 @@ def interpret(line: str, targets: list[Target], *, current=None, selected=None) 
         return Proposal("READ_ONLY", "UNSUPPORTED", reading=Reading(scope="QUESTION"))
     if re.match(rf"^{_QUOTING}{_PERSON} (?:da|dang|vua|chua) ", text):
         return Proposal("READ_ONLY", "QUOTED_ONLY", reading=Reading(scope="QUOTED"))
-    if _OTHER.match(text) and not _has(text, rf"(?:nhung|con) {_PERSON} "):
+    if not own_correction and _OTHER.match(text):
         return Proposal("READ_ONLY", "OTHER_ACTOR", reading=Reading(actor="OTHER"))
     if _has(
         text,

@@ -2,6 +2,8 @@
 
 ## 28/12/2026 · Lời hỏi tiếp và dự phòng M2
 
+[CT07](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52299460902) cho thấy không thể dùng chủ thể đầu câu cho mọi vế. Cần kiểm cả người thực hiện và hành động trước ranh giới vế. Ví dụ “chuyển lời” không chứng minh có chuyển tiền. [Các ca về chủ thể](../../backend/tests/test_vee_followup_clauses.py) kiểm đoạn NFC, lời trích, thiếu đích và nhiều đích. Kiểm riêng hai nhánh CT07 qua API để chắc chỉ bỏ `SECRET_SHARED` sau xác nhận mà vẫn giữ `AUTH` trực tiếp.
+
 Một lời xin hướng dẫn không cần có dấu hỏi hay đích có thể sửa. Khi M2 trả không có đích và từ chối đề xuất chỉ đọc của Lite, người dùng mất một câu đã hiểu đúng. [Đợt dev tiếng Việt](../../reports/vee-followup-dev.md) ghi nhận 4 lượt phục hồi và 2 lượt bị chặn sai. Tách kết quả trước và sau khi chọn, giữ cả lượt mất đúng và so cặp trên phản hồi của cả hai bản. Trên 12 lượt cả hai cùng qua kiểm, mức tăng chỉ còn 1 lượt, trong khi toàn bộ 36 lượt tăng 20.
 
 Thử riêng “chị mình” và “chỉ mình” trên câu NFC lẫn NFD. Khi đối chiếu thao tác, không để Q11 đang chuẩn bị ghi đè thông tin đọc, gửi, tự nhập hoặc phủ nhận yêu cầu. Kiểm tên mô-đun cùng đường dẫn và dấu mã của bản thử. Từng có lượt kiểm phụ trỏ về mã gốc thay vì bản sửa, đã loại lượt đó và kiểm lại đúng nguồn. Khi đã xem lỗi, số đo sau sửa chỉ chứng minh ca hồi quy.

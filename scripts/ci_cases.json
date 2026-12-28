@@ -107,6 +107,10 @@
     "count": 149,
     "keys": "e745d369fd14c7b50dd19f5ec1b18df3f7a3e6faf8eab4edc653b00595e02fe9"
   },
+  "backend/tests/test_vee_followup_clauses.py": {
+    "count": 30,
+    "keys": "abefb230accdf4c9fdd9ecd507b1f33cf32397b334b172233530aff30a7c6c27"
+  },
   "backend/tests/test_vee_local_context.py": {
     "count": 4,
     "keys": "20ad28df4ad071f8b13c8ac765a32b8190dfc9ff3d76780a2543247d3002ab81"

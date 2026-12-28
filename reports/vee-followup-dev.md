@@ -138,7 +138,8 @@ Lần đầu bản sửa thêm 18 lượt đúng và không mất lượt nào s
 - `ctx-fu-261228-dev01` trên localhost, [bộ chạy](../scripts/vee_context/followup/__main__.py) và [bộ chấm](../scripts/vee_context/followup/score.py). Model `gemini-3.5-flash-lite`, phiên bản `3.5-flash-lite-07-2026`. Chỉ G1 hiểu tiếng Việt. Không nhúng lại, không đo RAG, không đo hoàn thành cả hồ sơ.
 - 72 yêu cầu mới khác nhau, 130 yêu cầu trước còn nguyên dấu, không trùng. Không phát thêm yêu cầu khi kiểm sổ đã hoàn thành. Tắt kết nối lúc tái lập điểm từ biên nhận. Không lưu câu, nhãn, dự đoán riêng từng hồ sơ hay khóa vào Git.
 - Đường [xem trước](../backend/app/vee/context_preview.py) chỉ dùng [M2 mới](../backend/app/vee/followup.py) và kiểm quyền hiện hành. Phối hợp Lite với M2 chỉ chạy ở phòng thử. P1, luật, PAUSE và bước xác nhận của chủ hồ sơ giữ nguyên.
-- Bản đầu qua 1.074/1.074 ca localhost. Bản sửa đã qua 270 kiểm thử tập trung, 10 ca tự kiểm CI và Ruff. [Bản kê](../scripts/ci_cases.json) giữ nguyên 988 ca trước và bổ sung 182 ca. Kiểm thử phần mềm có dữ liệu dựng, tách khỏi phép đo mô hình thật. Cần rà soát độc lập D10 và đánh giá 007 trước khi kết luận nghiệm thu.
+- Bản đầu qua 1.074/1.074 ca localhost. [CI ở `2e9f94c`](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52299460902) phát hiện một lỗi CT07 trong 1.170 ca. Vee từng bỏ qua lời đính chính của chủ hồ sơ sau câu kể về người khác. Bản sửa qua [30 ca về chủ thể](../backend/tests/test_vee_followup_clauses.py) và hai nhánh CT07 trong 302 ca tập trung, cùng 10 ca tự kiểm CI và Ruff. [Bản kê](../scripts/ci_cases.json) giữ đủ 988 ca trước đợt này và bổ sung 212 ca.
+- Sau khi sửa CT07, kiểm lại tại máy thấy kết quả 36 lượt và quyết định trên 40 câu đều giữ nguyên so với `2e9f94c`. Giữ bản tổng hợp 40 câu tại mốc đó. Dấu mới của lần đối chiếu 36 lượt phản ánh thay đổi mã bộ đọc. Kiểm thử phần mềm có dữ liệu dựng, tách khỏi phép đo mô hình thật. Cần rà soát độc lập D10 và đánh giá 007 trước khi kết luận nghiệm thu.
 
 | Dữ liệu đối chiếu | SHA-256 |
 |---|---|
@@ -149,7 +150,7 @@ Lần đầu bản sửa thêm 18 lượt đúng và không mất lượt nào s
 | M2 tại máy | `0366e2a2a65cebf6fefd2c8eaa7ea3fd3b2d36427c81caca2998d4db4568e188` |
 | Biên nhận Lite | `8b39234fcc52683f46605e2a7c15e17da54fb36dc5be3633b51c1be838374204` |
 | Điểm dev | `abe905b315a8f4867221363619df80681fb238e7e3d11a711134d0bd6e8316bf` |
-| Sau khi xem lỗi, trên 36 lượt cũ của chính đợt dev | `420655c34e2fc8f895aeeb21157bec1474946582ace9b18573e7fed29ac60835` |
+| Đối chiếu 36 lượt sau khi sửa CT07 | `a1898ed1f1aa52bb5095c7d2b6f84ac4df8e4fac9a987eb93d768e307b4aea21` |
 | Kế hoạch kiểm M2 riêng trên 40 câu | `05c2bc154b0b73f31587d03aa95df47f6a73f8444eb5843d8da8b7006fc128b1` |
 | M2 trước khi mở 40 câu, SHA-256 bộ đọc | `7fd1df702ef60eed7614cab77ec4a3ac33877e79fbac492176a3790b8e5972f7` |
 | Tổng hợp 40 câu, gồm cả lần kiểm hồi quy | `f8e8d0567fc132c7af5e36a104c9173333ddebbf0e7ceb9c0916cb6865b876e5` |

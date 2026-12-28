@@ -80,6 +80,7 @@ Mã T chỉ thuộc `001/context-v2`. Đường dẫn tính từ gốc dự án.
 - [X] T035 [US4] Đo hai bản Flash-Lite trên 36 lượt mỗi bản. Chấm ngoại tuyến các lượt khớp, ghi cả thay đổi bất lợi, tách hiệu quả chỉ dẫn khỏi hiệu quả dự phòng và đối chiếu đủ biên nhận ở [báo cáo dev](../../../../reports/vee-followup-dev.md). Không mở lại phiên cũ hoặc thay đổi điều kiện nghiệm thu 007.
 
 - [X] T036 [US2, US4] Sửa cách nhận lời xin hướng dẫn, hỏi về thao tác, đại từ và lời thuật yêu cầu. Kiểm xung đột giữa loại yêu cầu và tiến độ. Đối chiếu ngoại tuyến bằng [biên nhận đã khóa](../../../../scripts/vee_context/followup/offline.py), giữ nguyên số đo đầu và tách [40 ca M2 mới](../../../../reports/vee-followup-dev.md#sau-khi-xem-loi).
+- [X] T037 [US2] Phân biệt lời tự khai với hành động của người khác trong cùng câu. Kiểm [30 ca về chủ thể](../../../../backend/tests/test_vee_followup_clauses.py) và cả hai nhánh [CT07](../../../../backend/tests/test_vee_revision_guards.py) ở API. Giữ `AUTH` trực tiếp và `PAUSE` của R01 khi chủ hồ sơ xác nhận sửa tiến độ. Đối chiếu [kết quả đã khóa](../../../../reports/vee-followup-dev.md) tại máy, không gọi lại mô hình.
 
 ## Dependencies & Execution Order
 
