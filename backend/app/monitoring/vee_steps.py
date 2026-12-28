@@ -120,17 +120,7 @@ def observe(db, background, rid, operation, *args, **options):
     try:
         value = operation(*args, **options)
         timing = _response.get()
-        if (
-            timing is not None
-            and batch.transition
-            and not batch.repeat_pause
-            and any(
-                s["kind"] == "RULE"
-                and s["context"].get("winner")
-                and s["context"].get("action") == "PAUSE"
-                for s in batch.steps
-            )
-        ):
+        if timing is not None and batch.transition and not batch.repeat_pause and batch.pause_winner:
             note("SESSION", "PAUSE_SENT", mode="V2")
             timing["pause"] = batch.steps[-1]
         if batch.steps:
@@ -266,6 +256,7 @@ def decision(state, view, hits, order, elapsed, rule_time, visible):
             attachment=view.technical.attachment,
             transition=b.transition,
         )
+    b.pause_winner = hits[0].action == "PAUSE"
     issue = state.open_issue
     if issue and not visible and issue.active:
         note(

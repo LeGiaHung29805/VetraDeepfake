@@ -34,6 +34,17 @@ def test_pause_does_not_wait_for_cards(env, monkeypatch, attached):
             row = one(c, "SELECT source_sha256 FROM analysis_requests WHERE request_id=:r", r=rid)
             evidence(c, rid, row.source_sha256)
 
+    # One immutable observation per start. A subsequent owner read must reload it.
+    from backend.app.vee import api_inputs
+
+    reads = []
+    segments = api_inputs.segments_for
+
+    def observed(c, request_id):
+        reads.append(request_id)
+        return segments(c, request_id)
+
+    monkeypatch.setattr(api_inputs, "segments_for", observed)
     entered, release = Event(), Event()
     original = sample_knowledge.projection
 
@@ -51,6 +62,7 @@ def test_pause_does_not_wait_for_cards(env, monkeypatch, attached):
             assert entered.wait(10)
             assert first.done(), "PAUSE waited for the card reader"
             initial = first.result()
+            assert len(reads) == 1
             assert initial["decision"]["action"] == "PAUSE"
             assert initial["technical"]["attachment"] == ("ATTACHED" if attached else "PENDING")
             assert initial["question"] is None and initial["asked_count"] == 0
@@ -62,6 +74,7 @@ def test_pause_does_not_wait_for_cards(env, monkeypatch, attached):
         finally:
             release.set()
         response = extra.result()
+    assert len(reads) == 2
     assert response.status_code == 200
     later = response.json()
     assert not later["knowledge_deferred"]

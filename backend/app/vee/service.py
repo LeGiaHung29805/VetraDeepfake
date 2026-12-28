@@ -171,12 +171,14 @@ def _save(c, request_id, state, *, event=None, fingerprint=None):
     )
 
 
-def _owner(c, actor, request_id, *, write):
+def _owner(c, actor, request_id, *, write, starting=False):
     case = owner(c, actor, request_id, write=write)
     # The case may have expired during a lock wait.
     if not case or case.expires_at <= now():
         raise Problem(404, "NOT_FOUND")
-    if not one(c, "SELECT to_regclass('vee_session_versions') AS relation").relation:
+    if starting:
+        require_protocol(c, request_id, v2=True)
+    elif not one(c, "SELECT to_regclass('vee_session_versions') AS relation").relation:
         raise Problem(503, "VEE_SCHEMA_UPGRADE_REQUIRED")
     return case
 
@@ -276,8 +278,16 @@ def _view(
     sample_reader=None,
     prepared=None,
     include_pause_knowledge=False,
+    opening_base=None,
 ):
-    current = _current(c, case, state, bundle)
+    if opening_base is None:
+        current = _current(c, case, state, bundle)
+    else:
+        # Only the first response in the locked transaction may reuse its
+        # already validated observation. It never enters persisted answers.
+        current = replace(state, base=opening_base)
+        if current.memory:
+            current = context_memory.effective(current, bundle).recheck_issue(bundle)
     if state.memory:
         state = current
     rule_started = perf_counter_ns()
@@ -494,14 +504,14 @@ def start(
     published_kb=False,
     explain_enabled=False,
 ):
-    case = _owner(c, actor, request_id, write=True)
-    require_protocol(c, request_id, v2=True)
+    case = _owner(c, actor, request_id, write=True, starting=True)
     intent = Intent(c, actor, "POST", "vee/v2/start", key, [request_id, topic])
     bundle = load_bundle()
     base = initial_scopes(topic) or (Scope("ACT_UNKNOWN"),)
     row = _latest(c, request_id)
     sample_reader = None
     prepared = None
+    opening_base = None
     if row is None:
         pin_risk = defer_risk is not None and case.synthetic
         pilot = (
@@ -527,6 +537,8 @@ def start(
             seed = auto_inputs.bind(c, case, topic, seed)
         sample_reader = _sample_reader(c, case, seed, sample_kb and not published_kb)
         observed = with_current_evidence(c, case, seed)
+        if observed is not seed and not seed.explain_profile and not seed.auto:
+            opening_base = observed.base
         opened = observed._offer(bundle, partial(_sample_card_ids, sample_reader))
         state = replace(
             seed,
@@ -554,6 +566,7 @@ def start(
         state,
         test=actor.test,
         accepted=0,
+        opening_base=opening_base,
         prepared=prepared,
         defer_risk=defer_risk if row is None else None,
         sample_kb=sample_kb,

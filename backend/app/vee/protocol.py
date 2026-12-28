@@ -21,7 +21,19 @@ def has_legacy(c, request_id):
 
 def require_protocol(c, request_id, *, v2):
     # Call with the request row locked for writes in both start paths.
-    if (has_legacy if v2 else has_v2)(c, request_id):
+    if v2:
+        status = one(
+            c,
+            """SELECT to_regclass('vee_session_versions') AS relation,
+                EXISTS(SELECT FROM verification_sessions WHERE request_id=:r) AS legacy""",
+            r=request_id,
+        )
+        if not status.relation:
+            raise Problem(503, "VEE_SCHEMA_UPGRADE_REQUIRED")
+        conflict = status.legacy
+    else:
+        conflict = has_v2(c, request_id)
+    if conflict:
         raise Problem(409, "VERIFICATION_PROTOCOL_CONFLICT")
 
 

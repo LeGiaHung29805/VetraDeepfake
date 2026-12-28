@@ -207,6 +207,10 @@
     "count": 16,
     "keys": "f1de5f672c189534ad8c51b7381065d85143a8a0c26cd98c450fd96379b487aa"
   },
+  "scripts/vee_context/test_latency.py": {
+    "count": 24,
+    "keys": "52622cbd4469396fa8e8f99a81840d44a097e332d5f4f681a2e2b8e50e4ab1a6"
+  },
   "scripts/vee_context/test_lite.py": {
     "count": 19,
     "keys": "96f31140a9028121e2c6c74e5f3ddd7c362754015988da8da9ec1da9d1330994"

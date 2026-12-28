@@ -1,0 +1,32 @@
+# Vee · Độ trễ và độ tin cậy của câu trả lời
+
+**29/12/2026 · Phạm vi thử tại máy, DEV_ONLY.** Tiếp nối [OR-T4](../tasks.md), [G4](contracts/rag-gemini.md) và [M11](../../008-vee-monitoring/quickstart.md). Yêu cầu mới cho phép dùng credit riêng cho đợt này. Giữ nguyên hạn mức, trạng thái và điều kiện của các đợt cũ. Không mở tính năng sinh trong hồ sơ, không gửi lượt cũ hoặc dùng mô hình để thay luật.
+
+## Mốc đối chiếu
+
+[Lauren Tan tại AI Engineer CODE](https://ai.engineer/code/2026/talks/lauren-tan) trình bày cách nâng độ tin cậy của agent lập trình bằng thiết kế API, kiểm tra tự động và xác minh khi chạy. [gstack của Garry Tan](https://github.com/garrytan/gstack) nhấn mạnh kiểm sản phẩm và bằng chứng có thể xem lại. Áp dụng có chọn lọc cho Vee, một hệ thống hướng dẫn có luồng xác định. Đánh giá kết quả cuối và độ ổn định nhiều lần theo [hướng dẫn đánh giá agent của Anthropic](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents). Đây là tiêu chí nội bộ.
+
+| Rủi ro | Đã có | Phần cần chứng minh |
+|---|---|---|
+| Quyết định sai do mô hình | P1 độc lập, Rule, PAUSE trước tra kho, xác nhận tay, M2 | Thử sai nguồn, hết hạn và đổi dữ kiện trong lúc chờ. Không hiển thị câu muộn, không cho gọi bù. |
+| Hợp đồng đúng nhưng câu trả lời thiếu ý | Kiểm nghĩa, mã nguồn, quyền và thời điểm | Đo cả câu một nguồn và hai nguồn. So căn cứ cần với câu thực trả, chặn câu đúng định dạng mà sai việc. |
+| Số trung bình che lỗi đuôi | Trace từng hồ sơ và kiểm hồi quy | Tách mạng, kiểm câu, tổng đến khi sẵn sàng trả, tỷ lệ lỗi và P95 từng vòng. Giữ lần vượt. |
+| Người dùng chưa được kiểm chứng | Ca thử phần mềm, 24 tình huống ở ba tầng, CI | Chưa đủ C4 qua HTTP/UI, 007 hai người chấm kín, thẩm định nguồn và tính hữu ích. Đây là điều kiện trước thí điểm. |
+
+## LT1 · PAUSE
+
+Mở phiên vẫn khóa hàng theo chủ và tổ chức, kiểm cổng phục hồi, giao thức cũ, schema, idempotency và hạn hồ sơ. Gộp kiểm tra độc lập sau khi đã có khóa. Dùng lại căn cứ OTP đã chiếu trong đúng lần mở dưới khóa. Không lưu bản chiếu vào dữ kiện tự khai. Lần đọc hoặc lệnh sau phải kiểm lại. Không đợi thẻ, lưu trace hay tính Shadow trước khi trả PAUSE. Không giữ cache quyền, bật hoặc tắt ghi nhận phải cho cùng kết quả.
+
+Giữ cả bốn phép 00, 01, 10, 11. 10/11 là hai đích chính, bật/tắt ghi nhận trên cùng Shadow với kết nối mới hoặc pool. 00/01 giữ ghi nhận để đối chiếu Shadow. Ba vòng tuần tự đảo thứ tự, 5 cặp làm nóng rồi 160 cặp đo, so hạng 152 mỗi nhánh. Từng lần tăng tối đa 10%. Đối chiếu tại chính phản hồi ở hạng P95 và trung vị chênh theo cặp. Phép có gắn bộ đếm riêng không tính vào cổng. Khi trượt lưu nguyên kết quả, tách lỗi kết nối, SQL và phần còn lại. Không đổi pool của nhánh so, thời điểm kết thúc hoặc giới hạn.
+
+## LT2 · Sinh thật và từ chối an toàn
+
+- Đầu vào mới có kiểm soát trên kho bài tập hư cấu. Chỉ dùng nguồn có quyền `generate`. Khóa đợt, phiên bản, hash nội dung từng yêu cầu, hạn, model và trần. Một yêu cầu tối đa một lần phát. Ghi nhận trước khi phát, dừng khi lỗi quyền, giá, phiên bản hoặc hết hạn mức. Không gửi khóa, tên người, hồ sơ, ảnh, ghi âm, câu nháp, nhãn hoặc nội dung 005. Không mở lại các sổ cũ. CI chỉ kiểm cục bộ.
+- Ngân sách đợt mới tối đa 0,50 USD ước tính, tối đa 120 lần sinh đơn lẻ, một nhà cung cấp, không retry, không gọi song song. Kiểm metadata trước khi gửi. Dùng mức tiêu chuẩn [Flash-Lite 3.5](https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite#pricing) và [Flash 3.6](https://ai.google.dev/gemini-api/docs/models/gemini-3.6-flash#pricing) tới hết 31/12/2026 UTC. Tách giá quy đổi, chi phí thiếu và hóa đơn.
+- Dùng `generateContent`. Đối chứng G4a trả nguyên câu tiếng Việt kèm mã. Thử schema gọn, giới hạn đầu ra và dùng lại TLS. Thử chọn mã rồi dựng câu tại máy nếu cần, giữ số riêng. Đo câu hoàn chỉnh qua kiểm nguồn. Không tính token đầu, mẫu cục bộ, phản hồi giả, lỗi hay câu đến muộn là đạt. Không đánh đồng chất lượng sinh với chất lượng truy hồi. Nguồn của phép thử được chọn trước.
+- Đo thời gian từ nhận gói đã có nguồn đến xong kiểm nội dung trên máy chủ, gồm cả mạng, mỗi lượt bắt đầu bằng đồng hồ đơn điệu. Kết quả hợp lệ phải có đúng câu, đúng refs, đúng tập nguồn, còn quyền, cùng trạng thái và dưới 3.000 ms. Khi không đủ điều kiện giữ V2, kiểm lại ở biên trả. Tách lỗi nhà cung cấp, timeout, dữ liệu sai, sai căn cứ và thay đổi quyền. So tổng số hợp lệ kịp / số đã phát, P50/P95 theo hạng làm tròn lên, số token và giá. Thiếu phản hồi là mẫu bị kiểm duyệt về thời gian, không gán là đáp án kịp.
+- Dùng lượt thăm dò riêng để chọn cách chạy. Khóa ít nhất ba vòng mới trước khi chấm xác nhận. Mục tiêu từng vòng P95 hoàn tất dưới 3 giây, ít nhất 95% đúng kịp và không lộ câu bị loại. Báo riêng tỷ lệ nhóm cùng chủ đề qua tất cả các vòng. Dừng phép thử khi không đảm bảo điều kiện. Phần thử này chưa đo từ upload đến hiển thị trên thiết bị thật.
+
+## LT3 · Bằng chứng
+
+Phải có kiểm thử tự động cho từ chối, lấy sai ý hoặc nguồn, trùng lượt, quyền và hạn. Lưu mã lỗi, số đo, mã dự đoán và hash, không ghi nội dung trả về thô. Báo riêng lượt thăm dò, vòng xác nhận, M11 và CI. Trả về V2 cục bộ nếu thiếu kiểm chứng. Không đổi P1, Rule, quyền phát hành, EXPLAIN thật hoặc hành vi phiên cũ.
