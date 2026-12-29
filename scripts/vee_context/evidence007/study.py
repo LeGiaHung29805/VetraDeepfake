@@ -171,6 +171,13 @@ COHORTS = {
         "a96d7af7f9e722c04a40f5ffb7254d94539ceaf981e36e384885ce7b7b5139d4",
         "b39fd33574bbcd79945aa3386fef8364e88a5c37bfa2a0e7d2db10ecb3076355",
     ),
+    "proof": (
+        9,
+        175000,
+        "352299eca7eefe3443843ef28943d7f5f85105c10395eff059d996116d3c8219",
+        "a2735c29c6a04dbb3306c0277ef97793c84c7457044c4ba192ca4f7e2528a7c8",
+        "8aae05c3d6e51e7d38db32e0c836f6e41aa63ed6774df138fedd74b037ae2865",
+    ),
 }
 PARENTS = {
     "observation": "3e4fd948c3ea3a359bce2358346967a990a4a373f3f45dc25bd5406a0710f761",
