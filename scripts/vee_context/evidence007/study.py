@@ -136,6 +136,13 @@ COHORTS = {
         "1ed49e47feefc92c7e7df9ae1b04af202ed642527bbc2ffecabbcb9acda87d11",
         "b296b224146294307e65a3beea11105ac7bb87e2e178bc4de3fb259355fd669c",
     ),
+    "yield": (
+        9,
+        155000,
+        "b96ed0257f2e3dc11a2ddaec1e2ac56f112dd343a9699e4df204547fbf0bc6c1",
+        "ffa2839bfbad33b54f5eb96e0853f13cd50c93f850aeae663f3217e0d9ef43a6",
+        "8f0e598848615a7d290f086f005abda4bd58b309b584ff2ecff9f617e61052da",
+    ),
 }
 PARENTS = {
     "xcheck": "d00f9790e400114de8ac5d1b4719aa0b08b33f8cf3caebef4af9e929def925f3",
