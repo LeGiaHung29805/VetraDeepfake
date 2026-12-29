@@ -17,6 +17,7 @@ MODEL_METADATA = {
 
 
 PINS = {
+    "review": "c3f001aba93148dc99af6176e00d4c6222375d7694a81c3aeb10ecf6a818d26b",
     "beta": "c6c2b969c6068b0a79062ddc2fcc3eed9b4e7bf0ba4bf3d91d5e70a201c9bfb8",
     "alpha": "ad26bb5312c34315949d02f9306270d980c52898ea429b38be16b67af08ac64e",
     "holdout": "b91f58527a76d58a4b71a40c78b48f09ce65888e09ce77a27a367eb093938d53",
@@ -126,6 +127,15 @@ def check_rows(rows, ledger, plan, catalog, folder, probes):
             and (not d["lookup"] or d["action"] == "VERIFY"),
             "CALL_MISMATCH",
         )
+        if gen and gen["state"] != "SUCCEEDED":
+            require(
+                gen["state"] == "REJECTED"
+                and gen["data"]["error"] == "INVALID_RANK"
+                and d["reason"] == "MODEL_ERROR"
+                and not d["claims"]
+                and "raw" not in d,
+                "UNSUPPORTED_FALLBACK",
+            )
         if "ranked" in d:
             require(set(d["ranked"]) == legal, "MISSING_CANDIDATE")
             ranks = {

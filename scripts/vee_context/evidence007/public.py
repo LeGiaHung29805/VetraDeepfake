@@ -11,7 +11,7 @@ from ..pairs import require
 from .metrics import ARMS, DONE, summarize
 
 PUBLIC = Path(__file__).resolve().parents[3] / "reports/vee-007-evidence.csv"
-SHA256 = "fb1b7b7294f59a00e64d017e38bdbca2d9839d6bff677523a10a291e29dc96d7"
+SHA256 = "91fd83b493f04fd7c7a5e6a62e8cbce9e0583d573099737bd360055d60a15428"
 SIZES = {
     "dev": 3,
     "confirm": 9,
@@ -21,6 +21,7 @@ SIZES = {
     "holdout": 6,
     "alpha": 6,
     "beta": 6,
+    "review": 9,
 }
 REPLICATES = ("alpha", "beta")
 INFO = (
@@ -37,11 +38,12 @@ INFO = (
     "action_ok",
     "calls",
     "first_hit",
+    "rank_mask",
     "last",
     "covered",
     "rescued",
 )
-INTS = {"cluster", "need", "wave", "calls", "last"}
+INTS = {"rank_mask", "cluster", "need", "wave", "calls", "last"}
 BITS = {"lookup", "action_ok", "first_hit", "covered", "rescued", "ok"}
 
 
@@ -86,6 +88,17 @@ def parse(row):
         and r["stage"] in {"before", "preparing", "done"}
         and r["orthography"] in {"ascii", "marked"},
         "BAD_SLICE",
+    )
+    mask = r["rank_mask"]
+    require(
+        0 <= mask < 64
+        and bool(mask & 1) == r["first_hit"]
+        and mask.bit_count() <= r["need"]
+        and (mask.bit_length() if mask.bit_count() == r["need"] else 0) == r["last"]
+        and (
+            mask.bit_count() == r["need"] or r["reason"] in {"EMBED_ERROR", "TIMEOUT"}
+        ),
+        "BAD_RANKING",
     )
     for a in ARMS:
         side = {}
@@ -158,11 +171,27 @@ def verify_private(results):
     groups = {}
     plans = []
     live = []
+    all_groups = set()
     split = {"index": [], "embed": [], "lite": []}
-    for name in SIZES:
+    for name, size in SIZES.items():
         frames = sealed(name)
         table, _, _, calls = frames
         plan = read(HOME / name / "plan.json")
+        clusters = {label["cluster"] for label in frames[2].values()}
+        require(
+            len(clusters) == size and all_groups.isdisjoint(clusters),
+            "CLUSTER_REUSE",
+        )
+        all_groups.update(clusters)
+        if name == "review":
+            require(
+                plan["replication"] == {name: list(COHORTS[name][2:])}
+                and digest(plan)
+                == "dcb2f879762745b4bf5bb49283f12257b210d43bbbad8505ed76af0f6a59132e"
+                and plan["criteria"]["refusal_precision"] == 0.95
+                and plan["criteria"]["refusal_recall"] == 0.90,
+                "REVIEW_DRIFT",
+            )
         possible = [w for options in plan["allow"].values() for w in options]
         require(
             plan["history"]["digest"] == digest(sorted(seen))

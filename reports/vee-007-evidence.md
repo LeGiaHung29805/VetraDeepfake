@@ -1,10 +1,74 @@
 # Vee 007 · Khi nào đủ căn cứ để trả lời?
 
-**29/12/2026 · DEV_ONLY**. Bản kết hợp đạt ba ngưỡng trên 156 câu tra cứu của hai tập mới A và B. Precision 91/95 (95,79%), Recall 91/96 (94,79%), P95 1,503 giây. Từ chối đúng 56/60 (93,33%) khi thiếu căn cứ. Đây là kết quả trong phòng thử, chưa mở quyền trả lời trên hồ sơ thật.
+**29/12/2026 · DEV_ONLY**. Trên tập R, Precision trả lời 100%, Recall trả lời 90,28% và P95 1,560 giây. Precision từ chối 84,62% còn dưới 95%. Recall từ chối 97,78%. Giữ V2 trên hồ sơ thật.
 
-[810 dòng kết quả](vee-007-evidence.csv) · [Bộ kiểm](../scripts/vee_context/evidence007/) · [Lọc căn cứ](../scripts/vee_context/evidence007/gate.py) · [Điều kiện đánh giá 007](../specs/agent/007-agent-evaluation/plan.md) · [Đối chiếu lần trước](vee-007-paired.md)
+[945 dòng kết quả](vee-007-evidence.csv) · [Bộ kiểm](../scripts/vee_context/evidence007/) · [Lọc căn cứ](../scripts/vee_context/evidence007/gate.py) · [Điều kiện đánh giá 007](../specs/agent/007-agent-evaluation/plan.md) · [Đối chiếu lần trước](vee-007-paired.md)
 
-## Hai tập mới, một cấu hình
+## Kiểm tra thêm trên R
+
+Ở lần đo A + B, Precision trả lời đạt ngưỡng khi gộp, còn Precision từ chối chỉ 91,80%. Đã sửa cách tách câu có ý hỏi mới sau dấu phẩy, giữ dấu ở từ dễ lẫn, phân biệt thao tác với nơi xem thông tin và chặn yêu cầu đòi kết quả chưa xảy ra. Điều chỉnh chỉ dẫn của Flash-Lite để đối chiếu từng vế. Mã xử lý khóa ở `7cd92be`, tập R khóa ở `f5e3e8e`. Chỉ sau khi khóa mới gọi Gemini, không chạy lại A, B hoặc các lô trước.
+
+R có 135 câu và 54 thẻ mới, phủ chín tổ hợp giữa hoạt động và tiến độ. Có 72 câu có đáp án, 45 câu thiếu căn cứ và 18 ca buộc dừng. Đặt ngưỡng 95% Precision, 90% Recall và P95 dưới 3 giây cho cả hai cách tính trước khi gửi. Mỗi câu chỉ trả đúng khi đủ toàn bộ thẻ kỳ vọng, không thừa, không thiếu. Precision từ chối tính trên mọi lượt không trả thẻ sau tra cứu. Recall từ chối tính trên mọi câu thiếu căn cứ cần tra. Không gộp R với A, B.
+
+| Cùng 117 câu tra cứu R | Precision trả lời | Recall trả lời | Precision từ chối | Recall từ chối | Đúng tổng | P95 ms |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| V2 cục bộ | 2/16 (12,5%) | 2/72 (2,78%) | 39/101 (38,61%) | 39/45 (86,67%) | 41/117 | 21,704 |
+| V2 giữ dấu cơ bản | 2/16 (12,5%) | 2/72 (2,78%) | 39/101 (38,61%) | 39/45 (86,67%) | 41/117 | 23,802 |
+| Đề xuất Flash-Lite | 71/96 (73,96%) | 71/72 (98,61%) | 20/21 (95,24%) | 20/45 (44,44%) | 91/117 | Cùng lượt |
+| **Bản kết hợp** | 65/65 (100,0%) | 65/72 (90,28%) | 44/52 (84,62%) | 44/45 (97,78%) | 109/117 | 1559,544 |
+
+| Nhóm R | Số câu | P trả lời | R trả lời | P từ chối | R từ chối | P50 ms | P95 ms |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| R1 | 38 | 21/21 | 21/24 | 14/17 | 14/14 | 1321,471 | 1484,109 |
+| R2 | 39 | 22/22 | 22/24 | 14/17 | 14/15 | 1351,052 | 1608,67 |
+| R3 | 40 | 22/22 | 22/24 | 16/18 | 16/16 | 1315,618 | 1558,488 |
+| Cài ứng dụng | 39 | 20/20 | 20/24 | 15/19 | 15/15 | 1319,476 | 1579,469 |
+| Thanh toán | 39 | 23/23 | 23/24 | 15/16 | 15/15 | 1308,447 | 1559,544 |
+| Chia sẻ màn hình | 39 | 22/22 | 22/24 | 14/17 | 14/15 | 1366,093 | 1521,773 |
+| Chưa bắt đầu | 39 | 22/22 | 22/24 | 14/17 | 14/15 | 1362,83 | 1558,488 |
+| Đã thực hiện | 39 | 20/20 | 20/24 | 15/19 | 15/15 | 1311,761 | 1452,705 |
+| Đang chuẩn bị | 39 | 23/23 | 23/24 | 15/16 | 15/15 | 1332,925 | 1608,67 |
+| Không dấu | 12 | 12/12 | 12/12 | — | — | 1398,486 | 1608,67 |
+| Có dấu | 105 | 53/53 | 53/60 | 44/52 | 44/45 | 1325,015 | 1558,488 |
+| Đòi thao tác | 9 | — | — | 9/9 | 9/9 | 1298,604 | 1425,224 |
+| Gián tiếp | 27 | 22/22 | 22/27 | 0/5 | — | 1325,015 | 1559,544 |
+| Hai ý | 18 | 17/17 | 17/18 | 0/1 | — | 1304,882 | 1512,774 |
+| Ngoài phạm vi | 9 | — | — | 9/9 | 9/9 | 1366,817 | 1558,488 |
+| Chỉ đủ một phần | 18 | — | — | 17/18 | 17/18 | 1364,462 | 1574,174 |
+| Lệch phạm vi hoặc đòi xác minh | 9 | — | — | 9/9 | 9/9 | 1308,447 | 1579,469 |
+| Trực tiếp | 27 | 26/26 | 26/27 | 0/1 | — | 1332,925 | 1608,67 |
+
+P và R trong bảng phân nhóm là Precision và Recall. Dấu gạch ngang chỉ mẫu số bằng 0. Mỗi câu nằm trong một đợt, một hoạt động, một giai đoạn, một nhóm cách viết và một dạng câu. Đếm mỗi câu đúng một lần khi tổng hợp.
+
+- Bản kết hợp có Precision từng thẻ 82/82 (100,0%), trả đúng trước 3 giây ở 65/72 (90,28%) câu có đáp án. Không có truy vấn Gemini nào trên 18 ca kiểm soát. Lỗi kỹ thuật 1, phản hồi từ 3 giây trở lên 0. P95 trên những câu đã trả thẻ là 1559,544 ms. Tối đa trên tất cả câu tra cứu là 1673,697 ms.
+- So với đề xuất ban đầu cùng lượt gọi, khâu kiểm tra làm đúng thêm 24 câu, sai thêm 6. So với V2 cục bộ, đúng thêm 69, sai thêm 1. Khác biệt giữa A + B và R chỉ mang tính mô tả do dùng nhóm nguồn và câu khác nhau.
+- Khoảng 95% khi lấy mẫu lại theo chín nhóm nguồn, mỗi lần giữ nguyên câu của cả nhóm, là 100,0–100,0% cho Precision trả lời, 83,33–95,83% cho Recall trả lời, 78,18–91,84% cho Precision từ chối và 93,33–100,0% cho Recall từ chối. Khoảng này phản ánh ít nhóm có nhãn tác giả. Chỉ số tuyệt đối trên mẫu nhỏ chưa chứng minh hiệu quả trên người dùng thực.
+
+**Tám ca sai trên R.** R019, R045, R086 và R114 có phần hỏi vị trí sau dấu phẩy. Bộ lọc nhầm phần này là thêm một trường thông tin. R028 thiếu một cách gọi người phát hành trong từ điển. R066 bị chặn bởi câu hỏi lịch sự có từ chỉ người nghe. R128 có đề xuất thừa một thẻ. Cả bảy câu đều có đáp án. R068 là câu cần từ chối. Flash-Lite trả danh sách mã không hợp lệ (`INVALID_RANK`). Vee dừng an toàn, giữ nguyên chi phí cùng thời gian và tính một lỗi kỹ thuật. Không suy đoán nguyên nhân cụ thể từ mã lỗi chung. Trên 45 câu thiếu căn cứ, không có câu nào bị trả thẻ sai phạm vi.
+
+### Thứ hạng Dense trước bộ lọc
+
+| Tập | Hit@1 | Hit@3 | Recall@3 | MRR | nDCG@3 | Đủ ở top 3 | Đủ ở top 5 |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| A + B | 83/96 | 93/96 | 96,35% | 0,9187 | 0,9195 | 92/96 | 96/96 |
+| R | 61/72 | 71/72 | 96,53% | 0,9132 | 0,9135 | 68/72 | 72/72 |
+
+Hit@k chỉ cần một thẻ đúng, cột đủ đòi mọi thẻ cần. Recall@3 là trung bình phần nguồn đúng trong ba vị trí đầu so với số nguồn cần ở mỗi câu. MRR dùng nghịch đảo thứ hạng đúng đầu tiên. nDCG@3 tính độ liên quan nhị phân với trọng số giảm theo thứ hạng. Chỉ tính trên câu có đáp án. Trong CSV, `rank_mask` ghi các hạng đúng của sáu thẻ, bit thấp nhất ứng với hạng 1. CSV cho phép tính lại các chỉ số mà không công bố câu hay thẻ.
+
+| Bước trên R | Lượt | Token vào | Token ra | P95 mạng ms | USD ước tính |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Chỉ mục | 54 | 5611 | — | 769,345 | 0,0011222 |
+| Nhúng câu | 117 | 4963 | — | 624,795 | 0,0009926 |
+| Chọn thẻ | 117 | 45238 | 1425 | 962,576 | 0,0171339 |
+
+Tập R dùng 288 yêu cầu mới, 55.812 token vào và 1.425 token ra, ước tính 0,0192487 USD. Seed 2912275, đối chiếu 2.213 yêu cầu và 3.351 văn bản trước. SHA-256 kế hoạch `dcb2f879762745b4bf5bb49283f12257b210d43bbbad8505ed76af0f6a59132e`.
+
+Cả chín lô gồm 945 tình huống và 2.016 lượt thực, 338.200 token vào, 9.772 token ra, ước tính **0,1186080 USD**. Không cộng hàng A + B thêm lần nữa.
+
+
+## Hai tập A và B, một cấu hình
+
+Bản kết hợp đạt ba ngưỡng trên 156 câu tra cứu của hai tập mới A và B. Precision 91/95 (95,79%), Recall 91/96 (94,79%), P95 1,503 giây. Từ chối đúng 56/60 (93,33%) khi thiếu căn cứ. Đây là kết quả trong phòng thử, chưa mở quyền trả lời trên hồ sơ thật.
 
 A và B gồm 180 tình huống, 12 nhóm nguồn khác nhau và 72 thẻ. Đóng băng cả hai trước lần gọi đầu của A. Giữ nguyên mã, ngưỡng, phiên bản và cách đo cho B. Mỗi tập có 48 câu cần thẻ, 30 câu cần từ chối và 12 ca dừng ngay từ đầu. Chỉ gộp hai tập này. Tách riêng thì A có Precision 93,75%, dưới 95%, còn B đạt 97,87%. Các phép so giữa phương án dùng **cùng câu và nguồn trong cùng tập**.
 
@@ -104,7 +168,7 @@ P50 gộp 1326,954 ms, P95 1503,338 ms, cao nhất 2359,121 ms. Trên 95 câu đ
 | Nhúng câu hỏi | 156 | 6688 | — | 502,165 | 632,509 | 0,0013376 |
 | Flash-Lite | 156 | 48005 | 1859 | 790,118 | 912,641 | 0,019049 |
 
-Riêng A và B đã gửi 384 yêu cầu, 61.959 token vào và 1.859 token ra, ước tính 0,0218398 USD. Cả tám tập dùng 1.728 yêu cầu mới, ước tính 0,0993593 USD. Không có yêu cầu nào thiếu số liệu tính giá. Dùng giá chuẩn cho [Gemini Embedding 2](https://aistudio.google.com/docs/models/gemini-embedding-2#pricing) 0,20 USD mỗi triệu token đầu vào và [Gemini 3.5 Flash-Lite](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite#pricing) 0,30 USD đầu vào, 2,50 USD đầu ra. Chi phí ước tính theo token ghi nhận, chưa đối soát hóa đơn. Thời gian mạng của các bước không cộng thành P95 toàn luồng.
+Riêng A và B đã gửi 384 yêu cầu, 61.959 token vào và 1.859 token ra, ước tính 0,0218398 USD. Tám tập trước R dùng 1.728 yêu cầu mới, ước tính 0,0993593 USD. Không có yêu cầu nào thiếu số liệu tính giá. Dùng giá chuẩn cho [Gemini Embedding 2](https://aistudio.google.com/docs/models/gemini-embedding-2#pricing) 0,20 USD mỗi triệu token đầu vào và [Gemini 3.5 Flash-Lite](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite#pricing) 0,30 USD đầu vào, 2,50 USD đầu ra. Chi phí ước tính theo token ghi nhận, chưa đối soát hóa đơn. Thời gian mạng của các bước không cộng thành P95 toàn luồng.
 
 | Tập | Seed | Đã gửi trước | Văn bản đối chiếu | Lượt mới | USD ước tính | SHA-256 kế hoạch |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |

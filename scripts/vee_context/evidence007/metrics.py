@@ -136,6 +136,26 @@ def refusal_passes(stats):
     )
 
 
+def retrieval(positive):
+    """Binary relevance at each Dense rank. Use the question as the macro unit."""
+    hits = reciprocal = recall = ndcg = 0.0
+    for row in positive:
+        positions = [i + 1 for i in range(6) if row["rank_mask"] & (1 << i)]
+        relevant = [p for p in positions if p <= 3]
+        hits += bool(relevant)
+        recall += len(relevant) / row["need"]
+        reciprocal += 1 / min(positions) if positions else 0
+        ideal = sum(1 / math.log2(i + 2) for i in range(min(3, row["need"])))
+        ndcg += sum(1 / math.log2(p + 1) for p in relevant) / ideal
+    n = len(positive)
+    return {
+        "hit3": ratio(int(hits), n),
+        "recall3": round(recall / n, 6) if n else None,
+        "mrr": round(reciprocal / n, 6) if n else None,
+        "ndcg3": round(ndcg / n, 6) if n else None,
+    }
+
+
 def summarize(rows):
     require(len(rows) == len({r["code"] for r in rows}) > 0, "DUPLICATE")
     live = [r for r in rows if r["lookup"]]
@@ -192,6 +212,7 @@ def summarize(rows):
             for k in (1, 2, 3, 5)
         },
         "dense_first": ratio(sum(r["first_hit"] for r in pos), len(pos)),
+        "retrieval": retrieval(pos),
         "shortlist_complete": ratio(sum(r["covered"] for r in pos), len(pos)),
         "extra_covered": sum(r["rescued"] for r in pos),
         "calls": sum(r["calls"] for r in rows),
@@ -216,6 +237,7 @@ def score(ref, group, result, gold, ncalls):
         "lookup": active["lookup"],
         "calls": ncalls,
         "first_hit": bool(rank and rank[0] in label),
+        "rank_mask": sum(1 << i for i, t in enumerate(rank) if t in label),
         "covered": covered,
         "rescued": covered and not set(label) <= set(rank[:5]),
         "last": max(rank.index(t) + 1 for t in label)

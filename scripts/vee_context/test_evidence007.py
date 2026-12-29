@@ -569,6 +569,8 @@ def test_export_parser_rejects_fake_success_and_unbounded_time():
     for changes in (
         {"guarded_ok": "0"},
         {"guarded_matches": "4"},
+        {"rank_mask": "64"},
+        {"rank_mask": "-1"},
         {"lookup": "yes"},
         {"guarded_ms": "NaN"},
         {"accents_ms": "-1"},
@@ -788,3 +790,40 @@ def test_cannot_pass_refusal_target_by_ignoring_false_refusals_or_rounding():
     assert not refusal_passes(stats | {"refusal": {"hits": 0, "n": 0}})
     assert not refusal_passes(stats | {"refusal": {"hits": 36, "n": 41}})
     assert not refusal_passes(stats | {"time_ms": {"n": 100, "p95": 3000}})
+
+
+def test_relative_rank_metrics_do_not_credit_irrelevant_or_missing_results():
+    import math
+
+    from .evidence007.metrics import retrieval
+
+    rows = [
+        {"need": 1, "rank_mask": 1},
+        {"need": 2, "rank_mask": 2 + 8},
+        {"need": 1, "rank_mask": 0},
+    ]
+    result = retrieval(rows)
+    assert result["hit3"]["hits"] == 2
+    assert result["recall3"] == result["mrr"] == 0.5
+    assert result["ndcg3"] == round((1 + 1 / (math.log2(3) + 1)) / 3, 6)
+    assert retrieval([])["mrr"] is None
+
+
+def test_malformed_proposal_never_earns_refusal_credit():
+    from .evidence007.metrics import score, totals
+
+    branches = {arm: {"claims": [], "ms": 300} for arm in ["v2", "accents", "guarded"]}
+    branches["guarded"].update(lookup=True, reason="MODEL_ERROR", action="VERIFY")
+    outcome = score(
+        "x",
+        1,
+        {"wave": 1, **branches},
+        {"action": "VERIFY", "topics": [], "kind": "outside"},
+        2,
+    )
+    for arm in ("raw", "guarded"):
+        detail = totals([outcome], arm)
+        assert detail["refusal"]["hits"] == detail["refusal_precision"]["hits"] == 0
+        assert detail["refusal"]["n"] == detail["refusal_precision"]["n"] == 1
+    assert totals([outcome], "guarded")["failed"] == 1
+    assert totals([outcome], "v2")["refusal"]["hits"] == 1
