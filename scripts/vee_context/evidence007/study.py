@@ -166,6 +166,7 @@ COHORTS = {
     ),
 }
 PARENTS = {
+    "narration": "593f101172529c997340c385071885c2994d449e2c4542ef2d1e688acdfcb5b1",
     "mapping": "5042df3aed193e912abe67f128de79af8c76b631ef4cfca0d239730f49f16c71",
     "zenith": "3914d847f67bdae8563e28ed1103eeceea3623c34fecc6f18c04077b629035d7",
     "yield": "2be8c24795b4b67b40b9c6f37e0a69e5fdda3ca789f54f519e84ff0e21627029",
@@ -206,7 +207,7 @@ def inputs(name):
     waves = read(root / "waves.json")
     source = read(root / "cards.json")
     require(digest(waves) == questions and digest(source) == docs, "DATA_CHANGED")
-    scoped = name == "narration"
+    scoped = name in {"narration", "observation"}
     cls, query = (Passage, Question) if scoped else (SourceCard, Input)
     kb = tuple(
         cls(
@@ -385,7 +386,7 @@ def implementation():
 
 
 def manifest(name):
-    require(name == "narration", "CLOSED_COHORT")
+    require(name == "observation", "CLOSED_COHORT")
     kb, batches = inputs(name)
     n, budget, q, src, gold = COHORTS[name]
     parents = list(COHORTS)[: list(COHORTS).index(name)]
@@ -440,6 +441,8 @@ def manifest(name):
         "allow": allow,
         "criteria": {
             "target_group": "screen",
+            "diagnostics": ["before", "preparing", "done", "leave-one-source-out"],
+            "comparison": "same proposal, post-selection location and action guard only",
             "precision": 0.95,
             "refusal_precision": 0.95,
             "refusal_recall": 0.90,
@@ -449,7 +452,7 @@ def manifest(name):
             "recall": 0.90,
             "p95_ms_lt": 3000,
             "denominator": "exact set per query; all positives including errors; all delivered cards",
-            "paired": ["v2", "accents", "raw_g3", "filter_m", "guarded"],
+            "paired": ["v2", "accents", "raw_g3", "filter_n", "guarded"],
             "stops": "separate, no API allowed",
         },
     }

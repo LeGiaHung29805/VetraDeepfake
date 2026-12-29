@@ -95,7 +95,7 @@ def hints(item, options):
     }
 
 
-def _wrong_time(item, text, chosen):
+def wrong_time(item, text, chosen):
     done = item.row.stage == "done"
     if gate.conflicts(item.row.stage, fold(text), "screen") or any(
         screen_terms.past(m["phase"]) != done
@@ -152,7 +152,7 @@ def paired(item, similarity, chosen):
     original = intent.nfc(item.row.probe)
     if (
         item.row.stage != "done" and screen_terms.END_TIME.search(original)
-    ) or _wrong_time(item, original, chosen):
+    ) or wrong_time(item, original, chosen):
         return prior, gate.Verdict("WRONG_STAGE")
     if _ACTION.search(fold(original)):
         return prior, gate.Verdict("UNSUPPORTED_OPERATION")
