@@ -16,6 +16,7 @@ REFERENCE = {
     "xcheck": "filter_w",
     "yield": "filter_x",
     "zenith": "filter_y",
+    "mapping": "filter_z",
 }
 DONE = {
     "SUPPORTED",

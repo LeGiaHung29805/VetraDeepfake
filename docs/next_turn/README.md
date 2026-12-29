@@ -1,5 +1,9 @@
 # Tiếp tục train VetraDeepfake
 
+## 29/12/2026 · Vee 007, kiểm tra căn cứ trước khi trả lời
+
+[So sánh M với V2 và các bộ lọc](../../reports/vee-007-evidence.md) · `feature/agent-007-evidence-gate` dựa trên `2b9b695`. Đã khóa 17 lô DEV_ONLY trong `artifacts/vee-guard007` ở worktree `artifacts/vee008`. Không phát lại 2.025 ca. Chạy `python -m scripts.vee_context.evidence007 --full` để đối chiếu [kết quả](../../reports/vee-007-evidence.csv) và [chi phí](../../reports/vee-007-usage.csv) mà không gọi AI. Thêm `--receipts` trên máy giữ sổ. Đợt sau phải loại cả 4.320 yêu cầu mới và 485 yêu cầu cũ. Tập M có Precision trả lời 100,0%, Recall 97,22%, P95 1,517 giây. Khi tính trên quyết định từ chối, Precision 95,74% và Recall 100,0%. Bộ lọc Z và M dùng cùng đề xuất trên M. Hai câu cần xử lý tiếp là M010 và M089. Chỉ đánh giá thay đổi bằng tập mới. Dùng trang chỉ đọc `http://127.0.0.1:8880/#mapping/errors` khi máy đang phục vụ. Tại worktree Codex có thể dùng `python -B artifacts/vee-guard007/server.py` nếu máy chủ đã dừng và còn thời hạn cấp quyền. Giữ V2 trên hồ sơ thật. Cần kho đủ quyền, bộ kín do hai người chấm, đối chiếu người xem và review D10 độc lập. Chưa mở C4 qua HTTP hay giao diện sản phẩm.
+
 ## 29/12/2026 · Agent 007 và RAG trên 108 câu mới
 
 [Đối chiếu hai phép thử](../../reports/vee-007-paired.md) · `feature/agent-007-rag-comparison` tách từ `7d51262`. Đã khóa ba sổ trong `artifacts/vee-eval007`, 175 lượt mới gồm cả K0 dừng. Không phát lại. Kiểm CSV bằng `python -m scripts.vee_context.paired007`, thêm `--receipts` tại máy giữ sổ. G4a trả đủ và kịp 31/31 nhưng bỏ sót trước sinh 17/48. G3 đủ nguồn 23/24, trả sai 5/12 câu âm. Giữ V2. Thử tiếp bộ lọc từng ý trên nhóm khác. T007-1/2/3 còn chấm kín, quyền và đánh giá người xem. Chờ rà soát D10 độc lập.

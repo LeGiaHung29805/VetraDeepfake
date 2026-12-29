@@ -1,6 +1,6 @@
 # Vee 007 · Khi nào đủ căn cứ để trả lời?
 
-**29/12/2026 · DEV_ONLY.** Trên Z, so với bộ lọc Y, Vee giảm số câu bị chặn nhầm từ 28 xuống 8 và tiếp tục từ chối đúng 45/45 câu thiếu căn cứ. Recall trả lời 88,89% và Precision từ chối 84,91% còn dưới mục tiêu. W đạt các ngưỡng. W, X, Y và Z dùng các câu hỏi và thẻ riêng. Mỗi tập so hai bộ lọc trên cùng đề xuất. Không gộp điểm qua các lần sửa. Kết quả chỉ đánh giá chọn nguồn và từ chối trên thẻ giáo dục tổng hợp. V2 trên hồ sơ thật giữ nguyên.
+**29/12/2026 · DEV_ONLY.** M đạt cả hai nhóm ngưỡng trên tập mới. Vee trả đúng 70 câu, từ chối đúng 45 câu, từ chối nhầm 2 câu và giữ nguyên 18 ca dừng trước API. W, X, Y, Z và M dùng các câu hỏi và thẻ riêng. Mỗi tập so hai bộ lọc trên cùng đề xuất. Không gộp điểm qua các lần sửa. Kết quả chỉ đánh giá chọn nguồn và từ chối trên thẻ giáo dục tổng hợp. V2 trên hồ sơ thật giữ nguyên.
 
 | Tập | Precision trả lời | Recall trả lời | Precision từ chối | Recall từ chối | P95 |
 | :--- | ---: | ---: | ---: | ---: | ---: |
@@ -8,10 +8,116 @@
 | X | 64/64 (100,0%) | 64/72 (88,89%) | 44/53 (83,02%) | 44/45 (97,78%) | 1,533 s |
 | Y | 62/62 (100,0%) | 62/72 (86,11%) | 45/55 (81,82%) | 45/45 (100,0%) | 1,512 s |
 | Z | 64/64 (100,0%) | 64/72 (88,89%) | 45/53 (84,91%) | 45/45 (100,0%) | 1,484 s |
+| **M** | **70/70 (100%)** | **70/72 (97,22%)** | **45/47 (95,74%)** | **45/45 (100%)** | **1,517 s** |
 
-[1.890 dòng kết quả](vee-007-evidence.csv) · [Token và chi phí](vee-007-usage.csv) · [Bộ kiểm](../scripts/vee_context/evidence007/) · [Đọc ý hỏi](../scripts/vee_context/evidence007/reading.py) · [Lọc căn cứ](../scripts/vee_context/evidence007/gate.py) · [Điều kiện đánh giá 007](../specs/agent/007-agent-evaluation/plan.md) · [Đối chiếu lần trước](vee-007-paired.md)
+[2.025 dòng kết quả](vee-007-evidence.csv) · [Token và chi phí](vee-007-usage.csv) · [Bộ kiểm](../scripts/vee_context/evidence007/) · [Đọc ý hỏi](../scripts/vee_context/evidence007/reading.py) · [Lọc căn cứ](../scripts/vee_context/evidence007/gate.py) · [Điều kiện đánh giá 007](../specs/agent/007-agent-evaluation/plan.md) · [Đối chiếu lần trước](vee-007-paired.md)
 
-## Z · Khi một danh từ có thể bị hiểu nhầm là từ nối
+## M · Khi nào Vee nên trả lời và khi nào nên dừng?
+
+Với 54 thẻ và 135 câu mới, đã khóa [mã xử lý](../scripts/vee_context/evidence007/binding.py) ở `1a812a0`, câu hỏi, nguồn và nhãn ở `34cd7e4`. M gồm 72 câu có đủ nguồn, 45 câu thiếu căn cứ và 18 ca dừng trước API. Hai nhóm chỉ số cùng có ngưỡng Precision ≥ 95%, Recall ≥ 90% và P95 dưới 3 giây. Nhãn do tác giả soạn, không dùng để ra quyết định.
+
+| Cùng 117 câu tra cứu M | Precision trả lời | Recall trả lời | Precision từ chối | Recall từ chối | Đúng tổng | P95 ms |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| V2 cục bộ | 7/19 (36,84%) | 7/72 (9,72%) | 40/98 (40,82%) | 40/45 (88,89%) | 47/117 | 24,92 |
+| V2 giữ dấu cơ bản | 7/19 (36,84%) | 7/72 (9,72%) | 40/98 (40,82%) | 40/45 (88,89%) | 47/117 | 23,661 |
+| Đề xuất Flash-Lite | 71/96 (73,96%) | 71/72 (98,61%) | 21/21 (100,0%) | 21/45 (46,67%) | 92/117 | Cùng lượt |
+| Bộ lọc Z trên M | 63/63 (100,0%) | 63/72 (87,5%) | 45/54 (83,33%) | 45/45 (100,0%) | 108/117 | Cùng lượt |
+| **Bộ lọc mới trên M** | 70/70 (100,0%) | 70/72 (97,22%) | 45/47 (95,74%) | 45/45 (100,0%) | 115/117 | 1517,07 |
+
+**Tác dụng của bộ lọc.** Flash-Lite đề xuất trả lời 24/45 câu thiếu căn cứ. Bộ lọc M chặn cả 24, đồng thời chặn nhầm một đề xuất đúng. So với bộ lọc Z trên chính những đề xuất mới này, M sửa đúng 7 câu, sai thêm 0 và giữ nguyên kết quả 110 câu. Chênh tỷ lệ đúng là 5,98 điểm phần trăm, khoảng 95% khi lấy mẫu theo nhóm nguồn từ 1,71 đến 11,97 điểm. Hai bộ lọc dùng chung gợi ý và cùng một lần gọi Flash-Lite trên mỗi câu. Phép so đo riêng bước kiểm sau khi chọn thẻ. Chưa tách được hiệu quả của thay đổi gợi ý trước khi gửi. Đồng hồ của bản kết hợp tính cả bước đối chiếu.
+
+| Dạng câu | V2 cục bộ | Flash-Lite | Bộ lọc Z | Bộ lọc M |
+| :--- | ---: | ---: | ---: | ---: |
+| Trực tiếp | 6/27 | 27/27 | 25/27 | 27/27 |
+| Gián tiếp | 0/27 | 27/27 | 24/27 | 26/27 |
+| Cần cả hai nguồn | 1/18 | 17/18 | 14/18 | 17/18 |
+| Chỉ đủ một phần | 16/18 | 1/18 | 18/18 | 18/18 |
+| Đòi thao tác | 6/9 | 7/9 | 9/9 | 9/9 |
+| Lệch phạm vi hoặc cần xác minh | 9/9 | 4/9 | 9/9 | 9/9 |
+| Ngoài phạm vi | 9/9 | 9/9 | 9/9 | 9/9 |
+
+Trong bảng này, mỗi ô ghi số quyết định đúng trên tổng số câu tương ứng. Đối chiếu `trial=mapping` và `lookup=1` trong CSV. Cột `prior_reason` ghi kết quả của bộ lọc Z. Khi giá trị là `SUPPORTED`, lấy `raw_ok`. Khi chặn, chỉ tính đúng nếu `need=0` và không có lỗi kỹ thuật.
+
+**Bảy quyết định được sửa.** Bản M giữ dấu khi đọc nhận xét về đối tượng, chỉ hiểu động từ sử dụng không dấu khi có người và vật đi kèm, tách quyền truy cập đang được yêu cầu khỏi quyền đã cấp. Mỗi trường nhận ra chỉ gợi ý một mã thẻ hợp lệ. Vee vẫn kiểm lại câu gốc, quyền sử dụng nguồn, thời điểm và toàn bộ mã được đề xuất. Không tự thêm mã khi Flash-Lite bỏ sót.
+
+| Trường hợp | Mã tra trong [CSV](vee-007-evidence.csv) | Bộ lọc Z | Bộ lọc M |
+| :--- | :--- | :--- | :--- |
+| Nhận xét bị hiểu là hỏi giá vé | M007, M091, M128 | Chặn thao tác ngoài phạm vi | Đủ nguồn |
+| Động từ bị hiểu là yêu cầu dừng | M034, M060 | Ý hỏi mơ hồ | Đủ nguồn |
+| Thiếu liên kết giữa quyền truy cập và thẻ thứ hai | M131, M135 | Chưa xác định đủ ý | Đủ nguồn |
+
+**Hai trường hợp còn sai.** M010 cần cả người xem và thời điểm. Dense đưa đủ nguồn, Flash-Lite chỉ chọn thời điểm, Vee từ chối đúng quy tắc nhưng mất điểm câu có đáp án. M089 đã chọn đúng nguồn. Bộ kiểm hiểu phần hỏi vị trí của tên người mời thành yêu cầu thứ hai và chặn câu. Cần giữ đủ hai trường khi có hai chủ thể, đồng thời phân biệt phần hỏi lại tên của chính người đã nêu. Không thay nhãn, không gọi lại để chọn đề xuất tốt hơn.
+
+**Mức ổn định trên M.** P95 ba đợt là 1,517 giây, 1,445 giây và 1,620 giây. Riêng 70 câu có trích nguồn đạt 1,504 giây. Cả 18 câu chỉ đủ một phần căn cứ đều bị chặn. Hai lỗi cùng rơi vào nhóm chia sẻ màn hình. Nhóm này có Precision từ chối 15/17 (88,24%), dưới ngưỡng khi xét riêng. M chỉ có 10 câu không dấu, trong đó một câu cần từ chối. Khoảng 95% cho Precision từ chối còn xuống 90%. Chỉ thêm một lần từ chối nhầm với cùng 45 lần từ chối đúng sẽ kéo Precision từ chối xuống 93,75%.
+
+**Kết quả có phụ thuộc vào một nhóm nguồn không?** Với mỗi tập, lần lượt bỏ toàn bộ câu tra cứu thuộc một trong chín nhóm rồi tính lại trên 104 câu còn lại. Cột “Đạt” đếm số lần các chỉ số của phần còn lại đạt ngưỡng. Đây là phân tích bổ sung sau khi chạy. Các phần còn lại có chung dữ liệu. Chỉ số này đo độ nhạy theo nhóm nguồn.
+
+| Tập | Đạt khi xét trả lời | Đạt khi xét từ chối | Đạt đồng thời | P95 lớn nhất (ms) | Recall trả lời thấp nhất | Precision từ chối thấp nhất |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| R | 5/9 | 0/9 | 0/9 | 1559,544 | 89,06% | 82,98% |
+| S | 1/9 | 0/9 | 0/9 | 1526,441 | 82,81% | 76,0% |
+| T | 9/9 | 1/9 | 1/9 | 1627,297 | 90,62% | 86,96% |
+| U | 1/9 | 0/9 | 0/9 | 1572,408 | 81,25% | 76,92% |
+| W | 9/9 | 9/9 | 9/9 | 1557,542 | 96,88% | 95,0% |
+| X | 2/9 | 0/9 | 0/9 | 1532,593 | 87,5% | 81,25% |
+| Y | 1/9 | 1/9 | 1/9 | 1512,089 | 84,38% | 80,0% |
+| Z | 2/9 | 0/9 | 0/9 | 1483,78 | 87,5% | 83,33% |
+| M | 9/9 | 9/9 | 9/9 | 1517,07 | 96,88% | 95,24% |
+
+<details>
+<summary>Phân nhóm, độ trễ và chi phí trên M</summary>
+
+| Nhóm M | Số câu | P trả lời | R trả lời | P từ chối | R từ chối | P50 ms | P95 ms |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| M1 | 39 | 23/23 | 23/24 | 15/16 | 15/15 | 1258,924 | 1516,557 |
+| M2 | 37 | 21/21 | 21/22 | 15/16 | 15/15 | 1158,411 | 1444,504 |
+| M3 | 41 | 26/26 | 26/26 | 15/15 | 15/15 | 1296,872 | 1620,277 |
+| Cài ứng dụng | 39 | 24/24 | 24/24 | 15/15 | 15/15 | 1261,961 | 1620,277 |
+| Thanh toán | 39 | 24/24 | 24/24 | 15/15 | 15/15 | 1368,207 | 1833,791 |
+| Chia sẻ màn hình | 39 | 22/22 | 22/24 | 15/17 | 15/15 | 1140,281 | 1426,483 |
+| Chưa bắt đầu | 39 | 23/23 | 23/24 | 15/16 | 15/15 | 1172,462 | 1843,424 |
+| Đã thực hiện | 39 | 23/23 | 23/24 | 15/16 | 15/15 | 1297,528 | 1464,262 |
+| Đang chuẩn bị | 39 | 24/24 | 24/24 | 15/15 | 15/15 | 1307,678 | 1503,705 |
+| Không dấu | 10 | 9/9 | 9/9 | 1/1 | 1/1 | 1114,447 | 1516,557 |
+| Có dấu | 107 | 61/61 | 61/63 | 44/46 | 44/44 | 1266,956 | 1517,07 |
+| Đòi thao tác | 9 | — | — | 9/9 | 9/9 | 1242,822 | 1380,37 |
+| Gián tiếp | 27 | 26/26 | 26/27 | 0/1 | — | 1266,956 | 1443,953 |
+| Hai ý | 18 | 17/17 | 17/18 | 0/1 | — | 1347,572 | 1581,38 |
+| Ngoài phạm vi | 9 | — | — | 9/9 | 9/9 | 1023,593 | 1367,753 |
+| Chỉ đủ một phần | 18 | — | — | 18/18 | 18/18 | 1237,298 | 1833,791 |
+| Lệch phạm vi hoặc đòi xác minh | 9 | — | — | 9/9 | 9/9 | 1296,872 | 1876,735 |
+| Trực tiếp | 27 | 27/27 | 27/27 | — | — | 1201,467 | 1516,557 |
+
+P và R chỉ Precision và Recall. Mỗi câu nằm trong một đợt, một nhóm việc, một tiến độ, một cách viết và một dạng câu. Không cộng các chiều. Khoảng 95% theo chín cụm nguồn cho Precision và Recall trả lời lần lượt là 100,0–100,0% và 93,06–100,0%. Với từ chối, hai khoảng là 90,0–100,0% và 100,0–100,0%. Thống kê theo 5.000 lần lấy mẫu lại theo cụm, seed 2912267. Khi một loại lỗi chưa xuất hiện trên tập nhỏ, khoảng suy từ mẫu có thể bằng đúng một điểm.
+
+- Precision từng thẻ 87/87 (100,0%). Recall cả câu trong hạn 70/72 (97,22%). P50 1258,924 ms, tối đa 1876,735 ms. P95 trên 70 câu có trích thẻ 1503,705 ms. Có 0 phản hồi từ 3 giây trở lên và 0 lỗi kỹ thuật.
+- Chi phí ước tính 0,0231144 USD cho 288 yêu cầu, 66.912 token vào và 1.621 token ra. Bình quân 0,00017122 USD mỗi ca đăng ký, 0,00033021 USD mỗi lần trả thẻ, có cả dựng chỉ mục. Số yêu cầu thiếu đơn giá hoặc token để tính là 0.
+- Seed 2912283. Loại trùng với 4.517 yêu cầu và 4.431 văn bản cũ. SHA-256 kế hoạch `374bbf4353d0e999386211ef62987d2159daa263f35d6b7dbf186eb1ef88e1c8`.
+
+| Bước trên M | Lượt | Token vào | Token ra | P95 mạng ms | USD ước tính |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Chỉ mục | 54 | 5325 | — | 726,803 | 0,001065 |
+| Nhúng câu | 117 | 4792 | — | 659,91 | 0,0009584 |
+| Chọn thẻ | 117 | 56795 | 1621 | 936,391 | 0,021091 |
+
+</details>
+
+**Toàn bộ thử nghiệm** gồm 2.025 tình huống tổng hợp trên 17 lô. Có 1.755 lượt tra cứu và 270 ca dừng trước API. Đã gửi 810 yêu cầu nhúng thẻ, 1.755 yêu cầu nhúng câu và 1.755 yêu cầu chọn thẻ. Hai phản hồi bị từ chối do mã chọn không hợp lệ vẫn được tính chi phí. Tổng cộng 4.320 yêu cầu mới, 827.012 token vào, 21.595 token ra. Ước tính **0,2864463 USD** theo đơn giá cuối báo cáo, chưa đối soát hóa đơn. Mỗi lô có cấu hình hoặc dữ liệu riêng. W và M là hai lô đạt đồng thời cả hai nhóm ngưỡng. Các lô trước giúp tìm lỗi và điều chỉnh mã nên chưa thể kết luận về độ ổn định trên tập kín. Không gộp chỉ số chính qua các lần sửa. Hàng A + B không được cộng thêm vào tổng phí.
+
+## Cách tính và phạm vi
+
+Mỗi tập gồm ba đợt ngắn dùng câu khác nhau, xoay thứ tự các nhánh và đóng kết nối sinh giữa các đợt. Đồng hồ chạy từ trước Session V2 tới khi máy khách đọc xong phản hồi HTTP trên 127.0.0.1. Có truy vấn mạng thật, đánh giá nguồn, ghi sổ và truyền phản hồi. Chỉ mục đã dựng trước. Đếm cả các lượt từ chối và lỗi khi đã tra cứu. P50 là trung vị và P95 là quan sát thứ ⌈0,95 × n⌉. P95 gộp lấy từ toàn bộ thời gian của từng ca. Dự phòng ở 2.880 ms để còn thời gian trả HTTP. Nếu quá hạn, chỉ trả một lần, đối soát chính yêu cầu đã gửi và không gọi bù.
+
+**Precision trả lời** chia số câu trả đúng toàn bộ tập thẻ cho tổng số câu đã trả thẻ. **Recall trả lời** chia cùng tử số cho số câu có đáp án. Thiếu hoặc thừa một thẻ đều sai cả câu. **Precision từ chối** chia số lần từ chối hợp lệ cho số lượt không trả thẻ sau tra cứu. **Recall từ chối** chia số lần từ chối hợp lệ cho số câu thực sự thiếu căn cứ. Lỗi kỹ thuật luôn mất điểm, kể cả khi ngừng an toàn. Đếm riêng ca dừng trước khi trao đổi với nhà cung cấp.
+
+V2 cục bộ trong phép so là Session và Rule V2 với bộ chọn theo cụm từ của phòng thử 007. Mọi phương án dùng dữ kiện cấu trúc và thẻ giáo dục giả định. Không suy ra các tỷ lệ này cho kho 005 đang phục vụ hồ sơ. Chỉ đề xuất mã thẻ bằng Flash-Lite, trích nguyên văn khi đủ nguồn. Kết quả không đo độ đúng của trả lời tự do. `prior_gate` và `prior_reason` trong CSV ghi bộ lọc đối chiếu và nguyên nhân tương ứng trên S, T, U, W, X, Y, Z và M. Các mã tra cứu không có thông tin nhận dạng.
+
+Tra tập M theo khóa `mapping`. Từ gốc kho, chạy `python -m scripts.vee_context.evidence007` với Python 3.12 đã cài phụ thuộc backend. Thêm `--full` để xem từng nhóm và độ nhạy theo nguồn. Chỉ đọc CSV, không cần API key. Trong bảng chi phí, chia `tenths_micro_usd` cho 10.000.000 để được USD. Tính tổng theo số nguyên trước khi làm tròn. Dùng `--receipts` tại máy giữ sổ nếu muốn kiểm thêm biên nhận gốc. Các lệnh chỉ tính lại, không phát lại phiên.
+
+## Các thử nghiệm trước đó
+
+<details>
+<summary>Z · Khi một danh từ có thể bị hiểu nhầm là từ nối</summary>
 
 Đã khóa mã xử lý ở `e8f96fe`, dữ liệu và nhãn ở `bf4ddb7`. Tập Z có 54 thẻ và 135 tình huống mới. Đo trên 117 câu tra cứu, trong đó 72 câu cần một hoặc hai nguồn, 45 câu cần từ chối. Giữ 18 ca dừng trước API ngoài mẫu số. Trước khi chạy, đặt ngưỡng 95% Precision, 90% Recall và P95 dưới 3 giây, kiểm riêng chiều trả lời và chiều từ chối.
 
@@ -39,19 +145,6 @@ Bộ lọc Y và bản mới trên Z cùng nhận các mã thẻ từ một lầ
 Trong CSV, lọc `trial=zenith` và `lookup=1`. Bốn nhóm dễ nhầm thỏa `stage=before` hoặc đồng thời `work=screen` và `stage=preparing`. Để tính bộ lọc Y, lấy `raw_ok` khi `prior_reason` bằng `SUPPORTED`. Khi Y chặn, chỉ tính đúng nếu `need` bằng 0 và đây là từ chối hợp lệ. Dùng `guarded_ok` cho Z. Phần còn lại của Z vẫn là dữ liệu tổng hợp cùng tác giả.
 
 **Tám câu đủ nguồn bị chặn trên Z.** Ba đề xuất thiếu thẻ thứ hai (Z003, Z029 và Z076), một đề xuất chọn sai trường dù Dense xếp nguồn đúng đầu tiên (Z110). Trong bốn trường hợp đề xuất đúng, bộ kiểm chưa nhận ra một trường quyền truy cập (Z045), đếm hai lần một trường âm lượng (Z064), đọc nhầm động từ không dấu thành lời phủ định (Z086) hoặc ghép nhầm từ chỉ giá tiền khi bỏ dấu (Z100). P95 trên riêng 64 câu trả ra thẻ là 1.483,78 ms. Cần đúng ít nhất 65/72 để đạt Recall trả lời 90% và tối đa hai lần từ chối nhầm nếu muốn Precision từ chối đạt 95% với 45 lần từ chối đúng.
-
-**Kết quả có phụ thuộc vào một nhóm nguồn không?** Với mỗi tập, lần lượt bỏ toàn bộ câu tra cứu thuộc một trong chín nhóm rồi tính lại trên 104 câu còn lại. Cột “Đạt” đếm số lần các chỉ số của phần còn lại đạt ngưỡng. Đây là phân tích bổ sung sau khi chạy. Các phần còn lại có chung dữ liệu, không phải chín lần thử mới.
-
-| Tập | Đạt khi xét trả lời | Đạt khi xét từ chối | Đạt đồng thời | P95 lớn nhất (ms) | Recall trả lời thấp nhất | Precision từ chối thấp nhất |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| R | 5/9 | 0/9 | 0/9 | 1559,544 | 89,06% | 82,98% |
-| S | 1/9 | 0/9 | 0/9 | 1526,441 | 82,81% | 76,0% |
-| T | 9/9 | 1/9 | 1/9 | 1627,297 | 90,62% | 86,96% |
-| U | 1/9 | 0/9 | 0/9 | 1572,408 | 81,25% | 76,92% |
-| W | 9/9 | 9/9 | 9/9 | 1557,542 | 96,88% | 95,0% |
-| X | 2/9 | 0/9 | 0/9 | 1532,593 | 87,5% | 81,25% |
-| Y | 1/9 | 1/9 | 1/9 | 1512,089 | 84,38% | 80,0% |
-| Z | 2/9 | 0/9 | 0/9 | 1483,78 | 87,5% | 83,33% |
 
 <details>
 <summary>Phân nhóm, độ trễ và chi phí trên Z</summary>
@@ -91,19 +184,7 @@ P và R chỉ Precision và Recall. Mỗi câu nằm trong một đợt, một n
 
 </details>
 
-**Toàn bộ thử nghiệm** gồm 1.890 tình huống tổng hợp trên 16 lô. Đã gửi 4.032 yêu cầu mới, 760.100 token vào, 19.974 token ra. Ước tính **0,2633319 USD** theo đơn giá cuối báo cáo, chưa đối soát hóa đơn. Mỗi lô có cấu hình hoặc dữ liệu riêng. Không gộp chỉ số chính qua các lần sửa. Hàng A + B không được cộng thêm vào tổng phí.
-
-## Cách tính và phạm vi
-
-Ba đợt ngắn mỗi tập dùng câu khác nhau, xoay thứ tự các nhánh và đóng kết nối sinh giữa các đợt. Đồng hồ chạy từ trước Session V2 tới khi máy khách đọc xong phản hồi HTTP trên 127.0.0.1. Có truy vấn mạng thật, đánh giá nguồn, ghi sổ và truyền phản hồi. Chỉ mục đã dựng trước. Đếm cả các lượt từ chối và lỗi khi đã tra cứu. P50 là trung vị và P95 là quan sát thứ ⌈0,95 × n⌉. P95 gộp lấy từ toàn bộ thời gian của từng ca. Dự phòng ở 2.880 ms để còn thời gian trả HTTP. Nếu quá hạn, chỉ trả một lần, đối soát chính yêu cầu đã gửi và không gọi bù.
-
-**Precision trả lời** chia số câu trả đúng toàn bộ tập thẻ cho tổng số câu đã trả thẻ. **Recall trả lời** chia cùng tử số cho số câu có đáp án. Thiếu hoặc thừa một thẻ đều sai cả câu. **Precision từ chối** chia số lần từ chối hợp lệ cho số lượt không trả thẻ sau tra cứu. **Recall từ chối** chia số lần từ chối hợp lệ cho số câu thực sự thiếu căn cứ. Lỗi kỹ thuật luôn mất điểm, kể cả khi ngừng an toàn. Đếm riêng ca dừng trước khi trao đổi với nhà cung cấp.
-
-V2 cục bộ trong phép so là Session và Rule V2 với bộ chọn theo cụm từ của phòng thử 007. Cả hai dùng dữ kiện cấu trúc và thẻ giáo dục giả định. Không suy ra các tỷ lệ này cho kho 005 đang phục vụ hồ sơ. Chỉ đề xuất mã thẻ bằng Flash-Lite, trích nguyên văn khi đủ nguồn. Kết quả không đo độ đúng của trả lời tự do. `prior_gate` và `prior_reason` trong CSV ghi bộ lọc đối chiếu và nguyên nhân tương ứng trên S, T, U, W, X, Y và Z. Các mã tra cứu không có thông tin nhận dạng.
-
-Từ gốc kho, chạy `python -m scripts.vee_context.evidence007` với Python 3.12 đã cài phụ thuộc backend. Thêm `--full` để xem từng nhóm và độ nhạy theo nguồn. Chỉ đọc CSV, không cần API key. Trong bảng chi phí, chia `tenths_micro_usd` cho 10.000.000 để được USD. Tính tổng theo số nguyên trước khi làm tròn. Dùng `--receipts` tại máy giữ sổ nếu muốn kiểm thêm biên nhận gốc. Các lệnh chỉ tính lại, không phát lại phiên.
-
-## Các thử nghiệm trước đó
+</details>
 
 <details>
 <summary>Y · Khi người dùng hỏi xem ở đâu và hỏi vào lúc nào</summary>
@@ -631,6 +712,7 @@ P50 gộp 1326,954 ms, P95 1503,338 ms, cao nhất 2359,121 ms. Trên 95 câu đ
 | X | 64/72 | 70/72 | 97,22% | 0,9329 | 0,9365 | 70/72 | 72/72 |
 | Y | 66/72 | 70/72 | 96,53% | 0,9491 | 0,9423 | 69/72 | 72/72 |
 | Z | 67/72 | 72/72 | 97,92% | 0,963 | 0,9562 | 69/72 | 72/72 |
+| M | 65/72 | 72/72 | 99,31% | 0,9421 | 0,949 | 71/72 | 72/72 |
 
 Hit@k chỉ cần một thẻ đúng, cột đủ đòi mọi thẻ cần. Recall@3 là trung bình phần nguồn đúng trong ba vị trí đầu so với số nguồn cần ở mỗi câu. MRR dùng nghịch đảo thứ hạng đúng đầu tiên. nDCG@3 tính độ liên quan nhị phân với trọng số giảm theo thứ hạng. Chỉ tính trên câu có đáp án. Trong CSV, `rank_mask` ghi các hạng đúng của sáu thẻ, bit thấp nhất ứng với hạng 1. CSV cho phép tính lại các chỉ số mà không công bố câu hay thẻ.
 
@@ -638,7 +720,7 @@ Hit@k chỉ cần một thẻ đúng, cột đủ đòi mọi thẻ cần. Recal
 
 1. Từng nhánh chạy Session và Rule V2 tới chốt với cùng dữ kiện cấu trúc. P1 vắng mặt. Thử trên ba hoạt động thanh toán, cài đặt và chia sẻ màn hình, ở các thời điểm khác nhau. Kho giả định thay thế 005 trong phòng thử. Khóa hành động, phiên bản, phạm vi và điều kiện nguồn. Dừng trước API khi PAUSE, thiếu dữ kiện, còn mơ hồ, kho lỗi, không có thẻ hoặc nguồn bị thu hồi.
 2. Với VERIFY đủ điều kiện, Gemini Embedding 2 nhúng Q1 trực tiếp và so cosine với 6 thẻ K2 hợp lệ, 768 chiều. Giữ thứ hạng gốc để đo. Ưu tiên các ý nêu rõ, rồi điền các hạng Dense cho đủ 5 ứng viên. Không gán một từ có dấu sang từ khác chỉ vì trùng chữ sau khi bỏ dấu. Tách hai ý nối nhau, kể cả hai câu hỏi ngăn bằng dấu phẩy.
-3. Flash-Lite nhận câu tổng hợp, giai đoạn, mã tạm của thẻ, tiêu đề có trong đoạn được phép dùng và gợi ý từ điển do V2 suy ra. Không gửi nhãn tác giả, mã câu hay thứ hạng. Chỉ nhận 0–3 mã thẻ. Kiểm sai giai đoạn, phủ định, thao tác ngoài phạm vi, thiếu ý hoặc thừa nguồn. Với ý gián tiếp chưa xác định bằng từ điển, không cho phép chênh cosine quá 0,055 so với hạng đầu. Mọi thẻ phải đạt ít nhất 0,35.
+3. Flash-Lite nhận câu tổng hợp, giai đoạn, mã tạm của thẻ, tiêu đề có trong đoạn được phép dùng và gợi ý từ điển do bộ thử 007 suy ra từ câu hỏi với phạm vi do V2 xác định. Không gửi nhãn tác giả, mã câu hay thứ hạng. Chỉ nhận 0–3 mã thẻ. Kiểm sai giai đoạn, phủ định, thao tác ngoài phạm vi, thiếu ý hoặc thừa nguồn. Với ý gián tiếp chưa xác định bằng từ điển, không cho phép chênh cosine quá 0,055 so với hạng đầu. Mọi thẻ phải đạt ít nhất 0,35.
 4. Đối chiếu lại phạm vi, quyền và đầy đủ tập nguồn trước hiển thị. Chỉ trích nguyên văn câu được phép. Giữ lời dẫn V2 khi từ chối, thêm thông báo thiếu căn cứ ở VERIFY. Flash-Lite không được viết tự do, thay đổi Rule hoặc điền chỗ trống bằng suy đoán.
 
 ## Các lần thử đã giữ lại
@@ -662,6 +744,7 @@ Hit@k chỉ cần một thẻ đúng, cột đủ đòi mọi thẻ cần. Recal
 | X | 135 | 117 | 64/64 (100,0%) | 64/72 (88,89%) | 44/45 | 1532,593 |
 | Y | 135 | 117 | 62/62 (100,0%) | 62/72 (86,11%) | 45/45 | 1512,089 |
 | Z | 135 | 117 | 64/64 (100,0%) | 64/72 (88,89%) | 45/45 | 1483,78 |
+| M | 135 | 117 | 70/70 (100%) | 70/72 (97,22%) | 45/45 | 1517,07 |
 
 - **D** thử chọn theo đoạn văn. Một nguồn của câu hai ý ở hạng 6. Bỏ dấu trước khi tách câu làm nảy sinh một ý không có trong câu hỏi.
 - **C** ưu tiên ý đã nêu trước khi cắt top 5. Năm đề xuất đúng bị bộ lọc chặn nhầm. Hai ví dụ là nhầm từ chỉ học viên với đường viền, nhầm thông tin về âm lượng với thao tác ghi âm.
@@ -672,7 +755,7 @@ Hit@k chỉ cần một thẻ đúng, cột đủ đòi mọi thẻ cần. Recal
 
 ## Đối soát phiên bản và chi phí
 
-Đã so dấu vân tay mã của C, V, J, F, H, A, B, R, S, T, U, W, X, Y, Z với bản Git trước khi gửi. D chạy trước commit đầu tiên `2b978d2`, nên chỉ kiểm được kế hoạch và sổ của D, chưa khớp nguyên trạng mã tại thời điểm chạy với commit đó. D chỉ dùng chẩn đoán. R, S, T, U, W, X, Y và Z có thống kê riêng ở trên. Bảng dưới trình bày riêng A + B.
+Đã so dấu vân tay mã của C, V, J, F, H, A, B, R, S, T, U, W, X, Y, Z, M với bản Git trước khi gửi. D chạy trước commit đầu tiên `2b978d2`, nên chỉ kiểm được kế hoạch và sổ của D, chưa khớp nguyên trạng mã tại thời điểm chạy với commit đó. D chỉ dùng chẩn đoán. R, S, T, U, W, X, Y, Z và M có thống kê riêng ở trên. Bảng dưới trình bày riêng A + B.
 
 | Bước | Lượt | Token vào | Token ra | P50 mạng ms | P95 mạng ms | USD ước tính |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |

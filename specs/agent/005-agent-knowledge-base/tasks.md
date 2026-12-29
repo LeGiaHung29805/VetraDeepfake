@@ -1,5 +1,7 @@
 # 005 · Công việc sau duyệt
 
+**29/12/2026 · T005-4, RAG-T4.** [Đối chiếu V2, Dense và Flash-Lite](../../../reports/vee-007-evidence.md) trên kho giáo dục tổng hợp. Tập M có 72/72 câu đủ thẻ trong top 5, 70/72 câu trả đúng trọn bộ. Đã tách hạng Dense, đề xuất, chặn, lỗi và dừng trước API. Giữ bộ chọn và điều kiện cấp quyền 005 hiện tại. Cần đánh giá trên tập kín và nguồn được duyệt trước khi xét M005.
+
 **Bổ sung T005-4 và RAG-T4** · [So BM25, Dense, RRF, ba cách chia đoạn và hai kho](../../../reports/vee-v1.md) đã xong trên dữ liệu giáo dục. [Bảng nguồn](../../../reports/vee-v1-sources.csv) chỉ ghi nhận AI rà soát cho bản thử. Chưa thay thế sổ duyệt quyền phát hành hoặc bộ chọn hồ sơ.
 
 **T005-4 và RAG-T4** · [So sánh bốn cách truy hồi](../../../reports/vee-gemini.md) đã chạy trên dữ liệu giáo dục tự soạn. Việc còn thiếu là [đối chứng cùng đầu vào](plan.md#so-sánh-bộ-tìm-nguồn) trên nguồn đủ quyền, có ca gần đúng, nhiều nguồn và VERIFY cần từ chối. Giữ riêng bằng chứng TEST_R8 và 36 ca hợp đồng.

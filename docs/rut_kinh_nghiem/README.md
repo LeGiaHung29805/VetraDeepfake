@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 29/12/2026 · Vee từ chối nhầm do bỏ dấu quá sớm
+
+[Bằng chứng 007](../../reports/vee-007-evidence.md). Trên U, Dense có đủ nguồn trong top 5 cho 72/72 câu, Flash-Lite đề xuất đúng 71 nhưng chỉ 60 câu được trích đủ. Tám câu trong một nhóm bị nhầm danh từ với lệnh hủy. Phân biệt danh từ và mệnh lệnh ở cả hai bước xét thao tác. Giữ dấu để đọc câu, kiểm tra lần nữa khi câu có cả ý tra lẫn ý sửa. W009 và W110 bỏ qua ý sau liên từ “cùng”. Kiểm tra cả khi “cùng” chỉ một ngữ cảnh chung. Ở X, cần thêm một câu trả đúng để đạt Recall. Kiểm tra đuôi hỏi vị trí, yêu cầu tra thời điểm và chủ thể mới trước khi trích thẻ. Tám lỗi Y đến từ một nhóm khi tên cây bị hiểu nhầm thành từ nối. Kiểm cụm xuất hiện trên nhiều tiêu đề trước khi đếm vế. Trên Z, đã giảm số câu chặn nhầm 28 → 8. Khi có dấu, nhận biết từ chỉ nhận xét khác với giá vé. Khi không dấu, nhận biết động từ mô tả người từng sử dụng nhờ các từ đi cùng. Tách quyền đang xin với quyền đã cấp. Trên M, hai bộ lọc cùng dùng một đề xuất cho từng câu, bản mới đúng thêm 7 và sai thêm 0. Khi lần lượt bỏ từng nhóm nguồn, 9/9 phần còn lại đạt cả hai nhóm ngưỡng. Một đề xuất thiếu thẻ thứ hai và một đuôi hỏi tên bị tính thừa. Báo cả hai chiều và mẫu số. Chỉ một từ chối nhầm nữa với cùng 45 lần đúng sẽ khiến Precision từ chối xuống 93,75%. S077 trả lựa chọn không hợp lệ, S082 qua mốc dự phòng dù HTTP còn kịp. Cả hai tính là lỗi, không gọi bù.
+
 ## 29/12/2026 · Đánh giá chọn nguồn tách khỏi diễn đạt
 
 [Agent 007](../../reports/vee-007-paired.md). Giữ dấu khi kiểm “dùng”, “ứng dụng”, “chứ?” rồi kiểm phủ định. Dense tìm đủ top 3 ở 48/48 câu nhưng điều kiện trước sinh bỏ sót 17. G3 chọn đúng 11/12 câu gián tiếp và chọn thừa ở 5/12 câu cần từ chối. Phải đo cả hai. Luồng mạng đầu thử ghi SQLite của luồng chính làm ngắt sau 24 mục K0. Đã tách luồng mạng khỏi ghi sổ, lưu vector ngay theo hash và kiểm lỗi này bằng test. Chặn 24 hash đó khi khóa K2. Cộng chi phí cả phần dừng.
