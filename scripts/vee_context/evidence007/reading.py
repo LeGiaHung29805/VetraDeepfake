@@ -53,7 +53,7 @@ TOPIC_PHRASE = re.compile(
 )
 
 
-def episode(text, pool):
+def episode(text, pool, *, legacy=False):
     """Mask a recurring title phrase solely inside the name of an activity."""
     words = re.findall(r"[^\W_]+", text.casefold())
     repeated = Counter()
@@ -85,14 +85,16 @@ def episode(text, pool):
         }:
             text = re.sub(
                 r"\b" + words[i - 1] + " " + " ".join(phrase) + r"\b",
-                words[i - 1] + " chủ_đề",
+                # Do not insert a lexical token. It could become a false
+                # negation when the reader tokenizes and folds the result.
+                words[i - 1] + (" chủ_đề" if legacy else " "),
                 text,
                 flags=re.IGNORECASE,
             )
     return text
 
 
-def focus(probe, pool):
+def focus(probe, pool, *, legacy=False):
     text = probe.casefold()
     # "người nhắn" and "người nhận" collapse to the same ASCII. Use a
     # direct object or a direction of payment to disambiguate, never guess.
@@ -101,7 +103,7 @@ def focus(probe, pool):
     text = re.sub(r"\b(?:tin nhan|tin nhắn) (?:tu|từ) ai\b", "người gửi", text)
     if LOCATOR.search(fold(text)):
         text = POLITE.sub("?", text)
-    text = episode(text, pool)
+    text = episode(text, pool, legacy=legacy)
     text = TOPIC_PHRASE.sub("bài học", text)
     text = re.sub(
         r"\b(?:lúc|luc|giờ|gio|hồi|hoi) (?:(?:tui|mình|minh|em|tôi|toi|vừa|đã) )?(?:đọc|doc|mở|mo) (?:tin|thư|thu|lời mời)\b",
@@ -120,9 +122,18 @@ def focus(probe, pool):
     return "".join(parts)
 
 
-def paired(item, similarity, chosen):
-    """Run the previous veto and the amended veto, each on the exact same proposal."""
-    prior = gate.assess(item, similarity, chosen)
+def action_text(probe):
+    """Preserve accent-bearing nouns that collide with folded imperative verbs."""
+    return fold(
+        re.sub(
+            r"\b(?:đội|đợi|đời|đôi|đồi|sữa|chín|chĩnh|bật mí|tặng)\b",
+            "noun",
+            probe.casefold(),
+        )
+    )
+
+
+def _decide(item, similarity, chosen, prior, *, legacy):
     if prior.reason in {
         "BLOCK",
         "INVALID_SELECTION",
@@ -132,30 +143,39 @@ def paired(item, similarity, chosen):
         "WEAK_RETRIEVAL",
         "NO_SUPPORT",
     }:
-        return prior, prior
+        return prior
     probe = item.row.probe
     plain = fold(probe)
-    if ACTION.search(plain):
-        return prior, gate.Verdict("UNSUPPORTED_OPERATION")
+    if ACTION.search(plain if legacy else action_text(probe)):
+        return gate.Verdict("UNSUPPORTED_OPERATION")
     # This region of the requested KB contains locations only. Even an
     # otherwise high-ranking card supplies no answer about another stage.
     if item.row.stage != "done" and re.search(
         r"\b(?:da cap|da cai xong|ket qua sau|da nhan duoc tien|da du het|da tra xong|da xem het|da xem xong|sau khi ket thuc|da tru tien)\b",
         plain,
     ):
-        return prior, gate.Verdict("WRONG_STAGE")
+        return gate.Verdict("WRONG_STAGE")
     if (
         not prior.topics
         and prior.reason == "UNSUPPORTED_OPERATION"
         and not TOPIC_PHRASE.search(probe.casefold())
     ):
-        return prior, prior
-    text = focus(probe, item.pool)
+        return prior
+    text = focus(probe, item.pool, legacy=legacy)
     if text == probe.casefold() or not LOCATOR.search(plain):
-        return prior, prior
+        return prior
     normalized = replace(item, row=replace(item.row, probe=text))
     # Both readings must validate the scope, permissions and original IDs.
     verified = gate.assess(normalized, similarity, chosen)
     if verified.topics:
-        return prior, replace(verified, stamp=gate.stamp(item, verified.topics))
-    return prior, verified
+        return replace(verified, stamp=gate.stamp(item, verified.topics))
+    return verified
+
+
+def paired(item, similarity, chosen):
+    """T and the revised reading both see the same unaltered proposal."""
+    base = gate.assess(item, similarity, chosen)
+    return (
+        _decide(item, similarity, chosen, base, legacy=True),
+        _decide(item, similarity, chosen, base, legacy=False),
+    )

@@ -1033,3 +1033,64 @@ def test_final_gate_pairing_and_csv_isolation():
     )
     with pytest.raises(ValueError, match="UNPAIRED_FILTER"):
         summarize([rows[0] | {"prior_gate": "filter_r"}, *rows[1:]])
+
+
+@pytest.mark.parametrize("word", ["đội", "đôi", "đợi", "đời", "đồi", "sữa"])
+def test_accented_nouns_are_not_change_requests(word):
+    from .evidence007.reading import ACTION, action_text
+
+    assert not ACTION.search(action_text(f"Những {word} này xem ra sao?"))
+    assert ACTION.search(action_text(f"Nhờ {word} sửa giúp tôi số phiếu."))
+
+
+@pytest.mark.parametrize(
+    "probe",
+    [
+        "Xem bên nhận của lớp tín hiệu đèn ở đâu?",
+        "Coi tên người nhận trong buổi tín hiệu đèn ở phần nào?",
+        "Bên thụ hưởng của bài tín hiệu đèn, tìm chỗ nào vậy chị?",
+    ],
+)
+def test_episode_name_does_not_create_a_negative_token_or_fake_field(probe):
+    from .evidence007.reading import focus
+
+    item = view(probe)
+    frozen = tuple(replace(c, title=c.title + " tín hiệu đèn") for c in item.pool)
+    item = replace(item, pool=frozen)
+    old, now = readings(probe, item=item)
+    assert not old.topics
+    assert now.topics == ("x0",)
+    assert "chủ_đề" not in focus(probe, item.pool)
+    assert not gate.ambiguous(focus(probe, item.pool))
+    assert gate.render(item, now, item.policy)
+
+
+@pytest.mark.parametrize(
+    "probe",
+    [
+        "Đừng xem bên nhận của lớp tín hiệu đèn ở đâu cả.",
+        "Mình coi người nhận của bài tín hiệu đèn với giờ mở ở đâu?",
+        "Tìm người nhận của buổi tín hiệu đèn kèm nơi đóng học phí.",
+        "Sửa giúp em người nhận cho bài tín hiệu đèn.",
+        "Nhờ đổi ngay người nhận của đội tín hiệu đèn.",
+    ],
+)
+def test_title_cleanup_leaves_commands_negation_and_missing_asks_intact(probe):
+    item = view(probe)
+    item = replace(
+        item, pool=tuple(replace(c, title=c.title + " tín hiệu đèn") for c in item.pool)
+    )
+    assert not readings(probe, item=item)[1].topics
+
+
+def test_unmarked_payment_hints_need_an_object_and_never_go_beyond_candidates():
+    from .evidence007.study import message, refs
+    from .provider import decode
+
+    item = view("Minh coi ket qua giao dich voi nguoi nhan tien o dau?")
+    options = refs(item.pool[:5])
+    data = decode(
+        decode(message(item, options))["contents"][0]["parts"][0]["text"].encode()
+    )
+    assert {options[k].aspect for k in data["lexical_hints"]} == {"status", "recipient"}
+    assert data["question"] == item.row.probe

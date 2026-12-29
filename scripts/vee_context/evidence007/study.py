@@ -21,7 +21,8 @@ from ..pairs import (
 )
 from ..provider import EMBED, VERSIONS, decode, embedding, generation, reserve, wire_id
 from ..retrieve import document, search_text
-from .gate import RELEASE, TOP_K, SourceCard, authorized, ready, requested_aspects
+from .gate import RELEASE, TOP_K, SourceCard, authorized, field_hints, ready
+from .reading import focus as read_focus
 
 HOME = Path("artifacts/vee-guard007")
 SEED = 2912267
@@ -115,6 +116,7 @@ COHORTS = {
     ),
 }
 PARENTS = {
+    "topic": "417b59ad1b190df0cc65bbdd103def346bb710e7bdb92f1c13386ce601853b4b",
     "scope": "db9cccc774d9682031ac20be5158f43aacae2f4650a798ed5074acd5d1ab2db2",
     "review": "1f89fb538b4fd472495827aab74650d0ea2ce9fec35ac47d9cdb332187bfe94d",
     "alpha": "e15f680ec6f572b5aa5338001adb6e53a8f839cea1e9d0c30daee19f2fa08269",
@@ -251,7 +253,7 @@ def message(item, options):
     # Each displayed heading must be grounded in a visible authorized passage.
     for c in options.values():
         require(c.title.casefold() in c.lines[0].casefold(), "UNSUPPORTED_TITLE")
-    hints = requested_aspects(item.row.probe)
+    hints = field_hints(read_focus(item.row.probe, item.pool))
     body = decode(
         generation(
             "G3",
@@ -302,7 +304,7 @@ def implementation():
 
 
 def manifest(name):
-    require(name == "topic", "CLOSED_COHORT")
+    require(name == "usage", "CLOSED_COHORT")
     kb, batches = inputs(name)
     n, budget, q, src, gold = COHORTS[name]
     parents = list(COHORTS)[: list(COHORTS).index(name)]
@@ -336,7 +338,7 @@ def manifest(name):
     return {
         "run": "guard-" + name,
         "cohort": "DEV_ONLY",
-        "index": "K2/Q1/768/DENSE-5+VI-TITLES+HINTS+CLAUSES+TOPICS",
+        "index": "K2/Q1/768/DENSE-5+VI-TITLES+SCOPED-HINTS",
         "replication": {name: list(COHORTS[name][2:])},
         "seed": SEED + len(parents),
         "inputs": q,
@@ -365,7 +367,7 @@ def manifest(name):
             "recall": 0.90,
             "p95_ms_lt": 3000,
             "denominator": "exact set per query; all positives including errors; all delivered cards",
-            "paired": ["v2", "accents", "raw_g3", "filter_s", "guarded"],
+            "paired": ["v2", "accents", "raw_g3", "filter_t", "guarded"],
             "stops": "separate, no API allowed",
         },
     }

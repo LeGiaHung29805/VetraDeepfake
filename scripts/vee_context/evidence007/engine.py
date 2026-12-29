@@ -189,7 +189,7 @@ class Runner:
         # Both filters see the same live proposal. The previous version is
         # a counterfactual only. Never display it or send the request twice.
         previous, verdict = reading.paired(item, similarity, proposed)
-        record["filter_s"] = previous.reason
+        record["filter_t"] = previous.reason
         if not open_view():
             return
         lines = gate.render(item, verdict, *live())
