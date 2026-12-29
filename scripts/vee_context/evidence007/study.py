@@ -106,6 +106,13 @@ COHORTS = {
         "d395f6b0896f13f31e6bc9c7854f500cd08c4dcf278d775d6a52589b4e1a8550",
         "d7fa7e76af5e809bc7fe6370a16661fd5525aabaf6df150ff1deaa254fde9aae",
     ),
+    "topic": (
+        9,
+        155000,
+        "3d636f48a8dec4a3a585d7980eb14e174d4178e31cee0f641854c53f1f1e4635",
+        "6a57f655a30890b92269892c2638588de399ec419468ffdfe64adb3590068e56",
+        "9dedef3edbe1137c28cfdac0888bfb8188281e510da6d804c3fe85e811995bbd",
+    ),
 }
 PARENTS = {
     "scope": "db9cccc774d9682031ac20be5158f43aacae2f4650a798ed5074acd5d1ab2db2",
