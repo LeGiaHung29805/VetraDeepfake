@@ -143,6 +143,13 @@ COHORTS = {
         "ffa2839bfbad33b54f5eb96e0853f13cd50c93f850aeae663f3217e0d9ef43a6",
         "8f0e598848615a7d290f086f005abda4bd58b309b584ff2ecff9f617e61052da",
     ),
+    "zenith": (
+        9,
+        155000,
+        "33cd5d42b20253678e9326d2599a05ae0019ec8889a4f2fbee127a4276097c4b",
+        "1abc209d5ccdb35e7620031afffda8bcbcbfc22054bcca23e45984245c84d4e9",
+        "f9678b6bedeea7eeb8865b02ca5989046f2fc6093961b93509005492ce38d365",
+    ),
 }
 PARENTS = {
     "yield": "2be8c24795b4b67b40b9c6f37e0a69e5fdda3ca789f54f519e84ff0e21627029",
