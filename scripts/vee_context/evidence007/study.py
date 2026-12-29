@@ -80,6 +80,8 @@ COHORTS = {
     ),
 }
 PARENTS = {
+    "final": "53297acc08f28f4ad9fe0c6263a337d889da832f40c6dbd578426b7dd01f8d9b",
+    "holdout": "d1d1e8b11fd54b31617af31430c0efe434309f31b94acfc1bb0cc1be816b13fd",
     "judge": "d8b0081dec9a6e3d8d848f8c4480e64920e66af9ff92170c8e435047a06a8a11",
     "verify": "8e9a3021c0337a55f8f59844499e594e6ab6a22bc7dcfffc27116c91db6a5347",
     "confirm": "1a3a0901b995f4fb4321eaaaa4f712aa84b8dda704ad212cf3a7b96da24159b1",
@@ -160,7 +162,7 @@ def old_wires(items, parents):
         old = read(folder / "plan.json")
         actual = receipts(folder, old["run"])
         pin = PARENTS.get(parent)
-        if parent == "final" and pin is None:
+        if parent == "alpha" and pin is None:
             closing = read(folder / "closed.json")
             require(
                 digest(old) == closing["pin"] == read(folder / "started.json")["pin"]
@@ -296,7 +298,7 @@ def manifest(name):
         "run": "guard-" + name,
         "cohort": "DEV_ONLY",
         "index": "K2/Q1/768/DENSE-5+VI-TITLES+HINTS",
-        "replication": {k: list(COHORTS[k][2:]) for k in ("final", "holdout")},
+        "replication": {k: list(COHORTS[k][2:]) for k in ("alpha", "beta")},
         "seed": SEED + len(parents),
         "inputs": q,
         "cards": src,

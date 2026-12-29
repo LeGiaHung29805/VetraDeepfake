@@ -33,10 +33,10 @@ class SourceCard(Card):
 ASPECTS = {
     "recipient": "người nhận|bên nhận|người thụ hưởng|đơn vị thụ hưởng|đối tác|tới tay ai|cho ai|ai nhận|ai hưởng|ai được xem|người xem|người dự|ai xem|người hưởng lợi|khán giả|ai tham dự|ai theo dõi|bên thụ hưởng|người hưởng|những ai coi|người được xem|người sẽ xem|nhận khoản tiền",
     "history": "nhật ký|lịch sử|giờ mở|giờ gửi|giờ nhận|giờ thu|giờ trả|giờ vào|giờ bắt đầu|giờ kết thúc|mốc giờ|lúc nào|mấy giờ|thời điểm|phiên bản|số hiệu bản|bản số mấy|đời mấy|mã phiên bản|bản phát hành số|giờ ghi nhận|mở lúc|giờ hoàn tất|thời gian mở|thời gian kết thúc|bản mấy|số phiên bản",
-    "origin": "nguồn|xuất xứ|nhà phát hành|tác giả|ai phát hành|ai gửi|đơn vị phát triển|nơi gửi|ai viết|ai tạo ra|đơn vị phát hành|bên phát hành|ai mời|đơn vị gửi|bên gửi|bên nào nhắn|người nhắn|bên mời|người mời|người gửi|ai nhắn|bên nào gửi|đứng ra phát hành|ai phát triển|ai làm ra|ai làm|bên nào làm ra|đội nào làm|bên làm ra|đơn vị nào viết|đơn vị nào làm|ai soạn|đơn vị nào phát hành|bên nào phát hành|ai là tác giả|nhà phát triển|từ ai|bên nào mời|ai rủ|ai nhắn mời|người đề nghị",
+    "origin": "nguồn|xuất xứ|nhà phát hành|tác giả|ai phát hành|ai gửi|đơn vị phát triển|nơi gửi|ai viết|ai tạo ra|đơn vị phát hành|bên phát hành|ai mời|đơn vị gửi|bên gửi|bên nào nhắn|người nhắn|bên mời|người mời|người gửi|ai nhắn|bên nào gửi|đứng ra phát hành|ai phát triển|ai làm ra|ai làm|bên nào làm ra|đội nào làm|bên làm ra|đơn vị nào viết|đơn vị nào làm|ai soạn|đơn vị nào phát hành|bên nào phát hành|ai là tác giả|nhà phát triển|từ ai|bên nào mời|ai rủ|ai nhắn mời|người đề nghị|ai đứng tên|ai đề nghị|ai nhờ|bên yêu cầu|bên kêu|đơn vị nào gửi",
     "ticket": "phiếu|mã đặt|mã vé|số vé|mã đăng ký|mã giữ chỗ|mã phiếu|mã xác nhận đặt|mã đặt chỗ|vé số mấy|số đặt chỗ|mã đăng kí",
-    "sound": "âm lượng|âm thanh|mức loa|tiếng to|tiếng nhỏ|độ lớn|to nhỏ|mức tiếng|tiếng lớn nhỏ|mức âm|độ to|to cỡ nào|tiếng phát|tiếng lớn|lớn cỡ nào|độ lớn âm|tiếng thuyết minh|mức tiếng phát|tiếng nhỏ to|lớn nhỏ|mức âm thanh|mức tiếng nói|tiếng lớn cỡ nào",
-    "indicator": "tín hiệu|đèn hiệu|dấu hiệu|đèn báo|viền màn hình|viền sáng|biểu tượng|đèn trạng thái",
+    "sound": "âm lượng|âm thanh|mức loa|tiếng to|tiếng nhỏ|độ lớn|to nhỏ|mức tiếng|tiếng lớn nhỏ|mức âm|độ to|to cỡ nào|tiếng phát|tiếng lớn|lớn cỡ nào|độ lớn âm|tiếng thuyết minh|mức tiếng phát|tiếng nhỏ to|lớn nhỏ|mức âm thanh|mức tiếng nói|tiếng lớn cỡ nào|độ to nhỏ|mức phát|tiếng phát ra",
+    "indicator": "tín hiệu|đèn hiệu|dấu hiệu|đèn báo|viền màn hình|viền sáng|biểu tượng|đèn trạng thái|đèn báo dừng|biểu hiện|đèn nào",
     "selection": "danh sách cửa sổ|phạm vi hình ảnh|cửa sổ nào|cửa sổ đã chọn|cửa sổ có thể|vùng hình|khung hình|vùng chia sẻ|cửa sổ được chọn|những khung nào|vùng nào|cửa sổ chiếu|các cửa sổ|phần màn hình",
     "status": "trạng thái|tình trạng|kết quả giao dịch|tiến độ|thành công|đến đâu|tới đâu|hoàn tất chưa|kết quả cài|kết quả thanh toán",
     "feedback": "nhận xét|góp ý|đánh giá|lời bình của|phản hồi|ý kiến|bình luận|khen chê|lời đánh giá|bình phẩm|kiến nghị|góp lời|khách để lại|lời góp|viết gì về|khen hay chê|người ta góp|lời nhắn của khách",
@@ -195,11 +195,11 @@ def shortlist(item, ranked):
     return tuple(sorted(ranked, key=lambda c: c.aspect not in requested)[:TOP_K])
 
 
-def ambiguous(probe):
+def ambiguous(probe, stage=None):
     # Disambiguate Vietnamese words whose folded forms also mean "don't".
     # Preserve actual negation, alternatives and corrections.
     text = re.sub(
-        r"\b(dung lượng|dung luong|nội dung|sử dụng|ung dung|su dung|noi dung|đúng|đứng|chủ|chú|chữ|đụng|dựng|đã dừng|vừa dừng|dừng rồi)\b",
+        r"\b(dung lượng|dung luong|nội dung|sử dụng|ung dung|su dung|noi dung|đúng|đứng|chủ|chú|chữ|đụng|dựng|đã dừng|vừa dừng|dừng rồi|báo dừng|dấu hiệu dừng|trạng thái dừng)\b",
         " ",
         probe.casefold(),
     )
@@ -211,6 +211,16 @@ def ambiguous(probe):
         r"\b(?:hay không|hay khong)(?=\s+(?:thì|thi|tra|xem|coi)\b)", " ", text
     )
     text = re.sub(r"\b(nguoi|cac ban|may ban) dung (?=\w)", r"\1 xai ", text)
+    # An explicit uncertainty about the event remains a hard stop. Allow
+    # asking about an unchanged stage in a scoped, read-only question.
+    if stage in {"before", "preparing"}:
+        text = re.sub(r"^\s*(nếu|neu) (?=chưa |chua )", "", text)
+    if LOCATION.search(fold(text)):
+        text = re.sub(
+            r"\b(không|khong)(?:\s+(?:ạ|a|nhỉ|nhi|vậy|vay|ta|hả|ha))?\s*[?!.]*$",
+            " ",
+            text,
+        )
     return unsafe_focus(text)
 
 
@@ -223,27 +233,58 @@ LOCATION = re.compile(
 )
 
 
+# Preserve marks for tokens that have unrelated meanings after folding.
+# For example lẫn (and) is not lần (occasion) or lặn (dive), and the
+# nominal field thẻ differs from the question particle thế.
+GRAMMAR = {
+    "lan": {"lẫn"},
+    "va": {"và"},
+    "kem": {"kèm"},
+    "voi": {"với"},
+    "muc": {"mục"},
+    "the": {"thẻ", "thể"},
+    "tien": {"tiện"},
+    "cung": {"cùng"},
+    "ngoai": {"ngoài"},
+    "nao": {"nào"},
+}
+
+
+def syntax(probe):
+    tokens = []
+    for token in re.findall(r"[^\W_]+", probe.casefold()):
+        key = fold(token)
+        if token != key and key in GRAMMAR and token not in GRAMMAR[key]:
+            tokens.append("_")
+        else:
+            tokens.append(key)
+    return " ".join(tokens)
+
+
 def minimum_parts(probe):
-    text = re.sub(
-        r"\b(lần|kém|tiền thẻ|tiền thuê|thứ hai đầu tuần|cùng xem|với ạ)\b",
-        " ",
-        probe.casefold(),
+    parts = [syntax(s) for s in re.split(r"[,;?!.…]+", probe)]
+    line = " ".join(parts)
+    line = re.sub(
+        r"\blan (?=tra tien|nay|mua|cuoi|thanh toan|cai dat|dau|vua roi)\b", "_ ", line
     )
-    text = re.sub(
-        r"\blan (?=tra tien|nay|mua|cuoi|thanh toan|cai dat|dau|vua roi)\b", " ", text
-    )
-    # Differentiate a measured level from a UI field before removing marks.
-    text = re.sub(r"\b(?:mức|lúc này|về phía)\b", " ", text)
-    line = fold(text)
-    # A final "với (ạ)" is a polite request, not a second requested field.
-    linked = re.search(r"\bvoi (?!a$|nhe$|minh$|em$|toi$|ban$)\w+ \w+", line)
-    # Require another passage for each additional independent conjunction,
-    # even when a third subject has no keyword in this small ontology.
+    # Distinguish "with an app" (context) from "where are X and Y?".
+    # A polite tail like "với nhé" has no second object.
+    linked = False
+    for link in re.finditer(r"\b(?:với|voi)\b", probe.casefold()):
+        left = probe[: link.start()]
+        right = fold(probe[link.end() :])
+        if (
+            len(right.split()) >= 2
+            and not re.fullmatch(
+                r"(?:a|nhe|nha|voi|giup|ho|minh|em|toi|ban|di|chi|anh|co|ta|duoc|khong|nhi)(?: (?:a|nhe|nha|voi|minh|em|toi|di|duoc|khong|nhi))*",
+                right,
+            )
+            and (requested_aspects(left) or LOOKUP.search(fold(left)))
+        ):
+            linked = True
     joins = len(
         re.findall(r"\b(?:va|kem|lan|cung voi|cung nhu|dong thoi|ngoai ra)\b", line)
     )
-    # Two independent lookup questions can be separated by just punctuation.
-    parts = [fold(s) for s in re.split(r"[,;?!.…]+", text)]
     locations = sum(bool(LOCATION.search(p)) for p in parts)
     return max(locations, 1 + joins, 2 if linked or JOINT.search(line) else 1)
 
@@ -278,6 +319,15 @@ LOOKUP = re.compile(
         r"xem|coi|tra|tim|kiem o|chua o|muc|hien|ghi o|dong nao|doc|nhin|dom|ngo|chi cho|cho nao|bang nao|vi tri|vao dau"
     )
 )
+# A card about seeing a value cannot perform or teach edits.
+CHANGE = re.compile(
+    BOUNDARY.format(
+        r"(?:thay|doi|sua|chinh|tat|bat|doi lai|thu lai|go|xoa|bo|tang|giam|xin lai|them) "
+        r"(?:quyen|phien ban|ben nhan|nguoi nhan|an danh|am luong|tieng|thong tin|khung hinh|cua so|ma ve|tac gia|nhan xet|binh luan)|"
+        r"(?:bang cach nao|cham nut nao|phai bam gi|thao tac ra sao|bam nut gi|nut nao de|cach doi|cach dung|bat dau tu dau|"
+        r"chuyen ve ban|cap them|da bi xoa|khoi dong|ket noi voi|gia bao nhieu|ton bao nhieu tien|dung hay sai)"
+    )
+)
 VERSION = re.compile(
     BOUNDARY.format(
         r"phien ban|ban so|so ban|doi may|ban may|so hieu ban|ban phat hanh so"
@@ -291,6 +341,9 @@ CLOCK = re.compile(
 
 
 def supports_history(text, chosen):
+    if VERSION.search(text):
+        # On an unmarked input "trên máy giờ là bản..." is not "mấy giờ".
+        text = re.sub(r"\b(?:tren|trong) may gio\b", "tren thiet bi", text)
     if not (VERSION.search(text) or CLOCK.search(text)):
         return True
     if re.search(r"\b(?:luc nao|may gio)\b", text) and not (
@@ -323,11 +376,11 @@ def assess(item, similarity, chosen):
         return Verdict("INVALID_SELECTION")
     probe = item.row.probe
     text = fold(probe)
-    if ambiguous(probe):
+    if ambiguous(probe, item.row.stage):
         return Verdict("AMBIGUOUS_FOCUS")
     if conflicts(item.row.stage, text):
         return Verdict("WRONG_STAGE")
-    if EXTERNAL.search(text):
+    if EXTERNAL.search(text) or CHANGE.search(text):
         return Verdict("UNSUPPORTED_OPERATION")
     aspects = {c.aspect for c in chosen}
     requested = requested_aspects(probe)
@@ -336,6 +389,8 @@ def assess(item, similarity, chosen):
         return Verdict("PARTIAL")
     if requested and not requested <= aspects:
         return Verdict("MISSING_ASPECT")
+    if not requested and not LOCATION.search(text) and not LOOKUP.search(text):
+        return Verdict("UNSUPPORTED_INTENT")
     if not supports_history(text, chosen):
         return Verdict("UNSUPPORTED_INTENT")
     if len(chosen) > 1 and requested != aspects:

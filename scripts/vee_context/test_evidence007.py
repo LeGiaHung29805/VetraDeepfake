@@ -490,3 +490,38 @@ def test_lexical_hints_contain_no_topic_ids_and_never_grant_authority():
     data = decode(envelope["contents"][0]["parts"][0]["text"].encode())
     assert [opts[k].topic for k in data["lexical_hints"]] == ["x5"]
     assert not gate.assess(item, scores(item), (item.pool[-1],)).topics
+
+
+@pytest.mark.parametrize(
+    "probe,parts",
+    [
+        ("Buổi lặn có phần tiếng thuyết minh. Mình coi âm lượng ở đâu?", 1),
+        ("Xem lượt học bơi, có mục nào ghi mức nào đã qua?", 1),
+        ("Lời lớp góp thế nào, mình đọc ở trang nào?", 1),
+        ("Mấy bạn thử với app vừa gửi ý kiến gì, coi ở đâu?", 1),
+        ("Tìm tác giả và kích thước, kèm phiên bản được chứ?", 3),
+        ("Mình xem thẻ nào, trang nào còn ghi phí?", 2),
+        ("Ván này đã chơi ba lần, coi lịch sử ở đâu?", 1),
+        ("Cần nhìn cả tác giả lẫn dung lượng.", 2),
+    ],
+)
+def test_grammatical_marks(probe, parts):
+    assert gate.minimum_parts(probe) == parts
+
+
+def test_actions_and_answers_about_real_world_are_unsupported():
+    assert not decide("Đổi phiên bản trên máy về bản khác ở nút nào?", [1]).topics
+    assert not decide("Đổi quyền truy cập theo cách nào?", [1]).topics
+    assert not decide("Vườn bên trồng mấy giống?", [0]).topics
+    assert gate.supports_history(
+        "tren may gio la ban so may xem o dau",
+        [replace(pool()[1], title="Phiên bản hiện tại")],
+    )
+    assert not gate.supports_history(
+        "may gio thi thay phien ban", [replace(pool()[1], title="Phiên bản hiện tại")]
+    )
+    assert gate.ambiguous("Nếu đã trả rồi thì làm gì?", "before")
+    assert gate.ambiguous("Nếu chưa đóng phí, xem tên ở đâu?", "done")
+    assert not gate.ambiguous("Nếu chưa đóng phí, xem tên ở đâu?", "before")
+    assert not gate.ambiguous("Vị trí đèn báo dừng ở mục nào không nhỉ?")
+    assert gate.ambiguous("Em không muốn xem tên bên nhận, ở đâu không nhỉ?")
