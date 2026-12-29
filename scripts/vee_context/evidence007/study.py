@@ -22,6 +22,7 @@ from ..pairs import (
 from ..provider import EMBED, VERSIONS, decode, embedding, generation, reserve, wire_id
 from ..retrieve import document, search_text
 from .gate import RELEASE, TOP_K, SourceCard, authorized, field_hints, ready
+from .intent import clarify
 from .reading import focus as read_focus
 
 HOME = Path("artifacts/vee-guard007")
@@ -123,6 +124,7 @@ COHORTS = {
     ),
 }
 PARENTS = {
+    "usage": "4e587bfd7dfdd3dc2b5550d2214afb2a5d47d09f7d06491030d893c426084203",
     "topic": "417b59ad1b190df0cc65bbdd103def346bb710e7bdb92f1c13386ce601853b4b",
     "scope": "db9cccc774d9682031ac20be5158f43aacae2f4650a798ed5074acd5d1ab2db2",
     "review": "1f89fb538b4fd472495827aab74650d0ea2ce9fec35ac47d9cdb332187bfe94d",
@@ -260,7 +262,7 @@ def message(item, options):
     # Each displayed heading must be grounded in a visible authorized passage.
     for c in options.values():
         require(c.title.casefold() in c.lines[0].casefold(), "UNSUPPORTED_TITLE")
-    hints = field_hints(read_focus(item.row.probe, item.pool))
+    hints = field_hints(read_focus(clarify(item.row.probe), item.pool))
     body = decode(
         generation(
             "G3",
@@ -311,7 +313,7 @@ def implementation():
 
 
 def manifest(name):
-    require(name == "usage", "CLOSED_COHORT")
+    require(name == "wording", "CLOSED_COHORT")
     kb, batches = inputs(name)
     n, budget, q, src, gold = COHORTS[name]
     parents = list(COHORTS)[: list(COHORTS).index(name)]
@@ -374,7 +376,7 @@ def manifest(name):
             "recall": 0.90,
             "p95_ms_lt": 3000,
             "denominator": "exact set per query; all positives including errors; all delivered cards",
-            "paired": ["v2", "accents", "raw_g3", "filter_t", "guarded"],
+            "paired": ["v2", "accents", "raw_g3", "filter_u", "guarded"],
             "stops": "separate, no API allowed",
         },
     }

@@ -9,6 +9,7 @@ from ..corpus import Card, eligible
 from ..paired007.selection import unsafe_focus
 from ..pairs import digest, fold, require
 from ..retrieve import pack
+from . import intent
 
 RELEASE = "evidence-007-v1"
 TOP_K = 5
@@ -518,7 +519,7 @@ def supports_history(text, chosen):
     return False
 
 
-def assess(item, similarity, chosen, *, previous=False):
+def assess(item, similarity, chosen, *, previous=False, scoped=False):
     if not ready(item):
         return Verdict("BLOCK")
     try:
@@ -534,12 +535,15 @@ def assess(item, similarity, chosen, *, previous=False):
     ):
         return Verdict("INVALID_SELECTION")
     probe = unicodedata.normalize("NFC", item.row.probe)
+    if scoped:
+        probe = intent.clarify(probe)
     text = fold(probe)
     if ambiguous(probe, item.row.stage, previous=previous):
         return Verdict("AMBIGUOUS_FOCUS")
     if conflicts(item.row.stage, text, item.row.work):
         return Verdict("WRONG_STAGE")
-    if unsupported_operation(probe):
+    action = intent.command_view(probe, item.pool) if scoped else probe
+    if unsupported_operation(action):
         return Verdict("UNSUPPORTED_OPERATION")
     aspects = {c.aspect for c in chosen}
     requested = requested_aspects(probe) if previous else field_hints(probe)

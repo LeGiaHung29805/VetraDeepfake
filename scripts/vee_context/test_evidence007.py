@@ -1112,3 +1112,98 @@ def test_token_costs_include_index_and_never_double_count_the_paired_filter(tmp_
     )
     with pytest.raises(ValueError, match="COST_EXPORT_CHANGED"):
         costs.verify(rec, public.SIZES, public.REPLICATES, altered)
+
+
+def scoped_verdict(probe, ids=(0,), *, subject="huy chương của giải trẻ"):
+    from .evidence007.reading import compare_scoped
+
+    item = view(probe)
+    if subject:
+        item = replace(
+            item,
+            pool=tuple(replace(c, title=c.title + " " + subject) for c in item.pool),
+        )
+    return item, compare_scoped(item, scores(item), tuple(item.pool[i] for i in ids))
+
+
+@pytest.mark.parametrize(
+    ("probe", "index"),
+    [
+        ("Tên người nhận huy chương của giải trẻ ở mục nào ạ?", 0),
+        ("Cho minh xem ben nhan tien mua huy chuong o dau?", 0),
+        ("Mở phần nào để thấy tên người nhận dự kiến?", 0),
+        ("Trước lúc thanh toán, người nhận tiền ghi ở mục nào?", 0),
+        ("Tôi tra tên bên gửi, nhìn phần nào thấy tên?", 3),
+        ("Tên người nhận ghi ở mục nào không bạn, cho em biết chỗ được không?", 0),
+        ("Muốn đọc phần các đội nhận xét ở chỗ nào?", 4),
+    ],
+)
+def test_scoped_vietnamese_reading_preserves_a_supported_locator(probe, index):
+    import unicodedata
+
+    from .evidence007.intent import clarify, command_view
+
+    decomposed = unicodedata.normalize("NFD", probe)
+    assert clarify(decomposed) == clarify(probe)
+    assert command_view(decomposed, pool()) == command_view(probe, pool())
+    if decomposed != probe:
+        with pytest.raises(ValueError, match="UNSAFE_INPUT"):
+            view(decomposed)
+    item, (_, decision) = scoped_verdict(probe, (index,))
+    assert decision.topics == ("x" + str(index),)
+    assert gate.render(item, decision, item.policy)
+    with pytest.raises(ValueError, match="STALE"):
+        gate.render(
+            replace(item, row=replace(item.row, probe="Khác yêu cầu")),
+            decision,
+            item.policy,
+        )
+
+
+@pytest.mark.parametrize(
+    "probe",
+    [
+        "Hủy đơn nhận huy chương rồi tra người nhận giúp mình.",
+        "Huy don mua huy chuong, xem ben nhan tien o dau?",
+        "Muốn thấy tên rồi thay tên người nhận huy chương thì vào ô nào?",
+        "Thay tên người nhận ở mục có hình huy chương.",
+        "Mở danh sách đội rồi đổi người nhận giúp tôi.",
+        "Tra tiền mua huy chương gửi cho ai và hủy hiệu lực của mã luôn.",
+        "Huy hieu luc phieu, nguoi nhan tien o cho nao?",
+        "Đổi giúp tôi người nhận, tôi có thấy tên rồi.",
+        "Trước lúc trả tiền, mấy giờ đã thu tiền, bên nhận ghi ở đâu?",
+        "Tên người nhận hiện ở đâu, cho tôi biết chỗ và phí đổi hàng được không?",
+        "Không tìm người nhận, cho em biết chỗ được chứ?",
+        "Đừng xem người nhận của giải huy chương ở đâu.",
+        "Mở mục nào để thấy tên người nhận kèm số tiền bồi thường?",
+        "Muốn coi người nhận, nhìn phần nào thấy tên và giá vận chuyển?",
+        "Cho xem người nhận huy chương rồi xác minh danh tính thật hộ tôi.",
+        "Xem người nhận huy chương ở đâu với ai gửi tin mời ở chỗ nào?",
+    ],
+)
+def test_scoped_reading_never_discards_other_commands_clauses_or_stage(probe):
+    assert not scoped_verdict(probe)[1][1].topics
+
+
+def test_unmarked_noun_needs_the_accented_phrase_in_the_permitted_view():
+    query = "Tim ben nhan tien mua huy hieu o dau?"
+    assert not scoped_verdict(query, subject="trò chơi")[1][1].topics
+    _, (old, revised) = scoped_verdict(query, subject="huy hiệu luyện tập")
+    assert old.reason == "UNSUPPORTED_OPERATION"
+    assert revised.topics == ("x0",)
+    assert not scoped_verdict(
+        "Tim ben nhan tien mua huy hieu luc phieu o dau?", subject="huy hiệu luyện tập"
+    )[1][1].topics
+
+
+def test_both_readings_only_consider_the_unchanged_candidate_set():
+    probe = "Trước lúc thanh toán, tên người nhận huy chương ghi ở đâu?"
+    _, (previous, corrected) = scoped_verdict(probe, (0, 1))
+    assert not previous.topics and not corrected.topics
+    assert not scoped_verdict(probe, ())[1][1].topics
+    assert not scoped_verdict(probe, (0, 0))[1][1].topics
+
+
+def test_personal_information_question_stays_outside_the_lab():
+    with pytest.raises(ValueError, match="UNSAFE_INPUT"):
+        scoped_verdict("Muốn coi người nhận, nhìn phần nào thấy tên và số điện thoại?")

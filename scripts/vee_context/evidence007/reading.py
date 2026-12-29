@@ -11,7 +11,7 @@ from collections import Counter
 from dataclasses import replace
 
 from ..pairs import fold
-from . import gate
+from . import gate, intent
 
 ACTION = re.compile(
     r"\b(?:"
@@ -133,7 +133,7 @@ def action_text(probe):
     )
 
 
-def _decide(item, similarity, chosen, prior, *, legacy):
+def _decide(item, similarity, chosen, prior, *, legacy, scoped=False):
     if prior.reason in {
         "BLOCK",
         "INVALID_SELECTION",
@@ -146,7 +146,10 @@ def _decide(item, similarity, chosen, prior, *, legacy):
         return prior
     probe = item.row.probe
     plain = fold(probe)
-    if ACTION.search(plain if legacy else action_text(probe)):
+    action = plain if legacy else action_text(probe)
+    if scoped:
+        action = fold(intent.command_view(probe, item.pool))
+    if ACTION.search(action):
         return gate.Verdict("UNSUPPORTED_OPERATION")
     # This region of the requested KB contains locations only. Even an
     # otherwise high-ranking card supplies no answer about another stage.
@@ -161,12 +164,12 @@ def _decide(item, similarity, chosen, prior, *, legacy):
         and not TOPIC_PHRASE.search(probe.casefold())
     ):
         return prior
-    text = focus(probe, item.pool, legacy=legacy)
+    text = focus(intent.clarify(probe) if scoped else probe, item.pool, legacy=legacy)
     if text == probe.casefold() or not LOCATOR.search(plain):
         return prior
     normalized = replace(item, row=replace(item.row, probe=text))
     # Both readings must validate the scope, permissions and original IDs.
-    verified = gate.assess(normalized, similarity, chosen)
+    verified = gate.assess(normalized, similarity, chosen, scoped=scoped)
     if verified.topics:
         return replace(verified, stamp=gate.stamp(item, verified.topics))
     return verified
@@ -178,4 +181,14 @@ def paired(item, similarity, chosen):
     return (
         _decide(item, similarity, chosen, base, legacy=True),
         _decide(item, similarity, chosen, base, legacy=False),
+    )
+
+
+def compare_scoped(item, similarity, chosen):
+    """Keep the old decision and new decision paired on a single proposal."""
+    before = gate.assess(item, similarity, chosen)
+    revised = gate.assess(item, similarity, chosen, scoped=True)
+    return (
+        _decide(item, similarity, chosen, before, legacy=False),
+        _decide(item, similarity, chosen, revised, legacy=False, scoped=True),
     )
