@@ -123,3 +123,184 @@ def test_keeps_other_domains_and_absent_or_invalid_proposals_unchanged():
             assert before == after
             if not chosen or chosen[0] not in item.pool:
                 assert not after.topics
+
+
+def compare(item, *aspects):
+    chosen = tuple(next(c for c in item.pool if c.aspect == a) for a in aspects)
+    scores = {c.topic: 0.84 - i * 0.012 for i, c in enumerate(item.pool)}
+    before, after = read_only.compare(item, scores, chosen)
+    assert before == read_only.paired(item, scores, chosen)[1]
+    if after.topics:
+        assert tuple(c.topic for c in chosen) == after.topics
+        assert len(gate.render(item, after, item.policy)) == len(aspects)
+        for card in chosen:
+            with pytest.raises(ValueError, match="STALE"):
+                gate.render(item, after, item.policy, {card.family})
+            weak = scores | {card.topic: 0.05}
+            assert not read_only.compare(item, weak, chosen)[1].topics
+    return after
+
+
+@pytest.mark.parametrize(
+    "stage,probe,fields",
+    [
+        (
+            "before",
+            "Chưa phát bài tháp chuông, thấy đèn nào báo chờ ở góc nào?",
+            ("indicator",),
+        ),
+        ("before", "Em sẽ thấy đèn báo chờ chiếu tháp ở chỗ nào?", ("indicator",)),
+        (
+            "preparing",
+            "Nhìn thấy tín hiệu chờ chia sẻ tháp ở phần nào vậy?",
+            ("indicator",),
+        ),
+        ("done", "Mình thấy đèn báo dừng chiếu tháp ở vị trí nào?", ("indicator",)),
+        (
+            "done",
+            "Phần chiếu tháp chuông kết thúc lúc nào, nhìn mục nào để biết?",
+            ("history",),
+        ),
+        (
+            "done",
+            "Buổi thuyết minh về tháp kết thúc mấy giờ, xem ở đâu cho biết?",
+            ("history",),
+        ),
+        ("done", "Chieu thap ket thuc luc nao, tra o muc nao thi biet?", ("history",)),
+        (
+            "done",
+            "Em muốn coi người đã xem cùng giờ kết thúc cảnh tháp ở đâu?",
+            ("recipient", "history"),
+        ),
+        (
+            "preparing",
+            "Mức loa với khung đã chọn cho bài tháp, xem mục nào?",
+            ("sound", "selection"),
+        ),
+        (
+            "preparing",
+            "Khung em đã chọn và tên người gửi lời mời chiếu tháp ghi ở đâu?",
+            ("selection", "origin"),
+        ),
+        (
+            "preparing",
+            "Khung da chon cung am luong canh thap thi tra o dau?",
+            ("sound", "selection"),
+        ),
+        ("before", "Ai mời trình bày cảnh tháp, xem tên ở dòng nào?", ("origin",)),
+    ],
+)
+def test_complete_scope_after_marked_lookup_or_implicit_window(stage, probe, fields):
+    item = case(probe, stage)
+    assert compare(item, *fields).topics
+    for field in fields:
+        assert not compare(item, *(f for f in fields if f != field)).topics
+    changed = replace(item, row=replace(item.row, state="error"))
+    assert not compare(changed, *fields).topics
+
+
+@pytest.mark.parametrize(
+    "field",
+    [
+        "phụ đề",
+        "tệp ghi hình",
+        "mã vé",
+        "hình chụp",
+        "tài liệu",
+        "đường dẫn",
+        "bài tập",
+        "bản ghi",
+        "bản ghi âm",
+        "hóa đơn",
+        "danh sách khách",
+        "kịch bản",
+    ],
+)
+@pytest.mark.parametrize("person", ["người gửi", "bên gửi", "ai gửi"])
+def test_origin_of_another_object_is_not_the_inviter(field, person):
+    item = case(f"Khán giả cùng {person} {field} cho bài tháp, tìm tên ở đâu?", "done")
+    assert not compare(item, "recipient", "origin").topics
+    assert not compare(item, "recipient").topics
+    assert not compare(item, "origin").topics
+
+
+@pytest.mark.parametrize(
+    "stage,probe,fields",
+    [
+        (
+            "before",
+            "Trên màn hình tháp em muốn thay đèn báo chờ ở chỗ nào?",
+            ("indicator",),
+        ),
+        ("before", "Thấy đèn báo ở đâu rồi tắt đèn giúp cô luôn?", ("indicator",)),
+        ("before", "Thay den bao cho bai thap o cho nao?", ("indicator",)),
+        ("before", "Em cần thấy đèn báo và tên kỹ thuật viên ở đâu?", ("indicator",)),
+        (
+            "done",
+            "Nhìn thấy đèn báo ngừng chiếu, thay đèn cũ bằng đèn mới ở đâu?",
+            ("indicator",),
+        ),
+        ("done", "Hôm nay chia sẻ kết thúc lúc nào?", ("history",)),
+        ("before", "Cảnh tháp kết thúc lúc nào, nhìn dòng nào để biết?", ("history",)),
+        ("done", "Chiếu tháp bắt đầu lúc nào, xem ở đâu cho biết?", ("history",)),
+        (
+            "done",
+            "Cảnh tháp kết thúc mấy giờ, xem ở đâu cho biết tên người dẫn?",
+            ("history",),
+        ),
+        ("done", "Chiếu tháp kết thúc lúc nào, vào đâu để đổi giờ?", ("history",)),
+        (
+            "preparing",
+            "Khung đã chọn với âm thanh và tên ca sĩ tìm ở đâu?",
+            ("selection", "sound"),
+        ),
+        (
+            "preparing",
+            "Thay khung đã chọn và chỉnh âm lượng ở đâu vậy?",
+            ("selection", "sound"),
+        ),
+        (
+            "preparing",
+            "Khung đã chọn kèm người gửi phụ đề ghi ở phần nào?",
+            ("selection", "origin"),
+        ),
+        (
+            "preparing",
+            "Khung đã chọn có chắc an toàn cho buổi tháp không?",
+            ("selection",),
+        ),
+        ("preparing", "Chỉ chỗ đổi khung đã chọn cho em với.", ("selection",)),
+    ],
+)
+def test_location_words_do_not_bypass_stage_or_add_a_missing_source(
+    stage, probe, fields
+):
+    assert not compare(case(probe, stage), *fields).topics
+
+
+@pytest.mark.parametrize(
+    "probe",
+    ["Em thấy đèn báo chờ rồi.", "Bác đã thấy biểu tượng.", "Tôi thấy tín hiệu."],
+)
+def test_seeing_an_indicator_is_not_a_request_for_its_location(probe):
+    assert not compare(case(probe), "indicator").topics
+
+
+@pytest.mark.parametrize("stage", ["before", "done"])
+def test_window_alias_requires_active_selection_stage(stage):
+    from .evidence007 import screen_terms
+
+    s = "khung đã chọn"
+    assert screen_terms.window(s, stage) == s
+
+
+def test_changed_verb_does_not_override_untrusted_or_stale_cards():
+    a = case("Em thấy đèn báo ở vị trí nào?")
+    b = case("Bác thấy đèn báo ở chỗ nào?")
+    scores = {c.topic: 0.91 for c in a.pool}
+    other = replace(a.pool[2], title="Thẻ ngoài phạm vi")
+    assert not read_only.compare(a, scores, (other,))[1].topics
+    shown = compare(a, "indicator")
+    assert shown.topics
+    with pytest.raises(ValueError, match="STALE"):
+        gate.render(b, shown, b.policy)

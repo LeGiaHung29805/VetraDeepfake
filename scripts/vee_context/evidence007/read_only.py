@@ -8,7 +8,7 @@ import re
 from dataclasses import replace
 
 from ..pairs import fold
-from . import gate, intent, reading, screen
+from . import gate, intent, reading, screen, screen_terms
 
 # These are capabilities the six location fields cannot establish, even if the
 # utterance also asks where to look. An actor "người gửi lời mời" is a noun.
@@ -103,4 +103,84 @@ def paired(item, similarity, chosen):
     _, result = screen.paired(changed, similarity, chosen)
     if result.topics != (chosen[0].topic,):
         return prior, prior
+    return prior, replace(result, stamp=gate.stamp(item, result.topics))
+
+
+# Additional readings are limited to the *offered* screen fields. They are
+# not used to manufacture an ID or repair an incomplete response.
+_SEE = re.compile(r"\bthấy (?=đèn|tín hiệu|dấu hiệu|viền|biểu tượng)")
+_CHANGE_WINDOW = re.compile(
+    r"\b(?:thay|doi|sua|xoa|an|tat|bo|chinh|them|chuyen) (?:lai |cai )?"
+    r"(?:khung|vung|cua so|phan man hinh|anh|mau)\b"
+)
+_OTHER_ATTACHMENT = re.compile(
+    r"\b(?:(?:nguoi|ben|ai|don vi|nguon) (?:da |se |vua )?(?:gui|chuyen|viet|tao|lam)"
+    r"|(?:gui|chuyen) cho (?:em|minh|bac|toi)) "
+    r"(?:(?:di|den|kem|cho|ban|phan|cai|nhung|cac) )*"
+    r"(?:phu de|phu am|hinh|anh|tap tin|tep|file|thu am|tai lieu|duong dan|link|ban ghi|ghi am|hoa don|"
+    r"noi dung|danh sach|tai khoan|am thanh|anh chup|hinh chup|kich ban|bai tap|tai nguyen|bien ban|ghi chu|"
+    r"video|nhac nen|ma (?:ve|giam gia|xac nhan)|qua|tin rieng)\b"
+)
+_ELAPSED = re.compile(r"\bket thuc(?: vao)? (?:luc nao|may gio|thoi diem nao)\b")
+
+
+def _question(item):
+    raw = intent.nfc(item.row.probe)
+    # "thấy" is a perception verb. A bare "thay" can be a replacement
+    # request. Never strip marks first, or allow a second operation.
+    text = _SEE.sub("nhìn", raw)
+    text = screen_terms.window(text, item.row.stage)
+    if item.row.stage == "done":
+        pair = re.fullmatch(r"([^,;!?….\n]+)[,;]\s*([^,;!?.…\n]+)[?!.]*", text)
+        if (
+            pair
+            and _ELAPSED.search(fold(pair[1]))
+            and _LOCATION.fullmatch(fold(pair[2]))
+            and not gate.field_hints(pair[2])
+            and gate.field_hints(pair[1]) == {"history"}
+            and gate.minimum_parts(pair[1]) == 1
+        ):
+            text = pair[1] + " ở đâu?"
+    return text
+
+
+def compare(item, similarity, chosen):
+    """Compare O with the new reading, keeping the original scope and rendering proof."""
+    _, prior = paired(item, similarity, chosen)
+    if (
+        item.row.work != "screen"
+        or not chosen
+        or prior.reason
+        not in {
+            "SUPPORTED",
+            "UNBOUND_ASPECT",
+            "MISSING_ASPECT",
+            "UNSUPPORTED_OPERATION",
+            "UNSUPPORTED_INTENT",
+            "PARTIAL",
+        }
+    ):
+        return prior, prior
+    raw = intent.nfc(item.row.probe)
+    if _OTHER_ATTACHMENT.search(fold(raw)):
+        return prior, gate.Verdict("MISSING_ASPECT")
+    text = _question(item)
+    if _CHANGE_WINDOW.search(fold(text)):
+        return prior, gate.Verdict("UNSUPPORTED_OPERATION")
+    if text == raw:
+        return prior, prior
+    if not (
+        gate.LOCATION.search(fold(raw))
+        or reading.LOCATOR.search(fold(raw))
+        or re.search(r"\bvi tri nao\b", fold(raw))
+    ):
+        return prior, gate.Verdict("UNSUPPORTED_INTENT")
+    if screen.wrong_time(item, raw, chosen):
+        return prior, gate.Verdict("WRONG_STAGE")
+    revised = replace(item, row=replace(item.row, probe=text))
+    _, result = paired(revised, similarity, chosen)
+    if not result.topics:
+        return prior, result
+    if result.topics != tuple(c.topic for c in chosen):
+        return prior, gate.Verdict("UNBOUND_ASPECT")
     return prior, replace(result, stamp=gate.stamp(item, result.topics))

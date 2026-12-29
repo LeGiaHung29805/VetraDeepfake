@@ -200,7 +200,9 @@ def shortlist(item, ranked):
     requested = requested_aspects(item.row.probe)
     if item.row.work == "screen":
         requested |= requested_aspects(
-            screen_terms.canonical(intent.nfc(item.row.probe))
+            screen_terms.window(
+                screen_terms.canonical(intent.nfc(item.row.probe)), item.row.stage
+            )
         )
     return tuple(sorted(ranked, key=lambda c: c.aspect not in requested)[:TOP_K])
 

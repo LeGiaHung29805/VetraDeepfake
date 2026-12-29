@@ -252,7 +252,7 @@ def sealed(name):
     codes = {
         k: i for i, k in enumerate(sorted({g["cluster"] for g in gold.values()}), 1)
     }
-    if name in {"narration", "observation"}:
+    if name in {"narration", "observation", "proof"}:
         pairs = {(probes[ref].get("view_id"), g["cluster"]) for ref, g in gold.items()}
         require(
             len(pairs) == len(codes) == len({v for v, _ in pairs}) == n

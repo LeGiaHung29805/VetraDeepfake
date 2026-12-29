@@ -32,3 +32,13 @@ END_TIME = re.compile(
 
 def canonical(probe):
     return END_TIME.sub("giờ kết thúc", actor(probe))
+
+
+_SELECTED = re.compile(
+    r"\b(?:khung|vùng|vung|ô màn hình) (?:hình |hinh )?"
+    r"(?:(?:em|tôi|mình|bac|bác|toi|minh) )?(?:đã|da) (?:chọn|chon)\b"
+)
+
+
+def window(text, stage):
+    return _SELECTED.sub("cửa sổ đã chọn", text) if stage == "preparing" else text
