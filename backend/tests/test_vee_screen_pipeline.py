@@ -127,3 +127,76 @@ def test_screen_pipeline(env, monkeypatch, label):
         assert count.n == int(gap)
     for secret in (rid, request, current["context"]["binding"], "selections", "SUPPORT_INTRO"):
         assert secret not in str(trace)
+
+
+@pytest.mark.parametrize("label", ["EDIT", "RETRACT"])
+def test_screen_questions_are_read_only_at_the_owner_boundary(env, monkeypatch, label):
+    """A question about the UI cannot confirm, retract, or replace a fact."""
+    flags(monkeypatch)
+    enable(monkeypatch)
+    monkeypatch.setenv("VETRA_VEE_AUTO_MISS", "0")
+    owner, user, rid, path = new_uploaded_case(env)
+    assert run_once(env.worker)
+    start = open_session(owner, user, path, "SCREEN")
+    first = confirm(
+        owner, user, path, start, text(owner, user, path, start, "Họ bảo mình chia sẻ màn hình.")
+    )
+
+    def check(snapshot, line):
+        draft = preview(owner, user, path, snapshot, text=line)
+        assert draft["decision"] == "READ_ONLY"
+        assert not draft["selections"] and draft["impact"] is None
+        assert not any(key in draft for key in ("knowledge", "explanation", "cards"))
+        latest = owner.get(path).json()
+        for key in (
+            "context",
+            "version",
+            "answers",
+            "technical",
+            "decision",
+            "knowledge",
+            "asked_count",
+        ):
+            assert latest[key] == snapshot[key]
+
+    ask_name = "Ai rủ chiếu bài này, tra tên ở mục nào ạ?"
+    ask_time = "Muốn coi người vừa xem cùng giờ kết thúc buổi chia sẻ ở đâu?"
+    check(first, ask_name)
+    opened = progress(owner, user, path, first)
+    done = confirm(
+        owner, user, path, opened, text(owner, user, path, opened, "Mình chia sẻ xong rồi.")
+    )
+    check(done, ask_time)
+    issue = opened["question"]["issue"]
+    if label == "EDIT":
+        change = preview(
+            owner, user, path, done, op="replace", issue=issue, selections=["NOT_STARTED"]
+        )
+    else:
+        change = preview(owner, user, path, done, op="retract", issue=issue)
+    assert change["impact"]["remove"] == ["SCREEN_SHARED"]
+    corrected = confirm(owner, user, path, done, change)
+    assert corrected["knowledge"]["cards"][0]["id"] == "K35"
+    assert corrected["technical"] == done["technical"]
+    assert corrected["context"]["binding"] != done["context"]["binding"]
+    preview(owner, user, path, done, text=ask_time, status=409)
+    final = send(owner, user, path, corrected, "finalize")
+    assert final["decision"] == first["decision"] and final["state"] == "FINALIZED"
+    operator, _ = staff(env)
+    report = ops(operator)
+    assert report["vee"]["questions"]["edited"] == int(label == "EDIT")
+    assert report["vee"]["questions"]["retracted"] == int(label == "RETRACT")
+    assert report["vee"]["explain"]["provider_calls"] == 0
+    (case,) = report["case_traces"]
+    trace = ops(operator, case["trace_id"])
+    assert trace["vee"]["digest"]["cards"] == ["K35"]
+    event = "REPLACED" if label == "EDIT" else "RETRACTED"
+    assert sum(e["reason"] == event for e in trace["events"] if e["stage"] == "VEE") == 1
+    with env.app.begin() as c:
+        saved = one(
+            c,
+            "SELECT jsonb_agg(state) AS states FROM vee_session_versions WHERE request_id=:r",
+            r=rid,
+        )
+    for line in (ask_name, ask_time):
+        assert line not in str(trace) and line not in str(saved.states)

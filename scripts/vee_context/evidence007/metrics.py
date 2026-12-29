@@ -18,6 +18,7 @@ REFERENCE = {
     "zenith": "filter_y",
     "mapping": "filter_z",
     "narration": "filter_m",
+    "observation": "filter_n",
 }
 DONE = {
     "SUPPORTED",
