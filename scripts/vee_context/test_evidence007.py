@@ -1007,3 +1007,29 @@ def test_enum_only_allows_ids_from_the_current_proposal():
         candidates
     )
     assert cfg["temperature"] == 0
+
+
+def test_final_gate_pairing_and_csv_isolation():
+    import csv
+
+    from .evidence007 import public
+    from .evidence007.metrics import summarize
+
+    rows = [
+        public.parse(r)
+        for r in csv.DictReader(public.PUBLIC.read_text("utf8").splitlines())
+        if r["lookup"] == "1" and r["trial"] == "topic"
+    ]
+    assert len(rows) == 117 and all(r["prior_gate"] == "filter_s" for r in rows)
+    a = summarize(rows)
+    assert "filter_r" not in a["metrics"]
+    assert "time_ms" not in a["metrics"]["filter_s"]
+    pair = a["paired"]["filter_s"]
+    assert pair["gain"] + pair["loss"] + pair["tie"] == 117
+    assert (
+        pair["gain"] - pair["loss"]
+        == a["metrics"]["guarded"]["exact"]["hits"]
+        - a["metrics"]["filter_s"]["exact"]["hits"]
+    )
+    with pytest.raises(ValueError, match="UNPAIRED_FILTER"):
+        summarize([rows[0] | {"prior_gate": "filter_r"}, *rows[1:]])

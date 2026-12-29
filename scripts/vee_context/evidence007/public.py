@@ -8,10 +8,10 @@ from collections import Counter
 from pathlib import Path
 
 from ..pairs import require
-from .metrics import ARMS, DONE, summarize
+from .metrics import ARMS, DONE, REFERENCE, summarize
 
 PUBLIC = Path(__file__).resolve().parents[3] / "reports/vee-007-evidence.csv"
-SHA256 = "a126a2138c68f401520b7062579cf97ec252c740ba755dbe65f86a53aff341cc"
+SHA256 = "edf0f2db2d8903fd19391ee2d6b80d4305f205af102781f9468ed9244a3e7aa4"
 SIZES = {
     "dev": 3,
     "confirm": 9,
@@ -23,6 +23,7 @@ SIZES = {
     "beta": 6,
     "review": 9,
     "scope": 9,
+    "topic": 9,
 }
 REPLICATES = ("alpha", "beta")
 INFO = (
@@ -35,6 +36,7 @@ INFO = (
     "need",
     "wave",
     "reason",
+    "prior_gate",
     "prior_reason",
     "lookup",
     "action_ok",
@@ -143,7 +145,9 @@ def recount(path=PUBLIC):
         require(name in tables, "UNKNOWN_TRIAL")
         case = parse(row)
         require(
-            bool(case["prior_reason"]) == (name == "scope" and case["lookup"]),
+            bool(case["prior_reason"]) == (name in REFERENCE and case["lookup"])
+            and case["prior_gate"]
+            == (REFERENCE.get(name, "") if case["lookup"] else ""),
             "BAD_PRIOR",
         )
         tables[name].append(case)
@@ -190,6 +194,16 @@ def verify_private(results):
             "CLUSTER_REUSE",
         )
         all_groups.update(clusters)
+        if name == "topic":
+            require(
+                plan["replication"] == {name: list(COHORTS[name][2:])}
+                and digest(plan)
+                == "e6ba3192695760c11b5d4f1b16874a43a2f413f79906912ba766e4af76e8146a"
+                and REFERENCE[name] in plan["criteria"]["paired"]
+                and plan["criteria"]["refusal_precision"] == 0.95
+                and plan["criteria"]["refusal_recall"] == 0.90,
+                "TOPIC_DRIFT",
+            )
         if name == "scope":
             require(
                 plan["replication"] == {name: list(COHORTS[name][2:])}

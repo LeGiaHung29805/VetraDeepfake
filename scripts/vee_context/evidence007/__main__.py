@@ -31,7 +31,11 @@ def main():
                 "after_shortlist": v["shortlist_complete"],
                 "guarded": v["metrics"]["guarded"],
                 "v2": v["metrics"]["v2"],
-                "prior_filter": v["metrics"].get("filter_r"),
+                "prior_filter": {
+                    arm: stats
+                    for arm, stats in v["metrics"].items()
+                    if arm.startswith("filter_")
+                },
                 "usage": v.get("usage", {}).get("all"),
             }
             for name, v in result.items()

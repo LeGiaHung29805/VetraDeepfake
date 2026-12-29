@@ -7,7 +7,7 @@ from ..paired007.audit import spend
 from ..paired007.experiment import bundle
 from ..pairs import digest, read, require
 from ..retrieve import cosine, order
-from .metrics import score, summarize
+from .metrics import REFERENCE, score, summarize
 from .study import COHORTS, HOME, TOP_K
 
 MODEL_METADATA = {
@@ -17,6 +17,7 @@ MODEL_METADATA = {
 
 
 PINS = {
+    "topic": "e2c354625ec2293691c108a15fbf8004923afb4582e1a377e0934b07e4107fda",
     "scope": "7811f5c0df5045ccea75961884fbf28533e5b1df9590dddb8d6feef7c98eab65",
     "review": "c3f001aba93148dc99af6176e00d4c6222375d7694a81c3aeb10ecf6a818d26b",
     "beta": "c6c2b969c6068b0a79062ddc2fcc3eed9b4e7bf0ba4bf3d91d5e70a201c9bfb8",
@@ -128,9 +129,11 @@ def check_rows(rows, ledger, plan, catalog, folder, probes):
             and (not d["lookup"] or d["action"] == "VERIFY"),
             "CALL_MISMATCH",
         )
-        if plan["run"] == "guard-scope":
+        reference = REFERENCE.get(plan["run"].removeprefix("guard-"))
+        if reference:
             require(
-                ("filter_r" in d) == ("raw" in d)
+                (reference in d) == ("raw" in d)
+                and not (set(REFERENCE.values()) - {reference}) & d.keys()
                 and (
                     "raw" in d
                     or not d["lookup"]
@@ -253,11 +256,11 @@ def sealed(name):
         table.append(
             score(name[0].upper() + f"{i:03}", codes[label["cluster"]], r, label, count)
             | {
-                "prior_reason": r["guarded"].get(
-                    "filter_r",
-                    r["guarded"]["reason"]
-                    if name == "scope" and r["guarded"]["lookup"]
-                    else "",
+                "prior_gate": REFERENCE.get(name, "") if r["guarded"]["lookup"] else "",
+                "prior_reason": (
+                    r["guarded"].get(REFERENCE[name], r["guarded"]["reason"])
+                    if name in REFERENCE and r["guarded"]["lookup"]
+                    else ""
                 ),
                 "work": probe["work"],
                 "stage": probe["stage"],

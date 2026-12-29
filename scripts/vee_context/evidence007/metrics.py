@@ -8,6 +8,7 @@ from ..paired007.score import correct, ratio, timing
 from ..pairs import require
 
 ARMS = ("v2", "accents", "raw", "guarded")
+REFERENCE = {"scope": "filter_r", "topic": "filter_s"}
 DONE = {
     "SUPPORTED",
     "MODEL_ABSTAIN",
@@ -56,7 +57,7 @@ def totals(rows, arm):
         "false_refusals": c["lost"],
         "wrong_answered_sets": c["wrong_set"],
     }
-    if arm not in ("raw", "filter_r"):
+    if arm != "raw" and arm not in REFERENCE.values():
         result["time_ms"] = timing([r[arm]["ms"] for r in rows])
     if arm == "guarded":
         result["on_time_recall"] = ratio(c["timely"], c["positive"])
@@ -186,8 +187,11 @@ def summarize(rows):
     arms = ARMS
     if any(r.get("prior_reason") for r in live):
         require(all(r.get("prior_reason") for r in live), "MISSING_PRIOR")
-        live = [r | {"filter_r": previous_filter(r)} for r in live]
-        arms = (*ARMS[:-1], "filter_r", "guarded")
+        keys = {r["prior_gate"] for r in live}
+        require(len(keys) == 1 and keys <= set(REFERENCE.values()), "UNPAIRED_FILTER")
+        key = keys.pop()
+        live = [r | {key: previous_filter(r)} for r in live]
+        arms = (*ARMS[:-1], key, "guarded")
     by = {}
     for field in ("kind", "wave", "cluster", "work", "stage", "orthography"):
         if not any(field in r for r in live):
@@ -254,7 +258,6 @@ def score(ref, group, result, gold, ncalls):
         "wave": result["wave"],
         "action_ok": gold["action"] == active["action"],
         "reason": active["reason"],
-        "prior_reason": active.get("filter_r", ""),
         "lookup": active["lookup"],
         "calls": ncalls,
         "first_hit": bool(rank and rank[0] in label),
