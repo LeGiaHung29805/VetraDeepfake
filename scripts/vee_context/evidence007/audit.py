@@ -8,16 +8,23 @@ from ..paired007.experiment import bundle
 from ..pairs import digest, read, require
 from ..retrieve import cosine, order
 from .metrics import score, summarize
-from .study import HOME, TOP_K
+from .study import COHORTS, HOME, TOP_K
+
+MODEL_METADATA = {
+    "gemini-3.5-flash-lite": "1c16fb8a8ac0f002aa3f4d9d567000ae490b3c791893cf65b1e974e00e81ebd5",
+    "gemini-embedding-2": "c20266f4fb7bf83c8b47db31cdd446d6fb8f1821e5bd2585b90333dc7aaad30f",
+}
+
 
 PINS = {
+    "judge": "b2dc6098677e523f552b6081ab36838c340be6ee84973820149934e347e12941",
     "verify": "f7196dc92ebe53b3253f50ae432d09b048ab4bcbd79d915e369103f8565fa92d",
     "confirm": "181522711f1111bfc1b904ae18672136a209983de5e20c93fd72756e77b13f6c",
     "dev": "4b96a8bda136be08d163c340919e2f815ebb677cd0dc40fb1af61bdbf49eb89d",
 }
 
 
-def check_rows(rows, ledger, plan, catalog, folder):
+def check_rows(rows, ledger, plan, catalog, folder, probes):
     n = sum(1 for row in rows if row["guarded"]["lookup"])
     require(
         n == plan["generation"] and n + len(catalog) == plan["embedding"], "BAD_SCOPE"
@@ -34,6 +41,9 @@ def check_rows(rows, ledger, plan, catalog, folder):
             and entry["run"] == plan["run"]
             and entry["task"] == digest([plan["run"], key, stage])
             and (key, stage) not in journal
+            and stage in ("EMB", "G3")
+            and d["model"]
+            == ("gemini-embedding-2" if stage == "EMB" else "gemini-3.5-flash-lite")
             and d["model"] in plan["models"]
             and entry["hold"] == plan["allow"][key + "/" + stage][wire],
             "UNPLANNED_CALL",
@@ -64,6 +74,17 @@ def check_rows(rows, ledger, plan, catalog, folder):
     require(set(releases.values()) <= vectors.keys(), "MISSING_INDEX")
     for r in rows:
         ref = r["ref"]
+        p = probes[ref]
+        legal = {
+            s["topic"]
+            for s in catalog
+            if (s["work"], s["stage"]) == (p["work"], p["stage"])
+        }
+        require(
+            len(legal) == 6
+            and all(set(r[a]["claims"]) <= legal for a in ("v2", "accents", "guarded")),
+            "BAD_SCOPE",
+        )
         d = r["guarded"]
         require(
             all(
@@ -76,11 +97,14 @@ def check_rows(rows, ledger, plan, catalog, folder):
         gen = journal.get((ref, "G3"))
         require(
             bool(emb) == d["lookup"]
-            and (not gen or emb)
+            and (not gen or emb and emb["state"] == "SUCCEEDED")
+            and (p["state"] == "ok") == d["lookup"]
+            and (not d["lookup"] or len(legal) == 6)
             and (not d["lookup"] or d["action"] == "VERIFY"),
             "CALL_MISMATCH",
         )
         if "ranked" in d:
+            require(set(d["ranked"]) == legal, "MISSING_CANDIDATE")
             ranks = {
                 topic: cosine(vectors[ref], vectors[releases[topic]])
                 for topic in d["ranked"]
@@ -119,9 +143,24 @@ def sealed(name):
     root = HOME / name
     closing = read(root / "closed.json")
     plan = read(root / "plan.json")
+    started = read(root / "started.json")
+    require(
+        started["metadata"] == MODEL_METADATA
+        and set(plan["models"]) == set(MODEL_METADATA),
+        "MODEL_CHANGED",
+    )
+    n, cap, qs, kb, targets = COHORTS[name]
+    require(
+        (plan["inputs"], plan["cards"], plan["gold"], plan["budget"])
+        == (qs, kb, targets, cap)
+        and plan["reserved_max"] <= cap
+        and plan["generation"] == 13 * n
+        and plan["embedding"] == 19 * n,
+        "PLAN_MISMATCH",
+    )
     require(
         digest(closing) == PINS[name]
-        and digest(plan) == closing["pin"] == read(root / "started.json")["pin"],
+        and digest(plan) == closing["pin"] == started["pin"],
         "UNSEALED",
     )
     inputs = read(root / "waves.json")
@@ -138,7 +177,15 @@ def sealed(name):
         digest(rows) == closing["results"] and digest(calls) == closing["receipts"],
         "RECEIPT_DRIFT",
     )
-    journal = check_rows(rows, calls, plan, docs, root)
+    probes = {q["ref"]: q for w in inputs for q in w}
+    require(
+        len(probes) == 15 * n
+        and len(docs) == 6 * n
+        and [(i, q["ref"]) for i, w in enumerate(inputs, 1) for q in w]
+        == [(r["wave"], r["ref"]) for r in rows],
+        "WRONG_WAVE",
+    )
+    journal = check_rows(rows, calls, plan, docs, root, probes)
     gold = read(root / "referee/labels.json")
     require(
         digest(gold) == plan["gold"]
@@ -152,6 +199,11 @@ def sealed(name):
     table = []
     for i, r in enumerate(rows, 1):
         label = gold[r["ref"]]
+        require(
+            set(label["topics"]) <= set(r["guarded"].get("ranked", []))
+            or r["guarded"]["reason"] in {"EMBED_ERROR", "TIMEOUT"},
+            "ILLEGAL_LABEL",
+        )
         count = sum((r["ref"], step) in journal for step in ("EMB", "G3"))
         table.append(
             score(name[0].upper() + f"{i:03}", codes[label["cluster"]], r, label, count)
@@ -159,8 +211,8 @@ def sealed(name):
     return table, rows, gold, calls
 
 
-def report(name):
-    table, _, _, calls = sealed(name)
+def report(name, frames=None):
+    table, _, _, calls = frames or sealed(name)
     release = read(HOME / name / "plan.json")["policy"]["revision"]
     doc_keys = {
         digest([release, d["topic"]])[:12] for d in read(HOME / name / "cards.json")

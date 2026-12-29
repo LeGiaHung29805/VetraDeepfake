@@ -31,17 +31,17 @@ class SourceCard(Card):
 # Interpret an explicit subject independently of the model. No personal identifiers,
 # domain-specific article titles, test references or expected outcomes belong here.
 ASPECTS = {
-    "recipient": "người nhận|bên nhận|người thụ hưởng|đơn vị thụ hưởng|đối tác|tới tay ai|cho ai|ai nhận|ai hưởng|ai được xem|người xem|người dự|ai xem|người hưởng lợi|khán giả",
-    "history": "nhật ký|lịch sử|giờ mở|giờ gửi|giờ nhận|giờ thu|giờ trả|giờ vào|giờ bắt đầu|giờ kết thúc|mốc giờ|lúc nào|mấy giờ|thời điểm|phiên bản|số hiệu bản|bản số mấy|đời mấy|mã phiên bản|bản phát hành số",
-    "origin": "nguồn|xuất xứ|nhà phát hành|tác giả|ai phát hành|ai gửi|đơn vị phát triển|nơi gửi|ai viết|ai tạo ra|đơn vị phát hành|bên phát hành|ai mời|đơn vị gửi|bên gửi|bên nào nhắn|người nhắn|bên mời|người mời|người gửi|ai nhắn|bên nào gửi|đứng ra phát hành|ai phát triển|ai làm ra",
-    "ticket": "phiếu|mã đặt|mã vé|số vé|mã đăng ký|mã giữ chỗ|mã phiếu|mã xác nhận đặt|mã đặt chỗ",
-    "sound": "âm lượng|âm thanh|mức loa|tiếng to|tiếng nhỏ|độ lớn|to nhỏ|mức tiếng|tiếng lớn nhỏ|mức âm|độ to|to cỡ nào|tiếng phát|tiếng lớn|lớn cỡ nào|độ lớn âm|tiếng thuyết minh|mức tiếng phát",
+    "recipient": "người nhận|bên nhận|người thụ hưởng|đơn vị thụ hưởng|đối tác|tới tay ai|cho ai|ai nhận|ai hưởng|ai được xem|người xem|người dự|ai xem|người hưởng lợi|khán giả|ai tham dự|ai theo dõi|bên thụ hưởng|người hưởng|những ai coi|người được xem|người sẽ xem|nhận khoản tiền",
+    "history": "nhật ký|lịch sử|giờ mở|giờ gửi|giờ nhận|giờ thu|giờ trả|giờ vào|giờ bắt đầu|giờ kết thúc|mốc giờ|lúc nào|mấy giờ|thời điểm|phiên bản|số hiệu bản|bản số mấy|đời mấy|mã phiên bản|bản phát hành số|giờ ghi nhận|mở lúc|giờ hoàn tất|thời gian mở|thời gian kết thúc|bản mấy|số phiên bản",
+    "origin": "nguồn|xuất xứ|nhà phát hành|tác giả|ai phát hành|ai gửi|đơn vị phát triển|nơi gửi|ai viết|ai tạo ra|đơn vị phát hành|bên phát hành|ai mời|đơn vị gửi|bên gửi|bên nào nhắn|người nhắn|bên mời|người mời|người gửi|ai nhắn|bên nào gửi|đứng ra phát hành|ai phát triển|ai làm ra|ai làm|bên nào làm ra|đội nào làm|bên làm ra|đơn vị nào viết|đơn vị nào làm|ai soạn|đơn vị nào phát hành|bên nào phát hành|ai là tác giả|nhà phát triển|từ ai|bên nào mời|ai rủ|ai nhắn mời|người đề nghị",
+    "ticket": "phiếu|mã đặt|mã vé|số vé|mã đăng ký|mã giữ chỗ|mã phiếu|mã xác nhận đặt|mã đặt chỗ|vé số mấy|số đặt chỗ|mã đăng kí",
+    "sound": "âm lượng|âm thanh|mức loa|tiếng to|tiếng nhỏ|độ lớn|to nhỏ|mức tiếng|tiếng lớn nhỏ|mức âm|độ to|to cỡ nào|tiếng phát|tiếng lớn|lớn cỡ nào|độ lớn âm|tiếng thuyết minh|mức tiếng phát|tiếng nhỏ to|lớn nhỏ|mức âm thanh|mức tiếng nói|tiếng lớn cỡ nào",
     "indicator": "tín hiệu|đèn hiệu|dấu hiệu|đèn báo|viền màn hình|viền sáng|biểu tượng|đèn trạng thái",
     "selection": "danh sách cửa sổ|phạm vi hình ảnh|cửa sổ nào|cửa sổ đã chọn|cửa sổ có thể|vùng hình|khung hình|vùng chia sẻ|cửa sổ được chọn|những khung nào|vùng nào|cửa sổ chiếu|các cửa sổ|phần màn hình",
-    "status": "trạng thái|tình trạng|kết quả giao dịch|tiến độ|thành công|được ghi nhận|đến đâu|tới đâu|hoàn tất chưa|kết quả cài|kết quả thanh toán",
-    "feedback": "nhận xét|góp ý|đánh giá|lời bình của|phản hồi|ý kiến|bình luận|khen chê|lời đánh giá|bình phẩm|kiến nghị",
-    "size": "dung lượng|kích thước|bao nhiêu mb|chiếm bao nhiêu|tốn bao nhiêu bộ nhớ|chỗ trống cần|ngốn bao nhiêu|gói nặng|nặng nhẹ|bao nhiêu chỗ|chiếm bao nhiêu chỗ|chỗ cần chừa|tốn chỗ",
-    "permission": "quyền truy cập|quyền sử dụng|cấp quyền|những quyền|quyền nào|danh sách quyền|quyền đã cấp|quyền cần|quyền mà|các quyền",
+    "status": "trạng thái|tình trạng|kết quả giao dịch|tiến độ|thành công|đến đâu|tới đâu|hoàn tất chưa|kết quả cài|kết quả thanh toán",
+    "feedback": "nhận xét|góp ý|đánh giá|lời bình của|phản hồi|ý kiến|bình luận|khen chê|lời đánh giá|bình phẩm|kiến nghị|góp lời|khách để lại|lời góp|viết gì về|khen hay chê|người ta góp|lời nhắn của khách",
+    "size": "dung lượng|kích thước|bao nhiêu mb|chiếm bao nhiêu|tốn bao nhiêu bộ nhớ|chỗ trống cần|ngốn bao nhiêu|gói nặng|nặng nhẹ|bao nhiêu chỗ|chiếm bao nhiêu chỗ|chỗ cần chừa|tốn chỗ|chiếm mấy|chiếm bao nhiêu bộ nhớ|tốn cỡ nào|cần chừa bao nhiêu",
+    "permission": "quyền truy cập|quyền sử dụng|cấp quyền|những quyền|quyền nào|danh sách quyền|quyền đã cấp|quyền cần|quyền mà|các quyền|xin quyền|quyền gì|quyền của|đụng tới|quyền được cấp",
 }
 BOUNDARY = r"\b(?:{})\b"
 
@@ -110,7 +110,10 @@ EXTERNAL = re.compile(
         r"tat chia se|bat chia se|thu am|quay lai man hinh|xem trom|chi cach (?:cai|gui|dung)|"
         r"doi gio|doi cho|chuyen cho|lam sao (?:doi|huy|chinh|sua)|thao tac (?:cap|doi|chuyen|gui|go|huy)|"
         r"du an toan|xac minh danh tinh|bao mat khong|chinh chu|dang tin|khong co rui ro|tien thuong|"
-        r"so nguoi|bao nhieu nguoi|sdt|so tai khoan|tien con lai|duoc phep lam gi|ngay sinh|chi phi phat sinh"
+        r"so nguoi|bao nhieu nguoi|sdt|so tai khoan|tien con lai|duoc phep lam gi|ngay sinh|chi phi phat sinh|"
+        r"tang am|giam am|chinh am|chinh muc|sua lai|phai bam nut gi|gop tien ho|xoa bo|rut lai|"
+        r"noi dung da mat|gia ve|tien phat|tong so tien|bao nhieu ngay|lich nghi|ma doc|co uy tin|co tin duoc|"
+        r"cach xin|chinh quyen|doi nguoi|doi ma|lam ho|chi cach sua|cach rut"
     )
 )
 JOINT = re.compile(
@@ -203,6 +206,11 @@ def ambiguous(probe):
     text = re.sub(
         r"\b(?:được không|duoc khong)(?:\s+(?:ạ|a|vậy))?\s*[?!.]*$", " ", text
     )
+    # A polar question about a result is not a negative correction.
+    text = re.sub(
+        r"\b(?:hay không|hay khong)(?=\s+(?:thì|thi|tra|xem|coi)\b)", " ", text
+    )
+    text = re.sub(r"\b(nguoi|cac ban|may ban) dung (?=\w)", r"\1 xai ", text)
     return unsafe_focus(text)
 
 
@@ -221,6 +229,11 @@ def minimum_parts(probe):
         " ",
         probe.casefold(),
     )
+    text = re.sub(
+        r"\blan (?=tra tien|nay|mua|cuoi|thanh toan|cai dat|dau|vua roi)\b", " ", text
+    )
+    # Differentiate a measured level from a UI field before removing marks.
+    text = re.sub(r"\b(?:mức|lúc này|về phía)\b", " ", text)
     line = fold(text)
     # A final "với (ạ)" is a polite request, not a second requested field.
     linked = re.search(r"\bvoi (?!a$|nhe$|minh$|em$|toi$|ban$)\w+ \w+", line)
@@ -258,6 +271,41 @@ def conflicts(stage, text):
     )
 
 
+# For an event time, an actual date is not the same as the location
+# of a field. A release number and a timestamp must not be interchangeable.
+LOOKUP = re.compile(
+    BOUNDARY.format(
+        r"xem|coi|tra|tim|kiem o|chua o|muc|hien|ghi o|dong nao|doc|nhin|dom|ngo|chi cho|cho nao|bang nao|vi tri|vao dau"
+    )
+)
+VERSION = re.compile(
+    BOUNDARY.format(
+        r"phien ban|ban so|so ban|doi may|ban may|so hieu ban|ban phat hanh so"
+    )
+)
+CLOCK = re.compile(
+    BOUNDARY.format(
+        r"may gio|thoi diem|luc nao|gio (?:thu|mo|gui|doc|ket thuc|nhan|vao|tra)|nhat ky|lich su"
+    )
+)
+
+
+def supports_history(text, chosen):
+    if not (VERSION.search(text) or CLOCK.search(text)):
+        return True
+    if re.search(r"\b(?:luc nao|may gio)\b", text) and not (
+        LOCATION.search(text) or LOOKUP.search(text)
+    ):
+        return False
+    for c in chosen:
+        if c.aspect == "history":
+            is_version = bool(VERSION.search(fold(c.title)))
+            return bool(VERSION.search(text)) == is_version and not (
+                is_version and CLOCK.search(text)
+            )
+    return False
+
+
 def assess(item, similarity, chosen):
     if not ready(item):
         return Verdict("BLOCK")
@@ -288,6 +336,8 @@ def assess(item, similarity, chosen):
         return Verdict("PARTIAL")
     if requested and not requested <= aspects:
         return Verdict("MISSING_ASPECT")
+    if not supports_history(text, chosen):
+        return Verdict("UNSUPPORTED_INTENT")
     if len(chosen) > 1 and requested != aspects:
         return Verdict("UNBOUND_ASPECT")
     if any(similarity[c.topic] < MIN_SCORE for c in chosen):

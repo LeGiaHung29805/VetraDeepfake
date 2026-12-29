@@ -462,3 +462,31 @@ def test_misleading_heading_is_not_a_source():
     )
     with pytest.raises(ValueError, match="UNSUPPORTED_TITLE"):
         message(item, refs(item.pool[:5]))
+
+
+def test_distinguish_history_from_unrelated_time_or_version():
+    assert decide("Họ tan tầm lúc nào?", [1]).reason == "UNSUPPORTED_INTENT"
+    assert decide("Tôi cần xem phiên bản.", [1]).reason == "UNSUPPORTED_INTENT"
+    assert decide("Muốn xem giờ mở thì coi đâu?", [1]).topics
+    assert gate.requested_aspects("Bên nào làm ra chương trình đó?") == {"origin"}
+
+
+def test_quantity_and_history_are_not_second_inquiries():
+    assert gate.minimum_parts("Âm phát tới mức nào, tra mục nào?") == 1
+    assert gate.minimum_parts("Minh xem tinh trang lan mua do o dau?") == 1
+    assert gate.minimum_parts("Xem ca trang thai lan so ve.") == 2
+    assert not gate.ambiguous("Muon coi co thanh cong hay khong thi tim muc nao?")
+    assert gate.ambiguous("Đừng tìm hộ hay không thì cứ đưa mã.")
+    assert gate.ambiguous("Dung xem phiếu, đổi sang tên.")
+
+
+def test_lexical_hints_contain_no_topic_ids_and_never_grant_authority():
+    from .evidence007.study import message, refs
+    from .provider import decode
+
+    item = view("Tôi tra bên nhận và số phiếu.")
+    opts = refs(item.pool[1:])
+    envelope = decode(message(item, opts))
+    data = decode(envelope["contents"][0]["parts"][0]["text"].encode())
+    assert [opts[k].topic for k in data["lexical_hints"]] == ["x5"]
+    assert not gate.assess(item, scores(item), (item.pool[-1],)).topics
