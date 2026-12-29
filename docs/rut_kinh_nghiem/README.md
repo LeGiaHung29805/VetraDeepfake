@@ -1,5 +1,11 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 29/12/2026 · Giữ nguyên đề xuất, phân biệt xem với sửa
+
+[Kiểm chứng M010 và M089](../../reports/vee-007-screen.md). Có đủ nguồn trong top 5 vẫn có thể thiếu một mã khi model chọn. Nếu câu cần người xem và mốc giờ, kiểm đủ hai ý trước khi hiển thị. Đuôi chỉ nơi xem tên có thể thuộc cùng chủ thể. Không bỏ đuôi có yêu cầu mới. Câu sửa giờ cần từ chối dù có thẻ lịch sử. Đối chiếu giai đoạn, sự kiện và cụm có dấu trước khi gộp từ, tránh đọc nhầm “theo dõi” thành thao tác đổi. Trên Q, lọc lại sửa được ba ca mà không đổi đề xuất. Không dùng số sau sửa thay số chạy thật.
+
+Khi 429, chốt cả mã lỗi và lượng phí chưa biết. Đối chiếu biên nhận đầu kỳ trước khi chỉ gửi phần còn thiếu. Tách khởi tạo PostgreSQL cho các bộ kiểm trình duyệt và backend để tránh tranh chấp. Khi kiểm đường nối phải thử câu hỏi tại API hồ sơ. Thẻ an toàn và trace có sẵn vẫn chưa chứng minh hồ sơ gọi được bộ chọn nguồn.
+
 ## 29/12/2026 · Vee từ chối nhầm do bỏ dấu quá sớm
 
 [Bằng chứng 007](../../reports/vee-007-evidence.md). Trên U, Dense có đủ nguồn trong top 5 cho 72/72 câu, Flash-Lite đề xuất đúng 71 nhưng chỉ 60 câu được trích đủ. Tám câu trong một nhóm bị nhầm danh từ với lệnh hủy. Phân biệt danh từ và mệnh lệnh ở cả hai bước xét thao tác. Giữ dấu để đọc câu, kiểm tra lần nữa khi câu có cả ý tra lẫn ý sửa. W009 và W110 bỏ qua ý sau liên từ “cùng”. Kiểm tra cả khi “cùng” chỉ một ngữ cảnh chung. Ở X, cần thêm một câu trả đúng để đạt Recall. Kiểm tra đuôi hỏi vị trí, yêu cầu tra thời điểm và chủ thể mới trước khi trích thẻ. Tám lỗi Y đến từ một nhóm khi tên cây bị hiểu nhầm thành từ nối. Kiểm cụm xuất hiện trên nhiều tiêu đề trước khi đếm vế. Trên Z, đã giảm số câu chặn nhầm 28 → 8. Khi có dấu, nhận biết từ chỉ nhận xét khác với giá vé. Khi không dấu, nhận biết động từ mô tả người từng sử dụng nhờ các từ đi cùng. Tách quyền đang xin với quyền đã cấp. Trên M, hai bộ lọc cùng dùng một đề xuất cho từng câu, bản mới đúng thêm 7 và sai thêm 0. Khi lần lượt bỏ từng nhóm nguồn, 9/9 phần còn lại đạt cả hai nhóm ngưỡng. Một đề xuất thiếu thẻ thứ hai và một đuôi hỏi tên bị tính thừa. Báo cả hai chiều và mẫu số. Chỉ một từ chối nhầm nữa với cùng 45 lần đúng sẽ khiến Precision từ chối xuống 93,75%. S077 trả lựa chọn không hợp lệ, S082 qua mốc dự phòng dù HTTP còn kịp. Cả hai tính là lỗi, không gọi bù.

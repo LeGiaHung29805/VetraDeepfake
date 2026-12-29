@@ -191,6 +191,10 @@
     "count": 6,
     "keys": "fbb36ce88c22c2d3734ac65467bb4047465c752a2a07c1f19ec7bbdcffdb3e24"
   },
+  "backend/tests/test_vee_screen_pipeline.py": {
+    "count": 4,
+    "keys": "5dd0b5ddb53f7a241013b66aba47e81fc4a46f03aefe56c7b867f161c983e44a"
+  },
   "backend/tests/test_vee_session_api.py": {
     "count": 13,
     "keys": "014a0dd01586931aba3013562508dc714ef411bb438936a17c4f7e195a0453eb"
@@ -246,6 +250,14 @@
   "scripts/vee_context/test_retrieval.py": {
     "count": 13,
     "keys": "be24c05388a4f21aa9b023398a46578ec1e4fc3805fd65759e1906bfe80f5099"
+  },
+  "scripts/vee_context/test_screen_evidence.py": {
+    "count": 135,
+    "keys": "41568e49c28fa65355624b482defaf1cc6a7c71329abeb056b2f4ac4f5a0ed5d"
+  },
+  "scripts/vee_context/test_screen_read_only.py": {
+    "count": 293,
+    "keys": "6eb3a9490bc0cd1cd33658c6fa0b8d099bba0cdef904773f49fecd03d8827ab0"
   },
   "tests/contracts/test_analysis_api.py": {
     "count": 1,

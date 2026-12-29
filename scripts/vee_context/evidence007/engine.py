@@ -22,7 +22,7 @@ from ..provider import (
 )
 from ..retrieve import cosine, reranked, search_text
 from . import gate, screen_context
-from .study import LIMIT, message, passages, permit, refs
+from .study import LIMIT, PREVIOUS_FILTER, message, passages, permit, refs, require_open
 from .views import project
 
 
@@ -46,6 +46,7 @@ class Runner:
         is_vector = step == "EMB"
         purpose = "embed" if is_vector else "generate"
         model = EMBED if is_vector else LITE
+        require_open(self.plan["run"].removeprefix("guard-"))
         permit(self.root, purpose)
         wire = wire_id(step, body) if is_vector else wire_key(LITE, body)
         task = digest([self.plan["run"], ref, step])
@@ -188,8 +189,8 @@ class Runner:
         record["raw"] = [c.topic for c in proposed]
         # Both filters see the same live proposal. The previous version is
         # a counterfactual only. Never display it or send the request twice.
-        previous, verdict = screen_context.paired(item, similarity, proposed)
-        record["filter_p"] = previous.reason
+        previous, verdict = screen_context.checked(item, similarity, proposed)
+        record[PREVIOUS_FILTER] = previous.reason
         if not open_view():
             return
         lines = gate.render(item, verdict, *live())

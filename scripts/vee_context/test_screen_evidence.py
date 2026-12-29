@@ -408,3 +408,41 @@ def test_unknown_time_source_never_inherits_an_event_from_the_stage(stage):
     )
     assert "history" not in envelope(altered)
     assert not evaluate(altered, "history").topics
+
+
+def test_every_published_cohort_is_closed_to_new_reservations(tmp_path):
+    from .evidence007 import engine, public
+
+    assert public.SIZES.keys() <= study.PARENTS.keys()
+    for key in public.SIZES:
+        with pytest.raises(ValueError, match="CLOSED_COHORT"):
+            study.manifest(key)
+        # Moving the sealed plan cannot turn it into a fresh reservation.
+        # The guard must run before a journal, policy or client is touched.
+        copied = engine.Runner(tmp_path, {"run": "guard-" + key}, None, None, None)
+        for step in ("EMB", "G3"):
+            with pytest.raises(ValueError, match="CLOSED_COHORT"):
+                copied.request("example", step, b"", io=None)
+    assert not list(tmp_path.iterdir())
+
+
+def test_sealed_directory_stays_readable_but_blocks_external_work(
+    tmp_path, monkeypatch
+):
+    monkeypatch.setattr(study, "HOME", tmp_path)
+    monkeypatch.setattr(study, "ROOT", tmp_path)
+    grants = []
+    monkeypatch.setattr(study, "rights", lambda _, purpose: grants.append(purpose))
+    for path in (tmp_path / "quartz", tmp_path / "separate"):
+        path.mkdir()
+        if path.name == "separate":
+            (path / "closed.json").touch()
+        for grant in ("index", "embed", "generate"):
+            with pytest.raises(ValueError, match="CLOSED_COHORT"):
+                study.permit(path, grant)
+        study.permit(path, "local")
+        study.permit(path, "display")
+    assert grants == ["local", "display"] * 2
+    (tmp_path / "STOP").touch()
+    with pytest.raises(ValueError, match="DENIED"):
+        study.permit(tmp_path, "local")

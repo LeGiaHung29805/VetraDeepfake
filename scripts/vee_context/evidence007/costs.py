@@ -9,7 +9,7 @@ from pathlib import Path
 from ..pairs import require
 
 FILE = Path(__file__).resolve().parents[3] / "reports/vee-007-usage.csv"
-PIN = "eec431ab2a85321efab882b30ac80cb433fbe2e02630648c4a305ce4a5e11543"
+PIN = "1f448a4d1004554e0f343cc499bc41e37e4a3cea21ce8fb62aec8fdaab65ec88"
 # Tenths of a dollar per million tokens. Sum integral units before converting.
 PRICES = {"index": (2, 0), "embed": (2, 0), "lite": (3, 25)}
 # Amounts and tokens cover metered requests only. Never price a missing receipt at $0.

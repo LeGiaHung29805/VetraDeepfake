@@ -1,5 +1,14 @@
 # Tiếp tục train VetraDeepfake
 
+## 29/12/2026 · Vee 007, chia sẻ màn hình và bước nối hồ sơ
+
+[So sánh N đến Q](../../reports/vee-007-screen.md) · `fix/agent-007-screen-evidence` từ `feature/agent-007-evidence-gate` tại `152d0c0`. Q từ chối đúng 44/46 lượt không trả thẻ, phát hiện 44/45 câu thiếu căn cứ, trả đúng 70/72 câu có nguồn, P95 1,562 giây. Ba lỗi Q012, Q042, Q114 đã sửa ngoại tuyến. Giữ riêng kết quả chạy thật 114/117. Cần hai người chấm độc lập trước khi xét nghiệm thu. Chưa merge hay kích hoạt trên hồ sơ.
+
+- Dùng `python -B -m scripts.vee_context.evidence007 --full` từ gốc kho để tính lại [CSV](../../reports/vee-007-evidence.csv). Trên worktree `artifacts/vee008`, thêm `--receipts` để đối chiếu sổ. Dùng `python -B -m scripts.vee_context.evidence007.screen_audit` để so bộ lọc ngoại tuyến. Bản xem cục bộ ở `artifacts/vee-guard007/Vee-007-evidence.zip` chỉ chứa dữ liệu thực hành. Không đưa bản này lên kho.
+- Không phát lại 2.565 ca. Khi có lô mới phải loại 5.956 yêu cầu đã gửi, gồm 485 lượt trước nghiên cứu và 5.471 lượt của 21 lô. P081 là 429, chưa biết chi phí. 54 ca chưa gửi sau P081 đã hoàn tất, không còn lượt chờ. Mỗi lượt mới cần kế hoạch và hạn mức riêng.
+- Đã kiểm bốn hồ sơ từ upload đến trace 008 cùng ba hồ sơ nhận 117 câu qua `context-preview`. Chưa có đường gọi RAG 007 từ hồ sơ. Bước nối đầu tiên là tách ý hỏi chỉ đọc, kiểm chủ hồ sơ, phiên bản, PAUSE và Q11 rồi kiểm nguồn, quyền và thời hạn trước khi gọi. Không dùng K35 để đoán giai đoạn. Giữ P1 và Rule độc lập.
+- Danh mục CI bổ sung ba tệp, 432 ca. Giữ nguyên 1.725 ca đã khóa. D10 cần người duyệt độc lập cho thay đổi danh mục.
+
 ## 29/12/2026 · Vee 007, kiểm tra căn cứ trước khi trả lời
 
 [So sánh M với V2 và các bộ lọc](../../reports/vee-007-evidence.md) · `feature/agent-007-evidence-gate` dựa trên `2b9b695`. Đã khóa 17 lô DEV_ONLY trong `artifacts/vee-guard007` ở worktree `artifacts/vee008`. Không phát lại 2.025 ca. Chạy `python -m scripts.vee_context.evidence007 --full` để đối chiếu [kết quả](../../reports/vee-007-evidence.csv) và [chi phí](../../reports/vee-007-usage.csv) mà không gọi AI. Thêm `--receipts` trên máy giữ sổ. Đợt sau phải loại cả 4.320 yêu cầu mới và 485 yêu cầu cũ. Tập M có Precision trả lời 100,0%, Recall 97,22%, P95 1,517 giây. Khi tính trên quyết định từ chối, Precision 95,74% và Recall 100,0%. Bộ lọc Z và M dùng cùng đề xuất trên M. Hai câu cần xử lý tiếp là M010 và M089. Chỉ đánh giá thay đổi bằng tập mới. Dùng trang chỉ đọc `http://127.0.0.1:8880/#mapping/errors` khi máy đang phục vụ. Tại worktree Codex có thể dùng `python -B artifacts/vee-guard007/server.py` nếu máy chủ đã dừng và còn thời hạn cấp quyền. Giữ V2 trên hồ sơ thật. Cần kho đủ quyền, bộ kín do hai người chấm, đối chiếu người xem và review D10 độc lập. Chưa mở C4 qua HTTP hay giao diện sản phẩm.

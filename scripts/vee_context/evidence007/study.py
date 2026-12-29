@@ -187,6 +187,7 @@ COHORTS = {
     ),
 }
 PARENTS = {
+    "quartz": "bdb7bf6f873bcaac31596522b162b5e5135d77b1c6754311310f8db0ee5ed0e4",
     "proof": "3d467e1592219692ff9b411a361048c94260dae15e2f93696e6ab2285d52145b",
     "observation": "3e4fd948c3ea3a359bce2358346967a990a4a373f3f45dc25bd5406a0710f761",
     "narration": "593f101172529c997340c385071885c2994d449e2c4542ef2d1e688acdfcb5b1",
@@ -209,6 +210,12 @@ PARENTS = {
     "dev": "dfcdce8ee4e6258a43db51f1181b3ef916c908399d172f8ae1537638dc106c89",
 }
 LIMIT = 2.88
+PREVIOUS_FILTER = "filter_q"
+
+
+def require_open(name):
+    """Closed cohorts are readable for audit, never eligible for new reservations."""
+    require(name not in PARENTS, "CLOSED_COHORT")
 
 
 def permit(root, purpose):
@@ -220,6 +227,9 @@ def permit(root, purpose):
         ),
         "DENIED",
     )
+    if purpose in {"embed", "generate", "index"}:
+        require_open(root.name)
+        require(not (root / "closed.json").exists(), "CLOSED_COHORT")
     rights(POLICY, purpose)
 
 
@@ -409,7 +419,8 @@ def implementation():
 
 
 def manifest(name):
-    require(name == "quartz", "CLOSED_COHORT")
+    require_open(name)
+    require(name in COHORTS and name == next(reversed(COHORTS)), "CLOSED_COHORT")
     kb, batches = inputs(name)
     n, budget, q, src, gold = COHORTS[name]
     parents = list(COHORTS)[: list(COHORTS).index(name)]
@@ -466,7 +477,7 @@ def manifest(name):
         "criteria": {
             "target_group": "screen",
             "diagnostics": ["before", "preparing", "done", "leave-one-source-out"],
-            "comparison": "same proposal and shortlist, P versus event and title checks",
+            "comparison": "same proposal and shortlist, Q versus location and clock edits",
             "precision": 0.95,
             "refusal_precision": 0.95,
             "refusal_recall": 0.90,
@@ -476,7 +487,7 @@ def manifest(name):
             "recall": 0.90,
             "p95_ms_lt": 3000,
             "denominator": "exact set per query; all positives including errors; all delivered cards",
-            "paired": ["v2", "accents", "raw_g3", "filter_p", "guarded"],
+            "paired": ["v2", "accents", "raw_g3", PREVIOUS_FILTER, "guarded"],
             "stops": "separate, no API allowed",
         },
     }

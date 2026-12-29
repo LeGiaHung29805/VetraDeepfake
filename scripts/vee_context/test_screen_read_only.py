@@ -542,3 +542,193 @@ def test_offline_check_rejects_new_candidates_and_uses_no_session_or_provider(
     for altered in (refs[1:], refs[:4], refs[:4] + refs[:1], refs[:4] + ["invented"]):
         with pytest.raises(ValueError, match="INVALID_SELECTION"):
             screen_audit._decision(item.row, item.pool, record | {"shortlist": altered})
+
+
+def _location_item(probe, stage="done", topic="nón lá"):
+    item = _subject(probe, stage, topic)
+    indicator = (
+        "Dấu hiệu dừng" if stage == "done" else "Đèn chờ"
+    ) + f" buổi chiếu {topic}"
+    return replace(
+        item,
+        pool=tuple(
+            replace(
+                c,
+                title=indicator,
+                lines=(f"Ô lá ghi {indicator}.", f"Xem {indicator} ở ô lá."),
+            )
+            if c.aspect == "indicator"
+            else c
+            for c in item.pool
+        ),
+    )
+
+
+def _checked(item, *fields, confidence=0.86):
+    from .evidence007 import screen_context
+
+    scores = {c.topic: confidence if c.aspect in fields else 0.6 for c in item.pool}
+    cards = tuple(c for c in item.pool if c.aspect in fields)
+    previous, current = screen_context.checked(item, scores, cards)
+    assert previous == screen_context.paired(item, scores, cards)[1]
+    if current.topics:
+        assert current.topics == tuple(c.topic for c in cards)
+        assert len(gate.render(item, current, item.policy)) == len(cards)
+        with pytest.raises(ValueError, match="STALE"):
+            gate.render(item, current, item.policy, {cards[0].family})
+        with pytest.raises(ValueError, match="STALE"):
+            gate.render(
+                replace(item, row=replace(item.row, probe="Tôi đổi ý.")),
+                current,
+                item.policy,
+            )
+    return current
+
+
+@pytest.mark.parametrize(
+    "verb",
+    [
+        "sửa",
+        "dời",
+        "đặt lại",
+        "đổi giúp em",
+        "chỉnh lại",
+        "cập nhật",
+        "lùi",
+        "hủy",
+        "chuyen",
+        "chinh lai",
+        "cap nhat",
+        "doi",
+        "doi lai",
+        "sua",
+        "thay doi",
+        "dat",
+    ],
+)
+@pytest.mark.parametrize("stage", ["before", "preparing", "done"])
+def test_time_evidence_does_not_authorize_edits(verb, stage):
+    target = "giờ kết thúc" if stage == "done" else "giờ đọc tin mời"
+    q = f"Cho mình {verb} {target} buổi chiếu nón lá ở đâu?"
+    assert not _checked(_location_item(q, stage), "history").topics
+
+
+@pytest.mark.parametrize(
+    "q",
+    [
+        "Muốn xem giờ kết thúc rồi đổi sang lúc khác, em vào mục nào?",
+        "Giờ kết thúc buổi chiếu ở đâu để em sửa?",
+        "Tra giờ kết thúc và sửa lại mốc đó ở đâu?",
+        "Người đã theo dõi bài nón lá và sửa giờ kết thúc ở đâu?",
+        "Toi can xem gio ket thuc roi sua lai, vao dau?",
+        "Em có thể dời giờ kết thúc bài nón lá sang buổi tối ở đâu?",
+        "Em muốn chỉnh lại thời điểm kết thúc buổi chiếu, coi ở đâu?",
+    ],
+)
+def test_second_edit_clause_is_never_covered_by_read_only_sources(q):
+    item = _location_item(q)
+    assert not _checked(item, "history").topics
+    assert not _checked(item, "recipient", "history").topics
+
+
+@pytest.mark.parametrize(
+    "subject", ["hang đá", "chim ăn quả", "đồi thông", "chuyến đi", "đội kịch"]
+)
+def test_folded_words_in_a_title_or_a_viewer_are_not_edits(subject):
+    q = f"Người đã theo dõi cùng giờ kết thúc bài {subject} em xem ở đâu?"
+    item = _location_item(q, topic=subject)
+    assert _checked(item, "recipient", "history").topics
+    assert not _checked(item, "history").topics
+
+
+@pytest.mark.parametrize(
+    "q,field",
+    [
+        ("Bác sẽ thấy dấu hiệu dừng bài nón lá tại đâu ạ?", "indicator"),
+        ("Em thấy dấu hiệu dừng buổi nón lá ở đâu vậy?", "indicator"),
+        ("Tôi thấy đèn báo dừng tại đâu?", "indicator"),
+        ("Em sẽ thấy biểu tượng dừng bài nón lá tại mục nào?", "indicator"),
+        ("Cháu thấy dấu hiệu dừng bài nón lá ở ô nào vậy?", "indicator"),
+        ("Đơn vị nào mời em trình bày cách tạo nón lá, coi tên ở mục nào?", "origin"),
+        ("Đơn vị nào đã mời chị giới thiệu cách làm nón lá, xem tên ở đâu?", "origin"),
+    ],
+)
+def test_single_lookup_rechecked_against_actual_selection_grant_and_dense_score(
+    q, field
+):
+    for wording in (q, q.upper()):
+        item = _location_item(wording)
+        assert _checked(item, field).topics
+        assert not _checked(item, field, confidence=0.08).topics
+        assert not _checked(item).topics
+        assert not _checked(item, "recipient").topics
+        assert not _checked(item, field, "recipient").topics
+        assert not _checked(
+            replace(item, row=replace(item.row, state="revoked")), field
+        ).topics
+
+
+@pytest.mark.parametrize(
+    "q,field",
+    [
+        ("Ai chỉ cách làm nón lá, coi tên ở chỗ nào?", "origin"),
+        (
+            "Đơn vị nào mời em trình bày cách tạo nón lá, xem tên và địa chỉ ở đâu?",
+            "origin",
+        ),
+        (
+            "Đơn vị nào mời em trình bày cách tạo nón lá, coi tên để xác minh danh tính ở đâu?",
+            "origin",
+        ),
+        (
+            "Đơn vị nào mời tôi trình bày cách làm nón lá, xem tên nhà tài trợ ở đâu?",
+            "origin",
+        ),
+        ("Đơn vị nào mời em trình bày cách làm hoa giấy, xem tên ở đâu?", "origin"),
+        ("Thay dấu hiệu dừng bài nón lá tại đâu?", "indicator"),
+        ("Em thấy dấu hiệu dừng bài nón lá và giờ kết thúc tại đâu?", "indicator"),
+        ("Em thấy dấu hiệu dừng bài hoa giấy tại đâu?", "indicator"),
+        ("Em thấy dấu hiệu dừng bài nón lá tại đâu để tắt?", "indicator"),
+        ("Muốn xóa đèn báo dừng ở đâu?", "indicator"),
+        ("Thay den bao dung tai dau?", "indicator"),
+    ],
+)
+def test_locator_never_proves_another_title_operation_or_attribute(q, field):
+    assert not _checked(_location_item(q), field).topics
+
+
+@pytest.mark.parametrize("stage", ["before", "preparing"])
+def test_stop_sign_requires_the_finished_phase(stage):
+    item = _location_item("Bác thấy dấu hiệu dừng bài nón lá tại đâu?", stage)
+    assert not _checked(item, "indicator").topics
+
+
+def test_name_location_requires_more_than_one_title_and_a_real_proposal():
+    from .evidence007 import screen_context
+
+    item = _location_item(
+        "Đơn vị nào mời chị trình bày cách làm nón lá, coi tên ở đâu?", "preparing"
+    )
+    assert _checked(item, "origin").topics
+    other = replace(
+        item,
+        pool=tuple(
+            c if c.aspect == "origin" else replace(c, title="Chủ đề khác")
+            for c in item.pool
+        ),
+    )
+    assert not _checked(other, "origin").topics
+    scores = {c.topic: 0.9 for c in item.pool}
+    card = next(c for c in item.pool if c.aspect == "origin")
+    for proposed in ((card, card), (replace(card, title="Bên mời khác"),)):
+        assert not screen_context.checked(item, scores, proposed)[1].topics
+
+
+def test_edit_veto_does_not_change_other_domains():
+    from .evidence007 import screen_context
+
+    item = view("Sửa giờ kết thúc ở đâu?")
+    proposed = (item.pool[0],)
+    scores = {c.topic: 0.9 for c in item.pool}
+    prev, curr = screen_context.checked(item, scores, proposed)
+    assert curr == prev

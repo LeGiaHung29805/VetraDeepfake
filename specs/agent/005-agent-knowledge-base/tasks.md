@@ -1,5 +1,7 @@
 # 005 · Công việc sau duyệt
 
+**29/12/2026 · T005-4, RAG-T4.** [Kiểm tra chia sẻ màn hình](../../../reports/vee-007-screen.md) trên chín giao diện tổng hợp mới của Q. Dense có đủ nguồn cho 68/72 câu trong top 3 và 72/72 trong top 5. Kiểm bộ mã sau khi chọn, không lấy thêm nguồn để bù ý thiếu. Kho phát hành chỉ có K35 và K39 cho nhánh này. Muốn nối vào hồ sơ cần lấy giai đoạn đã xác nhận từ Q11, xác định đúng ứng dụng, có thẻ được phép cho nội dung hỏi và hỗ trợ tập ứng viên nhỏ. Chưa thay release hay mở quyền gọi provider.
+
 **29/12/2026 · T005-4, RAG-T4.** [Đối chiếu V2, Dense và Flash-Lite](../../../reports/vee-007-evidence.md) trên kho giáo dục tổng hợp. Tập M có 72/72 câu đủ thẻ trong top 5, 70/72 câu trả đúng trọn bộ. Đã tách hạng Dense, đề xuất, chặn, lỗi và dừng trước API. Giữ bộ chọn và điều kiện cấp quyền 005 hiện tại. Cần đánh giá trên tập kín và nguồn được duyệt trước khi xét M005.
 
 **Bổ sung T005-4 và RAG-T4** · [So BM25, Dense, RRF, ba cách chia đoạn và hai kho](../../../reports/vee-v1.md) đã xong trên dữ liệu giáo dục. [Bảng nguồn](../../../reports/vee-v1-sources.csv) chỉ ghi nhận AI rà soát cho bản thử. Chưa thay thế sổ duyệt quyền phát hành hoặc bộ chọn hồ sơ.

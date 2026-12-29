@@ -1,5 +1,7 @@
 # Vee 007 · Khi nào đủ căn cứ để trả lời?
 
+**Cập nhật ngày 29/12/2026.** [Hai lỗi chia sẻ màn hình và đường nối hồ sơ](vee-007-screen.md) trình bày N, O, P và Q. Số đo dưới đây thuộc các lô đến M. Tệp CSV hiện có thêm 540 ca, cột `unknown_cost` trong sổ token tách lượt thiếu thông tin phí. Không gộp các phiên bản để tính ngưỡng.
+
 **29/12/2026 · DEV_ONLY.** M đạt cả hai nhóm ngưỡng trên tập mới. Vee trả đúng 70 câu, từ chối đúng 45 câu, từ chối nhầm 2 câu và giữ nguyên 18 ca dừng trước API. W, X, Y, Z và M dùng các câu hỏi và thẻ riêng. Mỗi tập so hai bộ lọc trên cùng đề xuất. Không gộp điểm qua các lần sửa. Kết quả chỉ đánh giá chọn nguồn và từ chối trên thẻ giáo dục tổng hợp. V2 trên hồ sơ thật giữ nguyên.
 
 | Tập | Precision trả lời | Recall trả lời | Precision từ chối | Recall từ chối | P95 |

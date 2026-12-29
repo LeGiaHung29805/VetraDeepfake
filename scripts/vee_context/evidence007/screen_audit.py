@@ -15,7 +15,7 @@ from ..retrieve import make_query
 from . import audit, gate, metrics, screen_context, study
 
 
-def _decision(probe, pool, stored):
+def _decision(probe, pool, stored, *, check=screen_context.paired):
     """No labels, receipts, case numbers or reference answer enter the filter."""
     item = Projection(
         probe,
@@ -36,7 +36,7 @@ def _decision(probe, pool, stored):
         "INVALID_SELECTION",
     )
     proposed = tuple(lookup[k] for k in stored["raw"])
-    previous, current = screen_context.paired(item, stored["dense"], proposed)
+    previous, current = check(item, stored["dense"], proposed)
     lines = gate.render(item, current, item.policy)
     require(
         not current.topics
@@ -49,7 +49,10 @@ def _decision(probe, pool, stored):
 
 
 def compare(name):
-    require(name in {"narration", "observation", "proof"}, "NOT_SCREEN")
+    require(name in {"narration", "observation", "proof", "quartz"}, "NOT_SCREEN")
+    # Keep the earlier diagnostics unchanged. The new pair starts at the
+    # sealed Q decision, without replacing any live score or timing.
+    check = screen_context.checked if name == "quartz" else screen_context.paired
     kb, waves = study.inputs(name)
     table, records, _, _ = audit.sealed(name)
     cases = [q for batch in waves for q in batch]
@@ -68,12 +71,12 @@ def compare(name):
             outcomes.append(info)
             continue
         pool = tuple(c for c in kb if c.view_id == probe.view_id)
-        previous, current = _decision(probe, pool, saved)
-        if name == "proof":
+        previous, current = _decision(probe, pool, saved, check=check)
+        if name in {"proof", "quartz"}:
             require(
                 previous.reason == saved["reason"]
                 and sorted(previous.topics) == sorted(saved["claims"]),
-                "P_DRIFT",
+                "PRIOR_DRIFT",
             )
         # Only after the decision, use the matching counts from the sealed CSV.
         picked = (
@@ -116,6 +119,7 @@ def compare(name):
 if __name__ == "__main__":
     print(
         json.dumps(
-            [compare(k) for k in ("narration", "observation", "proof")], indent=2
+            [compare(k) for k in ("narration", "observation", "proof", "quartz")],
+            indent=2,
         )
     )

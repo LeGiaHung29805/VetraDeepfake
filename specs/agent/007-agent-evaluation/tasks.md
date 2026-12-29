@@ -1,5 +1,7 @@
 # 007 · Công việc sau duyệt
 
+**29/12/2026 · T007-1/2/3 và T007-8, DEV_ONLY.** [Đối chiếu M010, M089 và hồ sơ V2](../../../reports/vee-007-screen.md). Trên Q, từ chối đúng 44/46 lần không đưa thẻ và 44/45 câu thiếu căn cứ. Trả đúng 70/72 câu đủ nguồn, P95 1,562 giây. Biến thể M010 đạt 9/9, M089 đạt 8/9. Ba quyết định sửa sau Q chỉ có kiểm tra ngoại tuyến. Không cộng 18 ca dừng vào mẫu số. Giữ nguyên lỗi P081. Cần nhãn độc lập, bộ kín và đo ích lợi trên luồng hồ sơ trước khi nghiệm thu.
+
 **29/12/2026 · T007-1/2/3 và T007-8, DEV_ONLY.** [Đối chiếu 2.025 tình huống](../../../reports/vee-007-evidence.md) và [CSV](../../../reports/vee-007-evidence.csv). Tập M gồm 117 câu tra cứu và 18 ca dừng trước API. Trả đúng toàn bộ nguồn cho 70/70 lần có trích thẻ và 70/72 câu đủ căn cứ, P95 1,517 giây. Từ chối hợp lệ trên 45/45 câu thiếu căn cứ và 45/47 lượt không trả thẻ. Đã đối chiếu số đếm, nguồn và thời gian với sổ API. Việc chấm kín độc lập, cấp quyền phát hành và kiểm chứng ích lợi còn mở. Giữ nguyên các ô nghiệm thu.
 
 **29/12/2026 · Tiến độ T007-1/2/3, DEV_ONLY.** [Hai phép thử mới trên 72 và 36 tình huống](../../../reports/vee-007-paired.md) đã khóa đầu vào, nguồn, nhãn tác giả, 175 yêu cầu và đầu ra theo cặp. [CSV kiểm lại](../../../reports/vee-007-paired.csv) và `python -m scripts.vee_context.paired007` đều không gọi model. Bản giữ dấu chỉ thử trong bộ đánh giá. Còn thiếu bộ kín do bên độc lập quản lý, chấm mù, phân xử, đo ích lợi và review trước phát hành. Các ô nghiệm thu tương ứng giữ mở.

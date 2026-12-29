@@ -17,6 +17,7 @@ MODEL_METADATA = {
 
 
 PINS = {
+    "quartz": "c1aa2423b75c762389a5821859ffb58e5fcf66efd6a620252a9e9d59b2d65d22",
     "proof": "f1e235cc31692e02f15b200b0c186ed352716b25335d01468038ca429a29ed23",
     "observation": "d21522e2be4de05c2c6e9cb1da2cc126f64b74a540e08250c221642cf446521d",
     "narration": "a99bd94673df77c15f81af6de2f568b746f453e1bf3b6fd2f2de4ee145d55a22",

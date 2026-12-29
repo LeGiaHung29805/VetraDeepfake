@@ -11,7 +11,7 @@ from ..pairs import require
 from .metrics import ARMS, DONE, REFERENCE, summarize
 
 PUBLIC = Path(__file__).resolve().parents[3] / "reports/vee-007-evidence.csv"
-SHA256 = "526af956461141c07e90f746b963388f8c2edf9aecdbeaec7d3528585c37f4fa"
+SHA256 = "aa9385478e69dcfa0b4dc6e06e2b483babca9ae7b08581e1af5629b2848e4e06"
 SIZES = {
     "dev": 3,
     "confirm": 9,
@@ -33,9 +33,11 @@ SIZES = {
     "narration": 9,
     "observation": 9,
     "proof": 9,
+    "quartz": 9,
 }
 REPLICATES = ("alpha", "beta")
 CONFIRMATIONS = {
+    "quartz": "217e304f938e4c3bac91438a2f6061cb3a699c2c4d6724521e4e8304059050e6",
     "proof": "184679a49b2c86867550e7f53bc3c7f854757bdd4f83a10767cb04574fa2c1ef",
     "observation": "bbc5cbdf3e39f962a967715d62fba0609bed0b91e64bc08bcf74ffc737f9858e",
     "narration": "f319427c23b949c01acd68e633fbe4b61bb3cbb504cdf8f2398accfd68cc1097",
