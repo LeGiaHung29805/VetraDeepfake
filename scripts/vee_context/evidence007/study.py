@@ -92,6 +92,13 @@ COHORTS = {
         "425df6560e201404cd0236b1be3c1229348746f754f09ca5a7b459b30be80a39",
         "915fdcf09a76202cd143f54d0137eb526929b0b615136e384f23b7e2ab85a574",
     ),
+    "review": (
+        9,
+        155000,
+        "397330dd9d6c7bc36e8b5896cf9cc0d8aa779010a236ee739f4418a72a7fcf92",
+        "e34e8c60a7a27b1b4175604ed15c1e1bde6411134794566c7aa0afd9f69c7986",
+        "da9845a2cbd22f15ddc1bb1717463bc4b63e3c629dc2b3cc9187cc5ed906e37b",
+    ),
 }
 PARENTS = {
     "alpha": "e15f680ec6f572b5aa5338001adb6e53a8f839cea1e9d0c30daee19f2fa08269",
