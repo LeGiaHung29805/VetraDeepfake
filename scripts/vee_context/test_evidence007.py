@@ -139,7 +139,11 @@ def test_candidate_envelope_never_exposes_case_or_labels():
     request = decode(body)
     assert request["generationConfig"]["maxOutputTokens"] == 64
     selected = request["generationConfig"]["responseJsonSchema"]["properties"]["ids"]
-    assert selected["items"]["enum"] == ["s0", "s1", "s2", "s3", "s4"]
+    assert selected["maxItems"] == 3
+    assert all(
+        c.title.encode() in body and c.lines[0].encode() not in body
+        for c in item.pool[:5]
+    )
     assert "tools" not in request
     assert item.pool[5].lines[0].encode() not in body
 
@@ -184,7 +188,7 @@ def test_owner_thread_and_no_retry(tmp_path, monkeypatch, mismatch):
             opts = decode(decode(body)["contents"][0]["parts"][0]["text"].encode())[
                 "sources"
             ]
-            key = next(o["id"] for o in opts if "người nhận" in o["excerpt"])
+            key = next(o["id"] for o in opts if "người nhận" in o["title"])
             if mismatch:
                 key = "s99"
             reply = dump({"ids": [key]}).decode()
@@ -434,3 +438,27 @@ def test_recording_is_an_operation_but_volume_is_a_field():
     assert gate.ambiguous("Đừng chỉ chỗ ghi âm lượng.")
     assert gate.ambiguous("Dừng, đừng tìm tên người nhận nữa.")
     assert gate.ambiguous("Đừng tra cứu ứng dụng được không ạ?")
+
+
+def test_two_lookup_clauses_are_not_one_even_without_conjunction():
+    assert gate.minimum_parts("Xem ở đâu, chỗ nào có lối ra?") == 2
+    assert decide("Tên bên nhận ở đâu, ô nào ghi giờ tan ca?", [0]).reason == "PARTIAL"
+    assert gate.minimum_parts("Muốn tìm nhật ký tiền thẻ, xem ở đâu?") == 1
+    assert gate.minimum_parts("Mục nào ghi giờ trả tiền, tiện thể hỏi mã đặt?") == 2
+    assert not gate.ambiguous("Người đứng ra phát hành tên gì?")
+    assert gate.requested_aspects("Giờ thu được ghi ở đâu?") == {"history"}
+
+
+def test_misleading_heading_is_not_a_source():
+    from .evidence007.study import message, refs
+
+    item = view()
+    item = replace(
+        item,
+        pool=(
+            replace(item.pool[0], title="Một lời hứa không có trong đoạn"),
+            *item.pool[1:],
+        ),
+    )
+    with pytest.raises(ValueError, match="UNSUPPORTED_TITLE"):
+        message(item, refs(item.pool[:5]))

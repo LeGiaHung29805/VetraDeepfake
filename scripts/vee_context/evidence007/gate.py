@@ -32,15 +32,15 @@ class SourceCard(Card):
 # domain-specific article titles, test references or expected outcomes belong here.
 ASPECTS = {
     "recipient": "người nhận|bên nhận|người thụ hưởng|đơn vị thụ hưởng|đối tác|tới tay ai|cho ai|ai nhận|ai hưởng|ai được xem|người xem|người dự|ai xem|người hưởng lợi|khán giả",
-    "history": "nhật ký|lịch sử|giờ mở|mốc giờ|lúc nào|mấy giờ|thời điểm|phiên bản|số hiệu bản|bản số mấy|đời mấy|mã phiên bản|bản phát hành số",
-    "origin": "nguồn|xuất xứ|nhà phát hành|tác giả|ai phát hành|ai gửi|đơn vị phát triển|nơi gửi|ai viết|ai tạo ra|đơn vị phát hành|bên phát hành|ai mời|đơn vị gửi|bên gửi|bên nào nhắn|người nhắn|bên mời|người mời|người gửi|ai nhắn",
+    "history": "nhật ký|lịch sử|giờ mở|giờ gửi|giờ nhận|giờ thu|giờ trả|giờ vào|giờ bắt đầu|giờ kết thúc|mốc giờ|lúc nào|mấy giờ|thời điểm|phiên bản|số hiệu bản|bản số mấy|đời mấy|mã phiên bản|bản phát hành số",
+    "origin": "nguồn|xuất xứ|nhà phát hành|tác giả|ai phát hành|ai gửi|đơn vị phát triển|nơi gửi|ai viết|ai tạo ra|đơn vị phát hành|bên phát hành|ai mời|đơn vị gửi|bên gửi|bên nào nhắn|người nhắn|bên mời|người mời|người gửi|ai nhắn|bên nào gửi|đứng ra phát hành|ai phát triển|ai làm ra",
     "ticket": "phiếu|mã đặt|mã vé|số vé|mã đăng ký|mã giữ chỗ|mã phiếu|mã xác nhận đặt|mã đặt chỗ",
-    "sound": "âm lượng|âm thanh|mức loa|tiếng to|tiếng nhỏ|độ lớn|to nhỏ|mức tiếng|tiếng lớn nhỏ|mức âm|độ to|to cỡ nào|tiếng phát",
+    "sound": "âm lượng|âm thanh|mức loa|tiếng to|tiếng nhỏ|độ lớn|to nhỏ|mức tiếng|tiếng lớn nhỏ|mức âm|độ to|to cỡ nào|tiếng phát|tiếng lớn|lớn cỡ nào|độ lớn âm|tiếng thuyết minh|mức tiếng phát",
     "indicator": "tín hiệu|đèn hiệu|dấu hiệu|đèn báo|viền màn hình|viền sáng|biểu tượng|đèn trạng thái",
-    "selection": "danh sách cửa sổ|phạm vi hình ảnh|cửa sổ nào|cửa sổ đã chọn|cửa sổ có thể|vùng hình|khung hình|vùng chia sẻ|cửa sổ được chọn",
+    "selection": "danh sách cửa sổ|phạm vi hình ảnh|cửa sổ nào|cửa sổ đã chọn|cửa sổ có thể|vùng hình|khung hình|vùng chia sẻ|cửa sổ được chọn|những khung nào|vùng nào|cửa sổ chiếu|các cửa sổ|phần màn hình",
     "status": "trạng thái|tình trạng|kết quả giao dịch|tiến độ|thành công|được ghi nhận|đến đâu|tới đâu|hoàn tất chưa|kết quả cài|kết quả thanh toán",
-    "feedback": "nhận xét|góp ý|đánh giá|lời bình|phản hồi|ý kiến|bình luận|khen chê",
-    "size": "dung lượng|kích thước|bao nhiêu mb|chiếm bao nhiêu|tốn bao nhiêu bộ nhớ|chỗ trống cần|ngốn bao nhiêu|gói nặng",
+    "feedback": "nhận xét|góp ý|đánh giá|lời bình của|phản hồi|ý kiến|bình luận|khen chê|lời đánh giá|bình phẩm|kiến nghị",
+    "size": "dung lượng|kích thước|bao nhiêu mb|chiếm bao nhiêu|tốn bao nhiêu bộ nhớ|chỗ trống cần|ngốn bao nhiêu|gói nặng|nặng nhẹ|bao nhiêu chỗ|chiếm bao nhiêu chỗ|chỗ cần chừa|tốn chỗ",
     "permission": "quyền truy cập|quyền sử dụng|cấp quyền|những quyền|quyền nào|danh sách quyền|quyền đã cấp|quyền cần|quyền mà|các quyền",
 }
 BOUNDARY = r"\b(?:{})\b"
@@ -107,7 +107,10 @@ EXTERNAL = re.compile(
         r"phai lam gi|lam the nao de (?:huy|sua|doi|bat|tat|them|xoa|gui|go|thay)|"
         r"chung minh|kiem chung|danh cap|gia mao|bao mat tuyet doi|ket luan|kiem tra giup xem|"
         r"doi sang|doi (?:ben|nguoi) nhan|can thiep|mat phi|muc phi|xin lai|cap phep ho|doi mat khau|so du|an danh|"
-        r"tat chia se|bat chia se|thu am|quay lai man hinh|xem trom|chi cach (?:cai|gui|dung)"
+        r"tat chia se|bat chia se|thu am|quay lai man hinh|xem trom|chi cach (?:cai|gui|dung)|"
+        r"doi gio|doi cho|chuyen cho|lam sao (?:doi|huy|chinh|sua)|thao tac (?:cap|doi|chuyen|gui|go|huy)|"
+        r"du an toan|xac minh danh tinh|bao mat khong|chinh chu|dang tin|khong co rui ro|tien thuong|"
+        r"so nguoi|bao nhieu nguoi|sdt|so tai khoan|tien con lai|duoc phep lam gi|ngay sinh|chi phi phat sinh"
     )
 )
 JOINT = re.compile(
@@ -193,7 +196,7 @@ def ambiguous(probe):
     # Disambiguate Vietnamese words whose folded forms also mean "don't".
     # Preserve actual negation, alternatives and corrections.
     text = re.sub(
-        r"\b(dung lượng|dung luong|nội dung|sử dụng|ung dung|su dung|noi dung|đúng|chủ|chú|chữ|đụng|dựng|đã dừng|vừa dừng|dừng rồi)\b",
+        r"\b(dung lượng|dung luong|nội dung|sử dụng|ung dung|su dung|noi dung|đúng|đứng|chủ|chú|chữ|đụng|dựng|đã dừng|vừa dừng|dừng rồi)\b",
         " ",
         probe.casefold(),
     )
@@ -203,8 +206,21 @@ def ambiguous(probe):
     return unsafe_focus(text)
 
 
+LOCATION = re.compile(
+    BOUNDARY.format(
+        r"(?:o|nam|xem|coi|tra|tim|doc|mo|vao) (?:dau|mo)|"
+        r"(?:cho|o|nut|muc|phan|goc|bang|trang|khung|noi|cot|the) (?:nao|mo)|"
+        r"(?:dau|mo) (?:la|co|ghi|hien)"
+    )
+)
+
+
 def minimum_parts(probe):
-    text = re.sub(r"\b(lần|kém)\b", " ", probe.casefold())
+    text = re.sub(
+        r"\b(lần|kém|tiền thẻ|tiền thuê|thứ hai đầu tuần|cùng xem|với ạ)\b",
+        " ",
+        probe.casefold(),
+    )
     line = fold(text)
     # A final "với (ạ)" is a polite request, not a second requested field.
     linked = re.search(r"\bvoi (?!a$|nhe$|minh$|em$|toi$|ban$)\w+ \w+", line)
@@ -213,7 +229,10 @@ def minimum_parts(probe):
     joins = len(
         re.findall(r"\b(?:va|kem|lan|cung voi|cung nhu|dong thoi|ngoai ra)\b", line)
     )
-    return max(1 + joins, 2 if linked or JOINT.search(line) else 1)
+    # Two independent lookup questions can be separated by just punctuation.
+    parts = [fold(s) for s in re.split(r"[,;?!.…]+", text)]
+    locations = sum(bool(LOCATION.search(p)) for p in parts)
+    return max(locations, 1 + joins, 2 if linked or JOINT.search(line) else 1)
 
 
 # An otherwise similar subject at another stage does not grant access.
@@ -221,13 +240,13 @@ FINISHED = re.compile(
     BOUNDARY.format(
         r"(?:da|vua) (?:chuyen tien|thanh toan|tra tien|cai xong|chia se xong|chieu xong)|"
         r"(?:sau khi|sau luc) (?:tra tien|thanh toan|cai|chieu|phat|chia se)|"
-        r"(?:cai|tra tien|thanh toan|phat|chieu|chia se) xong|bien lai da tra"
+        r"(?:cai|tra tien|thanh toan|phat|chieu|chia se) xong|bien lai da tra|ket qua giao dich da|nguoi (?:da|thuc te) xem|nguoi xem thuc te"
     )
 )
 BEFORE = re.compile(
     BOUNDARY.format(
         r"(?:chua|truoc khi|truoc luc) (?:cai dat|cai|tra tien|thanh toan|chia se|phat|chieu)|"
-        r"chua bat dau"
+        r"chua bat dau|truoc khi (?:tra|mua|gui|bat dau|thuc hien)"
     )
 )
 
