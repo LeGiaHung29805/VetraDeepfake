@@ -1094,3 +1094,21 @@ def test_unmarked_payment_hints_need_an_object_and_never_go_beyond_candidates():
     )
     assert {options[k].aspect for k in data["lexical_hints"]} == {"status", "recipient"}
     assert data["question"] == item.row.probe
+
+
+def test_token_costs_include_index_and_never_double_count_the_paired_filter(tmp_path):
+    from .evidence007 import costs, public
+
+    rec = public.recount()
+    costs.verify(rec, public.SIZES, public.REPLICATES)
+    assert sum(rec[k]["usage"]["all"]["calls"] for k in public.SIZES) == 2880
+    assert rec["combined"]["usage"]["all"]["calls"] == 384
+    assert rec["usage"]["usage"]["all"]["calls"] == 288
+    assert rec["topic"]["usage"]["all"]["list_usd_known"] == 0.0209182
+    altered = tmp_path / "changed.csv"
+    altered.write_text(
+        costs.FILE.read_text(encoding="utf8").replace("lite,", "index,"),
+        encoding="utf8",
+    )
+    with pytest.raises(ValueError, match="COST_EXPORT_CHANGED"):
+        costs.verify(rec, public.SIZES, public.REPLICATES, altered)

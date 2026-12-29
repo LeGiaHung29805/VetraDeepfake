@@ -8,7 +8,7 @@ from ..paired007.score import correct, ratio, timing
 from ..pairs import require
 
 ARMS = ("v2", "accents", "raw", "guarded")
-REFERENCE = {"scope": "filter_r", "topic": "filter_s"}
+REFERENCE = {"scope": "filter_r", "topic": "filter_s", "usage": "filter_t"}
 DONE = {
     "SUPPORTED",
     "MODEL_ABSTAIN",

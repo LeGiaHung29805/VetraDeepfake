@@ -11,7 +11,7 @@ from ..pairs import require
 from .metrics import ARMS, DONE, REFERENCE, summarize
 
 PUBLIC = Path(__file__).resolve().parents[3] / "reports/vee-007-evidence.csv"
-SHA256 = "edf0f2db2d8903fd19391ee2d6b80d4305f205af102781f9468ed9244a3e7aa4"
+SHA256 = "d9063a02788018f667999c2f3ccec311bfd2388fabaa4ecbbdecfce669e49a3e"
 SIZES = {
     "dev": 3,
     "confirm": 9,
@@ -24,8 +24,15 @@ SIZES = {
     "review": 9,
     "scope": 9,
     "topic": 9,
+    "usage": 9,
 }
 REPLICATES = ("alpha", "beta")
+CONFIRMATIONS = {
+    "review": "dcb2f879762745b4bf5bb49283f12257b210d43bbbad8505ed76af0f6a59132e",
+    "scope": "2a7698b119e20cb6a4ab1fbbad7508f0caf86248c3ba575fb09bc8142307a8e5",
+    "topic": "e6ba3192695760c11b5d4f1b16874a43a2f413f79906912ba766e4af76e8146a",
+    "usage": "8c612f3fb0da554f67b5ab76dcbc04777364c3f422af800c83db1878b9225a76",
+}
 INFO = (
     "code",
     "cluster",
@@ -194,34 +201,17 @@ def verify_private(results):
             "CLUSTER_REUSE",
         )
         all_groups.update(clusters)
-        if name == "topic":
+        if name in CONFIRMATIONS:
             require(
                 plan["replication"] == {name: list(COHORTS[name][2:])}
-                and digest(plan)
-                == "e6ba3192695760c11b5d4f1b16874a43a2f413f79906912ba766e4af76e8146a"
-                and REFERENCE[name] in plan["criteria"]["paired"]
+                and digest(plan) == CONFIRMATIONS[name]
+                and (
+                    name not in REFERENCE
+                    or REFERENCE[name] in plan["criteria"]["paired"]
+                )
                 and plan["criteria"]["refusal_precision"] == 0.95
                 and plan["criteria"]["refusal_recall"] == 0.90,
-                "TOPIC_DRIFT",
-            )
-        if name == "scope":
-            require(
-                plan["replication"] == {name: list(COHORTS[name][2:])}
-                and digest(plan)
-                == "2a7698b119e20cb6a4ab1fbbad7508f0caf86248c3ba575fb09bc8142307a8e5"
-                and "filter_r" in plan["criteria"]["paired"]
-                and plan["criteria"]["refusal_precision"] == 0.95
-                and plan["criteria"]["refusal_recall"] == 0.90,
-                "SCOPE_DRIFT",
-            )
-        if name == "review":
-            require(
-                plan["replication"] == {name: list(COHORTS[name][2:])}
-                and digest(plan)
-                == "dcb2f879762745b4bf5bb49283f12257b210d43bbbad8505ed76af0f6a59132e"
-                and plan["criteria"]["refusal_precision"] == 0.95
-                and plan["criteria"]["refusal_recall"] == 0.90,
-                "REVIEW_DRIFT",
+                "PLAN_DRIFT",
             )
         possible = [w for options in plan["allow"].values() for w in options]
         require(
@@ -284,4 +274,11 @@ def verify_private(results):
         "all": spend(live),
         **{s: spend(entries) for s, entries in split.items()},
     }
+    from .costs import FILE, dump_costs
+
+    require(
+        FILE.read_text(encoding="utf8")
+        == dump_costs({k: results[k]["usage"] for k in SIZES}),
+        "COST_EXPORT_CHANGED",
+    )
     return results

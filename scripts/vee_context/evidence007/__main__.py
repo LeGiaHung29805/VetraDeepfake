@@ -3,7 +3,8 @@
 import argparse
 import json
 
-from .public import recount, verify_private
+from .costs import verify
+from .public import REPLICATES, SIZES, recount, verify_private
 
 
 def main():
@@ -20,6 +21,7 @@ def main():
     result = recount()
     if args.receipts:
         result = verify_private(result)
+    verify(result, SIZES, REPLICATES)
     if not args.full:
         result = {
             name: {
