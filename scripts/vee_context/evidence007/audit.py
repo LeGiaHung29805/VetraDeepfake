@@ -17,6 +17,7 @@ MODEL_METADATA = {
 
 
 PINS = {
+    "yield": "fb55fc2ed1b0dffac781bed4c8077f4e60403bb14f7bb242923ded8699a1adcb",
     "xcheck": "e80487f343fa2b131c4ceb3ad825991384cc48b9afd268682bf0edfac83c05ea",
     "wording": "7111767474462aa4439e4eea8631d6fc364a0b1b95c4e062e19dda923d117b79",
     "usage": "a0b4d127ceec60bb7dc4ad402bad38447b43ff121d5aa4a302e83293090b29d5",

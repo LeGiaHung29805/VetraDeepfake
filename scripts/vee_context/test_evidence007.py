@@ -1101,11 +1101,12 @@ def test_token_costs_include_index_and_never_double_count_the_paired_filter(tmp_
 
     rec = public.recount()
     costs.verify(rec, public.SIZES, public.REPLICATES)
-    assert sum(rec[k]["usage"]["all"]["calls"] for k in public.SIZES) == 3456
+    assert sum(rec[k]["usage"]["all"]["calls"] for k in public.SIZES) == 3744
     assert rec["combined"]["usage"]["all"]["calls"] == 384
     assert rec["usage"]["usage"]["all"]["calls"] == 288
     assert rec["wording"]["usage"]["all"]["calls"] == 288
     assert rec["xcheck"]["usage"]["all"]["calls"] == 288
+    assert rec["yield"]["usage"]["all"]["calls"] == 288
     assert rec["topic"]["usage"]["all"]["list_usd_known"] == 0.0209182
     altered = tmp_path / "changed.csv"
     altered.write_text(
@@ -1480,3 +1481,60 @@ def test_complement_cannot_clear_an_edit_negation_extra_field_or_conflict(
     work, stage, probe, ids
 ):
     assert not complement(probe, ids, work=work, stage=stage).topics
+
+
+def test_timeout_is_a_miss_even_if_the_http_fallback_arrives_in_time():
+    import csv
+
+    from .evidence007 import public
+    from .evidence007.metrics import previous_filter, totals
+
+    exported = csv.DictReader(public.PUBLIC.read_text(encoding="utf8").splitlines())
+    row = public.parse(next(r for r in exported if r["code"] == "X115"))
+    assert row["lookup"] and row["need"] == 0 and row["reason"] == "TIMEOUT"
+    assert row["guarded"]["ms"] < 3000
+    result = totals([row], "guarded")
+    assert result["failed"] == 1 and result["late"] == 0
+    assert result["refusal_precision"]["n"] == result["refusal"]["n"] == 1
+    assert result["refusal_precision"]["hits"] == result["refusal"]["hits"] == 0
+    assert not previous_filter(row)["ok"]
+    assert not row["guarded"]["ok"] and not row["guarded"]["count"]
+
+
+def test_matched_arms_never_borrow_proposals_across_trials():
+    import csv
+
+    from .evidence007 import public
+    from .evidence007.metrics import REFERENCE, previous_filter
+
+    rows = csv.DictReader(public.PUBLIC.read_text(encoding="utf8").splitlines())
+    for exported in rows:
+        if not exported["prior_reason"]:
+            continue
+        r = public.parse(exported)
+        assert r["lookup"] and r["prior_gate"] == REFERENCE[exported["trial"]]
+        for outcome in (r["guarded"], previous_filter(r)):
+            assert (outcome["count"], outcome["matches"]) in {
+                (0, 0),
+                (r["raw"]["count"], r["raw"]["matches"]),
+            }
+            if outcome["count"]:
+                assert outcome["ok"] == r["raw"]["ok"]
+
+
+def test_refusal_target_uses_exact_counts_and_requires_observed_negatives():
+    from .evidence007.metrics import refusal_passes
+
+    valid = {
+        "refusal_precision": {"hits": 19, "n": 20},
+        "refusal": {"hits": 9, "n": 10},
+        "time_ms": {"n": 20, "p95": 2999.999},
+    }
+    assert refusal_passes(valid)
+    for key in ("refusal", "refusal_precision"):
+        assert not refusal_passes(valid | {key: {"n": 0, "hits": 0}})
+    assert not refusal_passes(
+        valid | {"refusal_precision": {"hits": 94999, "n": 100000}}
+    )
+    assert not refusal_passes(valid | {"refusal": {"hits": 89999, "n": 100000}})
+    assert not refusal_passes(valid | {"time_ms": {"n": 20, "p95": 3000}})
