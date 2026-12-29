@@ -9,7 +9,7 @@ from pathlib import Path
 from ..pairs import require
 
 FILE = Path(__file__).resolve().parents[3] / "reports/vee-007-usage.csv"
-PIN = "ee8ca0198f8b6ea7b5a2276e3a8ab9de2c8172ffbe056502f4f11b0a89735261"
+PIN = "a8140d32958d76d3d094871b73d9231a6f4e0a4a904d4a417892244177bb246e"
 # Tenths of a dollar per million tokens. Sum integral units before converting.
 PRICES = {"index": (2, 0), "embed": (2, 0), "lite": (3, 25)}
 FIELDS = ("calls", "input", "output", "tenths_micro_usd")
