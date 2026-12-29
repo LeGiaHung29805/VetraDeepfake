@@ -9,7 +9,7 @@ from ..corpus import Card, eligible
 from ..paired007.selection import unsafe_focus
 from ..pairs import digest, fold, require
 from ..retrieve import pack
-from . import intent
+from . import intent, screen_terms
 
 RELEASE = "evidence-007-v1"
 TOP_K = 5
@@ -198,6 +198,10 @@ def shortlist(item, ranked):
     authorized(item)
     require(len(ranked) == len(item.pool) and set(ranked) == set(item.pool), "BAD_POOL")
     requested = requested_aspects(item.row.probe)
+    if item.row.work == "screen":
+        requested |= requested_aspects(
+            screen_terms.canonical(intent.nfc(item.row.probe))
+        )
     return tuple(sorted(ranked, key=lambda c: c.aspect not in requested)[:TOP_K])
 
 

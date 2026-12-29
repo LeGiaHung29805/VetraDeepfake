@@ -109,7 +109,8 @@ def check_rows(rows, ledger, plan, catalog, folder, probes):
         legal = {
             s["topic"]
             for s in catalog
-            if (s["work"], s["stage"]) == (p["work"], p["stage"])
+            if (s["work"], s["stage"], s.get("view_id"))
+            == (p["work"], p["stage"], p.get("view_id"))
         }
         require(
             len(legal) == 6
@@ -249,6 +250,14 @@ def sealed(name):
     codes = {
         k: i for i, k in enumerate(sorted({g["cluster"] for g in gold.values()}), 1)
     }
+    if name == "narration":
+        pairs = {(probes[ref].get("view_id"), g["cluster"]) for ref, g in gold.items()}
+        require(
+            len(pairs) == len(codes) == len({v for v, _ in pairs}) == n
+            and all(v for v, _ in pairs)
+            and all(p["work"] == "screen" for p in probes.values()),
+            "VIEW_DRIFT",
+        )
     table = []
     for i, r in enumerate(rows, 1):
         label = gold[r["ref"]]

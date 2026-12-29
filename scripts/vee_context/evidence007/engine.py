@@ -8,7 +8,6 @@ from time import perf_counter
 from backend.app.vee.gemini import ProviderError
 
 from ..latency.runtime import LITE, LITE_VERSION, charge, ms, wire_key
-from ..paired007.experiment import project
 from ..paired007.selection import local_patch
 from ..pairs import digest, exclusive, require
 from ..provider import (
@@ -22,8 +21,9 @@ from ..provider import (
     wire_id,
 )
 from ..retrieve import cosine, reranked, search_text
-from . import binding, gate
+from . import gate, screen
 from .study import LIMIT, message, passages, permit, refs
+from .views import project
 
 
 class Runner:
@@ -188,8 +188,8 @@ class Runner:
         record["raw"] = [c.topic for c in proposed]
         # Both filters see the same live proposal. The previous version is
         # a counterfactual only. Never display it or send the request twice.
-        previous, verdict = binding.paired(item, similarity, proposed)
-        record["filter_z"] = previous.reason
+        previous, verdict = screen.paired(item, similarity, proposed)
+        record["filter_m"] = previous.reason
         if not open_view():
             return
         lines = gate.render(item, verdict, *live())
