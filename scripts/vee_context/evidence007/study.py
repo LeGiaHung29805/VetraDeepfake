@@ -164,6 +164,13 @@ COHORTS = {
         "5547f08b376403e5b845ac7e368ac7be4a2538bafc0a40ed8d7b5f8ef4175809",
         "b1ffeeefbf42014de286edb386ed89392e1651a1dfe96440ad99dc7757135329",
     ),
+    "observation": (
+        9,
+        175000,
+        "90490da29a3082fbf3f114a9be2019550ae1a6789de53157ed51a3074d750220",
+        "a96d7af7f9e722c04a40f5ffb7254d94539ceaf981e36e384885ce7b7b5139d4",
+        "b39fd33574bbcd79945aa3386fef8364e88a5c37bfa2a0e7d2db10ecb3076355",
+    ),
 }
 PARENTS = {
     "narration": "593f101172529c997340c385071885c2994d449e2c4542ef2d1e688acdfcb5b1",
