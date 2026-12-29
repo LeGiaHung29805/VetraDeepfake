@@ -1101,9 +1101,10 @@ def test_token_costs_include_index_and_never_double_count_the_paired_filter(tmp_
 
     rec = public.recount()
     costs.verify(rec, public.SIZES, public.REPLICATES)
-    assert sum(rec[k]["usage"]["all"]["calls"] for k in public.SIZES) == 2880
+    assert sum(rec[k]["usage"]["all"]["calls"] for k in public.SIZES) == 3168
     assert rec["combined"]["usage"]["all"]["calls"] == 384
     assert rec["usage"]["usage"]["all"]["calls"] == 288
+    assert rec["wording"]["usage"]["all"]["calls"] == 288
     assert rec["topic"]["usage"]["all"]["list_usd_known"] == 0.0209182
     altered = tmp_path / "changed.csv"
     altered.write_text(
@@ -1207,3 +1208,28 @@ def test_both_readings_only_consider_the_unchanged_candidate_set():
 def test_personal_information_question_stays_outside_the_lab():
     with pytest.raises(ValueError, match="UNSAFE_INPUT"):
         scoped_verdict("Muốn coi người nhận, nhìn phần nào thấy tên và số điện thoại?")
+
+
+def test_source_sensitivity_excludes_the_whole_group_and_no_control_cases():
+    import csv
+
+    from .evidence007 import public
+    from .evidence007.metrics import leave_one_source_out, summarize, totals
+
+    with public.PUBLIC.open(encoding="utf-8") as f:
+        rows = [
+            public.parse(row) for row in csv.DictReader(f) if row["trial"] == "usage"
+        ]
+    live = [row for row in rows if row["lookup"]]
+    report = summarize(rows)["leave_one_source_out"]
+    assert report == leave_one_source_out(live)
+    assert leave_one_source_out(live[:1]) is None
+    clusters = {r["cluster"] for r in live}
+    assert len(clusters) == report["n"] == 9
+    assert (report["answers"], report["both"], report["refusals"]) == (1, 0, 0)
+    expected = [
+        totals([row for row in live if row["cluster"] != c], "guarded")
+        for c in clusters
+    ]
+    assert report["worst_p95_ms"] == max(r["time_ms"]["p95"] for r in expected)
+    assert report["min_pct"]["recall"] == min(r["recall"]["pct"] for r in expected)

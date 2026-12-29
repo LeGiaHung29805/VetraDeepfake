@@ -17,6 +17,7 @@ MODEL_METADATA = {
 
 
 PINS = {
+    "wording": "7111767474462aa4439e4eea8631d6fc364a0b1b95c4e062e19dda923d117b79",
     "usage": "a0b4d127ceec60bb7dc4ad402bad38447b43ff121d5aa4a302e83293090b29d5",
     "topic": "e2c354625ec2293691c108a15fbf8004923afb4582e1a377e0934b07e4107fda",
     "scope": "7811f5c0df5045ccea75961884fbf28533e5b1df9590dddb8d6feef7c98eab65",

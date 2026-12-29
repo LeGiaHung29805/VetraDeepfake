@@ -8,7 +8,12 @@ from ..paired007.score import correct, ratio, timing
 from ..pairs import require
 
 ARMS = ("v2", "accents", "raw", "guarded")
-REFERENCE = {"scope": "filter_r", "topic": "filter_s", "usage": "filter_t"}
+REFERENCE = {
+    "scope": "filter_r",
+    "topic": "filter_s",
+    "usage": "filter_t",
+    "wording": "filter_u",
+}
 DONE = {
     "SUPPORTED",
     "MODEL_ABSTAIN",
@@ -137,6 +142,29 @@ def refusal_passes(stats):
     )
 
 
+def leave_one_source_out(live):
+    """Sensitivity only. Omit all questions sharing one source group at once."""
+    clusters = sorted({r["cluster"] for r in live})
+    if len(clusters) < 2:
+        return None
+    trials = [
+        totals([r for r in live if r["cluster"] != key], "guarded") for key in clusters
+    ]
+    return {
+        "n": len(trials),
+        "both": sum(passes(x) and refusal_passes(x) for x in trials),
+        "answers": sum(passes(x) for x in trials),
+        "refusals": sum(refusal_passes(x) for x in trials),
+        "worst_p95_ms": max(x["time_ms"]["p95"] for x in trials),
+        "min_pct": {
+            key: min((x[key]["pct"] for x in trials), default=None)
+            if all(x[key]["n"] > 0 for x in trials)
+            else None
+            for key in ("precision", "recall", "refusal_precision", "refusal")
+        },
+    }
+
+
 def retrieval(positive):
     """Binary relevance at each Dense rank. Use the question as the macro unit."""
     hits = reciprocal = recall = ndcg = 0.0
@@ -216,6 +244,7 @@ def summarize(rows):
         "metrics": metrics,
         "targets": passes(metrics["guarded"]),
         "refusal_targets": refusal_passes(metrics["guarded"]),
+        "leave_one_source_out": leave_one_source_out(live),
         "paired": matched,
         "groups": by,
         "decisions": dict(Counter(r["reason"] for r in rows)),
