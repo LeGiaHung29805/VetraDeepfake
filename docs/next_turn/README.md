@@ -4,6 +4,7 @@
 
 [Hồ sơ L01–L18](../../reports/vee-001-rag-pipeline.md) · [CSV](../../reports/vee-001-rag-pipeline.csv) · `feature/agent-001-rag-pipeline` từ `fix/agent-007-screen-evidence` tại `c601b22`. Agent 001 T038–T040 và 008 T024–T025 đã nối trên localhost. 18/18 hồ sơ chốt, 17/18 đúng nhãn, P95 tra cứu 2,193 giây, upload đến chốt 4,117 giây. Precision từ chối 6/7, Recall 6/6. L11 qua khi kiểm lại bộ lọc ngoại tuyến. Chưa đạt 007, chưa bật cho người dùng, chưa merge.
 
+- Bản đầu thiếu đường dẫn RG02 trong bài kiểm tương thích CT08. Đã bổ sung đúng API và kiểm lại 52/52 ca G2 trên PostgreSQL cục bộ, giữ nguyên các ngưỡng và danh sách ca. Kiểm kết quả CI ở đầu nhánh.
 - Từ gốc checkout dùng `python -B -m scripts.vee_owner_audit`. Máy giữ sổ tại worktree `artifacts/vee008` có thể thêm `--receipts` khi còn quyền. Bản đọc 008 cục bộ `artifacts/vee-bridge001/Vee-008.html` chỉ có số liệu và sự kiện đã lược. Không đưa dữ liệu thử, sổ hoặc bản đọc này lên kho.
 - Không chạy lại lô đã đóng. Loại toàn bộ 6.010 lượt cũ, gồm 5.956 trước L và 54 lượt L, khi lập kế hoạch khác. Đợt kiểm tiếp cần dữ liệu mới, kinh phí riêng, hai người chấm độc lập và kiểm quyền theo hạn. Giữ P1, luật, PAUSE và EXPLAIN độc lập. Đối chiếu CI và duyệt D10 trước khi xét tích hợp nhánh.
 

@@ -6,6 +6,8 @@
 
 Ở 008 cần ghép hồ sơ, lượt và pha. Đặt chỗ khác gửi thật. Thiếu biên nhận sau khi gửi phải báo thiếu. Khi biên nhận muộn đến, cập nhật số đo một lần và không đưa câu trả lời cũ vào hồ sơ. Đối chiếu 36 lượt tại hồ sơ với 18 lượt lập chỉ mục riêng. Với 18 mẫu, P95 là số lớn nhất. Giữ cả hồ sơ đầu và tách thời gian chờ tra cứu khỏi tổng upload tới chốt.
 
+Khi thêm đường dẫn cho Vee, kiểm cả danh sách API tách khỏi ENG03 v4.4 trong [CT08](../../tests/contracts/test_backend_compatibility.py). [CI lần đầu](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52589133454) còn 15 đường dẫn sau phân nhóm do thiếu `rag-lookup` trong danh sách V2. Tái hiện tại máy và bổ sung đúng POST trong nhóm V2. Giữ nguyên kiểm 14 đường dẫn còn lại, 24 đường dẫn cũ và 26 thao tác cũ. Kiểm thêm kiểu xác thực, header chống trùng, chống giả mạo yêu cầu web và các trường đầu vào, đầu ra trên cả hai API.
+
 ## 29/12/2026 · Giữ nguyên đề xuất, phân biệt xem với sửa
 
 [Kiểm chứng M010 và M089](../../reports/vee-007-screen.md). Có đủ nguồn trong top 5 vẫn có thể thiếu một mã khi model chọn. Nếu câu cần người xem và mốc giờ, kiểm đủ hai ý trước khi hiển thị. Đuôi chỉ nơi xem tên có thể thuộc cùng chủ thể. Không bỏ đuôi có yêu cầu mới. Câu sửa giờ cần từ chối dù có thẻ lịch sử. Đối chiếu giai đoạn, sự kiện và cụm có dấu trước khi gộp từ, tránh đọc nhầm “theo dõi” thành thao tác đổi. Trên Q, lọc lại sửa được ba ca mà không đổi đề xuất. Không dùng số sau sửa thay số chạy thật.
