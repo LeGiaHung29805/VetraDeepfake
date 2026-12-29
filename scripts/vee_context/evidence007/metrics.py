@@ -20,6 +20,7 @@ REFERENCE = {
     "narration": "filter_m",
     "observation": "filter_n",
     "proof": "filter_o",
+    "quartz": "filter_p",
 }
 DONE = {
     "SUPPORTED",

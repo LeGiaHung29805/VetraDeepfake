@@ -178,8 +178,16 @@ COHORTS = {
         "a2735c29c6a04dbb3306c0277ef97793c84c7457044c4ba192ca4f7e2528a7c8",
         "8aae05c3d6e51e7d38db32e0c836f6e41aa63ed6774df138fedd74b037ae2865",
     ),
+    "quartz": (
+        9,
+        175000,
+        "311b369b279254292e05133da4e677e9d7ccafb3658d9acbeaf18c27f0618468",
+        "e709719d126bac27435bce0eca4f83938779cbf1d20727e04d62e6f30ce9454f",
+        "2028cffb317152c9d61aef3fa29fb136f3a63a135ad9187eb8e562d118b444c7",
+    ),
 }
 PARENTS = {
+    "proof": "3d467e1592219692ff9b411a361048c94260dae15e2f93696e6ab2285d52145b",
     "observation": "3e4fd948c3ea3a359bce2358346967a990a4a373f3f45dc25bd5406a0710f761",
     "narration": "593f101172529c997340c385071885c2994d449e2c4542ef2d1e688acdfcb5b1",
     "mapping": "5042df3aed193e912abe67f128de79af8c76b631ef4cfca0d239730f49f16c71",
@@ -222,7 +230,7 @@ def inputs(name):
     waves = read(root / "waves.json")
     source = read(root / "cards.json")
     require(digest(waves) == questions and digest(source) == docs, "DATA_CHANGED")
-    scoped = name in {"narration", "observation", "proof"}
+    scoped = name in {"narration", "observation", "proof", "quartz"}
     cls, query = (Passage, Question) if scoped else (SourceCard, Input)
     kb = tuple(
         cls(
@@ -401,7 +409,7 @@ def implementation():
 
 
 def manifest(name):
-    require(name == "proof", "CLOSED_COHORT")
+    require(name == "quartz", "CLOSED_COHORT")
     kb, batches = inputs(name)
     n, budget, q, src, gold = COHORTS[name]
     parents = list(COHORTS)[: list(COHORTS).index(name)]
@@ -435,7 +443,7 @@ def manifest(name):
     return {
         "run": "guard-" + name,
         "cohort": "DEV_ONLY",
-        "index": "K2/Q1/768/DENSE-5+VI-TITLES+SCREEN-FIELDS+WINDOW",
+        "index": "K2/Q1/768/DENSE-5+VI-TITLES+SCREEN-FIELDS+WINDOW+EVENT",
         "replication": {name: list(COHORTS[name][2:])},
         "seed": SEED + len(parents),
         "inputs": q,
@@ -451,13 +459,14 @@ def manifest(name):
         "fallback_ms": round(LIMIT * 1000),
         "models": {LITE: LITE_VERSION, EMBED: VERSIONS[EMBED]},
         "tariff": {LITE: [0.30, 2.50], EMBED: [0.20, 0]},
+        "spacing_ms": {"index": 2100, "queries": 3400, "wave": 12000},
         "generation": 13 * n,
         "embedding": 19 * n,
         "allow": allow,
         "criteria": {
             "target_group": "screen",
             "diagnostics": ["before", "preparing", "done", "leave-one-source-out"],
-            "comparison": "same proposal and shortlist, O versus screen role and lookup checks",
+            "comparison": "same proposal and shortlist, P versus event and title checks",
             "precision": 0.95,
             "refusal_precision": 0.95,
             "refusal_recall": 0.90,
@@ -467,7 +476,7 @@ def manifest(name):
             "recall": 0.90,
             "p95_ms_lt": 3000,
             "denominator": "exact set per query; all positives including errors; all delivered cards",
-            "paired": ["v2", "accents", "raw_g3", "filter_o", "guarded"],
+            "paired": ["v2", "accents", "raw_g3", "filter_p", "guarded"],
             "stops": "separate, no API allowed",
         },
     }
