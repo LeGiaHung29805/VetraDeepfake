@@ -57,6 +57,13 @@ COHORTS = {
         "64dd690f72cdc8f0b42900e343f151da1cb8f844fc58860312c2ad0577be940c",
         "fe138e7ef99e7bcce02220ec37424d50bc0ef65414edcf847a9e96b9e9e38abd",
     ),
+    "judge": (
+        9,
+        150000,
+        "42e7b67922b589089cd35cbdab9186943557bc893481e69497351dacd38fc3c6",
+        "3a6321d60a91f0d3f3b67fe7d3fdc71874a2953384d0c2fdc0235a79fd5b8038",
+        "c1226fd8f2f9d7847694b0c07330dfabf6d9b95a0afca5913bcf5d0e9efe434c",
+    ),
 }
 PARENTS = {
     "verify": "8e9a3021c0337a55f8f59844499e594e6ab6a22bc7dcfffc27116c91db6a5347",
