@@ -1538,3 +1538,82 @@ def test_refusal_target_uses_exact_counts_and_requires_observed_negatives():
     )
     assert not refusal_passes(valid | {"refusal": {"hits": 89999, "n": 100000}})
     assert not refusal_passes(valid | {"time_ms": {"n": 20, "p95": 3000}})
+
+
+def anchored(probe, ids, *, noun="phong lan", copies=3):
+    from .evidence007 import headings, lookup
+
+    item = view(probe)
+    kb = tuple(
+        replace(c, title=c.title + " " + noun) if i < copies else c
+        for i, c in enumerate(item.pool)
+    )
+    item = replace(item, pool=kb)
+    chosen = tuple(kb[i] for i in ids)
+    weighted = {c.topic: 0.9 - 0.018 * i for i, c in enumerate(kb)}
+    old, after = headings.paired(item, weighted, chosen)
+    assert old == lookup.paired(item, weighted, chosen)[1]
+    if after.topics:
+        assert after.topics == tuple(kb[i].topic for i in ids)
+        assert gate.render(item, after, item.policy)
+        with pytest.raises(ValueError, match="STALE"):
+            gate.render(item, after, item.policy, {chosen[0].family})
+        with pytest.raises(ValueError, match="STALE"):
+            gate.render(
+                replace(item, row=replace(item.row, probe="Yêu cầu khác")),
+                after,
+                item.policy,
+            )
+    return old, after
+
+
+@pytest.mark.parametrize(
+    "subject,probe",
+    [
+        ("phong lan", "Tên bên nhận tiền mua phong lan dự kiến tìm ở đâu?"),
+        ("hoa lan", "Tôi cần tìm người nhận tiền hoa lan, em coi dòng nào?"),
+        ("bánh kem", "Tìm người nhận tiền bánh kem ở mục nào?"),
+        ("bánh kem", "Tra ben nhan tien mua banh kem o dau?"),
+        ("cá voi", "Mình tra bên nhận tiền của buổi nói chuyện về cá voi ở đâu?"),
+    ],
+)
+def test_heading_supported_homonym_occurs_in_distinct_fields(subject, probe):
+    before, after = anchored(probe, (0,), noun=subject)
+    assert not before.topics and after.topics == ("x0",)
+    assert not anchored(probe, (0,), noun=subject, copies=1)[1].topics
+    assert not anchored(probe, (0,), noun="giỏ tre")[1].topics
+    assert not anchored(probe, (), noun=subject)[1].topics
+
+
+@pytest.mark.parametrize(
+    "probe",
+    [
+        "Tên người nhận tiền phong lan lẫn lịch chuyển hàng nằm ở đâu?",
+        "Tra tên bên nhận tiền phong lan và giờ giao hàng ở đâu?",
+        "Tim ten nguoi nhan tien phong lan kem ten dai ly o dau?",
+        "Đừng tra người nhận phong lan nữa, xem chỗ nào cũng vậy thôi.",
+        "Tìm người nhận phong lan rồi hủy đặt hàng giúp chị.",
+        "Xem người nhận tiền phong lan kèm tên cửa hàng ở đâu?",
+        "Chỉ tôi nơi xem người nhận tiền phong lan và cách thay người nhận.",
+        "Coi người nhận tiền phong lan cùng thời gian giao tận nơi trong phần nào?",
+        "Ai nhận tiền phong lan và tên người bảo lãnh, ở đâu vậy?",
+        "Tìm bên nhận tiền phong lan lúc đã thanh toán ở mục nào?",
+        "Người nhận tiền phong lẫn phí bốc hàng xem ở đâu?",
+        "Tim ben nhan tien phong lan ma phieu o dau?",
+    ],
+)
+def test_homonym_resolution_preserves_true_conjuncts_and_missing_fields(probe):
+    assert not anchored(probe, (0,))[1].topics
+
+
+def test_scoped_compound_must_preserve_original_aspect_and_licensed_membership():
+    from .evidence007.headings import bind_title
+
+    kb = tuple(replace(c, title=c.title + " bánh kem") for c in pool())
+    assert bind_title("Xem bánh kèm giá bán", kb) == "xem bánh kèm giá bán"
+    assert bind_title("Xem bánh, kem hay bánh?", kb) == "xem bánh, kem hay bánh?"
+    probe = "Tên người nhận tiền và trạng thái mua phong lan xem ở chỗ nào?"
+    assert anchored(probe, (0, 2))[1].topics == ("x0", "x2")
+    assert not anchored(probe, (0,))[1].topics
+    assert not anchored(probe, (0, 0))[1].topics
+    assert not anchored(probe, (0, 3))[1].topics
