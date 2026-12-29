@@ -1,5 +1,9 @@
 # Tiếp tục train VetraDeepfake
 
+## 29/12/2026 · Agent 007 và RAG trên 108 câu mới
+
+[Đối chiếu hai phép thử](../../reports/vee-007-paired.md) · `feature/agent-007-rag-comparison` tách từ `7d51262`. Đã khóa ba sổ trong `artifacts/vee-eval007`, 175 lượt mới gồm cả K0 dừng. Không phát lại. Kiểm CSV bằng `python -m scripts.vee_context.paired007`, thêm `--receipts` tại máy giữ sổ. G4a trả đủ và kịp 31/31 nhưng bỏ sót trước sinh 17/48. G3 đủ nguồn 23/24, trả sai 5/12 câu âm. Giữ V2. Thử tiếp bộ lọc từng ý trên nhóm khác. T007-1/2/3 còn chấm kín, quyền và đánh giá người xem. Chờ rà soát D10 độc lập.
+
 ## 29/12/2026 · Độ trễ Gemini và PAUSE
 
 [Kết quả LT1–LT3](../../reports/vee-latency.md) · [Điều kiện trước khi thử với người xem](../../specs/agent/001-agent-orchestration/context-v2/latency.md). Nhánh `fix/agent-vee-latency` dựa trên `71bb37a`. Gemini thật 108 yêu cầu mới, đã đóng cả hai sổ. Không phát lại. G4a xác nhận 60/60, G4b 24/24. P95 tới localhost 906 và 785,1 ms. M11 16/18 trước sửa, A 17/18, B 18/18. [CI mã `72560b0`](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52360823661) qua G1–G4, đã đối chiếu 1.367 mã. Giữ V2, C4 còn thiếu HTTP/UI, cần thẩm định nguồn, chấm kín 007, đánh giá ích lợi và review D10 độc lập. Chưa merge.

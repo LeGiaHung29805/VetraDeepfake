@@ -1,20 +1,15 @@
-"""Single-use localhost trial. The server cannot accept prompts or spend credits."""
+"""Offline tests only. The live release is closed. The server cannot accept prompts or spend credits."""
 
-import os
 from concurrent.futures import Future
-from getpass import getpass
 from secrets import token_urlsafe
-from time import perf_counter, sleep
+from time import perf_counter
 
-from backend.app.vee.gemini import ContextGemini, ProviderError
+from backend.app.vee.gemini import ProviderError
 
-from ..latency.loopback import Local
-from ..latency.runtime import LIMIT, LITE, Call, Transport, measure, ms
-from ..ledger import Journal
-from ..pairs import digest, exclusive, read, require
+from ..latency.runtime import LIMIT, Call, measure, ms
+from ..pairs import digest, exclusive, require
 from ..provider import (
     EMBED,
-    check_model,
     decode,
     embedding,
     normalized,
@@ -24,7 +19,7 @@ from ..provider import (
 )
 from ..retrieve import search_text
 from .experiment import RUN, project, rankings, retrieved
-from .plan import BUDGET, HOME, data, documents, manifest, permitted
+from .plan import HOME, documents, permitted
 
 
 class Batch:
@@ -211,79 +206,3 @@ def trial(local, batch, row, kb, wave, arm):
     require(proof == d["display"], "WRONG_DISPLAY")
     d["ms"] = ms(arrived - start)
     return d
-
-
-def rows_all(waves):
-    return (r for wave in waves for r in wave)
-
-
-def execute(pin):
-    require(
-        not os.getenv("CI")
-        and os.getenv("VETRA_CONTEXT_LAB") == "1"
-        and os.getenv("VETRA_007_CREDIT") == "1",
-        "DISABLED",
-    )
-    plan = read(HOME / "plan.json")
-    require(digest(plan) == pin == digest(manifest()), "PLAN_CHANGED")
-    kb, waves = data()
-    counts = [sum(c[1] == step for c in plan["allow"]) for step in ("G4a", "EMB")]
-    require(
-        not (HOME / "started.json").exists() and not (HOME / "outbox.sqlite3").exists(),
-        "SEALED",
-    )
-    key = getpass("Credential (hidden) ").strip()
-    os.environ["GEMINI_API_KEY"] = key
-    embed = ContextGemini()
-    lite = Transport(key)
-    del key
-    try:
-        meta = decode(embed.request(EMBED), 65536)
-        check_model(EMBED, meta)
-        versions = {EMBED: digest(meta), LITE: lite.metadata(LITE)}
-        exclusive(HOME / "started.json", {"pin": pin, "versions": versions})
-        with (
-            Journal(
-                HOME,
-                run=RUN,
-                pin=pin,
-                budget=BUDGET,
-                generation=counts[0],
-                embedding=counts[1],
-            ) as book,
-            Local() as local,
-        ):
-            batch = Batch(book, plan, embed, lite)
-            batch.index(kb)
-            print("index", book.status(), flush=True)
-            for wave, rows in enumerate(waves, 1):
-                if wave > 1:
-                    lite.close()
-                    sleep(12)
-                for i, row in enumerate(rows):
-                    arms = ["v2", "lite"] if i % 2 == 0 else ["lite", "v2"]
-                    out = {"id": row.ref, "wave": wave, "first": arms[0]}
-                    for arm in arms:
-                        out[arm] = trial(local, batch, row, kb, wave, arm)
-                    require(
-                        out["v2"]["policy"] == out["lite"]["policy"], "DECISION_DRIFT"
-                    )
-                    exclusive(HOME / "pairs" / (row.ref + ".json"), out)
-                    if i % 6 == 5:
-                        print(wave, i + 1, book.status(), flush=True)
-                    require(not book.status()["halt"], "HALTED")
-            exclusive(
-                HOME / "closed.json",
-                {
-                    "pin": pin,
-                    "receipt": digest(book.rows()),
-                    "pairs": digest(
-                        [
-                            read(HOME / "pairs" / (r.ref + ".json"))
-                            for r in rows_all(waves)
-                        ]
-                    ),
-                },
-            )
-    finally:
-        lite.close()

@@ -12,6 +12,15 @@ from .plan import BUDGET, CATALOG, GOLD, HOME, INPUT, K0_RECEIPTS, SOURCE
 from .score import check_pairs, correct, grade, interval, ratio, retrieval, timing
 
 
+def count_units(calls, k):
+    values = [r["data"].get("usage", {}).get(k) for r in calls]
+    return (
+        sum(x for x in values if x is not None)
+        if any(x is not None for x in values)
+        else None
+    )
+
+
 def spend(calls):
     known = [r for r in calls if r["paid"] is not None]
     units = 0
@@ -31,7 +40,7 @@ def spend(calls):
         "list_usd_known": units / 10_000_000,
         "micro_usd_rounded": sum(r["paid"] for r in known),
         "tokens": {
-            k: sum(r["data"].get("usage", {}).get(k) or 0 for r in calls)
+            k: count_units(calls, k)
             for k in ("input", "output", "thoughts", "cache_input")
         },
         "states": dict(Counter(r["state"] for r in calls)),

@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 29/12/2026 · Đánh giá chọn nguồn tách khỏi diễn đạt
+
+[Agent 007](../../reports/vee-007-paired.md). Giữ dấu khi kiểm “dùng”, “ứng dụng”, “chứ?” rồi kiểm phủ định. Dense tìm đủ top 3 ở 48/48 câu nhưng điều kiện trước sinh bỏ sót 17. G3 chọn đúng 11/12 câu gián tiếp và chọn thừa ở 5/12 câu cần từ chối. Phải đo cả hai. Luồng mạng đầu thử ghi SQLite của luồng chính làm ngắt sau 24 mục K0. Đã tách luồng mạng khỏi ghi sổ, lưu vector ngay theo hash và kiểm lỗi này bằng test. Chặn 24 hash đó khi khóa K2. Cộng chi phí cả phần dừng.
+
 ## 29/12/2026 · Độ trễ Gemini và PAUSE
 
 [Đối chiếu các vòng](../../reports/vee-latency.md). Rút gọn đầu vào chưa đủ để giảm P95. Thử cùng câu, kiểm đủ nguồn, bấm giờ đến khi nhận trọn câu và xác nhận trên tập khác. Không tính lượt về V2 là câu Gemini đạt. M11 bản A qua 12/12 vòng chính nhưng trượt một lần ở pool khi đo thêm. Đăng ký ghi PAUSE sau khi gửi thành công thân phản hồi và tạo mã trong tác vụ nền. Bản B qua 18/18. Đo riêng chỉ cho thấy phần thu thập trong lệnh giảm 0,0181 ms ở P95 trên pool. Không gán toàn bộ biến động cho trace. Giữ ca hai tab chờ đăng xuất từng trượt CI để theo dõi.

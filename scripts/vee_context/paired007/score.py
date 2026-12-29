@@ -38,7 +38,9 @@ def check_pairs(ids, rows):
     )
     for row in rows:
         require(
-            row["v2"]["policy"] == row["lite"]["policy"] and row["v2"]["policy"],
+            row["v2"]["policy"] == row["lite"]["policy"]
+            and row["v2"]["policy"]
+            and all(row["v2"][k] == row["lite"][k] for k in ("action", "rule")),
             "DECISION_DRIFT",
         )
 
@@ -50,6 +52,8 @@ def correct(gold, claims):
 def adjudication(ids, ratings, ties):
     """Each ballot maps blinded ID to A, B or TIE. A third person resolves disagreements."""
     require(bool(ids) and len(ratings) == 2, "RATERS")
+    names = {name.strip().casefold() for name in ratings}
+    require(len(names) == 2, "RATERS")
     first, second = ratings.values()
     for name, ballot in ratings.items():
         require(
@@ -64,7 +68,7 @@ def adjudication(ids, ratings, ties):
     for k, (name, decision, why) in ties.items():
         require(
             name.strip()
-            and name not in ratings
+            and name.strip().casefold() not in names
             and decision in {"A", "B", "TIE"}
             and why.strip(),
             "BAD_TIE",

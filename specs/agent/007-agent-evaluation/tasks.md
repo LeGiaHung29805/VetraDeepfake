@@ -1,5 +1,7 @@
 # 007 · Công việc sau duyệt
 
+**29/12/2026 · Tiến độ T007-1/2/3, DEV_ONLY.** [Hai phép thử mới trên 72 và 36 tình huống](../../../reports/vee-007-paired.md) đã khóa đầu vào, nguồn, nhãn tác giả, 175 yêu cầu và đầu ra theo cặp. [CSV kiểm lại](../../../reports/vee-007-paired.csv) và `python -m scripts.vee_context.paired007` đều không gọi model. Bản giữ dấu chỉ thử trong bộ đánh giá. Còn thiếu bộ kín do bên độc lập quản lý, chấm mù, phân xử, đo ích lợi và review trước phát hành. Các ô nghiệm thu tương ứng giữ mở.
+
 **Bổ sung T007-3 và T007-8** · [Bảng quyết định và thời gian](../../../reports/vee-v1.md) tách 16 lần chọn với vector lưu sẵn và 8 lần có nhúng trực tiếp. Tập độc lập, quyền nguồn và độ trễ tới màn hình vẫn mở.
 
 **Đọc trước [tổng hợp Gemini](spec.md#vee-và-gemini) và [kế hoạch đo](plan.md#đối-chứng-gemini)** · Ba lượt hiện có thuộc DEV_ONLY. T007-1 và T007-R8-2 còn thiếu tập nguồn độc lập, ca phải từ chối và nhãn đã khóa. T007-2 và T007-7 cần so mù với bản cục bộ. T007-3 và T007-8 phải báo đầy đủ số ca lỗi, đến muộn, không có số token và kết quả theo nhóm. Không đổi trạng thái các mục này từ kết quả demo.

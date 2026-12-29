@@ -60,7 +60,11 @@ def test_missing_denominator_and_pair_integrity():
     assert score.interval([("c", 1), ("c", 0)]) is None
     with pytest.raises(ValueError):
         score.check_pairs({"k"}, [])
-    one = {"id": "k", "v2": {"policy": digest("a")}, "lite": {"policy": digest("b")}}
+    one = {
+        "id": "k",
+        "v2": {"policy": digest("a"), "action": "VERIFY", "rule": "R06"},
+        "lite": {"policy": digest("b"), "action": "VERIFY", "rule": "R06"},
+    }
     with pytest.raises(ValueError):
         score.check_pairs({"k"}, [one])
     one["lite"] = one["v2"]
@@ -176,3 +180,49 @@ def test_focus_preserves_vietnamese(text, unsafe):
     from .paired007.selection import unsafe_focus
 
     assert unsafe_focus(text) is unsafe
+
+
+def test_public_comparison_and_tamper(tmp_path):
+    from .paired007.public import PUBLIC, recount
+
+    result = recount()
+    assert result["selection"]["paired"]["improved"] == 18
+    assert result["selection"]["lite"]["abstain"] == score.ratio(7, 12)
+    assert result["rag"]["all_sources_at_3"]["R4"] == score.ratio(47, 48)
+    corrupt = tmp_path / "changed.csv"
+    corrupt.write_text(
+        PUBLIC.read_text(encoding="utf8").replace("R09", "R08"), encoding="utf8"
+    )
+    with pytest.raises(ValueError):
+        recount(corrupt)
+
+
+def test_unknown_billing_and_reviewers():
+    from .paired007.audit import spend
+
+    measured = spend([{"paid": None, "state": "UNKNOWN_SENT", "data": {}}])
+    assert measured["unknown_cost"] == 1 and measured["tokens"]["input"] is None
+    with pytest.raises(ValueError):
+        score.adjudication({"a"}, {"judge": {"a": "A"}, "Judge ": {"a": "B"}}, {})
+
+
+def test_unknown_or_duplicate_evidence():
+    from .paired007.selection import proposal, shortlist
+
+    row, cards = example()
+    item = lab.project(row, cards)
+    refs = shortlist(item)
+    for invalid in (["s2"], ["s1", "s1"]):
+        with pytest.raises(ValueError):
+            proposal(item, refs, {"ids": invalid})
+    assert not proposal(item, refs, {"ids": []}).answer()
+    with pytest.raises(ValueError):
+        shortlist(lab.project(replace(row, state="pause"), cards))
+
+
+def test_stop_on_mismatched_action():
+    view = {"policy": digest("shared"), "action": "VERIFY", "rule": "R06"}
+    with pytest.raises(ValueError):
+        score.check_pairs(
+            {"k"}, [{"id": "k", "v2": view, "lite": view | {"action": "PAUSE"}}]
+        )

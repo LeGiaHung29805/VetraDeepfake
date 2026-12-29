@@ -223,6 +223,10 @@
     "count": 4,
     "keys": "853e6b14eefc600947dbb553d1bc4962f85b13a5b6db2d81afbaf46a5fee4e78"
   },
+  "scripts/vee_context/test_paired007.py": {
+    "count": 26,
+    "keys": "b533c8dd98f05edad7e9fb3b4acd15867d36de94d0b360088bf21e687a737697"
+  },
   "scripts/vee_context/test_pairs.py": {
     "count": 6,
     "keys": "1f1f3341065f83f63a8da82ae661c41d6225985030d5c7cd4477464db2bd2974"
