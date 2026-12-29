@@ -827,3 +827,53 @@ def test_malformed_proposal_never_earns_refusal_credit():
         assert detail["refusal"]["n"] == detail["refusal_precision"]["n"] == 1
     assert totals([outcome], "guarded")["failed"] == 1
     assert totals([outcome], "v2")["refusal"]["hits"] == 1
+
+
+@pytest.mark.parametrize(
+    "ending",
+    [
+        "mình mở ở đâu để kiểm tra lại nhỉ?",
+        "anh vào chỗ nào để xem trước khi trả tiền?",
+        "chị xem mục nào cho rõ ha?",
+        "chỉ cháu xem ở phần nào với?",
+        "em mở trang nào để đọc vậy ạ?",
+        "coi ở đâu trước lúc thanh toán?",
+        "phải tìm ở khung nào để biết?",
+    ],
+)
+def test_followup_location_has_no_extra_field(ending):
+    item = view("Muốn tìm người nhận trước khi gửi, " + ending)
+    proposed = item.pool[:1]
+    assert gate.assess(item, scores(item), proposed).topics == ("x0",)
+    assert not gate.assess(item, scores(item), proposed, previous=True).topics
+
+
+@pytest.mark.parametrize(
+    "ending",
+    [
+        "ở đâu hiện luôn số vé mới nhất?",
+        "còn mức thuế dịch vụ là gì?",
+        "ở mục nào để đổi số ghế?",
+        "với cả tiền thưởng nữa chứ?",
+        "trang nào hiện thêm địa điểm phòng vé?",
+        "phần nào giúp đối chiếu thêm số cuộc gọi lạ?",
+        "rồi xem tổng tiền hoàn ở đâu?",
+        "mục nào có cả hình chụp?",
+        "ở mục nào xem tiền?",
+        "cô xem giờ ở chỗ nào?",
+    ],
+)
+def test_locative_tail_cannot_hide_another_inquiry(ending):
+    assert not decide("Cần biết tên bên nhận, " + ending, [0]).topics
+
+
+def test_polite_vocative_does_not_mask_a_negated_ask():
+    assert decide("Xem người nhận ở đâu được không bác?", [0]).topics
+    assert decide("Mình tìm người nhận ở đâu không bạn ơi?", [0]).topics
+    assert not decide("Không cần tìm người nhận ở đâu nữa được không em?", [0]).topics
+
+
+def test_other_valid_role_wording_must_bind_to_the_requested_subject():
+    assert decide("Xem người tạo với mã phiếu ở mục nào?", [3, 5]).topics
+    assert not decide("Tra người tạo với mã phiếu ở mục nào?", [0, 5]).topics
+    assert not decide("Tên người gửi và đơn vị sản xuất ở đâu?", [3]).topics

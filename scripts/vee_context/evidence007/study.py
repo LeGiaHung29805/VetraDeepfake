@@ -101,6 +101,7 @@ COHORTS = {
     ),
 }
 PARENTS = {
+    "review": "1f89fb538b4fd472495827aab74650d0ea2ce9fec35ac47d9cdb332187bfe94d",
     "alpha": "e15f680ec6f572b5aa5338001adb6e53a8f839cea1e9d0c30daee19f2fa08269",
     "beta": "c452f81061b52e8b243e3a7d983788d8dd9f94bc910b529e0e543c856cb01c88",
     "final": "53297acc08f28f4ad9fe0c6263a337d889da832f40c6dbd578426b7dd01f8d9b",
@@ -280,7 +281,7 @@ def implementation():
 
 
 def manifest(name):
-    require(name == "review", "CLOSED_COHORT")
+    require(name == "scope", "CLOSED_COHORT")
     kb, batches = inputs(name)
     n, budget, q, src, gold = COHORTS[name]
     parents = list(COHORTS)[: list(COHORTS).index(name)]
@@ -314,7 +315,7 @@ def manifest(name):
     return {
         "run": "guard-" + name,
         "cohort": "DEV_ONLY",
-        "index": "K2/Q1/768/DENSE-5+VI-TITLES+HINTS+CLAUSES",
+        "index": "K2/Q1/768/DENSE-5+VI-TITLES+HINTS+CLAUSES+LOCATION",
         "replication": {name: list(COHORTS[name][2:])},
         "seed": SEED + len(parents),
         "inputs": q,
@@ -343,7 +344,7 @@ def manifest(name):
             "recall": 0.90,
             "p95_ms_lt": 3000,
             "denominator": "exact set per query; all positives including errors; all delivered cards",
-            "paired": ["v2", "accents", "raw_g3", "guarded"],
+            "paired": ["v2", "accents", "raw_g3", "filter_r", "guarded"],
             "stops": "separate, no API allowed",
         },
     }

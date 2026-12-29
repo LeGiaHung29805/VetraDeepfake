@@ -200,7 +200,7 @@ def shortlist(item, ranked):
     return tuple(sorted(ranked, key=lambda c: c.aspect not in requested)[:TOP_K])
 
 
-def ambiguous(probe, stage=None):
+def ambiguous(probe, stage=None, *, previous=False):
     probe = unicodedata.normalize("NFC", probe)
     # Disambiguate Vietnamese words whose folded forms also mean "don't".
     # Preserve actual negation, alternatives and corrections.
@@ -227,6 +227,15 @@ def ambiguous(probe, stage=None):
     if stage in {"before", "preparing"}:
         text = re.sub(r"^\s*(nếu|neu) (?=chưa |chua )", "", text)
     if LOCATION.search(fold(text)):
+        if not previous:
+            # Only a polite, sentence-final question tail. A negated subject
+            # elsewhere in the sentence is left for the conservative check.
+            text = re.sub(
+                r"\b(?:không|khong)\s+(?:anh|chị|chi|em|bạn|ban|cô|co|chú|bác|bac|cháu|chau)"
+                r"(?:\s+(?:ơi|oi|ạ|a|nhỉ|nhi))?\s*[?!.]*$",
+                " ",
+                text,
+            )
         text = re.sub(
             r"\b(không|khong)(?:\s+(?:ạ|a|nhỉ|nhi|vậy|vay|ta|hả|ha))?\s*[?!.]*$",
             " ",
@@ -272,8 +281,63 @@ def syntax(probe):
     return " ".join(tokens)
 
 
-def minimum_parts(probe):
-    parts = [syntax(s) for s in re.split(r"[,;?!.…]+", probe)]
+# A follow-up about *where* to read the previous field adds no subject.
+# Keep this grammar closed: any unrecognised noun, fee, conjunction or edit
+# after the location remains part of the request and cannot disappear.
+_LOCATION_GRAMMAR = (
+    "toi minh ban anh chi em bac co chu chau ho tui thay a ah nhe nha nhi ha ta vay the oi phai "
+    "thi no o muc cot dong phan noi khung cho ben trang the nao mo dau vi tri do tren duoi duoc "
+    "xem coi doc tra tim ngo nhin dom thay hien ghi nam vao vo mo bam an click chon den can "
+    "vui long giup dum gium xin nho hay chi bao biet hay khong nam nhu nao sao cho ro de kiem lai "
+    "truoc ngay do voi"
+)
+LOCATION_WORDS = frozenset(_LOCATION_GRAMMAR.split())
+
+
+def locative_tail(text):
+    # Stage markers are phrases, not an unrestricted licence for other
+    # questions about a payment amount or the time of an event.
+    text = re.sub(
+        r"\b(?:(?:truoc|sau) (?:khi|luc) (?:tra tien|thanh toan|cai dat|cai|chieu|phat|chia se)|bay gio)\b",
+        " ",
+        text,
+    )
+    return bool(LOCATION.search(text) and set(text.split()) <= LOCATION_WORDS)
+
+
+def field_hints(probe):
+    """Extra post-checks only. Do not change the candidates sent to Flash-Lite."""
+    known = requested_aspects(probe)
+    text = fold(probe)
+    for aspect, pattern in (
+        (
+            "origin",
+            r"nguoi phat hanh|don vi san xuat|ai xay dung|nguoi tao|ai la ben gui|ben soan|ai gui toi|ben da gui|nguoi lap trinh",
+        ),
+        (
+            "recipient",
+            r"nguoi du kien xem|nguoi tham gia|nguoi se nhan|nguoi da tham du|ben thu tien|ai se nhan",
+        ),
+        (
+            "selection",
+            r"khung se chieu|khung da phat|cua so se phat|cua so vua chieu|vung duoc chon",
+        ),
+        (
+            "permission",
+            r"da cap quyen|phan quyen|cac quyen|quyen duoc xin|quyen se xin",
+        ),
+        ("size", r"can cho trong|chiem may mb|dung bao nhieu bo nho|can may mb"),
+        ("status", r"ket qua thu tien|thanh toan ra sao|da ghi nhan chua"),
+        ("ticket", r"so bien nhan|ky hieu don|ma cua don|ma dat lich"),
+    ):
+        if re.search(BOUNDARY.format(pattern), text):
+            known.add(aspect)
+    return known
+
+
+def minimum_parts(probe, *, previous=False):
+    clauses = re.split(r"[,;?!.…]+", probe)
+    parts = [syntax(s) for s in clauses]
     line = " ".join(parts)
     line = re.sub(
         r"\blan (?=tra tien|nay|mua|cuoi|thanh toan|cai dat|dau|vua roi)\b", "_ ", line
@@ -296,16 +360,20 @@ def minimum_parts(probe):
     joins = len(
         re.findall(r"\b(?:va|kem|lan|cung voi|cung nhu|dong thoi|ngoai ra)\b", line)
     )
-    locations = sum(bool(LOCATION.search(p)) for p in parts)
+    locations = sum(
+        bool(LOCATION.search(p))
+        and (previous or not i or not locative_tail(fold(clauses[i])))
+        for i, p in enumerate(parts)
+    )
     return max(
-        secondary_intent(probe),
+        secondary_intent(probe, previous=previous),
         locations,
         1 + joins,
         2 if linked or JOINT.search(line) else 1,
     )
 
 
-def secondary_intent(probe):
+def secondary_intent(probe, *, previous=False):
     """A comma with a second inquiry may signal an ungrounded field.
 
     Count a second subject, not the tail of a single location question.
@@ -335,6 +403,8 @@ def secondary_intent(probe):
                 r"(?: (?:a|ban|vay|nhi|ta|ha|ah|chi|anh|oi|em|nhe|giup|minh|voi|khong|duoc))*",
                 text,
             )
+            if not previous and locative_tail(fold(part)):
+                tail = True
             same_field = known and known <= prior
             if not tail and (
                 contrast or question and not same_field and len(text.split()) >= 4
@@ -448,7 +518,7 @@ def supports_history(text, chosen):
     return False
 
 
-def assess(item, similarity, chosen):
+def assess(item, similarity, chosen, *, previous=False):
     if not ready(item):
         return Verdict("BLOCK")
     try:
@@ -465,15 +535,15 @@ def assess(item, similarity, chosen):
         return Verdict("INVALID_SELECTION")
     probe = unicodedata.normalize("NFC", item.row.probe)
     text = fold(probe)
-    if ambiguous(probe, item.row.stage):
+    if ambiguous(probe, item.row.stage, previous=previous):
         return Verdict("AMBIGUOUS_FOCUS")
     if conflicts(item.row.stage, text, item.row.work):
         return Verdict("WRONG_STAGE")
     if unsupported_operation(probe):
         return Verdict("UNSUPPORTED_OPERATION")
     aspects = {c.aspect for c in chosen}
-    requested = requested_aspects(probe)
-    required = minimum_parts(probe)
+    requested = requested_aspects(probe) if previous else field_hints(probe)
+    required = minimum_parts(probe, previous=previous)
     if len(chosen) < required:
         return Verdict("PARTIAL")
     if requested and not requested <= aspects:

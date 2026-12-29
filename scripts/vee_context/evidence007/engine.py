@@ -186,6 +186,10 @@ class Runner:
             emit((), [], "MODEL_ERROR")
             return
         record["raw"] = [c.topic for c in proposed]
+        # Both filters see the same live proposal. The previous version is
+        # a counterfactual only. Never display it or send the request twice.
+        previous = gate.assess(item, similarity, proposed, previous=True)
+        record["filter_r"] = previous.reason
         verdict = gate.assess(item, similarity, proposed)
         if not open_view():
             return
