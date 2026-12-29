@@ -85,13 +85,20 @@ def check_rows(rows, ledger, plan, catalog, folder):
                 d["dense"] == ranks and order(ranks, releases) == d["ranked"],
                 "RANK_DRIFT",
             )
+            selected = d.get("shortlist", d["ranked"][:TOP_K])
+            require(
+                len(selected) == len(set(selected)) == TOP_K
+                and set(selected) <= set(d["ranked"]),
+                "BAD_SHORTLIST",
+            )
         if "raw" in d:
+            require("ranked" in d, "NO_RANKING")
             require(
                 gen
                 and gen["state"] == "SUCCEEDED"
                 and gen["data"]["proposal"] == d["raw"]
-                and set(gen["data"]["candidates"]) == set(d["ranked"][:TOP_K])
-                and set(d["raw"]) <= set(d["ranked"][:TOP_K]),
+                and set(gen["data"]["candidates"]) == set(selected)
+                and set(d["raw"]) <= set(selected),
                 "UNVERIFIED_SELECTION",
             )
         if d["claims"]:

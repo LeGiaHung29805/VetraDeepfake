@@ -171,7 +171,9 @@ class Runner:
         ranked = gate.order(item, similarity)
         record["ranked"] = [c.topic for c in ranked]
         record["dense"] = similarity
-        options = refs(ranked[: gate.TOP_K])
+        selected = gate.shortlist(item, ranked)
+        record["shortlist"] = [c.topic for c in selected]
+        options = refs(selected)
         body = message(item, options)
         if not open_view():
             return

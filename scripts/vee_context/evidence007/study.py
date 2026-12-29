@@ -238,8 +238,8 @@ def manifest(name):
     return {
         "run": "guard-" + name,
         "cohort": "DEV_ONLY",
-        "index": "K2/Q1/768/DENSE-5",
-        "seed": SEED,
+        "index": "K2/Q1/768/DENSE-5+EXPLICIT",
+        "seed": SEED if name == "dev" else SEED + 1,
         "inputs": q,
         "cards": src,
         "gold": gold,
