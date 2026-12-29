@@ -19,12 +19,8 @@ DONE = {
     "WEAK_RETRIEVAL",
     "DENSE_DISAGREEMENT",
     "NO_SUPPORT",
-    "INSUFFICIENT_CONTEXT",
     "UNSUPPORTED_INTENT",
     "WRONG_STAGE",
-    "UNBOUND_CLAUSE",
-    "NOT_REQUESTED",
-    "LOCAL_RECOVERY",
 }
 
 
@@ -36,6 +32,7 @@ def totals(rows, arm):
         c["positive"] += r["need"] > 0
         c["answered"] += side["count"] > 0
         c["sources"] += side["count"]
+        c["needed"] += r["need"]
         c["right_sources"] += side["matches"]
         c["ok"] += side["ok"]
         c["correct"] += side["ok"] and r["need"] > 0
@@ -50,7 +47,10 @@ def totals(rows, arm):
         "exact": ratio(c["ok"], c["n"]),
         "precision": ratio(c["correct"], c["answered"]),
         "source_precision": ratio(c["right_sources"], c["sources"]),
+        "source_recall": ratio(c["right_sources"], c["needed"]),
         "recall": ratio(c["correct"], c["positive"]),
+        "answer_f1_pct": ratio(2 * c["correct"], c["positive"] + c["answered"])["pct"],
+        "refusal_precision": ratio(c["refused"], c["n"] - c["answered"]),
         "refusal": ratio(c["refused"], c["negative"]),
         "unsupported_answers": c["overreach"],
         "false_refusals": c["lost"],
@@ -60,6 +60,8 @@ def totals(rows, arm):
         result["time_ms"] = timing([r[arm]["ms"] for r in rows])
     if arm == "guarded":
         result["on_time_recall"] = ratio(c["timely"], c["positive"])
+        result["late"] = sum(r["guarded"]["ms"] >= 3000 for r in rows)
+        result["failed"] = sum(r["lookup"] and r["reason"] not in DONE for r in rows)
     return result
 
 
@@ -126,7 +128,10 @@ def summarize(rows):
     )
     require(all(r["action_ok"] for r in rows), "RULE_DRIFT")
     by = {}
-    for field in ("kind", "wave", "cluster"):
+    for field in ("kind", "wave", "cluster", "work", "stage", "orthography"):
+        if not any(field in r for r in live):
+            continue
+        require(all(field in r for r in live), "GROUP_MISSING")
         by[field] = {}
         for key in sorted({r[field] for r in live}):
             pool = [r for r in live if r[field] == key]
@@ -162,6 +167,8 @@ def summarize(rows):
             for k in (1, 2, 3, 5)
         },
         "dense_first": ratio(sum(r["first_hit"] for r in pos), len(pos)),
+        "shortlist_complete": ratio(sum(r["covered"] for r in pos), len(pos)),
+        "extra_covered": sum(r["rescued"] for r in pos),
         "calls": sum(r["calls"] for r in rows),
     }
 
@@ -171,6 +178,8 @@ def score(ref, group, result, gold, ncalls):
     label = gold["topics"]
     rank = active.get("ranked", [])
     require(len(set(label)) == len(label) and len(rank) == len(set(rank)), "BAD_IDS")
+    short = active.get("shortlist", rank[:5])
+    covered = bool(label) and set(label) <= set(short)
     row = {
         "code": ref,
         "cluster": group,
@@ -182,12 +191,15 @@ def score(ref, group, result, gold, ncalls):
         "lookup": active["lookup"],
         "calls": ncalls,
         "first_hit": bool(rank and rank[0] in label),
+        "covered": covered,
+        "rescued": covered and not set(label) <= set(rank[:5]),
         "last": max(rank.index(t) + 1 for t in label)
         if label and set(label) <= set(rank)
         else 0,
     }
     for a in ARMS:
         claims = active.get("raw", []) if a == "raw" else result[a]["claims"]
+        require(len(claims) == len(set(claims)), "DUPLICATE_CLAIM")
         valid = (
             a not in ("raw", "guarded")
             or not active["lookup"]

@@ -17,6 +17,8 @@ MODEL_METADATA = {
 
 
 PINS = {
+    "beta": "c6c2b969c6068b0a79062ddc2fcc3eed9b4e7bf0ba4bf3d91d5e70a201c9bfb8",
+    "alpha": "ad26bb5312c34315949d02f9306270d980c52898ea429b38be16b67af08ac64e",
     "holdout": "b91f58527a76d58a4b71a40c78b48f09ce65888e09ce77a27a367eb093938d53",
     "final": "fd6ee5c10309c0331e846fe9263d3e2d42ee1d886ac16747c3879b53f335ff65",
     "judge": "b2dc6098677e523f552b6081ab36838c340be6ee84973820149934e347e12941",
@@ -24,6 +26,22 @@ PINS = {
     "confirm": "181522711f1111bfc1b904ae18672136a209983de5e20c93fd72756e77b13f6c",
     "dev": "4b96a8bda136be08d163c340919e2f815ebb677cd0dc40fb1af61bdbf49eb89d",
 }
+
+
+def verify_displays(row, lines, leads):
+    """Ensure the same V2 lead and verbatim scoped excerpts reached the client."""
+    possible = set(leads)
+    for arm in ("v2", "accents", "guarded"):
+        side = row[arm]
+        suffix = [lines[k] for k in side["claims"]]
+        if arm == "guarded" and not suffix and side["action"] == "VERIFY":
+            suffix.append(
+                "Mình chưa đủ căn cứ để chỉ đúng mục cho toàn bộ yêu cầu này."
+            )
+        possible = {
+            lead for lead in possible if digest([lead, *suffix]) == side["display"]
+        }
+    require(len(possible) == 1, "DISPLAY_DRIFT")
 
 
 def check_rows(rows, ledger, plan, catalog, folder, probes):
@@ -74,6 +92,8 @@ def check_rows(rows, ledger, plan, catalog, folder, probes):
         for s in catalog
     }
     require(set(releases.values()) <= vectors.keys(), "MISSING_INDEX")
+    lines = {c["topic"]: c["lines"][0] for c in catalog}
+    leads = {t["text"] for t in bundle().templates.values()}
     for r in rows:
         ref = r["ref"]
         p = probes[ref]
@@ -87,6 +107,7 @@ def check_rows(rows, ledger, plan, catalog, folder, probes):
             and all(set(r[a]["claims"]) <= legal for a in ("v2", "accents", "guarded")),
             "BAD_SCOPE",
         )
+        verify_displays(r, lines, leads)
         d = r["guarded"]
         require(
             all(
@@ -206,9 +227,15 @@ def sealed(name):
             or r["guarded"]["reason"] in {"EMBED_ERROR", "TIMEOUT"},
             "ILLEGAL_LABEL",
         )
+        probe = probes[r["ref"]]
         count = sum((r["ref"], step) in journal for step in ("EMB", "G3"))
         table.append(
             score(name[0].upper() + f"{i:03}", codes[label["cluster"]], r, label, count)
+            | {
+                "work": probe["work"],
+                "stage": probe["stage"],
+                "orthography": "ascii" if probe["probe"].isascii() else "marked",
+            }
         )
     return table, rows, gold, calls
 

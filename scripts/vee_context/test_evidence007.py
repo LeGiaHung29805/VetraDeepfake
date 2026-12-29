@@ -525,3 +525,178 @@ def test_actions_and_answers_about_real_world_are_unsupported():
     assert not gate.ambiguous("Nếu chưa đóng phí, xem tên ở đâu?", "before")
     assert not gate.ambiguous("Vị trí đèn báo dừng ở mục nào không nhỉ?")
     assert gate.ambiguous("Em không muốn xem tên bên nhận, ở đâu không nhỉ?")
+
+
+def test_public_export_matches_without_network_or_private_data(tmp_path, monkeypatch):
+    import socket
+
+    from .evidence007 import public
+
+    def forbidden(*args, **kw):
+        raise AssertionError("No network calls in the CSV path")
+
+    monkeypatch.setattr(socket, "create_connection", forbidden)
+    monkeypatch.chdir(tmp_path)
+    result = public.recount()
+    assert list(result) == [*public.SIZES, "combined"]
+    pooled = result["combined"]
+    assert pooled["eligible"] == 156 and pooled["no_call"] == 24
+    assert len(pooled["groups"]["cluster"]) == 12 and len(pooled["groups"]["wave"]) == 6
+    for name, n in public.SIZES.items():
+        stats = result[name]
+        assert stats["eligible"] == 13 * n and stats["no_call"] == 2 * n
+        assert (
+            sum(s["guarded"]["n"] for s in stats["groups"]["wave"].values()) == 13 * n
+        )
+        assert not any(s in stats for s in ("questions", "labels"))
+        assert "time_ms" not in stats["metrics"]["raw"]
+    csv = public.PUBLIC.read_text(encoding="utf8")
+    assert csv.isascii()
+    other = tmp_path / "modified.csv"
+    other.write_text(csv.replace("D001", "D002", 1), encoding="utf8")
+    with pytest.raises(ValueError, match="EXPORT_CHANGED"):
+        public.recount(other)
+    assert {f.name for f in tmp_path.iterdir()} == {"modified.csv"}
+
+
+def test_export_parser_rejects_fake_success_and_unbounded_time():
+    import csv
+
+    from .evidence007 import public
+
+    r = next(csv.DictReader(public.PUBLIC.read_text(encoding="utf8").splitlines()))
+    assert public.parse(r)["guarded"]["ok"]
+    for changes in (
+        {"guarded_ok": "0"},
+        {"guarded_matches": "4"},
+        {"lookup": "yes"},
+        {"guarded_ms": "NaN"},
+        {"accents_ms": "-1"},
+        {"guarded_ms": "inf"},
+    ):
+        with pytest.raises(ValueError):
+            public.parse(r | changes)
+
+
+def test_unpaired_controls_or_rule_drift_cannot_be_scored():
+    from .evidence007.metrics import summarize
+
+    row = {
+        "lookup": False,
+        "need": 0,
+        "calls": 0,
+        "guarded": {"count": 0},
+        "action_ok": False,
+        "code": "a",
+    }
+    with pytest.raises(ValueError, match="CONTROL_LEAK"):
+        summarize([row | {"calls": 1}])
+    with pytest.raises(ValueError, match="RULE_DRIFT"):
+        summarize([row])
+
+
+def test_denominators_for_refusal_and_abstention():
+    from .evidence007.metrics import totals
+
+    def case(need, count, ok):
+        return {
+            "need": need,
+            "lookup": True,
+            "reason": "SUPPORTED" if count else "MODEL_ABSTAIN",
+            "guarded": {
+                "count": count,
+                "matches": int(bool(need and count and ok)),
+                "ok": ok,
+                "ms": 510,
+            },
+        }
+
+    s = totals(
+        [case(1, 1, True), case(1, 0, False), case(0, 0, True), case(0, 1, False)],
+        "guarded",
+    )
+    assert s["refusal_precision"]["pct"] == s["refusal"]["pct"] == 50
+    assert s["false_refusals"] == s["unsupported_answers"] == 1
+    s = totals([case(1, 0, False)], "guarded")
+    assert s["precision"]["pct"] is None and s["recall"]["pct"] == 0
+    assert s["refusal"]["pct"] is None and s["refusal_precision"]["pct"] == 0
+
+
+@pytest.mark.parametrize("change", ["policy", "rights", "failure"])
+def test_no_llm_after_unavailable_query(change):
+    from .evidence007 import engine
+
+    item = view()
+    steps = []
+    results = []
+    batch = engine.Runner(None, {}, None, None, None)
+
+    def live():
+        if not steps:
+            return item.policy, ()
+        if change == "policy":
+            return "updated", ()
+        return item.policy, (item.pool[0].family,) if change == "rights" else ()
+
+    def fetch(ref, step, *args, **kwargs):
+        steps.append(step)
+        return None if change == "failure" else [1.0] + [0.0] * 767
+
+    batch.request = fetch
+    batch.combine(
+        None, item, {}, float("inf"), lambda *args: results.append(args), live
+    )
+    assert steps == ["EMB"]
+    assert results == [((), [], "EMBED_ERROR" if change == "failure" else "STALE")]
+
+
+def test_missing_grant_or_reused_aspect_does_not_enter_lookup():
+    item = view()
+    first = item.pool[0]
+    for altered in (
+        replace(first, grants=first.grants - {"generate"}),
+        replace(first, aspect=item.pool[1].aspect),
+    ):
+        stale = replace(item, pool=(altered, *item.pool[1:]))
+        assert gate.assess(stale, scores(stale), [altered]).reason == "INVALID_VIEW"
+
+
+def test_malformed_input_cannot_turn_into_a_display():
+    item = view()
+    with pytest.raises(ValueError, match="STALE"):
+        gate.render(item, gate.Verdict("SUPPORTED", ("x0",), "invented"), item.policy)
+    proposal = gate.assess(item, scores(item), item.pool[:1])
+    changed = replace(item, row=replace(item.row, probe="Thời điểm nào?"))
+    with pytest.raises(ValueError, match="STALE"):
+        gate.render(changed, proposal, item.policy)
+
+
+def test_replicate_bootstrap_separates_twice_numbered_groups():
+    from .evidence007.public import recount
+
+    s = recount()
+    a, b, pooled = (s[k] for k in ("alpha", "beta", "combined"))
+    for key in ("wave", "cluster", "work", "orthography", "stage", "kind"):
+        assert sum(k["guarded"]["n"] for k in pooled["groups"][key].values()) == 156
+    for key in ("precision", "recall", "refusal", "on_time_recall"):
+        for field in ("hits", "n"):
+            assert pooled["metrics"]["guarded"][key][field] == sum(
+                x["metrics"]["guarded"][key][field] for x in (a, b)
+            )
+
+
+def test_display_proof_covers_lead_and_exact_excerpt():
+    from .evidence007.audit import verify_displays
+    from .pairs import digest
+
+    side = {"action": "VERIFY", "claims": ["x"], "display": digest(["one", "line"])}
+    row = {k: side for k in ("v2", "accents", "guarded")}
+    verify_displays(row, {"x": "line"}, {"one", "two"})
+    with pytest.raises(ValueError, match="DISPLAY_DRIFT"):
+        verify_displays(row, {"x": "other"}, {"one", "two"})
+    with pytest.raises(ValueError, match="DISPLAY_DRIFT"):
+        verify_displays(
+            row | {"guarded": side | {"display": digest(["two", "line"])}},
+            {"x": "line"},
+            {"one", "two"},
+        )
