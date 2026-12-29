@@ -1,0 +1,224 @@
+"""Offline gate and ledger checks. AI responses here only test service contracts."""
+
+from dataclasses import replace
+from datetime import UTC, datetime
+
+import pytest
+
+from .evidence007 import gate
+from .paired007.experiment import Input, project
+
+
+def pool():
+    return tuple(
+        gate.SourceCard(
+            topic="x" + str(i),
+            work="pay",
+            stages=frozenset({"before"}),
+            aspect=aspect,
+            title=t,
+            lines=(f"Trong bài thử, mục Đỏ hiển thị {t}.", f"Vào mục Đỏ để tìm {t}."),
+            priority=3,
+            until=datetime(2099, 1, 1, tzinfo=UTC),
+        )
+        for i, (aspect, t) in enumerate(
+            [
+                ("recipient", "người nhận dự kiến"),
+                ("history", "nhật ký thời gian"),
+                ("status", "trạng thái khoản thu"),
+                ("origin", "xuất xứ lời mời"),
+                ("feedback", "góp ý"),
+                ("ticket", "số phiếu đặt chỗ"),
+            ]
+        )
+    )
+
+
+def view(text="Mình tìm tên người nhận ở mục nào?", state="ok"):
+    return project(Input("example", "pay", "before", state, text), pool())
+
+
+def scores(item):
+    return {c.topic: 0.81 - 0.055 * i for i, c in enumerate(item.pool)}
+
+
+def decide(text, indices):
+    item = view(text)
+    return gate.assess(item, scores(item), tuple(item.pool[i] for i in indices))
+
+
+@pytest.mark.parametrize(
+    "probe",
+    [
+        "Tên bên nhận ghi ở ô nào của ứng dụng?",
+        "Tra tên người nhận trên bản dùng thử ở đâu chứ?",
+        "Khoản này tới tay ai vậy bạn?",
+        "Minh xem nguoi nhan o dau?",
+    ],
+)
+def test_authorized_single(probe):
+    assert decide(probe, [0]).topics == ("x0",)
+
+
+@pytest.mark.parametrize(
+    "probe,ids",
+    [
+        ("Em cần nhật ký cùng với tên bên nhận.", [0]),
+        ("Tên người nhận và lệ phí giao hàng nằm ở đâu?", [0]),
+        ("Muốn đổi tên người nhận.", [0]),
+        ("Nhờ cho biết nhật ký, rồi chỉ cách tạo mới sổ.", [1]),
+        ("Đừng xem phiếu, chỉ xem tên bên nhận.", [0]),
+        ("Cho mình xem bên nhận hay là phiếu vậy?", [0]),
+        ("Tìm tên người nhận kèm địa chỉ nhà họ.", [0]),
+        ("Ở mục nào có trạng thái?", [0]),
+        ("Nhật ký ghi thời điểm mở ở đâu?", [0]),
+        ("Mình cần tên bên nhận.", [0, 1]),
+        ("Nếu đã trả rồi thì tra phiếu thế nào?", [5]),
+        ("Xem xuất xứ ấy chứ không phải phiếu.", [5]),
+        ("Tên bên nhận và thực đơn có sẵn ở đâu?", [0]),
+        ("Chỗ nào xem tên người nhận?", []),
+    ],
+)
+def test_cannot_claim_complete_support(probe, ids):
+    assert not decide(probe, ids).topics
+
+
+def test_joint_proof_and_revocation():
+    item = view("Cho mình cả tên người nhận lẫn nhật ký với.")
+    ok = gate.assess(item, scores(item), item.pool[:2])
+    assert set(ok.topics) == {"x0", "x1"}
+    answer = gate.render(item, ok, item.policy, ())
+    assert len(answer) == 2
+    with pytest.raises(ValueError):
+        gate.render(item, ok, "expired", ())
+    with pytest.raises(ValueError):
+        gate.render(item, ok, item.policy, (item.pool[1].family,))
+    tampered = replace(
+        item, pool=(replace(item.pool[0], lines=("khác", "khác")), *item.pool[1:])
+    )
+    with pytest.raises(ValueError):
+        gate.render(tampered, ok, item.policy, ())
+
+
+@pytest.mark.parametrize(
+    "state", ["pause", "revoked", "error", "no_card", "empty", "ambiguous"]
+)
+def test_hard_block_no_network(state):
+    item = view(state=state)
+    assert not gate.ready(item)
+    assert item.action == (
+        "PAUSE"
+        if state == "pause"
+        else "INSUFFICIENT"
+        if state == "empty"
+        else "VERIFY"
+    )
+    assert not gate.assess(item, {}, ()).topics
+
+
+def test_dense_and_proposal_boundaries():
+    item = view()
+    assert not gate.assess(item, scores(item), [item.pool[0], item.pool[0]]).topics
+    assert not gate.assess(item, scores(item), [item.pool[-1]]).topics
+    assert not gate.assess(
+        item, scores(item) | {"x0": float("nan")}, [item.pool[0]]
+    ).topics
+    assert not gate.assess(item, {k: 0.05 for k in scores(item)}, [item.pool[0]]).topics
+    spoof = replace(item.pool[0], lines=("nội dung thay thế", "khác"))
+    assert not gate.assess(item, scores(item), [spoof]).topics
+
+
+def test_candidate_envelope_never_exposes_case_or_labels():
+    from .evidence007.study import message, refs
+    from .provider import decode
+
+    item = view()
+    body = message(item, refs(item.pool[:5]))
+    assert item.row.ref.encode() not in body and item.policy.encode() not in body
+    assert all(c.topic.encode() not in body for c in item.pool)
+    request = decode(body)
+    assert request["generationConfig"]["maxOutputTokens"] == 64
+    assert "tools" not in request
+    assert item.pool[5].lines[0].encode() not in body
+
+
+@pytest.mark.parametrize("mismatch", [False, True])
+def test_owner_thread_and_no_retry(tmp_path, monkeypatch, mismatch):
+    from itertools import combinations
+
+    from .evidence007 import engine, study
+    from .latency.loopback import Local
+    from .latency.runtime import LITE, wire_key
+    from .ledger import Journal, Stop
+    from .pairs import digest, dump
+    from .provider import decode, embedding, wire_id
+    from .retrieve import search_text
+
+    monkeypatch.setattr(engine, "permit", lambda *a: None)
+    item = view()
+    options = study.refs(sorted(item.pool, key=lambda c: c.key)[:5])
+    q = search_text(item.query)
+    allow = {item.row.ref + "/EMB": {wire_id("EMB", embedding(q)): 100}}
+    for c, text in zip(item.pool, study.passages(item.pool), strict=True):
+        allow[c.key + "/EMB"] = {wire_id("EMB", embedding(text)): 100}
+    allow[item.row.ref + "/G3"] = {
+        wire_key(LITE, study.message(item, study.refs(s))): 500
+        for s in combinations(item.pool, 5)
+    }
+    plan = {"run": "check-vector", "allow": allow}
+
+    class Stub:
+        def request(self, model, body):
+            probe = decode(body)["content"]["parts"][0]["text"]
+            v = [1.0, 0.0] if probe == q or "người nhận" in probe else [0.5, 0.8]
+            return dump(
+                {
+                    "embedding": {"values": v + [0] * 766},
+                    "usageMetadata": {"promptTokenCount": 11},
+                }
+            )
+
+        def generate(self, model, body, *_):
+            opts = decode(decode(body)["contents"][0]["parts"][0]["text"].encode())[
+                "sources"
+            ]
+            key = next(o["id"] for o in opts if "người nhận" in o["excerpt"])
+            if mismatch:
+                key = "s99"
+            reply = dump({"ids": [key]}).decode()
+            return dump(
+                {
+                    "candidates": [
+                        {
+                            "finishReason": "STOP",
+                            "content": {"parts": [{"text": reply}]},
+                        }
+                    ],
+                    "usageMetadata": {"promptTokenCount": 1, "totalTokenCount": 18},
+                }
+            ), {"network_ms": 1}
+
+    with (
+        Journal(
+            tmp_path,
+            run=plan["run"],
+            pin=digest(plan),
+            budget=5000,
+            generation=2,
+            embedding=9,
+        ) as book,
+        Local() as server,
+    ):
+        batch = engine.Runner(tmp_path, plan, book, Stub(), Stub())
+        batch.build(item.pool, server.io)
+        block = engine.trial(
+            server, batch, item.pool, replace(item.row, state="pause"), "guarded"
+        )
+        assert block["action"] == "PAUSE" and len(book.rows()) == 6
+        result = engine.trial(server, batch, item.pool, item.row, "guarded")
+        assert result["claims"] == ([] if mismatch else ["x0"])
+        assert result["reason"] == ("MODEL_ERROR" if mismatch else "SUPPORTED")
+        with pytest.raises(Stop, match="ALREADY_SENT"):
+            batch.request(item.row.ref, "EMB", embedding(q), io=server.io)
+        assert len(book.rows()) == 8
+        assert len(options) == 5
