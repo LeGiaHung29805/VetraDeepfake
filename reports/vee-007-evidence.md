@@ -1,8 +1,64 @@
 # Vee 007 · Khi nào đủ căn cứ để trả lời?
 
-**29/12/2026 · DEV_ONLY**. Trên tập R, Precision trả lời 100%, Recall trả lời 90,28% và P95 1,560 giây. Precision từ chối 84,62% còn dưới 95%. Recall từ chối 97,78%. Giữ V2 trên hồ sơ thật.
+**29/12/2026 · DEV_ONLY**. Trên S đạt Precision trả lời 98,39%, P95 1,526 giây, Recall trả lời còn 84,72%. Precision từ chối 78,18%, Recall từ chối 95,56%. Giữ V2 trên hồ sơ thật.
 
-[945 dòng kết quả](vee-007-evidence.csv) · [Bộ kiểm](../scripts/vee_context/evidence007/) · [Lọc căn cứ](../scripts/vee_context/evidence007/gate.py) · [Điều kiện đánh giá 007](../specs/agent/007-agent-evaluation/plan.md) · [Đối chiếu lần trước](vee-007-paired.md)
+[1.080 dòng kết quả](vee-007-evidence.csv) · [Bộ kiểm](../scripts/vee_context/evidence007/) · [Lọc căn cứ](../scripts/vee_context/evidence007/gate.py) · [Điều kiện đánh giá 007](../specs/agent/007-agent-evaluation/plan.md) · [Đối chiếu lần trước](vee-007-paired.md)
+
+## S · So sánh hai bộ lọc trên cùng đầu vào
+
+Dùng 135 tình huống tổng hợp và 54 thẻ mới. Có 117 câu tra cứu, trong đó 72 câu có đủ căn cứ và 45 câu cần từ chối. 18 ca kiểm soát dừng trước khi gọi AI. Khóa mã xử lý tại `a44a52e`, đầu vào và nhãn tại `9379e02`. Giữ tiêu chí 95% Precision và 90% Recall riêng cho cả hai quyết định, P95 dưới 3 giây. Không gộp với những lần thử khác.
+
+**Cách so.** Flash-Lite nhận đúng một yêu cầu cho mỗi câu tra cứu trên S. Cùng lượt này, bộ lọc của R chạy để đối chiếu, tiếp theo bộ lọc mới quyết định phản hồi. Hai bộ dùng cùng hồ sơ V2, điểm Dense, danh sách ứng viên, lời nhắc và đề xuất thẻ. Chi phí và thời gian chỉ ghi một lần. Cột P95 của bản mới bao gồm cả việc chạy bộ lọc tham chiếu. Không có phép đo tốc độ riêng cho bộ lọc R trên S.
+
+| Cùng 117 câu tra cứu S | Precision trả lời | Recall trả lời | Precision từ chối | Recall từ chối | Đúng tổng | P95 ms |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| V2 cục bộ | 9/30 (30,0%) | 9/72 (12,5%) | 32/87 (36,78%) | 32/45 (71,11%) | 41/117 | 18,549 |
+| V2 giữ dấu cơ bản | 10/34 (29,41%) | 10/72 (13,89%) | 29/83 (34,94%) | 29/45 (64,44%) | 39/117 | 19,343 |
+| Đề xuất Flash-Lite | 70/92 (76,09%) | 70/72 (97,22%) | 23/25 (92,0%) | 23/45 (51,11%) | 93/117 | Cùng lượt |
+| Bộ lọc R trên S | 50/51 (98,04%) | 50/72 (69,44%) | 43/66 (65,15%) | 43/45 (95,56%) | 93/117 | Cùng lượt |
+| **Bộ lọc mới trên S** | 61/62 (98,39%) | 61/72 (84,72%) | 43/55 (78,18%) | 43/45 (95,56%) | 104/117 | 1526,441 |
+
+So với bộ lọc R, bộ lọc mới đúng thêm 11, sai thêm 0, hòa 106. Khoảng 95% cho chênh lệch tỷ lệ đúng theo cặp là 5,98 đến 12,82 điểm phần trăm. Số câu từ chối nhầm đi từ 22 xuống 11. Trả thẻ khi thiếu căn cứ 1 → 1. Các ca lỗi và đến muộn nằm trong mẫu số. Điểm theo thẻ là 76/77 (98,7%), đúng cả câu và kịp hạn ở 61/72 (84,72%) câu có đáp án.
+
+**Thay đổi.** Sau khi tìm ý đã nêu, tách đuôi chỉ nơi xem bằng nhóm từ giới hạn. Phí, số tiền, thời điểm và các ý bổ sung vẫn phải có nguồn riêng. Giữ câu hỏi có lời xưng hô ở cuối, kiểm phủ định ở phần còn lại. Bổ sung cách gọi người gửi, nhà phát hành và người nhận khi kiểm đủ ý. Không tự thêm thẻ mà model đã bỏ qua. `prior_reason` trong CSV chỉ được ghi cho S, giữ quyết định giả định của bộ lọc R. `SUPPORTED` giữ toàn bộ đề xuất ban đầu. Các lý do khác không trả thẻ. Lỗi kỹ thuật không được tính là từ chối đúng.
+
+**Ca sai trên S.** S013, S015 và S045 chứa tên chủ đề trùng với một trường thông tin. S038 nói về một bài hướng dẫn nhưng chỉ hỏi vị trí. S041, S069, S073 bị chặn ở đuôi hỏi. S059 chọn thừa thẻ. S086 không qua giới hạn khoảng cách. S121 có từ đa nghĩa khi thiếu dấu. S115 đòi sửa dữ liệu nhưng vẫn nhận thẻ chỉ nơi xem. S077 là danh sách mã không hợp lệ và S082 là hết hạn nội bộ. Mốc dự phòng 2.880 ms trả S082 trong giới hạn HTTP nhưng vẫn tính là lỗi. Không thử lại.
+
+| Nhóm S | Số câu | P trả lời | R trả lời | P từ chối | R từ chối | P50 ms | P95 ms |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| S1 | 40 | 20/20 | 20/25 | 15/20 | 15/15 | 1295,617 | 1526,441 |
+| S2 | 42 | 23/23 | 23/28 | 13/19 | 13/14 | 1327,326 | 1502,41 |
+| S3 | 35 | 18/19 | 18/19 | 15/16 | 15/16 | 1323,334 | 1530,947 |
+| Cài ứng dụng | 39 | 24/24 | 24/24 | 15/15 | 15/15 | 1352,296 | 1526,441 |
+| Thanh toán | 39 | 18/19 | 18/24 | 13/20 | 13/15 | 1327,96 | 1585,41 |
+| Chia sẻ màn hình | 39 | 19/19 | 19/24 | 15/20 | 15/15 | 1267,469 | 1566,982 |
+| Chưa bắt đầu | 39 | 20/21 | 20/24 | 13/18 | 13/15 | 1301,303 | 1483,1 |
+| Đã thực hiện | 39 | 19/19 | 19/24 | 15/20 | 15/15 | 1294,821 | 1602,805 |
+| Đang chuẩn bị | 39 | 22/22 | 22/24 | 15/17 | 15/15 | 1327,96 | 1530,947 |
+| Không dấu | 12 | 11/11 | 11/12 | 0/1 | — | 1278,956 | 1526,441 |
+| Có dấu | 105 | 50/51 | 50/60 | 43/54 | 43/45 | 1307,591 | 1525,161 |
+| Đòi thao tác | 9 | 0/1 | — | 8/8 | 8/9 | 1297,339 | 1390,244 |
+| Gián tiếp | 27 | 22/22 | 22/27 | 0/5 | — | 1323,334 | 1469,598 |
+| Hai ý | 18 | 15/15 | 15/18 | 0/3 | — | 1256,486 | 1566,982 |
+| Ngoài phạm vi | 9 | — | — | 9/9 | 9/9 | 1288,533 | 1502,41 |
+| Chỉ đủ một phần | 18 | — | — | 17/18 | 17/18 | 1363,158 | 1602,805 |
+| Lệch phạm vi hoặc đòi xác minh | 9 | — | — | 9/9 | 9/9 | 1333,12 | 1530,947 |
+| Trực tiếp | 27 | 24/24 | 24/27 | 0/3 | — | 1346,614 | 1585,41 |
+
+Các cột P và R lần lượt là Precision và Recall. Mỗi câu xuất hiện một lần trên mỗi chiều phân nhóm. Dấu gạch ngang chỉ thiếu mẫu số. Khi lấy mẫu lại theo chín cụm nguồn, khoảng 95% cho Precision và Recall trả lời lần lượt là 95,31–100,0% và 68,06–97,22%. Với từ chối, hai khoảng tương ứng là 65,08–93,48% và 86,67–100,0%. Mỗi lô có chung một tác giả đặt nhãn nên các khoảng này chưa phản ánh người dùng thực.
+
+P50 là 1301,974 ms, P95 là 1526,441 ms, tối đa 2889,123 ms. P95 trên 62 lần thực sự trả thẻ là 1525,161 ms. Có 0 phản hồi từ 3 giây trở lên, 2 lỗi kỹ thuật. Cả ba đợt đều gồm các câu khác nhau. Dữ kiện đã cấu trúc, chạy tuần tự ở localhost, đo tới lúc nhận trọn phản hồi, không tính dựng sẵn chỉ mục và vẽ giao diện.
+
+| Bước trên S | Lượt | Token vào | Token ra | P95 mạng ms | USD ước tính |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Chỉ mục | 54 | 5526 | — | 722,187 | 0,0011052 |
+| Nhúng câu | 117 | 4956 | — | 663,812 | 0,0009912 |
+| Chọn thẻ | 117 | 45008 | 1439 | 909,77 | 0,0170999 |
+
+Tập S dùng 288 yêu cầu, 55.490 token vào và 1.439 token ra, ước tính 0,0191963 USD. Seed 2912276. Đối chiếu 2.501 yêu cầu và 3.486 văn bản trước. SHA-256 kế hoạch `2a7698b119e20cb6a4ab1fbbad7508f0caf86248c3ba575fb09bc8142307a8e5`.
+
+**Toàn bộ thử nghiệm mới** gồm 1.080 tình huống thuộc mười lô, 2.304 yêu cầu, 393.690 token vào, 11.211 token ra. Chi phí ước tính **0,1378043 USD** theo giá niêm yết, chưa đối chiếu hóa đơn. Không cộng lại các hàng gộp.
+
 
 ## Kiểm tra thêm trên R
 
@@ -52,7 +108,7 @@ P và R trong bảng phân nhóm là Precision và Recall. Dấu gạch ngang ch
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | A + B | 83/96 | 93/96 | 96,35% | 0,9187 | 0,9195 | 92/96 | 96/96 |
 | R | 61/72 | 71/72 | 96,53% | 0,9132 | 0,9135 | 68/72 | 72/72 |
-
+| S | 63/72 | 70/72 | 96,53% | 0,9245 | 0,9195 | 69/72 | 72/72 |
 Hit@k chỉ cần một thẻ đúng, cột đủ đòi mọi thẻ cần. Recall@3 là trung bình phần nguồn đúng trong ba vị trí đầu so với số nguồn cần ở mỗi câu. MRR dùng nghịch đảo thứ hạng đúng đầu tiên. nDCG@3 tính độ liên quan nhị phân với trọng số giảm theo thứ hạng. Chỉ tính trên câu có đáp án. Trong CSV, `rank_mask` ghi các hạng đúng của sáu thẻ, bit thấp nhất ứng với hạng 1. CSV cho phép tính lại các chỉ số mà không công bố câu hay thẻ.
 
 | Bước trên R | Lượt | Token vào | Token ra | P95 mạng ms | USD ước tính |
@@ -63,7 +119,7 @@ Hit@k chỉ cần một thẻ đúng, cột đủ đòi mọi thẻ cần. Recal
 
 Tập R dùng 288 yêu cầu mới, 55.812 token vào và 1.425 token ra, ước tính 0,0192487 USD. Seed 2912275, đối chiếu 2.213 yêu cầu và 3.351 văn bản trước. SHA-256 kế hoạch `dcb2f879762745b4bf5bb49283f12257b210d43bbbad8505ed76af0f6a59132e`.
 
-Cả chín lô gồm 945 tình huống và 2.016 lượt thực, 338.200 token vào, 9.772 token ra, ước tính **0,1186080 USD**. Không cộng hàng A + B thêm lần nữa.
+Chín lô trước S gồm 945 tình huống và 2.016 lượt thực, 338.200 token vào, 9.772 token ra, ước tính **0,1186080 USD**. Không cộng hàng A + B thêm lần nữa.
 
 
 ## Hai tập A và B, một cấu hình

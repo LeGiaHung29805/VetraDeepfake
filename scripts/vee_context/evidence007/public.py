@@ -11,7 +11,7 @@ from ..pairs import require
 from .metrics import ARMS, DONE, summarize
 
 PUBLIC = Path(__file__).resolve().parents[3] / "reports/vee-007-evidence.csv"
-SHA256 = "91fd83b493f04fd7c7a5e6a62e8cbce9e0583d573099737bd360055d60a15428"
+SHA256 = "a126a2138c68f401520b7062579cf97ec252c740ba755dbe65f86a53aff341cc"
 SIZES = {
     "dev": 3,
     "confirm": 9,
@@ -22,6 +22,7 @@ SIZES = {
     "alpha": 6,
     "beta": 6,
     "review": 9,
+    "scope": 9,
 }
 REPLICATES = ("alpha", "beta")
 INFO = (
@@ -34,6 +35,7 @@ INFO = (
     "need",
     "wave",
     "reason",
+    "prior_reason",
     "lookup",
     "action_ok",
     "calls",
@@ -139,7 +141,12 @@ def recount(path=PUBLIC):
     for row in csv.DictReader(text.splitlines()):
         name = row.pop("trial")
         require(name in tables, "UNKNOWN_TRIAL")
-        tables[name].append(parse(row))
+        case = parse(row)
+        require(
+            bool(case["prior_reason"]) == (name == "scope" and case["lookup"]),
+            "BAD_PRIOR",
+        )
+        tables[name].append(case)
     require(dump_tables(tables) == text, "INVALID_EXPORT")
     out = {}
     for name, n in SIZES.items():
@@ -183,6 +190,16 @@ def verify_private(results):
             "CLUSTER_REUSE",
         )
         all_groups.update(clusters)
+        if name == "scope":
+            require(
+                plan["replication"] == {name: list(COHORTS[name][2:])}
+                and digest(plan)
+                == "2a7698b119e20cb6a4ab1fbbad7508f0caf86248c3ba575fb09bc8142307a8e5"
+                and "filter_r" in plan["criteria"]["paired"]
+                and plan["criteria"]["refusal_precision"] == 0.95
+                and plan["criteria"]["refusal_recall"] == 0.90,
+                "SCOPE_DRIFT",
+            )
         if name == "review":
             require(
                 plan["replication"] == {name: list(COHORTS[name][2:])}

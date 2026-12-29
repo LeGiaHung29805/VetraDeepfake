@@ -31,6 +31,7 @@ def main():
                 "after_shortlist": v["shortlist_complete"],
                 "guarded": v["metrics"]["guarded"],
                 "v2": v["metrics"]["v2"],
+                "prior_filter": v["metrics"].get("filter_r"),
                 "usage": v.get("usage", {}).get("all"),
             }
             for name, v in result.items()

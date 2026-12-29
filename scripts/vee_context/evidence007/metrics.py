@@ -56,7 +56,7 @@ def totals(rows, arm):
         "false_refusals": c["lost"],
         "wrong_answered_sets": c["wrong_set"],
     }
-    if arm != "raw":
+    if arm not in ("raw", "filter_r"):
         result["time_ms"] = timing([r[arm]["ms"] for r in rows])
     if arm == "guarded":
         result["on_time_recall"] = ratio(c["timely"], c["positive"])
@@ -156,6 +156,21 @@ def retrieval(positive):
     }
 
 
+def previous_filter(row):
+    """The reference veto could only return all raw IDs or none, never rewrite."""
+    why = row["prior_reason"]
+    if why == "SUPPORTED":
+        require(row["raw"]["count"] > 0 and row["reason"] in DONE, "BAD_PRIOR")
+        return row["raw"].copy()
+    require(
+        why in DONE
+        or why == row["reason"]
+        and why in {"TIMEOUT", "EMBED_ERROR", "MODEL_ERROR"},
+        "BAD_PRIOR",
+    )
+    return {"count": 0, "matches": 0, "ok": not row["need"] and why in DONE}
+
+
 def summarize(rows):
     require(len(rows) == len({r["code"] for r in rows}) > 0, "DUPLICATE")
     live = [r for r in rows if r["lookup"]]
@@ -168,6 +183,11 @@ def summarize(rows):
         "CONTROL_LEAK",
     )
     require(all(r["action_ok"] for r in rows), "RULE_DRIFT")
+    arms = ARMS
+    if any(r.get("prior_reason") for r in live):
+        require(all(r.get("prior_reason") for r in live), "MISSING_PRIOR")
+        live = [r | {"filter_r": previous_filter(r)} for r in live]
+        arms = (*ARMS[:-1], "filter_r", "guarded")
     by = {}
     for field in ("kind", "wave", "cluster", "work", "stage", "orthography"):
         if not any(field in r for r in live):
@@ -176,9 +196,9 @@ def summarize(rows):
         by[field] = {}
         for key in sorted({r[field] for r in live}):
             pool = [r for r in live if r[field] == key]
-            by[field][key] = {a: totals(pool, a) for a in ARMS}
+            by[field][key] = {a: totals(pool, a) for a in arms}
     matched = {}
-    for a in ARMS[:-1]:
+    for a in arms[:-1]:
         delta = [int(r["guarded"]["ok"]) - int(r[a]["ok"]) for r in live]
         matched[a] = {
             "gain": delta.count(1),
@@ -187,7 +207,7 @@ def summarize(rows):
             "ci_pp": ci(live, "exact", previous=a),
         }
     pos = [r for r in live if r["need"]]
-    metrics = {a: totals(live, a) for a in ARMS}
+    metrics = {a: totals(live, a) for a in arms}
     return {
         "metrics": metrics,
         "targets": passes(metrics["guarded"]),
@@ -234,6 +254,7 @@ def score(ref, group, result, gold, ncalls):
         "wave": result["wave"],
         "action_ok": gold["action"] == active["action"],
         "reason": active["reason"],
+        "prior_reason": active.get("filter_r", ""),
         "lookup": active["lookup"],
         "calls": ncalls,
         "first_hit": bool(rank and rank[0] in label),

@@ -877,3 +877,37 @@ def test_other_valid_role_wording_must_bind_to_the_requested_subject():
     assert decide("Xem người tạo với mã phiếu ở mục nào?", [3, 5]).topics
     assert not decide("Tra người tạo với mã phiếu ở mục nào?", [0, 5]).topics
     assert not decide("Tên người gửi và đơn vị sản xuất ở đâu?", [3]).topics
+
+
+def test_counterfactual_may_only_keep_every_id_or_reject_all():
+    from .evidence007.metrics import previous_filter
+
+    row = {
+        "raw": {"count": 2, "matches": 1, "ok": False},
+        "reason": "PARTIAL",
+        "need": 1,
+    }
+    assert previous_filter(row | {"prior_reason": "SUPPORTED"}) == row["raw"]
+    assert previous_filter(row | {"prior_reason": "PARTIAL"}) == {
+        "count": 0,
+        "matches": 0,
+        "ok": False,
+    }
+    assert not previous_filter(
+        row | {"prior_reason": "MODEL_ERROR", "reason": "MODEL_ERROR", "need": 0}
+    )["ok"]
+    assert previous_filter(row | {"prior_reason": "UNBOUND_ASPECT", "need": 0})["ok"]
+    with pytest.raises(ValueError, match="BAD_PRIOR"):
+        previous_filter(row | {"prior_reason": "UNKNOWN"})
+
+
+def test_only_paired_locator_trial_has_prior_predictions():
+    from .evidence007 import public
+
+    report = public.recount()
+    assert [k for k, v in report.items() if "filter_r" in v["metrics"]] == ["scope"]
+    study = report["scope"]
+    assert "time_ms" not in study["metrics"]["filter_r"]
+    paired = study["paired"]["filter_r"]
+    assert paired["gain"] + paired["loss"] + paired["tie"] == study["eligible"] == 117
+    assert study["calls"] == 2 * study["eligible"]

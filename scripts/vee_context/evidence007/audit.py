@@ -17,6 +17,7 @@ MODEL_METADATA = {
 
 
 PINS = {
+    "scope": "7811f5c0df5045ccea75961884fbf28533e5b1df9590dddb8d6feef7c98eab65",
     "review": "c3f001aba93148dc99af6176e00d4c6222375d7694a81c3aeb10ecf6a818d26b",
     "beta": "c6c2b969c6068b0a79062ddc2fcc3eed9b4e7bf0ba4bf3d91d5e70a201c9bfb8",
     "alpha": "ad26bb5312c34315949d02f9306270d980c52898ea429b38be16b67af08ac64e",
@@ -127,6 +128,16 @@ def check_rows(rows, ledger, plan, catalog, folder, probes):
             and (not d["lookup"] or d["action"] == "VERIFY"),
             "CALL_MISMATCH",
         )
+        if plan["run"] == "guard-scope":
+            require(
+                ("filter_r" in d) == ("raw" in d)
+                and (
+                    "raw" in d
+                    or not d["lookup"]
+                    or d["reason"] in {"TIMEOUT", "EMBED_ERROR", "MODEL_ERROR"}
+                ),
+                "UNPAIRED_FILTER",
+            )
         if gen and gen["state"] != "SUCCEEDED":
             require(
                 gen["state"] == "REJECTED"
@@ -242,6 +253,12 @@ def sealed(name):
         table.append(
             score(name[0].upper() + f"{i:03}", codes[label["cluster"]], r, label, count)
             | {
+                "prior_reason": r["guarded"].get(
+                    "filter_r",
+                    r["guarded"]["reason"]
+                    if name == "scope" and r["guarded"]["lookup"]
+                    else "",
+                ),
                 "work": probe["work"],
                 "stage": probe["stage"],
                 "orthography": "ascii" if probe["probe"].isascii() else "marked",
