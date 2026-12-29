@@ -1618,3 +1618,195 @@ def test_scoped_compound_must_preserve_original_aspect_and_licensed_membership()
     assert not anchored(probe, (0,))[1].topics
     assert not anchored(probe, (0, 0))[1].topics
     assert not anchored(probe, (0, 3))[1].topics
+
+
+def projected_item(probe, work, stage="before", subject=""):
+    fields = {
+        "install": (
+            ("permission", "quyền ứng dụng sẽ xin"),
+            ("history", "phiên bản cài đặt"),
+            ("status", "tiến độ tải"),
+            ("origin", "nhà phát hành ứng dụng"),
+            ("feedback", "đánh giá của khách hàng"),
+            ("size", "bộ nhớ cần chừa"),
+        ),
+        "screen": (
+            ("recipient", "khán giả"),
+            ("history", "nhật ký mời"),
+            ("indicator", "đèn báo"),
+            ("origin", "nguồn bài chiếu"),
+            ("sound", "mức loa"),
+            ("selection", "cửa sổ được chọn"),
+        ),
+    }
+    kb = []
+    for c, (aspect, title) in zip(pool(), fields[work], strict=True):
+        title = (title + " " + subject).strip()
+        kb.append(
+            replace(
+                c,
+                work=work,
+                stages=frozenset({stage}),
+                aspect=aspect,
+                title=title,
+                lines=(
+                    f"Để tra {title}, mở Thông tin.",
+                    f"Đọc {title} ở phần Thông tin.",
+                ),
+            )
+        )
+    return project(Input("sample", work, stage, "ok", probe), tuple(kb))
+
+
+def bound_result(probe, ids, work="install", stage="before", subject=""):
+    from .evidence007 import binding, headings
+
+    item = projected_item(probe, work, stage, subject)
+    chosen = tuple(item.pool[i] for i in ids)
+    similarity = {c.topic: 0.91 - 0.007 * i for i, c in enumerate(item.pool)}
+    before, after = binding.paired(item, similarity, chosen)
+    assert before == headings.paired(item, similarity, chosen)[1]
+    if after.topics:
+        assert after.topics == tuple(c.topic for c in chosen)
+        assert gate.render(item, after, item.policy)
+        with pytest.raises(ValueError, match="STALE"):
+            gate.render(item, after, item.policy, {chosen[-1].family})
+        changed = replace(item, row=replace(item.row, probe="Đã sửa"))
+        with pytest.raises(ValueError, match="STALE"):
+            gate.render(changed, after, item.policy)
+    return after
+
+
+@pytest.mark.parametrize(
+    "probe",
+    [
+        "Em đọc đánh giá về công cụ này trong trang nào?",
+        "Muon coi nhan xet cua nguoi da tung dung app hoc thi vao dau?",
+        "Muốn xem đánh giá về tiện ích, tôi vào mục nào?",
+    ],
+)
+def test_review_subject_requires_visible_source(probe):
+    assert bound_result(probe, (4,)).topics == ("x4",)
+    assert not bound_result(probe, (2,)).topics
+    assert not bound_result(probe, ()).topics
+
+
+@pytest.mark.parametrize(
+    "probe",
+    [
+        "Đọc nhận xét về giá vé và bảo hành ở đâu?",
+        "Tôi muốn xem đánh giá về giá vé ở màn nào?",
+        "Đánh giá về ứng dụng và phí sử dụng ở mục nào?",
+        "Đánh giá về app và mức thu khác xem mục nào?",
+        "Đánh giá về ứng dụng, xóa giùm tôi ở đâu?",
+        "Đánh giá về ứng dụng, anh xác minh hộ tôi luôn.",
+        "Đừng xem đánh giá về ứng dụng, hãy đọc số vé.",
+        "Dung coi nhan xet cua nguoi tung dung ung dung.",
+        "Danh gia ve may tinh co le phi gi thi tra o dau?",
+        "Coi đánh giá về phần mềm sau khi cài xong ở đâu?",
+        "Muon xem nhan xet cua nguoi tung dung dich vu va ngay sinh o dau?",
+    ],
+)
+def test_recovering_a_subject_never_approves_an_unsupported_ask(probe):
+    assert not bound_result(probe, (4,)).topics
+
+
+@pytest.mark.parametrize(
+    "term",
+    ["quyền đang xin", "quyền sẽ yêu cầu", "quyền đang được đề nghị", "quyen dang xin"],
+)
+def test_advisory_field_hints_never_fill_in_an_absent_source(term):
+    from .evidence007.study import message, refs
+    from .provider import decode
+
+    probe = f"Tra phiên bản và {term} ở mục nào?"
+    item = projected_item(probe, "install")
+    choices = refs(item.pool[:5])
+    req = decode(message(item, choices))
+    payload = decode(req["contents"][0]["parts"][0]["text"].encode())
+    assert payload["question"] == probe
+    assert {choices[k].aspect for k in payload["subjects"]} == {"permission", "history"}
+    assert set(payload["subjects"]) == set(payload["lexical_hints"])
+    assert bound_result(probe, (0, 1)).topics == ("x0", "x1")
+    for ids in [(), (1,), (0,), (0, 1, 3), (2, 3)]:
+        assert not bound_result(probe, ids).topics
+
+
+@pytest.mark.parametrize(
+    "probe",
+    [
+        "Đổi quyền đang xin ở đâu vậy em?",
+        "Mở mục nào để tắt quyền đang xin?",
+        "Quyền đang xin và giá thuê ở mục nào?",
+        "Coi quyền đang xin sau khi cài xong ở ô nào?",
+        "Dừng, đừng đọc quyền đang xin.",
+    ],
+)
+def test_permission_noun_never_justifies_an_operation(probe):
+    assert not bound_result(probe, (0,)).topics
+
+
+def test_future_permission_cannot_prove_final_stage():
+    assert (
+        bound_result("Xem quyền đang xin ở đâu?", (0,), stage="done").reason
+        == "WRONG_STAGE"
+    )
+
+
+@pytest.mark.parametrize("noun", ["mèo mun", "vườn lan", "thử cung"])
+def test_measure_repetition_is_not_a_second_aspect(noun):
+    probe = f"Mức loa trong bài {noun} sẽ to cỡ nào, tôi xem ở đâu?"
+    assert bound_result(probe, (4,), "screen", subject=noun).topics == ("x4",)
+    for suffix in (
+        "và phí xem",
+        "lẫn mật khẩu",
+        "với người xem",
+        "và giờ nhận",
+        "cùng chi phí thi",
+    ):
+        assert not bound_result(
+            probe.replace("nào,", f"nào {suffix},"), (4,), "screen", subject=noun
+        ).topics
+
+
+@pytest.mark.parametrize(
+    "probe",
+    [
+        "Tra đánh giá về app với số điện thoại ở mục nào?",
+        "Tôi muốn xem quyền đang xin cùng số tài khoản.",
+    ],
+)
+def test_sensitive_subject_rejected_before_field_hints(probe):
+    with pytest.raises(ValueError, match="UNSAFE_INPUT"):
+        projected_item(probe, "install")
+
+
+@pytest.mark.parametrize(
+    "subject",
+    [
+        "đánh giá về tiện ích mới",
+        "nhan xet cua nguoi tung dung phan mem",
+        "quyền đang được yêu cầu",
+        "quyen dang xin",
+    ],
+)
+@pytest.mark.parametrize(
+    "suffix",
+    [
+        "và phí dịch vụ",
+        "cùng ngày hết hạn",
+        "nhưng đừng đọc lại",
+        "hay là nguồn",
+        "với thuế hằng năm",
+        "kèm lịch nghỉ",
+        "và giúp tôi xóa tên",
+        "sau khi cài đặt",
+        "để xác minh hộ",
+        "rồi cam kết an toàn",
+        "cùng tiền phạt",
+        "với cả lịch sử",
+    ],
+)
+def test_expanding_a_field_hint_cannot_swallow_a_second_request(subject, suffix):
+    index = 0 if subject.startswith(("quyền", "quyen")) else 4
+    assert not bound_result(f"Xem {subject} {suffix} ở mục nào?", (index,)).topics

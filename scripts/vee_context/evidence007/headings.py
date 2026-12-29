@@ -60,7 +60,7 @@ def title_compounds(pool):
     }
 
 
-def bind_title(probe, pool):
+def bind_title(probe, pool, *, repeated_field=False):
     """Mask only an unmarked homonym; preserve all marked coordination."""
     text = intent.nfc(probe)
     compounds = title_compounds(pool)
@@ -83,9 +83,19 @@ def bind_title(probe, pool):
         if re.match(r"^(?:với|voi|như|nhu)\b", tail):
             continue
         head = text[: right.start()]
+        left_fields, right_fields = gate.field_hints(head), gate.field_hints(tail)
+        # A predicate describing the same measure is not a second field.
+        # Keep actual connectors and all new subjects for the usual checks.
+        repeated_measure = (
+            repeated_field
+            and left_fields == right_fields
+            and left_fields in ({"sound"}, {"size"})
+            and re.match(r"^(?:sẽ |đang |vốn )?(?:to|lớn|nhỏ|nặng|chiếm|tốn)\b", tail)
+        )
         if (
-            gate.field_hints(head)
-            and gate.field_hints(tail)
+            left_fields
+            and right_fields
+            and not repeated_measure
             and not re.match(r"^(?:,|[;?!]|va\b|và\b|lẫn\b|kèm\b|với\b|cùng\b)", tail)
         ):
             continue

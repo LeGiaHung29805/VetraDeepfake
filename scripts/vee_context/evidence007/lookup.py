@@ -38,7 +38,7 @@ _READ_TIME = re.compile(
 _PHASE = re.compile(
     r"\b(?:tới|đến) đâu (?:để )?(?:xem|tra|coi|đọc|tìm|nhìn)(?=[\s?!.…]|$)"
 )
-_RECONSIDER = frozenset(
+RECONSIDER = frozenset(
     {
         "AMBIGUOUS_FOCUS",
         "PARTIAL",
@@ -116,9 +116,9 @@ def new_subject(probe):
 def paired(item, similarity, chosen):
     """Accept a clarification only when *all* proposed fields are bound."""
     _, old = reading.compare_clauses(item, similarity, chosen)
-    if (old.topics or old.reason in _RECONSIDER) and new_subject(item.row.probe):
+    if (old.topics or old.reason in RECONSIDER) and new_subject(item.row.probe):
         return old, gate.Verdict("PARTIAL")
-    if old.reason not in _RECONSIDER:
+    if old.reason not in RECONSIDER:
         return old, old
     original = item.row.probe
     if gate.conflicts(item.row.stage, fold(original), item.row.work):

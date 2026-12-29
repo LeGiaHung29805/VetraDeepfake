@@ -21,9 +21,8 @@ from ..pairs import (
 )
 from ..provider import EMBED, VERSIONS, decode, embedding, generation, reserve, wire_id
 from ..retrieve import document, search_text
-from .gate import RELEASE, TOP_K, SourceCard, authorized, field_hints, ready
-from .intent import clarify
-from .reading import focus as read_focus
+from .binding import hints
+from .gate import RELEASE, TOP_K, SourceCard, authorized, ready
 
 HOME = Path("artifacts/vee-guard007")
 SEED = 2912267
@@ -152,6 +151,7 @@ COHORTS = {
     ),
 }
 PARENTS = {
+    "zenith": "3914d847f67bdae8563e28ed1103eeceea3623c34fecc6f18c04077b629035d7",
     "yield": "2be8c24795b4b67b40b9c6f37e0a69e5fdda3ca789f54f519e84ff0e21627029",
     "xcheck": "d00f9790e400114de8ac5d1b4719aa0b08b33f8cf3caebef4af9e929def925f3",
     "wording": "e19afa69cf15bbb39f6ebfee24b9793a2e39693d6ef580ead7f9860e1d474a68",
@@ -293,14 +293,15 @@ def message(item, options):
     # Each displayed heading must be grounded in a visible authorized passage.
     for c in options.values():
         require(c.title.casefold() in c.lines[0].casefold(), "UNSUPPORTED_TITLE")
-    hints = field_hints(read_focus(clarify(item.row.probe), item.pool))
+    subjects = hints(item, options)
     body = decode(
         generation(
             "G3",
             {
                 "operation": item.pool[0].context,
                 "question": item.row.probe,
-                "lexical_hints": [k for k, c in options.items() if c.aspect in hints],
+                "lexical_hints": list(subjects),
+                "subjects": subjects,
                 "sources": [{"id": k, "title": v.title} for k, v in options.items()],
             },
         )
@@ -319,7 +320,9 @@ def message(item, options):
         "Nếu có 2 mục tương ứng từng ý phải chọn cả 2. Nếu một ý thiếu thì chọn rỗng. "
         "Câu hỏi có nơi xem là hỏi vị trí, kể cả khi kèm ai, bao nhiêu, mấy giờ, bản mấy. "
         "Phân biệt người gửi với bên nhận, đã xảy ra với dự kiến, thời điểm với số phiên bản. "
-        "lexical_hints là các id trùng ý theo từ điển, có thể thiếu hoặc sai. "
+        "subjects mô tả từng ý được gợi ra, lexical_hints liệt kê các id tương ứng. "
+        "Đây là gợi ý có thể sai. Đọc câu hỏi trước, kiểm tra riêng từng ý trong các tiêu đề. "
+        "Nếu có hai ý và cả hai tiêu đề khớp thì trả đủ hai id, tuyệt đối không trả một phần. "
         "Đối chiếu từng ý với tiêu đề, bỏ các chủ đề chỉ làm bối cảnh. "
         "Phần giới thiệu buổi học hoặc đối tượng chỉ làm bối cảnh. "
         "Phần hỏi tìm ở đâu là đuôi của cùng câu. Chỉ lấy các mục thực sự được hỏi. "
@@ -344,7 +347,7 @@ def implementation():
 
 
 def manifest(name):
-    require(name == "zenith", "CLOSED_COHORT")
+    require(name == "mapping", "CLOSED_COHORT")
     kb, batches = inputs(name)
     n, budget, q, src, gold = COHORTS[name]
     parents = list(COHORTS)[: list(COHORTS).index(name)]
@@ -378,7 +381,7 @@ def manifest(name):
     return {
         "run": "guard-" + name,
         "cohort": "DEV_ONLY",
-        "index": "K2/Q1/768/DENSE-5+VI-TITLES+SCOPED-HINTS",
+        "index": "K2/Q1/768/DENSE-5+VI-TITLES+FIELD-BINDING",
         "replication": {name: list(COHORTS[name][2:])},
         "seed": SEED + len(parents),
         "inputs": q,
@@ -407,7 +410,7 @@ def manifest(name):
             "recall": 0.90,
             "p95_ms_lt": 3000,
             "denominator": "exact set per query; all positives including errors; all delivered cards",
-            "paired": ["v2", "accents", "raw_g3", "filter_y", "guarded"],
+            "paired": ["v2", "accents", "raw_g3", "filter_z", "guarded"],
             "stops": "separate, no API allowed",
         },
     }
