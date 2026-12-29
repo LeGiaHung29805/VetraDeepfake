@@ -7,7 +7,11 @@ const modes: Record<string, string> = {
   UNAVAILABLE: 'Chưa sẵn sàng',
 }
 const count = (n: number) => n.toLocaleString('vi-VN')
-const time = (n?: number | null) => n == null ? 'chưa đo' : n === 0 ? '<1 ms' : count(n) + ' ms'
+const time = (n?: number | null) => {
+  if (n == null) return 'chưa đo'
+  if (n >= 1000) return (n / 1000).toLocaleString('vi-VN', { minimumFractionDigits: 3 }) + ' s'
+  return n === 0 ? '<1 ms' : count(n) + ' ms'
+}
 
 export function RagOverview({ v }: { v: VeeMetrics }) {
   const r = v.rag
@@ -65,14 +69,31 @@ export function RagOverview({ v }: { v: VeeMetrics }) {
                   ))}
                 </dl>
               </section>
+              {([
+                ['Vì sao Vee từ chối', r.abstention_reasons],
+                ['Vì sao lượt tra cứu bị chặn', r.blocked_reasons],
+              ] as const).map(([title, counts]) => counts && Object.keys(counts).length > 0 && (
+                <section className="vee-breakdown" key={title}>
+                  <h3>{title}</h3>
+                  <dl>
+                    {Object.entries(counts).map(([code, n]) => (
+                      <div key={code}><dt>{reasons[code] ?? code}</dt><dd>{count(n)}</dd></div>
+                    ))}
+                  </dl>
+                </section>
+              ))}
             </div>
-            {Object.entries(r.latency).map(([phase, d]) => (
-              <p className="vee-latency" key={phase}>
-                <strong>{ragPhase[phase] ?? phase}</strong>
-                <span>P50 {time(d.p50_ms)}</span><span>P95 {time(d.p95_ms)}</span>
-                <span>{count(d.n)} mẫu{d.missing ? ' · Thiếu ' + count(d.missing) : ''}</span>
-              </p>
-            ))}
+            {['EMBED', 'DENSE', 'SELECT', 'EVIDENCE', 'RESPONSE'].map(phase => {
+              const d = r.latency[phase]
+              if (!d) return null
+              return (
+                <p className="vee-latency" key={phase}>
+                  <strong>{ragPhase[phase]}</strong>
+                  <span>P50 {time(d.p50_ms)}</span><span>P95 {time(d.p95_ms)}</span>
+                  <span>{count(d.n)} mẫu{d.missing ? ' · Thiếu ' + count(d.missing) : ''}</span>
+                </p>
+              )
+            })}
             <small>Thời gian phía máy chủ. Chi phí ước tính chỉ gồm lượt tra cứu có biên nhận, chưa gồm lập chỉ mục.</small>
           </details>
         </>

@@ -82,7 +82,7 @@ const explanations: Record<string, string> = {
 const groups: Record<string, string> = {
   sessions: 'Phiên', finalizations: 'Chốt', questions: 'Hội thoại',
   decisions: 'Quyết định', knowledge: 'Kho ghim', shadow: 'Risk Shadow',
-  explain: 'EXPLAIN', latency: 'Thời lượng', v2: 'Vee',
+  rag: 'Tra cứu RAG', explain: 'EXPLAIN', latency: 'Thời lượng', v2: 'Vee',
 }
 function caption(key: string) {
   for (const prefix of ['EXPLAIN_GATE', 'QUESTION_GATE']) {

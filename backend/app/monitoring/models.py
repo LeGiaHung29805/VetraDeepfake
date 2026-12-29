@@ -205,6 +205,8 @@ class RagTotals(OpsModel):
     tenths_micro_usd: int
     latency: dict[str, OpsDistribution]
     reasons: dict[str, int]
+    abstention_reasons: dict[str, int] = Field(default_factory=dict)
+    blocked_reasons: dict[str, int] = Field(default_factory=dict)
 
 
 class StepContext(OpsModel):

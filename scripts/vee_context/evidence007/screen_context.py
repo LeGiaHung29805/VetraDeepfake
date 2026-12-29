@@ -170,6 +170,25 @@ def _locator(item, card, raw):
     return text.replace("thấy ", "nhìn ", 1)
 
 
+def _title_boundary(raw):
+    """Do not fuse the end of an accented title and a separate name lookup.
+
+    Folding punctuation and accents can join a noun such as "đá" to "xem"
+    across a comma. A real past-tense marker or an ambiguous "da" stays blocked.
+    The caller will recheck the complete title, eligibility and citations.
+    """
+    match = _INVITATION.fullmatch(raw)
+    if not match or not screen.is_name_location(match["tail"]):
+        return None
+    last = match["title"].split()[-1]
+    if fold(last) != "da" or last in {"da", "đã"}:
+        return None
+    tail, n = re.subn(r"^(?:xem|coi) (?=(?:lại |họ )?tên\b)", "tra ", match["tail"])
+    if not n:
+        return None
+    return raw[: match.start("tail")] + tail + raw[match.end("tail") :]
+
+
 def checked(item, similarity, chosen):
     """Compare the recorded Q rule and the updated rule on the same proposal."""
     _, prior = paired(item, similarity, chosen)
@@ -180,7 +199,16 @@ def checked(item, similarity, chosen):
         if prior.topics:
             return prior, gate.Verdict("UNSUPPORTED_OPERATION")
         return prior, prior
-    if len(chosen) != 1 or prior.reason not in {
+    if (
+        prior.reason == "WRONG_STAGE"
+        and len(chosen) == 1
+        and chosen[0].aspect == "origin"
+    ):
+        title_lookup = _title_boundary(raw)
+        if title_lookup is None:
+            return prior, prior
+        raw = title_lookup
+    elif len(chosen) != 1 or prior.reason not in {
         "UNSUPPORTED_INTENT",
         "UNSUPPORTED_OPERATION",
         "AMBIGUOUS_FOCUS",

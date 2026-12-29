@@ -172,8 +172,8 @@
     "keys": "4d63382e2e7bb0cc71cd5148de72464b39a33ec276549ae1da017925de8328ab"
   },
   "backend/tests/test_vee_rag_lookup.py": {
-    "count": 14,
-    "keys": "1c6df5c1afda04042b752eb6ef1f006d611434eded54de5afa8b4ba1d33601ae"
+    "count": 19,
+    "keys": "1466cacaa7a22eba7370707457c71887d58d9a555ee2c12c5f3d6113f8542c10"
   },
   "backend/tests/test_vee_retrieval.py": {
     "count": 28,
@@ -227,6 +227,10 @@
     "count": 16,
     "keys": "f1de5f672c189534ad8c51b7381065d85143a8a0c26cd98c450fd96379b487aa"
   },
+  "scripts/vee_context/test_invitation_boundary.py": {
+    "count": 29,
+    "keys": "2e3668f533cf9b5e087722605f7ab015caa79c9219b8d975049c6fbf6a28836a"
+  },
   "scripts/vee_context/test_latency.py": {
     "count": 46,
     "keys": "e7704e1f42698603611ac3406f470130824ff8b94184f17c1b492b9da8c51856"
@@ -238,6 +242,10 @@
   "scripts/vee_context/test_outbox.py": {
     "count": 4,
     "keys": "853e6b14eefc600947dbb553d1bc4962f85b13a5b6db2d81afbaf46a5fee4e78"
+  },
+  "scripts/vee_context/test_owner_plan.py": {
+    "count": 10,
+    "keys": "0baee82247f47225178b4ffcf65ccebeedba1b4567a2ece4f54d292f6b2d2294"
   },
   "scripts/vee_context/test_owner_provider.py": {
     "count": 9,

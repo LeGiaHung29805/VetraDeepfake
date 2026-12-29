@@ -54,8 +54,8 @@ def summarize(steps):
     """Count submitted requests and receipts independently, including late usage."""
     cases, calls, billed, reserved, tests = set(), set(), {}, set(), set()
     decisions = {}
-    rejected = set()
-    durations = defaultdict(list)
+    rejected, evidence = {}, {}
+    durations = defaultdict(dict)
     for step in steps:
         item = step.context.get("rag")
         if not item or step.kind != "KNOWLEDGE" or step.context.get("purpose") != "RAG":
@@ -70,14 +70,28 @@ def summarize(steps):
         elif code == "DISPATCHED":
             (calls if item["mode"] == "GEMINI" else tests).add(key)
         elif phase == "GATE" and step.status != "OK":
-            rejected.add(turn)
+            rejected[turn] = code
+        elif phase == "EVIDENCE":
+            evidence[turn] = code
         elif phase == "RESPONSE":
             decisions[turn] = (code, item.get("sources") or 0)
         if item.get("input_tokens") is not None:
             billed[key] = item
-        if step.duration_ms is not None:
-            durations[phase].append(step.duration_ms)
+        # A reservation is not a measured request. An actual send without
+        # its final observation counts as missing until the receipt arrives.
+        if code == "DISPATCHED":
+            durations[phase].setdefault(turn, None)
+        elif code != "RESERVED" and phase != "GATE":
+            if step.duration_ms is None:
+                durations[phase].setdefault(turn, None)
+            else:
+                durations[phase][turn] = step.duration_ms
     reasons = Counter(reason for reason, _ in decisions.values())
+    refusals = Counter(
+        evidence.get(turn, "NOT_MEASURED")
+        for turn, (reason, _) in decisions.items()
+        if reason == "RAG_ABSTAIN"
+    )
     usage = [billed[k] for k in calls & billed.keys()]
     return {
         "cases": len(cases),
@@ -98,8 +112,10 @@ def summarize(steps):
             for k in ("input_tokens", "output_tokens", "tenths_micro_usd")
         },
         "latency": {
-            name: distribution(durations[name])
+            name: distribution(durations[name].values())
             for name in ("EMBED", "DENSE", "SELECT", "EVIDENCE", "RESPONSE")
         },
         "reasons": dict(reasons),
+        "abstention_reasons": dict(refusals),
+        "blocked_reasons": dict(Counter(rejected.values())),
     }

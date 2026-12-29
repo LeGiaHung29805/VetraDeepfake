@@ -1,5 +1,6 @@
 """Compile the allow-list of original, screen-only exercises before any API access."""
 
+import re
 from itertools import combinations
 from pathlib import Path
 
@@ -9,14 +10,28 @@ from backend.app.vee.bundle import load_bundle
 from .corpus import eligible
 from .evidence007 import gate, study
 from .evidence007.views import Passage, Question
+from .latency.report import receipts
 from .latency.runtime import LITE, LITE_VERSION, charge, wire_key
 from .paired007.experiment import Projection
-from .pairs import digest, exclusive, fingerprint, read, require, safe_text
+from .pairs import (
+    check_groups,
+    digest,
+    exact,
+    exclusive,
+    fingerprint,
+    read,
+    require,
+    safe_text,
+)
 from .provider import EMBED, embedding, reserve, wire_id
 from .retrieve import make_query, search_text
 
 HOME = Path("artifacts/vee-bridge001")
+# This directory is an archive, even if someone copies an earlier manifest.
 RUN = "owner-screen-01"
+NEXT = HOME / "next"
+CLOSED_PIN = "e2a17117d3d73cbcfcb663197433020b523c47f9a54f0c8d62f8d133662530b0"
+CLOSED_SHA = "0ef058fdd35daf74f7176de18181d6105d9cb29c9acf2dc6b207fa910a91080a"
 CATALOG = "72e31e6d79188f79354388a86b20f67c2f2b1b8e85c97356b89d834d354d4ef0"
 LABELS = "094cfcc60f38e9b4ff5349fca745d71363f92200b858f921423c80f0793f12e2"
 STAGES = {"NOT_STARTED": "before", "PREPARING": "preparing", "DONE": "done"}
@@ -27,9 +42,25 @@ ASPECTS = {"recipient", "indicator", "history", "origin", "selection", "sound"}
 class Catalog:
     """This server-owned catalogue contains no labels or case-specific information."""
 
-    def __init__(self, data):
-        require(digest(data) == CATALOG, "CATALOG_DRIFT")
-        self.interfaces = data["interfaces"]
+    def __init__(self, data, *, expected=None):
+        self.release = digest(data)
+        require(
+            self.release == (CATALOG if expected is None else expected), "CATALOG_DRIFT"
+        )
+        exact(data, {"cards", "interfaces", "questions"})
+        self.interfaces = {k: safe_text(v) for k, v in data["interfaces"].items()}
+        for c in data["cards"]:
+            exact(c, {"topic", "stage", "aspect", "title", "lines"})
+            require(
+                re.fullmatch(r"[a-zA-Z0-9_-]{1,64}", c["topic"])
+                and isinstance(c["lines"], list)
+                and len(c["lines"]) == 2
+                and len(c["lines"][0]) <= 400
+                and len(c["title"]) <= 160,
+                "INVALID_CARD",
+            )
+        for q in data["questions"]:
+            exact(q, {"code", "stage", "text"})
         self.cards = tuple(
             Passage(
                 c["topic"],
@@ -61,7 +92,10 @@ class Catalog:
             == len({q.ref for q in self.questions})
             == len({fingerprint(q.probe) for q in self.questions})
             == 18
-            and len(self.cards) == len({c.topic for c in self.cards}) == 18,
+            and len(self.cards)
+            == len({c.topic for c in self.cards})
+            == len({c.key for c in self.cards})
+            == 18,
             "SCOPE_DRIFT",
         )
         for stage in STAGES:
@@ -73,7 +107,7 @@ class Catalog:
 
     def offer(self, stage):
         return VeeRagOffer(
-            release=CATALOG,
+            release=self.release,
             stage=stage,
             interface=self.interfaces[stage],
             questions=[
@@ -97,16 +131,54 @@ class Catalog:
         )
         query = make_query({"signals": q.signals, "probe": q.probe})["Q1"]
         item = Projection(
-            q, "VERIFY", "R08", "", digest([CATALOG, stage, code]), query, pool, ()
+            q, "VERIFY", "R08", "", digest([self.release, stage, code]), query, pool, ()
         )
         gate.authorized(item)
         return item
 
 
-def compile_plan(catalog):
+def history_for(catalog):
+    """Fail closed on missing history, not just an existing local start marker."""
+    require(catalog.release != CATALOG, "CLOSED_COHORT")
+    study.permit(HOME, "local")
+    closed = read(HOME / "closed.json")
+    require(digest(closed) == CLOSED_SHA, "CLOSURE_CHANGED")
+    rows = receipts(HOME, RUN)
+    require(digest(rows) == closed["receipts"] and len(rows) == 54, "RECEIPTS_CHANGED")
+    archive = Catalog(read(HOME / "catalog.json"))
+    require(
+        not {q.ref for q in archive.questions}.intersection(
+            q.ref for q in catalog.questions
+        ),
+        "REUSED_CODE",
+    )
+    check_groups(
+        [
+            {"family": split, "groups": [split], "text": q.probe, "split": split}
+            for cohort, split in ((catalog, "dev"), (archive, "old"))
+            for q in cohort.questions
+        ]
+    )
     previous, topics, history = study.old_wires(catalog.questions, tuple(study.COHORTS))
-    require(not {c.topic for c in catalog.cards}.intersection(topics), "SOURCE_REUSE")
+    require(
+        not {c.topic for c in catalog.cards}.intersection(
+            set(topics) | {c.topic for c in archive.cards}
+        ),
+        "SOURCE_REUSE",
+    )
     require(history["count"] == 5956, "HISTORY_CHANGED")
+    previous.update(r["wire"] for r in rows)
+    require(len(previous) == 6010, "HISTORY_CHANGED")
+    return previous, {
+        "count": len(previous),
+        "digest": digest(sorted(previous)),
+        "previous_texts": history["previous_texts"] + len(archive.questions),
+    }
+
+
+def compile_plan(catalog, gold):
+    require(re.fullmatch(r"[0-9a-f]{64}", gold) and gold != LABELS, "LABEL_DRIFT")
+    previous, history = history_for(catalog)
     allow = {}
 
     def add_vector(ref, text):
@@ -131,10 +203,9 @@ def compile_plan(catalog):
     upper = sum(max(group.values()) for group in allow.values())
     require(upper <= LIMITS["budget"] and len(allow) == 54, "BAD_LIMIT")
     return {
-        "run": RUN,
-        "seed": 29122638,
-        "catalog": CATALOG,
-        "gold": LABELS,
+        "run": "owner-screen-" + catalog.release[:16],
+        "catalog": catalog.release,
+        "gold": gold,
         "history": history,
         "models": {EMBED: "2", LITE: LITE_VERSION},
         "bundle": load_bundle().digest,
@@ -167,14 +238,27 @@ def compile_plan(catalog):
 def freeze():
     require(
         not any(
-            (HOME / k).exists()
+            (NEXT / k).exists()
             for k in ("started.json", "outbox.sqlite3", "closed.json")
         ),
         "ALREADY_STARTED",
     )
-    require(digest(read(HOME / "referee/gold.json")) == LABELS, "LABEL_DRIFT")
-    plan = compile_plan(Catalog(read(HOME / "catalog.json")))
-    exclusive(HOME / "plan.json", plan)
+    study.permit(NEXT, "local")
+    data = read(NEXT / "catalog.json")
+    catalog = Catalog(data, expected=digest(data))
+    labels = read(NEXT / "referee/gold.json")
+    exact(labels, {q.ref for q in catalog.questions})
+    for q in catalog.questions:
+        targets = labels[q.ref]
+        pool = {c.topic for c in catalog.cards if c.view_id == q.view_id}
+        require(
+            isinstance(targets, list)
+            and len(targets) == len(set(targets)) <= 3
+            and set(targets) <= pool,
+            "BAD_LABELS",
+        )
+    plan = compile_plan(catalog, digest(labels))
+    exclusive(NEXT / "plan.json", plan)
     print(digest(plan), plan["reserved_max"])
 
 

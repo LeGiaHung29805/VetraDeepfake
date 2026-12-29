@@ -280,10 +280,26 @@ def test_redacted_observation_meter_and_missing_receipts():
     assert agg["provider_calls"] == 2 and agg["unmetered"] == 1 and agg["test_calls"] == 0
     assert agg["tenths_micro_usd"] == 40 and agg["input_tokens"] == 20
     assert agg["fallback"] == 1 and agg["abstained"] == 0
+    assert agg["latency"]["EMBED"]["n"] == 1
+    assert agg["latency"]["SELECT"]["missing"] == 1
+    assert agg["latency"]["SELECT"]["n"] == 0
+    assert not agg["abstention_reasons"]
     rows.append(step("SELECT", "RECORDED", input_tokens=50, output_tokens=6, tenths_micro_usd=300))
     agg = summarize(rows)
     assert agg["provider_calls"] == 2 and not agg["unmetered"]
     assert agg["tenths_micro_usd"] == 340 and agg["input_tokens"] == 70
+    assert agg["latency"]["SELECT"]["missing"] == 0
+    assert agg["latency"]["SELECT"]["n"] == 1
+    assert summarize(rows * 2) == agg == summarize(reversed(rows))
+    skipped = step("GATE", "RAG_REPLAY")
+    skipped.status = "SKIPPED"
+    abstain = step("RESPONSE", "RAG_ABSTAIN", sources=0)
+    assert summarize([skipped] * 2)["blocked_reasons"] == {"RAG_REPLAY": 1}
+    assert summarize([abstain])["abstention_reasons"] == {"NOT_MEASURED": 1}
+    check = step("EVIDENCE", "RAG_PARTIAL")
+    partial = summarize([abstain, check] * 2)
+    assert partial["abstention_reasons"] == {"RAG_PARTIAL": 1}
+    assert partial["abstained"] == 1 and partial["blocked"] == 0
     for bad in (
         {"input_tokens": 1},
         {"title": "A"},
@@ -322,3 +338,26 @@ def test_pause_and_unconfirmed_progress_cannot_dispatch(env, monkeypatch):
     assert v["rag"]["blocked"] == 2 and not v["rag"]["attempts"]
     assert not v["rag"]["test_calls"] and not v["rag"]["provider_calls"] and not lab.count
     assert v["finalizations"] == 1
+
+
+@pytest.mark.parametrize("bad", ["empty", "duplicate", "wrong_type", "leaky", "unknown"])
+def test_inconsistent_evidence_fails_closed(env, monkeypatch, bad):
+    class Broken(Local):
+        def lookup(self, stage, code, live, trace, deadline):
+            one = VeeRagSource(reference="ab" * 6, title="Ví dụ", excerpt="Câu thử ẩn")
+            sources = {
+                "empty": (),
+                "duplicate": (one, one),
+                "wrong_type": ("invalid",),
+                "leaky": (one,),
+                "unknown": (),
+            }
+            reason = {"leaky": "NO_SUPPORT", "unknown": "INVALID"}.get(bad, "SUPPORTED")
+            return rag_lookup.Evidence(reason, sources[bad])
+
+    web, user, _, path, view, _ = setup(env, monkeypatch, provider=Broken())
+    response = submit(web, user, path, view)
+    assert response.status_code == 200
+    assert response.json()["status"] == "FALLBACK"
+    assert not response.json()["sources"] and "Câu thử ẩn" not in response.text
+    assert send(web, user, path, view, "finalize")["state"] == "FINALIZED"

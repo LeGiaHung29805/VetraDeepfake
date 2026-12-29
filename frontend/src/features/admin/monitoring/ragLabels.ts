@@ -12,6 +12,7 @@ export const ragProgress = {
 }
 
 export const ragReason: Record<string, string> = {
+  NOT_MEASURED: 'Chưa ghi nhận lý do',
   RAG_ALLOWED: 'Đã kiểm tra quyền và giai đoạn',
   RAG_DISABLED: 'Tra cứu đang tắt',
   RAG_PROGRESS: 'Chưa xác nhận đủ dữ kiện Q15 và Q11',
@@ -32,13 +33,13 @@ export const ragReason: Record<string, string> = {
   RAG_MALFORMED: 'Phản hồi không hợp lệ',
   RAG_UNSUPPORTED: 'Yêu cầu nằm ngoài phạm vi thẻ',
   RAG_PARTIAL: 'Thiếu nguồn cho một phần câu hỏi',
-  RAG_WRONG_STAGE: 'Thẻ thuộc giai đoạn khác',
+  RAG_WRONG_STAGE: 'Vee nhận thấy giai đoạn không khớp',
   RAG_NO_SUPPORT: 'Không đủ căn cứ',
   RAG_WEAK: 'Kết quả truy hồi chưa đủ tin cậy',
-  RAG_CHANGE: 'Yêu cầu thay đổi dữ liệu',
+  RAG_CHANGE: 'Thao tác ngoài phạm vi tra cứu',
   RAG_UNBOUND: 'Chưa xác định đủ đối tượng được hỏi',
   RAG_MODEL_ABSTAIN: 'Bộ chọn không tìm thấy nguồn',
-  RAG_LATE: 'Đã ghi phí, bỏ kết quả muộn',
+  RAG_LATE: 'Bỏ kết quả đến muộn',
 }
 
 export function ragAmount(units: number) {

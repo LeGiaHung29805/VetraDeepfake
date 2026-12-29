@@ -60,5 +60,7 @@ T001 → T002 và T003 → T004. Sau nền, ưu tiên T005 và T006 song song r�
 
 ## Nối tra cứu Gemini theo hồ sơ thử
 
-- [ ] T024 [RG04] Tách sự kiện RAG khỏi thẻ hướng dẫn và EXPLAIN. Đối chiếu số lượt gửi, token, phí, độ trễ, từ chối, lý do và hiệu lực cấu hình tại tổng quan lẫn trace.
-- [ ] T025 [RG05] Kiểm quyền, dữ liệu mẫu, thiếu nguồn đo, không lộ văn bản và không nhân đôi khi đọc lại trên dashboard 008.
+- [x] T024 [RG04] Tách sự kiện RAG khỏi thẻ hướng dẫn và EXPLAIN. Đối chiếu số lượt gửi, token, phí, độ trễ, từ chối, lý do và hiệu lực cấu hình tại tổng quan lẫn trace.
+- [x] T025 [RG05] Kiểm quyền, dữ liệu mẫu, thiếu nguồn đo, không lộ văn bản và không nhân đôi khi đọc lại trên dashboard 008.
+
+[Đối chiếu hồ sơ và biên nhận](../../../reports/vee-001-rag-pipeline.md) · 36 lượt Gemini gắn với 18 hồ sơ. Tách 18 lượt lập chỉ mục. Đã kiểm số liệu gốc khi đọc lại, tổng hợp nguyên nhân từ chối và trường hợp biên nhận đến sau phản hồi.

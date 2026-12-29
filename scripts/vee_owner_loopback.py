@@ -37,7 +37,8 @@ from backend.tests.test_vee_revision import progress
 from backend.tests.test_vee_risk_benchmark import use_local_pools
 from backend.tests.test_vee_session_api import API, auth_headers, open_session
 
-from .vee_context.owner_plan import HOME, STAGES
+from .vee_context.owner_plan import NEXT as HOME
+from .vee_context.owner_plan import STAGES
 from .vee_context.owner_provider import GeminiOwner
 from .vee_context.pairs import digest, exclusive, require
 from .vee_or24_loopback import transport

@@ -158,6 +158,8 @@ export type RagMetrics = {
   tenths_micro_usd: number
   latency: Record<string, Distribution>
   reasons: Record<string, number>
+  abstention_reasons?: Record<string, number>
+  blocked_reasons?: Record<string, number>
 }
 export type Step = {
   status: string

@@ -3540,6 +3540,20 @@
             },
             "title": "Reasons",
             "type": "object"
+          },
+          "abstention_reasons": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Abstention Reasons",
+            "type": "object"
+          },
+          "blocked_reasons": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Blocked Reasons",
+            "type": "object"
           }
         },
         "required": [

@@ -1,5 +1,12 @@
 # Tiếp tục train VetraDeepfake
 
+## 30/12/2026 · Vee V2 tra cứu Gemini trong hồ sơ mẫu
+
+[Hồ sơ L01–L18](../../reports/vee-001-rag-pipeline.md) · [CSV](../../reports/vee-001-rag-pipeline.csv) · `feature/agent-001-rag-pipeline` từ `fix/agent-007-screen-evidence` tại `c601b22`. Agent 001 T038–T040 và 008 T024–T025 đã nối trên localhost. 18/18 hồ sơ chốt, 17/18 đúng nhãn, P95 tra cứu 2,193 giây, upload đến chốt 4,117 giây. Precision từ chối 6/7, Recall 6/6. L11 qua khi kiểm lại bộ lọc ngoại tuyến. Chưa đạt 007, chưa bật cho người dùng, chưa merge.
+
+- Từ gốc checkout dùng `python -B -m scripts.vee_owner_audit`. Máy giữ sổ tại worktree `artifacts/vee008` có thể thêm `--receipts` khi còn quyền. Bản đọc 008 cục bộ `artifacts/vee-bridge001/Vee-008.html` chỉ có số liệu và sự kiện đã lược. Không đưa dữ liệu thử, sổ hoặc bản đọc này lên kho.
+- Không chạy lại lô đã đóng. Loại toàn bộ 6.010 lượt cũ, gồm 5.956 trước L và 54 lượt L, khi lập kế hoạch khác. Đợt kiểm tiếp cần dữ liệu mới, kinh phí riêng, hai người chấm độc lập và kiểm quyền theo hạn. Giữ P1, luật, PAUSE và EXPLAIN độc lập. Đối chiếu CI và duyệt D10 trước khi xét tích hợp nhánh.
+
 ## 29/12/2026 · Vee 007, chia sẻ màn hình và bước nối hồ sơ
 
 [So sánh N đến Q](../../reports/vee-007-screen.md) · `fix/agent-007-screen-evidence` từ `feature/agent-007-evidence-gate` tại `152d0c0`. Q từ chối đúng 44/46 lượt không trả thẻ, phát hiện 44/45 câu thiếu căn cứ, trả đúng 70/72 câu có nguồn, P95 1,562 giây. Ba lỗi Q012, Q042, Q114 đã sửa ngoại tuyến. Giữ riêng kết quả chạy thật 114/117. Cần hai người chấm độc lập trước khi xét nghiệm thu. Chưa merge hay kích hoạt trên hồ sơ.

@@ -29,6 +29,18 @@ class Evidence:
     reason: Literal["SUPPORTED", "NO_SUPPORT", "TIMEOUT", "UNAVAILABLE", "STALE"]
     sources: tuple[VeeRagSource, ...] = ()
 
+    def __post_init__(self):
+        if (
+            self.reason not in {"SUPPORTED", "NO_SUPPORT", "TIMEOUT", "UNAVAILABLE", "STALE"}
+            or not isinstance(self.sources, tuple)
+            or (self.reason == "SUPPORTED") != bool(self.sources)
+            or len(self.sources) > 3
+            or not all(isinstance(s, VeeRagSource) for s in self.sources)
+            or len({s.reference for s in self.sources}) != len(self.sources)
+        ):
+            # An inconsistent provider result must fall back before serialization.
+            raise ValueError("INVALID_RAG_EVIDENCE")
+
 
 def configure(provider, config, origin, test):
     if (

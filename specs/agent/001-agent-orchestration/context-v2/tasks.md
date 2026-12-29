@@ -107,6 +107,8 @@ T001 và T002 xác định mốc. T003 và T004 có thể làm song song, sau đ
 
 ## Nối tra cứu chỉ đọc trên localhost
 
-- [ ] T033 [RG01–RG02] Nối lựa chọn từ Q11 đã xác nhận vào API tra cứu của chủ. Kiểm cô lập, quyền, phiên, hai tab và PAUSE.
-- [ ] T034 [RG03] Nối bộ chọn Gemini với kiểm tra nguồn 007, hạn nhận, sổ chi phí và chống gửi lại.
-- [ ] T035 [RG04–RG05] Kiểm từ upload tới chốt và đối chiếu từng lượt với dashboard, trace và biên nhận thật. Xem [hợp đồng](contracts/rag-gemini.md).
+- [X] T038 [RG01–RG02] Nối lựa chọn từ Q11 đã xác nhận vào API tra cứu của chủ. Kiểm cô lập, quyền, phiên, hai tab và PAUSE.
+- [X] T039 [RG03] Nối bộ chọn Gemini với kiểm tra nguồn 007, hạn nhận, sổ chi phí và chống gửi lại.
+- [X] T040 [RG04–RG05] Kiểm từ upload tới chốt và đối chiếu từng lượt với dashboard, trace và biên nhận thật. Xem [hợp đồng](contracts/rag-gemini.md).
+
+[Đối chiếu lô L](../../../../reports/vee-001-rag-pipeline.md) · Ba việc RG01–RG05 dùng T038–T040 để phân biệt với T033–T035 của phần hỏi tiếp. Đã chốt 18/18 hồ sơ, khớp 54 biên nhận và 180 sự kiện RAG. Chưa đạt Precision từ chối. Kết quả sửa L11 chỉ là hồi quy ngoại tuyến. Điều kiện nghiệm thu 007 vẫn mở.

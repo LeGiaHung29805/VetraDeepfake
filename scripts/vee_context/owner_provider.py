@@ -18,7 +18,15 @@ from .evidence007.engine import Runner
 from .generation import aliases
 from .latency.runtime import LITE, Transport, ms
 from .ledger import Journal, Stop
-from .owner_plan import HOME, LIMITS, RUN, Catalog, compile_plan
+from .owner_plan import (
+    CLOSED_PIN,
+    LIMITS,
+    RUN,
+    Catalog,
+    compile_plan,
+)
+from .owner_plan import HOME as ARCHIVE
+from .owner_plan import NEXT as HOME
 from .pairs import digest, exclusive, read, require
 from .provider import EMBED, check_model, decode
 
@@ -43,6 +51,8 @@ REASONS = {
 
 
 def validate_release(pin):
+    require(pin != CLOSED_PIN, "CLOSED_COHORT")
+    study.permit(ARCHIVE, "local")
     require(
         not os.getenv("CI")
         and os.getenv("VETRA_CONTEXT_LAB") == "1"
@@ -178,9 +188,15 @@ class GeminiOwner:
         validate_release(pin)
         self.pin = pin
         self.plan = read(HOME / "plan.json")
-        self.catalog = Catalog(read(HOME / "catalog.json"))
+        require(self.plan["run"] != RUN, "CLOSED_COHORT")
+        self.catalog = Catalog(
+            read(HOME / "catalog.json"), expected=self.plan["catalog"]
+        )
         require(
-            digest(self.plan) == pin == digest(compile_plan(self.catalog)), "PLAN_DRIFT"
+            digest(self.plan)
+            == pin
+            == digest(compile_plan(self.catalog, self.plan["gold"])),
+            "PLAN_DRIFT",
         )
         require(
             not any(
@@ -195,7 +211,7 @@ class GeminiOwner:
         self.lite = None
 
     def journal(self):
-        return Journal(HOME, run=RUN, pin=self.pin, **LIMITS)
+        return Journal(HOME, run=self.plan["run"], pin=self.pin, **LIMITS)
 
     def prepare(self):
         """One index per release. All model checks precede sending any exercise."""
