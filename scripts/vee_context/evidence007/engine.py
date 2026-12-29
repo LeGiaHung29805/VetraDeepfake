@@ -188,8 +188,8 @@ class Runner:
         record["raw"] = [c.topic for c in proposed]
         # Both filters see the same live proposal. The previous version is
         # a counterfactual only. Never display it or send the request twice.
-        previous, verdict = reading.compare_scoped(item, similarity, proposed)
-        record["filter_u"] = previous.reason
+        previous, verdict = reading.compare_clauses(item, similarity, proposed)
+        record["filter_w"] = previous.reason
         if not open_view():
             return
         lines = gate.render(item, verdict, *live())

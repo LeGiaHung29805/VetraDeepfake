@@ -131,6 +131,7 @@ COHORTS = {
     ),
 }
 PARENTS = {
+    "wording": "e19afa69cf15bbb39f6ebfee24b9793a2e39693d6ef580ead7f9860e1d474a68",
     "usage": "4e587bfd7dfdd3dc2b5550d2214afb2a5d47d09f7d06491030d893c426084203",
     "topic": "417b59ad1b190df0cc65bbdd103def346bb710e7bdb92f1c13386ce601853b4b",
     "scope": "db9cccc774d9682031ac20be5158f43aacae2f4650a798ed5074acd5d1ab2db2",
@@ -320,7 +321,7 @@ def implementation():
 
 
 def manifest(name):
-    require(name == "wording", "CLOSED_COHORT")
+    require(name == "xcheck", "CLOSED_COHORT")
     kb, batches = inputs(name)
     n, budget, q, src, gold = COHORTS[name]
     parents = list(COHORTS)[: list(COHORTS).index(name)]
@@ -383,7 +384,7 @@ def manifest(name):
             "recall": 0.90,
             "p95_ms_lt": 3000,
             "denominator": "exact set per query; all positives including errors; all delivered cards",
-            "paired": ["v2", "accents", "raw_g3", "filter_u", "guarded"],
+            "paired": ["v2", "accents", "raw_g3", "filter_w", "guarded"],
             "stops": "separate, no API allowed",
         },
     }

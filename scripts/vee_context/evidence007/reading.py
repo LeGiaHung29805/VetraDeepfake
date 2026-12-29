@@ -187,8 +187,88 @@ def paired(item, similarity, chosen):
 def compare_scoped(item, similarity, chosen):
     """Keep the old decision and new decision paired on a single proposal."""
     before = gate.assess(item, similarity, chosen)
-    revised = gate.assess(item, similarity, chosen, scoped=True)
     return (
         _decide(item, similarity, chosen, before, legacy=False),
-        _decide(item, similarity, chosen, revised, legacy=False, scoped=True),
+        scoped(item, similarity, chosen),
     )
+
+
+def scoped(item, similarity, chosen):
+    base = gate.assess(item, similarity, chosen, scoped=True)
+    return _decide(item, similarity, chosen, base, legacy=False, scoped=True)
+
+
+# "Cùng" can coordinate fields, modify a verb or describe a shared location.
+# Keep the original names and punctuation and count only the coordinating use.
+_ALSO = re.compile(r"\b(?:cùng|cung)\b")
+_CONTEXT = re.compile(
+    r"^(?:voi|nhu|luc|nhau|mot (?:muc|noi|cho|trang|phan|the|cum|dang|nhom)|phia|ben nay|nhom|doi|lop|co quan|cap phep|"
+    r"xem|doc|tra|coi|nhin|tim|lam|muon|can|duoc|co the|se|da|dang)\b"
+)
+_TEAM = re.compile(r"\b(?P<prefix>cho|cua|trong|cac|nhieu|moi|tung) doi(?=\s*[,;])")
+_NAME_TAIL = re.compile(
+    r"[,;]\s*(?:"
+    r"(?:(?:mở|vào|coi|xem|nhìn|tìm|tra) )?(?:ở )?(?:mục|chỗ|dòng|ô|trang|phần) nào "
+    r"(?:để )?(?:nhìn )?thấy tên|"
+    r"tên (?:hiện|ghi|nằm) ở (?:đâu|(?:mục|chỗ|dòng|ô|trang|phần) nào))"
+    r"(?: (?:vậy|nhỉ|ạ))?\s*\?+\s*$"
+)
+
+
+def conjunction_deficit(probe, count):
+    """Adding an ungrounded conjunct can only veto, never add or remove an ID."""
+    text = intent.nfc(probe)
+
+    def read(match):
+        left = fold(text[: match.start()])
+        right = fold(text[match.end() :])
+        if (
+            not left
+            or not right
+            or _CONTEXT.search(right)
+            or (match.group(0) == "cung" and right.startswith("cap "))
+            or re.search(
+                r"\b(?:cuối|sau|tận|vô|đi|học|ở|trong|nằm|trên|chung|dự|cuoi|tren) *$",
+                text[: match.start()],
+            )
+        ):
+            return match.group(0)
+        if not (gate.LOOKUP.search(left) or gate.field_hints(text[: match.start()])):
+            return match.group(0)
+        return "và"
+
+    joined = _ALSO.sub(read, text)
+    return joined != text and count < gate.minimum_parts(joined)
+
+
+def clause_reading(probe, pool):
+    """A trailing request for the location of a named person adds no field."""
+    text = intent.nfc(probe)
+    tail = _NAME_TAIL.search(text)
+    if tail and gate.field_hints(text[: tail.start()]) in ({"origin"}, {"recipient"}):
+        text = text[: tail.start()] + " ở đâu?"
+    # Do not fold two incomplete phrases into an imperative across a comma.
+    # Only restore a team noun if a permitted heading also says "đội".
+    if _TEAM.search(text) and any(
+        re.search(r"\bđội\b", intent.nfc(c.title)) for c in pool
+    ):
+        text = _TEAM.sub(r"\g<prefix> đội", text)
+    return text
+
+
+def compare_clauses(item, similarity, chosen):
+    before = scoped(item, similarity, chosen)
+    after = before
+    probe = item.row.probe
+    if before.reason in {"PARTIAL", "UNSUPPORTED_OPERATION"} and LOCATOR.search(
+        fold(probe)
+    ):
+        text = clause_reading(probe, item.pool)
+        if text != intent.nfc(probe):
+            corrected = replace(item, row=replace(item.row, probe=text))
+            after = scoped(corrected, similarity, chosen)
+            if after.topics:
+                after = replace(after, stamp=gate.stamp(item, after.topics))
+    if after.topics and conjunction_deficit(focus(probe, item.pool), len(after.topics)):
+        after = gate.Verdict("PARTIAL")
+    return before, after

@@ -1233,3 +1233,89 @@ def test_source_sensitivity_excludes_the_whole_group_and_no_control_cases():
     ]
     assert report["worst_p95_ms"] == max(r["time_ms"]["p95"] for r in expected)
     assert report["min_pct"]["recall"] == min(r["recall"]["pct"] for r in expected)
+
+
+def clauses(probe, ids=(0,), subject="phần đặt chỗ của đội"):
+    from .evidence007.reading import compare_clauses, compare_scoped
+
+    item = view(probe)
+    item = replace(
+        item, pool=tuple(replace(c, title=c.title + " " + subject) for c in item.pool)
+    )
+    chosen = tuple(item.pool[i] for i in ids)
+    before, after = compare_clauses(item, scores(item), chosen)
+    assert before == compare_scoped(item, scores(item), chosen)[1]
+    if after.topics:
+        assert after.topics == tuple(c.topic for c in chosen)
+        assert gate.render(item, after, item.policy)
+        with pytest.raises(ValueError, match="STALE"):
+            gate.render(item, after, item.policy, denied={chosen[0].family})
+    return before, after
+
+
+@pytest.mark.parametrize(
+    "probe",
+    [
+        "Xem tên người nhận cùng lịch bảo dưỡng ở mục nào?",
+        "Bên nhận tiền cùng tên ca sĩ mở màn xem ở đâu?",
+        "Ten nguoi nhan tien cung dia diem quay phim o dau ha chi?",
+        "Tìm tên người nhận cùng mức thù lao trên trang nào?",
+        "Tôi coi người nhận trên đơn cùng danh sách lớp học ở đâu?",
+        "Tên người nhận và lịch mở bán nằm ở đâu?",
+        "Người nhận với giá gốc tra ở phần nào?",
+        "Người nhận kèm lịch mở cửa xem chỗ nào?",
+    ],
+)
+def test_second_subject_never_disappears_after_a_short_connector(probe):
+    assert not clauses(probe)[1].topics
+
+
+@pytest.mark.parametrize(
+    "probe",
+    [
+        "Mình cũng muốn coi người nhận ở mục nào ạ?",
+        "Nhà mình cùng xem tên người nhận ở đâu vậy?",
+        "Tên bên nhận tiền ở cùng một trang thì tra mục nào?",
+        "Người nhận của các bạn cùng lớp ghi ở đâu?",
+        "Cuối cùng tôi coi bên nhận tiền ở chỗ nào?",
+        "Cần tra bên nhận của đội, tên hiện ở trang nào?",
+    ],
+)
+def test_adverbs_and_shared_context_need_one_card(probe):
+    assert clauses(probe)[1].topics == ("x0",)
+
+
+def test_third_field_must_be_covered_even_when_two_sources_match():
+    base = "Tìm tên người nhận cùng mã phiếu"
+    assert clauses(base + " ở chỗ nào?", (0, 5))[1].topics == ("x0", "x5")
+    assert not clauses(base + " và tên huấn luyện viên tra ở chỗ nào?", (0, 5))[
+        1
+    ].topics
+    assert not clauses(base + " cùng lịch nhận vé ở chỗ nào?", (0, 5))[1].topics
+
+
+@pytest.mark.parametrize(
+    "probe",
+    [
+        "Muốn xem ai đề nghị thu tiền, mở ô nào để thấy tên?",
+        "Tôi cần tìm ai nhờ gọi nhóm, nhìn chỗ nào thấy tên vậy?",
+    ],
+)
+def test_name_tail_completes_a_single_question_about_an_origin(probe):
+    assert clauses(probe, (3,))[1].topics == ("x3",)
+
+
+def test_unmarked_team_noun_at_comma_needs_its_scope():
+    query = "Dat cho cho doi, ma phieu va nguoi nhan tien thi xem dau?"
+    old, now = clauses(query, (5, 0))
+    assert not old.topics and now.topics == ("x5", "x0")
+    assert not clauses(query, (5, 0), "buổi tập huấn")[1].topics
+    assert not clauses("Dat cho cho doi, ma phieu thi doi ma giup minh di", (5,))[
+        1
+    ].topics
+    assert not clauses("Đổi mã phiếu cho đội và chỉ chỗ xem người nhận.", (5, 0))[
+        1
+    ].topics
+    assert not clauses("Coi người nhận, nhìn ở mục nào để thấy tên người bảo lãnh?")[
+        1
+    ].topics
