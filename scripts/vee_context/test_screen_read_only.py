@@ -304,3 +304,54 @@ def test_changed_verb_does_not_override_untrusted_or_stale_cards():
     assert shown.topics
     with pytest.raises(ValueError, match="STALE"):
         gate.render(b, shown, b.policy)
+
+
+def test_embedding_failure_retains_the_missing_receipt_and_never_counts_as_correct():
+    import csv
+
+    from .evidence007 import metrics, public
+
+    with public.PUBLIC.open(encoding="utf8", newline="") as source:
+        sample = [
+            public.parse(r) for r in csv.DictReader(source) if r["trial"] == "proof"
+        ]
+    (rejected,) = [r for r in sample if r["reason"] == "EMBED_ERROR"]
+    assert rejected["code"] == "P081"
+    assert rejected["calls"] == 1 and rejected["lookup"]
+    assert rejected["prior_reason"] == "EMBED_ERROR"
+    assert not rejected["raw"]["ok"] and not rejected["guarded"]["ok"]
+    assert not metrics.previous_filter(rejected)["ok"]
+    stats = metrics.summarize([rejected])
+    for name in ("raw", "guarded", "filter_o"):
+        refusal = stats["metrics"][name]["refusal_precision"]
+        assert refusal["n"] == 1 and refusal["hits"] == 0
+    assert stats["metrics"]["guarded"]["time_ms"]["n"] == 1
+    assert not stats["refusal_targets"] and not stats["targets"]
+    assert sum(r["calls"] for r in sample) == 117 + 116
+
+
+def test_cost_export_separates_rejected_unmetered_calls_from_successes():
+    import csv
+
+    from .evidence007 import costs
+
+    def usage(n, i, o, price, unknown=0):
+        return {
+            "calls": n,
+            "unknown_cost": unknown,
+            "tokens": {"input": i, "output": o},
+            "list_usd_known": price,
+            "states": {"REJECTED": unknown},
+        }
+
+    rows = {
+        "index": usage(1, 11, None, 0.0000022),
+        "embed": usage(2, 5, None, 0.000001, 1),
+        "lite": usage(1, 10, 2, 0.000008),
+    }
+    data = list(csv.DictReader(costs.dump_costs({"example": rows}).splitlines()))
+    assert [r["unknown_cost"] for r in data] == ["0", "1", "0"]
+    assert data[1]["tenths_micro_usd"] == "10"
+    rows["embed"]["states"] = {"SUCCEEDED": 2}
+    with pytest.raises(ValueError, match="UNKNOWN_COST"):
+        costs.dump_costs({"example": rows})

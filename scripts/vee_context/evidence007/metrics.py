@@ -19,6 +19,7 @@ REFERENCE = {
     "mapping": "filter_z",
     "narration": "filter_m",
     "observation": "filter_n",
+    "proof": "filter_o",
 }
 DONE = {
     "SUPPORTED",

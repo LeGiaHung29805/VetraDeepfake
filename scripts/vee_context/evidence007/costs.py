@@ -9,10 +9,11 @@ from pathlib import Path
 from ..pairs import require
 
 FILE = Path(__file__).resolve().parents[3] / "reports/vee-007-usage.csv"
-PIN = "06412bed1214fd8202dbb35fe515c4e31002dd2f99e95b26c18450b39313bcbc"
+PIN = "eec431ab2a85321efab882b30ac80cb433fbe2e02630648c4a305ce4a5e11543"
 # Tenths of a dollar per million tokens. Sum integral units before converting.
 PRICES = {"index": (2, 0), "embed": (2, 0), "lite": (3, 25)}
-FIELDS = ("calls", "input", "output", "tenths_micro_usd")
+# Amounts and tokens cover metered requests only. Never price a missing receipt at $0.
+FIELDS = ("calls", "input", "output", "tenths_micro_usd", "unknown_cost")
 
 
 def dump_costs(records):
@@ -22,12 +23,21 @@ def dump_costs(records):
     for name, usage in records.items():
         for role, (inp, out) in PRICES.items():
             info = usage[role]
-            require(not info["unknown_cost"], "UNKNOWN_COST")
+            unknown = info["unknown_cost"]
+            require(
+                0 <= unknown < info["calls"]
+                and (
+                    not unknown
+                    or role != "index"
+                    and unknown <= info["states"].get("REJECTED", 0)
+                ),
+                "UNKNOWN_COST",
+            )
             i = info["tokens"]["input"]
             o = info["tokens"]["output"] or 0
             amount = inp * i + out * o
             require(amount / 10_000_000 == info["list_usd_known"], "PRICE_CHANGED")
-            writer.writerow([name, role, info["calls"], i, o, amount])
+            writer.writerow([name, role, info["calls"], i, o, amount, unknown])
     return stream.getvalue()
 
 
@@ -45,9 +55,18 @@ def verify(results, sizes, replicates, path=FILE):
         name, role = row["trial"], row["step"]
         i, o = PRICES[role]
         data = {k: int(row[k]) for k in FIELDS}
+        result = results[name]
+        expected = {
+            "index": 6 * sizes[name],
+            "embed": result["eligible"],
+            "lite": result["calls"] - result["eligible"],
+        }
         require(
-            data["calls"]
-            == (6 * sizes[name] if role == "index" else results[name]["eligible"])
+            0 < data["calls"] == expected[role]
+            and data["calls"]
+            <= (6 * sizes[name] if role == "index" else result["eligible"])
+            and 0 <= data["unknown_cost"] < data["calls"]
+            and (role != "index" or not data["unknown_cost"])
             and data["input"] > 0
             and data["output"] >= 0
             and bool(data["output"]) == (role == "lite")
@@ -61,7 +80,8 @@ def verify(results, sizes, replicates, path=FILE):
     for name, counts in totals.items():
         result = results[name]
         require(
-            counts["calls"]
+            counts["unknown_cost"] <= result["metrics"]["guarded"]["failed"]
+            and counts["calls"]
             == result["calls"]
             + 6 * (sizes[name] if name in sizes else sum(sizes[k] for k in replicates)),
             "CALL_DRIFT",
@@ -72,6 +92,7 @@ def verify(results, sizes, replicates, path=FILE):
             require(
                 value == usage["list_usd_known"]
                 and counts["calls"] == usage["calls"]
+                and counts["unknown_cost"] == usage["unknown_cost"]
                 and all(counts[k] == usage["tokens"][k] for k in ("input", "output")),
                 "COST_DRIFT",
             )
@@ -80,6 +101,7 @@ def verify(results, sizes, replicates, path=FILE):
                 "all": {
                     "list_usd_known": value,
                     "calls": counts["calls"],
+                    "unknown_cost": counts["unknown_cost"],
                     "tokens": {"input": counts["input"], "output": counts["output"]},
                 }
             }

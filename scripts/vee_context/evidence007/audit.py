@@ -17,6 +17,7 @@ MODEL_METADATA = {
 
 
 PINS = {
+    "proof": "f1e235cc31692e02f15b200b0c186ed352716b25335d01468038ca429a29ed23",
     "observation": "d21522e2be4de05c2c6e9cb1da2cc126f64b74a540e08250c221642cf446521d",
     "narration": "a99bd94673df77c15f81af6de2f568b746f453e1bf3b6fd2f2de4ee145d55a22",
     "mapping": "f6427fcbf1fc16b116fc3e00dbb4edc6ac7fbca59d9f5a5b11ea85f46d9491b3",
@@ -195,6 +196,41 @@ def check_rows(rows, ledger, plan, catalog, folder, probes):
     return journal
 
 
+def check_interruption(root, pin, rows, calls):
+    """Pin both sides of the single authorized continuation, including the rejection."""
+    snap = read(root / "halted.json")
+    require(
+        digest(snap)
+        == "cbff9dc086117153c4670a33e68b612a09a96261571d9e97cd1044a838a53f16"
+        and snap["pin"] == pin
+        and snap["halt"] == "HTTP_429"
+        and snap["receipts"] == digest(calls[: snap["calls"]])
+        and snap["results"] == digest(rows[: snap["count"]]),
+        "CHECKPOINT_DRIFT",
+    )
+    remaining = {r["ref"] for r in rows[snap["count"] :] if r["guarded"]["lookup"]}
+    suffix = [(c["data"]["id"], c["step"]) for c in calls[snap["calls"] :]]
+    rejected = calls[snap["calls"] - 1]
+    stopped = rows[snap["count"] - 1]
+    require(
+        rejected["state"] == "REJECTED"
+        and rejected["step"] == "EMB"
+        and rejected["data"]["error"] == snap["halt"]
+        and rejected["data"]["id"] == stopped["ref"]
+        and rejected["paid"] is None
+        and stopped["guarded"]["reason"] == "EMBED_ERROR"
+        and not stopped["guarded"]["claims"]
+        and len(rows) - snap["count"] == 54
+        and len(remaining) == 48
+        and len(set(suffix)) == len(suffix)
+        and all(ref in remaining and step in {"EMB", "G3"} for ref, step in suffix)
+        and not any(
+            c["data"]["id"] == stopped["ref"] and c["step"] == "G3" for c in calls
+        ),
+        "SUFFIX_DRIFT",
+    )
+
+
 def sealed(name):
     root = HOME / name
     closing = read(root / "closed.json")
@@ -242,6 +278,8 @@ def sealed(name):
         "WRONG_WAVE",
     )
     journal = check_rows(rows, calls, plan, docs, root, probes)
+    if name == "proof":
+        check_interruption(root, started["pin"], rows, calls)
     gold = read(root / "referee/labels.json")
     require(
         digest(gold) == plan["gold"]
