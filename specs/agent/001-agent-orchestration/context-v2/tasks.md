@@ -103,3 +103,10 @@ T001 và T002 xác định mốc. T003 và T004 có thể làm song song, sau đ
 | US5 | T026 và T027 | T028–T030, kiểm nguồn và hiệu quả tăng thêm. |
 
 **Bản kiểm thủ công** đến T020 theo [CT01](quickstart.md). Đối chiếu các mục còn chờ trong [kết quả P0](../../../../reports/vee-context-p0.md) trước khi kết luận nghiệm thu. Không dùng các ví dụ mở để suy rộng chất lượng mô hình.
+
+
+## Nối tra cứu chỉ đọc trên localhost
+
+- [ ] T033 [RG01–RG02] Nối lựa chọn từ Q11 đã xác nhận vào API tra cứu của chủ. Kiểm cô lập, quyền, phiên, hai tab và PAUSE.
+- [ ] T034 [RG03] Nối bộ chọn Gemini với kiểm tra nguồn 007, hạn nhận, sổ chi phí và chống gửi lại.
+- [ ] T035 [RG04–RG05] Kiểm từ upload tới chốt và đối chiếu từng lượt với dashboard, trace và biên nhận thật. Xem [hợp đồng](contracts/rag-gemini.md).

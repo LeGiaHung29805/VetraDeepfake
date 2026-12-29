@@ -106,7 +106,16 @@ class Transport:
             self._conn.close()
             self._conn = None
 
-    def _request(self, model, body=None, *, fresh=False, deadline=None):
+    def _request(
+        self,
+        model,
+        body=None,
+        *,
+        fresh=False,
+        deadline=None,
+        before_send=None,
+        sent=None,
+    ):
         require(model in VERSIONS, "BAD_MODEL")
         if fresh:
             self.close()
@@ -125,6 +134,8 @@ class Transport:
                 raise ProviderError("CONNECT_DEADLINE")
             c.sock.settimeout(max(0.001, OBSERVE_SECONDS - (opened - t0)))
             url = "/v1beta/models/" + model
+            if before_send is not None:
+                before_send()
             c.request(
                 "GET" if body is None else "POST",
                 url if body is None else url + ":generateContent",
@@ -134,6 +145,8 @@ class Transport:
                     "Content-Type": "application/json",
                 },
             )
+            if sent is not None:
+                sent()
             reply = c.getresponse()
             headers = perf_counter()
             if reply.status != 200:
@@ -169,8 +182,15 @@ class Transport:
             check_model(model, card)
         return digest(card)
 
-    def generate(self, model, body, fresh, deadline):
-        return self._request(model, body, fresh=fresh, deadline=deadline)
+    def generate(self, model, body, fresh, deadline, *, before_send=None, sent=None):
+        return self._request(
+            model,
+            body,
+            fresh=fresh,
+            deadline=deadline,
+            before_send=before_send,
+            sent=sent,
+        )
 
 
 def ms(seconds):

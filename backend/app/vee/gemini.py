@@ -176,7 +176,9 @@ class ContextGemini:
             raise ProviderError("MODEL_NOT_ALLOWED")
         self._tls = ssl.create_default_context()
 
-    def request(self, model: str, body: bytes | None = None) -> bytes:
+    def request(
+        self, model: str, body: bytes | None = None, *, before_send=None, sent=None
+    ) -> bytes:
         """Return a bounded wire receipt. The caller must check version, JSON and usage."""
         if model not in (CONTEXT_MODEL, EMBEDDING):
             raise ProviderError("MODEL_NOT_ALLOWED")
@@ -190,12 +192,17 @@ class ContextGemini:
         start = perf_counter()
         conn = http.client.HTTPSConnection(HOST, timeout=budget, context=self._tls)
         try:
+            if before_send is not None:
+                conn.connect()
+                before_send()
             conn.request(
                 "GET" if body is None else "POST",
                 path,
                 body=body,
                 headers={"x-goog-api-key": self._key, "Content-Type": "application/json"},
             )
+            if sent is not None:
+                sent()
             if conn.sock:
                 conn.sock.settimeout(max(0.001, budget - (perf_counter() - start)))
             response = conn.getresponse()

@@ -42,6 +42,8 @@ def transport(app, cert, key, requests, record):
         # ASGI may still be doing deferred work after the final response byte.
         # Match TestClient's barrier without polling, sleeping or rewriting the body.
         response.read()
+        if response.request.url.path.endswith("/rag-lookup"):
+            record["lookup_arrived"] = time.perf_counter()
         error = completed.get(timeout=15)
         if error is not None:
             raise error
@@ -49,6 +51,8 @@ def transport(app, cert, key, requests, record):
         if response.status_code != 200:
             return
         path = response.request.url.path
+        if path.endswith("/rag-lookup"):
+            return
         if path.endswith("/context-preview"):
             proposal = response.json()
             record.setdefault("previews", []).append(

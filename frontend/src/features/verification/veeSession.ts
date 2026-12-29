@@ -14,6 +14,7 @@ type ContextOption = {
   label: string
 }
 export type VeeAdvice = {
+  rule: string
   action_ref: string
   action: 'PAUSE' | 'VERIFY' | 'INSUFFICIENT' | 'NO_MATCH'
   text: string
@@ -59,7 +60,16 @@ type Explanation =
   | { status: 'READY'; sentences: string[] }
   | { status: 'FALLBACK'; reason: string }
 
+export type RagOffer = {
+  release: string
+  mode: 'GEMINI' | 'TEST'
+  stage: 'NOT_STARTED' | 'PREPARING' | 'DONE'
+  interface: string
+  questions: { code: string; text: string }[]
+}
+
 export type Session = {
+  rag?: RagOffer
   context?: MemoryView
   request_id: string
   version: number

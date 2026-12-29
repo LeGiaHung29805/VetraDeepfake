@@ -163,7 +163,52 @@ class VeeFilters(OpsFilters):
     vee_state: SessionState | None = None
 
 
+class RagObservation(OpsModel):
+    """Bounded 008 facts. No question, title, retrieval vector or user identifier."""
+
+    turn: UUID
+    mode: Literal["GEMINI", "TEST"]
+    phase: Literal["GATE", "EMBED", "DENSE", "SELECT", "EVIDENCE", "RESPONSE"]
+    progress: Literal["NOT_STARTED", "PREPARING", "DONE"] | None = None
+    candidates: int | None = Field(None, ge=0, le=6)
+    sources: int | None = Field(None, ge=0, le=3)
+    input_tokens: int | None = Field(None, ge=0, le=1_000_000)
+    output_tokens: int | None = Field(None, ge=0, le=65_536)
+    tenths_micro_usd: int | None = Field(None, ge=0, le=10_000_000)
+
+    @model_validator(mode="after")
+    def check_meter(self):
+        fields = [self.input_tokens, self.output_tokens, self.tenths_micro_usd]
+        if any(v is not None for v in fields) and (
+            self.phase not in {"EMBED", "SELECT"} or self.mode != "GEMINI" or None in fields
+        ):
+            raise ValueError("Incomplete or misplaced usage")
+        return self
+
+
+class RagTotals(OpsModel):
+    cases: int
+    attempts: int
+    grounded: int
+    abstained: int
+    fallback: int
+    blocked: int
+    citations: int
+    reserved: int
+    provider_calls: int
+    embed_calls: int
+    select_calls: int
+    test_calls: int
+    unmetered: int
+    input_tokens: int
+    output_tokens: int
+    tenths_micro_usd: int
+    latency: dict[str, OpsDistribution]
+    reasons: dict[str, int]
+
+
 class StepContext(OpsModel):
+    rag: RagObservation | None = None
     action: Action | None = None
     rule: str | None = Field(None, pattern=r"^R(0[1-9]|1[0-4])$")
     template: (
@@ -193,7 +238,9 @@ class StepContext(OpsModel):
     issue: int | None = Field(None, ge=0)
     active: bool | None = None
     asked: int | None = Field(None, ge=0, le=3)
-    purpose: Literal["GUIDANCE", "PAUSE_EXTRA", "QUESTION_GATE", "EXPLAIN_GATE"] | None = None
+    purpose: Literal["GUIDANCE", "PAUSE_EXTRA", "QUESTION_GATE", "EXPLAIN_GATE", "RAG"] | None = (
+        None
+    )
     lookup: (
         Literal[
             "NOT_RUN",
@@ -232,7 +279,16 @@ _STEP_FIELDS = {
     "RULE": {"rule", "action", "rank", "template", "attachment", "winner", "transition"},
     "TECHNICAL": {"attachment"},
     "QUESTION": {"question_id", "issue", "active", "asked"},
-    "KNOWLEDGE": {"purpose", "release", "lookup", "card_count", "cards", "excluded", "question_id"},
+    "KNOWLEDGE": {
+        "rag",
+        "purpose",
+        "release",
+        "lookup",
+        "card_count",
+        "cards",
+        "excluded",
+        "question_id",
+    },
     "EXPLAIN": {"mode", "lookup"},
     "SHADOW": {"policy", "mode", "operation_index", "result"},
 }
@@ -320,6 +376,33 @@ class VeeStep(OpsModel):
         "ELIGIBLE",
         "CARD_GATE_OPEN",
         "NOT_RUN",
+        "RAG_ALLOWED",
+        "RAG_DISABLED",
+        "RAG_PROGRESS",
+        "RAG_SCOPE",
+        "RAG_RELEASE",
+        "RAG_QUERY",
+        "RAG_BUSY",
+        "RAG_REPLAY",
+        "RAG_INDEX",
+        "RAG_RETRIEVED",
+        "RAG_GROUNDED",
+        "RAG_ABSTAIN",
+        "RAG_RETURNED",
+        "RAG_FALLBACK",
+        "RAG_RATE_LIMIT",
+        "RAG_BUDGET",
+        "RAG_PROVIDER",
+        "RAG_MALFORMED",
+        "RAG_UNSUPPORTED",
+        "RAG_PARTIAL",
+        "RAG_WRONG_STAGE",
+        "RAG_NO_SUPPORT",
+        "RAG_WEAK",
+        "RAG_CHANGE",
+        "RAG_UNBOUND",
+        "RAG_MODEL_ABSTAIN",
+        "RAG_LATE",
     ]
     work_index: int | None = Field(None, ge=1)
     duration_ms: int | None = Field(None, ge=0)
@@ -327,6 +410,16 @@ class VeeStep(OpsModel):
 
     @model_validator(mode="after")
     def check_context(self):
+        rag = self.context.rag
+        if (self.context.purpose == "RAG") != (rag is not None) or (
+            self.reason.startswith("RAG_") and rag is None
+        ):
+            raise ValueError("Invalid lookup observation")
+        if rag and (
+            self.context.model_dump(exclude_none=True).keys() - {"purpose", "rag"}
+            or (rag.input_tokens is not None and self.reason in {"DISPATCHED", "RESERVED"})
+        ):
+            raise ValueError("Cannot mix guidance and RAG")
         if self.context.model_dump(exclude_none=True).keys() - _STEP_FIELDS[self.kind]:
             raise ValueError("Unexpected fields for Vee step")
         return self
@@ -402,6 +495,7 @@ class VeeCoverage(OpsModel):
 
 
 class VeeMetrics(OpsModel):
+    rag: RagTotals | None = None
     availability: Availability
     observed_through: datetime | None
     missing_sources: list[str]

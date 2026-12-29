@@ -312,7 +312,55 @@ class VeePreviewResult(VeeData):
     spans: list[tuple[Version, Version]] = Field(default_factory=list, max_length=4)
 
 
+class VeeRagChoice(VeeData):
+    code: Code
+    text: str = Field(min_length=1, max_length=256)
+
+
+class VeeRagOffer(VeeData):
+    mode: Literal["TEST", "GEMINI"] = "TEST"
+    release: Binding
+    stage: Literal["NOT_STARTED", "PREPARING", "DONE"]
+    interface: str = Field(min_length=1, max_length=80)
+    questions: list[VeeRagChoice] = Field(max_length=24)
+
+
+class VeeRagInput(VeePreviewBase):
+    release: Binding
+    code: Code
+
+
+class VeeRagSource(VeeData):
+    reference: str = Field(pattern="^[a-f0-9]{12}$")
+    title: str = Field(min_length=1, max_length=160)
+    excerpt: str = Field(min_length=1, max_length=400)
+
+
+class VeeRagAnswer(VeeData):
+    version: Version
+    binding: Binding
+    release: Binding
+    code: Code
+    status: Literal["GROUNDED", "ABSTAIN", "FALLBACK"]
+    reason: Literal["SUPPORTED", "NO_SUPPORT", "TIMEOUT", "UNAVAILABLE", "STALE"]
+    sources: list[VeeRagSource] = Field(max_length=3)
+
+    @model_validator(mode="after")
+    def complete(self):
+        if (self.status == "GROUNDED") != bool(self.sources):
+            raise ValueError("Missing or unexpected sources")
+        if self.status != {
+            "SUPPORTED": "GROUNDED",
+            "NO_SUPPORT": "ABSTAIN",
+        }.get(self.reason, "FALLBACK"):
+            raise ValueError("Unexpected reason")
+        if len({s.reference for s in self.sources}) != len(self.sources):
+            raise ValueError("Duplicate reference")
+        return self
+
+
 class VeeSessionView(VeeData):
+    rag: VeeRagOffer | None = Field(default=None, exclude_if=lambda v: v is None)
     context: VeeMemoryView | None = Field(default=None, exclude_if=lambda v: v is None)
     request_id: UUID
     profile: Literal["ENG03_44"]

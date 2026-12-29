@@ -281,3 +281,70 @@
 .vee-choice-current strong {
   color: #744509;
 }
+
+.vee-lookup {
+  display: grid;
+  gap: 12px;
+  padding: clamp(14px, 3vw, 20px);
+  margin-block: 16px;
+  background: #f6f9ff;
+  border: 1px solid #ccdbee;
+  border-radius: 14px;
+  min-width: 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.vee-lookup h3, .vee-lookup p, .vee-lookup fieldset {
+  margin: 0;
+}
+.vee-lookup small, .vee-lookup cite {
+  color: #405774;
+  font-size: 0.875rem;
+  font-style: normal;
+}
+.vee-lookup fieldset {
+  border: 0;
+  padding: 0;
+  min-inline-size: 0;
+}
+.vee-lookup legend {
+  font-weight: 600;
+  padding: 0;
+}
+.vee-lookup label {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 0;
+  min-height: 44px;
+  border-bottom: 1px solid #dbe5f1;
+  cursor: pointer;
+}
+.vee-lookup input[type="radio"] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0.24em 0 0;
+  accent-color: #005c55;
+}
+.vee-lookup button {
+  justify-self: start;
+  min-height: 44px;
+}
+.vee-lookup blockquote {
+  border-inline-start: 3px solid #128073;
+  margin: 12px 0;
+  padding: 10px 14px;
+  background: white;
+}
+.vee-lookup [role="status"]:empty {
+  display: none;
+}
+.vee-lookup [role="status"] strong {
+  display: block;
+  margin-bottom: 6px;
+}
+.vee-lookup [role="status"] small {
+  display: block;
+  margin-top: 8px;
+}

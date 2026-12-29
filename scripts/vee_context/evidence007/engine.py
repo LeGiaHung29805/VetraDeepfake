@@ -132,7 +132,7 @@ class Runner:
             require(v is not None, "INDEX_FAILED")
             self.index[card.topic] = (digest(card.frozen()), v)
 
-    def combine(self, io, item, record, deadline, emit, live):
+    def combine(self, io, item, record, deadline, emit, live, *, on_dense=None):
         def expired():
             if not record.get("display"):
                 emit((), [], "TIMEOUT")
@@ -164,6 +164,7 @@ class Runner:
         if vector is None:
             emit((), [], "EMBED_ERROR")
             return
+        dense_start = perf_counter()
         similarity = {}
         for card in item.pool:
             pin, indexed = self.index[card.topic]
@@ -174,6 +175,8 @@ class Runner:
         record["dense"] = similarity
         selected = gate.shortlist(item, ranked)
         record["shortlist"] = [c.topic for c in selected]
+        if on_dense is not None:
+            on_dense(dense_start, len(selected))
         options = refs(selected)
         body = message(item, options)
         if not open_view():

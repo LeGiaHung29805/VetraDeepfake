@@ -56,3 +56,9 @@
 ## Phụ thuộc và cách chia việc
 
 T001 → T002 và T003 → T004. Sau nền, ưu tiên T005 và T006 song song rồi T007 → T008 để duyệt M01. Đây là phần nhỏ nhất có thể trình diễn. T009 và T010 có thể làm song song theo dữ liệu cố định trước T011 → T012. T013 và T014 có thể làm song song trước T015, tránh sửa cùng tệp với T005/T007. T016 và T017 sau cả ba nhóm. Không chạy đồng thời các bộ tạo schema PostgreSQL.
+
+
+## Nối tra cứu Gemini theo hồ sơ thử
+
+- [ ] T024 [RG04] Tách sự kiện RAG khỏi thẻ hướng dẫn và EXPLAIN. Đối chiếu số lượt gửi, token, phí, độ trễ, từ chối, lý do và hiệu lực cấu hình tại tổng quan lẫn trace.
+- [ ] T025 [RG05] Kiểm quyền, dữ liệu mẫu, thiếu nguồn đo, không lộ văn bản và không nhân đôi khi đọc lại trên dashboard 008.

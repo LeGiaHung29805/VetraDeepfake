@@ -1,3 +1,4 @@
+import { RagOverview } from './RagOverview'
 import { reasons } from './VeeTrace'
 import type { VeeMetrics } from './api'
 import { Activity, BookOpen, MessageCircle, ShieldCheck } from 'lucide-react'
@@ -209,6 +210,7 @@ export function VeeOverview({ v }: { v: VeeMetrics }) {
           </article>
         ))}
       </div>
+      <RagOverview v={v} />
       <Breakdown title="Lý do dừng hỏi" values={v.stop_reasons} />
       <details>
         <summary>Xem luật, cấu hình, mẫu số và thời lượng</summary>

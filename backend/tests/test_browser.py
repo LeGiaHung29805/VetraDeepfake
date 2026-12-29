@@ -25,14 +25,14 @@ pytestmark = pytest.mark.skipif(
 
 
 @contextmanager
-def serve_site(env, tmp_path, *, configure=None):
+def serve_site(env, tmp_path, *, configure=None, vee_rag=None):
     frontend = Path(__file__).parents[2] / "frontend"
     assert (frontend / "dist/index.html").exists()
     cert, key = certificate(tmp_path)
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         origin = f"https://127.0.0.1:{sock.getsockname()[1]}"
-        site = website(env, test=True, origin=origin)
+        site = website(env, test=True, origin=origin, vee_rag=vee_rag)
         if configure:
             configure(site)
         config = uvicorn.Config(

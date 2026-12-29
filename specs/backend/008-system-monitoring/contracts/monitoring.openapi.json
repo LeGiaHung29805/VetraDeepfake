@@ -2215,6 +2215,17 @@
               }
             ],
             "title": "Latency"
+          },
+          "rag": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RagTotals"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
           }
         },
         "required": [
@@ -2648,7 +2659,34 @@
               "CLOSED",
               "ELIGIBLE",
               "CARD_GATE_OPEN",
-              "NOT_RUN"
+              "NOT_RUN",
+              "RAG_ALLOWED",
+              "RAG_DISABLED",
+              "RAG_PROGRESS",
+              "RAG_SCOPE",
+              "RAG_RELEASE",
+              "RAG_QUERY",
+              "RAG_BUSY",
+              "RAG_REPLAY",
+              "RAG_INDEX",
+              "RAG_RETRIEVED",
+              "RAG_GROUNDED",
+              "RAG_ABSTAIN",
+              "RAG_RETURNED",
+              "RAG_FALLBACK",
+              "RAG_RATE_LIMIT",
+              "RAG_BUDGET",
+              "RAG_PROVIDER",
+              "RAG_MALFORMED",
+              "RAG_UNSUPPORTED",
+              "RAG_PARTIAL",
+              "RAG_WRONG_STAGE",
+              "RAG_NO_SUPPORT",
+              "RAG_WEAK",
+              "RAG_CHANGE",
+              "RAG_UNBOUND",
+              "RAG_MODEL_ABSTAIN",
+              "RAG_LATE"
             ],
             "title": "Reason",
             "type": "string"
@@ -2917,7 +2955,8 @@
                   "GUIDANCE",
                   "PAUSE_EXTRA",
                   "QUESTION_GATE",
-                  "EXPLAIN_GATE"
+                  "EXPLAIN_GATE",
+                  "RAG"
                 ],
                 "type": "string"
               },
@@ -3087,6 +3126,17 @@
             ],
             "default": null,
             "title": "Transition"
+          },
+          "rag": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RagObservation"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
           }
         },
         "title": "StepContext",
@@ -3283,6 +3333,236 @@
           "reason"
         ],
         "title": "VeeCoverage",
+        "type": "object"
+      },
+      "RagObservation": {
+        "additionalProperties": false,
+        "description": "Bounded 008 facts. No question, title, retrieval vector or user identifier.",
+        "properties": {
+          "turn": {
+            "format": "uuid",
+            "title": "Turn",
+            "type": "string"
+          },
+          "mode": {
+            "enum": [
+              "GEMINI",
+              "TEST"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "phase": {
+            "enum": [
+              "GATE",
+              "EMBED",
+              "DENSE",
+              "SELECT",
+              "EVIDENCE",
+              "RESPONSE"
+            ],
+            "title": "Phase",
+            "type": "string"
+          },
+          "progress": {
+            "anyOf": [
+              {
+                "enum": [
+                  "NOT_STARTED",
+                  "PREPARING",
+                  "DONE"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Progress"
+          },
+          "candidates": {
+            "anyOf": [
+              {
+                "maximum": 6,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Candidates"
+          },
+          "sources": {
+            "anyOf": [
+              {
+                "maximum": 3,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Sources"
+          },
+          "input_tokens": {
+            "anyOf": [
+              {
+                "maximum": 1000000,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Input Tokens"
+          },
+          "output_tokens": {
+            "anyOf": [
+              {
+                "maximum": 65536,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Output Tokens"
+          },
+          "tenths_micro_usd": {
+            "anyOf": [
+              {
+                "maximum": 10000000,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Tenths Micro Usd"
+          }
+        },
+        "required": [
+          "turn",
+          "mode",
+          "phase"
+        ],
+        "title": "RagObservation",
+        "type": "object"
+      },
+      "RagTotals": {
+        "additionalProperties": false,
+        "properties": {
+          "cases": {
+            "title": "Cases",
+            "type": "integer"
+          },
+          "attempts": {
+            "title": "Attempts",
+            "type": "integer"
+          },
+          "grounded": {
+            "title": "Grounded",
+            "type": "integer"
+          },
+          "abstained": {
+            "title": "Abstained",
+            "type": "integer"
+          },
+          "fallback": {
+            "title": "Fallback",
+            "type": "integer"
+          },
+          "blocked": {
+            "title": "Blocked",
+            "type": "integer"
+          },
+          "citations": {
+            "title": "Citations",
+            "type": "integer"
+          },
+          "reserved": {
+            "title": "Reserved",
+            "type": "integer"
+          },
+          "provider_calls": {
+            "title": "Provider Calls",
+            "type": "integer"
+          },
+          "embed_calls": {
+            "title": "Embed Calls",
+            "type": "integer"
+          },
+          "select_calls": {
+            "title": "Select Calls",
+            "type": "integer"
+          },
+          "test_calls": {
+            "title": "Test Calls",
+            "type": "integer"
+          },
+          "unmetered": {
+            "title": "Unmetered",
+            "type": "integer"
+          },
+          "input_tokens": {
+            "title": "Input Tokens",
+            "type": "integer"
+          },
+          "output_tokens": {
+            "title": "Output Tokens",
+            "type": "integer"
+          },
+          "tenths_micro_usd": {
+            "title": "Tenths Micro Usd",
+            "type": "integer"
+          },
+          "latency": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/OpsDistribution"
+            },
+            "title": "Latency",
+            "type": "object"
+          },
+          "reasons": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Reasons",
+            "type": "object"
+          }
+        },
+        "required": [
+          "cases",
+          "attempts",
+          "grounded",
+          "abstained",
+          "fallback",
+          "blocked",
+          "citations",
+          "reserved",
+          "provider_calls",
+          "embed_calls",
+          "select_calls",
+          "test_calls",
+          "unmetered",
+          "input_tokens",
+          "output_tokens",
+          "tenths_micro_usd",
+          "latency",
+          "reasons"
+        ],
+        "title": "RagTotals",
         "type": "object"
       }
     },

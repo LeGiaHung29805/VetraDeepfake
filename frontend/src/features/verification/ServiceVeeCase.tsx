@@ -7,6 +7,7 @@ import { InferenceSignals } from '../evidence/InferenceSignals'
 import { hasDirectAuth } from '../history/server'
 import { scopes } from './Consent'
 import { Vee } from './Vee'
+import { VeeLookup } from './VeeLookup'
 import { VeeMemory } from './VeeMemory'
 import { VeeDraft } from './VeeDraft'
 import { canSuggest, type Edit } from './veeContext'
@@ -337,6 +338,12 @@ export function ServiceVeeCase({
                       ))}
                     </section>
                   )}
+                  {data.rag && data.context && !hideDetails && !emergency && !disabled && !editQuestion
+                    && session.phase === 'ready' && data.state === 'ACTIVE' && (
+                      <VeeLookup
+                        key={[data.request_id, data.version, data.context.binding, data.rag.release].join('/')}
+                        view={data} offer={data.rag} user={workspace.user!} />
+                    )}
                   {draft && !picking ? (
                     <VeeDraft session={data} draft={draft} disabled={disabled}
                       touch={session.touchDraft}

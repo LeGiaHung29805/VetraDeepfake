@@ -37,7 +37,11 @@ G2 = [
         )
     ),
 ]
-G4 = ["backend/tests/test_browser.py", "backend/tests/test_context_browser.py"]
+G4 = [
+    "backend/tests/test_browser.py",
+    "backend/tests/test_context_browser.py",
+    "backend/tests/test_rag_browser.py",
+]
 ROLES = ("migrate", "app", "worker", "purge")
 CASE = re.compile(r"test_vee_or24\.py::test_scenario\[([A-F][1-4])\]$")
 EXPECTED = {f"{c}{n}" for c in "ABCDEF" for n in range(1, 5)}

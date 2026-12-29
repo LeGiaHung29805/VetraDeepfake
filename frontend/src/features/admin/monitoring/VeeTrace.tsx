@@ -1,3 +1,4 @@
+import { ragAmount, ragPhase, ragProgress, ragReason } from './ragLabels'
 import type { Trace, Step, VeeSummary } from './api'
 
 export const states: Record<string, string> = {
@@ -31,6 +32,7 @@ const ruleLabels: Record<string, string> = {
   R14: 'Chưa có quy tắc phù hợp, không bảo đảm an toàn.',
 }
 export const reasons: Record<string, string> = {
+  ...ragReason,
   OVERDUE: 'Quá hạn, chưa có kết quả',
   FALLBACK: 'Đã dùng phương án dự phòng',
   ALREADY_KNOWN: 'Đã có dữ kiện',
@@ -190,6 +192,12 @@ export function VeeHeader({ v, trace }: { v: VeeSummary; trace: Trace }) {
 
 function describe(e: Step & { kind: string }) {
   const c = e.context
+  if (c.rag) {
+    if (e.reason === 'DISPATCHED')
+      return c.rag.mode === 'GEMINI' ? 'Đã gửi đến Gemini' : 'Chạy kiểm thử cục bộ'
+    if (e.reason === 'RECORDED') return 'Đã nhận kết quả'
+    return reasons[e.reason] ?? e.reason
+  }
   if (e.kind === 'RULE') {
     const why = ruleLabels[c.rule ?? ''] ?? 'Chưa rõ lý do áp luật'
     return `${c.rule} → ${c.action} · ${why}`
@@ -210,7 +218,14 @@ function describe(e: Step & { kind: string }) {
 
 export function VeeRow({ event }: { event: Trace['events'][number] & Step }) {
   const c = event.context
+  const r = c.rag
   const info = [
+    r?.progress && ragProgress[r.progress],
+    r?.mode === 'TEST' ? 'Kiểm thử' : r ? 'Gemini' : null,
+    r?.candidates != null ? r.candidates + ' ứng viên' : null,
+    r?.sources != null ? r.sources + ' trích dẫn' : null,
+    r?.input_tokens != null ? 'Token vào ' + r.input_tokens + ' · ra ' + r.output_tokens : null,
+    r?.tenths_micro_usd != null ? 'Ước tính ' + ragAmount(r.tenths_micro_usd) : null,
     c.question_id,
     c.cards?.join(' + '),
     c.release,
@@ -225,7 +240,7 @@ export function VeeRow({ event }: { event: Trace['events'][number] & Step }) {
       <details>
         <summary>
           <span>
-            {labels[event.kind]} · v{event.version}{' '}
+            {r ? 'RAG · ' + ragPhase[r.phase] : labels[event.kind]} · v{event.version}{' '}
             {event.work_index ? ' · Việc ' + event.work_index : ''}
           </span>
           <strong>{describe(event)}</strong>
@@ -242,6 +257,7 @@ export function VeeRow({ event }: { event: Trace['events'][number] & Step }) {
             event.source,
             event.status,
             event.reason,
+            r && 'Lượt ' + r.turn.slice(0, 8),
             c.mode,
             c.template,
             c.purpose,
