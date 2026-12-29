@@ -1320,3 +1320,163 @@ def test_unmarked_team_noun_at_comma_needs_its_scope():
     assert not clauses("Coi người nhận, nhìn ở mục nào để thấy tên người bảo lãnh?")[
         1
     ].topics
+
+
+def complement(probe, ids, *, work="pay", stage="before", state="ok"):
+    from .evidence007 import lookup, reading
+
+    aspects = {
+        "screen": ("recipient", "history", "indicator", "origin", "sound", "selection"),
+        "install": ("permission", "history", "status", "origin", "feedback", "size"),
+    }.get(work)
+    kb = tuple(
+        replace(
+            c,
+            stages=frozenset({stage}),
+            work=work,
+            aspect=aspects[i] if aspects else c.aspect,
+        )
+        for i, c in enumerate(pool())
+    )
+    item = project(Input("qa", work, stage, state, probe), kb)
+    chosen = tuple(item.pool[i] for i in ids)
+    similarity = {c.topic: 0.84 - i * 0.023 for i, c in enumerate(item.pool)}
+    before, after = lookup.paired(item, similarity, chosen)
+    assert before == reading.compare_clauses(item, similarity, chosen)[1]
+    if after.topics:
+        assert after.topics == tuple(c.topic for c in chosen)
+        assert gate.render(item, after, item.policy)
+        assert not gate.assess(replace(item, action="PAUSE"), similarity, chosen).topics
+        with pytest.raises(ValueError, match="STALE"):
+            gate.render(item, after, item.policy, denied={chosen[0].family})
+    return after
+
+
+@pytest.mark.parametrize(
+    ("work", "stage", "probe", "ids"),
+    [
+        (
+            "pay",
+            "before",
+            "Mình muốn biết ai phát hành đơn, tui ngó ô nào thấy tên nhỉ?",
+            (3,),
+        ),
+        (
+            "pay",
+            "before",
+            "Toi coi ben nhan tien cua ca nhom, tim trong muc nao vay?",
+            (0,),
+        ),
+        (
+            "pay",
+            "before",
+            "Cần tra giờ đọc phiếu mời của anh quản lý ở dòng nào?",
+            (1,),
+        ),
+        (
+            "pay",
+            "before",
+            "Cho xem giờ đọc thư mời cùng mã phiếu trong trang nào?",
+            (1, 5),
+        ),
+        (
+            "install",
+            "preparing",
+            "Tải tới nửa chừng, mình tra quyền truy cập ở trang nào?",
+            (0,),
+        ),
+        (
+            "install",
+            "preparing",
+            "Cài đặt tới giữa chừng, mình xem tiến độ ở thanh nào?",
+            (2,),
+        ),
+        (
+            "screen",
+            "done",
+            "Danh sách khách đã xem và giờ kết thúc tra ở ô nào?",
+            (0, 1),
+        ),
+        ("screen", "done", "Xem vùng hình đã chiếu với biểu tượng dừng ở đâu?", (5, 2)),
+        ("screen", "preparing", "Mức âm lượng lúc chuẩn bị, đến đâu xem nhỉ?", (4,)),
+        (
+            "screen",
+            "done",
+            "Ai đề nghị chia sẻ buổi họp, cháu vào trang nào thấy tên?",
+            (3,),
+        ),
+    ],
+)
+def test_complement_subjects_need_the_exact_source_set_and_original_grant(
+    work, stage, probe, ids
+):
+    assert complement(probe, ids, work=work, stage=stage).topics
+    assert not complement(probe, (), work=work, stage=stage).topics
+    if len(ids) > 1:
+        assert not complement(probe, ids[:1], work=work, stage=stage).topics
+
+
+@pytest.mark.parametrize(
+    ("work", "stage", "probe", "ids"),
+    [
+        ("pay", "before", "Xem người nhận ở đâu, giúp tôi hủy phiếu luôn?", (0,)),
+        ("pay", "before", "Mình tra bên nhận, thêm một người thì vào trang nào?", (0,)),
+        (
+            "pay",
+            "before",
+            "Người nhận tiền, muốn nhìn thấy tên người thân thì vào đâu?",
+            (0,),
+        ),
+        ("pay", "before", "Ai gửi thư mời, vào mục nào thấy tên nhà tài trợ?", (3,)),
+        (
+            "pay",
+            "before",
+            "Tôi muốn xem tên người nhận, tới mục nào để đổi tên vậy?",
+            (0,),
+        ),
+        (
+            "install",
+            "preparing",
+            "Giữa chừng, mình xem tiến độ rồi chứng minh là phần mềm an toàn.",
+            (2,),
+        ),
+        (
+            "install",
+            "preparing",
+            "Chứng minh app có quyền truy cập đúng như yêu cầu được không?",
+            (0,),
+        ),
+        (
+            "screen",
+            "preparing",
+            "Tra giờ kết thúc cùng những người đã tham gia ở đâu?",
+            (0, 1),
+        ),
+        (
+            "screen",
+            "done",
+            "Đừng xem biểu tượng dừng và vùng hình trong phần nào cả.",
+            (5, 2),
+        ),
+        ("screen", "done", "Coi biểu tượng dừng cùng thời lượng chiếu ở đâu?", (2,)),
+        ("screen", "done", "Xem âm thanh và cài đến đâu thì mở đâu?", (4,)),
+        ("screen", "done", "Xem người gửi, ngó ô nào thấy tên và nơi ở của họ?", (3,)),
+        (
+            "pay",
+            "before",
+            "Nhật ký mở tin cùng giá mua phiếu và bên nhận tiền nằm ở đâu?",
+            (0, 1),
+        ),
+        (
+            "pay",
+            "before",
+            "Coi giờ đọc phiếu mời cùng mức công được chia nằm mục nào?",
+            (1,),
+        ),
+        ("pay", "before", "Tìm tên người nhận, mở dòng nào để xem cả giá bán?", (0,)),
+    ],
+)
+def test_complement_cannot_clear_an_edit_negation_extra_field_or_conflict(
+    work, stage, probe, ids
+):
+    assert not complement(probe, ids, work=work, stage=stage).topics
