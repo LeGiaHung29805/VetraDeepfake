@@ -22,7 +22,7 @@ from ..pairs import (
 from ..provider import EMBED, VERSIONS, decode, embedding, generation, reserve, wire_id
 from ..retrieve import document, search_text
 from .gate import RELEASE, TOP_K, SourceCard, authorized, ready
-from .screen import hints
+from .screen_context import hints
 from .views import Passage, Question, project
 
 HOME = Path("artifacts/vee-guard007")

@@ -29,7 +29,7 @@ _START = re.compile(r"\b(?:bat dau|mo dau|gio vao|gio ra|tham gia luc|gio phat)\
 _MAIL = re.compile(r"\b(?:gui|nhan) (?:thu|loi moi|tin|thong bao|phieu moi)\b")
 
 
-def _events(text):
+def time_events(text):
     return {p for p in (_READ, _END, _START, _MAIL) if p.search(text)}
 
 
@@ -46,9 +46,13 @@ _ACTION = re.compile(
 )
 
 
+def is_name_location(tail):
+    return bool(_NAME_PLACE.fullmatch(fold(tail)))
+
+
 def _name_location(text):
     pair = re.fullmatch(r"([^,;!?….\n]+)[,;]\s*([^,;!?.…\n]+)[?!.]*", text.strip())
-    if not pair or not _NAME_PLACE.fullmatch(fold(pair[2])):
+    if not pair or not is_name_location(pair[2]):
         return text
     head = pair[1].strip()
     if gate.field_hints(head) not in ({"origin"}, {"recipient"}):
@@ -90,7 +94,7 @@ def hints(item, options):
         and c.aspect in labels
         and (
             c.aspect != "history"
-            or _events(fold(c.title)) == ({_END} if end else {_READ})
+            or time_events(fold(c.title)) == ({_END} if end else {_READ})
         )
     }
 
@@ -109,10 +113,10 @@ def wrong_time(item, text, chosen):
     for c in chosen:
         if c.aspect != "history":
             continue
-        events = _events(q)
+        events = time_events(q)
         # A single card can attest to one event only. Do not infer what
         # a generic “time” field represents from the stage alone.
-        if events and (len(events) != 1 or events != _events(fold(c.title))):
+        if events and (len(events) != 1 or events != time_events(fold(c.title))):
             return True
     return False
 

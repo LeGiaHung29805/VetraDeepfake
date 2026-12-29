@@ -21,7 +21,7 @@ from ..provider import (
     wire_id,
 )
 from ..retrieve import cosine, reranked, search_text
-from . import gate, read_only
+from . import gate, screen_context
 from .study import LIMIT, message, passages, permit, refs
 from .views import project
 
@@ -188,8 +188,8 @@ class Runner:
         record["raw"] = [c.topic for c in proposed]
         # Both filters see the same live proposal. The previous version is
         # a counterfactual only. Never display it or send the request twice.
-        previous, verdict = read_only.compare(item, similarity, proposed)
-        record["filter_o"] = previous.reason
+        previous, verdict = screen_context.paired(item, similarity, proposed)
+        record["filter_p"] = previous.reason
         if not open_view():
             return
         lines = gate.render(item, verdict, *live())

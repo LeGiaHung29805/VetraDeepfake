@@ -355,3 +355,190 @@ def test_cost_export_separates_rejected_unmetered_calls_from_successes():
     rows["embed"]["states"] = {"SUCCEEDED": 2}
     with pytest.raises(ValueError, match="UNKNOWN_COST"):
         costs.dump_costs({"example": rows})
+
+
+def _subject(probe, stage, topic):
+    item = case(probe, stage)
+
+    def label(c):
+        t = c.title.replace("tháp chuông", topic)
+        if c.aspect == "origin":
+            t = f"Bên mời chia sẻ cách tạo {topic}"
+        return replace(c, title=t, lines=(f"Tìm {t} dưới ô lá.", f"Tại ô lá có {t}."))
+
+    return replace(item, pool=tuple(label(c) for c in item.pool))
+
+
+def _candidate(item, *fields, strength=0.86):
+    from .evidence007 import screen_context
+
+    scores = {c.topic: strength if c.aspect in fields else 0.63 for c in item.pool}
+    picked = tuple(c for c in item.pool if c.aspect in fields)
+    old, new = screen_context.paired(item, scores, picked)
+    assert old == read_only.compare(item, scores, picked)[1]
+    if new.topics:
+        assert new.topics == tuple(c.topic for c in picked)
+        assert len(gate.render(item, new, item.policy)) == len(fields)
+        with pytest.raises(ValueError, match="STALE"):
+            gate.render(item, new, item.policy, {picked[0].family})
+        with pytest.raises(ValueError, match="STALE"):
+            gate.render(
+                replace(item, row=replace(item.row, probe="Đổi ý")), new, item.policy
+            )
+    return new
+
+
+@pytest.mark.parametrize(
+    "subject", ["đoàn nhạc dương cầm", "gia cầm", "đàn nguyệt cầm"]
+)
+@pytest.mark.parametrize(
+    "tail", ["em nhìn mục nào để biết", "bác xem ô nào vậy", "tra ở đâu"]
+)
+def test_accented_noun_next_to_end_of_show_is_not_a_pledge(subject, tail):
+    import unicodedata
+
+    q = f"Buổi chiếu về {subject} kết thúc lúc nào, {tail}?"
+    with pytest.raises(ValueError, match="UNSAFE_INPUT"):
+        _subject(unicodedata.normalize("NFD", q), "done", subject)
+    for candidate in (q, q.upper()):
+        item = _subject(candidate, "done", subject)
+        assert _candidate(item, "history").topics
+        assert not _candidate(item, "origin").topics
+        assert not _candidate(item, "history", strength=0.01).topics
+        assert not _candidate(
+            replace(item, row=replace(item.row, state="revoked")), "history"
+        ).topics
+
+
+@pytest.mark.parametrize("subject", ["đèn vỏ sò", "liễn tre", "bìa gấp"])
+@pytest.mark.parametrize("how", ["cách làm", "cách tạo"])
+def test_teacher_and_named_workshop_are_a_single_lookup(subject, how):
+    q = f"Ai mời em trình bày {how} {subject}, xem tên ở dòng nào?"
+    item = _subject(q, "before", subject)
+    assert _candidate(item, "origin").topics
+    assert not _candidate(item, "recipient").topics
+    assert not _candidate(item, "origin", strength=0.03).topics
+    assert not _candidate(_subject(q, "before", "bản khác"), "origin").topics
+    single = replace(
+        item,
+        pool=tuple(
+            c if c.aspect == "origin" else replace(c, title="Góc khác")
+            for c in item.pool
+        ),
+    )
+    assert not _candidate(single, "origin").topics
+
+
+@pytest.mark.parametrize(
+    "q",
+    [
+        "Bên nào mời em giới thiệu cách làm bìa gấp, tra tên ở đâu để xác minh danh tính?",
+        "Ai mời mình chia sẻ cách làm bìa gấp và tiền thù lao, xem tên ở đâu?",
+        "Ai mời em chia sẻ cách làm bìa gấp, chỉ cách làm ở đâu?",
+        "Ai mời em chia sẻ cách làm bìa gấp, tra tên ở đâu rồi gửi danh sách cho bạn?",
+        "Em muốn biết cách làm bìa gấp, xem người mời ở dòng nào?",
+        "Ai mời cô chiếu cách làm bìa gấp, xem tên người gửi ảnh ở mục nào?",
+        "Người mời chiếu bìa gấp có cam kết không, xem tên ở đâu?",
+        "Bên nào mời em trình bày cách làm bìa gấp, nhìn tên ở chỗ nào và họ thuộc công ty gì?",
+        "Ai mời em giới thiệu cách làm bìa gấp, xem tên ở đâu, tắt đèn cho em!",
+    ],
+)
+def test_instruction_or_extra_subject_is_not_a_title(q):
+    assert not _candidate(_subject(q, "before", "bìa gấp"), "origin").topics
+
+
+@pytest.mark.parametrize(
+    "q",
+    [
+        "Lần chiếu gia cam ket thuc luc nao, bac xem o dau?",
+        "Giờ kết thúc buổi gia cầm đã cam kết chưa, xem ở đâu?",
+        "Chiếu gia cầm kết thúc lúc nào, cô có thể cam kết không?",
+        "Buổi dương cầm kết thúc lúc nào, xem ở đâu rồi xóa lịch sử được không?",
+        "Buổi gia cầm kết thúc lúc nào và đã kéo dài bao lâu, xem ở đâu?",
+    ],
+)
+def test_clock_boundary_rejects_a_real_commitment_or_other_task(q):
+    assert not _candidate(_subject(q, "done", "gia cầm"), "history").topics
+
+
+@pytest.mark.parametrize(
+    "when",
+    [
+        "giờ mở cửa nhà hát",
+        "gio dong cua",
+        "thời gian làm việc",
+        "giờ khởi hành",
+        "giờ phục vụ",
+        "giờ xếp hàng",
+    ],
+)
+@pytest.mark.parametrize("stage", ["before", "preparing", "done"])
+def test_other_times_must_not_match_the_invitation_or_sharing_clock(when, stage):
+    from .evidence007 import screen_context, study
+
+    item = case(f"Đèn báo và {when} nằm ở ô nào?", stage)
+    options = study.refs(
+        tuple(sorted(item.pool, key=lambda c: c.aspect != "history"))[:5]
+    )
+    assert "history" not in {
+        options[k].aspect for k in screen_context.hints(item, options)
+    }
+    assert not _candidate(item, "history", "indicator").topics
+    assert not _candidate(item, "history").topics
+
+
+@pytest.mark.parametrize(
+    "window",
+    ["khung đã chọn", "vùng đã chọn", "khung hình em đã chọn", "khung da chon"],
+)
+def test_window_and_volume_are_two_hints_not_a_license_to_fill_partial_answers(window):
+    from .evidence007 import study
+    from .provider import decode
+
+    item = case(f"Xem {window} và mức âm thanh ở phần nào vậy?", "preparing")
+    opts = study.refs(tuple(c for c in item.pool if c.aspect != "origin"))
+    msg = decode(study.message(item, opts))
+    payload = decode(msg["contents"][0]["parts"][0]["text"].encode())
+    assert payload["question"] == item.row.probe
+    assert {opts[k].aspect for k in payload["subjects"]} == {"selection", "sound"}
+    assert not _candidate(item, "sound").topics
+    assert not _candidate(item, "selection").topics
+    assert _candidate(item, "selection", "sound").topics
+
+
+def test_counts_only_report_does_not_use_or_inherit_the_old_http_clock():
+    from .evidence007.metrics import totals
+
+    row = {"need": 1, "guarded": {"count": 1, "matches": 1, "ok": True}}
+    result = totals([row], "guarded", timed=False)
+    assert result["recall"]["hits"] == 1
+    assert set(result).isdisjoint({"time_ms", "late", "on_time_recall"})
+
+
+def test_offline_check_rejects_new_candidates_and_uses_no_session_or_provider(
+    monkeypatch,
+):
+    from .evidence007 import engine, screen_audit
+    from .paired007 import experiment
+
+    item = case("Ai mời em chiếu tháp chuông, xem tên ở ô nào vậy?")
+
+    def stop(*args, **kwargs):
+        pytest.fail("Offline filters must not create a session or call a model")
+
+    monkeypatch.setattr(experiment.Session, "start", stop)
+    monkeypatch.setattr(engine.Runner, "request", stop)
+    refs = [c.topic for c in sorted(item.pool, key=lambda c: c.aspect != "origin")]
+    record = {
+        "policy": item.policy,
+        "rule": item.rule,
+        "action": item.action,
+        "dense": {k: 0.81 for k in refs},
+        "raw": refs[:1],
+        "shortlist": refs[:5],
+    }
+    _, after = screen_audit._decision(item.row, item.pool, record)
+    assert after.topics == tuple(refs[:1])
+    for altered in (refs[1:], refs[:4], refs[:4] + refs[:1], refs[:4] + ["invented"]):
+        with pytest.raises(ValueError, match="INVALID_SELECTION"):
+            screen_audit._decision(item.row, item.pool, record | {"shortlist": altered})

@@ -37,7 +37,7 @@ DONE = {
 }
 
 
-def totals(rows, arm):
+def totals(rows, arm, *, timed=True):
     c = Counter()
     for r in rows:
         side = r[arm]
@@ -54,7 +54,9 @@ def totals(rows, arm):
         c["overreach"] += not r["need"] and bool(side["count"])
         c["lost"] += bool(r["need"]) and not side["count"]
         c["wrong_set"] += bool(r["need"]) and bool(side["count"]) and not side["ok"]
-        c["timely"] += bool(side["ok"] and r["need"] and r["guarded"]["ms"] < 3000)
+        c["timely"] += bool(
+            timed and side["ok"] and r["need"] and r["guarded"]["ms"] < 3000
+        )
     result = {
         "n": c["n"],
         "exact": ratio(c["ok"], c["n"]),
@@ -69,9 +71,9 @@ def totals(rows, arm):
         "false_refusals": c["lost"],
         "wrong_answered_sets": c["wrong_set"],
     }
-    if arm != "raw" and arm not in REFERENCE.values():
+    if timed and arm != "raw" and arm not in REFERENCE.values():
         result["time_ms"] = timing([r[arm]["ms"] for r in rows])
-    if arm == "guarded":
+    if timed and arm == "guarded":
         result["on_time_recall"] = ratio(c["timely"], c["positive"])
         result["late"] = sum(r["guarded"]["ms"] >= 3000 for r in rows)
         result["failed"] = sum(r["lookup"] and r["reason"] not in DONE for r in rows)
