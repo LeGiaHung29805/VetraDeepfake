@@ -15,6 +15,7 @@ REFERENCE = {
     "wording": "filter_u",
     "xcheck": "filter_w",
     "yield": "filter_x",
+    "zenith": "filter_y",
 }
 DONE = {
     "SUPPORTED",
