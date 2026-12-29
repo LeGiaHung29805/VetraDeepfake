@@ -64,6 +64,20 @@ COHORTS = {
         "3a6321d60a91f0d3f3b67fe7d3fdc71874a2953384d0c2fdc0235a79fd5b8038",
         "c1226fd8f2f9d7847694b0c07330dfabf6d9b95a0afca5913bcf5d0e9efe434c",
     ),
+    "final": (
+        6,
+        105000,
+        "d6b8f07e8cd0108e97466bdbc99a5b912c883c11db495cd41c168895a4469384",
+        "913f1f8c8d9693a5d826ac664c1b5dcce99bff33af49c9105e9fa731b9ea0f06",
+        "720d88f79b7fb95c5daf771453261a6cca702131f23b757c568d7fa2307c0d7d",
+    ),
+    "holdout": (
+        6,
+        105000,
+        "dcea779099ae757fb1fcb09872fda617cf56455234c8f8169afd9b5acdf2f352",
+        "eb5f24163f56431aff058e86bb8100d16c4881bcd636c1160630b8dd863c65ab",
+        "c391f7204a1ad667a28c26f6ce102b3874355d94a0d1b742307c03338d00d7b0",
+    ),
 }
 PARENTS = {
     "judge": "d8b0081dec9a6e3d8d848f8c4480e64920e66af9ff92170c8e435047a06a8a11",
