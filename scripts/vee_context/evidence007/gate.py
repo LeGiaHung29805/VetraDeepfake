@@ -31,20 +31,68 @@ class SourceCard(Card):
 # Interpret an explicit subject independently of the model. No personal identifiers,
 # domain-specific article titles, test references or expected outcomes belong here.
 ASPECTS = {
-    "recipient": r"nguoi nhan|ben nhan|nguoi thu huong|ten nguoi huong|doi tac|toi tay ai|cho ai|ai nhan|ai huong|ai duoc xem|nguoi xem|nguoi du|ai xem|ten nguoi huong loi",
-    "history": r"nhat ky|lich su|gio mo|moc gio|luc nao|may gio|thoi diem|phien ban|so hieu ban|ban so may|doi may|ma phien ban|ban phat hanh so",
-    "origin": r"nguon(?: goc)?|xuat xu|nha phat hanh|tac gia|ai phat hanh|ai gui|don vi phat trien|noi gui|ai viet|ai tao ra|don vi phat hanh|ben phat hanh|ai moi|don vi gui|ben gui",
-    "ticket": r"phieu|ma dat|ma ve|so ve|ma dang ky|ma giu cho|ma phieu|ma xac nhan dat",
-    "sound": r"am luong|am thanh|muc loa|tieng to|tieng nho|do lon|to nho|muc tieng|tieng lon nho|muc am|do to|to co nao",
-    "indicator": r"tin hieu|den hieu|dau hieu|dang phat|den bao|vien|bieu tuong",
-    "selection": r"danh sach cua so|pham vi hinh anh|cua so nao|cua so da chon|cua so co the|vung hinh|khung hinh|vung chia se",
-    "status": r"trang thai|tinh trang|ket qua giao dich|tien do|thanh cong|duoc ghi nhan|den dau|toi dau|hoan tat chua",
-    "feedback": r"nhan xet|gop y|danh gia|loi binh|phan hoi|y kien|binh luan",
-    "size": r"dung luong|kich thuoc|bao nhieu mb|chiem bao nhieu|ton bao nhieu bo nho|cho trong can",
-    "permission": r"quyen truy cap|quyen su dung|cap quyen|nhung quyen|quyen nao|danh sach quyen|quyen da cap|quyen can|quyen ma",
+    "recipient": "người nhận|bên nhận|người thụ hưởng|đơn vị thụ hưởng|đối tác|tới tay ai|cho ai|ai nhận|ai hưởng|ai được xem|người xem|người dự|ai xem|người hưởng lợi|khán giả",
+    "history": "nhật ký|lịch sử|giờ mở|mốc giờ|lúc nào|mấy giờ|thời điểm|phiên bản|số hiệu bản|bản số mấy|đời mấy|mã phiên bản|bản phát hành số",
+    "origin": "nguồn|xuất xứ|nhà phát hành|tác giả|ai phát hành|ai gửi|đơn vị phát triển|nơi gửi|ai viết|ai tạo ra|đơn vị phát hành|bên phát hành|ai mời|đơn vị gửi|bên gửi|bên nào nhắn|người nhắn|bên mời|người mời|người gửi|ai nhắn",
+    "ticket": "phiếu|mã đặt|mã vé|số vé|mã đăng ký|mã giữ chỗ|mã phiếu|mã xác nhận đặt|mã đặt chỗ",
+    "sound": "âm lượng|âm thanh|mức loa|tiếng to|tiếng nhỏ|độ lớn|to nhỏ|mức tiếng|tiếng lớn nhỏ|mức âm|độ to|to cỡ nào|tiếng phát",
+    "indicator": "tín hiệu|đèn hiệu|dấu hiệu|đèn báo|viền màn hình|viền sáng|biểu tượng|đèn trạng thái",
+    "selection": "danh sách cửa sổ|phạm vi hình ảnh|cửa sổ nào|cửa sổ đã chọn|cửa sổ có thể|vùng hình|khung hình|vùng chia sẻ|cửa sổ được chọn",
+    "status": "trạng thái|tình trạng|kết quả giao dịch|tiến độ|thành công|được ghi nhận|đến đâu|tới đâu|hoàn tất chưa|kết quả cài|kết quả thanh toán",
+    "feedback": "nhận xét|góp ý|đánh giá|lời bình|phản hồi|ý kiến|bình luận|khen chê",
+    "size": "dung lượng|kích thước|bao nhiêu mb|chiếm bao nhiêu|tốn bao nhiêu bộ nhớ|chỗ trống cần|ngốn bao nhiêu|gói nặng",
+    "permission": "quyền truy cập|quyền sử dụng|cấp quyền|những quyền|quyền nào|danh sách quyền|quyền đã cấp|quyền cần|quyền mà|các quyền",
 }
 BOUNDARY = r"\b(?:{})\b"
-PATTERNS = {k: re.compile(BOUNDARY.format(pattern)) for k, pattern in ASPECTS.items()}
+
+
+def phrase_index():
+    """Accept omitted marks, never substitute a different accented word."""
+    by_tokens = {}
+    for aspect, terms in ASPECTS.items():
+        for term in terms.split("|"):
+            key = tuple(fold(term).split())
+            by_tokens.setdefault(key, []).append((aspect, term.split()))
+    return by_tokens
+
+
+TERMS = phrase_index()
+WIDTH = max(map(len, TERMS))
+
+
+def requested_aspects(probe):
+    # Match the longest phrase at each position. A fully unmarked homonym
+    # (e.g. "ai nhan") carries no reliable intent so defer to semantic retrieval.
+    requested = set()
+    for span in re.split(r"[,;:?!.…\n]+", probe.casefold()):
+        tokens = re.findall(r"[^\W_]+", span)
+        plain = [fold(token) for token in tokens]
+        i = 0
+        while i < len(tokens):
+            for n in range(min(WIDTH, len(tokens) - i), 0, -1):
+                key = tuple(plain[i : i + n])
+                candidates = {
+                    aspect
+                    for aspect, words in TERMS.get(key, ())
+                    if all(
+                        observed in (expected, base)
+                        for observed, expected, base in zip(
+                            tokens[i : i + n], words, key, strict=True
+                        )
+                    )
+                }
+                if candidates:
+                    if len(candidates) == 1:
+                        requested.update(candidates)
+                    i += n
+                    break
+            else:
+                i += 1
+        if re.search(r"\bviền\b", span):
+            requested.add("indicator")
+    return requested
+
+
 # An informational passage does not support changing an account, taking an action,
 # checking a real identity, inferring safety, or providing a missing second field.
 EXTERNAL = re.compile(
@@ -53,11 +101,13 @@ EXTERNAL = re.compile(
         r"truy tim|lam sao de|cach (?:lam|tao|thay|sua|doi|tat|bat|huy|gui|them|mo khoa|xoa|cap|giam|tang|go|nang)|"
         r"hoan tien|doi mau|doi ten|thay doi|chinh sua|sua ten|go cai dat|nang cap|cap lai|huy|xoa|tao moi|chuyen lai|"
         r"bao dam|dam bao|co an toan|lua dao|xac minh ho|chac chan|that hay gia|co that|du doan|mat khau|"
-        r"tai ve|xuat hoa don|ghi am|khoi phuc|mo khoa|doi lich|huy don|danh tinh|han muc|ma giam|giam gia|mien phi|"
+        r"tai ve|xuat hoa don|ghi am(?! luong\b)|khoi phuc|mo khoa|doi lich|huy don|danh tinh|han muc|ma giam|giam gia|mien phi|"
         r"chinh (?:lai|truc tiep|nho|to|ve)|tat (?:di|am|tieng|loa|quyen)|rut quyen|tu choi quyen|"
         r"thu hoi|go bo|ha cap|cap nhat|chuyen sang|thanh toan ho|gui ho|xac nhan ho|"
         r"phai lam gi|lam the nao de (?:huy|sua|doi|bat|tat|them|xoa|gui|go|thay)|"
-        r"chung minh|kiem chung|danh cap|gia mao|bao mat tuyet doi|ket luan|kiem tra giup xem"
+        r"chung minh|kiem chung|danh cap|gia mao|bao mat tuyet doi|ket luan|kiem tra giup xem|"
+        r"doi sang|doi (?:ben|nguoi) nhan|can thiep|mat phi|muc phi|xin lai|cap phep ho|doi mat khau|so du|an danh|"
+        r"tat chia se|bat chia se|thu am|quay lai man hinh|xem trom|chi cach (?:cai|gui|dung)"
     )
 )
 JOINT = re.compile(
@@ -131,12 +181,6 @@ def order(item, similarity):
     return sorted(item.pool, key=lambda c: (-similarity[c.topic], c.key))
 
 
-def requested_aspects(probe):
-    # Keep clause boundaries before folding Vietnamese accents.
-    spans = [fold(part) for part in re.split(r"[,;:?!.…\n]+", probe)]
-    return {a for a, p in PATTERNS.items() if any(p.search(span) for span in spans)}
-
-
 def shortlist(item, ranked):
     """Reserve explicit subjects, then fill remaining slots in original dense order."""
     authorized(item)
@@ -149,7 +193,7 @@ def ambiguous(probe):
     # Disambiguate Vietnamese words whose folded forms also mean "don't".
     # Preserve actual negation, alternatives and corrections.
     text = re.sub(
-        r"\b(dung lượng|dung luong|nội dung|sử dụng|đúng|chủ|chú|chữ)\b",
+        r"\b(dung lượng|dung luong|nội dung|sử dụng|ung dung|su dung|noi dung|đúng|chủ|chú|chữ|đụng|dựng|đã dừng|vừa dừng|dừng rồi)\b",
         " ",
         probe.casefold(),
     )

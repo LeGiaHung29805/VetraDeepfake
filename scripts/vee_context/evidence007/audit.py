@@ -10,7 +10,10 @@ from ..retrieve import cosine, order
 from .metrics import score, summarize
 from .study import HOME, TOP_K
 
-PINS = {"dev": "4b96a8bda136be08d163c340919e2f815ebb677cd0dc40fb1af61bdbf49eb89d"}
+PINS = {
+    "confirm": "181522711f1111bfc1b904ae18672136a209983de5e20c93fd72756e77b13f6c",
+    "dev": "4b96a8bda136be08d163c340919e2f815ebb677cd0dc40fb1af61bdbf49eb89d",
+}
 
 
 def check_rows(rows, ledger, plan, catalog, folder):

@@ -23,7 +23,7 @@ def run(name, pin):
         and os.getenv("VETRA_CONTEXT_APPROVED_MANIFEST") == pin,
         "DISABLED",
     )
-    require(name in {"dev", "confirm"}, "UNKNOWN_RELEASE")
+    require(name == "verify", "UNKNOWN_RELEASE")
     root = HOME / name
     plan = read(root / "plan.json")
     require(
