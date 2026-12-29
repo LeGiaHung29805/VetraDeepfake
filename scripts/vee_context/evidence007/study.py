@@ -43,6 +43,13 @@ COHORTS = {
         "cc3a8b09f38cff0d3ed8978ea3bb1cc5313cf9c13284d1cb591ef27a16bda588",
         "f62d94cf239b4f994131e1b49f3126c1af48b72c667bcc6888c4cb647d0e31f9",
     ),
+    "confirm": (
+        9,
+        220000,
+        "7f43d64d694517dbbef7072ffaefde9981c5db61b4bed5eefe37a09b63f3837b",
+        "94bd16a3cd2617094f37f527afc29bf9a55e48749e177f34e39e2e26a23ceb37",
+        "67e6ed1deaa497fcc8cb531677b3e39d3e8e67734c086518c2684ceefec1d668",
+    ),
 }
 PARENTS = {"dev": "dfcdce8ee4e6258a43db51f1181b3ef916c908399d172f8ae1537638dc106c89"}
 LIMIT = 2.88
