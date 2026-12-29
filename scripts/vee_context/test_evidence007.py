@@ -911,3 +911,99 @@ def test_only_paired_locator_trial_has_prior_predictions():
     paired = study["paired"]["filter_r"]
     assert paired["gain"] + paired["loss"] + paired["tie"] == study["eligible"] == 117
     assert study["calls"] == 2 * study["eligible"]
+
+
+def readings(text, ids=(0,), item=None):
+    from .evidence007 import reading
+
+    item = item or view(text)
+    return reading.paired(item, scores(item), tuple(item.pool[i] for i in ids))
+
+
+@pytest.mark.parametrize(
+    "probe",
+    [
+        "Nhớ người nhận khoản này không rõ, thử tìm trong trang nào?",
+        "Xin sửa giúp mã đặt rồi tìm cho tôi bên nhận ở đâu?",
+        "Đổi giùm em tên người nhận trên đơn đi.",
+        "Cách đổi trạng thái người nhận xem ở mục nào?",
+        "Bảng người nhận xem ở đâu, còn mức chiết khấu thì sao?",
+        "Ở trang nào có người nhận và thời hạn thanh toán?",
+        "Chỉ phần người nhận và cả số bảo hành ở mục nào nhé.",
+        "Đừng tra người nhận, tôi nhầm vậy thôi.",
+        "Nêu tên người nhận rồi xác minh là chính chủ cho tôi.",
+        "Đơn đã trả xong mới thấy người nhận, xem đâu ạ?",
+        "Mình tra người nhận với thông báo nghỉ học ở trang nào được?",
+    ],
+)
+def test_focused_reading_rejects_edits_scope_conflicts_and_extra_fields(probe):
+    assert not readings(probe)[1].topics
+
+
+@pytest.mark.parametrize(
+    "probe",
+    [
+        "Nơi nào cho tôi đọc người nhận dự kiến không bạn?",
+        "Có dòng nào ghi bên nhận tiền không cô?",
+        "Tên người thụ hưởng tôi cần biết, muốn đọc thì vào phần nào?",
+        "Coi người nhận ở trang nào không bác ơi?",
+        "Người nhận tiền của buổi học cách làm sáo trúc thì xem ở đâu?",
+    ],
+)
+def test_focused_read_only_probes_bind_the_original_view(probe):
+    item = view(probe)
+    _, outcome = readings(probe, item=item)
+    assert outcome.topics == ("x0",)
+    assert gate.render(item, outcome, item.policy)
+    with pytest.raises(ValueError, match="STALE"):
+        gate.render(
+            replace(item, row=replace(item.row, probe="Sửa người nhận khoản tiền.")),
+            outcome,
+            item.policy,
+        )
+
+
+def test_unmarked_sender_or_recipient_needs_linguistic_support():
+    from .evidence007.reading import focus
+
+    assert "người nhận" in focus("Tra nguoi nhan tien o dau?", pool())
+    assert "người nhắn" in focus("Tra nguoi nhan tin o dau?", pool())
+    assert "nguoi nhan" in focus("Coi nguoi nhan o dau?", pool())
+    assert readings("Tim tinh trang va nguoi nhan tien o dau?", (0, 2))[1].topics == (
+        "x0",
+        "x2",
+    )
+
+
+def test_recurring_lesson_title_is_context_only_after_activity_words():
+    from .evidence007.reading import episode
+
+    titles = [replace(c, title=c.title + " tín hiệu màu") for c in pool()]
+    text = "Mở đâu để xem bên nhận bài tín hiệu màu?"
+    assert gate.requested_aspects(episode(text, titles)) == {"recipient"}
+    assert gate.requested_aspects(episode(text, titles[:1])) == {
+        "recipient",
+        "indicator",
+    }
+    assert gate.requested_aspects(
+        episode("Tìm bên nhận với tín hiệu màu ở đâu?", titles)
+    ) == {"recipient", "indicator"}
+
+
+@pytest.mark.parametrize("ids", [(), (1, 1), (5,)])
+def test_no_evidence_recovery_from_malformed_or_absent_model_claims(ids):
+    prior, now = readings("Coi tên người nhận trong mục nào vậy anh?", ids)
+    assert not prior.topics and not now.topics
+
+
+def test_enum_only_allows_ids_from_the_current_proposal():
+    from .evidence007.study import message, refs
+    from .provider import decode
+
+    item = view()
+    candidates = refs(item.pool[:5])
+    cfg = decode(message(item, candidates))["generationConfig"]
+    assert cfg["responseJsonSchema"]["properties"]["ids"]["items"]["enum"] == sorted(
+        candidates
+    )
+    assert cfg["temperature"] == 0
