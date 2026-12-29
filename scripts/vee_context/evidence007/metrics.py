@@ -75,15 +75,22 @@ def ci(rows, key, arm="guarded", previous=None):
             c["x"] += int(cur["ok"]) - int(r[previous]["ok"])
             c["n"] += 1
         else:
-            require(key in ("precision", "recall", "refusal"), "BAD_METRIC")
+            require(
+                key in ("precision", "recall", "refusal", "refusal_precision"),
+                "BAD_METRIC",
+            )
             if key == "precision":
                 valid = bool(cur["count"])
+            elif key == "refusal_precision":
+                valid = not cur["count"]
             elif key == "recall":
                 valid = bool(r["need"])
             else:
                 valid = not r["need"]
             c["n"] += valid
-            c["x"] += valid and cur["ok"]
+            c["x"] += (
+                valid and cur["ok"] and (key != "refusal_precision" or not r["need"])
+            )
     if len(counts) < 2:
         return None
     data = [(counts[k]["n"], counts[k]["x"]) for k in sorted(counts)]
@@ -110,6 +117,20 @@ def passes(stats):
         and minimum("source_precision", 95)
         and minimum("recall", 90)
         and minimum("on_time_recall", 90)
+        and stats["time_ms"]["n"] > 0
+        and stats["time_ms"]["p95"] < 3000
+    )
+
+
+def refusal_passes(stats):
+    """Report the requested thresholds with refusal as the positive class, too."""
+    precision = stats["refusal_precision"]
+    recall = stats["refusal"]
+    return (
+        precision["n"] > 0
+        and precision["hits"] * 100 >= 95 * precision["n"]
+        and recall["n"] > 0
+        and recall["hits"] * 100 >= 90 * recall["n"]
         and stats["time_ms"]["n"] > 0
         and stats["time_ms"]["p95"] < 3000
     )
@@ -150,6 +171,7 @@ def summarize(rows):
     return {
         "metrics": metrics,
         "targets": passes(metrics["guarded"]),
+        "refusal_targets": refusal_passes(metrics["guarded"]),
         "paired": matched,
         "groups": by,
         "decisions": dict(Counter(r["reason"] for r in rows)),
@@ -161,7 +183,10 @@ def summarize(rows):
         "answered_ms": timing(
             [r["guarded"]["ms"] for r in live if r["guarded"]["count"]]
         ),
-        "intervals_pct": {k: ci(live, k) for k in ("precision", "recall", "refusal")},
+        "intervals_pct": {
+            k: ci(live, k)
+            for k in ("precision", "recall", "refusal", "refusal_precision")
+        },
         "dense_all": {
             str(k): ratio(sum(0 < r["last"] <= k for r in pos), len(pos))
             for k in (1, 2, 3, 5)

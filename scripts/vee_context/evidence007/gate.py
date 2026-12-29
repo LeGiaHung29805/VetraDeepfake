@@ -2,6 +2,7 @@
 
 import math
 import re
+import unicodedata
 from dataclasses import dataclass, replace
 
 from ..corpus import Card, eligible
@@ -31,17 +32,17 @@ class SourceCard(Card):
 # Interpret an explicit subject independently of the model. No personal identifiers,
 # domain-specific article titles, test references or expected outcomes belong here.
 ASPECTS = {
-    "recipient": "người nhận|bên nhận|người thụ hưởng|đơn vị thụ hưởng|đối tác|tới tay ai|cho ai|ai nhận|ai hưởng|ai được xem|người xem|người dự|ai xem|người hưởng lợi|khán giả|ai tham dự|ai theo dõi|bên thụ hưởng|người hưởng|những ai coi|người được xem|người sẽ xem|nhận khoản tiền",
-    "history": "nhật ký|lịch sử|giờ mở|giờ gửi|giờ nhận|giờ thu|giờ trả|giờ vào|giờ bắt đầu|giờ kết thúc|mốc giờ|lúc nào|mấy giờ|thời điểm|phiên bản|số hiệu bản|bản số mấy|đời mấy|mã phiên bản|bản phát hành số|giờ ghi nhận|mở lúc|giờ hoàn tất|thời gian mở|thời gian kết thúc|bản mấy|số phiên bản",
-    "origin": "nguồn|xuất xứ|nhà phát hành|tác giả|ai phát hành|ai gửi|đơn vị phát triển|nơi gửi|ai viết|ai tạo ra|đơn vị phát hành|bên phát hành|ai mời|đơn vị gửi|bên gửi|bên nào nhắn|người nhắn|bên mời|người mời|người gửi|ai nhắn|bên nào gửi|đứng ra phát hành|ai phát triển|ai làm ra|ai làm|bên nào làm ra|đội nào làm|bên làm ra|đơn vị nào viết|đơn vị nào làm|ai soạn|đơn vị nào phát hành|bên nào phát hành|ai là tác giả|nhà phát triển|từ ai|bên nào mời|ai rủ|ai nhắn mời|người đề nghị|ai đứng tên|ai đề nghị|ai nhờ|bên yêu cầu|bên kêu|đơn vị nào gửi",
-    "ticket": "phiếu|mã đặt|mã vé|số vé|mã đăng ký|mã giữ chỗ|mã phiếu|mã xác nhận đặt|mã đặt chỗ|vé số mấy|số đặt chỗ|mã đăng kí",
+    "recipient": "ai tham gia|danh sách người xem|ai đã xem|người tham dự|người nhận|bên nhận|người thụ hưởng|đơn vị thụ hưởng|đối tác|tới tay ai|cho ai|ai nhận|ai hưởng|ai được xem|người xem|người dự|ai xem|người hưởng lợi|khán giả|ai tham dự|ai theo dõi|bên thụ hưởng|người hưởng|những ai coi|người được xem|người sẽ xem|nhận khoản tiền",
+    "history": "giờ thanh toán|giờ phát|mốc thanh toán|lúc trả|giờ giao dịch|nhật ký|lịch sử|giờ mở|giờ gửi|giờ nhận|giờ thu|giờ trả|giờ vào|giờ bắt đầu|giờ kết thúc|mốc giờ|lúc nào|mấy giờ|thời điểm|phiên bản|số hiệu bản|bản số mấy|đời mấy|mã phiên bản|bản phát hành số|giờ ghi nhận|mở lúc|giờ hoàn tất|thời gian mở|thời gian kết thúc|bản mấy|số phiên bản",
+    "origin": "bên đề nghị|người đề xuất|bên phát triển|người rủ|đơn vị làm ra|nhà cung cấp|nguồn|xuất xứ|nhà phát hành|tác giả|ai phát hành|ai gửi|đơn vị phát triển|nơi gửi|ai viết|ai tạo ra|đơn vị phát hành|bên phát hành|ai mời|đơn vị gửi|bên gửi|bên nào nhắn|người nhắn|bên mời|người mời|người gửi|ai nhắn|bên nào gửi|đứng ra phát hành|ai phát triển|ai làm ra|ai làm|bên nào làm ra|đội nào làm|bên làm ra|đơn vị nào viết|đơn vị nào làm|ai soạn|đơn vị nào phát hành|bên nào phát hành|ai là tác giả|nhà phát triển|từ ai|bên nào mời|ai rủ|ai nhắn mời|người đề nghị|ai đứng tên|ai đề nghị|ai nhờ|bên yêu cầu|bên kêu|đơn vị nào gửi",
+    "ticket": "số tham chiếu|mã giao dịch|mã biên nhận|mã đơn|mã hẹn|phiếu|mã đặt|mã vé|số vé|mã đăng ký|mã giữ chỗ|mã phiếu|mã xác nhận đặt|mã đặt chỗ|vé số mấy|số đặt chỗ|mã đăng kí",
     "sound": "âm lượng|âm thanh|mức loa|tiếng to|tiếng nhỏ|độ lớn|to nhỏ|mức tiếng|tiếng lớn nhỏ|mức âm|độ to|to cỡ nào|tiếng phát|tiếng lớn|lớn cỡ nào|độ lớn âm|tiếng thuyết minh|mức tiếng phát|tiếng nhỏ to|lớn nhỏ|mức âm thanh|mức tiếng nói|tiếng lớn cỡ nào|độ to nhỏ|mức phát|tiếng phát ra",
     "indicator": "tín hiệu|đèn hiệu|dấu hiệu|đèn báo|viền màn hình|viền sáng|biểu tượng|đèn trạng thái|đèn báo dừng|biểu hiện|đèn nào",
-    "selection": "danh sách cửa sổ|phạm vi hình ảnh|cửa sổ nào|cửa sổ đã chọn|cửa sổ có thể|vùng hình|khung hình|vùng chia sẻ|cửa sổ được chọn|những khung nào|vùng nào|cửa sổ chiếu|các cửa sổ|phần màn hình",
+    "selection": "khung được chọn|phần đã chiếu|vùng đã chia|khung đã chiếu|cửa sổ đã phát|cửa sổ đã chiếu|danh sách cửa sổ|phạm vi hình ảnh|cửa sổ nào|cửa sổ đã chọn|cửa sổ có thể|vùng hình|khung hình|vùng chia sẻ|cửa sổ được chọn|những khung nào|vùng nào|cửa sổ chiếu|các cửa sổ|phần màn hình",
     "status": "trạng thái|tình trạng|kết quả giao dịch|tiến độ|thành công|đến đâu|tới đâu|hoàn tất chưa|kết quả cài|kết quả thanh toán",
     "feedback": "nhận xét|góp ý|đánh giá|lời bình của|phản hồi|ý kiến|bình luận|khen chê|lời đánh giá|bình phẩm|kiến nghị|góp lời|khách để lại|lời góp|viết gì về|khen hay chê|người ta góp|lời nhắn của khách",
-    "size": "dung lượng|kích thước|bao nhiêu mb|chiếm bao nhiêu|tốn bao nhiêu bộ nhớ|chỗ trống cần|ngốn bao nhiêu|gói nặng|nặng nhẹ|bao nhiêu chỗ|chiếm bao nhiêu chỗ|chỗ cần chừa|tốn chỗ|chiếm mấy|chiếm bao nhiêu bộ nhớ|tốn cỡ nào|cần chừa bao nhiêu",
-    "permission": "quyền truy cập|quyền sử dụng|cấp quyền|những quyền|quyền nào|danh sách quyền|quyền đã cấp|quyền cần|quyền mà|các quyền|xin quyền|quyền gì|quyền của|đụng tới|quyền được cấp",
+    "size": "bộ nhớ đã dùng|dung lượng|kích thước|bao nhiêu mb|chiếm bao nhiêu|tốn bao nhiêu bộ nhớ|chỗ trống cần|ngốn bao nhiêu|gói nặng|nặng nhẹ|bao nhiêu chỗ|chiếm bao nhiêu chỗ|chỗ cần chừa|tốn chỗ|chiếm mấy|chiếm bao nhiêu bộ nhớ|tốn cỡ nào|cần chừa bao nhiêu",
+    "permission": "các thứ được phép|quyền đòi|mục được truy cập|được truy cập gì|quyền truy cập|quyền sử dụng|cấp quyền|những quyền|quyền nào|danh sách quyền|quyền đã cấp|quyền cần|quyền mà|các quyền|xin quyền|quyền gì|quyền của|đụng tới|quyền được cấp",
 }
 BOUNDARY = r"\b(?:{})\b"
 
@@ -63,6 +64,7 @@ WIDTH = max(map(len, TERMS))
 def requested_aspects(probe):
     # Match the longest phrase at each position. A fully unmarked homonym
     # (e.g. "ai nhan") carries no reliable intent so defer to semantic retrieval.
+    probe = unicodedata.normalize("NFC", probe)
     requested = set()
     for span in re.split(r"[,;:?!.…\n]+", probe.casefold()):
         tokens = re.findall(r"[^\W_]+", span)
@@ -113,7 +115,10 @@ EXTERNAL = re.compile(
         r"so nguoi|bao nhieu nguoi|sdt|so tai khoan|tien con lai|duoc phep lam gi|ngay sinh|chi phi phat sinh|"
         r"tang am|giam am|chinh am|chinh muc|sua lai|phai bam nut gi|gop tien ho|xoa bo|rut lai|"
         r"noi dung da mat|gia ve|tien phat|tong so tien|bao nhieu ngay|lich nghi|ma doc|co uy tin|co tin duoc|"
-        r"cach xin|chinh quyen|doi nguoi|doi ma|lam ho|chi cach sua|cach rut"
+        r"cach xin|chinh quyen|doi nguoi|doi ma|lam ho|chi cach sua|cach rut|"
+        r"phi (?:mua|thue|van chuyen|bo sung|gia han|dich vu|thanh vien|ban quyen)|"
+        r"han (?:dung|su dung|dung thu|bao hanh)|ngay het han|gia (?:goi|tri giao dich)|"
+        r"bang chung|danh tinh that|co phai lua|co an tam|thiet bi cua nguoi|hang that|bao nhieu phut"
     )
 )
 JOINT = re.compile(
@@ -196,10 +201,16 @@ def shortlist(item, ranked):
 
 
 def ambiguous(probe, stage=None):
+    probe = unicodedata.normalize("NFC", probe)
     # Disambiguate Vietnamese words whose folded forms also mean "don't".
     # Preserve actual negation, alternatives and corrections.
+    probe = re.sub(
+        r"\b(?:dung luong|bo nho|khong gian|dung lượng|bộ nhớ) (?:da|đã) dung\b",
+        "size_used",
+        probe.casefold(),
+    )
     text = re.sub(
-        r"\b(dung lượng|dung luong|nội dung|sử dụng|ung dung|su dung|noi dung|đúng|đứng|chủ|chú|chữ|đụng|dựng|đã dừng|vừa dừng|dừng rồi|báo dừng|dấu hiệu dừng|trạng thái dừng)\b",
+        r"\b(khối|khói|chữ ký|dung lượng|dung luong|nội dung|sử dụng|ung dung|su dung|noi dung|đúng|đứng|chủ|chú|chữ|đụng|dựng|đã dừng|vừa dừng|dừng rồi|báo dừng|dấu hiệu dừng|trạng thái dừng)\b",
         " ",
         probe.casefold(),
     )
@@ -286,7 +297,76 @@ def minimum_parts(probe):
         re.findall(r"\b(?:va|kem|lan|cung voi|cung nhu|dong thoi|ngoai ra)\b", line)
     )
     locations = sum(bool(LOCATION.search(p)) for p in parts)
-    return max(locations, 1 + joins, 2 if linked or JOINT.search(line) else 1)
+    return max(
+        secondary_intent(probe),
+        locations,
+        1 + joins,
+        2 if linked or JOINT.search(line) else 1,
+    )
+
+
+def secondary_intent(probe):
+    """A comma with a second inquiry may signal an ungrounded field.
+
+    Count a second subject, not the tail of a single location question.
+    Do not treat the mere presence of a comma as evidence of two asks.
+    """
+    prior = set()
+    count = 0
+    for part in re.split(r"[,;?!.…\n]+", probe):
+        text = syntax(part)
+        if not text:
+            continue
+        known = requested_aspects(part)
+        if count:
+            contrast = re.search(
+                r"^(?:con|rieng|the con|ngoai ra|nhan tien|tien the|them)(?:\s+\w+){2,}",
+                text,
+            )
+            question = re.search(
+                r"\b(?:ben nao|muc nao|o nao|phan nao|trang nao|khung nao|o dau|khi nao|bao gio|"
+                r"bao nhieu|cho nao|la gi|thi sao|duoc may|co gi|o mo|luc nao|la ai|o cho nao)\b",
+                text,
+            )
+            # A bare "ở mục nào vậy?" only completes the previous clause.
+            tail = re.fullmatch(
+                r"(?:(?:minh|toi|em|anh|chi|ban|thay|tui|thi|cho|xin|nho|xem|coi|tim|tra|vao|no|o|nam|la|biet|giup|dung|doc|duoc|hien|ghi) )*"
+                r"(?:o dau|o mo|(?:o|phan|muc|khung|trang|cho|ben|the|noi) nao)"
+                r"(?: (?:a|ban|vay|nhi|ta|ha|ah|chi|anh|oi|em|nhe|giup|minh|voi|khong|duoc))*",
+                text,
+            )
+            same_field = known and known <= prior
+            if not tail and (
+                contrast or question and not same_field and len(text.split()) >= 4
+            ):
+                count += 1
+        elif known or LOCATION.search(text):
+            count = 1
+        prior.update(known)
+    return max(count, 1)
+
+
+def unsupported_operation(probe):
+    # "chuyển cho" identifies a recipient, while "chuyển chỗ" changes a booking.
+    # Still block commands to send or move funds. An interrogative alone
+    # cannot turn a command into a read-only lookup.
+    text = fold(probe)
+    if re.search(
+        r"\b(?:(?:hay|vui long|vui long giup|nho ban|giup toi|giup minh|ban|em|anh|chi|vui long ban) "
+        r"chuyen (?:cho|tien|khoan)|chuyen (?:tien |khoan )?(?:ho|giup)|chuyen ngay|"
+        r"thuc hien giao dich|gui tien (?:ho|giup)|cach (?:chuyen|tra))\b",
+        text,
+    ):
+        return True
+    if LOCATION.search(text) or LOOKUP.search(text):
+        value = re.sub(
+            r"\bchuyển cho (?=ai\b|bên\b|người\b|đơn vị\b|tài khoản\b)|"
+            r"\bchuyen cho (?=ai\b)",
+            "gui den ",
+            probe.casefold(),
+        )
+        text = fold(value)
+    return bool(EXTERNAL.search(text) or CHANGE.search(text))
 
 
 # An otherwise similar subject at another stage does not grant access.
@@ -294,7 +374,12 @@ FINISHED = re.compile(
     BOUNDARY.format(
         r"(?:da|vua) (?:chuyen tien|thanh toan|tra tien|cai xong|chia se xong|chieu xong)|"
         r"(?:sau khi|sau luc) (?:tra tien|thanh toan|cai|chieu|phat|chia se)|"
-        r"(?:cai|tra tien|thanh toan|phat|chieu|chia se) xong|bien lai da tra|ket qua giao dich da|nguoi (?:da|thuc te) xem|nguoi xem thuc te"
+        r"(?:cai|tra tien|thanh toan|phat|chieu|chia se) xong|bien lai da tra|ket qua giao dich da|nguoi (?:da|thuc te) xem|nguoi xem thuc te|"
+        r"(?:da|thuc te|thuc su) (?:nhan tien|thu tien|tru tien|tra xong|giao dich xong)|"
+        r"(?:ket thuc|xem het|xem tron|xem xong|theo doi tron|giao dich thanh cong|thanh toan thanh cong)|"
+        r"(?:thanh cong|hoan tat|ghi co|tru tien|nhan tien) (?:luc|hoi|khi|vao|may) (?:nao|may|gio|luc)|"
+        r"(?:gio|luc|thoi diem) (?:hoan tat|tra tien|thu tien|nhan tien|giao dich|ket thuc)|"
+        r"nguoi thuc nhan|tien (?:da|thuc su|thuc te) (?:den|ve|chuyen)|da cai dat xong"
     )
 )
 BEFORE = re.compile(
@@ -305,9 +390,13 @@ BEFORE = re.compile(
 )
 
 
-def conflicts(stage, text):
+def conflicts(stage, text, work=None):
+    final_audience = work == "screen" and re.search(
+        r"\b(?:da|thuc te|thuc su) (?:du|xem|coi|tham gia|theo doi)(?! (?:tin|loi moi|yeu cau))\b",
+        text,
+    )
     return bool(
-        (stage in {"before", "preparing"} and FINISHED.search(text))
+        (stage in {"before", "preparing"} and (FINISHED.search(text) or final_audience))
         or (stage == "done" and BEFORE.search(text))
     )
 
@@ -374,13 +463,13 @@ def assess(item, similarity, chosen):
         shortlist(item, ranked)
     ):
         return Verdict("INVALID_SELECTION")
-    probe = item.row.probe
+    probe = unicodedata.normalize("NFC", item.row.probe)
     text = fold(probe)
     if ambiguous(probe, item.row.stage):
         return Verdict("AMBIGUOUS_FOCUS")
-    if conflicts(item.row.stage, text):
+    if conflicts(item.row.stage, text, item.row.work):
         return Verdict("WRONG_STAGE")
-    if EXTERNAL.search(text) or CHANGE.search(text):
+    if unsupported_operation(probe):
         return Verdict("UNSUPPORTED_OPERATION")
     aspects = {c.aspect for c in chosen}
     requested = requested_aspects(probe)

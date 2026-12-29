@@ -26,6 +26,7 @@ def main():
                 "lookup": v["eligible"],
                 "stops": v["no_call"],
                 "met": v["targets"],
+                "refusal_met": v["refusal_targets"],
                 "complete_top5": v["dense_all"]["5"],
                 "after_shortlist": v["shortlist_complete"],
                 "guarded": v["metrics"]["guarded"],

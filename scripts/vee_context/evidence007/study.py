@@ -94,6 +94,8 @@ COHORTS = {
     ),
 }
 PARENTS = {
+    "alpha": "e15f680ec6f572b5aa5338001adb6e53a8f839cea1e9d0c30daee19f2fa08269",
+    "beta": "c452f81061b52e8b243e3a7d983788d8dd9f94bc910b529e0e543c856cb01c88",
     "final": "53297acc08f28f4ad9fe0c6263a337d889da832f40c6dbd578426b7dd01f8d9b",
     "holdout": "d1d1e8b11fd54b31617af31430c0efe434309f31b94acfc1bb0cc1be816b13fd",
     "judge": "d8b0081dec9a6e3d8d848f8c4480e64920e66af9ff92170c8e435047a06a8a11",
@@ -176,16 +178,6 @@ def old_wires(items, parents):
         old = read(folder / "plan.json")
         actual = receipts(folder, old["run"])
         pin = PARENTS.get(parent)
-        if parent == "alpha" and pin is None:
-            closing = read(folder / "closed.json")
-            require(
-                digest(old) == closing["pin"] == read(folder / "started.json")["pin"]
-                and old["source_code"] == implementation()
-                and (old["inputs"], old["cards"], old["gold"]) == COHORTS[parent][2:]
-                and len(actual) == old["generation"] + old["embedding"],
-                "PREVIOUS_LOCK",
-            )
-            pin = closing["receipts"]
         require(
             digest(actual) == pin
             and digest(read(folder / "waves.json")) == old["inputs"]
@@ -255,7 +247,10 @@ def message(item, options):
         "Mỗi tiêu đề đại diện một đoạn chỉ rõ nơi xem thông tin đó. "
         "Chọn id cho từng thông tin người dùng cần tra, kể cả khi họ nói gián tiếp, "
         "dùng từ địa phương, viết thiếu dấu hoặc dùng từ đồng nghĩa. "
-        "Một ý chọn một id. Hỏi nhiều ý như X với Y thì cần đủ id cho cả hai. "
+        "Một ý chọn một id. Tách tất cả các vế (dấu phẩy, với, còn, lẫn). "
+        "Nếu có 2 mục tương ứng từng ý phải chọn cả 2. Nếu một ý thiếu thì chọn rỗng. "
+        "Câu hỏi có nơi xem là hỏi vị trí, kể cả khi kèm ai, bao nhiêu, mấy giờ, bản mấy. "
+        "Phân biệt người gửi với bên nhận, đã xảy ra với dự kiến, thời điểm với số phiên bản. "
         "lexical_hints là các id trùng ý theo từ điển, có thể thiếu hoặc sai. "
         "Đối chiếu từng ý với tiêu đề, bỏ các chủ đề chỉ làm bối cảnh. "
         "Trả ids rỗng nếu thiếu một ý, sai giai đoạn, muốn làm thao tác, kiểm chứng "
@@ -278,6 +273,7 @@ def implementation():
 
 
 def manifest(name):
+    require(name == "review", "CLOSED_COHORT")
     kb, batches = inputs(name)
     n, budget, q, src, gold = COHORTS[name]
     parents = list(COHORTS)[: list(COHORTS).index(name)]
@@ -311,8 +307,8 @@ def manifest(name):
     return {
         "run": "guard-" + name,
         "cohort": "DEV_ONLY",
-        "index": "K2/Q1/768/DENSE-5+VI-TITLES+HINTS",
-        "replication": {k: list(COHORTS[k][2:]) for k in ("alpha", "beta")},
+        "index": "K2/Q1/768/DENSE-5+VI-TITLES+HINTS+CLAUSES",
+        "replication": {name: list(COHORTS[name][2:])},
         "seed": SEED + len(parents),
         "inputs": q,
         "cards": src,
@@ -332,6 +328,11 @@ def manifest(name):
         "allow": allow,
         "criteria": {
             "precision": 0.95,
+            "refusal_precision": 0.95,
+            "refusal_recall": 0.90,
+            "refusal_denominator": "correct abstentions / all silent lookups, / all missing-support queries",
+            "on_time_recall": 0.90,
+            "source_precision": 0.95,
             "recall": 0.90,
             "p95_ms_lt": 3000,
             "denominator": "exact set per query; all positives including errors; all delivered cards",

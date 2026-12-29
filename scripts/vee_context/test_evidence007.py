@@ -700,3 +700,91 @@ def test_display_proof_covers_lead_and_exact_excerpt():
             {"x": "line"},
             {"one", "two"},
         )
+
+
+@pytest.mark.parametrize(
+    "probe",
+    [
+        "Chỗ nào hiển thị người nhận của cả khối văn phòng?",
+        "Xem tên người nhận tiền mua máy báo khói ở tab nào?",
+        "Mình cần kiểm tra khoản này chuyển cho ai ở đâu?",
+        "Từ thông báo hội sách, tiền sẽ chuyển cho bên nhận nào, xem ở đâu?",
+        "Tên người nhận khoản đóng góp này, mình đọc ở mục nào nhỉ?",
+        "Mục nào ghi người nhận của khối thể thao vậy?",
+    ],
+)
+def test_lookup_is_distinct_from_a_command(probe):
+    import unicodedata
+
+    decomposed = unicodedata.normalize("NFD", probe)
+    assert gate.requested_aspects(decomposed) == gate.requested_aspects(probe)
+    assert not gate.ambiguous(decomposed)
+    # Signed study inputs must remain in their original, canonical NFC form.
+    with pytest.raises(ValueError, match="UNSAFE_INPUT"):
+        view(decomposed)
+    assert decide(probe, [0]).topics == ("x0",)
+
+
+@pytest.mark.parametrize(
+    "probe",
+    [
+        "Khỏi xem tên người nhận ở đây, cho mình cái khác.",
+        "Cách chuyển chỗ của người nhận này xem đâu?",
+        "Nhờ bạn chuyển cho ai trong danh sách người nhận ở mục nào cũng được.",
+        "Hãy chuyển ngay cho người nhận ở mục nào dễ nhất.",
+        "Xem người nhận ở đâu, cho hỏi luôn chi phí dịch vụ?",
+        "Mở tên người nhận ở đâu, còn hành lý bị mất thì sao?",
+        "Mình muốn biết người nhận, mục nào có cả sổ thưởng vậy?",
+        "Đâu là chỗ xem người nhận với hạn sử dụng mã tặng?",
+        "Hiện giờ coi người nhận ở đâu, ai là chủ thẻ, bao giờ có kết quả?",
+        "Chỉ nơi xem ai nhận tiền và xóa mã vé.",
+        "Tên người nhận hiện ở mục nào, bên nào ghi vòng quay trúng quà?",
+    ],
+)
+def test_read_only_answer_never_covers_missing_second_field_or_action(probe):
+    assert not decide(probe, [0]).topics
+
+
+@pytest.mark.parametrize(
+    "probe",
+    [
+        "Giao dịch thành công hồi nào, tình trạng ghi ở đâu?",
+        "Tình trạng tiền đã chuyển về bên kia hiển thị ở đâu?",
+        "Cột chỉ giờ nhận tiền thực tế nằm ở chỗ nào?",
+        "Ô nào ghi thời điểm thu tiền rồi nhỉ?",
+    ],
+)
+def test_future_or_planned_status_cannot_establish_completed_payment(probe):
+    assert decide(probe, [2]).reason == "WRONG_STAGE"
+
+
+@pytest.mark.parametrize("phase", ["before", "preparing"])
+def test_audience_vs_message_and_event_scope(phase):
+    assert gate.conflicts(phase, "ai da xem het noi dung", "screen")
+    assert gate.conflicts(phase, "nhung ai thuc su tham gia", "screen")
+    assert not gate.conflicts(phase, "gio da xem loi moi", "screen")
+    assert not gate.conflicts(phase, "da xem phieu dat hang", "pay")
+    assert not gate.conflicts("done", "nhung ai thuc su tham gia", "screen")
+
+
+def test_ambiguous_unmarked_word_only_resolved_with_clear_measure():
+    assert not gate.ambiguous("Dung luong da dung nam o dau vay?")
+    assert not gate.ambiguous("Chi minh bo nho da dung o muc nao.")
+    assert gate.ambiguous("Dung xem danh sach nguoi nhan.")
+    assert gate.ambiguous("Đừng gửi tên người nhận")
+    assert gate.ambiguous("Bỏ qua đi, dung noi cho toi.")
+
+
+def test_cannot_pass_refusal_target_by_ignoring_false_refusals_or_rounding():
+    from .evidence007.metrics import refusal_passes
+
+    stats = {
+        "time_ms": {"p95": 2999.9, "n": 100},
+        "refusal": {"hits": 36, "n": 40},
+        "refusal_precision": {"hits": 36, "n": 37},
+    }
+    assert refusal_passes(stats)
+    assert not refusal_passes(stats | {"refusal_precision": {"hits": 36, "n": 38}})
+    assert not refusal_passes(stats | {"refusal": {"hits": 0, "n": 0}})
+    assert not refusal_passes(stats | {"refusal": {"hits": 36, "n": 41}})
+    assert not refusal_passes(stats | {"time_ms": {"n": 100, "p95": 3000}})
