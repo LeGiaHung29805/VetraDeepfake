@@ -50,6 +50,13 @@ COHORTS = {
         "94bd16a3cd2617094f37f527afc29bf9a55e48749e177f34e39e2e26a23ceb37",
         "67e6ed1deaa497fcc8cb531677b3e39d3e8e67734c086518c2684ceefec1d668",
     ),
+    "verify": (
+        9,
+        150000,
+        "0acf0f72c856e3d25d4a6f2db3b2da24749e8feaf6529d2564e2623b4876a4da",
+        "64dd690f72cdc8f0b42900e343f151da1cb8f844fc58860312c2ad0577be940c",
+        "fe138e7ef99e7bcce02220ec37424d50bc0ef65414edcf847a9e96b9e9e38abd",
+    ),
 }
 PARENTS = {
     "confirm": "1a3a0901b995f4fb4321eaaaa4f712aa84b8dda704ad212cf3a7b96da24159b1",
