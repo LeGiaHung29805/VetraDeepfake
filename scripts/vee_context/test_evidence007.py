@@ -1101,10 +1101,11 @@ def test_token_costs_include_index_and_never_double_count_the_paired_filter(tmp_
 
     rec = public.recount()
     costs.verify(rec, public.SIZES, public.REPLICATES)
-    assert sum(rec[k]["usage"]["all"]["calls"] for k in public.SIZES) == 3168
+    assert sum(rec[k]["usage"]["all"]["calls"] for k in public.SIZES) == 3456
     assert rec["combined"]["usage"]["all"]["calls"] == 384
     assert rec["usage"]["usage"]["all"]["calls"] == 288
     assert rec["wording"]["usage"]["all"]["calls"] == 288
+    assert rec["xcheck"]["usage"]["all"]["calls"] == 288
     assert rec["topic"]["usage"]["all"]["list_usd_known"] == 0.0209182
     altered = tmp_path / "changed.csv"
     altered.write_text(
