@@ -5,14 +5,18 @@ from .pairs import check_groups, digest, fingerprint, read, require
 
 MANIFEST = "c751e320f905aa05d36210a8a814653511d426b864ab74e64dfcbff412fbb5da"
 CLOSURE = "cda7933a134ee221be001f2d5e00db52a1e8dbcf03e75205e9fd786ddf7f06e4"
-SPENT = 25273  # Per-call rounding in the durable ledger, micro-USD.
+SPENT = 38137  # Per-call rounding in the durable ledger, micro-USD.
 RELEASES = ("a", "b", "c")
 CONFIRM_GROUPS = ("d", "e", "f")
 CONFIRM_PIN = "5b662db1552eb818bf56a8a0de40249453a92dbad279ecc19f416b78490c0dae"
 CONFIRM_SEAL = "1eefe8a4c01b66a6699856c3092ab89fa8b78677c5324da62aa50efa0c9fc35c"
+VALIDATION_GROUPS = ("g", "h", "i")
+VALIDATION_PIN = "1b237ce0dbe10dc2df00b0e3e5a248b1a901d77526d3c235169d498dc7e49d5b"
+VALIDATION_SEAL = "dd68f6d9284ac9a1e91066acd28304e5a726f7b721276697050b582765f80cb1"
 STUDIES = (
     ("next", MANIFEST, CLOSURE, RELEASES),
     ("confirmation", CONFIRM_PIN, CONFIRM_SEAL, CONFIRM_GROUPS),
+    ("validation", VALIDATION_PIN, VALIDATION_SEAL, VALIDATION_GROUPS),
 )
 
 

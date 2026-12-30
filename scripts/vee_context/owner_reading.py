@@ -222,6 +222,10 @@ def _check(item, similarity, chosen, prior, *, containers):
     reading = interpret(item, containers=containers)
     if not reading:
         return prior, prior
+    return recheck(item, similarity, chosen, prior, reading)
+
+
+def recheck(item, similarity, chosen, prior, reading):
     if (
         len(chosen) != len(reading.fields)
         or {c.aspect for c in chosen} != reading.fields

@@ -184,3 +184,10 @@ Khóa một lần D–F dưới `artifacts/vee-bridge001/confirmation` bằng c�
 D–F đã đóng với P95 2.436,017 ms, Precision từ chối 27/30 và Recall 27/27. Không dùng lại các câu và lượt gửi để chấm bản mới. Ba lần từ chối nhầm đều xảy ra ở một tiêu đề chứa “đựng”. Chỉ phân tích “đựng” như “chứa” khi từ có đủ dấu và nằm giữa các từ trong tên hoạt động được xác nhận ở cùng giao diện. Không giản lược “đừng”, “dừng”, “dung”, ý phủ định, yêu cầu thao tác hoặc hai phương án chưa rõ. Giữ nguyên truy vấn mạng, số trường, thứ tự đề xuất và quyền hiển thị.
 
 Đợt G–I có 54 hồ sơ mới, gồm chín giao diện, mỗi giao diện ba câu cần trả lời và ba câu cần từ chối. Sáu giao diện có tên bài chứa “đựng”. Giữ nguyên các ngưỡng RG06–RG08, seed `30122613`. Lập kế hoạch trong `artifacts/vee-bridge001/validation`, loại 6.334 yêu cầu đã gửi và 540 biến thể cũ chưa chọn. Ngân sách còn tối đa 94.727 micro-USD sau khi trừ sổ hai đợt đầu. Không thay thế kết quả các đợt đã đóng.
+
+
+### Kiểm lại yêu cầu thao tác và vị trí sau G–I
+
+Giữ điểm thực tế G–I gồm ba lần từ chối nhầm, một câu yêu cầu đổi thiết lập bị trả thẻ xem và một lượt hết thời gian. Phản hồi muộn còn ghi chi phí, không được cấp nguồn. Nhận biết động từ thay đổi thiết lập trên toàn câu. Chỉ diễn giải lại cụm chỉ vị trí khi khớp đúng tên đã kiểm chứng, đối tượng, giai đoạn và trọn ý. Mọi mã đề xuất vẫn phải qua kiểm tra căn cứ cũ. Không đổi hạn trả lời, không thử lại.
+
+Đợt U–W dùng `artifacts/vee-bridge001/locations`, seed `30122614`, ba nhóm mới theo RG06–RG08. Tách chữ cái khỏi lô L lịch sử. Mỗi giao diện có một câu hỏi vị trí tên người mời, hai câu có nguồn khác và ba câu không đủ căn cứ, gồm yêu cầu đổi thiết lập. Đối chiếu cả hồ sơ có câu ghép và sai giai đoạn. Loại 6.496 yêu cầu cũ và 810 phương án chưa chọn. Dự phòng tối đa 81.863 micro-USD còn lại trong trần chung sau ba đợt. Chấm đúng 54 hồ sơ, không gộp với đợt trước và không dùng lại lượt chậm.

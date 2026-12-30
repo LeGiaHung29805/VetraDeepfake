@@ -118,8 +118,6 @@ T001 và T002 xác định mốc. T003 và T004 có thể làm song song, sau đ
 - [ ] T041 [RG06] Khóa trước ba nhóm, so sánh quyết định L11 trên cùng đề xuất Gemini mà không gọi lại.
 - [ ] T042 [RG07] Giảm thời gian kiểm định dạng, giải mã tệp mẫu và mở kết nối. Bảo toàn điều kiện dừng, quyền và các đường dự phòng.
 - [ ] T043 [RG08] Đo từ trước upload đến phản hồi chốt trên localhost, đối chiếu 008 và công bố số liệu từng nhóm theo [hợp đồng](contracts/rag-gemini.md).
-
-
 - [ ] T044 [RG06–RG08] Tách tên bài học khỏi thuộc tính màn hình, kiểm câu ghép và trạng từ thời gian, giữ nguyên kiểm tra số nguồn và thử lại trên D–F hoàn toàn mới.
-
 - [ ] T045 [RG06–RG08] Phân biệt “đựng” trong danh từ với “đừng” phủ định, đối chiếu G–I trên cả hồ sơ đủ và thiếu căn cứ.
+- [ ] T046 [RG06–RG08] Chặn yêu cầu đổi thiết lập, phân biệt vị trí tên và cửa sổ với thời điểm xem, kiểm cả lượt trả muộn và đối chiếu U–W.

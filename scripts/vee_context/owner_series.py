@@ -5,14 +5,14 @@ independent durable outboxes. Only freeze_series reads the sealed labels.
 """
 
 from .latency.report import receipts
-from .owner_history import CONFIRM_SEAL, SPENT
+from .owner_history import SPENT, VALIDATION_SEAL
 from .owner_plan import LIMITS, NEXT, Catalog, batch_inputs, compile_plan
 from .pairs import check_groups, digest, exclusive, fingerprint, read, require
 
-WINDOWS = ("g", "h", "i")
+WINDOWS = ("u", "v", "w")
 PROTOCOL = {
-    "seed": 30122613,
-    "parent": CONFIRM_SEAL,
+    "seed": 30122614,
+    "parent": VALIDATION_SEAL,
     "thresholds": {
         "pipeline_p95_ms_lt": 3000,
         "precision_min": 0.95,

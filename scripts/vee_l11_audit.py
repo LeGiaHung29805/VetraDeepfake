@@ -59,7 +59,7 @@ CONFIRM = Study(
     True,
 )
 VALIDATION = Study(
-    owner_plan.NEXT,
+    owner_plan.VALIDATED,
     "1b237ce0dbe10dc2df00b0e3e5a248b1a901d77526d3c235169d498dc7e49d5b",
     "dd68f6d9284ac9a1e91066acd28304e5a726f7b721276697050b582765f80cb1",
     ("g", "h", "i"),

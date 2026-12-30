@@ -62,7 +62,8 @@ def test_late_selection_needs_both_timeout_steps_and_no_display():
 
     case = {"status": "FALLBACK", "reason": "TIMEOUT", "sources": []}
     prefix = [
-        event(x, "") for x in ["GATE", "EMBED", "EMBED", "EMBED", "DENSE", "SELECT", "SELECT"]
+        event(x, "")
+        for x in ["GATE", "EMBED", "EMBED", "EMBED", "DENSE", "SELECT", "SELECT"]
     ]
     late = event("SELECT", "RAG_LATE")
     decision = [event("EVIDENCE", "TIMEOUT", 0), event("RESPONSE", "TIMEOUT", 0)]

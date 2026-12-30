@@ -11,8 +11,11 @@ def test_closed_study_cannot_access_network_or_credentials(monkeypatch):
     monkeypatch.setattr(
         owner_provider, "read", lambda p: pytest.fail("opened closed study")
     )
-    with pytest.raises(ValueError, match="CLOSED_COHORT"):
-        owner_provider.GeminiOwner(owner_history.MANIFEST)
+    for _, pin, _, groups in owner_history.STUDIES:
+        with pytest.raises(ValueError, match="CLOSED_COHORT"):
+            owner_provider.GeminiOwner(pin)
+        with pytest.raises(ValueError, match="CLOSED_COHORT"):
+            owner_provider.GeminiOwner(pin, wave=groups[0])
 
 
 def test_cumulative_cap_is_lower_than_three_per_release_caps(monkeypatch):

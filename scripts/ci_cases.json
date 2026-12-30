@@ -259,6 +259,10 @@
     "count": 3,
     "keys": "cc2b3e55f49dc2710e7462c945d4662b2e6b4c96a11c586204507d00de33ee82"
   },
+  "scripts/vee_context/test_owner_location.py": {
+    "count": 37,
+    "keys": "5dc02fc9713b082c7ee16abd3bdda8d5bdcb86006a9b2e186b172171323b3fe2"
+  },
   "scripts/vee_context/test_owner_plan.py": {
     "count": 10,
     "keys": "0baee82247f47225178b4ffcf65ccebeedba1b4567a2ece4f54d292f6b2d2294"

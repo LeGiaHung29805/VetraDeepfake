@@ -55,7 +55,7 @@ def test_series_is_pinned_before_sending_and_never_reads_gold_live(
         series.verified(digest({}))
     monkeypatch.setattr(adapter, "validate_release", lambda p: None)
     with pytest.raises(ValueError, match="SERIES_LOCKED"):
-        adapter.GeminiOwner(top["pins"]["g"])
+        adapter.GeminiOwner(top["pins"][series.WINDOWS[0]])
 
     def restricted(path):
         assert "referee" not in path.parts
@@ -63,13 +63,15 @@ def test_series_is_pinned_before_sending_and_never_reads_gold_live(
 
     monkeypatch.setattr(adapter, "read", restricted)
     monkeypatch.setattr(series, "read", restricted)
-    first = adapter.GeminiOwner(pin, wave="g")
-    assert first.root == root / "g" and first.stopped
+    first = adapter.GeminiOwner(pin, wave=series.WINDOWS[0])
+    assert first.root == root / series.WINDOWS[0] and first.stopped
     with pytest.raises(FileNotFoundError):
-        series.resolve(pin, "h")
-    data = read(root / "i" / "catalog.json")
+        series.resolve(pin, series.WINDOWS[1])
+    data = read(root / series.WINDOWS[2] / "catalog.json")
     data["interfaces"]["DONE"] = "Changed"
-    (root / "i" / "catalog.json").write_text(json.dumps(data), encoding="utf-8")
+    (root / series.WINDOWS[2] / "catalog.json").write_text(
+        json.dumps(data), encoding="utf-8"
+    )
     with pytest.raises(ValueError, match="CATALOG_DRIFT"):
         series.verified(pin)
 
@@ -114,11 +116,13 @@ def test_wave_must_reconcile_before_next(tmp_path, monkeypatch, problem):
 
 
 def test_cross_window_reuse_fails_before_lock(series_input):
-    card = read(series_input / "h" / "catalog.json")
-    card["questions"][0]["text"] = read(series_input / "g" / "catalog.json")[
-        "questions"
-    ][0]["text"]
-    (series_input / "h" / "catalog.json").write_text(json.dumps(card), encoding="utf-8")
+    card = read(series_input / series.WINDOWS[1] / "catalog.json")
+    card["questions"][0]["text"] = read(
+        series_input / series.WINDOWS[0] / "catalog.json"
+    )["questions"][0]["text"]
+    (series_input / series.WINDOWS[1] / "catalog.json").write_text(
+        json.dumps(card), encoding="utf-8"
+    )
     with pytest.raises(ValueError, match="SERIES_OVERLAP"):
         series.freeze_series()
     assert not list(series_input.glob("*/plan.json"))
