@@ -19,7 +19,12 @@ from pathlib import Path
 from statistics import median
 
 from . import vee_owner_audit as owner
-from .vee_context import owner_history, owner_location, owner_plan, owner_reading
+from .vee_context import (
+    owner_history,
+    owner_location,
+    owner_plan,
+    owner_reading,
+)
 from .vee_context.latency.report import receipts
 from .vee_context.owner_history import RELEASES as WINDOWS
 from .vee_context.owner_plan import INITIAL as NEXT
@@ -104,7 +109,7 @@ COMPACT = Study(
     "filter_locations",
 )
 VERIFIED = Study(
-    owner_plan.NEXT,
+    owner_plan.ATTESTED,
     "860ea2b4f13e76d42427a62cc31c157bc433601d0246e9d021f84378a24870fe",
     "4027f77ebc6f3af94490dfab3a9b604eebc164c207c1cc5e9e5905814e7eb00c",
     ("aa", "ab", "ac"),
@@ -382,19 +387,27 @@ def summary(rows, study=FIRST):
         "estimated USD including index",
         total / 10000000,
     )
-    print("exploratory gates", "PASS" if passes(rows) else "FAIL")
+    print("three requested targets", "PASS" if meets_targets(rows) else "FAIL")
+    print("RG08 exploratory gates", "PASS" if passes(rows) else "FAIL")
 
 
-def passes(rows):
-    """All registered cases, strict latency boundary, no unsupported answers."""
+def meets_targets(rows):
+    """Report the three requested metrics independently of the full RG08 gate."""
     limits = PROTOCOL["thresholds"]
     result = score(rows)
     return (
         len(rows) == PROTOCOL["case_count"]
-        and not result["errors"]
         and (result["precision"] or 0) >= limits["precision_min"] * 100
         and (result["recall"] or 0) >= limits["recall_min"] * 100
         and p95(rows) < limits["pipeline_p95_ms_lt"]
+    )
+
+
+def passes(rows):
+    """All registered cases, strict latency boundary, no unsupported answers."""
+    return (
+        meets_targets(rows)
+        and not score(rows)["errors"]
         and all(int(r["delivered_exact"]) for r in rows if r["decision"] == "GROUNDED")
     )
 
@@ -406,21 +419,51 @@ def diagnostic_table(name, expected):
     return list(csv.DictReader(io.StringIO(raw)))
 
 
-def partial_rows():
-    """Account for J including the failed call. No score for unused K or N."""
-    root = owner_plan.PARTIAL
-    _, pin, seal, groups = owner_history.PARTIAL
+def partial_rows(stopped=owner_history.PARTIAL):
+    """Only observed cases count. An interrupted prefix never passes RG08."""
+    name, pin, seal, groups = stopped
+    root = owner_plan.HOME / name
     archives = list(owner_history._stopped(root, pin, seal, groups))
-    _, plan, ledger = archives[0]
-    proof = owner.Proof(
-        root / "j", digest(plan), plan["catalog"], plan["gold"], plan["run"], seal, "J"
+    observed = {
+        owner_history.PARTIAL_PIN: [(18, 6, 774, seal)],
+        owner_history.LIMIT_PIN: [(18, 2, 0, seal)],
+        owner_history.TIMEOUT_PIN: [
+            (18, 1, 0, owner_history.TIMEOUT_SEALS[0]),
+            (5, 1, 106, owner_history.TIMEOUT_SEALS[1]),
+        ],
+    }[pin]
+    all_rows = []
+    for i, (size, errors, held, checkpoint) in enumerate(observed):
+        _, plan, ledger = archives[i]
+        proof = owner.Proof(
+            root / groups[i],
+            digest(plan),
+            plan["catalog"],
+            plan["gold"],
+            plan["run"],
+            checkpoint,
+            groups[i].upper(),
+        )
+        all_rows.extend(_partial_window(proof, size, errors, held, ledger))
+    return all_rows
+
+
+def _partial_window(proof, size, errors, held, ledger):
+    catalog, calls, overview, closed = owner._sealed_snapshots(
+        proof, expected_cases=size
     )
-    catalog, calls, overview, closed = owner.sealed(proof)
     rag = overview["vee"]["rag"]
-    require(closed["outbox"]["held"] == 774 and len(ledger) == 54, "PARTIAL_CHANGED")
+    prefix = proof.root.name.upper()
+    embedded_only = prefix == "DB"
+    unmetered = int(held > 0)
+    count = 2 * size - int(embedded_only)
+    require(
+        closed["outbox"]["held"] == held and len(ledger) == 18 + count,
+        "PARTIAL_CHANGED",
+    )
     snapshots = []
     rows = []
-    for i, q in enumerate(catalog.questions, 1):
+    for i, q in enumerate(catalog.questions[:size], 1):
         case = read(proof.root / "cases" / (q.ref + ".json"))
         raw = read(proof.root / "http" / (q.ref + ".json"))
         require(
@@ -429,47 +472,68 @@ def partial_rows():
             and all(case[k] == v for k, v in raw.items()),
             "HTTP_CHANGED",
         )
-        bill, _ = owner.check_provider(q.ref, case, calls, owner.steps_for(case))
-        generation = calls[q.ref, "G3"]
-        if generation["state"] == "REJECTED":
+        steps = owner.steps_for(case)
+        bill, _ = owner.check_provider(q.ref, case, calls, steps)
+        embedding = calls[q.ref, "EMB"]
+        generation = calls.get((q.ref, "G3"))
+        if embedded_only and i == size:
             require(
-                case["reason"] == "UNAVAILABLE" and bill["unmetered"] == 1,
+                generation is None
+                and embedding["state"] == "UNKNOWN_SENT"
+                and case["status"] == "FALLBACK"
+                and case["reason"] == "TIMEOUT"
+                and steps[-1]["reason"] == "TIMEOUT"
+                and bill["unmetered"] == 1,
+                "UNVERIFIED_EMBED_TIMEOUT",
+            )
+        elif generation and generation["state"] == "REJECTED":
+            require(
+                case["reason"] == "UNAVAILABLE"
+                and bill["unmetered"] == unmetered
+                and steps[-3]["reason"]
+                == ("RAG_MALFORMED" if prefix == "BA" else "RAG_PROVIDER"),
                 "MISSING_REJECTION",
             )
         else:
             require(
-                case["reason"] != "UNAVAILABLE" and bill["unmetered"] == 0,
+                generation is not None
+                and generation["state"] == "SUCCEEDED"
+                and case["reason"] != "UNAVAILABLE"
+                and bill["unmetered"] == 0,
                 "UNEXPECTED_FAILURE",
             )
         item = catalog.item(q.view_id, q.ref)
         topics = {card.key: card.topic for card in item.pool}
         shown = {topics[k] for k in case["sources"]}
-        require(shown <= set(generation["data"].get("proposal", [])), "INVENTED_SOURCE")
+        generated = generation["data"] if generation else {}
+        require(shown <= set(generated.get("proposal", [])), "INVENTED_SOURCE")
         index = {
-            "case": f"J{i:02}",
+            "case": f"{prefix}{i:02}",
             "stage": q.view_id,
             "boundary": int(name_boundary(q.probe)),
             "decision": case["status"],
-            "reason": generation["data"].get("error", case["reason"]),
+            "reason": generated.get("error", case["reason"]),
             "sources": len(shown),
             **case["parts"],
             "client_ms": case["client_ms"],
             FULL: case["through_finalize_ms"],
-            "embed_ms": calls[q.ref, "EMB"]["data"]["elapsed_ms"],
-            "select_ms": generation["data"]["elapsed_ms"],
+            "embed_ms": embedding["data"]["elapsed_ms"],
+            "select_ms": generated.get("elapsed_ms", ""),
             "unmetered": bill["unmetered"],
-            "tenths_micro_usd": bill["tenths_micro_usd"],
+            "tenths_micro_usd": bill["tenths_micro_usd"] if generation else "",
         }
         rows.append((index, q.ref, shown))
         snapshots.append(case)
     owner.project(snapshots, rag)
     require(
-        rag["attempts"] == rag["cases"] == overview["vee"]["finalizations"] == 18
+        rag["attempts"] == rag["cases"] == overview["vee"]["finalizations"] == size
         and rag["test_calls"] == 0
-        and rag["unmetered"] == 1
-        and rag["provider_calls"] == 36
-        and rag["fallback"] == 6
-        and rag["tenths_micro_usd"] == sum(r["tenths_micro_usd"] for r, _, _ in rows)
+        and rag["unmetered"] == unmetered
+        and rag["provider_calls"] == count
+        and rag["fallback"] == errors
+        and rag["tenths_micro_usd"]
+        == sum(r["tenths_micro_usd"] or 0 for r, _, _ in rows)
+        and len({c["trace"]["trace_id"] for c in snapshots}) == size
         and {c["trace"]["trace_id"] for c in snapshots}
         == {c["trace_id"] for c in overview["case_traces"]},
         "PARTIAL_GAP",
@@ -503,6 +567,42 @@ def check_partial(private):
     if private:
         require(owner.table(partial_rows()) == owner.table(rows), "PARTIAL_CHANGED")
     print("J only, incomplete study:", score(rows), "P95 ms", p95(rows))
+    limited = diagnostic_table(
+        "limited", "73cc2bcfc04a30509500cb1828f750647ab96115f84f737cda7551019936aee0"
+    )
+    require(
+        [r["case"] for r in limited] == [f"BA{i:02}" for i in range(1, 19)]
+        and sum(int(r["unmetered"]) for r in limited) == 0
+        and sum(r["reason"] == "INCOMPLETE" for r in limited) == 2,
+        "PARTIAL_CASES",
+    )
+    if private:
+        require(
+            owner.table(partial_rows(owner_history.LIMITED)) == owner.table(limited),
+            "PARTIAL_CHANGED",
+        )
+    print("BA only, incomplete study:", score(limited), "P95 ms", p95(limited))
+
+    timeout = diagnostic_table(
+        "timeout", "ae38a201810768e87c51a0cfcf96a1e556af5ac94e60c9748a5c1053b4156788"
+    )
+    require(
+        [r["case"] for r in timeout]
+        == [f"DA{i:02}" for i in range(1, 19)] + [f"DB{i:02}" for i in range(1, 6)]
+        and sum(int(r["unmetered"]) for r in timeout) == 1
+        and timeout[-1]["select_ms"] == timeout[-1]["tenths_micro_usd"] == ""
+        and [r["case"] for r in timeout if r["decision"] == "FALLBACK"]
+        == ["DA01", "DB05"]
+        and not meets_targets(timeout),
+        "INCOMPLETE_STUDY",
+    )
+    if private:
+        require(
+            owner.table(partial_rows(owner_history.TIMEOUT)) == owner.table(timeout),
+            "TIMEOUT_CHANGED",
+        )
+    print("DA and prefix DB, incomplete study:", score(timeout), "P95 ms", p95(timeout))
+    return rows + limited + timeout
 
 
 def index_rows():
@@ -517,6 +617,9 @@ def index_rows():
         owner_history.STOPPED,
         owner_history.PARTIAL,
         VERIFIED,
+        owner_history.LIMITED,
+        owner_history.OUTAGE,
+        owner_history.TIMEOUT,
     ):
         if not isinstance(study, Study):
             stopped = study
@@ -577,42 +680,159 @@ def index_rows():
         expected = (
             study.index_tokens
             if isinstance(study, Study)
-            else {owner_history.STOPPED_PIN: 309, owner_history.PARTIAL_PIN: 1912}[
-                study[1]
-            ]
+            else {
+                owner_history.STOPPED_PIN: 309,
+                owner_history.PARTIAL_PIN: 1912,
+                owner_history.LIMIT_PIN: 1850,
+                owner_history.OUTAGE_PIN: 0,
+                owner_history.TIMEOUT_PIN: 3516,
+            }[study[1]]
         )
         require(tokens == expected, "INDEX_COST")
     return ordered
 
 
 def check_indexes(private):
-    rows = diagnostic_table("index", "15efd00edcc4a38e106c5d539a67d739b224c3c403ae70b404dd7ec67a69afed")
+    rows = diagnostic_table(
+        "index", "a133872cd9daa2536e711a01e0669e32ab5bf0bfff50848ea6e58a9763e89106"
+    )
     require(
-        [r["group"] for r in rows] == [*"ABCDEFGHIUVWXYZRSTJKN", "AA", "AB", "AC"],
+        [r["group"] for r in rows]
+        == [
+            *"ABCDEFGHIUVWXYZRSTJKN",
+            "AA",
+            "AB",
+            "AC",
+            "BA",
+            "BB",
+            "BC",
+            "CA",
+            "CB",
+            "CC",
+            "DA",
+            "DB",
+            "DC",
+        ],
         "INDEX_ORDER",
     )
     require(
         Counter(r["status"] for r in rows)
-        == {"COMPLETE": 19, "HTTP_503": 1, "NOT_STARTED": 4},
+        == {"COMPLETE": 22, "HTTP_503": 2, "NOT_STARTED": 9},
         "INDEX_WINDOWS",
     )
     require(
-        sum(int(r["sent"]) for r in rows) == 346
-        and sum(int(r["succeeded"]) for r in rows) == 345
-        and sum(int(r["window_unresolved_micro_usd"]) for r in rows) == 941,
+        sum(int(r["sent"]) for r in rows) == 401
+        and sum(int(r["succeeded"]) for r in rows) == 399
+        and sum(int(r["window_unresolved_micro_usd"]) for r in rows) == 1215,
         "INDEX_LEDGER",
     )
     upper = sum(
         int(r["window_ledger_micro_usd"]) + int(r["window_unresolved_micro_usd"])
         for r in rows
     )
-    require(upper <= 120000, "INDEX_BUDGET")
+    require(upper == owner_history.SPENT <= 120000, "INDEX_BUDGET")
     if private:
         require(owner.table(index_rows()) == owner.table(rows), "INDEX_CHANGED")
     print(
-        "Indexing: 345/346, R HTTP 503, S/T/K/N not started. Total rounded incl. hold, micro-USD:",
+        "Indexing: 399/401, R and CA HTTP 503, S/T/K/N/BB/BC/CB/CC/DC not started. Total rounded incl. hold, micro-USD:",
         upper,
     )
+
+
+def compare_guards(private, observations):
+    """Post-hoc local comparison, never a timing or model-quality estimate."""
+    rows = diagnostic_table(
+        "guards", "61acb975765e85ec5a87521957e6d94331f44d37bb0027fa55f4bf779b0f2557"
+    )
+    stored = {r["case"]: r for r in observations}
+    require(
+        len({r["case"] for r in rows}) == len(rows) == 383
+        and {r["case"] for r in rows} == set(stored)
+        and all(
+            r["observed"] == stored[r["case"]]["decision"]
+            and r["expected_sources"] == stored[r["case"]]["expected_sources"]
+            and (r["decision"] == "FALLBACK") == (r["observed"] == "FALLBACK")
+            and (r["decision"] != "FALLBACK" or r["delivered_exact"] == "0")
+            for r in rows
+        ),
+        "REVIEW_DRIFT",
+    )
+    if private:
+        from . import vee_l11_review
+
+        require(
+            owner.table(list(vee_l11_review.rows())) == owner.table(rows),
+            "LOCAL_GUARD_DRIFT",
+        )
+    captured = [r for r in rows if r["proposal_size"]]
+    bounded = [r for r in captured if r["schema_max_items"] == "1"]
+    require(
+        len(captured) == 379
+        and len(bounded) == 64
+        and all(
+            r["expected_sources"] == "1" and stored[r["case"]]["boundary"] == "1"
+            for r in bounded
+        )
+        and [r["case"] for r in bounded if int(r["proposal_size"]) > 1]
+        == ["A01", "DB03"],
+        "INVITER_DRIFT",
+    )
+    for label, group in (("observed", list(stored.values())), ("local only", rows)):
+        print(
+            label,
+            len(group),
+            score(group),
+            "exact",
+            sum(int(r["delivered_exact"]) for r in group),
+        )
+    print(
+        "Changed decisions", [r["case"] for r in rows if r["observed"] != r["decision"]]
+    )
+
+
+def probe_diagnostics():
+    rows = diagnostic_table(
+        "probes", "1745295129972da7c57de6734d019325bfe2bf49a5328991a7ef2c43da3616eb"
+    )
+    require(len(rows) == 576, "MISSING_PROBE")
+    for seed in range(30122622, 30122628):
+        modes = (
+            {"separate", "generate", "combined"}
+            if seed < 30122625
+            else {"separate", "batch", "quiet"}
+        )
+        sample = [r for r in rows if int(r["seed"]) == seed]
+        for block in range(1, 33):
+            trio = [r for r in sample if int(r["block"]) == block]
+            require(
+                {r["mode"] for r in trio} == modes
+                and sorted(int(r["position"]) for r in trio) == [1, 2, 3]
+                and all(
+                    0 < float(r["ms"]) < 60000 and 0 <= float(r["cpu_pct"]) <= 100
+                    for r in trio
+                ),
+                "MISSING_PROBE",
+            )
+        print(
+            "Cold readiness",
+            seed,
+            {
+                name: owner.times([float(r["ms"]) for r in sample if r["mode"] == name])
+                for name in sorted(modes)
+            },
+        )
+    times = defaultdict(dict)
+    for r in rows:
+        if int(r["seed"]) >= 30122625:
+            times[r["mode"]][r["seed"], r["block"]] = float(r["ms"])
+    for key, points in sorted(times.items()):
+        print(
+            "Cold readiness",
+            key,
+            owner.times(list(points.values())),
+            "faster pairs",
+            sum(value < times["separate"][block] for block, value in points.items()),
+        )
 
 
 def diagnostics():
@@ -770,7 +990,8 @@ def main():
     )
     args = parser.parse_args()
     diagnostics()
-    check_partial(args.receipts)
+    interrupted = check_partial(args.receipts)
+    probe_diagnostics()
     check_indexes(args.receipts)
     observed = []
     for study in (FIRST, CONFIRM, VALIDATION, LOCATIONS, COMPACT, VERIFIED):
@@ -784,6 +1005,7 @@ def main():
         data = list(csv.DictReader(io.StringIO(text)))
         summary(data, study)
         observed.extend(data)
+    compare_guards(args.receipts, observed + interrupted)
     utilization(observed)
 
 

@@ -41,7 +41,8 @@ ATTESTED = HOME / "attested"
 LIMITED = HOME / "fields"
 OUTAGE = HOME / "concise"
 PREFLIGHT = HOME / "field-check"
-NEXT = HOME / "screen-fields"
+TIMEOUT = HOME / "screen-fields"
+NEXT = HOME / "inviter"
 CLOSED_PIN = "e2a17117d3d73cbcfcb663197433020b523c47f9a54f0c8d62f8d133662530b0"
 CLOSED_SHA = "0ef058fdd35daf74f7176de18181d6105d9cb29c9acf2dc6b207fa910a91080a"
 CATALOG = "72e31e6d79188f79354388a86b20f67c2f2b1b8e85c97356b89d834d354d4ef0"
@@ -242,7 +243,7 @@ def compile_plan(catalog, gold):
         "model_policy": study.POLICY,
         "gates": ["SYNTHETIC", "SCREEN_REQUEST", "Q15_YES", "Q11", "R08", "VERIFY"],
         "index": "K2/Q1/768/DENSE5",
-        "reading": "SCREEN_LOCATION_V6_CONCISE",
+        "reading": "SCREEN_LOCATION_V7_INVITER",
         "pricing_tenths_per_million": [2, 3, 25],
         "max_output_tokens": owner_fields.OUTPUT_LIMIT,
         "timeout_ms": 2750,

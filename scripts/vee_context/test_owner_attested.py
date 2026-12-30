@@ -5,6 +5,7 @@ from dataclasses import replace
 
 import pytest
 
+from . import owner_fields
 from . import owner_location as loc
 from .evidence007 import gate, study
 from .test_owner_location import subject
@@ -57,6 +58,17 @@ def test_inviter_is_one_origin_with_an_attested_method(verb, stage):
     for selected in ([], ["recipient"], ["origin", "history"]):
         assert not check(item, selected).topics
     options = study.refs(item.pool[:5])
+    chosen = study.refs([c for c in item.pool if c.aspect != "sound"])
+    request = json.loads(owner_fields.message(item, chosen))
+    ids = request["generationConfig"]["responseJsonSchema"]["properties"]["ids"]
+    assert ids["maxItems"] == 1 and ids.get("minItems", 0) == 0
+    assert ids["items"]["enum"] == sorted(chosen)
+    content = json.loads(request["contents"][0]["parts"][0]["text"])
+    assert content["question"] == item.row.probe
+    assert content["sources"] == {k: c.title for k, c in chosen.items()}
+    omitted = study.refs([c for c in item.pool if c.aspect != "origin"])
+    assert not owner_fields._single_inviter(item, omitted)
+    assert not check(item, ["origin", "recipient"]).topics
     body = json.loads(loc.lookup_message(item, options))
     contents = json.loads(body["contents"][0]["parts"][0]["text"])
     assert contents["question"] == item.row.probe
@@ -103,6 +115,9 @@ def test_same_window_state_and_heading_are_required(stage):
 def test_mismatch_or_instructions_cannot_use_the_location_reading(text):
     item = lesson(text)
     assert not loc.craft_reading(item)
+    options = study.refs([c for c in item.pool if c.aspect != "sound"])
+    cfg = json.loads(owner_fields.message(item, options))["generationConfig"]
+    assert cfg["responseJsonSchema"]["properties"]["ids"]["maxItems"] == 3
     for fields in (["selection"], ["origin"]):
         assert not check(item, fields).topics
 

@@ -50,29 +50,31 @@ def check_private_workspace(root):
 _PROBES = (("mp4", "mpeg4"), ("mov", "mpeg4"), ("webm", "libvpx-vp9"))
 
 
+def _generate_probes(directory, ffmpeg):
+    """Mux a private, synthetic frame into each format in one process."""
+    args = [
+        ffmpeg,
+        "-nostdin",
+        "-v",
+        "error",
+        "-f",
+        "lavfi",
+        "-i",
+        "color=black:s=16x16:r=5:d=0.2",
+    ]
+    for suffix, codec in _PROBES:
+        path = Path(directory) / ("probe." + suffix)
+        args.extend(["-map", "0:v:0", "-c:v", codec, "-threads", "1", str(path)])
+    subprocess.run(
+        args, check=True, timeout=5, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+    )
+
+
 def _probe_container(directory, ffmpeg, ffprobe, pair):
     from .service import validate_probe
 
-    suffix, codec = pair
-    path = Path(directory) / ("probe." + suffix)
+    path = Path(directory) / ("probe." + pair[0])
     common = [ffmpeg, "-nostdin", "-v", "error"]
-    subprocess.run(
-        common
-        + [
-            "-f",
-            "lavfi",
-            "-i",
-            "color=black:s=16x16:r=5:d=0.2",
-            "-c:v",
-            codec,
-            "-threads",
-            "1",
-            str(path),
-        ],
-        check=True,
-        timeout=5,
-        capture_output=True,
-    )
     meta = subprocess.run(
         [
             ffprobe,
@@ -88,7 +90,8 @@ def _probe_container(directory, ffmpeg, ffprobe, pair):
         ],
         check=True,
         timeout=5,
-        capture_output=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
     )
     validate_probe(path.stat().st_size, json.loads(meta.stdout))
     subprocess.run(
@@ -107,7 +110,8 @@ def _probe_container(directory, ffmpeg, ffprobe, pair):
         ],
         check=True,
         timeout=5,
-        capture_output=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
     )
 
 
@@ -125,6 +129,8 @@ def probe_containers(root):
                 max_workers=len(_PROBES), thread_name_prefix="container-probe"
             ) as workers,
         ):
+            # Wait for all outputs to close before any metadata/decode checks.
+            _generate_probes(directory, binaries[0])
             checks = [
                 workers.submit(_probe_container, directory, *binaries, pair) for pair in _PROBES
             ]

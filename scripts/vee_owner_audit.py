@@ -59,6 +59,11 @@ LEGACY = Proof(HOME, PIN, CATALOG, LABELS, RUN, CLOSED_SHA, "L")
 
 
 def sealed(proof=LEGACY):
+    return _sealed_snapshots(proof, expected_cases=18)
+
+
+def _sealed_snapshots(proof, *, expected_cases):
+    """The caller pins the count and digest. A partial set cannot pass reconcile."""
     plan = read(proof.root / "plan.json")
     require(
         digest(plan) == proof.pin
@@ -74,12 +79,15 @@ def sealed(proof=LEGACY):
     )
     closed = read(proof.root / "closed.json")
     require(digest(closed) == proof.closed, "CLOSURE_CHANGED")
-    require(closed["cases"] == 18 and closed["adapter"] == "GEMINI", "INCOMPLETE")
+    require(
+        closed["cases"] == expected_cases and closed["adapter"] == "GEMINI",
+        "INCOMPLETE",
+    )
     overview = read(proof.root / "overview.json")
     require(closed["report"] == digest(overview), "OVERVIEW_CHANGED")
     files = sorted((proof.root / "cases").glob("*.json"))
     require(
-        len(files) == 18
+        len(files) == expected_cases
         and digest([digest(p.read_text(encoding="utf-8")) for p in files])
         == closed["case_digest"],
         "TRACE_CHANGED",
@@ -199,6 +207,32 @@ def verify_order(case, steps):
             and [s["reason"] for s in steps[-2:]] == ["RAG_PROVIDER", "RAG_FALLBACK"]
             and all(s["context"]["rag"]["sources"] == 0 for s in steps[-2:]),
             "UNVERIFIED_FAILURE",
+        )
+        return
+    if case["status"] == "FALLBACK" and phases == prefix[:3] + [
+        "EVIDENCE",
+        "RESPONSE",
+        "EMBED",
+    ]:
+        require(
+            case["reason"] == "TIMEOUT"
+            and not case["sources"]
+            and [s["reason"] for s in steps]
+            == [
+                "RAG_ALLOWED",
+                "RESERVED",
+                "DISPATCHED",
+                "TIMEOUT",
+                "TIMEOUT",
+                "TIMEOUT",
+            ]
+            and steps[-1]["status"] == "ERROR"
+            and all(s["context"]["rag"]["sources"] == 0 for s in steps[3:5])
+            and all(
+                steps[-1]["context"]["rag"].get(k) is None
+                for k in ("input_tokens", "output_tokens", "tenths_micro_usd")
+            ),
+            "UNVERIFIED_EMBED_TIMEOUT",
         )
         return
     if case["status"] == "FALLBACK":

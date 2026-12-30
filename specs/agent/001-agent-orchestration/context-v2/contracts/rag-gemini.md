@@ -238,3 +238,11 @@ Lượt lập chỉ mục đầu tiên của CA nhận HTTP 503. CA–CC dừng 
 Tên thư mục tạm ban đầu trùng `final` của 007 nên bị chặn trước khi nhập khóa, chưa có sổ phát. Bản kê chưa phát bị vô hiệu hóa. Trước khi khóa tên mới, đối chiếu nguyên vẹn ba danh mục và nhãn DA–DC. Kiểm tên bảo lưu ngay lúc lập kế hoạch.
 
 Trước lượt đầu DA, GET thông tin mô hình hết hạn ở lần chuẩn bị `field-check`. Bản kê này giữ nguyên để kiểm tra, bị cấm mở lại. Xác nhận ba nhóm hoàn toàn chưa có sổ, chưa mở chỉ mục, không gửi dữ liệu và không có lỗi hạn mức. Khóa lại nguyên văn đầu vào chưa gửi. Mọi mã nội dung và hạn mức phải trùng trước khi bắt đầu.
+
+### Kiểm chứng câu hỏi tên người mời trên EA–EC
+
+DA chốt đủ 18 hồ sơ, DB chốt 5. DB05 đã phát yêu cầu nhúng nhưng không nhận được biên nhận sau 5 giây. Sổ giữ nguyên `UNKNOWN_SENT` và 106 micro-USD. Bản kê DA–DC bị khóa toàn bộ, không dùng lại cả 31 hồ sơ chưa phát. DB03 chỉ hỏi nơi xem tên bên mời nhưng nhận thêm mã danh sách người xem. Vee đã chặn toàn bộ đề xuất đó.
+
+Chủ dự án cho phép một đợt mới trong 45.456 micro-USD còn lại của trần chung ngày 30/12/2026. EA–EC tại `artifacts/vee-bridge001/inviter` theo RG06–RG08, seed `30122628`. Khóa 54 câu, 54 thẻ của chín giao diện, 27 câu cần từ chối và chín câu gần L11. Loại 7.176 yêu cầu đã phát, 3.586 phương án đã khóa chưa gửi và 5.733 chuỗi so trùng. Dự phòng toàn đợt 44.848 micro-USD. Không nối tiếp DA–DC, thay mẫu khi thấy kết quả hoặc gửi lại yêu cầu.
+
+Khi trọn câu chỉ hỏi vị trí tên người mời, tiêu đề có dấu và động từ khớp với căn cứ cùng giai đoạn, thẻ người mời có trong năm nguồn, giới hạn `ids` ở 0 hoặc 1 phần tử **trước** khi gửi. Giữ câu gốc, cả năm mã, khả năng từ chối, trần 64 token và kiểm tra sau khi nhận. Không cắt bớt mã để hợp thức hóa đề xuất sai. Câu nhiều ý giữ lược đồ chung. Đo cả lần khởi động đầu. Tạo ba mẫu định dạng trong một tiến trình FFmpeg, vẫn kiểm metadata và giải mã độc lập từng mẫu. Giữ nguyên giải mã video tải lên, Rule, P1, PAUSE, thời hạn tra cứu 2.750 ms và đối chiếu 008.

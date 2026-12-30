@@ -47,10 +47,28 @@ def test_probes_run_concurrently_and_cache_only_full_success(tmp_path, monkeypat
     seen = []
     lock = Lock()
     should_fail = fail_first
+    generations = []
+
+    def generate(cmd, *, check, timeout, stdout, stderr):
+        assert cmd[0] == binaries["ffmpeg"] and check and timeout == 5
+        assert stdout == stderr == runtime.subprocess.DEVNULL
+        assert cmd.count("-i") == 1 and cmd.count("-map") == 3
+        for start, (suffix, codec) in zip(
+            (i for i, flag in enumerate(cmd) if flag == "-map"),
+            (("mp4", "mpeg4"), ("mov", "mpeg4"), ("webm", "libvpx-vp9")),
+            strict=True,
+        ):
+            assert cmd[start + 1 : start + 6] == ["0:v:0", "-c:v", codec, "-threads", "1"]
+            target = Path(cmd[start + 6])
+            assert target.name == "probe." + suffix and target.parent.parent == root
+            target.write_bytes(b"internal")
+        generations.append(cmd)
+
+    monkeypatch.setattr(runtime.subprocess, "run", generate)
 
     def check(directory, executable, inspector, pair):
         assert executable == binaries["ffmpeg"] and inspector == binaries["ffprobe"]
-        (Path(directory) / pair[0]).write_bytes(b"internal")
+        assert all((Path(directory) / ("probe." + ext)).is_file() for ext in ("mp4", "mov", "webm"))
         ready.wait()
         with lock:
             seen.append(pair[0])
@@ -73,3 +91,4 @@ def test_probes_run_concurrently_and_cache_only_full_success(tmp_path, monkeypat
     binaries["ffprobe"].write_bytes(b"new binary")
     cfg.check()
     assert len(seen) == 6 and not list(root.iterdir())
+    assert len(generations) == 2 + int(fail_first)

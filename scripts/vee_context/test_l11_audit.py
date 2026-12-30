@@ -24,6 +24,8 @@ def test_refusal_is_positive_and_fallback_never_earns_credit():
     sample[-1].update(decision="ABSTAIN", delivered_exact=0)
     result = audit.score(sample)
     assert (result["TP"], result["FP"], result["FN"], result["TN"]) == (26, 1, 1, 26)
+    assert audit.meets_targets(sample)
+    assert not audit.meets_targets(sample[:-1])
     assert result["errors"] == 1 and not audit.passes(sample)
     assert audit.score([sample[0]])["precision"] is None
 
@@ -37,6 +39,7 @@ def test_nearest_rank_includes_cold_starts_and_is_strict():
     assert audit.passes(sample)
     sample[2][audit.FULL] = 3000
     assert audit.p95(sample) == 3000 and not audit.passes(sample)
+    assert not audit.meets_targets(sample)
     with pytest.raises(ValueError, match="SAMPLE_CHANGED"):
         audit.validate(sample[1:])
 
@@ -50,6 +53,7 @@ def test_wrong_source_blocks_success_even_when_refusal_metrics_pass():
     for row in sample[-2:]:
         row.update(decision="ABSTAIN", delivered_exact=0)
     assert audit.score(sample)["precision"] == 93.1034
+    assert not audit.meets_targets(sample)
     assert not audit.passes(sample)
 
 
@@ -69,6 +73,21 @@ def test_late_selection_needs_both_timeout_steps_and_no_display():
     decision = [event("EVIDENCE", "TIMEOUT", 0), event("RESPONSE", "TIMEOUT", 0)]
     steps = prefix + decision + [late]
     audit.owner.verify_order(case, steps)
+    timed_out = [
+        event("GATE", "RAG_ALLOWED"),
+        event("EMBED", "RESERVED"),
+        event("EMBED", "DISPATCHED"),
+        *decision,
+        dict(event("EMBED", "TIMEOUT"), status="ERROR"),
+    ]
+    audit.owner.verify_order(case, timed_out)
+    for malformed in (
+        timed_out[:2] + [event("EMBED", "RECORDED")] + timed_out[3:],
+        timed_out[:-1] + [dict(timed_out[-1], status="OK")],
+        timed_out[:3] + [event("EVIDENCE", "TIMEOUT", 1)] + timed_out[4:],
+    ):
+        with pytest.raises(ValueError, match="UNVERIFIED_EMBED_TIMEOUT"):
+            audit.owner.verify_order(case, malformed)
     for malformed in (
         steps[:-1],
         prefix + [late] + decision,

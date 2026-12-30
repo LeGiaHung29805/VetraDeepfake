@@ -5,8 +5,8 @@ from .pairs import check_groups, digest, fingerprint, read, require
 
 MANIFEST = "c751e320f905aa05d36210a8a814653511d426b864ab74e64dfcbff412fbb5da"
 CLOSURE = "cda7933a134ee221be001f2d5e00db52a1e8dbcf03e75205e9fd786ddf7f06e4"
-# Per-call rounding, including full holds for HTTP 503 responses.
-SPENT = 71801
+# Per-call rounding, retaining all holds on HTTP 503 and unresolved sends.
+SPENT = 74544
 RELEASES = ("a", "b", "c")
 CONFIRM_GROUPS = ("d", "e", "f")
 CONFIRM_PIN = "5b662db1552eb818bf56a8a0de40249453a92dbad279ecc19f416b78490c0dae"
@@ -35,6 +35,13 @@ LIMITED = ("fields", LIMIT_PIN, LIMIT_SEAL, ("ba", "bb", "bc"))
 OUTAGE_PIN = "249c8e77bcb3ab150573cce09f1131e7f05923e22479c13e30c707abde2029ce"
 OUTAGE_SEAL = "6667e7b785ba1cc46efcbb11e96f22194b2082e1a0ab38c5fee15122e84b200e"
 OUTAGE = ("concise", OUTAGE_PIN, OUTAGE_SEAL, ("ca", "cb", "cc"))
+TIMEOUT_PIN = "ba6da215ffc006093bd36bfeedebfc826b621379246108a40073e688aa9e8410"
+TIMEOUT_SEALS = (
+    "8d0b053d9f11db78b5fdd508c01f1bda8619c2b2410cfd9bb57c59005ace6a97",
+    "4743d69c68e61463abcff738dc43c5c0725e069ccf0a634f7a595960cacf5511",
+)
+TIMEOUT_SEAL = "29481808e7907ed84e5e683cb6c1abe0dffa71d908d9b32d26ce4d29277a4d2d"
+TIMEOUT = ("screen-fields", TIMEOUT_PIN, TIMEOUT_SEAL, ("da", "db", "dc"))
 STUDIES = (
     ("next", MANIFEST, CLOSURE, RELEASES),
     ("confirmation", CONFIRM_PIN, CONFIRM_SEAL, CONFIRM_GROUPS),
@@ -46,6 +53,7 @@ STUDIES = (
     ("attested", ATTESTED_PIN, ATTESTED_SEAL, ATTESTED_GROUPS),
     LIMITED,
     OUTAGE,
+    TIMEOUT,
 )
 
 
@@ -65,6 +73,39 @@ def ensure_open(pin):
     )
 
 
+def _interrupted_embedding(folder, plan, i, seal_hash):
+    """The first window finished. The second stopped at an unmetered embedding."""
+    closed = read(folder / "closed.json")
+    ledger = receipts(folder, plan["run"])
+    require(
+        digest(TIMEOUT_SEALS) == seal_hash
+        and read(folder / "started.json")["pin"] == digest(plan)
+        and digest(closed) == TIMEOUT_SEALS[i]
+        and closed["adapter"] == "GEMINI"
+        and closed["cases"] == (18, 5)[i]
+        and digest(ledger) == closed["receipts"]
+        and len(ledger) == (54, 27)[i]
+        and not closed["outbox"]["halt"]
+        and closed["outbox"]["held"] == (0, 106)[i]
+        and all(
+            r["state"] == "SUCCEEDED" and r["paid"] is not None
+            for r in ledger[: len(ledger) - i]
+        ),
+        "STOPPED_CHANGED",
+    )
+    if i:
+        last = ledger[-1]
+        require(
+            last["state"] == "UNKNOWN_SENT"
+            and last["step"] == "EMB"
+            and last["data"]["error"] == "TIMEOUT"
+            and last["paid"] is None
+            and last["hold"] == closed["outbox"]["held"],
+            "STOPPED_CHANGED",
+        )
+    return ledger
+
+
 def _stopped(root, pin, seal_hash, groups):
     """Block interrupted studies including unsent plans and alternate wires."""
     from .owner_plan import Catalog
@@ -82,13 +123,16 @@ def _stopped(root, pin, seal_hash, groups):
         require(digest(plan) == top["pins"][wave], "STOPPED_CHANGED")
         partial = i == 0 and pin in {PARTIAL_PIN, LIMIT_PIN}
         ledger = []
-        if not partial:
+        interrupted = pin == TIMEOUT_PIN and i < 2
+        if not partial and not interrupted:
             require(
                 not (folder / "closed.json").exists()
                 and not (folder / "cases").exists(),
                 "STOPPED_CHANGED",
             )
-        if partial:
+        if interrupted:
+            ledger = _interrupted_embedding(folder, plan, i, seal_hash)
+        elif partial:
             closed = read(folder / "closed.json")
             ledger = receipts(folder, plan["run"])
             failed = [r for r in ledger if r["state"] != "SUCCEEDED"]
@@ -200,7 +244,13 @@ def extend(root, catalog, previous, history):
     spent = 0
     sent_count = 0
     for name, pin, seal, groups in STUDIES:
-        interruptions = {STOPPED_PIN: 4, PARTIAL_PIN: 54, LIMIT_PIN: 54, OUTAGE_PIN: 1}
+        interruptions = {
+            STOPPED_PIN: 4,
+            PARTIAL_PIN: 54,
+            LIMIT_PIN: 54,
+            OUTAGE_PIN: 1,
+            TIMEOUT_PIN: 81,
+        }
         fetch = _stopped if pin in interruptions else _archive
         sent_count += interruptions.get(pin, 162)
         for old, plan, ledger in fetch(root / name, pin, seal, groups):
