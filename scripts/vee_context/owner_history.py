@@ -5,31 +5,30 @@ from .pairs import check_groups, digest, fingerprint, read, require
 
 MANIFEST = "c751e320f905aa05d36210a8a814653511d426b864ab74e64dfcbff412fbb5da"
 CLOSURE = "cda7933a134ee221be001f2d5e00db52a1e8dbcf03e75205e9fd786ddf7f06e4"
-SPENT = 12559  # Per-call rounding in the durable ledger, micro-USD.
+SPENT = 25273  # Per-call rounding in the durable ledger, micro-USD.
 RELEASES = ("a", "b", "c")
+CONFIRM_GROUPS = ("d", "e", "f")
+CONFIRM_PIN = "5b662db1552eb818bf56a8a0de40249453a92dbad279ecc19f416b78490c0dae"
+CONFIRM_SEAL = "1eefe8a4c01b66a6699856c3092ab89fa8b78677c5324da62aa50efa0c9fc35c"
+STUDIES = (
+    ("next", MANIFEST, CLOSURE, RELEASES),
+    ("confirmation", CONFIRM_PIN, CONFIRM_SEAL, CONFIRM_GROUPS),
+)
 
 
-def extend(root, catalog, previous, history):
+def _archive(root, pin, seal_hash, groups):
     from .owner_plan import Catalog
 
     top = read(root / "series.json")
     closed = read(root / "closed.json")
     require(
-        digest(top) == MANIFEST
-        and digest(closed) == CLOSURE
-        and closed["pin"] == MANIFEST
-        and read(root / "started.json") == {"pin": MANIFEST},
+        digest(top) == pin
+        and digest(closed) == seal_hash
+        and closed["pin"] == pin
+        and read(root / "started.json") == {"pin": pin},
         "SERIES_CHANGED",
     )
-    texts = []
-    old_topics = set()
-    titles = set()
-    interfaces = set()
-    codes = set()
-    wires = set(previous)
-    spent = 0
-    reserved = set()
-    for wave, seal in zip(RELEASES, closed["windows"], strict=True):
+    for wave, seal in zip(groups, closed["windows"], strict=True):
         folder = root / wave
         plan = read(folder / "plan.json")
         end = read(folder / "closed.json")
@@ -51,17 +50,36 @@ def extend(root, catalog, previous, history):
             ),
             "PARENT_INCOMPLETE",
         )
-        spent += sum(r["paid"] for r in ledger)
-        wires.update(r["wire"] for r in ledger)
-        reserved.update(w for opts in plan["allow"].values() for w in opts)
-        old = Catalog(read(folder / "catalog.json"), expected=plan["catalog"])
-        interfaces.update(fingerprint(v) for v in old.interfaces.values())
-        old_topics.update(c.topic for c in old.cards)
-        titles.update(fingerprint(c.title) for c in old.cards)
-        texts.extend(q.probe for q in old.questions)
-        codes.update(q.ref for q in old.questions)
+        yield (
+            Catalog(read(folder / "catalog.json"), expected=plan["catalog"]),
+            plan,
+            ledger,
+        )
+
+
+def extend(root, catalog, previous, history):
+    texts = []
+    old_topics = set()
+    titles = set()
+    interfaces = set()
+    codes = set()
+    wires = set(previous)
+    reserved = set()
+    spent = 0
+    for name, pin, seal, groups in STUDIES:
+        for old, plan, ledger in _archive(root / name, pin, seal, groups):
+            spent += sum(r["paid"] for r in ledger)
+            wires.update(r["wire"] for r in ledger)
+            reserved.update(w for opts in plan["allow"].values() for w in opts)
+            interfaces.update(fingerprint(v) for v in old.interfaces.values())
+            old_topics.update(c.topic for c in old.cards)
+            titles.update(fingerprint(c.title) for c in old.cards)
+            texts.extend(q.probe for q in old.questions)
+            codes.update(q.ref for q in old.questions)
     require(
-        len(wires) == len(previous) + 162 and len(reserved) == 432 and spent == SPENT,
+        len(wires) == len(previous) + 162 * len(STUDIES)
+        and len(reserved) == 432 * len(STUDIES)
+        and spent == SPENT,
         "PARENT_CHANGED",
     )
     require(
@@ -83,6 +101,6 @@ def extend(root, catalog, previous, history):
         "digest": digest(sorted(wires)),
         "previous_texts": history["previous_texts"] + len(texts),
         "excluded_variants": len(reserved - wires),
-        "parent": CLOSURE,
+        "parent": STUDIES[-1][2],
         "spent": spent,
     }

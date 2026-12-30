@@ -17,7 +17,7 @@ from hashlib import sha256
 from pathlib import Path
 
 from . import vee_owner_audit as owner
-from .vee_context import owner_plan, owner_reading, owner_series
+from .vee_context import owner_plan, owner_reading
 from .vee_context.evidence007 import screen_context
 from .vee_context.owner_history import RELEASES as WINDOWS
 from .vee_context.owner_plan import INITIAL as NEXT
@@ -47,10 +47,10 @@ class Study:
 
 FIRST = Study(NEXT, MANIFEST, CLOSURE, WINDOWS, 30122611, OUTPUT, CSV_SHA, 6306)
 CONFIRM = Study(
-    owner_plan.NEXT,
+    owner_plan.CONFIRMED,
     "5b662db1552eb818bf56a8a0de40249453a92dbad279ecc19f416b78490c0dae",
     "1eefe8a4c01b66a6699856c3092ab89fa8b78677c5324da62aa50efa0c9fc35c",
-    owner_series.WINDOWS,
+    ("d", "e", "f"),
     30122612,
     Path("reports/vee-001-l11-confirm.csv"),
     "526e7c083f9269d9a64ca5edffb93c3bcc0aa00dc4641ce3998b9e703e220761",

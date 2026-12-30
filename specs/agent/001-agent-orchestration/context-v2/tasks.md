@@ -121,3 +121,5 @@ T001 và T002 xác định mốc. T003 và T004 có thể làm song song, sau đ
 
 
 - [ ] T044 [RG06–RG08] Tách tên bài học khỏi thuộc tính màn hình, kiểm câu ghép và trạng từ thời gian, giữ nguyên kiểm tra số nguồn và thử lại trên D–F hoàn toàn mới.
+
+- [ ] T045 [RG06–RG08] Phân biệt “đựng” trong danh từ với “đừng” phủ định, đối chiếu G–I trên cả hồ sơ đủ và thiếu căn cứ.

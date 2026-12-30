@@ -52,7 +52,9 @@ REASONS = {
 
 
 def validate_release(pin):
-    require(pin not in {CLOSED_PIN, owner_history.MANIFEST}, "CLOSED_COHORT")
+    require(
+        pin not in {CLOSED_PIN, *(s[1] for s in owner_history.STUDIES)}, "CLOSED_COHORT"
+    )
     study.permit(ARCHIVE, "local")
     require(
         not os.getenv("CI")
@@ -134,8 +136,8 @@ class Observed(Runner):
     """Reuse the same sealed Dense, selection and citation gates as 007."""
 
     selection_message = staticmethod(owner_reading.message)
-    check_selection = staticmethod(owner_reading.checked)
-    comparison_key = "filter_l11"
+    check_selection = staticmethod(owner_reading.current)
+    comparison_key = "filter_activity"
 
     def __init__(self, provider, book, live, trace):
         super().__init__(

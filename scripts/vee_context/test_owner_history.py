@@ -55,8 +55,11 @@ def test_forbidden_variants_new_case_and_history_integrity(tmp_path, monkeypatch
     exclusive(tmp_path / "closed.json", closed)
     exclusive(tmp_path / "started.json", {"pin": digest(top)})
     monkeypatch.setattr(owner_history, "receipts", lambda p, w: ledger[w])
-    monkeypatch.setattr(owner_history, "CLOSURE", digest(closed))
-    monkeypatch.setattr(owner_history, "MANIFEST", digest(top))
+    monkeypatch.setattr(
+        owner_history,
+        "STUDIES",
+        ((".", digest(top), digest(closed), owner_history.RELEASES),),
+    )
     monkeypatch.setattr(owner_history, "SPENT", 162)
 
     def extend(prefix):
