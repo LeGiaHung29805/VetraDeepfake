@@ -49,7 +49,7 @@ def test_observed_protocol(tmp_path, monkeypatch, outcome):
     indices = [k for k, v in options.items() if v.aspect == "origin"]
     expected = options[indices[0]]
     eb = embedding(search_text(item.query))
-    gen = study.message(item, options)
+    gen = adapter.Observed.selection_message(item, options)
     plan = {
         "run": RUN,
         "allow": {

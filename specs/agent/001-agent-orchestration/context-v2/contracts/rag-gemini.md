@@ -185,9 +185,14 @@ D–F đã đóng với P95 2.436,017 ms, Precision từ chối 27/30 và Recall
 
 Đợt G–I có 54 hồ sơ mới, gồm chín giao diện, mỗi giao diện ba câu cần trả lời và ba câu cần từ chối. Sáu giao diện có tên bài chứa “đựng”. Giữ nguyên các ngưỡng RG06–RG08, seed `30122613`. Lập kế hoạch trong `artifacts/vee-bridge001/validation`, loại 6.334 yêu cầu đã gửi và 540 biến thể cũ chưa chọn. Ngân sách còn tối đa 94.727 micro-USD sau khi trừ sổ hai đợt đầu. Không thay thế kết quả các đợt đã đóng.
 
-
 ### Kiểm lại yêu cầu thao tác và vị trí sau G–I
 
 Giữ điểm thực tế G–I gồm ba lần từ chối nhầm, một câu yêu cầu đổi thiết lập bị trả thẻ xem và một lượt hết thời gian. Phản hồi muộn còn ghi chi phí, không được cấp nguồn. Nhận biết động từ thay đổi thiết lập trên toàn câu. Chỉ diễn giải lại cụm chỉ vị trí khi khớp đúng tên đã kiểm chứng, đối tượng, giai đoạn và trọn ý. Mọi mã đề xuất vẫn phải qua kiểm tra căn cứ cũ. Không đổi hạn trả lời, không thử lại.
 
 Đợt U–W dùng `artifacts/vee-bridge001/locations`, seed `30122614`, ba nhóm mới theo RG06–RG08. Tách chữ cái khỏi lô L lịch sử. Mỗi giao diện có một câu hỏi vị trí tên người mời, hai câu có nguồn khác và ba câu không đủ căn cứ, gồm yêu cầu đổi thiết lập. Đối chiếu cả hồ sơ có câu ghép và sai giai đoạn. Loại 6.496 yêu cầu cũ và 810 phương án chưa chọn. Dự phòng tối đa 81.863 micro-USD còn lại trong trần chung sau ba đợt. Chấm đúng 54 hồ sơ, không gộp với đợt trước và không dùng lại lượt chậm.
+
+### Kiểm tra chỉ dẫn ngắn sau U–W
+
+U–W đạt Precision 27/28 và Recall 27/27 nhưng P95 3.164,519 ms. Trong 37/54 hồ sơ, CPU trung bình toàn máy đạt ít nhất 90%. Giữ lại U03 dự phòng và V18 từ chối nhầm. Không bỏ hồ sơ theo tải CPU. Kiểm lại tiêu đề của trường thời gian để phân biệt tên bài với dấu hiệu giao diện và chặn câu nhắc đích danh bài khác. Chỉ dẫn gọn dành cho bảng chia sẻ màn hình giữ câu gốc, năm lựa chọn, lược đồ trả lời, ranh giới quyền, số lượt và hạn chờ cũ. Không rút gọn nguồn.
+
+Khóa X–Z tại `artifacts/vee-bridge001/compact`, seed `30122615`, theo RG06–RG08 với chín bảng mới. Loại 6.658 lượt trước và 1.080 phương án không được dùng. Tổng dự phòng còn 69.391 micro-USD. Mỗi nhóm 18 ca tính từ hồ sơ đầu, một chủ hồ sơ tại một thời điểm. Tính riêng P95 toàn luồng, độ trễ tra cứu, Precision và Recall từ chối, token, số ca trả sai nguồn và số ca hết giờ. Đối chiếu CPU toàn máy để hiểu chênh lệch tải, không gán mọi thay đổi độ trễ cho độ dài chỉ dẫn.

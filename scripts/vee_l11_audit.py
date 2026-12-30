@@ -76,7 +76,7 @@ VALIDATION = Study(
     "filter_activity",
 )
 LOCATIONS = Study(
-    owner_plan.NEXT,
+    owner_plan.LOCATIONS,
     "9e51c12928d1be6d99b11c2944709ae2c6b7abb51844c8f4adf57ecdb39a9515",
     "abc5a2e76356b8065f0749c417845e6f36cb78524e796d7fb95991edcd74493a",
     ("u", "v", "w"),

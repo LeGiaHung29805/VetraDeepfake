@@ -135,9 +135,9 @@ class SourceIndex(Runner):
 class Observed(Runner):
     """Reuse the same sealed Dense, selection and citation gates as 007."""
 
-    selection_message = staticmethod(owner_location.message)
-    check_selection = staticmethod(owner_location.checked)
-    comparison_key = "filter_containers"
+    selection_message = staticmethod(owner_location.compact_message)
+    check_selection = staticmethod(owner_location.observed)
+    comparison_key = "filter_locations"
 
     def __init__(self, provider, book, live, trace):
         super().__init__(
