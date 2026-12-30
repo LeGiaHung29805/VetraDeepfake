@@ -1,5 +1,15 @@
 # Tiếp tục train VetraDeepfake
 
+## 31/12/2026 · Agent 007 · Đã duyệt Eval V2 cho develop
+
+Tích hợp riêng 9 tệp Markdown của [bản đã duyệt `eb4404d`](https://github.com/LeGiaHung29805/VetraDeepfake/blob/eb4404da874b64e6fd3085559628aa4bd99a466b/specs/agent/007-agent-evaluation/spec.md#eval-v2) từ `docs/agent-007-eval-v2` qua `docs/agent-007-eval-v2-integration` trên nền `develop` tại `34353cb`. [EV2-01–10](../../specs/agent/007-agent-evaluation/spec.md#eval-v2) · [H01–H16](../../specs/agent/007-agent-evaluation/quickstart.md#eval-v2) · [VT01–VT10](../../specs/agent/007-agent-evaluation/tasks.md#eval-v2). Giữ nguyên trạng thái 12 ô gốc trên `develop`. [T007-8 cùng bằng chứng trên nhánh Vee](https://github.com/LeGiaHung29805/VetraDeepfake/blob/eb4404da874b64e6fd3085559628aa4bd99a466b/specs/agent/007-agent-evaluation/tasks.md) chưa tích hợp mã vào đây. Các liên kết tới phần phụ thuộc ngoài `develop` ghim theo bản đã duyệt.
+
+Trên nhánh Vee, đã kiểm `python -B scripts/reference.py` với 42 tệp gốc và `python -B specs/agent/validate_review.py` với 46 cặp schema, 1.471 dòng, 73 mã. Đối chiếu tại máy từ [CSV FA–FC](https://github.com/LeGiaHung29805/VetraDeepfake/blob/eb4404da874b64e6fd3085559628aa4bd99a466b/reports/vee-001-l11-timeline.csv) cho 26 TP, 1 FP, 1 FN, 26 TN, 36 đề xuất đúng, 52 lần giao đúng và P95 hạng 52 bằng 1.916,546 ms. V9 chưa có phép đo mới. M11 bản B đạt 18/18 tuần tự. Tải đồng thời là phép đo khác.
+
+Tiếp theo làm phần cục bộ của VT01, VT02 và VT09. Quyền chạy FA–FC đã dùng hết. Không mở lại lô gián đoạn hay phát lại yêu cầu. Phép thử V9 mới cần cấp quyền và trần riêng. Nghiệm thu độc lập cần người giữ tập, hai người chấm và phân xử. Không đổi mặc định hoặc triển khai dịch vụ.
+
+Kiểm bản tích hợp bằng `python -B scripts/reference.py`, `python -B specs/agent/validate_review.py`, biên dịch Python, build frontend và đối chiếu các liên kết, nội dung EV2, VT và H với bản đã duyệt. Không mở thêm phiên AI hoặc thay đổi mã ứng dụng.
+
 ## 24/12/2026 · Agent 008 · M11 sau tối ưu PAUSE
 
 Nhánh `fix/agent-008-pause-latency` từ `develop@f53dbb2`. [Phân tích và 12 phép so](../../reports/vee-pause-stability.md) · [Cách đo lại](../../specs/agent/008-vee-monitoring/quickstart.md#kiểm-độ-ổn-định-m11-sau-t023). Đã đạt 12/12 phép so trên localhost, 79 ca hồi quy và 3 ca kiểm cách tính. Mỗi yêu cầu dùng một kết nối trước phản hồi. Trong ba vòng kết nối mới, mức tăng cao nhất của Shadow là 1,09%, của ghi quan sát là 1,06%. Với pool, cần để ý biến động khi thời gian nền thấp. Vòng sát ngưỡng nhất tăng 8,41%. Chưa chuyển mốc. Trước thí điểm vẫn cần phản hồi đọc 7/7 và nghiệm thu tải đồng thời. Không bật ML/DL, ASR/OCR hoặc nhà cung cấp.
