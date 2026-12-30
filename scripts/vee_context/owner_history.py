@@ -6,7 +6,7 @@ from .pairs import check_groups, digest, fingerprint, read, require
 MANIFEST = "c751e320f905aa05d36210a8a814653511d426b864ab74e64dfcbff412fbb5da"
 CLOSURE = "cda7933a134ee221be001f2d5e00db52a1e8dbcf03e75205e9fd786ddf7f06e4"
 # Per-call rounding, retaining all holds on HTTP 503 and unresolved sends.
-SPENT = 79706
+SPENT = 84651
 RELEASES = ("a", "b", "c")
 CONFIRM_GROUPS = ("d", "e", "f")
 CONFIRM_PIN = "5b662db1552eb818bf56a8a0de40249453a92dbad279ecc19f416b78490c0dae"
@@ -45,6 +45,9 @@ TIMEOUT = ("screen-fields", TIMEOUT_PIN, TIMEOUT_SEAL, ("da", "db", "dc"))
 INVITER_GROUPS = ("ea", "eb", "ec")
 INVITER_PIN = "007ba160193ee5a523baf1c16e21e3fb14f403de1a5cea503ef7afcc0c851b58"
 INVITER_SEAL = "b0d44d99baa612fa6ccef8a5f57118a1cb93a58d08f57a0398f78c4293b71cbb"
+TIMELINE_GROUPS = ("fa", "fb", "fc")
+TIMELINE_PIN = "5e738d024465014f24dab8f824c883c6f4feca99ddd7d5cee1d4a1f1025f3f8d"
+TIMELINE_SEAL = "2ae6fb154c6e574a4256836cb2a1b3756a87652e3fb2d10cdf3a9be6c19f5f71"
 STUDIES = (
     ("next", MANIFEST, CLOSURE, RELEASES),
     ("confirmation", CONFIRM_PIN, CONFIRM_SEAL, CONFIRM_GROUPS),
@@ -58,6 +61,7 @@ STUDIES = (
     OUTAGE,
     TIMEOUT,
     ("inviter", INVITER_PIN, INVITER_SEAL, INVITER_GROUPS),
+    ("timeline", TIMELINE_PIN, TIMELINE_SEAL, TIMELINE_GROUPS),
 )
 
 

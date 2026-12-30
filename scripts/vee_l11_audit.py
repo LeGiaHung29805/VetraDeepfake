@@ -136,6 +136,19 @@ FIELDS = Study(
 )
 
 
+TIMELINE = Study(
+    owner_plan.NEXT,
+    "5e738d024465014f24dab8f824c883c6f4feca99ddd7d5cee1d4a1f1025f3f8d",
+    "2ae6fb154c6e574a4256836cb2a1b3756a87652e3fb2d10cdf3a9be6c19f5f71",
+    ("fa", "fb", "fc"),
+    30122629,
+    Path("reports/vee-001-l11-timeline.csv"),
+    "fd2320a652b6593d5afbe8d28e4f65c07d1fce4df79b2ace87482ddf44968b52",
+    4311,
+    "filter_attested",
+)
+
+
 def name_boundary(probe):
     """Registered single location of an inviter's name, independent of labels."""
     return bool(
@@ -190,6 +203,36 @@ def details(item, case, calls, previous, changed, *, original_l11):
     }
 
 
+def verify_timeline_wires(proof):
+    """A hint never overrides the model, including for a missing proposal."""
+    import json
+
+    from .vee_context.evidence007 import study
+    from .vee_context.latency.runtime import LITE, wire_key
+
+    catalog, calls, _, _ = owner.sealed(proof)
+    for q in catalog.questions:
+        item = catalog.item(q.view_id, q.ref)
+        sent = calls[q.ref, "G3"]
+        details = sent["data"]
+        pool = {c.topic: c for c in item.pool}
+        options = study.refs([pool[key] for key in details["candidates"]])
+        body = owner_fields.lookup_message(item, options)
+        parsed = json.loads(body)
+        lines = parsed["contents"][0]["parts"][0]["text"].splitlines()
+        response = parsed["generationConfig"]["responseJsonSchema"]["properties"]["ids"]
+        require(
+            wire_key(LITE, body) == sent["wire"]
+            and lines[:2] == [owner_fields._TIMELINE[item.row.stage], q.probe]
+            and [x.removeprefix("*") for x in lines[2:]]
+            == [f"{k} {v.title}" for k, v in options.items()]
+            and response["items"]["enum"] == sorted(options)
+            and len(details["proposal"]) <= response["maxItems"]
+            and not response.get("minItems", 0),
+            "PROMPT_DRIFT",
+        )
+
+
 def windows(study=FIRST):
     top = read(study.root / "series.json")
     require(digest(top) == study.pin, "PLAN_CHANGED")
@@ -226,14 +269,21 @@ def windows(study=FIRST):
         trace_ids.update(r["trace_id"] for r in report["case_traces"])
         require(index_fee % 2 == 0, "INDEX_COST")
         totals = read(root / "closed.json")
-        if study is FIELDS:
+        if study in (FIELDS, TIMELINE):
             require(
                 plan["max_output_tokens"] == owner_fields.OUTPUT_LIMIT == 64
-                and plan["reading"] == "SCREEN_LOCATION_V7_INVITER"
+                and plan["reading"]
+                == (
+                    "SCREEN_LOCATION_V7_INVITER"
+                    if study is FIELDS
+                    else "SCREEN_LOCATION_V8_TIMELINE"
+                )
                 and all(int(r["output_tokens"]) <= 64 for r in part),
                 "BAD_OUTPUT_LIMIT",
             )
-        if study in (VERIFIED, FIELDS):
+        if study is TIMELINE:
+            verify_timeline_wires(proof)
+        if study in (VERIFIED, FIELDS, TIMELINE):
             probes = totals["fixture_metadata"]
             require(
                 probes["misses"] >= 1
@@ -643,6 +693,7 @@ def index_rows():
         owner_history.OUTAGE,
         owner_history.TIMEOUT,
         FIELDS,
+        TIMELINE,
     ):
         if not isinstance(study, Study):
             stopped = study
@@ -717,7 +768,7 @@ def index_rows():
 
 def check_indexes(private):
     rows = diagnostic_table(
-        "index", "c95373bfe425632bddba11b556c724e17a3c37816821ef12fa5c1e8078032ef4"
+        "index", "fdb77e12a1c6cf73bf3c8c0d6fc7d6b66d46883a988bee9f46c45cb596d67d2d"
     )
     require(
         [r["group"] for r in rows]
@@ -738,17 +789,20 @@ def check_indexes(private):
             "EA",
             "EB",
             "EC",
+            "FA",
+            "FB",
+            "FC",
         ],
         "INDEX_ORDER",
     )
     require(
         Counter(r["status"] for r in rows)
-        == {"COMPLETE": 25, "HTTP_503": 2, "NOT_STARTED": 9},
+        == {"COMPLETE": 28, "HTTP_503": 2, "NOT_STARTED": 9},
         "INDEX_WINDOWS",
     )
     require(
-        sum(int(r["sent"]) for r in rows) == 455
-        and sum(int(r["succeeded"]) for r in rows) == 453
+        sum(int(r["sent"]) for r in rows) == 509
+        and sum(int(r["succeeded"]) for r in rows) == 507
         and sum(int(r["window_unresolved_micro_usd"]) for r in rows) == 1215,
         "INDEX_LEDGER",
     )
@@ -760,7 +814,7 @@ def check_indexes(private):
     if private:
         require(owner.table(index_rows()) == owner.table(rows), "INDEX_CHANGED")
     print(
-        "Indexing: 453/455, R and CA HTTP 503, S/T/K/N/BB/BC/CB/CC/DC not started. Total rounded incl. hold, micro-USD:",
+        "Indexing: 507/509, R and CA HTTP 503, S/T/K/N/BB/BC/CB/CC/DC not started. Total rounded incl. hold, micro-USD:",
         upper,
     )
 
@@ -959,7 +1013,7 @@ def diagnostics():
 def utilization(measured):
     """Check the CPU diagnostic independently of the acceptance gate."""
     load = diagnostic_table(
-        "load", "a1ad3db803167f1dc5b558a0d126f5bfe07ab0a2b5f5818b33c10bce56b1cc08"
+        "load", "03731e3108b51a08702fabe0cd1a7a67361a29798d91ec14d63de1834477c482"
     )
     require(
         len(measured) == len(load) == len({r["case"] for r in load}),
@@ -1020,7 +1074,16 @@ def main():
     probe_diagnostics()
     check_indexes(args.receipts)
     observed = []
-    for study in (FIRST, CONFIRM, VALIDATION, LOCATIONS, COMPACT, VERIFIED, FIELDS):
+    for study in (
+        FIRST,
+        CONFIRM,
+        VALIDATION,
+        LOCATIONS,
+        COMPACT,
+        VERIFIED,
+        FIELDS,
+        TIMELINE,
+    ):
         text = study.csv_file.read_text(encoding="utf8")
         require(
             sha256(text.encode("utf8")).hexdigest() == study.checksum,
@@ -1031,7 +1094,11 @@ def main():
         data = list(csv.DictReader(io.StringIO(text)))
         summary(data, study)
         observed.extend(data)
-    development = [r for r in observed if r["case"][:-2].lower() not in FIELDS.groups]
+    development = [
+        r
+        for r in observed
+        if r["case"][:-2].lower() not in (FIELDS.groups + TIMELINE.groups)
+    ]
     compare_guards(args.receipts, development + interrupted)
     utilization(observed)
 
