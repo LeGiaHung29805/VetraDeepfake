@@ -15,6 +15,7 @@ from dataclasses import dataclass
 from functools import partial
 from hashlib import sha256
 from pathlib import Path
+from statistics import median
 
 from . import vee_owner_audit as owner
 from .vee_context import owner_location, owner_plan, owner_reading
@@ -49,6 +50,7 @@ COMPARISONS = {
     "filter_l11": owner_reading.checked,
     "filter_activity": owner_reading.current,
     "filter_containers": owner_location.checked,
+    "filter_locations": owner_location.observed,
 }
 
 
@@ -85,6 +87,17 @@ LOCATIONS = Study(
     "c20c9e0dba41c1a3d9ce18ec79bc2ad68360dd611ad736611544fcb88829b85c",
     5878,
     "filter_containers",
+)
+COMPACT = Study(
+    owner_plan.NEXT,
+    "3a92dd28766a13f8517a609ef597d39441b45349469db517e206c1fc7970349d",
+    "14a7839f55da0cf03a9ce916306b46527c179dd97298800648d7bb7162e5b8ac",
+    ("x", "y", "z"),
+    30122615,
+    Path("reports/vee-001-l11-compact.csv"),
+    "682fd59ffa60a7c9287963df51b4e4fc3baa4b8a1e36a238bd5862d19118b029",
+    5914,
+    "filter_locations",
 )
 
 
@@ -372,7 +385,6 @@ def diagnostic_table(name, expected):
 
 def diagnostics():
     """Local component measurements only, excluded from live AI results."""
-    from statistics import median
 
     rows = diagnostic_table(
         "local", "71d84551252b525ea9ee8816c715d7856341a854041603454f8358660f8f1975"
@@ -419,6 +431,73 @@ def diagnostics():
             "decode", threads, len(ms), round(median(ms), 3), owner.percentile(ms, 0.95)
         )
 
+    filters = diagnostic_table(
+        "filters", "28a45f788ef0d6adc4d4321aafbf5f5bb0dec29b15fb88c1dd1cf74362e95014"
+    )
+    modes = ("default", "one_filter", "one_filter_and_output")
+    require(
+        len(filters) == 72
+        and {(int(r["round"]), r["mode"]) for r in filters}
+        == {(i, mode) for i in range(1, 25) for mode in modes}
+        and {(int(r["round"]), int(r["order"])) for r in filters}
+        == {(i, j) for i in range(1, 25) for j in range(1, 4)},
+        "INCOMPLETE_FILTERS",
+    )
+    for mode in modes:
+        ms = [float(r["elapsed_ms"]) for r in filters if r["mode"] == mode]
+        print("filter only", mode, len(ms), owner.percentile(ms, 0.95))
+
+
+def utilization(measured):
+    """Check the CPU diagnostic independently of the acceptance gate."""
+    load = diagnostic_table(
+        "load", "53c37034a7b07aca66c2416d6940565f3ea414b7c6454557ac65c97518620c12"
+    )
+    require(
+        len(measured) == len(load) == len({r["case"] for r in load}),
+        "CPU_COVERAGE",
+    )
+    for live, observed in zip(measured, load, strict=True):
+        require(
+            observed["case"] == live["case"]
+            and int(observed["samples"]) > 0
+            and 0 <= float(observed["cpu_pct"]) <= 100
+            and float(observed[FULL]) == float(live[FULL])
+            and float(observed["lookup_ms"]) == float(live["client_ms"])
+            and float(observed["worker_ms"]) == float(live["worker_ms"])
+            and abs(
+                float(observed["local_excluding_lookup_ms"])
+                + float(live["client_ms"])
+                - float(live[FULL])
+            )
+            < 0.002,
+            "LOAD_MISMATCH",
+        )
+    for start in range(0, len(load), 54):
+        group = load[start : start + 54]
+        print(
+            "CPU",
+            group[0]["case"],
+            "median",
+            median(float(r["cpu_pct"]) for r in group),
+            ">=90%",
+            sum(float(r["cpu_pct"]) >= 90 for r in group),
+        )
+    for heavy in (False, True):
+        group = [r for r in load if (float(r["cpu_pct"]) >= 90) == heavy]
+        print(
+            "CPU>=90%",
+            heavy,
+            "n",
+            len(group),
+            "P95",
+            p95(group),
+            "P95 local",
+            owner.percentile(
+                [float(r["local_excluding_lookup_ms"]) for r in group], 0.95
+            ),
+        )
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -429,7 +508,8 @@ def main():
     )
     args = parser.parse_args()
     diagnostics()
-    for study in (FIRST, CONFIRM, VALIDATION, LOCATIONS):
+    observed = []
+    for study in (FIRST, CONFIRM, VALIDATION, LOCATIONS, COMPACT):
         text = study.csv_file.read_text(encoding="utf8")
         require(
             sha256(text.encode("utf8")).hexdigest() == study.checksum,
@@ -437,7 +517,10 @@ def main():
         )
         if args.receipts:
             require(text == windows(study), "SNAPSHOTS_CHANGED")
-        summary(list(csv.DictReader(io.StringIO(text))), study)
+        data = list(csv.DictReader(io.StringIO(text)))
+        summary(data, study)
+        observed.extend(data)
+    utilization(observed)
 
 
 if __name__ == "__main__":
