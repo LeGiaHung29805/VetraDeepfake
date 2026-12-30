@@ -4,3 +4,4 @@ docs/prototypes/** -text
 contracts/ENG03* -text
 tests/fixtures/example/** -text
 training/** -text
+.specify/scripts/** linguist-vendored
