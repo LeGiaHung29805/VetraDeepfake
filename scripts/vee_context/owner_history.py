@@ -5,8 +5,8 @@ from .pairs import check_groups, digest, fingerprint, read, require
 
 MANIFEST = "c751e320f905aa05d36210a8a814653511d426b864ab74e64dfcbff412fbb5da"
 CLOSURE = "cda7933a134ee221be001f2d5e00db52a1e8dbcf03e75205e9fd786ddf7f06e4"
-# Per-call rounding, including the entire hold on the rejected embedding.
-SPENT = 59002
+# Per-call rounding, including full holds on both HTTP 503 responses.
+SPENT = 62358
 RELEASES = ("a", "b", "c")
 CONFIRM_GROUPS = ("d", "e", "f")
 CONFIRM_PIN = "5b662db1552eb818bf56a8a0de40249453a92dbad279ecc19f416b78490c0dae"
@@ -23,6 +23,9 @@ COMPACT_SEAL = "14a7839f55da0cf03a9ce916306b46527c179dd97298800648d7bb7162e5b8ac
 STOPPED_PIN = "6d6acc7ccb96985416e67e0b89c3e0b62e823c0af3c63a13c99cda0234166d16"
 STOPPED_SEAL = "568f8bd8b9e288e74945400627ef4a03fe8e22175d7f5466b11899aabaa1d043"
 STOPPED = ("verified", STOPPED_PIN, STOPPED_SEAL, ("r", "s", "t"))
+PARTIAL_PIN = "b7cf8b5c7a5132481698b1add54f15fdc6a123c412ff1f9b82d67bb8371adf33"
+PARTIAL_SEAL = "6003e6e409e2224e1bb0ed79a82892036e350be015654f21041356b5007c0f8e"
+PARTIAL = ("measured", PARTIAL_PIN, PARTIAL_SEAL, ("j", "k", "n"))
 STUDIES = (
     ("next", MANIFEST, CLOSURE, RELEASES),
     ("confirmation", CONFIRM_PIN, CONFIRM_SEAL, CONFIRM_GROUPS),
@@ -30,6 +33,7 @@ STUDIES = (
     ("locations", LOCATION_PIN, LOCATION_SEAL, LOCATION_GROUPS),
     ("compact", COMPACT_PIN, COMPACT_SEAL, COMPACT_GROUPS),
     STOPPED,
+    PARTIAL,
 )
 
 
@@ -38,7 +42,7 @@ def ensure_open(pin):
 
 
 def _stopped(root, pin, seal_hash, groups):
-    """Quarantine R–T intact, including every unsent plan and alternate wire."""
+    """Block interrupted studies including unsent plans and alternate wires."""
     from .owner_plan import Catalog
 
     top = read(root / "series.json")
@@ -51,14 +55,34 @@ def _stopped(root, pin, seal_hash, groups):
     for i, wave in enumerate(groups):
         folder = root / wave
         plan = read(folder / "plan.json")
-        require(
-            digest(plan) == top["pins"][wave]
-            and not (folder / "closed.json").exists()
-            and not (folder / "cases").exists(),
-            "STOPPED_CHANGED",
-        )
+        require(digest(plan) == top["pins"][wave], "STOPPED_CHANGED")
+        partial = i == 0 and pin == PARTIAL_PIN
         ledger = []
-        if i == 0:
+        if not partial:
+            require(
+                not (folder / "closed.json").exists()
+                and not (folder / "cases").exists(),
+                "STOPPED_CHANGED",
+            )
+        if partial:
+            closed = read(folder / "closed.json")
+            ledger = receipts(folder, plan["run"])
+            failed = [r for r in ledger if r["state"] != "SUCCEEDED"]
+            require(
+                read(folder / "started.json")["pin"] == top["pins"][wave]
+                and digest(closed) == seal_hash
+                and digest(ledger) == closed["receipts"]
+                and closed["cases"] == 18
+                and len(ledger) == 54
+                and len(failed) == 1
+                and failed[0]["step"] == "G3"
+                and failed[0]["data"]["error"] == "HTTP_503"
+                and failed[0]["state"] == "REJECTED"
+                and failed[0]["paid"] is None
+                and failed[0]["hold"] == closed["outbox"]["held"] > 0,
+                "STOPPED_CHANGED",
+            )
+        elif i == 0:
             started = read(folder / "started.json")
             ledger = receipts(folder, plan["run"])
             require(
@@ -138,9 +162,9 @@ def extend(root, catalog, previous, history):
     spent = 0
     sent_count = 0
     for name, pin, seal, groups in STUDIES:
-        interrupted = pin == STOPPED_PIN
-        fetch = _stopped if interrupted else _archive
-        sent_count += 4 if interrupted else 162
+        interruptions = {STOPPED_PIN: 4, PARTIAL_PIN: 54}
+        fetch = _stopped if pin in interruptions else _archive
+        sent_count += interruptions.get(pin, 162)
         for old, plan, ledger in fetch(root / name, pin, seal, groups):
             spent += sum(
                 r["paid"] if r["paid"] is not None else r["hold"] for r in ledger

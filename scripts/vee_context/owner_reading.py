@@ -23,9 +23,15 @@ _LOCATOR = (
     r"(?:đâu|(?:chỗ|dòng|mục|ô|phần|góc|cột|vị trí) nào)"
 )
 _END = r"(?: (?:ạ|vậy|nhỉ|thế|nha|hả|với))*[?!.]*"
-_TITLE = re.compile(
-    r"\b(?P<method>cách (?:làm|tạo)) (?P<noun>[^\W\d_]+(?: [^\W\d_]+){1,6})$"
-)
+
+
+def title_pattern(verbs):
+    return re.compile(
+        r"\b(?P<method>cách " + verbs + r") (?P<noun>[^\W\d_]+(?: [^\W\d_]+){1,6})$"
+    )
+
+
+_TITLE = title_pattern(r"(?:làm|tạo)")
 # Reject a second object, a time clause, negation or an instruction in the
 # candidate name. "Viền" alone is still a field, never a usable activity.
 _UNSAFE = re.compile(
@@ -51,9 +57,9 @@ def _nominal(text):
     return text.replace(" đựng ", " chứa ")
 
 
-def _activity(item, *, containers=False):
+def _activity(item, *, containers=False, title_pattern=_TITLE):
     origins = [intent.nfc(c.title) for c in item.pool if c.aspect == "origin"]
-    match = _TITLE.search(origins[0]) if len(origins) == 1 else None
+    match = title_pattern.search(origins[0]) if len(origins) == 1 else None
     if not match:
         return None
     noun = match["noun"]

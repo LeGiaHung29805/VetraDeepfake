@@ -14,14 +14,22 @@ from . import gate, intent, read_only, reading, screen, screen_terms
 # In an accented title the word before "kết thúc" can end a noun phrase.
 # A literal "cam kết" and an unmarked, ambiguous boundary are still unsafe.
 _END_NOUN = re.compile(r"\b(\w+ cầm) (?=kết thúc\b)")
+
+
 # Only a closed question about the inviter. A request for instructions such
 # as "chỉ cách làm", an unmarked ambiguity, or a second clause cannot match.
-_INVITATION = re.compile(
-    r"(?:(?:bên|người|đơn vị|nhóm) nào|ai) (?:đã |vừa )?mời "
-    r"(?:(?:em|cháu|bác|mình|cô|anh|chị|tôi|chú|con) )?"
-    r"(?:giới thiệu|thuyết trình|trình bày|chia sẻ|chiếu|nói về) "
-    r"(?P<how>cách (?:làm|tạo)) (?P<title>\w+(?: \w+){1,6})[,;] *(?P<tail>[^,;!?.\n]+)[?!.]*"
-)
+def invitation_pattern(verbs):
+    return re.compile(
+        r"(?:(?:bên|người|đơn vị|nhóm) nào|ai) (?:đã |vừa )?mời "
+        r"(?:(?:em|cháu|bác|mình|cô|anh|chị|tôi|chú|con) )?"
+        r"(?:giới thiệu|thuyết trình|trình bày|chia sẻ|chiếu|nói về) "
+        r"(?P<how>cách "
+        + verbs
+        + r") (?P<title>\w+(?: \w+){1,6})[,;] *(?P<tail>[^,;!?.\n]+)[?!.]*"
+    )
+
+
+_INVITATION = invitation_pattern(r"(?:làm|tạo)")
 _BUSINESS_TIME = re.compile(
     r"\b(?:(?:gio|luc|thoi gian|thoi diem|lich) (?:mo cua|dong cua|lam viec|khoi hanh|"
     r"tan ca|don khach|bat dau ban|nghi|phuc vu)|(?:mo cua|dong cua) (?:luc|may gio))\b"

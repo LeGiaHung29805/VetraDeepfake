@@ -208,3 +208,11 @@ R–T tại `artifacts/vee-bridge001/verified` dùng seed `30122616`, 54 hồ s�
 R–T dừng trước khi mở hồ sơ. Ba lượt nhúng chỉ mục đầu thành công, lượt thứ tư trả HTTP 503. Khóa cả ba kế hoạch, giữ 63 micro-USD đã ghi sổ và 167 micro-USD dự phòng, không thử lại. Ghi R–T là đợt thất bại, không thay nhóm hay tính chỉ số trên số hồ sơ bằng không. Kiểm tra biên nhận lỗi, cả ba danh mục và việc S, T chưa phát trước khi khóa một đợt độc lập.
 
 J, K, N tại `artifacts/vee-bridge001/measured` dùng seed `30122617` với câu, thẻ và giao diện mới. Giữ RG06–RG08 và phiên bản xử lý, chỉ thay bộ dữ liệu và khóa chống lặp. Loại 6.824 yêu cầu đã phát, 1.778 phương án chưa chọn, 5.463 chuỗi kiểm tra trùng. Ngân sách dự phòng còn 60.998 micro-USD trong hạn chung. Khóa tối đa 58.123 micro-USD cho 108 đầu vào nhúng và 54 lượt chọn. Không lấy lại vector, câu hỏi hay kết quả từ R–T. Báo riêng thời gian lập chỉ mục, tỷ lệ từ chối và độ trễ theo từng nhóm cùng toàn bộ 54 ca.
+
+### Chỉ đọc tiêu đề có căn cứ, kiểm lại trên AA–AC
+
+J đã chốt đủ 18 hồ sơ. Năm lượt quá hạn và một lần Flash-Lite trả HTTP 503 khiến J, K, N không đạt, K và N chưa phát. Giữ nguyên [18 kết quả J](../../../../../reports/vee-001-l11-interrupted.csv) và số tiền chưa có biên nhận token. Không đi tiếp trên kế hoạch này. Lỗi còn lại là thiếu gợi ý cửa sổ và hiểu nhầm thời điểm ở câu hỏi tên người mời.
+
+Chấp nhận thêm các động từ thủ công trong tiêu đề đã đối chiếu. Phải khớp tên có dấu trên ít nhất ba trường được phép gồm người mời, khớp phương pháp khi hỏi bên mời, đúng loại cửa sổ và trạng thái. Không rút gọn câu hỏi, thay thẻ do Gemini đề xuất hoặc bỏ yêu cầu phụ. Rút ngắn chỉ dẫn, giữ trần 64 token trả về, năm thẻ, 768 chiều, quyền, thời hạn và kiểm trích dẫn.
+
+Đợt AA–AC tại `artifacts/vee-bridge001/attested`, seed `30122618`, ba nhóm theo RG06–RG08 gồm chín giao diện mới. Khóa trước 54 câu và 54 thẻ, loại 6.878 lượt đã phát, 2.156 phương án chưa dùng và 5.517 chuỗi so trùng. Trừ 62.358 micro-USD gồm hai khoản giữ chỗ chưa rõ chi phí. Dự phòng thêm tối đa 53.679 micro-USD dưới mức còn lại 57.642 micro-USD. Không thay thế R–T hay J, K, N bằng nhóm mới. Dùng lại đúng cách đo từ hồ sơ đầu và báo cả tải máy.

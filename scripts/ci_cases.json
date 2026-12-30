@@ -255,6 +255,10 @@
     "count": 4,
     "keys": "853e6b14eefc600947dbb553d1bc4962f85b13a5b6db2d81afbaf46a5fee4e78"
   },
+  "scripts/vee_context/test_owner_attested.py": {
+    "count": 27,
+    "keys": "f9efb8ff986c413f133a015b0c8a590a0a09e3db8414fbf1819e20d5b39e2857"
+  },
   "scripts/vee_context/test_owner_compact.py": {
     "count": 22,
     "keys": "6b0f90259469f1925aed94c1afb98b5e76760634ce7093f49236696e2a0c6a94"

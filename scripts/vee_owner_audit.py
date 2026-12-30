@@ -191,6 +191,16 @@ def verify_order(case, steps):
     """A billed completion after timeout is observable, never a delivered answer."""
     phases = [e["context"]["rag"]["phase"] for e in steps]
     prefix = ["GATE", "EMBED", "EMBED", "EMBED", "DENSE", "SELECT", "SELECT"]
+    if case["status"] == "FALLBACK" and case["reason"] == "UNAVAILABLE":
+        require(
+            not case["sources"]
+            and phases == prefix + ["SELECT", "EVIDENCE", "RESPONSE"]
+            and [s["reason"] for s in steps[-3:]]
+            == ["RAG_PROVIDER", "RAG_PROVIDER", "RAG_FALLBACK"]
+            and all(s["context"]["rag"]["sources"] == 0 for s in steps[-2:]),
+            "UNVERIFIED_FAILURE",
+        )
+        return
     if case["status"] == "FALLBACK":
         require(
             case["reason"] == "TIMEOUT"
