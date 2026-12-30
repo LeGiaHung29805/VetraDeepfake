@@ -5,8 +5,8 @@ from .pairs import check_groups, digest, fingerprint, read, require
 
 MANIFEST = "c751e320f905aa05d36210a8a814653511d426b864ab74e64dfcbff412fbb5da"
 CLOSURE = "cda7933a134ee221be001f2d5e00db52a1e8dbcf03e75205e9fd786ddf7f06e4"
-# Per-call rounding, including full holds on both HTTP 503 responses.
-SPENT = 71633
+# Per-call rounding, including full holds for HTTP 503 responses.
+SPENT = 71801
 RELEASES = ("a", "b", "c")
 CONFIRM_GROUPS = ("d", "e", "f")
 CONFIRM_PIN = "5b662db1552eb818bf56a8a0de40249453a92dbad279ecc19f416b78490c0dae"
@@ -32,6 +32,9 @@ ATTESTED_SEAL = "4027f77ebc6f3af94490dfab3a9b604eebc164c207c1cc5e9e5905814e7eb00
 LIMIT_PIN = "cbb6d79e58e196f8394b2e123118d160a6b20ad7ece5b275e63dfc4cbef525b4"
 LIMIT_SEAL = "46a007d12dbdc6bd154b870597c89accba8dfafba53b8b13d77388908ac6cd61"
 LIMITED = ("fields", LIMIT_PIN, LIMIT_SEAL, ("ba", "bb", "bc"))
+OUTAGE_PIN = "249c8e77bcb3ab150573cce09f1131e7f05923e22479c13e30c707abde2029ce"
+OUTAGE_SEAL = "6667e7b785ba1cc46efcbb11e96f22194b2082e1a0ab38c5fee15122e84b200e"
+OUTAGE = ("concise", OUTAGE_PIN, OUTAGE_SEAL, ("ca", "cb", "cc"))
 STUDIES = (
     ("next", MANIFEST, CLOSURE, RELEASES),
     ("confirmation", CONFIRM_PIN, CONFIRM_SEAL, CONFIRM_GROUPS),
@@ -42,6 +45,7 @@ STUDIES = (
     PARTIAL,
     ("attested", ATTESTED_PIN, ATTESTED_SEAL, ATTESTED_GROUPS),
     LIMITED,
+    OUTAGE,
 )
 
 
@@ -110,9 +114,10 @@ def _stopped(root, pin, seal_hash, groups):
                 started["pin"] == top["pins"][wave]
                 and digest({"pin": pin, "started": started, "ledger": ledger})
                 == seal_hash
-                and [r["state"] for r in ledger] == ["SUCCEEDED"] * 3 + ["REJECTED"]
+                and [r["state"] for r in ledger]
+                == ["SUCCEEDED"] * (0 if pin == OUTAGE_PIN else 3) + ["REJECTED"]
                 and all(r["step"] == "EMB" for r in ledger)
-                and all(r["paid"] is not None for r in ledger[:3])
+                and all(r["paid"] is not None for r in ledger[:-1])
                 and ledger[-1]["data"]["error"] == "HTTP_503"
                 and ledger[-1]["paid"] is None
                 and ledger[-1]["hold"] > 0,
@@ -183,7 +188,7 @@ def extend(root, catalog, previous, history):
     spent = 0
     sent_count = 0
     for name, pin, seal, groups in STUDIES:
-        interruptions = {STOPPED_PIN: 4, PARTIAL_PIN: 54, LIMIT_PIN: 54}
+        interruptions = {STOPPED_PIN: 4, PARTIAL_PIN: 54, LIMIT_PIN: 54, OUTAGE_PIN: 1}
         fetch = _stopped if pin in interruptions else _archive
         sent_count += interruptions.get(pin, 162)
         for old, plan, ledger in fetch(root / name, pin, seal, groups):

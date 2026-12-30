@@ -230,3 +230,7 @@ Khóa BA–BC tại `artifacts/vee-bridge001/fields`, seed `30122619`. Giữ RG0
 BA chốt đủ 18 hồ sơ, BA03 và BA13 nhận INCOMPLETE và trả dự phòng. Giữ sổ kể cả phí hai lượt này. Không phát BB, BC. Không coi 16/18 là đủ và không quy nguyên nhân chỉ cho giới hạn token. Khôi phục 64 token cho JSON, rút gọn đầu vào thành giai đoạn, câu hỏi, bảng mã → tiêu đề và gợi ý. Giữ nguyên mã, quyền, toàn bộ năm tiêu đề, câu hỏi và thời hạn. Không đổi bộ lọc sau BA.
 
 CA–CC dùng `artifacts/vee-bridge001/concise`, seed `30122620`, chín giao diện và 54 câu theo RG06–RG08. Loại 7.094 lượt đã phát, 2.804 phương án đã khóa chưa gửi, 5.625 chuỗi so trùng. Dự phòng tối đa 46.738 micro-USD trong 48.367 micro-USD còn lại của trần 120.000 micro-USD. Dùng thẻ và câu hỏi mới hoàn toàn, báo riêng từng đợt, không phát lại bất kỳ phiên AI nào.
+
+### Đối chiếu bản đầu vào rút gọn trên DA–DC
+
+Lượt lập chỉ mục đầu tiên của CA nhận HTTP 503. CA–CC dừng trước upload, giữ 168 micro-USD dự phòng và khóa toàn bộ 432 phương án của đợt. Giữ nguyên cách xử lý cho đợt mới DA–DC ở `artifacts/vee-bridge001/final`, seed `30122621`. Áp dụng RG06–RG08 trên chín giao diện mới, 54 câu có nhãn gồm chín câu gần L11. Loại 7.095 lượt đã gửi, 3.235 phương án chưa dùng và 5.679 chuỗi so trùng. Khóa 46.820 micro-USD trong 48.199 micro-USD còn lại. Không phát lại các phiên cũ.
