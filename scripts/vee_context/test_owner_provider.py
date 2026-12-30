@@ -61,7 +61,7 @@ def test_observed_protocol(tmp_path, monkeypatch, outcome):
     current = [True]
     sent_steps = []
 
-    def embed(model, body, *, before_send, sent):
+    def embed(body, *, deadline, before_send, sent):
         assert body == eb
         if outcome == "changed":
             current[0] = False
@@ -72,7 +72,7 @@ def test_observed_protocol(tmp_path, monkeypatch, outcome):
             raise ProviderError("HTTP_429")
         return dump(
             {"embedding": {"values": vector}, "usageMetadata": {"totalTokenCount": 7}}
-        )
+        ), {}
 
     def complete(model, body, fresh, deadline, *, before_send, sent):
         assert body == gen and not fresh
@@ -101,14 +101,15 @@ def test_observed_protocol(tmp_path, monkeypatch, outcome):
 
     obj = SimpleNamespace(
         plan=plan,
+        root=tmp_path,
         pin=digest(plan),
         catalog=SimpleNamespace(item=lambda stage, ref: item),
         index={
             c.topic: (digest(c.frozen()), vector if c.aspect == "origin" else other)
             for c in item.pool
         },
-        embed=SimpleNamespace(request=embed),
-        lite=SimpleNamespace(generate=complete),
+        embed=None,
+        lite=SimpleNamespace(generate=complete, embed=embed),
         available=lambda: True,
         stopped=False,
     )

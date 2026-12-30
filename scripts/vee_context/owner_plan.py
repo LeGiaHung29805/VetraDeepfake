@@ -217,6 +217,10 @@ def compile_plan(catalog, gold):
                     Path("scripts/vee_owner_loopback.py"),
                     Path("scripts/vee_or24_loopback.py"),
                     Path("backend/app/main.py"),
+                    Path("backend/app/analysis/runtime.py"),
+                    Path("backend/app/analysis/service.py"),
+                    Path("backend/app/jobs/runner.py"),
+                    Path("backend/tests/test_analysis_lifecycle.py"),
                     *sorted(Path("backend/app/monitoring").glob("*.py")),
                 )
             }
@@ -227,6 +231,9 @@ def compile_plan(catalog, gold):
         "pricing_tenths_per_million": [2, 3, 25],
         "timeout_ms": 2750,
         "max_ms": 3000,
+        "clock": "before_retention_until_finalize_return",
+        "percentile": "nearest_rank",
+        "sample": "01-voice.mp4",
         "refusal_precision": 0.95,
         "refusal_recall": 0.9,
         "reserved_max": upper,
@@ -235,18 +242,18 @@ def compile_plan(catalog, gold):
     }
 
 
-def freeze():
+def batch_inputs(root):
     require(
         not any(
-            (NEXT / k).exists()
+            (root / k).exists()
             for k in ("started.json", "outbox.sqlite3", "closed.json")
         ),
         "ALREADY_STARTED",
     )
-    study.permit(NEXT, "local")
-    data = read(NEXT / "catalog.json")
+    study.permit(root, "local")
+    data = read(root / "catalog.json")
     catalog = Catalog(data, expected=digest(data))
-    labels = read(NEXT / "referee/gold.json")
+    labels = read(root / "referee/gold.json")
     exact(labels, {q.ref for q in catalog.questions})
     for q in catalog.questions:
         targets = labels[q.ref]
@@ -257,7 +264,13 @@ def freeze():
             and set(targets) <= pool,
             "BAD_LABELS",
         )
-    plan = compile_plan(catalog, digest(labels))
+    return catalog, digest(labels)
+
+
+def freeze():
+    require(not (NEXT / "series.json").exists(), "SERIES_LOCKED")
+    catalog, gold = batch_inputs(NEXT)
+    plan = compile_plan(catalog, gold)
     exclusive(NEXT / "plan.json", plan)
     print(digest(plan), plan["reserved_max"])
 

@@ -112,3 +112,9 @@ T001 và T002 xác định mốc. T003 và T004 có thể làm song song, sau đ
 - [X] T040 [RG04–RG05] Kiểm từ upload tới chốt và đối chiếu từng lượt với dashboard, trace và biên nhận thật. Xem [hợp đồng](contracts/rag-gemini.md).
 
 [Đối chiếu lô L](../../../../reports/vee-001-rag-pipeline.md) · Ba việc RG01–RG05 dùng T038–T040 để phân biệt với T033–T035 của phần hỏi tiếp. Đã chốt 18/18 hồ sơ, khớp 54 biên nhận và 180 sự kiện RAG. Chưa đạt Precision từ chối. Kết quả sửa L11 chỉ là hồi quy ngoại tuyến. Điều kiện nghiệm thu 007 vẫn mở.
+
+## Kiểm lại L11 trên dữ liệu mới
+
+- [ ] T041 [RG06] Khóa trước ba nhóm, so sánh quyết định L11 trên cùng đề xuất Gemini mà không gọi lại.
+- [ ] T042 [RG07] Giảm thời gian kiểm định dạng, giải mã tệp mẫu và mở kết nối. Bảo toàn điều kiện dừng, quyền và các đường dự phòng.
+- [ ] T043 [RG08] Đo từ trước upload đến phản hồi chốt trên localhost, đối chiếu 008 và công bố số liệu từng nhóm theo [hợp đồng](contracts/rag-gemini.md).

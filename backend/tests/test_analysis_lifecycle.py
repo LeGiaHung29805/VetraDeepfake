@@ -138,7 +138,8 @@ def test_results(env, monkeypatch):
     assert item["state"] == "FAILED" and item["reason_code"] == "INFERENCE_FAILED"
     assert item["vee_state"] == "INCONCLUSIVE"
 
-    def decode_failure(_):
+    def decode_failure(_, workers):
+        assert workers == 1
         raise CalledProcessError(1, "ffmpeg")
 
     monkeypatch.setattr("backend.app.jobs.runner.measure", decode_failure)

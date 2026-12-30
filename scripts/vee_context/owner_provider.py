@@ -16,7 +16,7 @@ from .evidence007 import gate, study
 from .evidence007.audit import MODEL_METADATA
 from .evidence007.engine import Runner
 from .generation import aliases
-from .latency.runtime import LITE, Transport, ms
+from .latency.runtime import LITE, Transport
 from .ledger import Journal, Stop
 from .owner_plan import (
     CLOSED_PIN,
@@ -114,11 +114,28 @@ def checked_sources(cards, lines):
     return tuple(result)
 
 
+class SourceIndex(Runner):
+    """One wire at a time on the same TLS session as later owner lookups."""
+
+    def _fetch(self, step, body, deadline):
+        require(step == "EMB", "INDEX_ONLY")
+
+        def before_send():
+            study.permit(ARCHIVE, "local")
+            for root in (HOME, self.root):
+                study.permit(root, "embed")
+                study.permit(root, "index")
+
+        return self.lite.embed(body, deadline=deadline, before_send=before_send)
+
+
 class Observed(Runner):
     """Reuse the same sealed Dense, selection and citation gates as 007."""
 
     def __init__(self, provider, book, live, trace):
-        super().__init__(HOME, provider.plan, book, provider.embed, provider.lite)
+        super().__init__(
+            provider.root, provider.plan, book, provider.embed, provider.lite
+        )
         self.index = provider.index
         self.live = live
         self.trace = trace
@@ -141,9 +158,9 @@ class Observed(Runner):
             self.trace.record(phase, "DISPATCHED", "PENDING")
 
         if step == "EMB":
-            start = perf_counter()
-            raw = self.embed.request(EMBED, body, before_send=before_send, sent=sent)
-            return raw, {"network_ms": ms(perf_counter() - start)}
+            return self.lite.embed(
+                body, deadline=deadline, before_send=before_send, sent=sent
+            )
         return self.lite.generate(
             LITE, body, False, deadline, before_send=before_send, sent=sent
         )
@@ -184,13 +201,21 @@ class Observed(Runner):
 class GeminiOwner:
     mode = "GEMINI"
 
-    def __init__(self, pin):
+    def __init__(self, pin, *, wave=None):
         validate_release(pin)
+        self.approval = pin
+        if wave is None:
+            require(not (HOME / "series.json").exists(), "SERIES_LOCKED")
+            self.root = HOME
+        else:
+            from .owner_series import resolve
+
+            self.root, pin = resolve(pin, wave)
         self.pin = pin
-        self.plan = read(HOME / "plan.json")
+        self.plan = read(self.root / "plan.json")
         require(self.plan["run"] != RUN, "CLOSED_COHORT")
         self.catalog = Catalog(
-            read(HOME / "catalog.json"), expected=self.plan["catalog"]
+            read(self.root / "catalog.json"), expected=self.plan["catalog"]
         )
         require(
             digest(self.plan)
@@ -200,7 +225,7 @@ class GeminiOwner:
         )
         require(
             not any(
-                (HOME / f).exists()
+                (self.root / f).exists()
                 for f in ("started.json", "outbox.sqlite3", "closed.json")
             ),
             "SEALED",
@@ -210,23 +235,31 @@ class GeminiOwner:
         self.embed = None
         self.lite = None
 
+    def _validate(self):
+        validate_release(self.approval)
+        if self.root != HOME:
+            require(not (HOME / "closed.json").exists(), "SEALED")
+            for purpose in ("embed", "generate", "display"):
+                study.permit(self.root, purpose)
+
     def journal(self):
-        return Journal(HOME, run=self.plan["run"], pin=self.pin, **LIMITS)
+        return Journal(self.root, run=self.plan["run"], pin=self.pin, **LIMITS)
 
     def prepare(self):
         """One index per release. All model checks precede sending any exercise."""
-        validate_release(self.pin)
-        require(not self.index and not (HOME / "started.json").exists(), "SEALED")
+        self._validate()
+        require(not self.index and not (self.root / "started.json").exists(), "SEALED")
         key = os.environ.get("GEMINI_API_KEY", "").strip()
         self.embed = ContextGemini()
         self.lite = Transport(key)
         del key
         metadata = check_models(self.embed, self.lite)
-        exclusive(HOME / "started.json", {"pin": self.pin, "models": metadata})
+        self.embed = None  # The serial transport now owns the only needed credential.
+        exclusive(self.root / "started.json", {"pin": self.pin, "models": metadata})
         with self.journal() as book, ThreadPoolExecutor(1) as io:
-            worker = Runner(HOME, self.plan, book, self.embed, self.lite)
+            worker = SourceIndex(self.root, self.plan, book, self.embed, self.lite)
             for card in self.catalog.cards:
-                validate_release(self.pin)
+                self._validate()
                 worker.build((card,), io)
                 require(not book.settings()["halt"], "HALTED")
                 sleep(2.1)
@@ -245,7 +278,7 @@ class GeminiOwner:
         if self.stopped or len(self.index) != 18:
             return False
         try:
-            validate_release(self.pin)
+            self._validate()
             return digest(self.plan) == self.pin
         except (ValueError, OSError):
             return False
@@ -281,7 +314,7 @@ class GeminiOwner:
             elif reason != "SUPPORTED":
                 result = Evidence("NO_SUPPORT")
             else:
-                study.permit(HOME, "display")
+                study.permit(self.root, "display")
                 result = Evidence("SUPPORTED", checked_sources(cards, lines))
             trace.record(
                 "EVIDENCE",
@@ -317,5 +350,5 @@ class GeminiOwner:
         except ValueError:
             trace.record("EVIDENCE", "RAG_MALFORMED", "ERROR")
             return Evidence("UNAVAILABLE")
-        exclusive(HOME / "results" / (code + ".json"), record)
+        exclusive(self.root / "results" / (code + ".json"), record)
         return result

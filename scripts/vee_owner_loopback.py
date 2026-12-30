@@ -40,7 +40,7 @@ from backend.tests.test_vee_session_api import API, auth_headers, open_session
 from .vee_context.owner_plan import NEXT as HOME
 from .vee_context.owner_plan import STAGES
 from .vee_context.owner_provider import GeminiOwner
-from .vee_context.pairs import digest, exclusive, require
+from .vee_context.pairs import digest, exclusive, read, require
 from .vee_or24_loopback import transport
 
 
@@ -62,8 +62,10 @@ def dry_inputs():
     return [(f"LOCAL{i + 1:02}", stage) for i, stage in enumerate(list(STAGES) * 6)]
 
 
-def upload_and_confirm(web, user, db, stage):
+def upload_and_confirm(web, user, db, stage, times):
+    start = perf_counter()
     response = upload(web, user, key=uuid4().hex)
+    admitted = perf_counter()
     require(response.status_code == 202, "UPLOAD_REJECTED")
     rid = response.json()["request_id"]
     path = "/web" + API + rid
@@ -74,7 +76,9 @@ def upload_and_confirm(web, user, db, stage):
         and "rag" not in opened,
         "BAD_INITIAL_VIEW",
     )
+    opened_at = perf_counter()
     require(run_once(db.worker), "WORKER_FAILED")
+    worker_at = perf_counter()
     live = web.get(path).json()
     require(live["technical"]["attachment"] == "ATTACHED", "NO_TECHNICAL")
     first = write(web, user, path, live, "answer", live["question"]["issue"], "YES")
@@ -91,6 +95,12 @@ def upload_and_confirm(web, user, db, stage):
         and ready["decision"]["action"] == "VERIFY"
         and ready["rag"]["stage"] == stage,
         "BAD_SCOPE",
+    )
+    times.update(
+        upload_ms=round(1000 * (admitted - start), 3),
+        open_ms=round(1000 * (opened_at - admitted), 3),
+        worker_ms=round(1000 * (worker_at - opened_at), 3),
+        confirm_ms=round(1000 * (perf_counter() - worker_at), 3),
     )
     return rid, path, ready
 
@@ -228,18 +238,22 @@ def observe(web, operator, user, db, provider, record, requests, root):
         record.clear()
         record["views"] = []
         start_at = perf_counter()
-        rid, path, ready = upload_and_confirm(web, user, db, stage)
+        times = {}
+        rid, path, ready = upload_and_confirm(web, user, db, stage, times)
         require(rid not in seen, "REUSED_REQUEST")
         seen.add(rid)
         result = query(web, user, path, ready, code, record, provider)
         exclusive(root / "http" / (code + ".json"), result)
+        finish_at = perf_counter()
         result["final_version"] = finish(web, user, path, ready)
-        result["through_finalize_ms"] = round((perf_counter() - start_at) * 1000, 3)
+        done = perf_counter()
+        result["through_finalize_ms"] = round((done - start_at) * 1000, 3)
+        result["parts"] = dict(times, finish_ms=round(1000 * (done - finish_at), 3))
         # A late receipt can still be settling. Never issue another call to repair it.
         if real and result["reason"] == "TIMEOUT":
             deadline = perf_counter() + 20
             while (
-                not (HOME / "results" / (code + ".json")).exists()
+                not (root / "results" / (code + ".json")).exists()
                 and perf_counter() < deadline
             ):
                 sleep(0.1)
@@ -300,6 +314,11 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--check", action="store_true")
     mode.add_argument("--live", metavar="SHA256")
+    mode.add_argument(
+        "--series",
+        metavar="SHA256",
+        help="One new locked series. All waves must be unused.",
+    )
     args = parser.parse_args()
     require(
         not any(os.getenv(k) for k in ("GEMINI_API_KEY", "GOOGLE_API_KEY", "CI")),
@@ -313,6 +332,56 @@ def main():
             and conn.username == "vetra_test_" + role,
             "BAD_DATABASE",
         )
+    if args.series:
+        from .vee_context.owner_series import WINDOWS, require_complete, verified
+
+        require(sys.stdin.isatty() and sys.stdout.isatty(), "NO_TERMINAL")
+        verified(args.series)
+        require(
+            not (HOME / "started.json").exists()
+            and not (HOME / "closed.json").exists(),
+            "SEALED",
+        )
+        require(
+            all(
+                not (HOME / w / k).exists()
+                for w in WINDOWS
+                for k in ("started.json", "outbox.sqlite3", "closed.json")
+            ),
+            "SEALED",
+        )
+        seal = {"pin": args.series, "windows": []}
+        credential = None
+        try:
+            for wave in WINDOWS:
+                with ExitStack() as current:
+                    provider = GeminiOwner(args.series, wave=wave)
+                    current.callback(provider.close)
+                    if credential is None:
+                        credential = getpass("Credential (hidden) ")
+                        require(credential and credential.isascii(), "NO_CREDENTIAL")
+                        exclusive(HOME / "started.json", {"pin": args.series})
+                    print("Fresh window", wave, flush=True)
+                    exercise(provider, credential)
+                    require_complete(provider.root, provider.plan)
+                    seal["windows"].append(digest(read(provider.root / "closed.json")))
+            exclusive(HOME / "closed.json", seal)
+            print("Series complete", digest(seal))
+        finally:
+            del credential
+        return
+    if args.live:
+        require(sys.stdin.isatty() and sys.stdout.isatty(), "NO_TERMINAL")
+        provider = GeminiOwner(args.live)
+        try:
+            exercise(provider)
+        finally:
+            provider.close()
+    else:
+        exercise(Dry())
+
+
+def exercise(provider, credential=None):
     with ExitStack() as stack:
         tmp = Path(stack.enter_context(TemporaryDirectory()))
         cert, key = certificate(tmp)
@@ -321,14 +390,13 @@ def main():
         enable(patcher)
         for flag in ("EXPLAIN_SIMULATION", "AUTO_MISS"):
             patcher.setenv("VETRA_VEE_" + flag, "0")
-        if args.live:
-            require(sys.stdin.isatty() and sys.stdout.isatty(), "NO_TERMINAL")
-            provider = GeminiOwner(args.live)
-            stack.callback(provider.close)
-            root = HOME
+        # Never inherit readiness from another window. New private directory
+        # makes the very first admission perform all three native checks.
+        patcher.setenv("VETRA_ANALYSIS_PROBE_ROOT", str(tmp / "probe"))
+        if provider.mode == "GEMINI":
+            root = provider.root
         else:
             patcher.setenv("VETRA_VEE_RAG", "1")
-            provider = Dry()
             root = tmp
         print("Preparing a fresh vetra_test schema", flush=True)
         db = stack.enter_context(contextmanager(conftest.db.__wrapped__)())
@@ -345,9 +413,9 @@ def main():
         ):
             operator, _ = staff(db)
         require(ops(operator)["vee"]["sessions"] == 0, "DIRTY_SCHEMA")
-        if args.live:
+        if provider.mode == "GEMINI":
             print("Ready for a single sealed run. Secret input only.", flush=True)
-            os.environ["GEMINI_API_KEY"] = getpass("Credential (hidden) ")
+            os.environ["GEMINI_API_KEY"] = credential or getpass("Credential (hidden) ")
             try:
                 provider.prepare()
             finally:

@@ -163,6 +163,10 @@
     "count": 5,
     "keys": "23ed6f241ef477b1ef7605e044e60d1fd77ca27f7c4f6d55bab5b9b4074b562d"
   },
+  "backend/tests/test_vee_pipeline_latency.py": {
+    "count": 8,
+    "keys": "4caa1dfa027de26dbc80412a156f153737d17e47183e1bcaa626343430c8ff44"
+  },
   "backend/tests/test_vee_protocol.py": {
     "count": 3,
     "keys": "36be5dad6bd8b297c047182ddcaf59c0d503775cf70d73b7b60d551f65ada47a"
@@ -250,6 +254,10 @@
   "scripts/vee_context/test_owner_provider.py": {
     "count": 9,
     "keys": "460a9cdde0ab8e67cdff5163c552dcd9888bb002325cc38e07bb70da38a2d56e"
+  },
+  "scripts/vee_context/test_owner_series.py": {
+    "count": 15,
+    "keys": "8970ead4fd6c08cc5e397a9bcc18dc4fb0eda662b281cdfa67484066fb66cc09"
   },
   "scripts/vee_context/test_paired007.py": {
     "count": 26,

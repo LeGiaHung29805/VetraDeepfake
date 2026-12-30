@@ -9,6 +9,7 @@ import os
 import shutil
 import subprocess
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -46,77 +47,92 @@ def check_private_workspace(root):
         raise Problem(503, "PRIVATE_STORAGE_UNAVAILABLE") from None
 
 
-def probe_containers(root):
-    """Exercise actual demux/decode of tiny generated MP4, MOV and WebM files."""
+_PROBES = (("mp4", "mpeg4"), ("mov", "mpeg4"), ("webm", "libvpx-vp9"))
+
+
+def _probe_container(directory, ffmpeg, ffprobe, pair):
     from .service import validate_probe
 
+    suffix, codec = pair
+    path = Path(directory) / ("probe." + suffix)
+    common = [ffmpeg, "-nostdin", "-v", "error"]
+    subprocess.run(
+        common
+        + [
+            "-f",
+            "lavfi",
+            "-i",
+            "color=black:s=16x16:r=5:d=0.2",
+            "-c:v",
+            codec,
+            "-threads",
+            "1",
+            str(path),
+        ],
+        check=True,
+        timeout=5,
+        capture_output=True,
+    )
+    meta = subprocess.run(
+        [
+            ffprobe,
+            "-v",
+            "error",
+            "-protocol_whitelist",
+            "file",
+            "-show_entries",
+            "format=format_name,duration:stream=codec_type,width,height,duration",
+            "-of",
+            "json",
+            str(path),
+        ],
+        check=True,
+        timeout=5,
+        capture_output=True,
+    )
+    validate_probe(path.stat().st_size, json.loads(meta.stdout))
+    subprocess.run(
+        common
+        + [
+            "-xerror",
+            "-protocol_whitelist",
+            "file",
+            "-threads",
+            "1",
+            "-i",
+            str(path),
+            "-f",
+            "null",
+            "-",
+        ],
+        check=True,
+        timeout=5,
+        capture_output=True,
+    )
+
+
+def probe_containers(root):
+    """Run the three independent native checks once per successful tool identity."""
     binaries = [shutil.which(name) for name in ("ffmpeg", "ffprobe")]
     if not all(binaries):
         raise Problem(503, "DECODER_UNAVAILABLE")
-    ffmpeg, ffprobe = binaries
-    result = {}
     try:
-        with tempfile.TemporaryDirectory(prefix="containers-", dir=root) as directory:
-            for suffix, codec in (("mp4", "mpeg4"), ("mov", "mpeg4"), ("webm", "libvpx-vp9")):
-                path = Path(directory) / ("probe." + suffix)
-                common = [ffmpeg, "-nostdin", "-v", "error"]
-                subprocess.run(
-                    common
-                    + [
-                        "-f",
-                        "lavfi",
-                        "-i",
-                        "color=black:s=16x16:r=5:d=0.2",
-                        "-c:v",
-                        codec,
-                        "-threads",
-                        "1",
-                        str(path),
-                    ],
-                    check=True,
-                    timeout=5,
-                    capture_output=True,
-                )
-                meta = subprocess.run(
-                    [
-                        ffprobe,
-                        "-v",
-                        "error",
-                        "-protocol_whitelist",
-                        "file",
-                        "-show_entries",
-                        "format=format_name,duration:stream=codec_type,width,height,duration",
-                        "-of",
-                        "json",
-                        str(path),
-                    ],
-                    check=True,
-                    timeout=5,
-                    capture_output=True,
-                )
-                validate_probe(path.stat().st_size, json.loads(meta.stdout))
-                subprocess.run(
-                    common
-                    + [
-                        "-xerror",
-                        "-protocol_whitelist",
-                        "file",
-                        "-threads",
-                        "1",
-                        "-i",
-                        str(path),
-                        "-f",
-                        "null",
-                        "-",
-                    ],
-                    check=True,
-                    timeout=5,
-                    capture_output=True,
-                )
-                result[suffix] = True
-    except (OSError, ValueError, subprocess.SubprocessError, Problem):
+        # Wait for all native processes before removing the directory, even on failure.
+        # PROBE_LOCK prevents concurrent admissions from launching another batch.
+        with (
+            tempfile.TemporaryDirectory(prefix="containers-", dir=root) as directory,
+            ThreadPoolExecutor(
+                max_workers=len(_PROBES), thread_name_prefix="container-probe"
+            ) as workers,
+        ):
+            checks = [
+                workers.submit(_probe_container, directory, *binaries, pair) for pair in _PROBES
+            ]
+            for check in checks:
+                check.result()
+    except (OSError, RuntimeError, ValueError, subprocess.SubprocessError, Problem):
         raise Problem(503, "CONTAINER_PROBE_FAILED") from None
-    return result
+    return {suffix: True for suffix, _ in _PROBES}
 
 
 @lru_cache(maxsize=8)

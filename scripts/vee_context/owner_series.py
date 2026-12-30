@@ -1,0 +1,148 @@
+"""Precommit three disjoint 18-case releases before any model call.
+
+A study gets one immutable envelope, three isolated databases and three
+independent durable outboxes. Only freeze_series reads the sealed labels.
+"""
+
+from .latency.report import receipts
+from .owner_plan import LIMITS, NEXT, Catalog, batch_inputs, compile_plan
+from .pairs import check_groups, digest, exclusive, fingerprint, read, require
+
+WINDOWS = ("a", "b", "c")
+PROTOCOL = {
+    "seed": 30122611,
+    "thresholds": {
+        "pipeline_p95_ms_lt": 3000,
+        "precision_min": 0.95,
+        "recall_min": 0.90,
+    },
+    "releases": list(WINDOWS),
+    "conditions": "three fresh HTTPS/DB runs, one owner at a time, first case included",
+    "case_count": 54,
+    "denominator": "all registered, any missing observation, failure or unresolved output blocks success",
+    "per_window": LIMITS,
+    "uncertainty": "resample nine interface clusters with replacement, percentile interval, 10000 draws",
+}
+
+
+def no_overlap(catalogs, plans):
+    require(len(catalogs) == len(plans) == len(WINDOWS), "BATCH_COUNT")
+    questions = [q for c in catalogs for q in c.questions]
+    cards = [x for c in catalogs for x in c.cards]
+    wires = [w for p in plans for options in p["allow"].values() for w in options]
+    require(
+        len({q.ref for q in questions})
+        == len({fingerprint(q.probe) for q in questions})
+        == 54
+        and len({c.topic for c in cards})
+        == len({c.key for c in cards})
+        == len({fingerprint(c.title) for c in cards})
+        == 54
+        and len({fingerprint(v) for c in catalogs for v in c.interfaces.values()}) == 9
+        and len(set(wires)) == len(wires) == 432,
+        "SERIES_OVERLAP",
+    )
+    check_groups(
+        [
+            {"text": q.probe, "family": name, "groups": [name], "split": name}
+            for name, catalog in zip(("dev", "pilot", "test"), catalogs, strict=True)
+            for q in catalog.questions
+        ]
+    )
+    for p in plans:
+        require(
+            p["history"] == plans[0]["history"]
+            and all(p[k] == v for k, v in LIMITS.items())
+            and p["reserved_max"] <= LIMITS["budget"],
+            "PLAN_DRIFT",
+        )
+
+
+def envelope(catalogs, plans):
+    no_overlap(catalogs, plans)
+    return {
+        "protocol": PROTOCOL,
+        "pins": {w: digest(p) for w, p in zip(WINDOWS, plans, strict=True)},
+        "reserved_max": sum(p["reserved_max"] for p in plans),
+        "budget": len(WINDOWS) * LIMITS["budget"],
+    }
+
+
+def freeze_series():
+    require(
+        not any(
+            (NEXT / k).exists()
+            for k in (
+                "plan.json",
+                "started.json",
+                "closed.json",
+                "series.json",
+                "outbox.sqlite3",
+            )
+        ),
+        "ALREADY_STARTED",
+    )
+    catalogs = []
+    plans = []
+    for wave in WINDOWS:
+        root = NEXT / wave
+        catalog, gold = batch_inputs(root)
+        catalogs.append(catalog)
+        plans.append(compile_plan(catalog, gold))
+    top = envelope(catalogs, plans)
+    for wave, plan in zip(WINDOWS, plans, strict=True):
+        exclusive(NEXT / wave / "plan.json", plan)
+    exclusive(NEXT / "series.json", top)
+    print("series", digest(top), "max micro USD", top["reserved_max"])
+
+
+def verified(pin):
+    top = read(NEXT / "series.json")
+    require(pin == digest(top) and not (NEXT / "plan.json").exists(), "SERIES_CHANGED")
+    plans = [read(NEXT / name / "plan.json") for name in WINDOWS]
+    catalogs = [
+        Catalog(read(NEXT / name / "catalog.json"), expected=p["catalog"])
+        for name, p in zip(WINDOWS, plans, strict=True)
+    ]
+    require(top == envelope(catalogs, plans), "SERIES_CHANGED")
+    return top
+
+
+def require_complete(root, plan):
+    """Never advance through a halt, 429, uncertain send or missing case."""
+    closed = read(root / "closed.json")
+    current = receipts(root, plan["run"])
+    require(
+        closed["adapter"] == "GEMINI"
+        and closed["cases"] == 18
+        and digest(current) == closed["receipts"]
+        and not closed["outbox"]["halt"]
+        and closed["outbox"]["held"] == 0
+        and closed["outbox"]["states"] == {"SUCCEEDED": 54}
+        and len(current)
+        == len(plan["allow"])
+        == len({r["wire"] for r in current})
+        == 54
+        and {r["data"]["id"] + "/" + r["step"] for r in current} == set(plan["allow"])
+        and all(
+            r["state"] == "SUCCEEDED"
+            and r["paid"] is not None
+            and r["data"]["kind"] == "LIVE"
+            and r["wire"] in plan["allow"][r["data"]["id"] + "/" + r["step"]]
+            for r in current
+        ),
+        "PREDECESSOR_INCOMPLETE",
+    )
+
+
+def resolve(pin, wave):
+    require(wave in WINDOWS and not (NEXT / "closed.json").exists(), "CLOSED_COHORT")
+    top = verified(pin)
+    for prev in WINDOWS[: WINDOWS.index(wave)]:
+        root = NEXT / prev
+        require_complete(root, read(root / "plan.json"))
+    return NEXT / wave, top["pins"][wave]
+
+
+if __name__ == "__main__":
+    freeze_series()

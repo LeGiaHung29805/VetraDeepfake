@@ -15,9 +15,8 @@ from ..lite.client import VERSION as LITE_VERSION
 from ..lite.client import price as lite_price
 from ..lite.client import verify_model, wire
 from ..pairs import digest, dump, require
-from ..provider import MODEL as FLASH
-from ..provider import VERSIONS as FLASH_VERSIONS
 from ..provider import (
+    EMBED,
     candidate,
     check_model,
     decode,
@@ -26,6 +25,8 @@ from ..provider import (
     usage,
     wire_id,
 )
+from ..provider import MODEL as FLASH
+from ..provider import VERSIONS as FLASH_VERSIONS
 from .cases import Case
 from .miss import Miss
 
@@ -116,29 +117,39 @@ class Transport:
         before_send=None,
         sent=None,
     ):
-        require(model in VERSIONS, "BAD_MODEL")
+        is_embedding = model == EMBED and body is not None
+        require(model in VERSIONS or is_embedding, "BAD_MODEL")
+        budget = 5 if is_embedding else OBSERVE_SECONDS
+        method = ":embedContent" if is_embedding else ":generateContent"
+        if is_embedding and (type(body) is not bytes or not 0 < len(body) <= 8192):
+            raise ProviderError("INPUT_LIMIT")
         if fresh:
             self.close()
         if self._conn is None:
             self._conn = http.client.HTTPSConnection(
-                HOST, context=self._context, timeout=OBSERVE_SECONDS
+                HOST, context=self._context, timeout=budget
             )
         c = self._conn
         t0 = perf_counter()
         reuse = c.sock is not None
         try:
             if not reuse:
+                c.timeout = budget
                 c.connect()
             opened = perf_counter()
             if deadline is not None and opened >= deadline:
                 raise ProviderError("CONNECT_DEADLINE")
-            c.sock.settimeout(max(0.001, OBSERVE_SECONDS - (opened - t0)))
+            c.sock.settimeout(max(0.001, budget - (opened - t0)))
             url = "/v1beta/models/" + model
             if before_send is not None:
                 before_send()
+            if deadline is not None and perf_counter() >= deadline:
+                raise ProviderError("CONNECT_DEADLINE")
+            if perf_counter() - t0 >= budget:
+                raise ProviderError("TIMEOUT")
             c.request(
                 "GET" if body is None else "POST",
-                url if body is None else url + ":generateContent",
+                url if body is None else url + method,
                 body=body,
                 headers={
                     "x-goog-api-key": self._credential,
@@ -152,9 +163,13 @@ class Transport:
             if reply.status != 200:
                 raise ProviderError(f"HTTP_{reply.status}")
             if c.sock:
-                c.sock.settimeout(max(0.001, OBSERVE_SECONDS - (headers - t0)))
+                c.sock.settimeout(max(0.001, budget - (headers - t0)))
             raw = reply.read(65537)
             end = perf_counter()
+            if len(raw) > 65536:
+                raise ProviderError("RESPONSE_LIMIT")
+            if is_embedding and end - t0 > budget:
+                raise ProviderError("TIMEOUT")
             return raw, {
                 "reuse": reuse,
                 "connect_ms": ms(opened - t0),
@@ -182,7 +197,16 @@ class Transport:
             check_model(model, card)
         return digest(card)
 
+    def embed(self, body, *, deadline=None, before_send=None, sent=None):
+        """Only for the serial, pinned owner batch, on the same origin as Lite."""
+        if not body or os.getenv("VETRA_CONTEXT_LAB") != "1" or os.getenv("CI"):
+            raise ProviderError("LAB_DISABLED")
+        return self._request(
+            EMBED, body, deadline=deadline, before_send=before_send, sent=sent
+        )
+
     def generate(self, model, body, fresh, deadline, *, before_send=None, sent=None):
+        require(model in VERSIONS, "BAD_MODEL")
         return self._request(
             model,
             body,
