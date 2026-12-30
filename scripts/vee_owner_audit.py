@@ -261,7 +261,7 @@ def check_provider(code, case, calls, steps):
     return totals, durations
 
 
-def reconcile(proof=LEGACY, *, details=None):
+def reconcile(proof=LEGACY, *, details=None, selection=None):
     from .vee_context.evidence007 import gate, screen_context, study
     from .vee_context.owner_provider import checked_sources
     from .vee_context.retrieve import cosine
@@ -346,7 +346,14 @@ def reconcile(proof=LEGACY, *, details=None):
         )
         require(all(len(x["context"]["rag"]) > 0 for x in steps), "INCOMPLETE_TRACE")
         proposal = tuple(by_topic[k] for k in record["raw"])
-        _, changed = screen_context.checked(item, dense, proposal)
+        compare = selection or screen_context.checked
+        previous, changed = compare(item, dense, proposal)
+        if selection:
+            require(
+                record["filter_l11"] == previous.reason
+                and record["reason"] == changed.reason,
+                "BAD_COMPARISON",
+            )
         offline = set(changed.topics)
         if offline:
             lines = gate.render(item, changed, item.policy)

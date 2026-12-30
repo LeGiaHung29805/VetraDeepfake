@@ -11,11 +11,13 @@ import math
 import random
 import re
 from collections import Counter, defaultdict
+from dataclasses import dataclass
+from functools import partial
 from hashlib import sha256
 from pathlib import Path
-from unittest.mock import patch
 
 from . import vee_owner_audit as owner
+from .vee_context import owner_plan, owner_reading, owner_series
 from .vee_context.evidence007 import screen_context
 from .vee_context.owner_history import RELEASES as WINDOWS
 from .vee_context.owner_plan import INITIAL as NEXT
@@ -30,20 +32,50 @@ PARTS = ("upload_ms", "open_ms", "worker_ms", "confirm_ms", "finish_ms")
 FULL = "upload_to_finalize_ms"
 
 
-def details(item, dense, proposal, case, calls, changed):
-    # Only the new path after WRONG_STAGE differs from commit 1ea6937.
-    # Do not use filter_q as a proxy. It also predates the operation guard.
-    with patch.object(screen_context, "_title_boundary", return_value=None):
-        _, before = screen_context.checked(item, dense, proposal)
-    require(
-        before.topics == changed.topics
-        or (
-            before.reason == "WRONG_STAGE"
-            and not before.topics
-            and len(changed.topics) == 1
-        ),
-        "UNEXPECTED_CHANGE",
-    )
+@dataclass(frozen=True)
+class Study:
+    root: Path
+    pin: str
+    seal: str
+    groups: tuple[str, ...]
+    seed: int
+    csv_file: Path
+    checksum: str
+    index_tokens: int
+    activity: bool = False
+
+
+FIRST = Study(NEXT, MANIFEST, CLOSURE, WINDOWS, 30122611, OUTPUT, CSV_SHA, 6306)
+CONFIRM = Study(
+    owner_plan.NEXT,
+    "5b662db1552eb818bf56a8a0de40249453a92dbad279ecc19f416b78490c0dae",
+    "1eefe8a4c01b66a6699856c3092ab89fa8b78677c5324da62aa50efa0c9fc35c",
+    owner_series.WINDOWS,
+    30122612,
+    Path("reports/vee-001-l11-confirm.csv"),
+    "526e7c083f9269d9a64ca5edffb93c3bcc0aa00dc4641ce3998b9e703e220761",
+    6640,
+    True,
+)
+
+
+def details(item, dense, proposal, case, calls, changed, *, activity):
+    # L11 added a single branch after WRONG_STAGE in 1ea6937. For every
+    # other reason, the final verdict in that revision and L11 is identical.
+    prior, l11 = screen_context.checked(item, dense, proposal)
+    if activity:
+        before = l11
+    else:
+        before = prior if prior.reason == "WRONG_STAGE" else l11
+        require(
+            before.topics == changed.topics
+            or (
+                before.reason == "WRONG_STAGE"
+                and not before.topics
+                and len(changed.topics) == 1
+            ),
+            "UNEXPECTED_CHANGE",
+        )
     if case["status"] != "FALLBACK":
         refs = {c.key: c.topic for c in item.pool}
         require(
@@ -76,21 +108,21 @@ def details(item, dense, proposal, case, calls, changed):
     }
 
 
-def windows():
-    top = read(NEXT / "series.json")
-    require(digest(top) == MANIFEST, "PLAN_CHANGED")
-    sealed = read(NEXT / "closed.json")
+def windows(study=FIRST):
+    top = read(study.root / "series.json")
+    require(digest(top) == study.pin, "PLAN_CHANGED")
+    sealed = read(study.root / "closed.json")
     require(
-        digest(sealed) == CLOSURE
-        and sealed["pin"] == MANIFEST
-        and read(NEXT / "started.json") == {"pin": MANIFEST},
-        "CLOSURE_CHANGED",
+        digest(sealed) == study.seal
+        and sealed["pin"] == study.pin
+        and read(study.root / "started.json") == {"pin": study.pin},
+        "BAD_CLOSURE",
     )
     rows = []
     billed = 0
     trace_ids = set()
-    for name, seal in zip(WINDOWS, sealed["windows"], strict=True):
-        root = NEXT / name
+    for name, seal in zip(study.groups, sealed["windows"], strict=True):
+        root = study.root / name
         plan = read(root / "plan.json")
         require_complete(root, plan)
         proof = owner.Proof(
@@ -102,7 +134,11 @@ def windows():
             seal,
             name.upper(),
         )
-        part, index_fee = owner.reconcile(proof, details=details)
+        part, index_fee = owner.reconcile(
+            proof,
+            details=partial(details, activity=study.activity),
+            selection=owner_reading.checked if study.activity else None,
+        )
         report = read(root / "overview.json")
         trace_ids.update(r["trace_id"] for r in report["case_traces"])
         require(index_fee % 2 == 0, "INDEX_COST")
@@ -111,6 +147,7 @@ def windows():
         billed += index_fee
         rows.extend(part)
     require(len(trace_ids) == len(rows) == PROTOCOL["case_count"], "DUPLICATE_TRACE")
+    require(billed == study.index_tokens * 2, "INDEX_COST")
     print("index tenths of micro-USD", billed)
     return owner.table(rows)
 
@@ -152,13 +189,13 @@ def p95(rows):
     return owner.percentile([float(r[FULL]) for r in rows], 0.95)
 
 
-def intervals(rows):
+def intervals(rows, study=FIRST):
     clusters = defaultdict(list)
     for r in rows:
         clusters[r["case"][0], r["stage"]].append(r)
     groups = list(clusters.values())
     require(len(groups) == 9 and all(len(g) == 6 for g in groups), "BAD_CLUSTERS")
-    rng = random.Random(30122611)
+    rng = random.Random(study.seed)
     samples = defaultdict(list)
     for _ in range(10000):
         subset = [r for g in rng.choices(groups, k=len(groups)) for r in g]
@@ -173,8 +210,8 @@ def intervals(rows):
     }
 
 
-def validate(rows):
-    expected = [w.upper() + f"{i:02}" for w in WINDOWS for i in range(1, 19)]
+def validate(rows, study=FIRST):
+    expected = [w.upper() + f"{i:02}" for w in study.groups for i in range(1, 19)]
     require([r["case"] for r in rows] == expected, "SAMPLE_CHANGED")
     for r in rows:
         require(
@@ -198,7 +235,7 @@ def validate(rows):
             + 25 * int(r["output_tokens"]),
             "COST_CHANGED",
         )
-    for w in WINDOWS:
+    for w in study.groups:
         for stage in owner.STAGES:
             group = [
                 r
@@ -213,9 +250,9 @@ def validate(rows):
             )
 
 
-def summary(rows):
-    validate(rows)
-    for w in ("A", "B", "C", ""):
+def summary(rows, study=FIRST):
+    validate(rows, study)
+    for w in [*(g.upper() for g in study.groups), ""]:
         batch = [r for r in rows if r["case"].startswith(w)]
         result = score(batch)
         full = [float(r[FULL]) for r in batch]
@@ -232,12 +269,14 @@ def summary(rows):
             "exact",
             sum(int(r["delivered_exact"]) for r in batch),
         )
-    print("pre-L11 offline", score(rows, prior=True))
+    print(
+        "L11 offline" if study.activity else "pre-L11 offline", score(rows, prior=True)
+    )
     print(
         "paired changes",
         [r["case"] for r in rows if r["before_sources"] != r["offline_sources"]],
     )
-    print("cluster 95%", intervals(rows))
+    print("cluster 95%", intervals(rows, study))
     print("reasons", dict(Counter(r["reason"] for r in rows)))
     for field in (
         *PARTS,
@@ -264,6 +303,13 @@ def summary(rows):
     ):
         values = [int(r[field]) for r in rows if r[field] != ""]
         print(field, sum(values), "n", len(values))
+    total = sum(int(r["tenths_micro_usd"]) for r in rows) + 2 * study.index_tokens
+    print(
+        "index tokens",
+        study.index_tokens,
+        "estimated USD including index",
+        total / 10000000,
+    )
     print("exploratory gates", "PASS" if passes(rows) else "FAIL")
 
 
@@ -346,12 +392,16 @@ def main():
         help="Also require original private snapshots",
     )
     args = parser.parse_args()
-    text = OUTPUT.read_text(encoding="utf8")
-    require(sha256(text.encode("utf8")).hexdigest() == CSV_SHA, "PUBLIC_REPORT_CHANGED")
-    if args.receipts:
-        require(text == windows(), "SNAPSHOTS_CHANGED")
     diagnostics()
-    summary(list(csv.DictReader(io.StringIO(text))))
+    for study in (FIRST, CONFIRM):
+        text = study.csv_file.read_text(encoding="utf8")
+        require(
+            sha256(text.encode("utf8")).hexdigest() == study.checksum,
+            "PUBLIC_REPORT_CHANGED",
+        )
+        if args.receipts:
+            require(text == windows(study), "SNAPSHOTS_CHANGED")
+        summary(list(csv.DictReader(io.StringIO(text))), study)
 
 
 if __name__ == "__main__":
