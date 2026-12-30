@@ -6,6 +6,10 @@
 
 Giữ hồ sơ đầu trong P95. FA01 hết 2,675 giây ngoài tra cứu khi CPU toàn máy trung bình 98,8%. Tách thời gian kiểm định dạng, worker và mạng, không suy nguyên nhân chỉ từ CPU. Kiểm ba định dạng độc lập, giới hạn luồng giải mã và chỉ dùng lại metadata sau khi xác minh tệp mẫu. Không dùng lại kết quả giải mã hoặc câu trả lời. Sổ giữ chỗ vẫn tính ba lượt 503 và một lượt chưa có biên nhận. Kiểm ngân sách trong unit test bằng dự phòng của chính bộ thử, gồm cả trường hợp thiếu một micro-USD và trường hợp vừa đủ.
 
+### Đăng xuất khi trang tài khoản còn đọc dữ liệu
+
+Mã `G4_VEE_TIMEOUT_L532` chỉ xác định chỗ tab đầu chờ đăng nhập. Tại máy, khi tab hai nhận lại tiêu điểm giữa lúc nhấn và nhả chuột, lần đọc nền khóa nút và trình duyệt không phát POST. Chưa xác định được chính xác thứ tự sự kiện trên runner. Giữ GET danh sách biên nhận ở trạng thái chờ để kiểm tra. Bản cũ khóa nút, bản sửa cho đăng xuất hủy lượt đọc và bảo vệ lệnh đăng xuất khi đổi trang. Vẫn khóa nút trong lúc ghi hoặc tải lên. Kiểm 204, 401, hai tab ẩn dữ liệu và số lệnh gửi, giữ nguyên thời gian chờ.
+
 ## 30/12/2026 · Tách lỗi chọn nguồn, kiểm căn cứ và độ trễ
 
 [L11 trong lô L](../../reports/vee-001-rag-pipeline.md) bị từ chối dù Dense và Flash-Lite đều chọn đúng. Bỏ dấu quá sớm nối đuôi tên bài với cụm hỏi vị trí. Giữ dấu và ranh giới vế, chỉ đọc lại khi xác nhận được tên trong thẻ và câu chỉ hỏi nơi xem tên người mời. Đo lại bộ lọc trên vector cùng đề xuất đã lưu, giữ nguyên sai số chạy thật.

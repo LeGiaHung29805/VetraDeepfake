@@ -8,6 +8,8 @@
 - Tính lại 20 CSV từ gốc kho bằng `python -B -m scripts.vee_l11_audit`. Thêm `--receipts` tại worktree có sổ riêng khi còn quyền. Bản xem chỉ đọc nằm ở `artifacts/vee-l11/Vee-L11.html` trong worktree Codex. Không đưa sổ, vector hay bản HTML cục bộ vào Git.
 - Đã kiểm tại máy 1.325 ca ngữ cảnh, 82 ca backend trên PostgreSQL 15, build và 23 ca frontend. Kiểm bảng tra cứu tại sáu độ rộng 320–1.440 px. Xem CI theo đúng SHA. Cần rà độc lập thay đổi danh sách kiểm thử theo D10 trước tích hợp. Chưa bật mặc định, chưa triển khai. Lần đánh giá mới cần quyền riêng, đặc biệt cho câu sau khi dừng, tải CPU cao và bộ kín hai người chấm của 007.
 
+[CI lần đầu](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52756571932) qua G1–G3, G4 đạt 10/11. Ca Vee dùng kho đã duyệt hết thời gian chờ tab một trở về đăng nhập. Đã sửa [quản lý phiên](../../frontend/src/shared/workspace.ts) và bổ sung [kiểm thử hai tab](../../frontend/tests/vee-v2.mjs). Tại máy, cả hai chế độ kho đều qua. Kiểm thêm ba lượt lấy lại tiêu điểm giữa nhấn và nhả chuột và hai lượt đổi trang khi chờ đăng xuất. Mỗi lượt nhận đúng một phản hồi 204 và phiên cũ trả 401. Kiểm CI ở SHA mới trước khi tích hợp. Không gửi thêm dữ liệu cho Gemini.
+
 ## 30/12/2026 · Vee V2 tra cứu Gemini trong hồ sơ mẫu
 
 [Hồ sơ L01–L18](../../reports/vee-001-rag-pipeline.md) · [CSV](../../reports/vee-001-rag-pipeline.csv) · `feature/agent-001-rag-pipeline` từ `fix/agent-007-screen-evidence` tại `c601b22`. Agent 001 T038–T040 và 008 T024–T025 đã nối trên localhost. 18/18 hồ sơ chốt, 17/18 đúng nhãn, P95 tra cứu 2,193 giây, upload đến chốt 4,117 giây. Precision từ chối 6/7, Recall 6/6. L11 qua khi kiểm lại bộ lọc ngoại tuyến. Chưa đạt 007, chưa bật cho người dùng, chưa merge.

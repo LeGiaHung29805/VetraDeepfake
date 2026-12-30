@@ -527,9 +527,50 @@ try {
 
   await page.reload()
   await advice().getByText('Đã dừng hỏi thêm.', { exact: true }).waitFor()
-  await second.goto(origin + '/#tai-khoan')
-  await button('Đăng xuất', second).click()
+  // Account navigation starts a refresh. A user can click logout while this
+  // read is pending. Keep the authorized branch blocked until logout completes.
+  const accountReads = new EventEmitter()
+  const readPattern = '**/web/api/v1/deepfake/deletions?limit=20'
+  let releaseAccount
+  const resumeAccount = new Promise((resolve) => {
+    releaseAccount = resolve
+  })
+  if (authorized) {
+    await second.route(readPattern, async (route) => {
+      accountReads.emit('pending', route.request())
+      await resumeAccount
+      await route.abort('aborted')
+    })
+  }
+  const logoutRequests = []
+  const logoutPath = origin + '/api/v1/deepfake/auth/logout'
+  second.on('request', (r) => {
+    if (r.url() === logoutPath && r.method() === 'POST') logoutRequests.push(r)
+  })
+  try {
+    const [pending] = await Promise.all([
+      authorized ? once(accountReads, 'pending', { signal: AbortSignal.timeout(stepTimeout) }) : null,
+      second.goto(origin + '/#tai-khoan'),
+    ])
+    const signOut = button('Đăng xuất', second)
+    await signOut.waitFor()
+    if (pending) {
+      assert.equal(pending[0].method(), 'GET')
+      assert.equal(await signOut.isEnabled(), true)
+    }
+    const [signedOut] = await Promise.all([
+      second.waitForResponse((r) => r.url() === logoutPath && r.request().method() === 'POST'),
+      signOut.click(),
+    ])
+    assert.equal(signedOut.status(), 204)
+    assert.equal(logoutRequests.length, 1)
+  } finally {
+    releaseAccount()
+    if (authorized) await second.unrouteAll({ behavior: 'wait' })
+  }
   await page.getByRole('heading', { name: 'Đăng nhập', exact: true }).waitFor()
+  assert.equal((await context.request.get(origin + '/api/v1/deepfake/auth/me')).status(), 401)
+  await button('Đăng xuất', second).waitFor({ state: 'hidden' })
   assert.equal(await advice().count(), 0)
   assert.equal(await technical.count(), 0)
   assert.equal(writes.filter((r) => r.url().includes('/verify/start')).length, 0)

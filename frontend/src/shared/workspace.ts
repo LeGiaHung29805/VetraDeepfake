@@ -20,13 +20,18 @@ export type WorkspaceCase = Assessment & {
   retention: CaseRetention
 }
 type EraseReceipt = DeletionReceipt
+type WorkspaceOperation = 'command' | 'upload' | 'refresh' | 'logout'
+
+function blocksLogout(kind?: WorkspaceOperation) {
+  return kind !== undefined && kind !== 'refresh'
+}
 
 export function useWorkspace(requestId?: string) {
   const [user, setUser] = useState<User>()
   const [page, setPage] = useState<Page>({ items: [] })
   const [storedItem, setItem] = useState<WorkspaceCase>()
   const item = storedItem?.request_id === requestId ? storedItem : undefined
-  const [busy, setBusy] = useState(false)
+  const [pending, setPending] = useState<WorkspaceOperation>()
   const [checking, setChecking] = useState(true)
   const [error, setError] = useState('')
   const [retryUntil, setRetryUntil] = useState(0)
@@ -46,7 +51,7 @@ export function useWorkspace(requestId?: string) {
   // undefined selects the latest on first load; null keeps a dismissed panel closed.
   const selectedDeletion = useRef<string | null | undefined>(undefined)
   const epoch = useRef(0)
-  const active = useRef<AbortController | null>(null)
+  const active = useRef<{ kind: WorkspaceOperation; controller: AbortController } | null>(null)
   const userRef = useRef<User | undefined>(undefined)
   const requestRef = useRef(requestId)
   requestRef.current = requestId
@@ -59,13 +64,13 @@ export function useWorkspace(requestId?: string) {
   }
   function clear() {
     epoch.current++
-    active.current?.abort()
+    active.current?.controller.abort()
     active.current = null
     userRef.current = undefined
     setUser(undefined)
     setItem(undefined)
     setPage({ items: [] })
-    setBusy(false)
+    setPending(undefined)
     setChecking(false)
     setDeletion(undefined)
     setAdmission(undefined)
@@ -77,14 +82,18 @@ export function useWorkspace(requestId?: string) {
   }
   async function run(
     task: (valid: () => boolean, signal: AbortSignal) => Promise<void>,
-    uploading = false,
+    kind: WorkspaceOperation = 'command',
   ) {
-    active.current?.abort()
+    // A background read can be interrupted by sign-out, never the reverse.
+    if (active.current?.kind === 'logout') return
+    if (kind === 'logout' && blocksLogout(active.current?.kind)) return
+    const uploading = kind === 'upload'
+    active.current?.controller.abort()
     const controller = new AbortController()
-    active.current = controller
+    active.current = { kind, controller }
     const version = ++epoch.current
     const valid = () => version === epoch.current && !controller.signal.aborted
-    setBusy(true)
+    setPending(kind)
     setError('')
     setVeeState(undefined)
     try {
@@ -112,7 +121,7 @@ export function useWorkspace(requestId?: string) {
     } finally {
       if (valid()) {
         active.current = null
-        setBusy(false)
+        setPending(undefined)
         setChecking(false)
       }
     }
@@ -254,15 +263,11 @@ export function useWorkspace(requestId?: string) {
           setDeletion(receipt)
         }
       }
-    })
+    }, 'refresh')
   }, [])
   useEffect(() => {
     refresh()
-    return () => {
-      epoch.current++
-      active.current?.abort()
-    }
-  }, [requestId])
+  }, [requestId, refresh])
   useEffect(() => {
     const events =
       typeof BroadcastChannel === 'function' ? new BroadcastChannel('vetra-session') : null
@@ -282,6 +287,9 @@ export function useWorkspace(requestId?: string) {
     document.addEventListener('visibilitychange', sync)
     const timer = window.setInterval(sync, 30000)
     return () => {
+      epoch.current++
+      active.current?.controller.abort()
+      active.current = null
       events?.close()
       clearInterval(timer)
       window.removeEventListener('focus', sync)
@@ -414,7 +422,7 @@ export function useWorkspace(requestId?: string) {
         clear()
         location.hash = 'kiem-tra'
       }
-    })
+    }, 'logout')
   const openSample = (sample: string) =>
     run(async (valid, signal) => {
       const current = userRef.current
@@ -483,7 +491,7 @@ export function useWorkspace(requestId?: string) {
         setAdmission(undefined)
         location.hash = 'ho-so/' + accepted.request_id
       }
-    }, true)
+    }, 'upload')
   const erase = () =>
     run(async (valid, signal) => {
       const current = userRef.current
@@ -601,7 +609,8 @@ export function useWorkspace(requestId?: string) {
     user,
     page,
     item,
-    busy,
+    busy: pending !== undefined,
+    logoutDisabled: blocksLogout(pending),
     checking,
     error,
     veeState,

@@ -275,7 +275,11 @@ export default function HostedApp() {
                 Xem lịch sử
               </a>
             </div>
-            <button className="danger" disabled={busy} onClick={() => void workspace.logout()}>
+            <button
+              className="danger"
+              disabled={workspace.logoutDisabled}
+              onClick={() => void workspace.logout()}
+            >
               Đăng xuất
             </button>
           </div>
