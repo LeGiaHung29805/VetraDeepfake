@@ -20,6 +20,7 @@ from statistics import median
 
 from . import vee_owner_audit as owner
 from .vee_context import (
+    owner_fields,
     owner_history,
     owner_location,
     owner_plan,
@@ -60,6 +61,7 @@ COMPARISONS = {
     "filter_locations": owner_location.observed,
     "filter_compact": owner_location.verified,
     "filter_verified": owner_location.attested,
+    "filter_attested": owner_fields.checked,
 }
 
 
@@ -118,6 +120,19 @@ VERIFIED = Study(
     "ad1cc27caa3fcc8cfc5af75d2e75a56bbdcc95f6008ae32901d8697ea911c4ac",
     5364,
     "filter_verified",
+)
+
+
+FIELDS = Study(
+    owner_plan.NEXT,
+    "007ba160193ee5a523baf1c16e21e3fb14f403de1a5cea503ef7afcc0c851b58",
+    "b0d44d99baa612fa6ccef8a5f57118a1cb93a58d08f57a0398f78c4293b71cbb",
+    ("ea", "eb", "ec"),
+    30122628,
+    Path("reports/vee-001-l11-inviter.csv"),
+    "b2d617572509991db5e71a3067c11b9e1163333c94ed30205104bcc643d40747",
+    5228,
+    "filter_attested",
 )
 
 
@@ -211,7 +226,14 @@ def windows(study=FIRST):
         trace_ids.update(r["trace_id"] for r in report["case_traces"])
         require(index_fee % 2 == 0, "INDEX_COST")
         totals = read(root / "closed.json")
-        if study is VERIFIED:
+        if study is FIELDS:
+            require(
+                plan["max_output_tokens"] == owner_fields.OUTPUT_LIMIT == 64
+                and plan["reading"] == "SCREEN_LOCATION_V7_INVITER"
+                and all(int(r["output_tokens"]) <= 64 for r in part),
+                "BAD_OUTPUT_LIMIT",
+            )
+        if study in (VERIFIED, FIELDS):
             probes = totals["fixture_metadata"]
             require(
                 probes["misses"] >= 1
@@ -620,6 +642,7 @@ def index_rows():
         owner_history.LIMITED,
         owner_history.OUTAGE,
         owner_history.TIMEOUT,
+        FIELDS,
     ):
         if not isinstance(study, Study):
             stopped = study
@@ -694,7 +717,7 @@ def index_rows():
 
 def check_indexes(private):
     rows = diagnostic_table(
-        "index", "a133872cd9daa2536e711a01e0669e32ab5bf0bfff50848ea6e58a9763e89106"
+        "index", "c95373bfe425632bddba11b556c724e17a3c37816821ef12fa5c1e8078032ef4"
     )
     require(
         [r["group"] for r in rows]
@@ -712,17 +735,20 @@ def check_indexes(private):
             "DA",
             "DB",
             "DC",
+            "EA",
+            "EB",
+            "EC",
         ],
         "INDEX_ORDER",
     )
     require(
         Counter(r["status"] for r in rows)
-        == {"COMPLETE": 22, "HTTP_503": 2, "NOT_STARTED": 9},
+        == {"COMPLETE": 25, "HTTP_503": 2, "NOT_STARTED": 9},
         "INDEX_WINDOWS",
     )
     require(
-        sum(int(r["sent"]) for r in rows) == 401
-        and sum(int(r["succeeded"]) for r in rows) == 399
+        sum(int(r["sent"]) for r in rows) == 455
+        and sum(int(r["succeeded"]) for r in rows) == 453
         and sum(int(r["window_unresolved_micro_usd"]) for r in rows) == 1215,
         "INDEX_LEDGER",
     )
@@ -734,7 +760,7 @@ def check_indexes(private):
     if private:
         require(owner.table(index_rows()) == owner.table(rows), "INDEX_CHANGED")
     print(
-        "Indexing: 399/401, R and CA HTTP 503, S/T/K/N/BB/BC/CB/CC/DC not started. Total rounded incl. hold, micro-USD:",
+        "Indexing: 453/455, R and CA HTTP 503, S/T/K/N/BB/BC/CB/CC/DC not started. Total rounded incl. hold, micro-USD:",
         upper,
     )
 
@@ -933,7 +959,7 @@ def diagnostics():
 def utilization(measured):
     """Check the CPU diagnostic independently of the acceptance gate."""
     load = diagnostic_table(
-        "load", "04bae5823d9277b1c85470786081aaf765f7727ddfcffc5bde86a3ec814504b3"
+        "load", "a1ad3db803167f1dc5b558a0d126f5bfe07ab0a2b5f5818b33c10bce56b1cc08"
     )
     require(
         len(measured) == len(load) == len({r["case"] for r in load}),
@@ -994,7 +1020,7 @@ def main():
     probe_diagnostics()
     check_indexes(args.receipts)
     observed = []
-    for study in (FIRST, CONFIRM, VALIDATION, LOCATIONS, COMPACT, VERIFIED):
+    for study in (FIRST, CONFIRM, VALIDATION, LOCATIONS, COMPACT, VERIFIED, FIELDS):
         text = study.csv_file.read_text(encoding="utf8")
         require(
             sha256(text.encode("utf8")).hexdigest() == study.checksum,
@@ -1005,7 +1031,8 @@ def main():
         data = list(csv.DictReader(io.StringIO(text)))
         summary(data, study)
         observed.extend(data)
-    compare_guards(args.receipts, observed + interrupted)
+    development = [r for r in observed if r["case"][:-2].lower() not in FIELDS.groups]
+    compare_guards(args.receipts, development + interrupted)
     utilization(observed)
 
 

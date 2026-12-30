@@ -115,17 +115,19 @@ T001 và T002 xác định mốc. T003 và T004 có thể làm song song, sau đ
 
 ## Kiểm lại L11 trên dữ liệu mới
 
-- [ ] T041 [RG06] Khóa trước ba nhóm, so sánh quyết định L11 trên cùng đề xuất Gemini mà không gọi lại.
-- [ ] T042 [RG07] Giảm thời gian kiểm định dạng, giải mã tệp mẫu và mở kết nối. Bảo toàn điều kiện dừng, quyền và các đường dự phòng.
-- [ ] T043 [RG08] Đo từ trước upload đến phản hồi chốt trên localhost, đối chiếu 008 và công bố số liệu từng nhóm theo [hợp đồng](contracts/rag-gemini.md).
-- [ ] T044 [RG06–RG08] Tách tên bài học khỏi thuộc tính màn hình, kiểm câu ghép và trạng từ thời gian, giữ nguyên kiểm tra số nguồn và thử lại trên D–F hoàn toàn mới.
-- [ ] T045 [RG06–RG08] Phân biệt “đựng” trong danh từ với “đừng” phủ định, đối chiếu G–I trên cả hồ sơ đủ và thiếu căn cứ.
-- [ ] T046 [RG06–RG08] Chặn yêu cầu đổi thiết lập, phân biệt vị trí tên và cửa sổ với thời điểm xem, kiểm cả lượt trả muộn và đối chiếu U–W.
-- [ ] T047 [RG06–RG08] Rút gọn chỉ dẫn chọn nguồn, chặn nhầm bài ở trường giờ và nơi xem, đo X–Z và đối chiếu mức tải toàn máy.
+- [x] T041 [RG06] Khóa trước ba nhóm, so sánh quyết định L11 trên cùng đề xuất Gemini mà không gọi lại.
+- [x] T042 [RG07] Giảm thời gian kiểm định dạng, giải mã tệp mẫu và mở kết nối. Bảo toàn điều kiện dừng, quyền và các đường dự phòng.
+- [x] T043 [RG08] Đo từ trước upload đến phản hồi chốt trên localhost, đối chiếu 008 và công bố số liệu từng nhóm theo [hợp đồng](contracts/rag-gemini.md).
+- [x] T044 [RG06–RG08] Tách tên bài học khỏi thuộc tính màn hình, kiểm câu ghép và trạng từ thời gian, giữ nguyên kiểm tra số nguồn và thử lại trên D–F hoàn toàn mới.
+- [x] T045 [RG06–RG08] Phân biệt “đựng” trong danh từ với “đừng” phủ định, đối chiếu G–I trên cả hồ sơ đủ và thiếu căn cứ.
+- [x] T046 [RG06–RG08] Chặn yêu cầu đổi thiết lập, phân biệt vị trí tên và cửa sổ với thời điểm xem, kiểm cả lượt trả muộn và đối chiếu U–W.
+- [x] T047 [RG06–RG08] Rút gọn chỉ dẫn chọn nguồn, chặn nhầm bài ở trường giờ và nơi xem, đo X–Z và đối chiếu mức tải toàn máy.
 - [ ] T048 [RG06–RG08] Kiểm lại tên người mời và yêu cầu xem mức loa, giảm chi phí kiểm định dạng tệp mẫu, đo R–T mới từ upload đến chốt. **Dừng khi lập chỉ mục** do HTTP 503 ở lượt thứ tư. Không có số đo R–T, giữ việc này mở trong lịch sử và cấm phát lại.
 - [ ] T049 [RG06–RG08] Cách ly cả R–T và kiểm bản xử lý T048 trên J, K, N mới. Giữ mọi ca trong mẫu, đối chiếu lỗi, chi phí và 008. **Dừng sau J** do một lượt chọn trả 503. K, N chưa phát và đã khóa.
 - [x] T050 [RG06–RG08] Xác minh động từ trong tiêu đề, sửa cách hiểu J16 và gợi ý J12, kiểm nghiệm độc lập trên AA–AC sau khi khóa hai đợt lỗi. [AA–AC](../../../../reports/vee-001-l11-verified.csv) đạt 51/54, Precision 92,86%, Recall 96,30%, P95 2,223 giây.
 - [ ] T051 [RG06–RG08] Sửa AB10, AC03, kiểm gợi ý AC10, chặn lẫn thao tác với tra vị trí và đo BA–BC mới. **Dừng sau BA**, hai lượt không hoàn tất. [18 hồ sơ BA](../../../../reports/vee-001-l11-limited.csv) đã chốt, BB và BC chưa gửi.
 - [ ] T052 [RG06–RG08] Kiểm nghiệm giới hạn 64 token với dữ liệu đầu vào rút gọn trên CA–CC, đo 54 hồ sơ và đối chiếu dashboard 008. **Dừng ở lượt nhúng đầu CA** do HTTP 503, chưa có hồ sơ.
 - [ ] T053 [RG06–RG08] Giữ cấu hình đã chốt, kiểm độc lập trên DA–DC và đối chiếu đầy đủ chi phí, trace và dashboard 008. **Dừng tại DB05**, [23 hồ sơ đã chốt](../../../../reports/vee-001-l11-timeout.csv). Giữ nguyên lỗi nhúng chưa có biên nhận và khóa 31 hồ sơ chưa phát.
-- [ ] T054 [RG06–RG08] Ràng buộc câu hỏi một trường trước khi chọn nguồn, tối ưu kiểm định dạng và kiểm thử EA–EC trên 54 hồ sơ mới theo hạn mức đã duyệt. Đối chiếu các lần chốt, nguồn, dự phòng, sổ gọi và 008.
+- [x] T054 [RG06–RG08] Ràng buộc câu hỏi một trường trước khi chọn nguồn, tối ưu kiểm định dạng và kiểm thử EA–EC trên 54 hồ sơ mới theo hạn mức đã duyệt. Đối chiếu các lần chốt, nguồn, dự phòng, sổ gọi và 008.
+
+[Bảng kiểm T041–T054 và biên nhận](../../../../reports/vee-001-l11-latency.md). EA–EC đã đo đủ 54 hồ sơ, đúng 9/9 câu gần L11. P95 2.023,598 ms, Precision từ chối 27/30 và Recall 27/27. Chưa đạt RG08. Giữ riêng T048, T049 và T051–T053 vì năm đợt đó không hoàn tất. Không phát lại.
