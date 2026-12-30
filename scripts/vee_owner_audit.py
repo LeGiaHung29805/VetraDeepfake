@@ -383,9 +383,7 @@ def reconcile(
             )
         # A new experiment may add timings or an offline comparator, never labels.
         more = (
-            details(item, dense, proposal, case, calls, changed)
-            if details is not None
-            else {}
+            details(item, case, calls, previous, changed) if details is not None else {}
         )
         # Freeze predictions before looking at the author labels.
         output.append(

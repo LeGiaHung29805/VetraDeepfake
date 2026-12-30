@@ -17,8 +17,7 @@ from hashlib import sha256
 from pathlib import Path
 
 from . import vee_owner_audit as owner
-from .vee_context import owner_plan, owner_reading
-from .vee_context.evidence007 import screen_context
+from .vee_context import owner_location, owner_plan, owner_reading
 from .vee_context.owner_history import RELEASES as WINDOWS
 from .vee_context.owner_plan import INITIAL as NEXT
 from .vee_context.owner_series import PROTOCOL, require_complete
@@ -42,8 +41,15 @@ class Study:
     csv_file: Path
     checksum: str
     index_tokens: int
-    activity: bool = False
-    containers: bool = False
+    comparison: str | None = None
+
+
+COMPARISONS = {
+    None: None,
+    "filter_l11": owner_reading.checked,
+    "filter_activity": owner_reading.current,
+    "filter_containers": owner_location.checked,
+}
 
 
 FIRST = Study(NEXT, MANIFEST, CLOSURE, WINDOWS, 30122611, OUTPUT, CSV_SHA, 6306)
@@ -56,7 +62,7 @@ CONFIRM = Study(
     Path("reports/vee-001-l11-confirm.csv"),
     "526e7c083f9269d9a64ca5edffb93c3bcc0aa00dc4641ce3998b9e703e220761",
     6640,
-    True,
+    "filter_l11",
 )
 VALIDATION = Study(
     owner_plan.VALIDATED,
@@ -67,8 +73,18 @@ VALIDATION = Study(
     Path("reports/vee-001-l11-validation.csv"),
     "7a5dce3bdf58630317c1f296ffca8b7344c7d47296d5f3326f109679bcb58721",
     6438,
-    True,
-    True,
+    "filter_activity",
+)
+LOCATIONS = Study(
+    owner_plan.NEXT,
+    "9e51c12928d1be6d99b11c2944709ae2c6b7abb51844c8f4adf57ecdb39a9515",
+    "abc5a2e76356b8065f0749c417845e6f36cb78524e796d7fb95991edcd74493a",
+    ("u", "v", "w"),
+    30122614,
+    Path("reports/vee-001-l11-locations.csv"),
+    "c20c9e0dba41c1a3d9ce18ec79bc2ad68360dd611ad736611544fcb88829b85c",
+    5878,
+    "filter_containers",
 )
 
 
@@ -79,16 +95,12 @@ def name_boundary(probe):
     )
 
 
-def details(item, dense, proposal, case, calls, changed, *, activity, containers):
-    # L11 added a single branch after WRONG_STAGE in 1ea6937. For every
-    # other reason, the final verdict in that revision and L11 is identical.
-    prior, l11 = screen_context.checked(item, dense, proposal)
-    if containers:
-        _, before = owner_reading.checked(item, dense, proposal)
-    elif activity:
-        before = l11
-    else:
-        before = prior if prior.reason == "WRONG_STAGE" else l11
+def details(item, case, calls, previous, changed, *, original_l11):
+    before = previous
+    if original_l11:
+        # L11 added just one branch after WRONG_STAGE. All other
+        # proposals keep the decision of the frozen revision.
+        before = previous if previous.reason == "WRONG_STAGE" else changed
         require(
             before.topics == changed.topics
             or (
@@ -158,15 +170,9 @@ def windows(study=FIRST):
         )
         part, index_fee = owner.reconcile(
             proof,
-            details=partial(
-                details, activity=study.activity, containers=study.containers
-            ),
-            selection=owner_reading.current
-            if study.containers
-            else owner_reading.checked
-            if study.activity
-            else None,
-            comparison_key="filter_activity" if study.containers else "filter_l11",
+            details=partial(details, original_l11=study.comparison is None),
+            selection=COMPARISONS[study.comparison],
+            comparison_key=study.comparison,
         )
         report = read(root / "overview.json")
         trace_ids.update(r["trace_id"] for r in report["case_traces"])
@@ -299,11 +305,7 @@ def summary(rows, study=FIRST):
             sum(int(r["delivered_exact"]) for r in batch),
         )
     print(
-        "activity offline"
-        if study.containers
-        else "L11 offline"
-        if study.activity
-        else "pre-L11 offline",
+        study.comparison or "pre-L11 offline",
         score(rows, prior=True),
     )
     print(
@@ -427,7 +429,7 @@ def main():
     )
     args = parser.parse_args()
     diagnostics()
-    for study in (FIRST, CONFIRM, VALIDATION):
+    for study in (FIRST, CONFIRM, VALIDATION, LOCATIONS):
         text = study.csv_file.read_text(encoding="utf8")
         require(
             sha256(text.encode("utf8")).hexdigest() == study.checksum,
