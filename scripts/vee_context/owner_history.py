@@ -6,7 +6,7 @@ from .pairs import check_groups, digest, fingerprint, read, require
 MANIFEST = "c751e320f905aa05d36210a8a814653511d426b864ab74e64dfcbff412fbb5da"
 CLOSURE = "cda7933a134ee221be001f2d5e00db52a1e8dbcf03e75205e9fd786ddf7f06e4"
 # Per-call rounding, including full holds on both HTTP 503 responses.
-SPENT = 69437
+SPENT = 71633
 RELEASES = ("a", "b", "c")
 CONFIRM_GROUPS = ("d", "e", "f")
 CONFIRM_PIN = "5b662db1552eb818bf56a8a0de40249453a92dbad279ecc19f416b78490c0dae"
@@ -29,6 +29,9 @@ PARTIAL = ("measured", PARTIAL_PIN, PARTIAL_SEAL, ("j", "k", "n"))
 ATTESTED_GROUPS = ("aa", "ab", "ac")
 ATTESTED_PIN = "860ea2b4f13e76d42427a62cc31c157bc433601d0246e9d021f84378a24870fe"
 ATTESTED_SEAL = "4027f77ebc6f3af94490dfab3a9b604eebc164c207c1cc5e9e5905814e7eb00c"
+LIMIT_PIN = "cbb6d79e58e196f8394b2e123118d160a6b20ad7ece5b275e63dfc4cbef525b4"
+LIMIT_SEAL = "46a007d12dbdc6bd154b870597c89accba8dfafba53b8b13d77388908ac6cd61"
+LIMITED = ("fields", LIMIT_PIN, LIMIT_SEAL, ("ba", "bb", "bc"))
 STUDIES = (
     ("next", MANIFEST, CLOSURE, RELEASES),
     ("confirmation", CONFIRM_PIN, CONFIRM_SEAL, CONFIRM_GROUPS),
@@ -38,6 +41,7 @@ STUDIES = (
     STOPPED,
     PARTIAL,
     ("attested", ATTESTED_PIN, ATTESTED_SEAL, ATTESTED_GROUPS),
+    LIMITED,
 )
 
 
@@ -60,7 +64,7 @@ def _stopped(root, pin, seal_hash, groups):
         folder = root / wave
         plan = read(folder / "plan.json")
         require(digest(plan) == top["pins"][wave], "STOPPED_CHANGED")
-        partial = i == 0 and pin == PARTIAL_PIN
+        partial = i == 0 and pin in {PARTIAL_PIN, LIMIT_PIN}
         ledger = []
         if not partial:
             require(
@@ -78,12 +82,25 @@ def _stopped(root, pin, seal_hash, groups):
                 and digest(ledger) == closed["receipts"]
                 and closed["cases"] == 18
                 and len(ledger) == 54
-                and len(failed) == 1
-                and failed[0]["step"] == "G3"
-                and failed[0]["data"]["error"] == "HTTP_503"
-                and failed[0]["state"] == "REJECTED"
-                and failed[0]["paid"] is None
-                and failed[0]["hold"] == closed["outbox"]["held"] > 0,
+                and all(r["step"] == "G3" and r["state"] == "REJECTED" for r in failed)
+                and (
+                    (
+                        pin == PARTIAL_PIN
+                        and len(failed) == 1
+                        and failed[0]["data"]["error"] == "HTTP_503"
+                        and failed[0]["paid"] is None
+                        and failed[0]["hold"] == closed["outbox"]["held"] > 0
+                    )
+                    or (
+                        pin == LIMIT_PIN
+                        and len(failed) == 2
+                        and all(
+                            r["data"]["error"] == "INCOMPLETE" and r["paid"] is not None
+                            for r in failed
+                        )
+                        and closed["outbox"]["held"] == 0
+                    )
+                ),
                 "STOPPED_CHANGED",
             )
         elif i == 0:
@@ -166,7 +183,7 @@ def extend(root, catalog, previous, history):
     spent = 0
     sent_count = 0
     for name, pin, seal, groups in STUDIES:
-        interruptions = {STOPPED_PIN: 4, PARTIAL_PIN: 54}
+        interruptions = {STOPPED_PIN: 4, PARTIAL_PIN: 54, LIMIT_PIN: 54}
         fetch = _stopped if pin in interruptions else _archive
         sent_count += interruptions.get(pin, 162)
         for old, plan, ledger in fetch(root / name, pin, seal, groups):

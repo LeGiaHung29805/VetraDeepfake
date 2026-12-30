@@ -195,8 +195,8 @@ def verify_order(case, steps):
         require(
             not case["sources"]
             and phases == prefix + ["SELECT", "EVIDENCE", "RESPONSE"]
-            and [s["reason"] for s in steps[-3:]]
-            == ["RAG_PROVIDER", "RAG_PROVIDER", "RAG_FALLBACK"]
+            and steps[-3]["reason"] in {"RAG_PROVIDER", "RAG_MALFORMED"}
+            and [s["reason"] for s in steps[-2:]] == ["RAG_PROVIDER", "RAG_FALLBACK"]
             and all(s["context"]["rag"]["sources"] == 0 for s in steps[-2:]),
             "UNVERIFIED_FAILURE",
         )

@@ -125,4 +125,5 @@ T001 và T002 xác định mốc. T003 và T004 có thể làm song song, sau đ
 - [ ] T048 [RG06–RG08] Kiểm lại tên người mời và yêu cầu xem mức loa, giảm chi phí kiểm định dạng tệp mẫu, đo R–T mới từ upload đến chốt. **Dừng khi lập chỉ mục** do HTTP 503 ở lượt thứ tư. Không có số đo R–T, giữ việc này mở trong lịch sử và cấm phát lại.
 - [ ] T049 [RG06–RG08] Cách ly cả R–T và kiểm bản xử lý T048 trên J, K, N mới. Giữ mọi ca trong mẫu, đối chiếu lỗi, chi phí và 008. **Dừng sau J** do một lượt chọn trả 503. K, N chưa phát và đã khóa.
 - [x] T050 [RG06–RG08] Xác minh động từ trong tiêu đề, sửa cách hiểu J16 và gợi ý J12, kiểm nghiệm độc lập trên AA–AC sau khi khóa hai đợt lỗi. [AA–AC](../../../../reports/vee-001-l11-verified.csv) đạt 51/54, Precision 92,86%, Recall 96,30%, P95 2,223 giây.
-- [ ] T051 [RG06–RG08] Sửa AB10, AC03, kiểm gợi ý AC10, chặn lẫn thao tác với tra vị trí và đo BA–BC mới.
+- [ ] T051 [RG06–RG08] Sửa AB10, AC03, kiểm gợi ý AC10, chặn lẫn thao tác với tra vị trí và đo BA–BC mới. **Dừng sau BA**, hai lượt không hoàn tất. [18 hồ sơ BA](../../../../reports/vee-001-l11-limited.csv) đã chốt, BB và BC chưa gửi.
+- [ ] T052 [RG06–RG08] Kiểm nghiệm giới hạn 64 token với dữ liệu đầu vào rút gọn trên CA–CC, đo 54 hồ sơ và đối chiếu dashboard 008.

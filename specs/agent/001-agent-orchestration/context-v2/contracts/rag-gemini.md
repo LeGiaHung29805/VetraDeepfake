@@ -224,3 +224,9 @@ AA–AC đạt thời gian và Recall, thiếu Precision. Sau AB10 kiểm tên h
 Chỉ trong bộ thực hành này, giới hạn phản hồi JSON chọn thẻ ở 32 token. Trong 341 lượt đã có số đo, mức cao nhất là 24. Giữ nguyên lược đồ, năm thẻ, câu hỏi, giới hạn thời gian, thẩm quyền và cách tính giá. Dự phòng đủ 32 token ra mỗi lượt cộng số byte yêu cầu và 256 token đệm đầu vào. Nếu bị cắt hoặc không hợp lệ, dùng dự phòng và tính lỗi.
 
 Khóa BA–BC tại `artifacts/vee-bridge001/fields`, seed `30122619`. Giữ RG06–RG08 trên 54 hồ sơ mới gồm chín giao diện, 27 câu cần từ chối và chín câu gần L11. Loại 7.040 lượt đã phát, 2.426 phương án chưa gửi và 5.571 chuỗi so trùng. Dự phòng tối đa 48.075 micro-USD trong 50.563 micro-USD còn lại. Không dùng lại lượt cũ, không bỏ lỗi hoặc thay nhóm.
+
+### Giữ đủ đầu ra và kiểm lại trên CA–CC
+
+BA chốt đủ 18 hồ sơ, BA03 và BA13 nhận INCOMPLETE và trả dự phòng. Giữ sổ kể cả phí hai lượt này. Không phát BB, BC. Không coi 16/18 là đủ và không quy nguyên nhân chỉ cho giới hạn token. Khôi phục 64 token cho JSON, rút gọn đầu vào thành giai đoạn, câu hỏi, bảng mã → tiêu đề và gợi ý. Giữ nguyên mã, quyền, toàn bộ năm tiêu đề, câu hỏi và thời hạn. Không đổi bộ lọc sau BA.
+
+CA–CC dùng `artifacts/vee-bridge001/concise`, seed `30122620`, chín giao diện và 54 câu theo RG06–RG08. Loại 7.094 lượt đã phát, 2.804 phương án đã khóa chưa gửi, 5.625 chuỗi so trùng. Dự phòng tối đa 46.738 micro-USD trong 48.367 micro-USD còn lại của trần 120.000 micro-USD. Dùng thẻ và câu hỏi mới hoàn toàn, báo riêng từng đợt, không phát lại bất kỳ phiên AI nào.

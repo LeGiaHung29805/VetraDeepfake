@@ -67,7 +67,7 @@ def test_full_field_on_verified_screen(field, stage):
     options = study.refs([c for c in item.pool if c.aspect != "origin"])
     msg = json.loads(owner_fields.message(item, options))
     cfg = msg["generationConfig"]
-    assert cfg["maxOutputTokens"] == owner_fields.OUTPUT_LIMIT == 32
+    assert cfg["maxOutputTokens"] == owner_fields.OUTPUT_LIMIT == 64
     assert cfg["responseJsonSchema"]["properties"]["ids"]["items"]["enum"] == sorted(
         options
     )
@@ -75,6 +75,12 @@ def test_full_field_on_verified_screen(field, stage):
     assert data["question"] == item.row.probe
     assert {options[k].aspect for k in data["subjects"]} == {field}
     assert len(data["sources"]) == len(options) == 5
+    assert data["sources"] == {k: c.title for k, c in options.items()}
+    assert data["stage"] == owner_fields._STAGE[stage]
+    assert set(data) == {"question", "sources", "stage", "subjects"}
+    assert len(owner_fields.message(item, options)) < len(
+        owner_location.lookup_message(item, options)
+    )
     missing = study.refs([c for c in item.pool if c.aspect != field])
     assert owner_fields.hints(item, missing) == {}
 
@@ -131,3 +137,41 @@ def test_coordinated_request_is_not_a_single_title():
     assert owner_fields.visible_field(item) is None
     assert not owner_fields._unbound_audience(item, None)
     assert not check(item, ["recipient"]).topics
+
+
+def test_incomplete_output_cannot_be_misread_as_a_late_selection():
+    from scripts.vee_owner_audit import verify_order
+
+    case = {"reason": "UNAVAILABLE", "status": "FALLBACK", "sources": []}
+    phases = [
+        "GATE",
+        "EMBED",
+        "EMBED",
+        "EMBED",
+        "DENSE",
+        "SELECT",
+        "SELECT",
+        "SELECT",
+        "EVIDENCE",
+        "RESPONSE",
+    ]
+    reasons = [
+        "RAG_ALLOWED",
+        "RESERVED",
+        "DISPATCHED",
+        "RECORDED",
+        "RAG_RETRIEVED",
+        "RESERVED",
+        "DISPATCHED",
+        "RAG_MALFORMED",
+        "RAG_PROVIDER",
+        "RAG_FALLBACK",
+    ]
+    steps = [
+        {"reason": r, "context": {"rag": {"phase": p, "sources": 0}}}
+        for p, r in zip(phases, reasons, strict=True)
+    ]
+    verify_order(case, steps)
+    steps[-3]["reason"] = "RAG_LATE"
+    with pytest.raises(ValueError, match="UNVERIFIED_FAILURE"):
+        verify_order(case, steps)
