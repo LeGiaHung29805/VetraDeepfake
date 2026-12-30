@@ -124,7 +124,7 @@ VERIFIED = Study(
 
 
 FIELDS = Study(
-    owner_plan.NEXT,
+    owner_plan.INVITER,
     "007ba160193ee5a523baf1c16e21e3fb14f403de1a5cea503ef7afcc0c851b58",
     "b0d44d99baa612fa6ccef8a5f57118a1cb93a58d08f57a0398f78c4293b71cbb",
     ("ea", "eb", "ec"),

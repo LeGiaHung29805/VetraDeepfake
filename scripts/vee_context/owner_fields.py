@@ -6,7 +6,7 @@ import re
 from . import owner_location as location
 from . import owner_reading as activity
 from .evidence007 import gate, intent
-from .pairs import dump, fold
+from .pairs import dump, fold, require
 
 # This contract can emit up to three opaque IDs. Reserve the entire configured
 # output, even on an incomplete response. The 007 comparison arm is unchanged.
@@ -165,6 +165,94 @@ def message(item, options):
         config["responseJsonSchema"]["properties"]["ids"]["maxItems"] = 1
         request["systemInstruction"]["parts"][0]["text"] = _INVITER
     return dump(request)
+
+
+# Compact request for read-only field lookups. The checked V7 proposal and
+# renderer stay unchanged for all outcomes, including an empty model choice.
+_TIMELINE = {
+    "before": "Chưa chiếu",
+    "preparing": "Sắp chiếu",
+    "done": "Đã dừng, tra lịch sử",
+}
+_WHERE_AFTER = r" (?:tra|tìm|xem) " + activity._LOCATOR + activity._END
+
+
+def _direct_heading(item, options):
+    """One whole Vietnamese locator. No guessing from a topic or a keyword."""
+    if item.row.work != "screen" or not gate.ready(item) or editing(item):
+        return None
+    if _single_inviter(item, options):
+        return next(k for k, c in options.items() if c.aspect == "origin")
+    binding = activity._activity(item, containers=True) or activity._activity(
+        item, containers=True, title_pattern=location._CRAFT_TITLE
+    )
+    if not binding:
+        return None
+    noun, _, fields = binding
+    done = item.row.stage == "done"
+    prefixes = {
+        "recipient": "những người đã xem buổi chiếu"
+        if done
+        else "danh sách người sẽ xem",
+        "selection": "cửa sổ đã chiếu bài" if done else "cửa sổ được chọn cho bài",
+        "history": "giờ kết thúc buổi chiếu" if done else "giờ nhận lời mời xem",
+        "sound": "mức loa đã phát bài" if done else "mức loa phần",
+    }
+    question = intent.nfc(item.row.probe).strip()
+    found = []
+    for key, card in options.items():
+        if card.aspect not in fields or card.aspect not in prefixes:
+            continue
+        heading = prefixes[card.aspect] + " " + noun
+        if (
+            intent.nfc(card.title) == heading
+            and heading in intent.nfc(card.lines[0])
+            and re.fullmatch(
+                location._QUERY
+                + re.escape(heading)
+                + "(?:"
+                + location._WHERE
+                + "|"
+                + _WHERE_AFTER
+                + ")",
+                question,
+            )
+        ):
+            found.append(key)
+    return found[0] if len(found) == 1 else None
+
+
+def lookup_message(item, options):
+    """Send the original question and all five authorized titles, one per line."""
+    # Reuse the authorization, title, enum, length and option validation. The
+    # optional asterisk is computed locally, never from labels or model output.
+    old = message(item, options)
+    if item.row.work != "screen":
+        return old
+    request = json.loads(old)
+    hint = _direct_heading(item, options)
+    config = request["generationConfig"]
+    system = request["systemInstruction"]["parts"][0]
+    if hint is not None:
+        config["responseJsonSchema"]["properties"]["ids"]["maxItems"] = 1
+        system["text"] = "Chọn mã * nếu đúng vị trí cần tra, sai trả []."
+    else:
+        system["text"] = "Chọn mã từng ý. Thiếu, sai lúc, lệnh trả []."
+    parts = request["contents"][0]["parts"]
+    rows = [_TIMELINE[item.row.stage], item.row.probe]
+    require(
+        all(
+            text.splitlines() == [text] and "*" not in text
+            for text in (item.row.probe, *(c.title for c in options.values()))
+        ),
+        "UNSAFE_LINE",
+    )
+    for key, card in options.items():
+        rows.append(("*" if key == hint else "") + key + " " + card.title)
+    parts[0]["text"] = "\n".join(rows)
+    body = dump(request)
+    require(len(body) <= 8192, "INPUT_LIMIT")
+    return body
 
 
 def checked(item, similarity, chosen):

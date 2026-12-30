@@ -134,7 +134,7 @@ class SourceIndex(Runner):
 class Observed(Runner):
     """Reuse the same sealed Dense, selection and citation gates as 007."""
 
-    selection_message = staticmethod(owner_fields.message)
+    selection_message = staticmethod(owner_fields.lookup_message)
     check_selection = staticmethod(owner_fields.checked)
     comparison_key = "filter_attested"
 

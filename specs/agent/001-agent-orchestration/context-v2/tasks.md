@@ -131,3 +131,5 @@ T001 và T002 xác định mốc. T003 và T004 có thể làm song song, sau đ
 - [x] T054 [RG06–RG08] Ràng buộc câu hỏi một trường trước khi chọn nguồn, tối ưu kiểm định dạng và kiểm thử EA–EC trên 54 hồ sơ mới theo hạn mức đã duyệt. Đối chiếu các lần chốt, nguồn, dự phòng, sổ gọi và 008.
 
 [Bảng kiểm T041–T054 và biên nhận](../../../../reports/vee-001-l11-latency.md). EA–EC đã đo đủ 54 hồ sơ, đúng 9/9 câu gần L11. P95 2.023,598 ms, Precision từ chối 27/30 và Recall 27/27. Chưa đạt RG08. Giữ riêng T048, T049 và T051–T053 vì năm đợt đó không hoàn tất. Không phát lại.
+
+- [ ] T055 [RG06–RG08] Kiểm câu hỏi tra lịch sử sau khi dừng, giữ nhánh không có nguồn và kiểm chứng FA–FC mới bằng Gemini thật tới chốt, đối chiếu 008 và chi phí.
