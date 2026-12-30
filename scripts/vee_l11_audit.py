@@ -12,13 +12,15 @@ import random
 import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from datetime import datetime
 from functools import partial
 from hashlib import sha256
 from pathlib import Path
 from statistics import median
 
 from . import vee_owner_audit as owner
-from .vee_context import owner_location, owner_plan, owner_reading
+from .vee_context import owner_history, owner_location, owner_plan, owner_reading
+from .vee_context.latency.report import receipts
 from .vee_context.owner_history import RELEASES as WINDOWS
 from .vee_context.owner_plan import INITIAL as NEXT
 from .vee_context.owner_series import PROTOCOL, require_complete
@@ -51,6 +53,8 @@ COMPARISONS = {
     "filter_activity": owner_reading.current,
     "filter_containers": owner_location.checked,
     "filter_locations": owner_location.observed,
+    "filter_compact": owner_location.verified,
+    "filter_verified": owner_location.attested,
 }
 
 
@@ -98,6 +102,17 @@ COMPACT = Study(
     "682fd59ffa60a7c9287963df51b4e4fc3baa4b8a1e36a238bd5862d19118b029",
     5914,
     "filter_locations",
+)
+VERIFIED = Study(
+    owner_plan.NEXT,
+    "860ea2b4f13e76d42427a62cc31c157bc433601d0246e9d021f84378a24870fe",
+    "4027f77ebc6f3af94490dfab3a9b604eebc164c207c1cc5e9e5905814e7eb00c",
+    ("aa", "ab", "ac"),
+    30122618,
+    Path("reports/vee-001-l11-verified.csv"),
+    "ad1cc27caa3fcc8cfc5af75d2e75a56bbdcc95f6008ae32901d8697ea911c4ac",
+    5364,
+    "filter_verified",
 )
 
 
@@ -191,6 +206,14 @@ def windows(study=FIRST):
         trace_ids.update(r["trace_id"] for r in report["case_traces"])
         require(index_fee % 2 == 0, "INDEX_COST")
         totals = read(root / "closed.json")
+        if study is VERIFIED:
+            probes = totals["fixture_metadata"]
+            require(
+                probes["misses"] >= 1
+                and probes["misses"] + probes["hits"] == len(part),
+                "MISSING_PROBE",
+            )
+            print("fixture metadata", probes)
         print(name, "index tokens", index_fee // 2, "HTTP requests", totals["requests"])
         billed += index_fee
         rows.extend(part)
@@ -240,7 +263,7 @@ def p95(rows):
 def intervals(rows, study=FIRST):
     clusters = defaultdict(list)
     for r in rows:
-        clusters[r["case"][0], r["stage"]].append(r)
+        clusters[r["case"][:-2], r["stage"]].append(r)
     groups = list(clusters.values())
     require(len(groups) == 9 and all(len(g) == 6 for g in groups), "BAD_CLUSTERS")
     rng = random.Random(study.seed)
@@ -383,6 +406,215 @@ def diagnostic_table(name, expected):
     return list(csv.DictReader(io.StringIO(raw)))
 
 
+def partial_rows():
+    """Account for J including the failed call. No score for unused K or N."""
+    root = owner_plan.PARTIAL
+    _, pin, seal, groups = owner_history.PARTIAL
+    archives = list(owner_history._stopped(root, pin, seal, groups))
+    _, plan, ledger = archives[0]
+    proof = owner.Proof(
+        root / "j", digest(plan), plan["catalog"], plan["gold"], plan["run"], seal, "J"
+    )
+    catalog, calls, overview, closed = owner.sealed(proof)
+    rag = overview["vee"]["rag"]
+    require(closed["outbox"]["held"] == 774 and len(ledger) == 54, "PARTIAL_CHANGED")
+    snapshots = []
+    rows = []
+    for i, q in enumerate(catalog.questions, 1):
+        case = read(proof.root / "cases" / (q.ref + ".json"))
+        raw = read(proof.root / "http" / (q.ref + ".json"))
+        require(
+            case["code"] == q.ref
+            and case["stage"] == q.view_id
+            and all(case[k] == v for k, v in raw.items()),
+            "HTTP_CHANGED",
+        )
+        bill, _ = owner.check_provider(q.ref, case, calls, owner.steps_for(case))
+        generation = calls[q.ref, "G3"]
+        if generation["state"] == "REJECTED":
+            require(
+                case["reason"] == "UNAVAILABLE" and bill["unmetered"] == 1,
+                "MISSING_REJECTION",
+            )
+        else:
+            require(
+                case["reason"] != "UNAVAILABLE" and bill["unmetered"] == 0,
+                "UNEXPECTED_FAILURE",
+            )
+        item = catalog.item(q.view_id, q.ref)
+        topics = {card.key: card.topic for card in item.pool}
+        shown = {topics[k] for k in case["sources"]}
+        require(shown <= set(generation["data"].get("proposal", [])), "INVENTED_SOURCE")
+        index = {
+            "case": f"J{i:02}",
+            "stage": q.view_id,
+            "boundary": int(name_boundary(q.probe)),
+            "decision": case["status"],
+            "reason": generation["data"].get("error", case["reason"]),
+            "sources": len(shown),
+            **case["parts"],
+            "client_ms": case["client_ms"],
+            FULL: case["through_finalize_ms"],
+            "embed_ms": calls[q.ref, "EMB"]["data"]["elapsed_ms"],
+            "select_ms": generation["data"]["elapsed_ms"],
+            "unmetered": bill["unmetered"],
+            "tenths_micro_usd": bill["tenths_micro_usd"],
+        }
+        rows.append((index, q.ref, shown))
+        snapshots.append(case)
+    owner.project(snapshots, rag)
+    require(
+        rag["attempts"] == rag["cases"] == overview["vee"]["finalizations"] == 18
+        and rag["test_calls"] == 0
+        and rag["unmetered"] == 1
+        and rag["provider_calls"] == 36
+        and rag["fallback"] == 6
+        and rag["tenths_micro_usd"] == sum(r["tenths_micro_usd"] for r, _, _ in rows)
+        and {c["trace"]["trace_id"] for c in snapshots}
+        == {c["trace_id"] for c in overview["case_traces"]},
+        "PARTIAL_GAP",
+    )
+    labels = read(proof.root / "referee" / "gold.json")
+    require(digest(labels) == proof.labels, "LABEL_DRIFT")
+    return [
+        row
+        | {
+            "expected_sources": len(labels[code]),
+            "delivered_exact": int(
+                row["decision"] != "FALLBACK" and shown == set(labels[code])
+            ),
+        }
+        for row, code, shown in rows
+    ]
+
+
+def check_partial(private):
+    rows = diagnostic_table(
+        "interrupted",
+        "f6fa494497441cb248be1268e1ada55e2d58a852f09f0af90d1655e11de8aca2",
+    )
+    require(
+        [r["case"] for r in rows] == [f"J{i:02}" for i in range(1, 19)]
+        and sum(int(r["unmetered"]) for r in rows) == 1
+        and sum(r["reason"] == "TIMEOUT" for r in rows) == 5
+        and sum(r["reason"] == "HTTP_503" for r in rows) == 1,
+        "PARTIAL_CASES",
+    )
+    if private:
+        require(owner.table(partial_rows()) == owner.table(rows), "PARTIAL_CHANGED")
+    print("J only, incomplete study:", score(rows), "P95 ms", p95(rows))
+
+
+def index_rows():
+    """Include the rejected index and unused windows in the accounting."""
+    ordered = []
+    for study in (
+        FIRST,
+        CONFIRM,
+        VALIDATION,
+        LOCATIONS,
+        COMPACT,
+        owner_history.STOPPED,
+        owner_history.PARTIAL,
+        VERIFIED,
+    ):
+        if not isinstance(study, Study):
+            stopped = study
+            groups = stopped[3]
+            ledgers = [
+                log
+                for _, _, log in owner_history._stopped(
+                    owner_plan.HOME / stopped[0], *stopped[1:]
+                )
+            ]
+        else:
+            groups = study.groups
+            ledgers = []
+            for key in groups:
+                root = study.root / key
+                entries = receipts(root, read(root / "plan.json")["run"])
+                require(len(entries) == 54, "INCOMPLETE_LEDGER")
+                ledgers.append(entries)
+        tokens = 0
+        for key, entries in zip(groups, ledgers, strict=True):
+            index = entries[:18]
+            successful = [r for r in index if r["state"] == "SUCCEEDED"]
+            require(all(r["step"] == "EMB" for r in index), "INDEX_PHASE")
+            inputs = sum(r["data"]["usage"]["input"] for r in successful)
+            tokens += inputs
+            ordered.append(
+                {
+                    "group": key.upper(),
+                    "status": (
+                        "NOT_STARTED"
+                        if not index
+                        else "COMPLETE"
+                        if len(successful) == 18
+                        else index[-1]["data"]["error"]
+                    ),
+                    "sent": len(index),
+                    "succeeded": len(successful),
+                    "index_tokens": inputs,
+                    "index_network_ms": round(
+                        sum(r["data"]["elapsed_ms"] for r in index), 3
+                    ),
+                    "index_span_s": int(
+                        (
+                            datetime.fromisoformat(index[-1]["done"])
+                            - datetime.fromisoformat(index[0]["sent"])
+                        ).total_seconds()
+                    )
+                    if index
+                    else "",
+                    "window_ledger_micro_usd": sum(
+                        r["paid"] for r in entries if r["paid"] is not None
+                    ),
+                    "window_unresolved_micro_usd": sum(
+                        r["hold"] for r in entries if r["paid"] is None
+                    ),
+                }
+            )
+        expected = (
+            study.index_tokens
+            if isinstance(study, Study)
+            else {owner_history.STOPPED_PIN: 309, owner_history.PARTIAL_PIN: 1912}[
+                study[1]
+            ]
+        )
+        require(tokens == expected, "INDEX_COST")
+    return ordered
+
+
+def check_indexes(private):
+    rows = diagnostic_table("index", "15efd00edcc4a38e106c5d539a67d739b224c3c403ae70b404dd7ec67a69afed")
+    require(
+        [r["group"] for r in rows] == [*"ABCDEFGHIUVWXYZRSTJKN", "AA", "AB", "AC"],
+        "INDEX_ORDER",
+    )
+    require(
+        Counter(r["status"] for r in rows)
+        == {"COMPLETE": 19, "HTTP_503": 1, "NOT_STARTED": 4},
+        "INDEX_WINDOWS",
+    )
+    require(
+        sum(int(r["sent"]) for r in rows) == 346
+        and sum(int(r["succeeded"]) for r in rows) == 345
+        and sum(int(r["window_unresolved_micro_usd"]) for r in rows) == 941,
+        "INDEX_LEDGER",
+    )
+    upper = sum(
+        int(r["window_ledger_micro_usd"]) + int(r["window_unresolved_micro_usd"])
+        for r in rows
+    )
+    require(upper <= 120000, "INDEX_BUDGET")
+    if private:
+        require(owner.table(index_rows()) == owner.table(rows), "INDEX_CHANGED")
+    print(
+        "Indexing: 345/346, R HTTP 503, S/T/K/N not started. Total rounded incl. hold, micro-USD:",
+        upper,
+    )
+
+
 def diagnostics():
     """Local component measurements only, excluded from live AI results."""
 
@@ -447,11 +679,41 @@ def diagnostics():
         ms = [float(r["elapsed_ms"]) for r in filters if r["mode"] == mode]
         print("filter only", mode, len(ms), owner.percentile(ms, 0.95))
 
+    checks = diagnostic_table(
+        "metadata", "ccb8847191d332a15bc840415e8b4d629f723b71be6fdd635f85ff3a45422352"
+    )
+    require(
+        len(checks) == 72
+        and {(int(r["batch"]), int(r["position"]), r["mode"]) for r in checks}
+        == {
+            (b, p, m)
+            for b in range(1, 7)
+            for p in range(1, 7)
+            for m in ("fresh", "verified")
+        },
+        "INCOMPLETE_METADATA",
+    )
+    for mode in ("fresh", "verified"):
+        ms = [float(r["ms"]) for r in checks if r["mode"] == mode]
+        warm = [
+            float(r["ms"]) for r in checks if r["mode"] == mode and r["position"] != "1"
+        ]
+        print(
+            "fixture admission",
+            mode,
+            "n",
+            len(ms),
+            "p50/p95",
+            owner.times(ms)[1:],
+            "warm",
+            owner.times(warm),
+        )
+
 
 def utilization(measured):
     """Check the CPU diagnostic independently of the acceptance gate."""
     load = diagnostic_table(
-        "load", "53c37034a7b07aca66c2416d6940565f3ea414b7c6454557ac65c97518620c12"
+        "load", "04bae5823d9277b1c85470786081aaf765f7727ddfcffc5bde86a3ec814504b3"
     )
     require(
         len(measured) == len(load) == len({r["case"] for r in load}),
@@ -508,8 +770,10 @@ def main():
     )
     args = parser.parse_args()
     diagnostics()
+    check_partial(args.receipts)
+    check_indexes(args.receipts)
     observed = []
-    for study in (FIRST, CONFIRM, VALIDATION, LOCATIONS, COMPACT):
+    for study in (FIRST, CONFIRM, VALIDATION, LOCATIONS, COMPACT, VERIFIED):
         text = study.csv_file.read_text(encoding="utf8")
         require(
             sha256(text.encode("utf8")).hexdigest() == study.checksum,

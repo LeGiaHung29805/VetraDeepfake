@@ -6,7 +6,7 @@ from .pairs import check_groups, digest, fingerprint, read, require
 MANIFEST = "c751e320f905aa05d36210a8a814653511d426b864ab74e64dfcbff412fbb5da"
 CLOSURE = "cda7933a134ee221be001f2d5e00db52a1e8dbcf03e75205e9fd786ddf7f06e4"
 # Per-call rounding, including full holds on both HTTP 503 responses.
-SPENT = 62358
+SPENT = 69437
 RELEASES = ("a", "b", "c")
 CONFIRM_GROUPS = ("d", "e", "f")
 CONFIRM_PIN = "5b662db1552eb818bf56a8a0de40249453a92dbad279ecc19f416b78490c0dae"
@@ -26,6 +26,9 @@ STOPPED = ("verified", STOPPED_PIN, STOPPED_SEAL, ("r", "s", "t"))
 PARTIAL_PIN = "b7cf8b5c7a5132481698b1add54f15fdc6a123c412ff1f9b82d67bb8371adf33"
 PARTIAL_SEAL = "6003e6e409e2224e1bb0ed79a82892036e350be015654f21041356b5007c0f8e"
 PARTIAL = ("measured", PARTIAL_PIN, PARTIAL_SEAL, ("j", "k", "n"))
+ATTESTED_GROUPS = ("aa", "ab", "ac")
+ATTESTED_PIN = "860ea2b4f13e76d42427a62cc31c157bc433601d0246e9d021f84378a24870fe"
+ATTESTED_SEAL = "4027f77ebc6f3af94490dfab3a9b604eebc164c207c1cc5e9e5905814e7eb00c"
 STUDIES = (
     ("next", MANIFEST, CLOSURE, RELEASES),
     ("confirmation", CONFIRM_PIN, CONFIRM_SEAL, CONFIRM_GROUPS),
@@ -34,6 +37,7 @@ STUDIES = (
     ("compact", COMPACT_PIN, COMPACT_SEAL, COMPACT_GROUPS),
     STOPPED,
     PARTIAL,
+    ("attested", ATTESTED_PIN, ATTESTED_SEAL, ATTESTED_GROUPS),
 )
 
 
