@@ -103,6 +103,10 @@
     "count": 37,
     "keys": "c18fadf268b0f9fb81c59f8c4359fa5607b20955c8e61ae64cf65e06ea0cfba6"
   },
+  "backend/tests/test_vee_fixture_probe.py": {
+    "count": 7,
+    "keys": "74cec0c266a9c47c277d5a2837d8c3abf2145213e6209771db39ac2dd0302b8a"
+  },
   "backend/tests/test_vee_flex.py": {
     "count": 128,
     "keys": "e35f235bb2b70d5a24c45c1b43840d8f3db9d05f7ac3ca42891a70db049c3304"
@@ -282,6 +286,10 @@
   "scripts/vee_context/test_owner_series.py": {
     "count": 15,
     "keys": "8970ead4fd6c08cc5e397a9bcc18dc4fb0eda662b281cdfa67484066fb66cc09"
+  },
+  "scripts/vee_context/test_owner_verified.py": {
+    "count": 14,
+    "keys": "cd911f102c011e3bd6c14f32ea04578e0bbba8e86a5fe7d7407895f50b3e0671"
   },
   "scripts/vee_context/test_paired007.py": {
     "count": 26,

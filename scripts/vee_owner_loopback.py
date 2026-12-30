@@ -20,6 +20,7 @@ from uuid import uuid4
 
 import pytest
 
+from backend.app.analysis.service import _fixture_probe
 from backend.app.jobs.runner import run_once
 from backend.app.main import create_app
 from backend.app.storage.db import one, url
@@ -289,6 +290,11 @@ def observe(web, operator, user, db, provider, record, requests, root):
         "adapter": provider.mode,
     }
     if real:
+        probe = _fixture_probe.cache_info()
+        totals["fixture_metadata"] = {"hits": probe.hits, "misses": probe.misses}
+        require(
+            probe.misses >= 1 and probe.misses + probe.hits == count, "MISSING_PROBE"
+        )
         with provider.journal() as book:
             totals["outbox"] = book.status()
             totals["receipts"] = digest(book.rows())
@@ -393,6 +399,8 @@ def exercise(provider, credential=None):
         # Never inherit readiness from another window. New private directory
         # makes the very first admission perform all three native checks.
         patcher.setenv("VETRA_ANALYSIS_PROBE_ROOT", str(tmp / "probe"))
+        _fixture_probe.cache_clear()
+        stack.callback(_fixture_probe.cache_clear)
         if provider.mode == "GEMINI":
             root = provider.root
         else:

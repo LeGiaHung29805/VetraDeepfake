@@ -122,3 +122,4 @@ T001 và T002 xác định mốc. T003 và T004 có thể làm song song, sau đ
 - [ ] T045 [RG06–RG08] Phân biệt “đựng” trong danh từ với “đừng” phủ định, đối chiếu G–I trên cả hồ sơ đủ và thiếu căn cứ.
 - [ ] T046 [RG06–RG08] Chặn yêu cầu đổi thiết lập, phân biệt vị trí tên và cửa sổ với thời điểm xem, kiểm cả lượt trả muộn và đối chiếu U–W.
 - [ ] T047 [RG06–RG08] Rút gọn chỉ dẫn chọn nguồn, chặn nhầm bài ở trường giờ và nơi xem, đo X–Z và đối chiếu mức tải toàn máy.
+- [ ] T048 [RG06–RG08] Kiểm lại tên người mời và yêu cầu xem mức loa, giảm chi phí kiểm định dạng tệp mẫu, đo R–T mới từ upload đến chốt.

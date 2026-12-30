@@ -5,6 +5,7 @@ import json
 import shutil
 import subprocess
 from decimal import Decimal, InvalidOperation
+from functools import lru_cache
 from pathlib import Path
 
 from python_multipart.exceptions import MultipartParseError
@@ -123,6 +124,31 @@ def validate_probe(size, meta):
         raise Problem(422, "INVALID_MEDIA") from None
 
 
+@lru_cache(maxsize=32)
+def _fixture_probe(path, digest, tool, tool_identity):
+    """Keep metadata only. The allowlisted bytes and executable identify each entry."""
+    # This cache is intentionally below the upload and local-copy hash checks.
+    # Never cache user media, validation failures, the worker decode or its scores.
+    raw = subprocess.check_output(
+        [
+            tool,
+            "-v",
+            "error",
+            "-protocol_whitelist",
+            "file",
+            "-show_entries",
+            "format=format_name,duration:stream=codec_type,width,height,duration",
+            "-of",
+            "json",
+            str(path),
+        ],
+        timeout=5,
+        stderr=subprocess.DEVNULL,
+    )
+    validate_probe(path.stat().st_size, json.loads(raw))
+    return raw
+
+
 def inspect(upload):
     if upload.size > MAX_BYTES:
         raise Problem(413, "MEDIA_SIZE")
@@ -137,22 +163,17 @@ def inspect(upload):
     if not shutil.which("ffmpeg"):
         raise Problem(503, "DECODER_UNAVAILABLE")
     try:
-        raw = subprocess.check_output(
-            [
-                "ffprobe",
-                "-v",
-                "error",
-                "-protocol_whitelist",
-                "file",
-                "-show_entries",
-                "format=format_name,duration:stream=codec_type,width,height,duration",
-                "-of",
-                "json",
-                str(path),
-            ],
-            timeout=5,
-            stderr=subprocess.DEVNULL,
+        tool = shutil.which("ffprobe")
+        if not tool:
+            raise Problem(503, "PROBE_UNAVAILABLE")
+        info = Path(tool).stat()
+        raw = _fixture_probe(
+            path,
+            digest,
+            tool,
+            (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns),
         )
+        # Re-apply the request limits to this upload, including on a cache hit.
         validate_probe(upload.size, json.loads(raw))
     except (OSError, subprocess.TimeoutExpired):
         raise Problem(503, "PROBE_UNAVAILABLE") from None

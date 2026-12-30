@@ -89,7 +89,7 @@ LOCATIONS = Study(
     "filter_containers",
 )
 COMPACT = Study(
-    owner_plan.NEXT,
+    owner_plan.COMPACT,
     "3a92dd28766a13f8517a609ef597d39441b45349469db517e206c1fc7970349d",
     "14a7839f55da0cf03a9ce916306b46527c179dd97298800648d7bb7162e5b8ac",
     ("x", "y", "z"),
