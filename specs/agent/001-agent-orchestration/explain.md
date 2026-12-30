@@ -1,6 +1,8 @@
 # Agent 001 · Điều phối EXPLAIN
 
-## AUTO_MISS với FLEX_V1 · Chờ duyệt
+## AUTO_MISS với FLEX_V1 · Đã duyệt phạm vi local
+
+[Các quyết định còn mở](../review-vee-v2.md) · [Giao dịch, chốt và tương thích](implementation-review.md).
 
 Tại cập nhật đầu tiên thỏa [điều kiện Orchestrator](orchestrator.md#điều-kiện-tự-động), 001 tự giữ một lượt cho hồ sơ mà người dùng chưa cần chốt. 003 đã chọn VERIFY. 005 đã trả MISS/NO_CARD. Nếu còn thiếu căn cứ ảnh hưởng hướng dẫn, 004 hỏi trước theo ngân sách. Khi đã khớp thẻ thì chỉ dùng hướng dẫn có sẵn. Khi PAUSE phải cảnh báo ngay.
 

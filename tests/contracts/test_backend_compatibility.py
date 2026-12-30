@@ -50,7 +50,9 @@ def test_ct01_ct02_ct08():
         )
     )
     Draft202012Validator.check_schema(proposed)
-    paths = create_app(engine("app", True), test=True).openapi()["paths"]
+    app = create_app(engine("app", True), test=True)
+    public = app.openapi()
+    paths = public["paths"]
     legacy_paths = set(paths).intersection(SPEC["paths"])
     assert len(legacy_paths) == 24
     assert sum(len(paths[p]) for p in legacy_paths) == 26
@@ -154,9 +156,12 @@ def test_ct01_ct02_ct08():
         "schema"
     ] == {"$ref": "#/components/schemas/SignalSummary"}
     extras.remove(signal_path)
+    lookup = "/api/v1/deepfake/vee/v2/sessions/{request_id}/rag-lookup"
     vee_paths = {
+        lookup: {"post"},
         "/api/v1/deepfake/vee/v2/sessions/{request_id}": {"get", "post"},
         "/api/v1/deepfake/vee/v2/sessions/{request_id}/commands": {"post"},
+        "/api/v1/deepfake/vee/v2/sessions/{request_id}/context-preview": {"post"},
         "/api/v1/deepfake/vee/v2/sessions/{request_id}/explanation/withdraw": {"post"},
     }
     assert set(vee_paths) <= extras
@@ -164,6 +169,51 @@ def test_ct01_ct02_ct08():
         assert set(paths[path]) == methods
         for method in methods:
             assert paths[path][method]["security"] == [{"bearerAuth": []}]
+    # RG02 is an owner-only command. Both surfaces accept only a sealed
+    # choice, never a raw prompt. Keep CT08's residual inventory exact.
+    for spec, route, auth, extra_headers in (
+        (public, lookup, "bearerAuth", set()),
+        (
+            app.state.web_openapi,
+            "/web" + lookup,
+            "userSession",
+            {"Origin", "X-CSRF-Token"},
+        ),
+    ):
+        assert set(spec["paths"][route]) == {"post"}
+        op = spec["paths"][route]["post"]
+        assert op["security"] == [{auth: []}]
+        assert {
+            p["name"] for p in op["parameters"] if p["in"] == "header" and p["required"]
+        } == ({"Idempotency-Key"} | extra_headers)
+        assert op["requestBody"]["required"]
+        assert {"401", "403", "409", "422", "503"} <= op["responses"].keys()
+        for body, name, fields in (
+            (
+                op["requestBody"],
+                "VeeRagInput",
+                {"expected_version", "bundle_digest", "binding", "release", "code"},
+            ),
+            (
+                op["responses"]["200"],
+                "VeeRagAnswer",
+                {
+                    "version",
+                    "binding",
+                    "release",
+                    "code",
+                    "status",
+                    "reason",
+                    "sources",
+                },
+            ),
+        ):
+            assert body["content"]["application/json"]["schema"] == {
+                "$ref": "#/components/schemas/" + name
+            }
+            schema = spec["components"]["schemas"][name]
+            assert schema["additionalProperties"] is False
+            assert set(schema["required"]) == set(schema["properties"]) == fields
     extras -= set(vee_paths)
     kb = "/api/v1/admin/knowledge/vee"
     kb_paths = {

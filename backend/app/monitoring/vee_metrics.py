@@ -5,6 +5,7 @@ from collections import Counter, defaultdict
 
 from ..storage.transactions import now
 from ..vee.risk_shadow import enabled as shadow_enabled
+from . import vee_rag
 from .metrics import distribution
 from .vee_steps import enabled
 from .vee_trace import state, transition
@@ -81,7 +82,7 @@ def counts(rows):
                         first_pause[rid] = version
                     if ctx.get("attachment") == "PENDING":
                         paused.add(rid)
-        if step.kind == "KNOWLEDGE":
+        if step.kind == "KNOWLEDGE" and ctx.get("purpose") != "RAG":
             purpose = ctx.get("purpose")
             if not purpose:
                 continue
@@ -133,7 +134,7 @@ def observed_modes(data, sessions, steps, bad):
     for step in steps:
         ctx = step.context
         mode = ctx.get("mode")
-        if step.kind == "KNOWLEDGE":
+        if step.kind == "KNOWLEDGE" and ctx.get("purpose") != "RAG":
             if step.reason == "DISABLED":
                 observed["knowledge"][step.request_id].add("DISABLED")
             elif ctx.get("release") and ctx.get("lookup") in ("MATCH", "HINT", "MISS"):
@@ -285,6 +286,7 @@ def metrics(data, cases, synthetic, config):
         ("questions", "m19", step_error),
         ("decisions", "m19", step_error),
         ("knowledge", "m19", step_error),
+        ("rag", "m19", step_error),
         ("shadow", "m18", shadow_error),
         ("explain", "m17+m19", explain_error or step_error),
         ("latency", "m19", step_error),
@@ -340,6 +342,7 @@ def metrics(data, cases, synthetic, config):
         decisions=group("decisions", step_error, decisions),
         stop_reasons=group("stop_reasons", step_error, stops),
         knowledge=group("knowledge", step_error, kb),
+        rag=group("rag", step_error, vee_rag.summarize(steps)),
         latency=group("latency", step_error, latency),
         shadow=group("shadow", shadow_error, shadow),
         explain=group("explain", explain_error, explain),

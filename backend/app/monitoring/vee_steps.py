@@ -31,12 +31,34 @@ class PauseTiming:
         token = _response.set(timing)
 
         async def stamp(message):
-            if message["type"] == "http.response.body" and not message.get("more_body"):
-                step = timing.pop("pause", None)
-                if step is not None:
-                    step["duration_ms"] = (perf_counter_ns() - start) // 1_000_000
-                    step["at"] = datetime.now(UTC)
+            if message["type"] == "http.response.start":
+                timing["ok"] = 200 <= message["status"] < 300
+            if (
+                message["type"] != "http.response.body"
+                or message.get("more_body")
+                or not timing.get("ok")
+                or not (job := timing.pop("pause", None))
+            ):
+                return await send(message)
+
+            # Keep the original timestamp. Register telemetry only once the
+            # final body succeeds, before Starlette drains this response's jobs.
+            elapsed = (perf_counter_ns() - start) // 1_000_000
+            at = datetime.now(UTC)
             await send(message)
+            background, db, rid, version = job
+            batch = timing["batch"]
+            batch.steps.append(
+                {
+                    "kind": "SESSION",
+                    "reason": "PAUSE_SENT",
+                    "status": "OK",
+                    "context": {"mode": "V2"},
+                    "duration_ms": elapsed,
+                    "at": at,
+                }
+            )
+            background.add_task(persist, db, rid, version, batch)
 
         try:
             await self.app(scope, receive, stamp)
@@ -94,11 +116,17 @@ def preserve_acceptance(c, rid, row):
         "at": row.completed_at,
         "context": {"mode": "SIMULATION"},
     }
+    if row.fixture == "AUTO_MISS":
+        # A new PAUSE must never wait for the monitoring table.
+        if batch := current.get():
+            batch.steps.append(step)
+        return
     optional(c, lambda: insert(c, rid, row.version, None, uuid4(), [step]))
 
 
-def persist(db, rid, version, identifier, batch):
+def persist(db, rid, version, batch):
     try:
+        identifier = uuid4()
         with db.begin() as c:
             execute(c, "SET LOCAL lock_timeout='150ms'")
             execute(c, "SET LOCAL statement_timeout='750ms'")
@@ -115,22 +143,13 @@ def observe(db, background, rid, operation, *args, **options):
     try:
         value = operation(*args, **options)
         timing = _response.get()
-        if (
-            timing is not None
-            and batch.transition
-            and any(
-                s["kind"] == "RULE"
-                and s["context"].get("winner")
-                and s["context"].get("action") == "PAUSE"
-                for s in batch.steps
-            )
-        ):
-            note("SESSION", "PAUSE_SENT", mode="V2")
-            timing["pause"] = batch.steps[-1]
         if batch.steps:
             if timing is not None:
                 timing["batch"] = batch
-            background.add_task(persist, db, rid, value.version, uuid4(), batch)
+                if batch.transition and not batch.repeat_pause and batch.pause_winner:
+                    timing["pause"] = (background, db, rid, value.version)
+                    return value
+            background.add_task(persist, db, rid, value.version, batch)
         return value
     finally:
         current.reset(token)
@@ -174,21 +193,21 @@ def command(state, body):
                 question_id=issue.question_id,
                 active=issue.active,
             )
-    if body.op == "finalize":
+    if body.op == "finalize" and not state.auto:
         if state.explain_profile is None:
             note("EXPLAIN", "NOT_PILOT", "SKIPPED", mode="V2")
         elif body.explain is None:
             note("EXPLAIN", "NOT_REQUESTED", "SKIPPED", mode="SIMULATION")
 
 
-def guidance(state, action, knowledge, extra, deferred, started, idx):
+def guidance(state, action, knowledge, extra, deferred, started, idx, *, at=None):
     b = current.get()
     if b is None:
         return
     purpose = "PAUSE_EXTRA" if extra and action == "PAUSE" else "GUIDANCE"
     sample = bool(state.sample_kb_digest)
     release = "TEST_R8" if sample else "PUBLISHED" if state.published_kb_id else None
-    kw = {"purpose": purpose, "release": release, "index": idx}
+    kw = {"purpose": purpose, "release": release, "index": idx, "at": at}
     if action == "PAUSE" and not extra:
         if b.transition:
             note(
@@ -260,6 +279,7 @@ def decision(state, view, hits, order, elapsed, rule_time, visible):
             attachment=view.technical.attachment,
             transition=b.transition,
         )
+    b.pause_winner = hits[0].action == "PAUSE"
     issue = state.open_issue
     if issue and not visible and issue.active:
         note(
@@ -306,4 +326,4 @@ def failure(db, rid, state, reason):
             revision=state.risk_revision,
             steps=[{"kind": "SHADOW", "reason": reason, "status": status, "context": {}}],
         )
-        persist(db, rid, state.version, uuid4(), b)
+        persist(db, rid, state.version, b)

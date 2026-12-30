@@ -94,6 +94,26 @@ Tách thí nghiệm tìm nguồn khỏi bài 54 hồ sơ. Không lấy các th�
 
 ### Tài liệu và kết quả trước Eval V2
 
+**[Kết quả V1 và cách tái lập](../../../reports/vee-v1.md#tái-lập-không-gọi-lại-nhà-cung-cấp)** · 644 câu tự soạn không trùng sau chuẩn hóa. 450 câu có vector, 94 câu đối chiếu phạm vi và 100 câu ngắn qua HTTP. Các ca sinh lấy từ các tập đó. Không cộng thêm 29 ca vào số câu. Giữ mốc đo `63649d6` và `ec59bb5`, tách các phép kiểm phần sửa sau đo. Quyết định tiếp theo dựa trên [đánh giá độc lập](independent.md), chưa dùng cho kết luận thí điểm.
+
+## Đối chứng Gemini
+
+[Đề xuất sau ba lượt](spec.md#vee-và-gemini) · Ưu tiên trả lời hai câu hỏi. Khi cùng nguồn, người đọc có lợi gì từ bước sinh? Khi cùng dữ kiện, cách tìm nào tăng số ca có đủ nguồn đúng? Thử riêng từng thay đổi để giải thích được chênh lệch.
+
+| Phép thử | Cố định và thay đổi | Đầu ra để quyết định |
+|---|---|---|
+| Chẩn đoán trên DEV_ONLY | Giữ [hai câu K07](../006-agent-response-templates/spec.md#đối-chứng-k07-đề-xuất), sau đó dùng cả 16 VERIFY. So hướng dẫn cục bộ, trích nguyên văn và chọn mã câu. | Mỗi lần thử ghi câu, kết quả, nguyên nhân, độ trễ, số token có số đo và chi phí. Xác định câu nào lỗi lặp và lỗi nào chỉ liên quan dịch vụ. |
+| Truy hồi có nhãn | Tách người soạn nhãn khỏi bộ chọn. Dùng tập nhiều nguồn, không đáp án và nguồn gần đúng theo [kế hoạch 005](../005-agent-knowledge-base/plan.md#so-sánh-bộ-tìm-nguồn). | So từng cặp cùng đầu vào. Báo số câu được thêm, mất đi, đủ toàn bộ nguồn và từ chối đúng. Không chọn cấu hình bằng tập kín. |
+| Chất lượng với người xem | Khi có quyền và đủ mẫu, ẩn tên hai bản, đảo thứ tự, cùng hành động và nguồn. Người xem tự nêu bước kế tiếp trước khi xem đáp án. | Tách điểm đúng nguồn của người chấm khỏi mức hiểu của người xem. Báo theo nhóm và toàn tập, giữ cả hòa, lỗi, thiếu và từ chối. |
+
+**Cách chạy đề xuất** · Trên DEV_ONLY, dùng ít nhất ba khung giờ cho mỗi biến thể trực tiếp, luân phiên thứ tự hai phương án trên từng mã câu. Cùng mô hình, máy, khoảng cách gửi và bộ tài liệu. Mỗi tổ hợp mã câu, phương án và lần lặp chỉ chạy một lần trong bộ giáo dục, tách khỏi ngân sách hồ sơ. Khóa trước số lượt tối đa và trần chi phí, dừng khi chạm trần hoặc lỗi quyền. Giữ mọi lượt lỗi, không bù bằng lần thành công. Cỡ mẫu xác nhận phải tính riêng theo [giao thức độc lập](independent.md). Ba lần lặp không tạo ba người hay ba câu hỏi độc lập.
+
+**Mẫu số** · Tách ca đăng ký, ca có quyền, ca gửi embedding, ca gửi LLM, câu qua kiểm, câu đúng theo người chấm và câu được hiển thị đúng hạn. Tỷ lệ trả đúng kịp thời bằng số ca đúng theo người chấm và hiển thị trước hạn chia cho tất cả ca đủ điều kiện đã đăng ký. Với demo, báo riêng chỉ báo thay thế là qua kiểm nguồn và đầu cuối máy chủ dưới 3 giây. Với hồ sơ, đối chiếu mốc thật của 001. P50 dùng trung vị, P95 dùng quan sát thứ ⌈0,95 × n⌉. Báo từng lượt, gồm cả lỗi và timeout. Không cộng P95 các bước.
+
+**Tái lập** · Theo [dữ liệu 007](data-model.md), ghép theo mã câu, phiên bản dữ liệu và lần lặp. Khóa hash dữ liệu, quyền, nhãn, prompt, bộ kiểm, mô hình, chỉ mục, chế độ lô hoặc trực tiếp, chi phí đơn vị và seed đảo thứ tự. Đếm chỉ mục dùng chung một lần, cộng mọi truy vấn có số đo kể cả khi LLM lỗi. Nếu dịch vụ không trả số token, ghi chi phí chưa biết. Báo riêng chi phí mỗi ca đăng ký và mỗi câu được nhận, kèm độ phủ số đo. Không đưa dữ liệu riêng vào bảng công khai.
+
+**Quyết định** · Chặn nếu sai quyền, đổi P1 hoặc Rule, trì hoãn PAUSE, mất fallback hay vượt ngân sách. So chất lượng bằng khoảng tin cậy 95% ghép cặp theo cụm nguồn. Áp dụng các tiêu chí [M005](../005-agent-knowledge-base/spec.md#điều-kiện-đánh-giá), [M006](../006-agent-response-templates/spec.md#điều-kiện-đánh-giá) và [M007](spec.md#điều-kiện-đánh-giá) đúng tập và đúng phạm vi. Thiếu bằng chứng thì giữ V2. Chưa chọn ngưỡng mới hoặc cấp quyền phát hành.
+
 [Hồ sơ duyệt](../README.md) · [Đặc tả](spec.md) · [Dữ liệu](data-model.md) · [Kế hoạch](plan.md) · [Công việc](tasks.md) · [Ca duyệt](quickstart.md) · [M007](../metrics.md#m007) · [60 ca](../examples.md)
 
 1. Khóa kịch bản, nhãn độc lập, phiên bản và tiêu chí chặn. Chốt đầu vào cases, labels, scorecard và quyền truy cập với người phụ trách.

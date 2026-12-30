@@ -29,7 +29,8 @@ if (process.argv[2] === '--https') {
 }
 const server = await createServer({
   server: {
-    port: 0,
+    // Vite maps 0 to 5173, which Windows can reserve for its virtual network.
+    port: 15173,
     host: '127.0.0.1',
     strictPort: false,
     // Support dependencies linked from another worktree without missing fonts.

@@ -38,6 +38,25 @@ def namespace(org):
     return f"vee-sample:{org}:"
 
 
+def restrictions(c, org_id, kb):
+    """Keep the shared org lock until the caller finishes its transaction."""
+    prefix = namespace(org_id)
+    targets = [
+        prefix + code for code in (*kb.references, *(row["id"] for row in kb.cards), kb.release)
+    ]
+    execute(c, "SELECT pg_advisory_xact_lock_shared(hashtextextended(:key,0))", key=prefix)
+    return {
+        (row.target_kind, row.target_id.removeprefix(prefix)): row.reason
+        for row in rows(
+            c,
+            """SELECT target_kind,target_id,reason FROM ku_revocations
+            WHERE target_id=ANY(CAST(:ids AS text[])) AND effective_at<=clock_timestamp()
+            ORDER BY effective_at,event_id""",
+            ids=targets,
+        )
+    }
+
+
 def projection(c, case, enabled, pin):
     if pin is None or not allowed(c, case, enabled):
         kb_failure(
@@ -50,21 +69,8 @@ def projection(c, case, enabled, pin):
         if kb.digest != pin:
             kb_failure("UNAVAILABLE", "PIN_MISMATCH")
             return None, frozenset()
-        prefix = namespace(case.org_id)
-        targets = [
-            prefix + code for code in (*kb.references, *(row["id"] for row in kb.cards), kb.release)
-        ]
         with c.begin_nested():
-            execute(c, "SELECT pg_advisory_xact_lock_shared(hashtextextended(:key,0))", key=prefix)
-            revoked = frozenset(
-                (row.target_kind, row.target_id.removeprefix(prefix))
-                for row in rows(
-                    c,
-                    """SELECT target_kind,target_id FROM ku_revocations
-                    WHERE target_id=ANY(CAST(:ids AS text[])) AND effective_at<=clock_timestamp()""",
-                    ids=targets,
-                )
-            )
+            revoked = frozenset(restrictions(c, case.org_id, kb))
         if ("RELEASE", kb.release) not in revoked:
             return kb, revoked
         kb_failure("REVOKED", "RELEASE_BLOCKED")

@@ -8563,6 +8563,325 @@
           }
         }
       }
+    },
+    "/web/api/v1/deepfake/vee/v2/sessions/{request_id}/context-preview": {
+      "post": {
+        "summary": "Preview Vee Context",
+        "operationId": "web_preview_vee_context_api_v1_deepfake_vee_v2_sessions__request_id__context_preview_post",
+        "security": [
+          {
+            "userSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Request Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/VeeTextPreview"
+                  },
+                  {
+                    "$ref": "#/components/schemas/VeeChoicePreview"
+                  }
+                ],
+                "discriminator": {
+                  "propertyName": "mode",
+                  "mapping": {
+                    "TEXT": "#/components/schemas/VeeTextPreview",
+                    "CHOICE": "#/components/schemas/VeeChoicePreview"
+                  }
+                },
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VeePreviewResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/web/api/v1/deepfake/vee/v2/sessions/{request_id}/rag-lookup": {
+      "post": {
+        "summary": "Lookup Vee Sources",
+        "operationId": "web_lookup_vee_sources_api_v1_deepfake_vee_v2_sessions__request_id__rag_lookup_post",
+        "security": [
+          {
+            "userSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Request Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VeeRagInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VeeRagAnswer"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Request rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -16437,6 +16756,18 @@
             "maxItems": 5,
             "minItems": 1,
             "title": "Selections"
+          },
+          "binding": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Binding"
           }
         },
         "additionalProperties": false,
@@ -16660,6 +16991,18 @@
             "maximum": 9.223372036854776e+18,
             "minimum": 0.0,
             "title": "Issue"
+          },
+          "binding": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Binding"
           }
         },
         "additionalProperties": false,
@@ -16822,6 +17165,26 @@
             "type": "boolean",
             "title": "Knowledge Deferred",
             "default": false
+          },
+          "context": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VeeMemoryView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rag": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VeeRagOffer"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false,
@@ -17697,6 +18060,17 @@
               }
             ],
             "title": "Latency"
+          },
+          "rag": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RagTotals"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
           }
         },
         "required": [
@@ -18114,7 +18488,8 @@
                   "GUIDANCE",
                   "PAUSE_EXTRA",
                   "QUESTION_GATE",
-                  "EXPLAIN_GATE"
+                  "EXPLAIN_GATE",
+                  "RAG"
                 ],
                 "type": "string"
               },
@@ -18284,6 +18659,17 @@
             ],
             "default": null,
             "title": "Transition"
+          },
+          "rag": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RagObservation"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
           }
         },
         "title": "StepContext",
@@ -18397,7 +18783,34 @@
               "CLOSED",
               "ELIGIBLE",
               "CARD_GATE_OPEN",
-              "NOT_RUN"
+              "NOT_RUN",
+              "RAG_ALLOWED",
+              "RAG_DISABLED",
+              "RAG_PROGRESS",
+              "RAG_SCOPE",
+              "RAG_RELEASE",
+              "RAG_QUERY",
+              "RAG_BUSY",
+              "RAG_REPLAY",
+              "RAG_INDEX",
+              "RAG_RETRIEVED",
+              "RAG_GROUNDED",
+              "RAG_ABSTAIN",
+              "RAG_RETURNED",
+              "RAG_FALLBACK",
+              "RAG_RATE_LIMIT",
+              "RAG_BUDGET",
+              "RAG_PROVIDER",
+              "RAG_MALFORMED",
+              "RAG_UNSUPPORTED",
+              "RAG_PARTIAL",
+              "RAG_WRONG_STAGE",
+              "RAG_NO_SUPPORT",
+              "RAG_WEAK",
+              "RAG_CHANGE",
+              "RAG_UNBOUND",
+              "RAG_MODEL_ABSTAIN",
+              "RAG_LATE"
             ],
             "title": "Reason",
             "type": "string"
@@ -18996,6 +19409,910 @@
           "reason"
         ],
         "title": "VeeCoverage",
+        "type": "object"
+      },
+      "VeeChoicePreview": {
+        "properties": {
+          "expected_version": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "minimum": 0.0,
+            "title": "Expected Version"
+          },
+          "bundle_digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Bundle Digest"
+          },
+          "binding": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Binding"
+          },
+          "mode": {
+            "type": "string",
+            "const": "CHOICE",
+            "title": "Mode"
+          },
+          "issue": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "minimum": 0.0,
+            "title": "Issue"
+          },
+          "op": {
+            "type": "string",
+            "enum": [
+              "answer",
+              "replace",
+              "retract"
+            ],
+            "title": "Op"
+          },
+          "selections": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "maxLength": 40,
+                  "minLength": 1,
+                  "pattern": "^[A-Z][A-Z0-9_]*$"
+                },
+                "type": "array",
+                "maxItems": 5,
+                "minItems": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selections"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expected_version",
+          "bundle_digest",
+          "binding",
+          "mode",
+          "issue",
+          "op"
+        ],
+        "title": "VeeChoicePreview"
+      },
+      "VeeContextFact": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "DIRECT",
+              "SELF_REPORT"
+            ],
+            "title": "Source"
+          },
+          "issue": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 9.223372036854776e+18,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issue"
+          },
+          "action_ref": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1,
+            "pattern": "^[A-Z][A-Z0-9_]*$",
+            "title": "Action Ref"
+          },
+          "operation": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "AUTH",
+                  "PAY",
+                  "FIRST",
+                  "INSTALL_REQUEST",
+                  "SCREEN_REQUEST"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Operation"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "editable": {
+            "type": "boolean",
+            "title": "Editable"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "issue",
+          "action_ref",
+          "operation",
+          "label",
+          "value",
+          "editable"
+        ],
+        "title": "VeeContextFact"
+      },
+      "VeeImpact": {
+        "properties": {
+          "remove": {
+            "items": {
+              "type": "string",
+              "maxLength": 40,
+              "minLength": 1,
+              "pattern": "^[A-Z][A-Z0-9_]*$"
+            },
+            "type": "array",
+            "title": "Remove"
+          },
+          "keep": {
+            "items": {
+              "type": "string",
+              "maxLength": 40,
+              "minLength": 1,
+              "pattern": "^[A-Z][A-Z0-9_]*$"
+            },
+            "type": "array",
+            "title": "Keep"
+          },
+          "progress_after": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 40,
+                "minLength": 1,
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Progress After"
+          },
+          "removed_facts": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Removed Facts"
+          },
+          "kept_facts": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Kept Facts"
+          },
+          "before": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Before"
+          },
+          "after": {
+            "type": "string",
+            "title": "After"
+          },
+          "closes_progress": {
+            "type": "boolean",
+            "title": "Closes Progress"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "remove",
+          "keep",
+          "progress_after",
+          "removed_facts",
+          "kept_facts",
+          "before",
+          "after",
+          "closes_progress"
+        ],
+        "title": "VeeImpact"
+      },
+      "VeeMemoryView": {
+        "properties": {
+          "profile": {
+            "type": "string",
+            "const": "CONTEXT_V2",
+            "title": "Profile"
+          },
+          "revision": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "minimum": 0.0,
+            "title": "Revision"
+          },
+          "binding": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Binding"
+          },
+          "facts": {
+            "items": {
+              "$ref": "#/components/schemas/VeeContextFact"
+            },
+            "type": "array",
+            "title": "Facts"
+          },
+          "missing_progress": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missing Progress"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "profile",
+          "revision",
+          "binding",
+          "facts",
+          "missing_progress"
+        ],
+        "title": "VeeMemoryView"
+      },
+      "VeePreviewResult": {
+        "properties": {
+          "decision": {
+            "type": "string",
+            "enum": [
+              "SUGGEST",
+              "CHOOSE",
+              "READ_ONLY",
+              "BLOCK"
+            ],
+            "title": "Decision"
+          },
+          "intent": {
+            "type": "string",
+            "enum": [
+              "ANSWER",
+              "REPLACE",
+              "RETRACT",
+              "FOLLOW_UP",
+              "NONE"
+            ],
+            "title": "Intent"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "EXPLICIT",
+              "UNIQUE_REFERENCE",
+              "AMBIGUOUS_TARGET",
+              "AMBIGUOUS_VALUE",
+              "MULTIPLE_CHANGES",
+              "OTHER_ACTOR",
+              "QUOTED_ONLY",
+              "HYPOTHETICAL",
+              "NO_ELIGIBLE_TARGET",
+              "UNSUPPORTED",
+              "FOLLOW_UP",
+              "SENSITIVE",
+              "STALE",
+              "UNAVAILABLE",
+              "INVALID_OUTPUT"
+            ],
+            "title": "Reason"
+          },
+          "issue": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 9.223372036854776e+18,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issue"
+          },
+          "selections": {
+            "items": {
+              "type": "string",
+              "maxLength": 40,
+              "minLength": 1,
+              "pattern": "^[A-Z][A-Z0-9_]*$"
+            },
+            "type": "array",
+            "title": "Selections"
+          },
+          "version": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "minimum": 0.0,
+            "title": "Version"
+          },
+          "binding": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Binding"
+          },
+          "impact": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VeeImpact"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "spans": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "integer",
+                  "maximum": 9.223372036854776e+18,
+                  "minimum": 0.0
+                },
+                {
+                  "type": "integer",
+                  "maximum": 9.223372036854776e+18,
+                  "minimum": 0.0
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "maxItems": 4,
+            "title": "Spans"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "decision",
+          "intent",
+          "reason",
+          "version",
+          "binding"
+        ],
+        "title": "VeePreviewResult"
+      },
+      "VeeTextPreview": {
+        "properties": {
+          "expected_version": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "minimum": 0.0,
+            "title": "Expected Version"
+          },
+          "bundle_digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Bundle Digest"
+          },
+          "binding": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Binding"
+          },
+          "mode": {
+            "type": "string",
+            "const": "TEXT",
+            "title": "Mode"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 2048,
+            "minLength": 1,
+            "title": "Text"
+          },
+          "issue": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 9.223372036854776e+18,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issue"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expected_version",
+          "bundle_digest",
+          "binding",
+          "mode",
+          "text"
+        ],
+        "title": "VeeTextPreview"
+      },
+      "VeeRagAnswer": {
+        "properties": {
+          "version": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "minimum": 0.0,
+            "title": "Version"
+          },
+          "binding": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Binding"
+          },
+          "release": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Release"
+          },
+          "code": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1,
+            "pattern": "^[A-Z][A-Z0-9_]*$",
+            "title": "Code"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "GROUNDED",
+              "ABSTAIN",
+              "FALLBACK"
+            ],
+            "title": "Status"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "SUPPORTED",
+              "NO_SUPPORT",
+              "TIMEOUT",
+              "UNAVAILABLE",
+              "STALE"
+            ],
+            "title": "Reason"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/VeeRagSource"
+            },
+            "type": "array",
+            "maxItems": 3,
+            "title": "Sources"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "version",
+          "binding",
+          "release",
+          "code",
+          "status",
+          "reason",
+          "sources"
+        ],
+        "title": "VeeRagAnswer"
+      },
+      "VeeRagChoice": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1,
+            "pattern": "^[A-Z][A-Z0-9_]*$",
+            "title": "Code"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Text"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "text"
+        ],
+        "title": "VeeRagChoice"
+      },
+      "VeeRagInput": {
+        "properties": {
+          "expected_version": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "minimum": 0.0,
+            "title": "Expected Version"
+          },
+          "bundle_digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Bundle Digest"
+          },
+          "binding": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Binding"
+          },
+          "release": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Release"
+          },
+          "code": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1,
+            "pattern": "^[A-Z][A-Z0-9_]*$",
+            "title": "Code"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expected_version",
+          "bundle_digest",
+          "binding",
+          "release",
+          "code"
+        ],
+        "title": "VeeRagInput"
+      },
+      "VeeRagOffer": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "TEST",
+              "GEMINI"
+            ],
+            "title": "Mode",
+            "default": "TEST"
+          },
+          "release": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Release"
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "NOT_STARTED",
+              "PREPARING",
+              "DONE"
+            ],
+            "title": "Stage"
+          },
+          "interface": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Interface"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/VeeRagChoice"
+            },
+            "type": "array",
+            "maxItems": 24,
+            "title": "Questions"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "release",
+          "stage",
+          "interface",
+          "questions"
+        ],
+        "title": "VeeRagOffer"
+      },
+      "VeeRagSource": {
+        "properties": {
+          "reference": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{12}$",
+            "title": "Reference"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "excerpt": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1,
+            "title": "Excerpt"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "reference",
+          "title",
+          "excerpt"
+        ],
+        "title": "VeeRagSource"
+      },
+      "RagTotals": {
+        "additionalProperties": false,
+        "properties": {
+          "cases": {
+            "title": "Cases",
+            "type": "integer"
+          },
+          "attempts": {
+            "title": "Attempts",
+            "type": "integer"
+          },
+          "grounded": {
+            "title": "Grounded",
+            "type": "integer"
+          },
+          "abstained": {
+            "title": "Abstained",
+            "type": "integer"
+          },
+          "fallback": {
+            "title": "Fallback",
+            "type": "integer"
+          },
+          "blocked": {
+            "title": "Blocked",
+            "type": "integer"
+          },
+          "citations": {
+            "title": "Citations",
+            "type": "integer"
+          },
+          "reserved": {
+            "title": "Reserved",
+            "type": "integer"
+          },
+          "provider_calls": {
+            "title": "Provider Calls",
+            "type": "integer"
+          },
+          "embed_calls": {
+            "title": "Embed Calls",
+            "type": "integer"
+          },
+          "select_calls": {
+            "title": "Select Calls",
+            "type": "integer"
+          },
+          "test_calls": {
+            "title": "Test Calls",
+            "type": "integer"
+          },
+          "unmetered": {
+            "title": "Unmetered",
+            "type": "integer"
+          },
+          "input_tokens": {
+            "title": "Input Tokens",
+            "type": "integer"
+          },
+          "output_tokens": {
+            "title": "Output Tokens",
+            "type": "integer"
+          },
+          "tenths_micro_usd": {
+            "title": "Tenths Micro Usd",
+            "type": "integer"
+          },
+          "latency": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/OpsDistribution"
+            },
+            "title": "Latency",
+            "type": "object"
+          },
+          "reasons": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Reasons",
+            "type": "object"
+          },
+          "abstention_reasons": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Abstention Reasons",
+            "type": "object"
+          },
+          "blocked_reasons": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Blocked Reasons",
+            "type": "object"
+          }
+        },
+        "required": [
+          "cases",
+          "attempts",
+          "grounded",
+          "abstained",
+          "fallback",
+          "blocked",
+          "citations",
+          "reserved",
+          "provider_calls",
+          "embed_calls",
+          "select_calls",
+          "test_calls",
+          "unmetered",
+          "input_tokens",
+          "output_tokens",
+          "tenths_micro_usd",
+          "latency",
+          "reasons"
+        ],
+        "title": "RagTotals",
+        "type": "object"
+      },
+      "RagObservation": {
+        "additionalProperties": false,
+        "description": "Bounded 008 facts. No question, title, retrieval vector or user identifier.",
+        "properties": {
+          "turn": {
+            "format": "uuid",
+            "title": "Turn",
+            "type": "string"
+          },
+          "mode": {
+            "enum": [
+              "GEMINI",
+              "TEST"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "phase": {
+            "enum": [
+              "GATE",
+              "EMBED",
+              "DENSE",
+              "SELECT",
+              "EVIDENCE",
+              "RESPONSE"
+            ],
+            "title": "Phase",
+            "type": "string"
+          },
+          "progress": {
+            "anyOf": [
+              {
+                "enum": [
+                  "NOT_STARTED",
+                  "PREPARING",
+                  "DONE"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Progress"
+          },
+          "candidates": {
+            "anyOf": [
+              {
+                "maximum": 6,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Candidates"
+          },
+          "sources": {
+            "anyOf": [
+              {
+                "maximum": 3,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Sources"
+          },
+          "input_tokens": {
+            "anyOf": [
+              {
+                "maximum": 1000000,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Input Tokens"
+          },
+          "output_tokens": {
+            "anyOf": [
+              {
+                "maximum": 65536,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Output Tokens"
+          },
+          "tenths_micro_usd": {
+            "anyOf": [
+              {
+                "maximum": 10000000,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Tenths Micro Usd"
+          }
+        },
+        "required": [
+          "turn",
+          "mode",
+          "phase"
+        ],
+        "title": "RagObservation",
         "type": "object"
       }
     },

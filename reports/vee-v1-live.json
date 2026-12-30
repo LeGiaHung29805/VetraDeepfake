@@ -1,0 +1,262 @@
+{
+  "decision": {
+    "previous": {
+      "guide": "0d8bdb6faa7b48709b1baf40dc411949676a3a4fca7a79bf24658db544762e4b",
+      "supplement": "fa3fb52077258e6add77bee7211c60c9c4062798553d78433fbcc6ea7e2e131b",
+      "transfer": "610910c8e043c1f6dcd93b626d879f1683836f7045a692388bf1996d7c54b310",
+      "policy": "042eb0301d2fb38dea5ecb60bc177a056f9d796807663c5ddc1976b3ea8e502b",
+      "original": "2428822f66fbb922fe6ee208a4eb64caa49b270036323fc585a6663b86ebefb6",
+      "cuts": {
+        "dense": null,
+        "local": [
+          0.54,
+          0.01
+        ],
+        "hybrid": [
+          0.66,
+          0
+        ],
+        "local_updated": [
+          0.54,
+          0.01
+        ],
+        "hybrid_updated": [
+          0.66,
+          0
+        ]
+      },
+      "runner": "46db8bef60ea22a2a0993e39f94432697a1c83417fe1b53cedebf2e21cd547a5"
+    },
+    "queries": "31c3aef68685ef2372e3eb80ab786de3547fad2aad4b2218ef6d8f817f5587f1",
+    "match": "b916d1ecdeab89855a621aeecb86d1797b6dd6a0e5e5b3baa48a603a2c051dc2",
+    "cuts": {
+      "local_updated": [
+        0.54,
+        0.01
+      ],
+      "hybrid_updated": [
+        0.66,
+        0
+      ],
+      "local_intent": [
+        0.64,
+        0.015
+      ],
+      "hybrid_intent": [
+        0.66,
+        0.01
+      ]
+    },
+    "prompt": "35b6cc4fe876e6879280e2beb626ef8e8c187f1fd780e5ffc6afcbdad7ed832b",
+    "runner": "ca6e11c49545db6b0e344af35611084a374fc8373e795610900a52ca8c1f0b4b"
+  },
+  "probes": [
+    {
+      "id": "q_43bb649422d5",
+      "called": true,
+      "selected": "urgent",
+      "paid_input": 250,
+      "paid_output": 10,
+      "cost_usd": 0.0001,
+      "provider_ms": 900.31,
+      "candidates": [
+        "family",
+        "channel",
+        "urgent"
+      ],
+      "best": "urgent",
+      "selection": "urgent",
+      "reason": "GROUNDED",
+      "elapsed_ms": 903.03,
+      "total_ms": 1722.547,
+      "local": "urgent",
+      "gold": [
+        "urgent"
+      ],
+      "hybrid": "urgent",
+      "first_local_ms": 7.952,
+      "embedding_ms": 802.14
+    },
+    {
+      "id": "q_a076c254110c",
+      "called": true,
+      "selected": null,
+      "paid_input": null,
+      "paid_output": null,
+      "cost_usd": null,
+      "provider_ms": null,
+      "candidates": [
+        "score",
+        "unreachable",
+        "low"
+      ],
+      "best": "low",
+      "reason": "HTTP_503",
+      "elapsed_ms": 1478.18,
+      "total_ms": 2277.624,
+      "local": "low",
+      "gold": [
+        "low"
+      ],
+      "hybrid": "low",
+      "first_local_ms": 2.422,
+      "embedding_ms": 783.35
+    },
+    {
+      "id": "q_332fc6cb8098",
+      "called": true,
+      "selected": null,
+      "paid_input": 254,
+      "paid_output": 10,
+      "cost_usd": 0.0001012,
+      "provider_ms": 903.78,
+      "candidates": [
+        "compress",
+        "high",
+        "dub"
+      ],
+      "best": "high",
+      "reason": "ABSTAIN",
+      "elapsed_ms": 906.663,
+      "total_ms": 1719.963,
+      "local": "high",
+      "gold": [
+        "high"
+      ],
+      "hybrid": "high",
+      "first_local_ms": 2.613,
+      "embedding_ms": 801.52
+    },
+    {
+      "id": "q_8356c89d03f5",
+      "called": true,
+      "selected": null,
+      "paid_input": null,
+      "paid_output": null,
+      "cost_usd": null,
+      "provider_ms": null,
+      "candidates": [
+        "leaked",
+        "otp",
+        "channel"
+      ],
+      "best": "otp",
+      "reason": "HTTP_503",
+      "elapsed_ms": 982.852,
+      "total_ms": 1705.035,
+      "local": "otp",
+      "gold": [
+        "otp"
+      ],
+      "hybrid": "otp",
+      "first_local_ms": 4.221,
+      "embedding_ms": 706.46
+    },
+    {
+      "id": "q_ad70a975c3aa",
+      "called": true,
+      "selected": "leaked",
+      "paid_input": 262,
+      "paid_output": 10,
+      "cost_usd": 0.0001036,
+      "provider_ms": 973.37,
+      "candidates": [
+        "otp",
+        "leaked",
+        "shared"
+      ],
+      "best": "leaked",
+      "selection": "leaked",
+      "reason": "GROUNDED",
+      "elapsed_ms": 978.052,
+      "total_ms": 1787.424,
+      "local": "leaked",
+      "gold": [
+        "leaked"
+      ],
+      "hybrid": "leaked",
+      "first_local_ms": 3.075,
+      "embedding_ms": 796.38
+    },
+    {
+      "id": "q_e4bb07741493",
+      "called": true,
+      "selected": "screen",
+      "paid_input": 284,
+      "paid_output": 10,
+      "cost_usd": 0.0001102,
+      "provider_ms": 688.95,
+      "candidates": [
+        "remote",
+        "screen",
+        "shared"
+      ],
+      "best": "screen",
+      "selection": "screen",
+      "reason": "GROUNDED",
+      "elapsed_ms": 691.481,
+      "total_ms": 1298.48,
+      "local": "screen",
+      "gold": [
+        "screen"
+      ],
+      "hybrid": "screen",
+      "first_local_ms": 2.455,
+      "embedding_ms": 595.29
+    },
+    {
+      "id": "q_854793508f3d",
+      "called": true,
+      "selected": "shared",
+      "paid_input": 270,
+      "paid_output": 10,
+      "cost_usd": 0.000106,
+      "provider_ms": 879.82,
+      "candidates": [
+        "screen",
+        "leaked",
+        "shared"
+      ],
+      "best": "shared",
+      "selection": "shared",
+      "reason": "GROUNDED",
+      "elapsed_ms": 882.438,
+      "total_ms": 1727.572,
+      "local": "shared",
+      "gold": [
+        "shared"
+      ],
+      "hybrid": "shared",
+      "first_local_ms": 1.882,
+      "embedding_ms": 834.07
+    },
+    {
+      "id": "q_a5fe5f5669d7",
+      "called": true,
+      "selected": "permissions",
+      "paid_input": 268,
+      "paid_output": 10,
+      "cost_usd": 0.0001054,
+      "provider_ms": 1222.01,
+      "candidates": [
+        "installed",
+        "install",
+        "permissions"
+      ],
+      "best": "permissions",
+      "selection": "permissions",
+      "reason": "GROUNDED",
+      "elapsed_ms": 1224.714,
+      "total_ms": 1863.445,
+      "local": "permissions",
+      "gold": [
+        "permissions"
+      ],
+      "hybrid": "permissions",
+      "first_local_ms": 3.449,
+      "embedding_ms": 626.42
+    }
+  ],
+  "complete": true,
+  "model": "gemini-3.5-flash-lite"
+}

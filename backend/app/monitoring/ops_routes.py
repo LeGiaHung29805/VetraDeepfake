@@ -95,7 +95,12 @@ def mount(api, db, test, prefix):
                 or (filters.vee_state and filters.protocol not in (None, "V2"))
             ):
                 raise Problem(422, "INVALID_FILTER")
-            config = api.state.vee_runtime if extended == VEE_MEDIA else None
+            config = dict(api.state.vee_runtime) if extended == VEE_MEDIA else None
+            if config is not None and (lookup := getattr(api.state, "vee_rag", None)):
+                try:
+                    config["rag"] = lookup.provider.mode if lookup.enabled() else "DISABLED"
+                except Exception:  # noqa: BLE001
+                    config["rag"] = "UNAVAILABLE"
             return send(overview.overview(c, a, filters, vee_config=config), extended)
 
     @router.get("/monitoring/traces/{trace_id}", response_model=OpsTrace)

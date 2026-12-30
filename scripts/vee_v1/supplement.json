@@ -1,0 +1,198 @@
+{
+  "version": "vi-guide-1.1",
+  "sources": {
+    "RESTORE": {
+      "publisher": "FTC",
+      "title": "Khôi phục tài khoản mạng xã hội hoặc email",
+      "locator": "Lấy lại quyền truy cập và báo cho người quen",
+      "url": "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account"
+    },
+    "SESSION": {
+      "publisher": "FTC",
+      "title": "Phát hiện phiên đăng nhập ngoài ý muốn",
+      "locator": "Bảo vệ tài khoản khi vẫn đăng nhập được",
+      "url": "https://consumer.ftc.gov/consumer-alerts/2024/10/email-or-social-media-hacked-heres-what-do"
+    },
+    "ACCESS": {
+      "publisher": "Vetra",
+      "title": "Quyền sử dụng theo từng hồ sơ",
+      "locator": "Backend 004, FR-01 và FR-03",
+      "url": "https://github.com/LeGiaHung29805/VetraDeepfake/blob/b98a44754a720df7dbda2df6ff815e2d9a7af498/specs/backend/004-identity-consent/spec.md"
+    },
+    "JOB": {
+      "publisher": "Vetra",
+      "title": "Nhận video, theo dõi và xóa",
+      "locator": "Backend 001, FR-02 và FR-05–06",
+      "url": "https://github.com/LeGiaHung29805/VetraDeepfake/blob/b98a44754a720df7dbda2df6ff815e2d9a7af498/specs/backend/001-analysis-api/spec.md"
+    },
+    "PREVIEW": {
+      "publisher": "Vetra",
+      "title": "Chọn tệp để xem trên máy",
+      "locator": "Frontend, hàm choose và bộ lọc định dạng",
+      "url": "https://github.com/LeGiaHung29805/VetraDeepfake/blob/b98a44754a720df7dbda2df6ff815e2d9a7af498/frontend/src/features/submission/Preview.tsx"
+    },
+    "UPLOAD": {
+      "publisher": "Vetra",
+      "title": "Xem trước và đồng ý gửi",
+      "locator": "Frontend 001, US2 và FR02",
+      "url": "https://github.com/LeGiaHung29805/VetraDeepfake/blob/b98a44754a720df7dbda2df6ff815e2d9a7af498/specs/frontend/001-frontend-experience/spec.md"
+    }
+  },
+  "cards": {
+    "recover": {
+      "title": "Mất quyền truy cập email hoặc mạng xã hội",
+      "topic": "Mã xác minh và tài khoản",
+      "aliases": [
+        "khôi phục tài khoản",
+        "mất nick",
+        "không đăng nhập được",
+        "lấy lại facebook",
+        "mở khóa nick",
+        "dịch vụ lấy lại tài khoản",
+        "lấy lại tài khoản",
+        "lấy lại zalo",
+        "đặt cọc mở khóa"
+      ],
+      "steps": [
+        "Nếu không vào được tài khoản, hãy tự mở trang hỗ trợ chính thức của dịch vụ để bắt đầu khôi phục.",
+        "Đừng chuyển tiền hoặc giao mã xác minh cho người lạ mời lấy lại tài khoản hộ bạn."
+      ],
+      "refs": [
+        "RESTORE",
+        "CHECK"
+      ]
+    },
+    "hijack": {
+      "title": "Tài khoản mạng xã hội bị dùng để nhắn vay tiền",
+      "topic": "Mã xác minh và tài khoản",
+      "aliases": [
+        "nick bị hack",
+        "tài khoản tự nhắn tin",
+        "facebook bị chiếm",
+        "bị mạo danh nhắn tiền",
+        "tin nhắn tôi không gửi",
+        "nick tự gửi",
+        "chiếm quyền truy cập"
+      ],
+      "steps": [
+        "Nếu vẫn đăng nhập được, hãy đổi mật khẩu, đăng xuất trên các thiết bị khác và bật xác minh hai bước nếu có.",
+        "Báo cho người quen qua kênh khác để họ bỏ qua tin nhắn vay tiền hay đường dẫn gửi từ tài khoản đó."
+      ],
+      "refs": [
+        "SESSION",
+        "RESTORE"
+      ]
+    },
+    "consent": {
+      "title": "Cấp và rút quyền xem hồ sơ Vetra",
+      "topic": "Gửi video và quyền riêng tư",
+      "aliases": [
+        "quyền riêng tư",
+        "rút quyền",
+        "đồng ý huấn luyện",
+        "dùng dữ liệu",
+        "ai được xem",
+        "đọc hội thoại",
+        "xem video của tôi",
+        "cải thiện mô hình"
+      ],
+      "steps": [
+        "Trong thiết kế Vetra, quyền xem video, đọc hội thoại và dùng dữ liệu để cải thiện mô hình tách riêng theo hồ sơ.",
+        "Chỉ bật mục bạn đồng ý và kiểm tra biên nhận khi thay đổi, quyền cải thiện mô hình không tự cấp quyền xem video."
+      ],
+      "refs": [
+        "ACCESS"
+      ]
+    },
+    "expiry": {
+      "title": "Xóa hồ sơ và video hết hạn",
+      "topic": "Gửi video và quyền riêng tư",
+      "aliases": [
+        "xóa kết quả",
+        "xóa video",
+        "hết thời gian lưu",
+        "xóa hồ sơ",
+        "xem lại kết quả",
+        "hết hạn lưu",
+        "video hết hạn",
+        "lịch sử phân tích"
+      ],
+      "steps": [
+        "Theo thiết kế Vetra, khi video hết hạn lưu, bạn vẫn có thể mở phần tóm tắt của hồ sơ còn hiệu lực.",
+        "Nếu muốn ngừng truy cập cả kết quả, hãy chọn xóa đúng hồ sơ của bạn và kiểm tra lại trong lịch sử."
+      ],
+      "refs": [
+        "JOB"
+      ]
+    },
+    "busy": {
+      "title": "Hàng đợi đầy hoặc gián đoạn khi gửi video",
+      "topic": "Gửi video và quyền riêng tư",
+      "aliases": [
+        "máy chủ bận",
+        "quá tải",
+        "hàng đợi đầy",
+        "lỗi 429",
+        "gửi lại",
+        "chập chờn",
+        "chưa nhận mã",
+        "mất mạng",
+        "gửi trùng",
+        "tải video bị lỗi"
+      ],
+      "steps": [
+        "Nếu đã nhận mã theo dõi từ Vetra, hãy kiểm tra trạng thái hồ sơ đó trước khi gửi lại.",
+        "Nếu hệ thống báo hàng đợi đầy, hãy chờ rồi thử lại cùng yêu cầu để tránh tạo thêm hồ sơ."
+      ],
+      "refs": [
+        "JOB"
+      ]
+    },
+    "preview": {
+      "title": "Xem thử video trên máy trước khi gửi",
+      "topic": "Gửi video và quyền riêng tư",
+      "aliases": [
+        "xem trước trên máy",
+        "xem thử",
+        "tệp cục bộ",
+        "tải đi đâu",
+        "chọn tệp",
+        "gửi video đi",
+        "đã gửi chưa",
+        "tự động tải lên"
+      ],
+      "steps": [
+        "Chế độ xem thử trên máy của Vetra mở tệp ngay trong trình duyệt, chọn tệp ở đây chưa gửi video đi phân tích.",
+        "Khi dùng chức năng gửi, hãy kiểm tra đúng tệp, mục đích và thời gian lưu trước khi đồng ý."
+      ],
+      "refs": [
+        "PREVIEW",
+        "UPLOAD"
+      ]
+    },
+    "format": {
+      "title": "Định dạng video để xem trước trong Vetra",
+      "topic": "Gửi video và quyền riêng tư",
+      "aliases": [
+        "video hỗ trợ",
+        "tệp mp4",
+        "đuôi mov",
+        "webm",
+        "video không phát",
+        "định dạng tệp",
+        "loại video",
+        "lỗi định dạng",
+        "đuôi file",
+        "lỗi 415"
+      ],
+      "steps": [
+        "Màn hình xem thử trên máy cho chọn video MP4, MOV hoặc WebM.",
+        "Nếu trình duyệt không phát được, hãy thử bản có định dạng phù hợp và kiểm tra giới hạn trước khi gửi phân tích."
+      ],
+      "refs": [
+        "PREVIEW",
+        "JOB"
+      ]
+    }
+  }
+}

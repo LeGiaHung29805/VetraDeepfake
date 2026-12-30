@@ -1,5 +1,9 @@
 # Tiếp tục train VetraDeepfake
 
+## 31/12/2026 · Tích hợp 114 commit Vee cho Eval V2
+
+Ghép `fix/agent-001-l11-latency` tại `70bfa39` với `develop` tại `6bbde50` trên `chore/agent-007-vee-dependencies`. Giữ đặc tả đã duyệt, lịch sử Vee và bằng chứng T007-8. Kiểm CI đúng cây tích hợp trước khi cập nhật develop. Đợt 1 chỉ dùng dữ liệu công khai và phép kiểm cục bộ. Không phát lại AI.
+
 ## 31/12/2026 · Agent 007 · Đã duyệt Eval V2 cho develop
 
 Tích hợp riêng 9 tệp Markdown của [bản đã duyệt `eb4404d`](https://github.com/LeGiaHung29805/VetraDeepfake/blob/eb4404da874b64e6fd3085559628aa4bd99a466b/specs/agent/007-agent-evaluation/spec.md#eval-v2) từ `docs/agent-007-eval-v2` qua `docs/agent-007-eval-v2-integration` trên nền `develop` tại `34353cb`. [EV2-01–10](../../specs/agent/007-agent-evaluation/spec.md#eval-v2) · [H01–H16](../../specs/agent/007-agent-evaluation/quickstart.md#eval-v2) · [VT01–VT10](../../specs/agent/007-agent-evaluation/tasks.md#eval-v2). Giữ nguyên trạng thái 12 ô gốc trên `develop`. [T007-8 cùng bằng chứng trên nhánh Vee](https://github.com/LeGiaHung29805/VetraDeepfake/blob/eb4404da874b64e6fd3085559628aa4bd99a466b/specs/agent/007-agent-evaluation/tasks.md) chưa tích hợp mã vào đây. Các liên kết tới phần phụ thuộc ngoài `develop` ghim theo bản đã duyệt.
@@ -9,6 +13,119 @@ Trên nhánh Vee, đã kiểm `python -B scripts/reference.py` với 42 tệp g�
 Tiếp theo làm phần cục bộ của VT01, VT02 và VT09. Quyền chạy FA–FC đã dùng hết. Không mở lại lô gián đoạn hay phát lại yêu cầu. Phép thử V9 mới cần cấp quyền và trần riêng. Nghiệm thu độc lập cần người giữ tập, hai người chấm và phân xử. Không đổi mặc định hoặc triển khai dịch vụ.
 
 Kiểm bản tích hợp bằng `python -B scripts/reference.py`, `python -B specs/agent/validate_review.py`, biên dịch Python, build frontend và đối chiếu các liên kết, nội dung EV2, VT và H với bản đã duyệt. Không mở thêm phiên AI hoặc thay đổi mã ứng dụng.
+
+## 30/12/2026 · L11 và tra lịch sử chia sẻ màn hình
+
+[Báo cáo](../../reports/vee-001-l11-latency.md) · [Số đo FA–FC](../../reports/vee-001-l11-timeline.csv) · [T041–T056](../../specs/agent/001-agent-orchestration/context-v2/tasks.md). Nhánh `fix/agent-001-l11-latency` dựa trên `feature/agent-001-rag-pipeline` tại `bd9bf41`. Đợt thực nghiệm FA–FC dùng `911734e`, Gemini Embedding 2 và Gemini 3.5 Flash-Lite. Đã chốt 54/54, khớp 540 sự kiện RAG với 008. Precision và Recall từ chối cùng 26/27 (96,30%). P95 từ upload đến chốt 1,917 giây, 53/54 dưới 3 giây. Đúng 9/9 câu gần L11, 52/54 toàn đợt. Đạt ba ngưỡng trên tập mới, chưa qua RG08 do FA03 trả thẻ thiếu căn cứ.
+
+- [V9 sau chấm](../../reports/vee-001-l11-read-only.csv) sửa FA03 và FC01 ngoại tuyến. Không đổi 489 quyết định còn lại, giữ 12 lượt dự phòng. Tám đợt đầy đủ và năm đợt gián đoạn được báo riêng. Không phát lại. Đã khớp 7.500 lượt gửi, loại thêm 4.126 phương án chưa phát. Sổ L11 gồm dự phòng là 84.651 micro-USD. Quyền phát một đợt đã dùng hết.
+- Tính lại 20 CSV từ gốc kho bằng `python -B -m scripts.vee_l11_audit`. Thêm `--receipts` tại worktree có sổ riêng khi còn quyền. Bản xem chỉ đọc nằm ở `artifacts/vee-l11/Vee-L11.html` trong worktree Codex. Không đưa sổ, vector hay bản HTML cục bộ vào Git.
+- Đã kiểm tại máy 1.423 ca ngữ cảnh, 82 ca backend trên PostgreSQL 15, build, 23 ca frontend và 11 ca trình duyệt trên Windows. Kiểm bảng tra cứu tại sáu độ rộng 320–1.440 px. Xem CI theo đúng SHA. Cần rà độc lập thay đổi danh sách kiểm thử theo D10 trước tích hợp. Chưa bật mặc định, chưa triển khai. Lần đánh giá mới cần quyền riêng, đặc biệt cho câu sau khi dừng, tải CPU cao và bộ kín hai người chấm của 007.
+
+[CI lần đầu](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52756571932) qua G1–G3, G4 đạt 10/11. Ca Vee dùng kho đã duyệt hết thời gian chờ tab một trở về đăng nhập. Đã sửa [quản lý phiên](../../frontend/src/shared/workspace.ts) và bổ sung [kiểm thử hai tab](../../frontend/tests/vee-v2.mjs). Tại máy, cả hai chế độ kho đều qua. Kiểm thêm ba lượt lấy lại tiêu điểm giữa nhấn và nhả chuột và hai lượt đổi trang khi chờ đăng xuất. Mỗi lượt nhận đúng một phản hồi 204 và phiên cũ trả 401. Kiểm CI ở SHA mới trước khi tích hợp. Không gửi thêm dữ liệu cho Gemini.
+
+[98 ca hồi quy T056](../../specs/agent/001-agent-orchestration/context-v2/tasks.md) kiểm riêng các câu hỏi vị trí và thao tác. Với đúng hai tệp kiểm mới đặt trên mã `b0865bf`, 38/98 đạt. Bản sửa đạt 98/98. Bản kê CI giữ 2.506 ca trước đó và thêm 98 ca G3. Đây là kiểm thử phần mềm. Không dùng thay số đo Gemini. Kiểm lại 491 hồ sơ với mạng bị chặn vẫn chỉ đổi FA03 và FC01 so với V8.
+
+## 30/12/2026 · Vee V2 tra cứu Gemini trong hồ sơ mẫu
+
+[Hồ sơ L01–L18](../../reports/vee-001-rag-pipeline.md) · [CSV](../../reports/vee-001-rag-pipeline.csv) · `feature/agent-001-rag-pipeline` từ `fix/agent-007-screen-evidence` tại `c601b22`. Agent 001 T038–T040 và 008 T024–T025 đã nối trên localhost. 18/18 hồ sơ chốt, 17/18 đúng nhãn, P95 tra cứu 2,193 giây, upload đến chốt 4,117 giây. Precision từ chối 6/7, Recall 6/6. L11 qua khi kiểm lại bộ lọc ngoại tuyến. Chưa đạt 007, chưa bật cho người dùng, chưa merge.
+
+- Bản đầu thiếu đường dẫn RG02 trong bài kiểm tương thích CT08. Đã bổ sung đúng API và kiểm lại 52/52 ca G2 trên PostgreSQL cục bộ, giữ nguyên các ngưỡng và danh sách ca. Kiểm kết quả CI ở đầu nhánh.
+- Từ gốc checkout dùng `python -B -m scripts.vee_owner_audit`. Máy giữ sổ tại worktree `artifacts/vee008` có thể thêm `--receipts` khi còn quyền. Bản đọc 008 cục bộ `artifacts/vee-bridge001/Vee-008.html` chỉ có số liệu và sự kiện đã lược. Không đưa dữ liệu thử, sổ hoặc bản đọc này lên kho.
+- Không chạy lại lô đã đóng. Loại toàn bộ 6.010 lượt cũ, gồm 5.956 trước L và 54 lượt L, khi lập kế hoạch khác. Đợt kiểm tiếp cần dữ liệu mới, kinh phí riêng, hai người chấm độc lập và kiểm quyền theo hạn. Giữ P1, luật, PAUSE và EXPLAIN độc lập. Đối chiếu CI và duyệt D10 trước khi xét tích hợp nhánh.
+
+## 29/12/2026 · Vee 007, chia sẻ màn hình và bước nối hồ sơ
+
+[So sánh N đến Q](../../reports/vee-007-screen.md) · `fix/agent-007-screen-evidence` từ `feature/agent-007-evidence-gate` tại `152d0c0`. Q từ chối đúng 44/46 lượt không trả thẻ, phát hiện 44/45 câu thiếu căn cứ, trả đúng 70/72 câu có nguồn, P95 1,562 giây. Ba lỗi Q012, Q042, Q114 đã sửa ngoại tuyến. Giữ riêng kết quả chạy thật 114/117. Cần hai người chấm độc lập trước khi xét nghiệm thu. Chưa merge hay kích hoạt trên hồ sơ.
+
+- Dùng `python -B -m scripts.vee_context.evidence007 --full` từ gốc kho để tính lại [CSV](../../reports/vee-007-evidence.csv). Trên worktree `artifacts/vee008`, thêm `--receipts` để đối chiếu sổ. Dùng `python -B -m scripts.vee_context.evidence007.screen_audit` để so bộ lọc ngoại tuyến. Bản xem cục bộ ở `artifacts/vee-guard007/Vee-007-evidence.zip` chỉ chứa dữ liệu thực hành. Không đưa bản này lên kho.
+- Không phát lại 2.565 ca. Khi có lô mới phải loại 5.956 yêu cầu đã gửi, gồm 485 lượt trước nghiên cứu và 5.471 lượt của 21 lô. P081 là 429, chưa biết chi phí. 54 ca chưa gửi sau P081 đã hoàn tất, không còn lượt chờ. Mỗi lượt mới cần kế hoạch và hạn mức riêng.
+- Đã kiểm bốn hồ sơ từ upload đến trace 008 cùng ba hồ sơ nhận 117 câu qua `context-preview`. Chưa có đường gọi RAG 007 từ hồ sơ. Bước nối đầu tiên là tách ý hỏi chỉ đọc, kiểm chủ hồ sơ, phiên bản, PAUSE và Q11 rồi kiểm nguồn, quyền và thời hạn trước khi gọi. Không dùng K35 để đoán giai đoạn. Giữ P1 và Rule độc lập.
+- Danh mục CI bổ sung ba tệp, 432 ca. Giữ nguyên 1.725 ca đã khóa. D10 cần người duyệt độc lập cho thay đổi danh mục.
+
+## 29/12/2026 · Vee 007, kiểm tra căn cứ trước khi trả lời
+
+[So sánh M với V2 và các bộ lọc](../../reports/vee-007-evidence.md) · `feature/agent-007-evidence-gate` dựa trên `2b9b695`. Đã khóa 17 lô DEV_ONLY trong `artifacts/vee-guard007` ở worktree `artifacts/vee008`. Không phát lại 2.025 ca. Chạy `python -m scripts.vee_context.evidence007 --full` để đối chiếu [kết quả](../../reports/vee-007-evidence.csv) và [chi phí](../../reports/vee-007-usage.csv) mà không gọi AI. Thêm `--receipts` trên máy giữ sổ. Đợt sau phải loại cả 4.320 yêu cầu mới và 485 yêu cầu cũ. Tập M có Precision trả lời 100,0%, Recall 97,22%, P95 1,517 giây. Khi tính trên quyết định từ chối, Precision 95,74% và Recall 100,0%. Bộ lọc Z và M dùng cùng đề xuất trên M. Hai câu cần xử lý tiếp là M010 và M089. Chỉ đánh giá thay đổi bằng tập mới. Dùng trang chỉ đọc `http://127.0.0.1:8880/#mapping/errors` khi máy đang phục vụ. Tại worktree Codex có thể dùng `python -B artifacts/vee-guard007/server.py` nếu máy chủ đã dừng và còn thời hạn cấp quyền. Giữ V2 trên hồ sơ thật. Cần kho đủ quyền, bộ kín do hai người chấm, đối chiếu người xem và review D10 độc lập. Chưa mở C4 qua HTTP hay giao diện sản phẩm.
+
+## 29/12/2026 · Agent 007 và RAG trên 108 câu mới
+
+[Đối chiếu hai phép thử](../../reports/vee-007-paired.md) · `feature/agent-007-rag-comparison` tách từ `7d51262`. Đã khóa ba sổ trong `artifacts/vee-eval007`, 175 lượt mới gồm cả K0 dừng. Không phát lại. Kiểm CSV bằng `python -m scripts.vee_context.paired007`, thêm `--receipts` tại máy giữ sổ. G4a trả đủ và kịp 31/31 nhưng bỏ sót trước sinh 17/48. G3 đủ nguồn 23/24, trả sai 5/12 câu âm. Giữ V2. Thử tiếp bộ lọc từng ý trên nhóm khác. T007-1/2/3 còn chấm kín, quyền và đánh giá người xem. Chờ rà soát D10 độc lập.
+
+## 29/12/2026 · Độ trễ Gemini và PAUSE
+
+[Kết quả LT1–LT3](../../reports/vee-latency.md) · [Điều kiện trước khi thử với người xem](../../specs/agent/001-agent-orchestration/context-v2/latency.md). Nhánh `fix/agent-vee-latency` dựa trên `71bb37a`. Gemini thật 108 yêu cầu mới, đã đóng cả hai sổ. Không phát lại. G4a xác nhận 60/60, G4b 24/24. P95 tới localhost 906 và 785,1 ms. M11 16/18 trước sửa, A 17/18, B 18/18. [CI mã `72560b0`](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52360823661) qua G1–G4, đã đối chiếu 1.367 mã. Giữ V2, C4 còn thiếu HTTP/UI, cần thẩm định nguồn, chấm kín 007, đánh giá ích lợi và review D10 độc lập. Chưa merge.
+
+## 29/12/2026 · Ngữ cảnh, RAG và kiểm EXPLAIN
+
+[Bằng chứng](../../reports/vee-grounding.md) trên `feature/agent-vee-grounding`, gốc `1846825`. M2 18 → 22/24 lần đầu trên tập mới. Phối hợp Lite cũ 34 → 35/36. Truy hồi đủ nguồn 2 → 8/8, nhưng G4a trong 3 giây vẫn 0/8. Không gửi lại. Tách C4 hợp đồng, M11 trượt 1/12, HOLDOUT 007 và rà soát CI độc lập. Giữ V2, xác nhận tay và quyền nguồn hiện tại. [CI tại `dc39249`](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52346045572) qua G1–G4, đối chiếu 1.316/1.316 ca. Đã kiểm ENG03 của 004 và T005-R8-2 tại máy. Đã sửa lỗi V1 chọn sai thẻ khi đổi ứng dụng xem hóa đơn, 17/17 có thẻ, 7/7 ngoài phạm vi sau sửa. Đối chiếu CI theo SHA mới nhất.
+
+## 28/12/2026 · Câu hỏi nối tiếp, M2 và Flash-Lite
+
+[CI ở `2e9f94c`](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52299460902) phát hiện lỗi CT07 khi hai người xuất hiện trong một câu. [Bản sửa](../../backend/tests/test_vee_followup_clauses.py) qua 30 ca mới và hai nhánh CT07 trên API. Chủ hồ sơ xác nhận thay đổi tiến độ vẫn giữ `AUTH` trực tiếp và `PAUSE` của R01. Bản kê hiện có 1.200 ca. Đối chiếu lượt CI cuối theo SHA trên nhánh. Điểm dev không đổi và không phát sinh lượt Gemini.
+
+Nhánh `feature/agent-vee-follow-up` nối tiếp `87d114b`. [Đợt dev mới](../../reports/vee-followup-dev.md) đã đóng 72 lượt trên Free tier, không trùng 130 lượt trước. Trên cùng 36 trạng thái, Lite đạt 10 → 30 lượt đúng, M2 đạt 19 → 27. Phối hợp Lite mới với M2 đúng 32 lượt. M2 khôi phục cả 4 lượt bị lỗi hoặc bị loại, nhưng bác nhầm 2 câu xin hướng dẫn không dấu hỏi. Đã chốt mốc lần đầu ở `a8c0e6b`. Sau khi xem lỗi, [bản sửa](../../reports/vee-followup-dev.md#sau-khi-xem-loi) giữ 16/16 câu hỏi tiếp, đúng 34/36 lượt Lite kèm M2. Trên 40 câu mới chỉ cho M2, lần đầu đạt 37/40. Ba lỗi còn lại đã có ca hồi quy. Xem bằng `status`, `report` và `review` theo [hướng dẫn](../../specs/agent/001-agent-orchestration/context-v2/quickstart.md). Không gửi lại Gemini. Cần tập chưa mở để kiểm hai lỗi đọc nhầm loại lời kể và lý do dừng. Không dùng tập đã mở để tuyên bố nghiệm thu. Giữ xác nhận tay và chờ kiểm độc lập 007, D10.
+
+## 28/12/2026 · C04–C05 đã gửi hết lượt, Flash-Lite xử lý 4 cặp cuối
+
+Nhánh `feature/agent-vee-flash-lite` nối tiếp `c11987f` trên `feature/agent-vee-context-lab`. Chủ dự án chọn Gemini 3.5 Flash-Lite cho 16 lượt G1 chưa gửi. [Kết quả theo model](../../reports/vee-context-v2.md#flash-lite) ghi 15 phản hồi Lite trong hạn, 7 hợp lệ, 5 đúng. M2 đúng 4/16 trên cùng nhóm. Điểm yếu là 0/8 câu nhắc đúng. Hai lượt qua kiểm cùng trả `BLOCK / NONE`. Chưa có cặp hiểu đúng cả bốn lượt ở cả hai nhóm. Giữ xác nhận tay. Trước khi chỉnh prompt, chuẩn bị dev mới để phân biệt câu hỏi tiếp với yêu cầu sửa và kiểm riêng các điều kiện `UNSUPPORTED`, `BAD_CODE`. Không chỉnh trên đợt đã mở.
+
+Nhánh `feature/agent-vee-context-lab` dựa trên `f1cd280` của P0. [T021–T032](../../specs/agent/001-agent-orchestration/context-v2/tasks.md) có [biên bản và số đo](../../reports/vee-context-v2.md). Các phần chính nằm ở `02eaf5b`, `3a66a7e` và `7786365`. C04 có 355 yêu cầu HTTPS, 24/24 nhánh đúng sau lệnh chuẩn, 0/12 cặp trọn vẹn ở M2 và 12/12 phép so P95 đạt trên `ctx-c05-measure-01`. C05 kiểm căn cứ từng ý và sáu nhóm thẻ. K0 Q1 sau ngưỡng có Dense 7/8, BM25 6/8 và RRF 2/8. Cùng ngưỡng K0, ba cách chia đều giữ 7/8 với Dense. So Q0 với Q1 trên cùng nhánh, BM25 thêm đúng hai và mất đúng hai. Trong 32 lượt G1 đầu có 5 phản hồi hợp lệ. Hai nhánh cùng một câu hỏi bị lẫn `NO_ELIGIBLE_TARGET` với `FOLLOW_UP`. Kiểm riêng trên dev mới. Xem riêng 48 lượt ở `artifacts/vee-context/review/conversation.csv` và 66 cấu hình ở `retrieval.csv` cùng thư mục, chỉ trên máy giữ biên nhận.
+
+Đợt Free tier `ctx-c05-261228-a` đã nhận 62/62 vector Gemini Embedding 2 và gửi 52 lượt sinh trước khi chuyển 16 lượt cuối sang `ctx-c05-261228-a-lite`. Gemini 3.6 Flash có 8/52 phản hồi qua kiểm, 36 lượt hết giờ và 7 lỗi 503, 1 lỗi khác. Dấu điểm `bbce41744319`. Trần chi trả 0 USD. Không tính lượt thiếu biên nhận là sai nghĩa. Đã đối chiếu lại bằng cách chặn mạng và chấm từ sổ.
+
+[Chấm tại máy](../../specs/agent/001-agent-orchestration/context-v2/quickstart.md) bằng `status` và `report` trong worktree có sổ. Phiên mẹ `done=false` do `G1_CONTINUED_IN_LITE`, phiên con đã kết thúc, đủ 68 lượt sinh và 62 lượt nhúng. Đã kiểm 130 yêu cầu duy nhất và 48 vị trí G1 không trùng. Không gỡ khóa hay chạy lại bất cứ lượt nào. Đã chặn mạng và đối chiếu ba dấu điểm `d9b71bfe78e7`, `bbce41744319` và `e88f2c185dd3`. Dấu 10 phiên cũ giữ nguyên. Giá và quyền đợt đầu có hạn đến 31/12/2026. Chỉ Free tier đã xác minh, chi trả tối đa 0 USD. [CI bản trước](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52253656244) đạt 969/969. Nhánh Lite giữ nguyên các mã cũ và thêm 19 ca. Đã qua riêng 88/88 C04–C05 và 10/10 tự kiểm CI.
+
+Ở bản trước Lite, sau khi tách khởi tạo trình khách khỏi các lệnh đồng thời, localhost đạt 969/969 ca trong 1.454,21 giây, gồm 52 G2, 907 G3 và 10 G4. Đã đặt cảnh báo Pydantic từng xuất hiện thành lỗi và không gặp lại. Tập C04–C05 đạt 69/69, Node 23/23, TypeScript, Vite, Ruff, hợp đồng và 10/10 ca tự kiểm CI đều đạt. [CI trước khi chỉnh cách khởi tạo trình khách thử](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52249000131) đạt đủ 969 ca trên `e2868e7`. [D10](../../specs/operations/001-operations-acceptance/vee-ci.md) cần rà độc lập phần đổi danh sách, bộ chọn và workflow, đối chiếu artifact đúng SHA trước tích hợp. Tiếp theo cần tập dev mới cho câu nhắc, sửa hoặc rút, chủ thể, ca âm cùng giai đoạn và thời gian chờ dịch vụ. Chưa có tập nghiệm thu đã phân xử theo 007. Chưa kích hoạt AI trong sản phẩm, thay kho 005, deploy, ML/DL hay ASR/OCR.
+
+## 28/12/2026 · Ngữ cảnh Vee V2 cho hồ sơ mẫu
+
+Trên `feature/agent-vee-context-p0` từ `9ae13d4`, đã làm [T001–T020](../../specs/agent/001-agent-orchestration/context-v2/tasks.md) cho C01–C03. [Biên bản](../../reports/vee-context-p0.md) có kết quả cục bộ, P95 theo cấu hình và giới hạn. Mã `aeb3446` đạt 244/244 ca P0 và 24/24 nhánh CT trên hồ sơ mới, 22 qua HTTPS, 2 ở tầng hợp đồng. Lượt P95 gốc `ctx-p0-measure-01` đạt 10/12 và `ctx-p0-measure-02` trên mã mới đạt 12/12, cao nhất +4,516%. Đối chứng `ctx-p0-loop-01` đạt 12/12, cao nhất +4,486%. [Thử CT01](../../specs/agent/001-agent-orchestration/context-v2/quickstart.md) để thấy sửa khác rút. Cờ `VETRA_VEE_CONTEXT_V2` tắt mặc định, không chuyển phiên đã có.
+
+Trước tích hợp cần rà độc lập phần bổ sung danh sách 900 ca và nhóm G4 theo [D10](../../specs/operations/001-operations-acceptance/vee-ci.md). Đối chiếu artifact CI đúng SHA với 52 ca G2, 838 ca G3 và 10 ca G4. Tại mốc P0, T021–T032, thử Gemini và nguồn mới còn mở. Không phát lại phiên AI cũ. Chưa đổi kho, deploy, ML/DL hay ASR/OCR.
+
+## 27/12/2026 · Ngữ cảnh nhiều lượt trong Orchestrator 001, chờ duyệt
+
+[Đọc C01–C05](../../specs/agent/001-agent-orchestration/context-v2/spec.md) và [hồ sơ chia sẻ màn hình](../../specs/agent/001-agent-orchestration/context-v2/quickstart.md). Nhánh `feature/agent-vee-context-v2` dựa trên `feature/agent-vee-v1-retrieval` tại `3609f70`. Chưa code, không đổi OpenAPI hoặc kho đang dùng, không gọi Gemini, không chạy lại phiên AI. Kiểm tĩnh đạt 42 tệp tham chiếu, 46 cặp schema, 1.471 dòng, 73 chỉ số. Đối chiếu tài liệu đủ 15 yêu cầu, 8 tiêu chí, 32 công việc và 12 cặp minh họa. Đây chưa phải kết quả đo các ca mới.
+
+Chờ chủ dự án duyệt. Sau đó làm [P0 theo thứ tự T001–T020](../../specs/agent/001-agent-orchestration/context-v2/tasks.md) trong 001, giữ P1 kỹ thuật, 003 và PAUSE. [Phòng thử Gemini 3.6 Flash và Embedding 2](../../specs/agent/001-agent-orchestration/context-v2/contracts/rag-gemini.md) cần dữ liệu tổng hợp có quyền và hạn mức. Chỉ tiếp tục phần chưa gửi, giữ nguyên kết quả đã có.
+
+## 27/12/2026 · G4 trên nhánh hướng dẫn V1
+
+[CI `78cde88`](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52072766837) trượt 2 ca trình duyệt. Đã bổ sung [điều kiện chờ và định vị lỗi](../../specs/agent/review-rag-llm-ci.md#g4-trên-nhánh-hướng-dẫn-v1) trên cùng nhánh. Đạt 10/10 tự kiểm CI, Ruff và cú pháp Node. Xem artifact đúng SHA sau push. Giữ kết quả từng lượt, không chạy lại phiên cũ. Không đổi chỉ số V1 hoặc quyền phát hành.
+
+## 27/12/2026 · Hướng dẫn V1 trên máy
+
+[Đọc báo cáo, lệnh mở và kết quả theo câu](../../reports/vee-v1.md) rồi [điều kiện còn thiếu](../../specs/agent/007-agent-evaluation/spec.md#đánh-giá-hướng-dẫn-v1). Nhánh `feature/agent-vee-v1-retrieval` từ `b4de1e2`. Đã đo một lần từng tập `pilot01`, `choose01`, `transfer01`, `live01`, `audit01`, `scope01` và `short01`. Không chạy lại các phiên đã xong. Kiểm số liệu bằng `report verify`, `coverage verify` và `short verify` trong `scripts.vee_v1`. Không lưu khóa, cache hoặc vector trong Git.
+
+Bản 1.2 tại `63649d6` đúng 69/70 và từ chối 22/24. Sau sửa, `ec59bb5` đúng 68/70 và từ chối 28/30 trên tập ngắn mới. Các lỗi sau lần đo ngắn đã có kiểm thử riêng. Đã qua 66 kiểm thử V1. Giao diện thử tại `http://127.0.0.1:8791/`, 70 mục, 51 nguồn bắt buộc và 11 tài liệu đọc thêm. Người dùng nhập tự do tại máy. Bản ghi Gemini chỉ đọc, không tạo lại yêu cầu.
+
+Giữ thử nghiệm tách khỏi hồ sơ và không tự mở quyền TEST_R8. Chưa có căn cứ đóng OR-T4 hoặc M005–M007 trên mẫu độc lập. Việc tiếp là câu hỏi có quyền, phân nhóm theo nguồn và hai người chấm độc lập. Không thêm dịch vụ giám sát, deploy, ML/DL hoặc ASR/OCR.
+
+## 27/12/2026 · Tổng hợp thực nghiệm Gemini và phạm vi Vee
+
+[Đọc đặc tả 007](../../specs/agent/007-agent-evaluation/spec.md#vee-và-gemini) rồi [bảng 132 dòng](../../reports/vee-gemini.csv). Nhánh `docs/agent-vee-gemini-results` từ `b98a447` chỉ sửa tài liệu và thêm số đo edu03 đã lưu. Ba lượt có 36/48 câu qua kiểm nguồn, 9/16 câu qua cả ba lần. P95 đầu cuối hai lượt trực tiếp tăng từ 2,88 lên 5,05 giây. Ưu tiên đề xuất là xác định lỗi K07, so với lời cục bộ và kiểm truy hồi khi có nhiều nguồn khả dụng. Chưa nối Gemini vào hồ sơ, chưa đóng OR-T4. Không gửi TEST_R8 hoặc dữ liệu người dùng.
+
+[CI trên 660ea36](../../specs/agent/review-rag-llm-ci.md#kết-quả-ci-của-bản-tổng-hợp) đã xong ba lượt cùng danh mục. Mỗi lượt đạt 655/656 và trượt một ca trình duyệt G4. Chỉ dùng lại bằng chứng đã lưu theo yêu cầu của chủ dự án. Không chạy lại các lượt đã hoàn tất. Bản cập nhật kết quả CI giữ cục bộ vì đẩy nhánh sẽ kích hoạt workflow mới.
+
+## 27/12/2026 · Vee m20 và chuyển ưu tiên sang Gemini
+
+[24 ca localhost và giới hạn](../../reports/vee-auto-miss.md) · Đã duyệt D01–D10. Theo yêu cầu mới, dừng mở rộng checklist, monitoring và giả lập. [Demo và hai lượt đo Gemini](../../reports/vee-gemini.md) đã chạy. Giữ kết quả riêng với các phép kiểm giả lập. Không gửi TEST_R8 ra ngoài. Tránh đưa khóa, log hoặc vector vào Git.
+
+## 27/12/2026 · Vee V2 · Giám sát trong Orchestrator 001
+
+Nhánh `docs/agent-001-vee-supervision` từ `docs/agent-vee-rag-llm-ci@8224418`. Chủ dự án chốt giữ một Orchestrator, không tách Supervisor. Đọc [bốn bước và ví dụ D2](../../specs/agent/001-agent-orchestration/implementation-review.md) rồi [phiếu D08–D10](../../specs/agent/review-rag-llm-ci.md). Chi tiết D01–D10 chờ review, nhất là thứ tự xử lý nhiều lỗi, hạn nhận kết quả và bằng chứng thiếu trên 008. Sau khi chốt chi tiết mới triển khai OR-T1. Không mở nhóm task mới.
+
+Kiểm tài liệu bằng `python -B scripts/reference.py`, `python -B specs/agent/validate_review.py` và `git diff --check`. Đạt 42 tệp gốc, 46 cặp schema, 1.471 dòng và 73 chỉ số. Đã đối chiếu 18 yêu cầu với 12 task D08–D10. Giữ nguyên 28 nhóm OR-A và đáp án 24 ca NOT_RUN. Chưa sửa runtime, CI, DB hoặc UI. Deploy, ML/DL và ASR/OCR để sau.
+
+## 26/12/2026 · Vee V2 · RAG, LLM và CI chờ chốt
+
+Nhánh `docs/agent-vee-rag-llm-ci` dựa trên `docs/agent-001-vee-review@87b51eb`. Đọc [D01–D07](../../specs/agent/review-vee-v2.md) và [D08–D10](../../specs/agent/review-rag-llm-ci.md). Phạm vi OR-T1–OR-T4 đã duyệt, chi tiết và ba phần bổ sung đang review. Có 18 yêu cầu, 12 đầu việc chờ và ma trận nối vào 28 nhóm gốc. Chưa thay chương trình, workflow hoặc dữ liệu.
+
+Kiểm tĩnh bằng `python -B scripts/reference.py` và `python -B specs/agent/validate_review.py` trên bản specs. Kết quả 42 tệp gốc, 46 cặp schema, 1.471 dòng, 73 chỉ số. [24 ca](../../specs/agent/001-agent-orchestration/review-24.md) còn NOT_RUN. Bước sau khi chủ dự án chốt là khóa bản chuẩn và môi trường thử theo OR-T1. Giữ deploy, ML/DL và ASR/OCR ngoài đợt này.
+
+## 24/12/2026 · Vee V2 · Chờ chốt trước khi viết mã
+
+Nhánh `docs/agent-001-vee-review` từ `develop@34353cb`. Đã duyệt phạm vi OR-T1–OR-T4. Đọc [phiếu D01–D07](../../specs/agent/review-vee-v2.md) và [24 ca](../../specs/agent/001-agent-orchestration/review-24.md) trước khi thực hiện. Đợt này chỉ cập nhật Markdown. Chưa triển khai AUTO_MISS, chưa chạy 24 ca, chưa thu dữ liệu thật hoặc gọi nhà cung cấp. Không merge trước khi chốt. Sau chốt xử lý OR-T1, OR-T2, OR-T3 cùng FX-T1–T3 rồi OR-T4. Loại trừ deploy, ML/DL và ASR/OCR.
 
 ## 24/12/2026 · Agent 008 · M11 sau tối ưu PAUSE
 

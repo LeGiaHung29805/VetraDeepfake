@@ -128,6 +128,39 @@ export type VeeSummary = {
   risk_policy: string | null
   explain: string | null
 }
+export type RagStep = {
+  phase: 'GATE' | 'EMBED' | 'DENSE' | 'SELECT' | 'EVIDENCE' | 'RESPONSE'
+  mode: 'TEST' | 'GEMINI'
+  turn: string
+  progress?: 'NOT_STARTED' | 'PREPARING' | 'DONE'
+  candidates?: number
+  sources?: number
+  input_tokens?: number
+  output_tokens?: number
+  tenths_micro_usd?: number
+}
+export type RagMetrics = {
+  cases: number
+  attempts: number
+  grounded: number
+  abstained: number
+  fallback: number
+  blocked: number
+  citations: number
+  reserved: number
+  provider_calls: number
+  embed_calls: number
+  select_calls: number
+  test_calls: number
+  unmetered: number
+  input_tokens: number
+  output_tokens: number
+  tenths_micro_usd: number
+  latency: Record<string, Distribution>
+  reasons: Record<string, number>
+  abstention_reasons?: Record<string, number>
+  blocked_reasons?: Record<string, number>
+}
 export type Step = {
   status: string
   source: string
@@ -136,6 +169,7 @@ export type Step = {
   revision: number | null
   work_index: number | null
   context: {
+    rag?: RagStep
     action?: string
     rule?: string
     question_id?: string
@@ -160,6 +194,7 @@ export const acceptV3 = { Accept: 'application/vnd.vetra.ops-v3+json' }
 
 type Counts = Record<string, number | null> | null
 export type VeeMetrics = {
+  rag?: RagMetrics | null
   availability: string
   observed_through: string | null
   missing_sources: string[]

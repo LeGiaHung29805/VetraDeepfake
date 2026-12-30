@@ -1,0 +1,378 @@
+{
+  "backend/tests/test_access_projections.py": {
+    "count": 7,
+    "keys": "0ea8686bfa479b01339eaa11e077c793d7e1f683aa992421ef5587f3ab4b7e25"
+  },
+  "backend/tests/test_browser.py": {
+    "count": 9,
+    "keys": "bf453983737781560a4f4bbb22b055ac97df681bf8af8a8e34fea9787e179ba1"
+  },
+  "backend/tests/test_context_browser.py": {
+    "count": 1,
+    "keys": "e07a9c4630536e5f246b2d743a784d6961b825b08827de914097ea92d8332f8c"
+  },
+  "backend/tests/test_foundation.py": {
+    "count": 5,
+    "keys": "3edaa19636573854d1e264e34154533378ba94b91eb2e656777341b5ee9469e0"
+  },
+  "backend/tests/test_foundation_http.py": {
+    "count": 5,
+    "keys": "d23951cfca14de25b0795cefcc4fde6ce3d953e75f9283cdb030c5ca817c86a1"
+  },
+  "backend/tests/test_identity_consent.py": {
+    "count": 7,
+    "keys": "afebc0d0c87d846d59ebcf4e5b9c94f403afdb31d6c848414eb40e3dbf5aeb96"
+  },
+  "backend/tests/test_knowledge_workflow.py": {
+    "count": 11,
+    "keys": "e00040993a6200016817c5c5061c2c1fb9c63901f03eed2f9b3484714439cf2f"
+  },
+  "backend/tests/test_migrations.py": {
+    "count": 3,
+    "keys": "4807483c54c64c5af29d07e543d35b07c98164e571a08df9cd4057f9298d7d2d"
+  },
+  "backend/tests/test_rag_browser.py": {
+    "count": 1,
+    "keys": "629a07d6db16ec769ecf85f0e2e2bdea31a2c0507c5757c533ef0e41eceaef12"
+  },
+  "backend/tests/test_retention.py": {
+    "count": 2,
+    "keys": "a963fe6a1bc235c53a9cc3b63e5e67920146f8005f5f92d2a88bbf6884ad7a4a"
+  },
+  "backend/tests/test_vee44_core.py": {
+    "count": 42,
+    "keys": "860f1f87a52cec9426c3a9e979e49d50865a11801ef9a269897395cc3bcfc11d"
+  },
+  "backend/tests/test_vee_auto_miss.py": {
+    "count": 28,
+    "keys": "2ca3d4bf0a7de92da16f0e9f1f948b186cdb6993028d8060932b22ce27351be5"
+  },
+  "backend/tests/test_vee_auto_stability.py": {
+    "count": 9,
+    "keys": "e9aa9926457c8faa8a4205e50801116854e4fc3af0dbcd105aa79528ee4c770c"
+  },
+  "backend/tests/test_vee_card_probes.py": {
+    "count": 126,
+    "keys": "9eab19b02b29d9c2d759633489bf9911e8d1fd0d8916d72e9a387b288dee2330"
+  },
+  "backend/tests/test_vee_context_compat.py": {
+    "count": 3,
+    "keys": "9d95e9620db1c192f36b5ecc85679b102580901842c76ad87c78d4a34fa891ac"
+  },
+  "backend/tests/test_vee_context_encoding.py": {
+    "count": 3,
+    "keys": "74df898fdef343a8da1f3ba1a46b13341649282e3333d1771fe7b107b758f7da"
+  },
+  "backend/tests/test_vee_context_grounding.py": {
+    "count": 14,
+    "keys": "f075d5354f1472f0206e463d07b36548048f2740ce45d06bdd8274d16303b551"
+  },
+  "backend/tests/test_vee_context_language.py": {
+    "count": 88,
+    "keys": "191bb3da5822cf083fed33858d78227219bbe0898f021a4d7a6ecc52e99d44ed"
+  },
+  "backend/tests/test_vee_context_preview.py": {
+    "count": 2,
+    "keys": "e95af8d2eaa0e5f5e29aca098b30f822f3efb3f0919779fcc0be999f94c822ee"
+  },
+  "backend/tests/test_vee_context_retrieval.py": {
+    "count": 7,
+    "keys": "aa99894de73d1040a6b979255cda11e33dba924a8268fd78c726f99d28c60231"
+  },
+  "backend/tests/test_vee_context_targets.py": {
+    "count": 1,
+    "keys": "4b33e21a0e3a651a410cb5b83671df01b74c85a80e081a13bf3b53ed611ed769"
+  },
+  "backend/tests/test_vee_context_timing.py": {
+    "count": 2,
+    "keys": "b9b024634dd158d91453ddecf4318c6a9ce777baa6fcdd97547857b2b36c73fd"
+  },
+  "backend/tests/test_vee_context_vi.py": {
+    "count": 98,
+    "keys": "ce6ca781400e4d5047d2659ff94dc034c87b0504988d08a77e7f294ef3bed1b4"
+  },
+  "backend/tests/test_vee_early_pause.py": {
+    "count": 5,
+    "keys": "61c9750c2487245daf496c1b39bc9848f71b136e5903078d1915b68bf69d5a11"
+  },
+  "backend/tests/test_vee_explain.py": {
+    "count": 9,
+    "keys": "084defbb0f020ebf52c7fdaca4a0db7ab12e411047b8cf4f14ddaaf6ef011a25"
+  },
+  "backend/tests/test_vee_explain_acceptance.py": {
+    "count": 37,
+    "keys": "c18fadf268b0f9fb81c59f8c4359fa5607b20955c8e61ae64cf65e06ea0cfba6"
+  },
+  "backend/tests/test_vee_fixture_probe.py": {
+    "count": 7,
+    "keys": "74cec0c266a9c47c277d5a2837d8c3abf2145213e6209771db39ac2dd0302b8a"
+  },
+  "backend/tests/test_vee_flex.py": {
+    "count": 128,
+    "keys": "e35f235bb2b70d5a24c45c1b43840d8f3db9d05f7ac3ca42891a70db049c3304"
+  },
+  "backend/tests/test_vee_followup.py": {
+    "count": 149,
+    "keys": "e745d369fd14c7b50dd19f5ec1b18df3f7a3e6faf8eab4edc653b00595e02fe9"
+  },
+  "backend/tests/test_vee_followup_clauses.py": {
+    "count": 30,
+    "keys": "abefb230accdf4c9fdd9ecd507b1f33cf32397b334b172233530aff30a7c6c27"
+  },
+  "backend/tests/test_vee_followup_requests.py": {
+    "count": 39,
+    "keys": "428de9ebf6eab008c9968717c8cede74dcb32be033aba743bdd01cfc145ca750"
+  },
+  "backend/tests/test_vee_grounding_races.py": {
+    "count": 5,
+    "keys": "317ad49104fd18430729dc918655512746c7a727042847a28a2ded7d7fc2bbb9"
+  },
+  "backend/tests/test_vee_local_context.py": {
+    "count": 4,
+    "keys": "20ad28df4ad071f8b13c8ac765a32b8190dfc9ff3d76780a2543247d3002ab81"
+  },
+  "backend/tests/test_vee_memory.py": {
+    "count": 5,
+    "keys": "4bb0c6c170a3b09245659c0b1b5c16115451eb8396c5fbd9b0a89f8efe0d417c"
+  },
+  "backend/tests/test_vee_ml0.py": {
+    "count": 37,
+    "keys": "6a0f38c3630a7f79de044e115bfa4e77675e68fc71a7a37693f702875ade5966"
+  },
+  "backend/tests/test_vee_monitoring.py": {
+    "count": 2,
+    "keys": "e8cb6e66c93f0fa1de12d8b2b8362cfe0ee1b0c2c3ba03fe2d04c8843643a2d8"
+  },
+  "backend/tests/test_vee_monitoring_access.py": {
+    "count": 9,
+    "keys": "044007679af24c4f54e193af06ee25aaece40fcc83a0289039b2c8af8ef380d9"
+  },
+  "backend/tests/test_vee_monitoring_counts.py": {
+    "count": 12,
+    "keys": "896a28c623b799a84105d6564dbdf2bd6d28cfee4da79f3e5e82c4f0a23362f4"
+  },
+  "backend/tests/test_vee_monitoring_limits.py": {
+    "count": 1,
+    "keys": "5b1624c167e125d640aab762bf4ebb2e204853c14992d6e59d10e69bcaea75e2"
+  },
+  "backend/tests/test_vee_monitoring_storage.py": {
+    "count": 1,
+    "keys": "8e6cfb1f17078d27a7d5511476d37b3f3e7b4b88155492838104a6ec566a3ceb"
+  },
+  "backend/tests/test_vee_or24.py": {
+    "count": 24,
+    "keys": "dcec9ec96890abe1cd9a62f839a66fa08bf15ee1aa2cc21383862c648aeb7deb"
+  },
+  "backend/tests/test_vee_pause_delivery.py": {
+    "count": 5,
+    "keys": "23ed6f241ef477b1ef7605e044e60d1fd77ca27f7c4f6d55bab5b9b4074b562d"
+  },
+  "backend/tests/test_vee_pipeline_latency.py": {
+    "count": 8,
+    "keys": "4caa1dfa027de26dbc80412a156f153737d17e47183e1bcaa626343430c8ff44"
+  },
+  "backend/tests/test_vee_protocol.py": {
+    "count": 3,
+    "keys": "36be5dad6bd8b297c047182ddcaf59c0d503775cf70d73b7b60d551f65ada47a"
+  },
+  "backend/tests/test_vee_published_knowledge.py": {
+    "count": 7,
+    "keys": "4d63382e2e7bb0cc71cd5148de72464b39a33ec276549ae1da017925de8328ab"
+  },
+  "backend/tests/test_vee_rag_lookup.py": {
+    "count": 19,
+    "keys": "1466cacaa7a22eba7370707457c71887d58d9a555ee2c12c5f3d6113f8542c10"
+  },
+  "backend/tests/test_vee_retrieval.py": {
+    "count": 28,
+    "keys": "51f10029d57ff3d74cd306f9dabed55ee1d738e9b8b3130823569cb8d246a8e1"
+  },
+  "backend/tests/test_vee_revision.py": {
+    "count": 28,
+    "keys": "8da2f5eaa0b2ec2f0eec4d3c0a97c9ff766103332de1c0c187116c03694691cf"
+  },
+  "backend/tests/test_vee_revision_guards.py": {
+    "count": 10,
+    "keys": "d9e0e727975a7bae6f5d688f90363d0d04b8325ed342e86200e8c9aa81ce6153"
+  },
+  "backend/tests/test_vee_risk.py": {
+    "count": 44,
+    "keys": "3e929271cdd8c178116d51265e75b33586695c67b5eb5b820e7f4c4224548df7"
+  },
+  "backend/tests/test_vee_risk_shadow.py": {
+    "count": 13,
+    "keys": "3ec209b2a47c2f2c304c08d4b06c27753c46fe41d6de1307f0fe63736d56cf6e"
+  },
+  "backend/tests/test_vee_sample_knowledge.py": {
+    "count": 6,
+    "keys": "fbb36ce88c22c2d3734ac65467bb4047465c752a2a07c1f19ec7bbdcffdb3e24"
+  },
+  "backend/tests/test_vee_screen_pipeline.py": {
+    "count": 4,
+    "keys": "5dd0b5ddb53f7a241013b66aba47e81fc4a46f03aefe56c7b867f161c983e44a"
+  },
+  "backend/tests/test_vee_session_api.py": {
+    "count": 13,
+    "keys": "014a0dd01586931aba3013562508dc714ef411bb438936a17c4f7e195a0453eb"
+  },
+  "backend/tests/test_vee_stability_summary.py": {
+    "count": 3,
+    "keys": "72926d47f51bb27a76cc6d108caf7b65a4e40a54e3172069d824bd0bb15f80e8"
+  },
+  "scripts/vee_context/test_evidence007.py": {
+    "count": 332,
+    "keys": "16c1e1137eb52ce3f0ff61ff17b11170d7bcb055ffc19756f23040e455bfb5d1"
+  },
+  "scripts/vee_context/test_followup.py": {
+    "count": 33,
+    "keys": "ded6aa274c75adc5a8196b8ed2d523953ea921200b40f8d7f26672bf48d2da71"
+  },
+  "scripts/vee_context/test_grounding.py": {
+    "count": 56,
+    "keys": "e80b2c95e9f0129bd9ff53324de2ee015a8659e9e0b9f57a1e574d78ffbe5187"
+  },
+  "scripts/vee_context/test_grounding_regression.py": {
+    "count": 16,
+    "keys": "f1de5f672c189534ad8c51b7381065d85143a8a0c26cd98c450fd96379b487aa"
+  },
+  "scripts/vee_context/test_invitation_boundary.py": {
+    "count": 29,
+    "keys": "2e3668f533cf9b5e087722605f7ab015caa79c9219b8d975049c6fbf6a28836a"
+  },
+  "scripts/vee_context/test_l11_audit.py": {
+    "count": 5,
+    "keys": "c9af81f1ff15f08f23a918cc584f07b1158b99849ce222479596eff60ce249c7"
+  },
+  "scripts/vee_context/test_latency.py": {
+    "count": 46,
+    "keys": "e7704e1f42698603611ac3406f470130824ff8b94184f17c1b492b9da8c51856"
+  },
+  "scripts/vee_context/test_lite.py": {
+    "count": 19,
+    "keys": "96f31140a9028121e2c6c74e5f3ddd7c362754015988da8da9ec1da9d1330994"
+  },
+  "scripts/vee_context/test_outbox.py": {
+    "count": 4,
+    "keys": "853e6b14eefc600947dbb553d1bc4962f85b13a5b6db2d81afbaf46a5fee4e78"
+  },
+  "scripts/vee_context/test_owner_attested.py": {
+    "count": 27,
+    "keys": "f9efb8ff986c413f133a015b0c8a590a0a09e3db8414fbf1819e20d5b39e2857"
+  },
+  "scripts/vee_context/test_owner_compact.py": {
+    "count": 22,
+    "keys": "6b0f90259469f1925aed94c1afb98b5e76760634ce7093f49236696e2a0c6a94"
+  },
+  "scripts/vee_context/test_owner_containers.py": {
+    "count": 30,
+    "keys": "73230d3b07a9b63ca0e709089b8df4b90811d41fd7cc6b2cd800b424c6689d24"
+  },
+  "scripts/vee_context/test_owner_fields.py": {
+    "count": 23,
+    "keys": "b673a65448423a677ed9e5f7952d7b2265c04e987fc7910162cc18828703eb27"
+  },
+  "scripts/vee_context/test_owner_history.py": {
+    "count": 4,
+    "keys": "cf920cc7ec69264621a9c3ce7de1f593e25fabf18d0c12f434199621ddc10db2"
+  },
+  "scripts/vee_context/test_owner_location.py": {
+    "count": 37,
+    "keys": "5dc02fc9713b082c7ee16abd3bdda8d5bdcb86006a9b2e186b172171323b3fe2"
+  },
+  "scripts/vee_context/test_owner_locator_suffix.py": {
+    "count": 68,
+    "keys": "9fc6493fe2da417f2638d2adc90621402ae5130cc6a2a46fb0ca48c504d8ccc3"
+  },
+  "scripts/vee_context/test_owner_plan.py": {
+    "count": 10,
+    "keys": "0baee82247f47225178b4ffcf65ccebeedba1b4567a2ece4f54d292f6b2d2294"
+  },
+  "scripts/vee_context/test_owner_provider.py": {
+    "count": 9,
+    "keys": "460a9cdde0ab8e67cdff5163c552dcd9888bb002325cc38e07bb70da38a2d56e"
+  },
+  "scripts/vee_context/test_owner_reading.py": {
+    "count": 25,
+    "keys": "e9694d63feeb5670cce2b3b17ad7928749392c10a8c4d0b140ccd3e9d6b4ba54"
+  },
+  "scripts/vee_context/test_owner_reopening.py": {
+    "count": 46,
+    "keys": "d3685f074c64671366faf97dbd65128e824a6c5edda407b793e23273acdcda7a"
+  },
+  "scripts/vee_context/test_owner_restart_intent.py": {
+    "count": 30,
+    "keys": "b28bac02e6729d2ce4eb737f98d5a03ea1bd22ac48389bbedf383b1c309b949e"
+  },
+  "scripts/vee_context/test_owner_series.py": {
+    "count": 16,
+    "keys": "cf2361b36207884c021d3a3cae7dade16ffadcc384b40e64c30225c43ad84495"
+  },
+  "scripts/vee_context/test_owner_timeline.py": {
+    "count": 17,
+    "keys": "502406ee1ed5c70245242c6387ccf135cb449ba489c4bc626e2ca8b6d638d6e4"
+  },
+  "scripts/vee_context/test_owner_verified.py": {
+    "count": 14,
+    "keys": "cd911f102c011e3bd6c14f32ea04578e0bbba8e86a5fe7d7407895f50b3e0671"
+  },
+  "scripts/vee_context/test_paired007.py": {
+    "count": 26,
+    "keys": "b533c8dd98f05edad7e9fb3b4acd15867d36de94d0b360088bf21e687a737697"
+  },
+  "scripts/vee_context/test_pairs.py": {
+    "count": 6,
+    "keys": "1f1f3341065f83f63a8da82ae661c41d6225985030d5c7cd4477464db2bd2974"
+  },
+  "scripts/vee_context/test_project_usage.py": {
+    "count": 13,
+    "keys": "fcd43c3064119e2be79ba57839981bf3730f51bdd165e7c20d790bb66978b99a"
+  },
+  "scripts/vee_context/test_resume.py": {
+    "count": 19,
+    "keys": "4b470a24512b3de3d26b86fc4ba1ea0329999800ac93a9f46c5058e016f07444"
+  },
+  "scripts/vee_context/test_retrieval.py": {
+    "count": 13,
+    "keys": "be24c05388a4f21aa9b023398a46578ec1e4fc3805fd65759e1906bfe80f5099"
+  },
+  "scripts/vee_context/test_screen_evidence.py": {
+    "count": 135,
+    "keys": "41568e49c28fa65355624b482defaf1cc6a7c71329abeb056b2f4ac4f5a0ed5d"
+  },
+  "scripts/vee_context/test_screen_read_only.py": {
+    "count": 293,
+    "keys": "6eb3a9490bc0cd1cd33658c6fa0b8d099bba0cdef904773f49fecd03d8827ab0"
+  },
+  "tests/contracts/test_analysis_api.py": {
+    "count": 1,
+    "keys": "f38521f91e3c2b9cbc4c46de4ca73ef8bbc38ec197306fbcca2e6fb6d7fa9a12"
+  },
+  "tests/contracts/test_backend_compatibility.py": {
+    "count": 2,
+    "keys": "0cc4a0e6588145cfc1952a6ddf19566c74970fc6d9594b1ea143d0e92b510e46"
+  },
+  "tests/contracts/test_case_search_schema.py": {
+    "count": 1,
+    "keys": "7c1c7a9d7403243cf047f74820f59ceaf4a7348ef9d6730a05204e7091b9d7b3"
+  },
+  "tests/contracts/test_human_review_schema.py": {
+    "count": 1,
+    "keys": "9aea8db7ea9ceba70715897efece3eeac8ed3dee32b6988c1438b41e3bc5c2fa"
+  },
+  "tests/contracts/test_knowledge_workflow_schema.py": {
+    "count": 1,
+    "keys": "ea2b78f3ef8d548632f758158413c615b25fc1492b0f16c3ee445489553a9ef5"
+  },
+  "tests/contracts/test_manual_knowledge_schema.py": {
+    "count": 1,
+    "keys": "f9cb8c49afcd9ee085c765dd0bef5f844db698d19494c9d22fba2ccac8d9d82f"
+  },
+  "tests/contracts/test_monitoring_schema.py": {
+    "count": 2,
+    "keys": "49d1f2ab082b9f011056dd7814d562dcbc83af3d699eadb677943c2f788f0bed"
+  },
+  "tests/contracts/test_vee_context.py": {
+    "count": 3,
+    "keys": "62d13dc45239828b1ec5e9445f7736fb07273391cf0cf0824ecc2553607a4c46"
+  }
+}

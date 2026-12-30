@@ -58,8 +58,10 @@ def certificate(folder):
     return str(cert), str(key)
 
 
-def website(db, *, test=False, origin="https://testserver"):
-    app = create_app(db.app, test=test, lifespan=lifespan_for(db), test_origin=origin)
+def website(db, *, test=False, origin="https://testserver", vee_rag=None):
+    app = create_app(
+        db.app, test=test, lifespan=lifespan_for(db), test_origin=origin, vee_rag=vee_rag
+    )
     dist = Path(__file__).resolve().parents[1] / "frontend/dist"
     if (dist / "index.html").is_file():
         index = (dist / "index.html").read_text(encoding="utf8")

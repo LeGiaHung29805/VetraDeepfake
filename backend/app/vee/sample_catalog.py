@@ -13,6 +13,40 @@ CURRENT = "TEST_R8"
 SUPPORTED = ("TEST_R7", CURRENT)
 PAIRS = {("K06", "K24"), ("K15", "K24"), ("K25", "K26")}
 INSTALL_CARDS = {"K07", "K19", "K20", "K40"}
+_PROGRESS = {"SCREEN_SHARED", "SECRET_SHARED", "APP_INSTALLED", "MONEY_SENT"}
+
+
+def condition(row, facts, action):
+    """Return the first unmet condition, or None when this card applies."""
+    if action not in row["actions"]:
+        return "ACTION"
+    if row["id"] in INSTALL_CARDS and "INSTALL_REQUEST" not in facts:
+        return "OPERATION"
+    if row["id"] == "K08" and "EXPECTED_RECIPIENT_DIFF" not in facts:
+        return "OPERATION"
+    if missing := set(row["requires"]) - facts:
+        return "PROGRESS" if missing <= _PROGRESS else "MISSING"
+    if denied := facts.intersection(row["blocks"]):
+        return "PROGRESS" if denied <= _PROGRESS else "EXCLUDED"
+    return None
+
+
+def block_key(row, revoked, withdrawn):
+    card = ("CARD", row["id"])
+    if row["id"] in withdrawn or card in revoked:
+        return card
+    return next((("SOURCE", s) for s in row["sources"] if ("SOURCE", s) in revoked), None)
+
+
+def rank(usable):
+    """Rows are already in immutable priority order."""
+    ids = {row["id"] for row in usable}
+    redundant = {
+        generic for specific, generic in (("K23", "K01"), ("K34", "K16")) if specific in ids
+    }
+    matches = tuple(row for row in usable if row["id"] not in redundant)
+    n = 2 if tuple(row["id"] for row in matches[:2]) in PAIRS else 1
+    return matches[:n], bool(ids & redundant)
 
 
 @dataclass(frozen=True)
@@ -25,38 +59,21 @@ class SampleKB:
 
     def select(self, scope, action, revoked=frozenset(), *, observation=None):
         facts = scope.guidance_signals
-        matches = [
-            row
-            for row in self.cards
-            if action in row["actions"]
-            and set(row["requires"]) <= facts
-            and not facts.intersection(row["blocks"])
-            and (row["id"] not in INSTALL_CARDS or "INSTALL_REQUEST" in facts)
-            and (row["id"] != "K08" or "EXPECTED_RECIPIENT_DIFF" in facts)
-        ]
         usable = []
-        for row in matches:
-            blocked = row["id"] in self.withdrawn or ("CARD", row["id"]) in revoked
-            if blocked or any(("SOURCE", src) in revoked for src in row["sources"]):
+        for row in self.cards:
+            if condition(row, facts, action):
+                continue
+            blocked = block_key(row, revoked, self.withdrawn)
+            if blocked:
                 if observation is not None:
                     observation.excluded = True
-                    observation.lookup = (
-                        "REVOKED",
-                        "CARD_BLOCKED" if blocked else "SOURCE_BLOCKED",
-                    )
+                    observation.lookup = ("REVOKED", blocked[0] + "_BLOCKED")
             else:
                 usable.append(row)
-        matches = usable
-        ids = {row["id"] for row in matches}
-        redundant = {
-            generic for specific, generic in (("K23", "K01"), ("K34", "K16")) if specific in ids
-        }
+        selected, specific = rank(usable)
         if observation is not None:
-            observation.specific = bool(ids & redundant)
-        matches = tuple(row for row in matches if row["id"] not in redundant)
-        if tuple(row["id"] for row in matches[:2]) in PAIRS:
-            return matches[:2]
-        return matches[:1]
+            observation.specific = specific
+        return selected
 
     def knows(self, kind, target):
         if kind == "CARD":

@@ -1,10 +1,11 @@
 """Closed contracts for Vee v2; separate from the frozen ENG03 verification API."""
 
+import unicodedata
 from datetime import datetime
 from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, FiniteFloat
+from pydantic import BaseModel, ConfigDict, Field, FiniteFloat, field_validator, model_validator
 
 from ..inference.result import TechnicalWire
 
@@ -29,7 +30,11 @@ class VeeCommand(VeeData):
     bundle_digest: Annotated[str, Field(pattern="^[a-f0-9]{64}$")]
 
 
+Binding = Annotated[str, Field(pattern="^[a-f0-9]{64}$")]
+
+
 class VeeAnswerInput(VeeCommand):
+    binding: Binding | None = None
     op: Literal["answer", "replace"]
     issue: Version
     selections: list[Code] = Field(min_length=1, max_length=5)
@@ -43,6 +48,7 @@ class VeeContextInput(VeeCommand):
 
 
 class VeeRetractInput(VeeCommand):
+    binding: Binding | None = None
     op: Literal["retract"]
     issue: Version
 
@@ -205,7 +211,157 @@ VeeExplain = Annotated[
 ]
 
 
+class VeeContextFact(VeeData):
+    source: Literal["DIRECT", "SELF_REPORT"]
+    issue: Version | None
+    action_ref: Code
+    operation: Operation | None
+    label: str
+    value: str
+    editable: bool
+
+
+class VeeMemoryView(VeeData):
+    profile: Literal["CONTEXT_V2"]
+    revision: Version
+    binding: Binding
+    facts: list[VeeContextFact]
+    missing_progress: list[str]
+
+
+class VeePreviewBase(VeeData):
+    expected_version: Version
+    bundle_digest: Binding
+    binding: Binding
+
+
+class VeeTextPreview(VeePreviewBase):
+    mode: Literal["TEXT"]
+    text: str = Field(min_length=1, max_length=2048, repr=False)
+    issue: Version | None = None
+
+    @field_validator("text")
+    @classmethod
+    def bounded_text(cls, value):
+        normalized = unicodedata.normalize("NFC", value)
+        if (
+            not normalized.strip()
+            or len(normalized) > 512
+            or any(unicodedata.category(c) in {"Cc", "Cf", "Cs"} for c in normalized)
+            or len(value.encode("utf-8")) > 2048
+        ):
+            raise ValueError("Invalid preview")
+        return normalized
+
+
+class VeeChoicePreview(VeePreviewBase):
+    mode: Literal["CHOICE"]
+    issue: Version
+    op: Literal["answer", "replace", "retract"]
+    selections: list[Code] | None = Field(default=None, min_length=1, max_length=5)
+
+    @model_validator(mode="after")
+    def validate_choices(self):
+        if self.op == "retract":
+            if "selections" in self.model_fields_set:
+                raise ValueError("Retract has no selection")
+        elif not self.selections:
+            raise ValueError("Missing selection")
+        return self
+
+
+VeePreviewInput = Annotated[VeeTextPreview | VeeChoicePreview, Field(discriminator="mode")]
+
+
+class VeeImpact(VeeData):
+    remove: list[Code]
+    keep: list[Code]
+    progress_after: Code | None
+    removed_facts: list[str]
+    kept_facts: list[str]
+    before: str | None
+    after: str
+    closes_progress: bool
+
+
+class VeePreviewResult(VeeData):
+    decision: Literal["SUGGEST", "CHOOSE", "READ_ONLY", "BLOCK"]
+    intent: Literal["ANSWER", "REPLACE", "RETRACT", "FOLLOW_UP", "NONE"]
+    reason: Literal[
+        "EXPLICIT",
+        "UNIQUE_REFERENCE",
+        "AMBIGUOUS_TARGET",
+        "AMBIGUOUS_VALUE",
+        "MULTIPLE_CHANGES",
+        "OTHER_ACTOR",
+        "QUOTED_ONLY",
+        "HYPOTHETICAL",
+        "NO_ELIGIBLE_TARGET",
+        "UNSUPPORTED",
+        "FOLLOW_UP",
+        "SENSITIVE",
+        "STALE",
+        "UNAVAILABLE",
+        "INVALID_OUTPUT",
+    ]
+    issue: Version | None = None
+    selections: list[Code] = Field(default_factory=list)
+    version: Version
+    binding: Binding
+    impact: VeeImpact | None = None
+    spans: list[tuple[Version, Version]] = Field(default_factory=list, max_length=4)
+
+
+class VeeRagChoice(VeeData):
+    code: Code
+    text: str = Field(min_length=1, max_length=256)
+
+
+class VeeRagOffer(VeeData):
+    mode: Literal["TEST", "GEMINI"] = "TEST"
+    release: Binding
+    stage: Literal["NOT_STARTED", "PREPARING", "DONE"]
+    interface: str = Field(min_length=1, max_length=80)
+    questions: list[VeeRagChoice] = Field(max_length=24)
+
+
+class VeeRagInput(VeePreviewBase):
+    release: Binding
+    code: Code
+
+
+class VeeRagSource(VeeData):
+    reference: str = Field(pattern="^[a-f0-9]{12}$")
+    title: str = Field(min_length=1, max_length=160)
+    excerpt: str = Field(min_length=1, max_length=400)
+
+
+class VeeRagAnswer(VeeData):
+    version: Version
+    binding: Binding
+    release: Binding
+    code: Code
+    status: Literal["GROUNDED", "ABSTAIN", "FALLBACK"]
+    reason: Literal["SUPPORTED", "NO_SUPPORT", "TIMEOUT", "UNAVAILABLE", "STALE"]
+    sources: list[VeeRagSource] = Field(max_length=3)
+
+    @model_validator(mode="after")
+    def complete(self):
+        if (self.status == "GROUNDED") != bool(self.sources):
+            raise ValueError("Missing or unexpected sources")
+        if self.status != {
+            "SUPPORTED": "GROUNDED",
+            "NO_SUPPORT": "ABSTAIN",
+        }.get(self.reason, "FALLBACK"):
+            raise ValueError("Unexpected reason")
+        if len({s.reference for s in self.sources}) != len(self.sources):
+            raise ValueError("Duplicate reference")
+        return self
+
+
 class VeeSessionView(VeeData):
+    rag: VeeRagOffer | None = Field(default=None, exclude_if=lambda v: v is None)
+    context: VeeMemoryView | None = Field(default=None, exclude_if=lambda v: v is None)
     request_id: UUID
     profile: Literal["ENG03_44"]
     bundle_digest: str

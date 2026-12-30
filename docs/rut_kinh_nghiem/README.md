@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 31/12/2026 · Đối chiếu hai nhánh trước khi tích hợp
+
+Bảy tệp xung đột ở phần mở đầu do Eval V2 đã được ghép riêng. Giữ phần phê duyệt của develop, nối với lịch sử của Vee, so lại toàn bộ cây với 70bfa39. Chênh lệch chỉ được nằm trong chín tài liệu.
+
 ## 31/12/2026 · Đánh giá Vee theo giai đoạn và theo nguồn
 
 Khi rà [Eval V2](../../specs/agent/007-agent-evaluation/spec.md#eval-v2), đếm lại [FA–FC](https://github.com/LeGiaHung29805/VetraDeepfake/blob/eb4404da874b64e6fd3085559628aa4bd99a466b/reports/vee-001-l11-timeline.csv) theo giai đoạn Q11. Cả hai lỗi rơi vào DONE. Điểm gộp 26/27 cho cả hai tỷ lệ từ chối dễ che 8/9 của nhóm này. Một lỗi bỏ sót trên chín ca đã dưới 90%, một từ chối thừa dù đúng đủ chín cũng chỉ đạt Precision 90%. Theo bản đã duyệt, chấm riêng từng giai đoạn và công bố cỡ mẫu, giữ nguyên RG08 lịch sử.
@@ -7,6 +11,136 @@ Khi rà [Eval V2](../../specs/agent/007-agent-evaluation/spec.md#eval-v2), đế
 Khi kiểm [hợp đồng chấm](../../specs/agent/007-agent-evaluation/data-model.md#eval-v2), đối chiếu lớp từ chối với tập mã đã giao. TN về quyết định trả lời vẫn có thể sai nguồn. FALLBACK ở ca cần từ chối vừa là lỗi dịch vụ vừa là FN. Không cộng hai lần vào số hồ sơ. Kết quả sau sửa trên cùng đề xuất chỉ là đối chiếu ngoại tuyến, không tạo thêm quan sát thời gian.
 
 Khi ghép tài liệu, kiểm chênh lệch với nhánh đích trước. Nhánh duyệt có thêm 114 commit tiền đề ngoài phần Eval V2. Tách riêng thay đổi của `eb4404d`, giữ nội dung cũ của `develop` và ghim các liên kết phụ thuộc theo commit. Kiểm số tệp, mục đã duyệt và đường dẫn sau khi xử lý xung đột.
+
+## 30/12/2026 · Tra lịch sử khác yêu cầu mở lại
+
+[FA–FC](../../reports/vee-001-l11-latency.md) có đủ nguồn Dense trong cả 27 câu cần trả lời. Với 27 câu cần từ chối, Gemini trả rỗng đúng chín lần, lớp kiểm tại máy chặn thêm 17 lần. FA03 lọt qua vì thẻ chỉ vị trí khớp đối tượng nhưng không hướng dẫn mở lại. FC01 bị từ chối dù đúng mã vì cụm “tra ở đâu” được nhận khi gợi ý rồi lại bị tính vào tên bài lúc kiểm. Kiểm yêu cầu trên toàn câu, giữ dấu và đối chiếu cùng tiêu đề, đoạn nguồn, giai đoạn và mã đã được chọn. So sánh ngoại tuyến sau khi biết lỗi phải giữ nguyên đề xuất, quyền, dự phòng và tách hẳn khỏi số đo thật.
+
+Giữ hồ sơ đầu trong P95. FA01 hết 2,675 giây ngoài tra cứu khi CPU toàn máy trung bình 98,8%. Tách thời gian kiểm định dạng, worker và mạng, không suy nguyên nhân chỉ từ CPU. Kiểm ba định dạng độc lập, giới hạn luồng giải mã và chỉ dùng lại metadata sau khi xác minh tệp mẫu. Không dùng lại kết quả giải mã hoặc câu trả lời. Sổ giữ chỗ vẫn tính ba lượt 503 và một lượt chưa có biên nhận. Kiểm ngân sách trong unit test bằng dự phòng của chính bộ thử, gồm cả trường hợp thiếu một micro-USD và trường hợp vừa đủ.
+
+“Búp sen dạ xem ở đâu?” mất dấu thành “da xem”. Nếu tách sai tên bài, bộ kiểm hiểu thành “đã xem” và bác nhầm giai đoạn. Chỉ tách từ “xem” khi cả tiêu đề có dấu và phần hỏi vị trí khớp. Kiểm lại nguyên mã được chọn, điểm và quyền. Giữ câu gốc trong bằng chứng. Với câu hỏi mức loa phải đối chiếu cả bài, thời điểm và đoạn trích. Khi thử câu hỏi đảo vị trí, kiểm riêng cả trường hợp thẻ đúng loại nhưng sai bài và trường hợp người hỏi không hề nêu tên bài.
+
+### Đăng xuất khi trang tài khoản còn đọc dữ liệu
+
+Mã `G4_VEE_TIMEOUT_L532` chỉ xác định chỗ tab đầu chờ đăng nhập. Tại máy, khi tab hai nhận lại tiêu điểm giữa lúc nhấn và nhả chuột, lần đọc nền khóa nút và trình duyệt không phát POST. Chưa xác định được chính xác thứ tự sự kiện trên runner. Giữ GET danh sách biên nhận ở trạng thái chờ để kiểm tra. Bản cũ khóa nút, bản sửa cho đăng xuất hủy lượt đọc và bảo vệ lệnh đăng xuất khi đổi trang. Vẫn khóa nút trong lúc ghi hoặc tải lên. Kiểm 204, 401, hai tab ẩn dữ liệu và số lệnh gửi, giữ nguyên thời gian chờ.
+
+## 30/12/2026 · Tách lỗi chọn nguồn, kiểm căn cứ và độ trễ
+
+[L11 trong lô L](../../reports/vee-001-rag-pipeline.md) bị từ chối dù Dense và Flash-Lite đều chọn đúng. Bỏ dấu quá sớm nối đuôi tên bài với cụm hỏi vị trí. Giữ dấu và ranh giới vế, chỉ đọc lại khi xác nhận được tên trong thẻ và câu chỉ hỏi nơi xem tên người mời. Đo lại bộ lọc trên vector cùng đề xuất đã lưu, giữ nguyên sai số chạy thật.
+
+Ở 008 cần ghép hồ sơ, lượt và pha. Đặt chỗ khác gửi thật. Thiếu biên nhận sau khi gửi phải báo thiếu. Khi biên nhận muộn đến, cập nhật số đo một lần và không đưa câu trả lời cũ vào hồ sơ. Đối chiếu 36 lượt tại hồ sơ với 18 lượt lập chỉ mục riêng. Với 18 mẫu, P95 là số lớn nhất. Giữ cả hồ sơ đầu và tách thời gian chờ tra cứu khỏi tổng upload tới chốt.
+
+Khi thêm đường dẫn cho Vee, kiểm cả danh sách API tách khỏi ENG03 v4.4 trong [CT08](../../tests/contracts/test_backend_compatibility.py). [CI lần đầu](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52589133454) còn 15 đường dẫn sau phân nhóm do thiếu `rag-lookup` trong danh sách V2. Tái hiện tại máy và bổ sung đúng POST trong nhóm V2. Giữ nguyên kiểm 14 đường dẫn còn lại, 24 đường dẫn cũ và 26 thao tác cũ. Kiểm thêm kiểu xác thực, header chống trùng, chống giả mạo yêu cầu web và các trường đầu vào, đầu ra trên cả hai API.
+
+## 29/12/2026 · Giữ nguyên đề xuất, phân biệt xem với sửa
+
+[Kiểm chứng M010 và M089](../../reports/vee-007-screen.md). Có đủ nguồn trong top 5 vẫn có thể thiếu một mã khi model chọn. Nếu câu cần người xem và mốc giờ, kiểm đủ hai ý trước khi hiển thị. Đuôi chỉ nơi xem tên có thể thuộc cùng chủ thể. Không bỏ đuôi có yêu cầu mới. Câu sửa giờ cần từ chối dù có thẻ lịch sử. Đối chiếu giai đoạn, sự kiện và cụm có dấu trước khi gộp từ, tránh đọc nhầm “theo dõi” thành thao tác đổi. Trên Q, lọc lại sửa được ba ca mà không đổi đề xuất. Không dùng số sau sửa thay số chạy thật.
+
+Khi 429, chốt cả mã lỗi và lượng phí chưa biết. Đối chiếu biên nhận đầu kỳ trước khi chỉ gửi phần còn thiếu. Tách khởi tạo PostgreSQL cho các bộ kiểm trình duyệt và backend để tránh tranh chấp. Khi kiểm đường nối phải thử câu hỏi tại API hồ sơ. Thẻ an toàn và trace có sẵn vẫn chưa chứng minh hồ sơ gọi được bộ chọn nguồn.
+
+## 29/12/2026 · Vee từ chối nhầm do bỏ dấu quá sớm
+
+[Bằng chứng 007](../../reports/vee-007-evidence.md). Trên U, Dense có đủ nguồn trong top 5 cho 72/72 câu, Flash-Lite đề xuất đúng 71 nhưng chỉ 60 câu được trích đủ. Tám câu trong một nhóm bị nhầm danh từ với lệnh hủy. Phân biệt danh từ và mệnh lệnh ở cả hai bước xét thao tác. Giữ dấu để đọc câu, kiểm tra lần nữa khi câu có cả ý tra lẫn ý sửa. W009 và W110 bỏ qua ý sau liên từ “cùng”. Kiểm tra cả khi “cùng” chỉ một ngữ cảnh chung. Ở X, cần thêm một câu trả đúng để đạt Recall. Kiểm tra đuôi hỏi vị trí, yêu cầu tra thời điểm và chủ thể mới trước khi trích thẻ. Tám lỗi Y đến từ một nhóm khi tên cây bị hiểu nhầm thành từ nối. Kiểm cụm xuất hiện trên nhiều tiêu đề trước khi đếm vế. Trên Z, đã giảm số câu chặn nhầm 28 → 8. Khi có dấu, nhận biết từ chỉ nhận xét khác với giá vé. Khi không dấu, nhận biết động từ mô tả người từng sử dụng nhờ các từ đi cùng. Tách quyền đang xin với quyền đã cấp. Trên M, hai bộ lọc cùng dùng một đề xuất cho từng câu, bản mới đúng thêm 7 và sai thêm 0. Khi lần lượt bỏ từng nhóm nguồn, 9/9 phần còn lại đạt cả hai nhóm ngưỡng. Một đề xuất thiếu thẻ thứ hai và một đuôi hỏi tên bị tính thừa. Báo cả hai chiều và mẫu số. Chỉ một từ chối nhầm nữa với cùng 45 lần đúng sẽ khiến Precision từ chối xuống 93,75%. S077 trả lựa chọn không hợp lệ, S082 qua mốc dự phòng dù HTTP còn kịp. Cả hai tính là lỗi, không gọi bù.
+
+## 29/12/2026 · Đánh giá chọn nguồn tách khỏi diễn đạt
+
+[Agent 007](../../reports/vee-007-paired.md). Giữ dấu khi kiểm “dùng”, “ứng dụng”, “chứ?” rồi kiểm phủ định. Dense tìm đủ top 3 ở 48/48 câu nhưng điều kiện trước sinh bỏ sót 17. G3 chọn đúng 11/12 câu gián tiếp và chọn thừa ở 5/12 câu cần từ chối. Phải đo cả hai. Luồng mạng đầu thử ghi SQLite của luồng chính làm ngắt sau 24 mục K0. Đã tách luồng mạng khỏi ghi sổ, lưu vector ngay theo hash và kiểm lỗi này bằng test. Chặn 24 hash đó khi khóa K2. Cộng chi phí cả phần dừng.
+
+## 29/12/2026 · Độ trễ Gemini và PAUSE
+
+[Đối chiếu các vòng](../../reports/vee-latency.md). Rút gọn đầu vào chưa đủ để giảm P95. Thử cùng câu, kiểm đủ nguồn, bấm giờ đến khi nhận trọn câu và xác nhận trên tập khác. Không tính lượt về V2 là câu Gemini đạt. M11 bản A qua 12/12 vòng chính nhưng trượt một lần ở pool khi đo thêm. Đăng ký ghi PAUSE sau khi gửi thành công thân phản hồi và tạo mã trong tác vụ nền. Bản B qua 18/18. Đo riêng chỉ cho thấy phần thu thập trong lệnh giảm 0,0181 ms ở P95 trên pool. Không gán toàn bộ biến động cho trace. Giữ ca hai tab chờ đăng xuất từng trượt CI để theo dõi.
+
+## 29/12/2026 · Ngữ cảnh, RAG và kiểm EXPLAIN
+
+[Kết quả và cách kiểm](../../reports/vee-grounding.md). Không dùng khoảng cách giữa hai nguồn đều cần cho câu trả lời để loại một câu hỏi nhiều ý. So nguồn yếu nhất trong tập với ứng viên ngoài tập và thử rút từng nguồn. Ở M11 phải tách thời gian lấy kết nối ngay trên phản hồi ở hạng P95. Đếm 8 và 18 lượt chậm cho thấy vì sao P95 nhảy bậc dù trung vị gần như cũ. Khi đọc Q01, giữ rõ ai được yêu cầu và chặn suy diễn mã bưu gửi thành OTP.
+
+Đối chiếu ID trước khi cộng số ca. Hai bộ kiểm thẻ có 108 ca chung nên 126 và 144 ca chỉ bao phủ 162 mã. Với V1, “đổi” trong câu hỏi hóa đơn có thể nói về ứng dụng. Khi siết điều kiện phải giữ cả câu ngắn “Hóa đơn báo đổi tài khoản” và trường hợp đã lộ mã.
+
+## 28/12/2026 · Lời hỏi tiếp và dự phòng M2
+
+[CT07](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52299460902) cho thấy không thể dùng chủ thể đầu câu cho mọi vế. Cần kiểm cả người thực hiện và hành động trước ranh giới vế. Ví dụ “chuyển lời” không chứng minh có chuyển tiền. [Các ca về chủ thể](../../backend/tests/test_vee_followup_clauses.py) kiểm đoạn NFC, lời trích, thiếu đích và nhiều đích. Kiểm riêng hai nhánh CT07 qua API để chắc chỉ bỏ `SECRET_SHARED` sau xác nhận mà vẫn giữ `AUTH` trực tiếp.
+
+Một lời xin hướng dẫn không cần có dấu hỏi hay đích có thể sửa. Khi M2 trả không có đích và từ chối đề xuất chỉ đọc của Lite, người dùng mất một câu đã hiểu đúng. [Đợt dev tiếng Việt](../../reports/vee-followup-dev.md) ghi nhận 4 lượt phục hồi và 2 lượt bị chặn sai. Tách kết quả trước và sau khi chọn, giữ cả lượt mất đúng và so cặp trên phản hồi của cả hai bản. Trên 12 lượt cả hai cùng qua kiểm, mức tăng chỉ còn 1 lượt, trong khi toàn bộ 36 lượt tăng 20.
+
+Thử riêng “chị mình” và “chỉ mình” trên câu NFC lẫn NFD. Khi đối chiếu thao tác, không để Q11 đang chuẩn bị ghi đè thông tin đọc, gửi, tự nhập hoặc phủ nhận yêu cầu. Kiểm tên mô-đun cùng đường dẫn và dấu mã của bản thử. Từng có lượt kiểm phụ trỏ về mã gốc thay vì bản sửa, đã loại lượt đó và kiểm lại đúng nguồn. Khi đã xem lỗi, số đo sau sửa chỉ chứng minh ca hồi quy.
+
+Đếm cả HTTP 503, giữ chỗ khi thiếu token và chỉ đi tiếp từ vị trí chưa từng gửi. Kiểm SHA của đề, nhãn, mã, sổ và điểm trước khi chấm lại ngoại tuyến. Để kiểm sự phụ thuộc ngữ cảnh, dùng thêm hai ảnh chỉ khác giá trị đã xác nhận. Hai câu cùng mong đợi FOLLOW_UP chưa chứng minh bộ đọc phân biệt được hai trạng thái. Chạy test API trên DB thử riêng đã cấp, không để bộ kiểm tự tìm cổng mặc định.
+
+## 28/12/2026 · Đổi model giữa đợt và đo câu nhắc
+
+Khi chuyển model, dấu yêu cầu thay đổi dù câu gốc giữ nguyên. Để ngăn phát lại, kiểm đủ thứ tự các lượt trước, ghép từng mã mới với đúng vị trí chưa gửi, khóa phiên mẹ và đối chiếu số vị trí khác nhau sau khi chấm. [Đợt Lite](../../reports/vee-context-v2.md#flash-lite) có 48 vị trí hiểu, chia 32 và 16. Không so hai model trực tiếp trên hai nhóm khác nhau.
+
+Nếu chỉ lấy bảy phản hồi hợp lệ, Lite đúng 5 còn M2 đúng 1. Tính cả 16 lượt thì còn 5 so với 4. Ba lượt M2 đúng bị bỏ khỏi phép so đầu vì Lite hết giờ hoặc bị loại. Tách lỗi kiểm hợp đồng `UNSUPPORTED` khỏi lý do `UNSUPPORTED` trong phản hồi hợp lệ nhưng hiểu sai. Trong cả hai trường hợp vẫn giữ xác nhận của người dùng.
+
+Một lượt vượt hạn nhận 10 giây nhưng đo thực tế tới 47.235 ms. Lưu giá trị gốc kể cả khi không nhận câu trả lời, tách P95 mọi lần gửi và P95 khi nhận được phản hồi. Nếu có đợt mới, đo riêng thời gian kết nối, byte đầu và đọc hết. Không kết luận thời gian suy luận của model từ đồng hồ ở máy.
+
+## 28/12/2026 · Phân biệt xếp đúng, đủ ý và qua ngưỡng
+
+Ở [C04–C05](../../reports/vee-context-v2.md), lưu đúng sau khi dùng lệnh chuẩn có thể che lỗi hiểu. Tách điểm trước xác nhận, điểm sau lệnh và cả cặp. Một phát ngôn rút dữ kiện không phải xác nhận trạng thái phủ định. Kiểm sai chủ thể trước khi nhận gợi ý. Đối chiếu hành động thực và số câu hỏi với mã dừng ở phòng thử. Ca INSUFFICIENT được gom vào `ambiguous` vẫn có thể không hỏi.
+
+RRF xếp đúng 8/8 sau lọc mà giữ 2/8 vì chênh điểm hiệu chỉnh trên bốn câu dev lớn hơn toàn bộ chênh điểm của các ca nhiều ứng viên. Khi Dense tăng từ 7/8 lên 8/8 với đoạn con, giữ chung ngưỡng K0 xóa mức tăng ấy. Đo hạng thô, hạng sau lọc, ngưỡng, đủ ý và ý ra được theo cùng mẫu số. Không chọn ngưỡng trên tập đã xem.
+
+Khi so Q0 và Q1, giữ nguyên bộ lọc dùng dữ kiện đã xác nhận. Ở K0, BM25 đều đạt 6/8 sau ngưỡng nhưng có hai câu tốt lên và hai câu kém đi. Dùng mã lần chạy và từng cặp để đối chiếu. Chỉ nhìn tổng có thể bỏ qua thay đổi này.
+
+Sai sót ban đầu là trộn tổng đã gửi của thí nghiệm với số lượt theo ngày của dự án. Bộ đếm tại máy đạt 20 khi Studio của dự án đang chọn là 8/20. Chỉ dùng số Studio sau khi khớp đúng hàng và đợi qua độ trễ cập nhật. Khóa một bản đối soát, cộng tất cả lượt sau đó, bảo toàn 81 biên nhận và các khoản giữ. Kiểm cả việc dùng hai khóa chung dự án qua cùng một số đếm.
+
+Với nhà cung cấp, sổ phải giữ trạng thái trước khi gửi, kể cả khi dừng giữa chừng. Đếm cả 503 và timeout vào số lượt đã dùng. Không tự gửi lại khi chưa có biên nhận, giữ dự toán, ghi token chưa biết. Chỉ chấm phản hồi có thật và báo riêng lỗi trên tổng lượt đã gửi. Đối chiếu cùng hash khi chặn mạng. Kiểm cả với biến CI của runner, thử biên đổi ngày theo giờ Thái Bình Dương. Xác định gói bằng cột Billing Tier của đúng khóa. Models API không thay thế bước này.
+
+Trong 32 lượt hiểu đầu, hai lỗi câu nhắc cùng một họ. Giữ hai nhánh khi ước lượng bất định. Đối chiếu quyết định trên đúng tập con nhận được, đồng thời báo tỷ lệ đúng trên mọi lượt đã gửi. Một khoảng ký tự không hợp lệ bị loại trước khi tính điểm ngữ nghĩa. Không suy diễn vị trí thay thế.
+
+Cảnh báo Pydantic khi kiểm sửa đồng thời không tái hiện khi chạy riêng 28 ca. Tách riêng việc dựng FastAPI trên Python 3.12, 16 lần dựng trong hai luồng gây 2 cảnh báo `UnsupportedFieldAttributeWarning`, 32 lần dựng tuần tự không có cảnh báo. Dấu vết dẫn từ `client(env)` qua khâu đăng ký route đến `TypeAdapter` trước khi gửi. Chuẩn bị hai trình khách trước, giữ hai luồng, điểm hẹn, hai lệnh và điều kiện một 200, một 409. Kiểm cả AUTO_MISS và EXPLAIN. Không tắt cảnh báo.
+
+Khi kiểm `test:local-config` trên Windows, Node cần gọi đúng Python của backend để dựng chứng thư thử. Python toàn máy thiếu SQLAlchemy làm cả bốn ca dừng ở khâu chuẩn bị. Đặt `VETRA_TEST_PYTHON` tới trình thông dịch của môi trường backend rồi kiểm lại 4/4.
+
+## 28/12/2026 · Sửa và rút trong cùng hồ sơ
+
+[CT01 và CT11](../../reports/vee-context-p0.md) cho thấy chỉ so luật và thẻ sẽ bỏ sót lỗi. Hai hồ sơ cùng R08 và K35 vẫn phải phân biệt “chưa bắt đầu” với tiến độ đã rút. Gắn căn cứ vào đúng lần phát và nguồn, đóng phần phụ thuộc khi mất nguồn, kiểm sau tải lại, chốt và mở lại. Giữ Q07 nếu người dùng chỉ rút yêu cầu chia sẻ. So phiên bản lệnh kèm căn cứ lần nữa khi P1 đến muộn.
+
+Gợi ý tiếng Việt từng nhận nhầm ý định gọi thành đã xác minh và lần chuyển thất bại thành đã xong. [Ca kiểm bổ sung](../../backend/tests/test_vee_context_language.py) tách ai yêu cầu, ai thực hiện, kết quả và đối tượng của động từ. Khi không phân giải được, cho chọn tay. Áp dụng cùng điều kiện cho lệnh rút. Với P95, tách thời gian trước khi vào Vee và chi phí của bộ nhớ trên chính phản hồi ở hạng 152. Giữ đủ mọi vòng và phân biệt vòng lặp mới với vòng lặp dùng lại.
+
+## 27/12/2026 · Kiểm sau sửa và kiểm lợi ích của truy hồi
+
+Đọc [các điểm tích hợp](../../specs/agent/001-agent-orchestration/context-v2/research.md) cho thấy sửa một câu chủ động có thể gỡ cả đáp án đến sau cùng việc dù chưa xác định quan hệ. Đề nghị [gắn phụ thuộc theo phiên bản](../../specs/agent/001-agent-orchestration/context-v2/data-model.md) và kiểm cả lượt nhắc lại. Câu “chưa bấm chia sẻ” chưa phân biệt đang chuẩn bị với chưa bắt đầu. Rút tiến độ là bỏ lời khai, không phải phủ định.
+
+Trong [bộ giáo dục 44 câu](../../reports/vee-gemini.md), cả 16 câu VERIFY chỉ còn một nguồn hợp lệ sau lọc. [Phép thử đề nghị](../../specs/agent/001-agent-orchestration/context-v2/evaluation.md#candidate-matrix) tách trường hợp một, nhiều, thiếu nguồn và đối chứng tắt truy hồi. Đã kiểm các ví dụ JSON và liên kết trong specs, chưa có số đo mới cho mô hình.
+
+## 27/12/2026 · G4 phải kiểm đúng phản hồi và trạng thái đã hiển thị
+
+`78cde88` có hai tiến trình Node lỗi nhưng báo cáo cũ không ghi dòng. Thử 95 lần trên thành phần React cô lập không tái hiện lỗi, kể cả khi giảm tốc CPU. Sau chỉnh, 24 thao tác thử lại kiểm đúng 48 yêu cầu. Hai lỗi chủ động trong thư mục tạm được phân loại đúng theo dòng và không lộ chuỗi đánh dấu. [Giới hạn bằng chứng](../../specs/agent/review-rag-llm-ci.md#g4-trên-nhánh-hướng-dẫn-v1) vẫn áp dụng. Không dùng phép thử cô lập để đổi kết quả CI hay chấm AI.
+
+## 27/12/2026 · Dùng câu mới để kiểm lỗi tìm hướng dẫn
+
+[Bảng truy hồi](../../reports/vee-v1.md#thuật-toán-và-mẫu-số) cho thấy Dense chọn được đúng mục đầu tiên 102/106 nhưng không tự từ chối 30 câu âm. Giữ nguyên hai bước mỗi tình huống, kiểm mục đích, thời điểm và đối tượng. Tách cùng nick khỏi xác minh độc lập, chuyển kênh khỏi chuyển tiền và giới hạn tệp khỏi hạn mức thanh toán. Dùng 94 câu mới để so kho rồi 100 câu ngắn qua HTTP để kiểm phần sửa. Không chấm đè số cũ. Một nguồn không mở được trên máy thử không tự mất quyền, một đường dẫn thay thế mở được cũng không cấp lại quyền bị rút.
+
+Trong 8 ca nhúng trực tiếp, bước tại máy đúng 8/8, gọi thêm Gemini giữ được 5/8. Ghi riêng lỗi 503, không chọn và đến muộn. [Tách giá và đồng hồ](../../reports/vee-v1.md#token-và-chi-phí-đã-biết) giữa lập chỉ mục, nhúng câu hỏi, chọn đoạn và HTTP để không quy nhầm lợi ích của cache cho LLM.
+
+## 27/12/2026 · Phân biệt truy hồi, câu được nhận và câu kịp thời
+
+[Báo cáo Gemini](../../reports/vee-gemini.md) đối chiếu theo mã câu. Cả 16 VERIFY chỉ có một nguồn hợp lệ từng câu. 13/16 câu qua kiểm ở cả edu02 và edu03 nếu đếm riêng từng lượt, nhưng chỉ 12 câu cùng qua hai lần. Chỉ 5 câu edu03 về kịp trước 3 giây và qua kiểm. Tính lại token từ từng dòng vì tổng cũ của edu02 lẫn phần embedding. Cộng cả truy vấn trước lỗi sinh, chỉ tính chỉ mục chung một lần và để trống phí 503 chưa biết. Ba lỗi UNSUPPORTED đều ở K07, chưa đủ thông tin phân biệt nguyên nhân chi tiết.
+
+Kiểm cấu hình HTTPS của frontend trên Windows cần `VETRA_TEST_PYTHON` trỏ tới Python trong môi trường backend. Python hệ thống thiếu SQLAlchemy làm hỏng bước tạo chứng chỉ thử. Chạy lại bằng môi trường backend đạt 4/4.
+
+[Đối chiếu G4](../../specs/agent/review-rag-llm-ci.md#kết-quả-ci-của-bản-tổng-hợp) theo cùng mã ca từng lượt. Hai biến thể `authorized` và `simulated` đều qua ba lần chạy riêng và một lần chạy chung với Chromium Headless Shell trên Windows. Khi thử riêng nút gửi lại sau ngắt mạng, cả 60 lần ở Chromium và 225 lần ở Headless Shell đều thấy sự kiện gửi ngay sau Enter. Chưa tái hiện lỗi của runner. Không suy nguyên nhân từ thời lượng hay nới timeout khi chưa xác định bước lỗi.
+
+## 27/12/2026 · Vee và dữ liệu gửi nhà cung cấp
+
+Kiểm Q07 độc lập với căn cứ, HINT phải tồn tại trước chốt và PAUSE không phát lại khi chốt. HTTPS đã qua 24 ca theo tầng. CI đầu thiếu VETRA_TEST_KEY trong môi trường cô lập, tạo khóa thử một lần trong runner. TEST_R8 có cờ cấm gửi nhà cung cấp. Chỉ dùng bộ ví dụ độc lập được ghim, khóa truyền qua biến môi trường máy chủ.
+
+## 27/12/2026 · Quyền giao và bằng chứng của Vee
+
+Đối chiếu [thứ tự kiểm của 001](../../specs/agent/001-agent-orchestration/contracts/orchestrator-local.md#thứ-tự-khi-nhiều-điều-kiện-cùng-sai) với [008](../../specs/agent/008-vee-monitoring/data-model.md). DISPATCHED có thể đã ghi trước khi tiến trình gọi bộ giả lập. Không suy số gọi từ mốc này, không phát lại để bù trace thiếu. Đề xuất kiểm OR-A20/27 và M07 với lỗi giữa hai mốc.
+
+Tách hạn chấp nhận kết quả khỏi quyền đọc sau chấp nhận. Tình huống LG06 phải kiểm cả khi nhận và khi ghi. Dùng ca CG08 cố ý đảo nguồn ở đầu ra thử, giữ nguyên chuẩn để phát hiện lỗi. Đây là phương án kiểm sau duyệt, chưa có kết quả chạy mới.
+
+## 26/12/2026 · Ba lỗi dễ bỏ qua khi duyệt Vee
+
+Từ [đối chiếu VinUni với D08–D10](../../specs/agent/review-rag-llm-ci.md), một danh sách rỗng chưa chứng minh thiếu thẻ. Phải so tập khóa dự kiến và đã xét, kiểm quyền lại khi dùng cache. JSON đúng khung vẫn có thể đảo nguồn E1/U1. Giữ nguyên câu D2 và đảo refs để kiểm bộ chấm.
+
+Đã đối chiếu [Project checks](../../.github/workflows/check.yml) với các ca backend, trình duyệt và P95. Build thành công chưa chứng minh có ca Vee chạy. Đề xuất so khóa ca theo commit, thử bỏ ca và tiêm lỗi sai nguồn trên bản cô lập. Chưa chạy các phép thử mới.
+
+## 24/12/2026 · Rà OR-A23 trước khi triển khai
+
+Đối chiếu [điều kiện Q16/Q17/Q19](../../reports/vee-question-card-gates.md) với [24 ca](../../specs/agent/001-agent-orchestration/review-24.md). Kho trống toàn bộ có thể chặn phát Q16 hoặc Q19 trước khi đến MISS. Cần chứng minh lựa chọn khác đổi thẻ, không bỏ qua 004. Giữ E2/E4 ở tầng luật. Kiểm nghĩa D3 theo vai trò có trong nguồn. Các con số 9 lượt, 8 đúng và một bị loại chỉ là kỳ vọng, chưa phải kết quả chạy.
 
 ## 24/12/2026 · Phân biệt chờ kết nối và chi phí xử lý PAUSE
 

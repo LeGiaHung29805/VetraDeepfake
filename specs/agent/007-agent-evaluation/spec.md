@@ -55,6 +55,54 @@ Mỗi dòng dưới đây có một đầu ra kiểm được và một gói vi�
 
 Các phần sau giữ kết quả từng giai đoạn trước Eval V2. Khi đọc tiến độ, đối chiếu ngày, bản mã và phạm vi của từng phép đo.
 
+## Đánh giá hướng dẫn V1
+
+**Đã triển khai phép thử giáo dục ngày 27/12/2026.** [Báo cáo và cách kiểm lại](../../../reports/vee-v1.md) · [Đối chiếu 94 câu](../../../reports/vee-v1-coverage.json) · [100 câu ngắn](../../../reports/vee-v1-short.json). Đây là bằng chứng phát triển cho 005–006. Không đóng M007-01–04, OR-T4 hay điều kiện phát hành.
+
+| Phép đo | Kết quả | Điều rút ra |
+|---|---|---|
+| 136 phát triển và 136 câu khác cách viết, kho 53 | Dense đúng hạng đầu 102/106 nhưng trả cả 30 câu ngoài phạm vi. Hybrid có ngưỡng đạt 103/104 câu trả đúng. | Chia theo tình huống, giữ kiểm phạm vi. Không chọn bộ thắng chỉ theo thứ hạng. |
+| 88 rồi 90 câu mới, kho 60 | Ở tập 90, precision tại máy tăng từ 62/70 lên 67/69. Recall tăng từ 62/68 lên 67/68, bằng Hybrid. | Ưu tiên kiểm đối tượng, hành động và thời điểm. Chưa có lợi ích tăng thêm của vector ở tập này. |
+| 94 câu mới, so 60 với 70 hướng dẫn | Từ 58 lên 69 câu trả đúng trên 70 câu dương. Bản 1.2 đúng 37/38 chủ đề đối chiếu, từ chối 22/24 câu âm. | Đạt mốc số học M005-01 trên tập tự soạn. Chưa suy ra tỷ lệ giải đáp người dùng thật. Giữ nguyên ba sai lệch đã đo tại `63649d6`. |
+| 100 câu ngắn qua HTTP | Đúng 68/70 câu dương, từ chối đúng 28/30 câu âm. P95 22,72 ms trên máy thử. | Câu hỏi tối đa 8 từ. Tách giới hạn chuyển tiền khỏi khuyến nghị giao dịch, tách điều khiển mic khỏi tín hiệu video. [Bốn mã lỗi](../../../reports/vee-v1.md#kiểm-tra-câu-hỏi-ngắn-qua-http). |
+| LLM chọn một trong ba đoạn | 14/16 đúng kịp ở lượt có vector sẵn và 5/8 đúng kịp khi nhúng trực tiếp. Bước tại máy đúng 8/8 trên cùng lượt sau. | Không thêm yêu cầu mạng trên đường trả lời V1. Giữ nguyên biên đo và trạng thái lỗi của từng lượt. |
+
+**Điều kiện tiếp theo.** Khóa nguồn, phiên bản, phương pháp, ngưỡng, ngân sách và cách đếm trước khi mở nhãn. Đơn vị chia là họ nguồn và tình huống, giữ mọi biến thể cùng nhóm. Dùng câu đã được phép hoặc do người đánh giá độc lập soạn. Hai người chấm riêng mã chấp nhận được, ý bắt buộc, thời điểm, quyền và khi phải từ chối. Báo κ trước phân xử. Câu không rõ phải giữ trong mẫu số và báo riêng. Dùng tỷ trọng nhu cầu thực sau khi có dữ liệu đủ quyền. Không tự huấn luyện từ nội dung người dùng.
+
+Với lỗi mới, lưu mã thử, điều kiện, hạng, điểm, lý do dừng, phiên bản kho và độ trễ. Sau khi sửa chỉ dùng câu mới để đo khả năng khái quát. Kiểm thử hồi quy không được cộng vào điểm. Nếu có nhiều câu trả lời hợp lệ, chốt tập mã trước khi chấm. Khi cần đủ hai nguồn, chỉ khớp một nguồn không tính là trả đúng. Phân biệt tỷ lệ đúng trên mọi câu có đáp án, tỷ lệ đúng trên mọi lần trả và tỷ lệ từ chối đúng.
+
+## Vee và Gemini
+
+**Bản đối chiếu ban đầu ngày 27/12/2026.** D01–D10 giữ nguyên. Phép thử V1 ở trên đã triển khai một phần hai đề xuất đầu. Các số bên dưới chỉ thuộc ba lượt cũ. [Kết quả ba lượt Gemini](../../../reports/vee-gemini.md) · [132 dòng theo câu](../../../reports/vee-gemini.csv) · [Kế hoạch đo](plan.md#đối-chứng-gemini).
+
+**Đề nghị giữ Vee V2 cục bộ cho hồ sơ người dùng.** Đã gọi được embedding và LLM thật bằng tiếng Việt. Dense đáng thử tiếp khi có nhiều tài liệu để chọn. Chưa chứng minh người xem được lợi khi thêm bước sinh vào một câu đã có sẵn hướng dẫn hợp lệ.
+
+| Khâu | Đã kiểm được | Còn thiếu để quyết định |
+|---|---|---|
+| [001 · Điều phối](../001-agent-orchestration/spec.md) | OR-T1–T3 đã chạy trên localhost. Trong 24 ca m20 có 21 phiên từ upload đến chốt và trace, 2 ca luật, 1 ca hợp đồng. | C4 bị chặn trên HTTP và giao diện vì bỏ cả K17 lẫn K22 làm mất điều kiện hỏi Q16. OR-T4 thiếu bằng chứng đủ 28 nhóm, đo thời gian và thẩm định độc lập. |
+| [005 · Chọn nguồn](../005-agent-knowledge-base/spec.md#truy-hồi-tiếng-việt) | Trên 38 câu có đáp án, Dense đúng vị trí đầu 33 câu, BM25 22, RRF 28. Dense tìm đủ nguồn trong top 3 cho cả 38 câu. | Ba cách tìm theo chữ đều trả ứng viên cho 6/6 câu ngoài phạm vi. Bộ chọn theo dữ kiện có sẵn đã khớp nhãn cả 44 câu. Chưa đo lợi ích tăng thêm của Dense. |
+| [006 · Trả lời](../006-agent-response-templates/spec.md#trích-dẫn-với-gemini) | Đã gọi Gemini thật và giữ hướng dẫn Rule khi lỗi. Số câu trích qua kiểm tăng từ 10/16 lên 13/16 rồi giữ ở 13/16. | 9/48 lượt gặp HTTP 503, 3/48 bị loại ở K07. Chỉ 9/16 câu qua kiểm cả ba lượt. Chưa đo đúng nghĩa, đủ ý và dễ làm theo. |
+| 007 · Thời gian và chi phí | P95 embedding trực tiếp giảm từ 818 xuống 702 ms. Chi phí ước tính từ số token đã đo của ba lượt là 0,0071972 USD. | P95 đầu cuối máy chủ tăng từ 2,88 lên 5,05 giây. Số câu qua kiểm trước 3 giây giảm từ 13 xuống 5 trên 16. Thiếu phí của 9 lượt 503 và thời gian đến lúc người xem đọc được kết quả. |
+| [D10 · Kiểm tra mã](../review-rag-llm-ci.md#kết-quả-ci-của-bản-tổng-hợp) | [CI của b98a447](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52018821330) đạt 656 ca G2–G4. Ba lượt trên `660ea36` đều đạt 655/656. | G4 trượt cả ba lượt, hai lần ở `authorized` và một lần ở `simulated`. Chưa rõ thao tác gây lỗi. CI chưa đo hiệu năng. |
+
+### Điểm quyết định
+
+- **Khi đã có thẻ đúng**, Vee dùng hướng dẫn cục bộ. Trong demo, mỗi VERIFY chỉ có một nguồn hợp lệ. Gemini chọn câu trong nguồn ấy. Cần so với cách hiện trực tiếp hướng dẫn cùng nguồn và cùng hành động.
+- **Khi kho thật sự thiếu thẻ**, demo không có đoạn được phép để gửi. AUTO_MISS của m20 diễn giải từ dữ kiện đã xác nhận bằng FLEX_V1 giả lập. Chưa có phép thử Gemini trên đường này. Không chuyển lỗi tìm kiếm, thu hồi hay thiếu dữ kiện thành lý do gọi sinh.
+- **Khi người xem cần dừng**, 003 quyết định PAUSE trước tra kho và mạng. P1 độc lập, Shadow chỉ ghi nội bộ, 001 giám sát ngay trong phiên. Việc chốt, đọc lại hay sửa dữ kiện không cấp thêm lượt.
+
+### Thứ tự đề xuất
+
+1. **Cô lập lỗi K07 và độ trễ.** Giữ nguyên nguồn, câu hỏi và mô hình. So trích nguyên văn với chọn mã câu rồi máy chủ dựng lại câu. Báo riêng lỗi dịch vụ, lỗi kiểm nguồn và số trả đúng kịp thời. Dừng phương án nếu phải nới kiểm nguồn mới tăng tỷ lệ trả.
+2. **Đo giá trị của truy hồi trên tập khó hơn.** Thêm tình huống VERIFY có nhiều nguồn cùng hợp lệ, nguồn gần đúng nhưng sai thời điểm và không có câu trả lời. Khóa dữ kiện, quyền và nhãn trước khi chấm. Chỉ giữ bước tìm bằng vector nếu cải thiện so với cùng đầu vào, gồm cả phương án bỏ bước này.
+3. **Chấm ích lợi đối với người xem.** So mù với bản cục bộ trên cùng ca, kể cả khi Gemini lỗi. Chỉ cân nhắc kết nối hồ sơ nếu đạt điều kiện [đánh giá độc lập](independent.md), quyền dữ liệu, an toàn và thời hạn của 001. Chưa có phép đo nào ở đây cho phép bật Gemini cho người dùng.
+
+Giữ riêng nghiên cứu trên bộ giáo dục được phép. Không mở thêm monitoring, tầng giả lập hoặc dịch vụ Supervisor. Deploy, ML/DL và ASR/OCR để sau.
+
+## Phạm vi đánh giá chung
+
+[EV-01–04 · Nhãn độc lập, phiếu khảo sát và chỉ số](evaluation-review.md) vẫn chờ thực hiện trên tập độc lập. Bộ bài tập Gemini ở trên chỉ dùng cho DEV_ONLY.
+
 **[Tiến độ 23/12 và bằng chứng M007](../metric-review.md#m007)** · T007-4 đã xong trên mẫu. Tiếp theo khóa thiết kế và nhãn độc lập theo T007-1, T007-R8-1 và T007-R8-2.
 
 [Đối chứng ENG03_44](../acceptance44.md) · Giữ 33 ca ENG03_44 tách khỏi 60 ca QB-C.2. Đã kiểm tài liệu và [phát lại qua phiên](local-regression.md). Giữ kết quả phát triển tách khỏi phiếu đo độc lập.

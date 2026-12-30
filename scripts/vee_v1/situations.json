@@ -1,0 +1,230 @@
+{
+  "version": "vi-guide-1.2",
+  "sources": {
+    "SYNC": {
+      "publisher": "YouTube",
+      "title": "Khắc phục âm thanh và hình ảnh không đồng bộ",
+      "locator": "Mục về chênh lệch thời lượng bản âm thanh và video",
+      "url": "https://support.google.com/youtube/answer/58134?hl=vi"
+    },
+    "MALWARE": {
+      "publisher": "FTC",
+      "title": "Xử lý máy tính có dấu hiệu nhiễm phần mềm độc hại",
+      "locator": "Các bước sau khi mở liên kết hoặc tệp đính kèm đáng ngờ",
+      "url": "https://consumer.ftc.gov/articles/malware-how-protect-against-detect-and-remove-it"
+    },
+    "PHISH": {
+      "publisher": "FTC",
+      "title": "Nhận biết tin nhắn giả mạo và cách xử lý",
+      "locator": "Xác minh độc lập và xử lý khi đã bấm liên kết",
+      "url": "https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams"
+    }
+  },
+  "cards": {
+    "samechat": {
+      "title": "Chỉ hỏi lại trong cuộc trò chuyện đã gửi yêu cầu",
+      "topic": "Người gọi và danh tính",
+      "aliases": [
+        "cùng tài khoản",
+        "cùng số",
+        "chính tài khoản",
+        "hỏi lại trong chat",
+        "chỉ nhắn lại",
+        "hỏi lại chính người gửi",
+        "trả lời cùng tin nhắn"
+      ],
+      "steps": [
+        "Người đang giữ tài khoản gửi yêu cầu cũng có thể trả lời tin nhắn xác nhận của bạn.",
+        "Hãy tạm dừng và tự gọi qua số bạn đã biết từ trước hoặc tìm thông tin liên hệ chính thức ở nơi khác để kiểm tra."
+      ],
+      "refs": [
+        "VOICE",
+        "CHECK",
+        "PHISH"
+      ]
+    },
+    "nameonly": {
+      "title": "Chỉ biết tên giống người quen",
+      "topic": "Người gọi và danh tính",
+      "aliases": [
+        "chỉ thấy tên",
+        "trùng tên",
+        "tên giống",
+        "tên quen",
+        "tên hiển thị",
+        "chỉ biết tên",
+        "tên y hệt"
+      ],
+      "steps": [
+        "Tên hiện trên màn hình chưa cho biết ai đang nhắn và có đúng là người cần tiền hay không.",
+        "Trước khi chuyển, hãy dùng một số liên hệ cũ mà bạn tin cậy để hỏi lại đúng người, mục đích và nơi nhận."
+      ],
+      "refs": [
+        "CALL",
+        "VOICE",
+        "CHECK"
+      ]
+    },
+    "password": {
+      "title": "Đã đưa mật khẩu dịch vụ cho người khác",
+      "topic": "Mã xác minh và tài khoản",
+      "aliases": [
+        "lộ mật khẩu",
+        "trót nhập mật khẩu",
+        "lỡ cho mật khẩu",
+        "đã gửi mật khẩu",
+        "thông tin đăng nhập bị lộ",
+        "mất mật khẩu",
+        "mật khẩu bị lộ"
+      ],
+      "steps": [
+        "Nếu còn đăng nhập được, hãy tự mở dịch vụ trên thiết bị tin cậy, đổi ngay mật khẩu đã lộ và bật xác minh hai bước nếu có.",
+        "Đổi cả những tài khoản dùng chung mật khẩu đó, nếu đã mất quyền truy cập thì dùng quy trình khôi phục chính thức của dịch vụ."
+      ],
+      "refs": [
+        "SENT",
+        "SESSION",
+        "RESTORE"
+      ]
+    },
+    "sync": {
+      "title": "Hình và tiếng không đồng bộ",
+      "topic": "Giới hạn của hình và tiếng",
+      "aliases": [
+        "tiếng tới trước hình",
+        "tiếng đi sau",
+        "lệch môi",
+        "lệch âm",
+        "lệch hình tiếng",
+        "lệch khẩu hình",
+        "lệch nhịp"
+      ],
+      "steps": [
+        "Hình và tiếng có thể lệch khi hai bản ghi có thời lượng khác nhau.",
+        "Hãy so với bản gốc trước khi nhận xét về nguyên nhân, riêng độ lệch chưa đủ để kết luận có giả mạo."
+      ],
+      "refs": [
+        "SYNC",
+        "DUB"
+      ]
+    },
+    "adapted": {
+      "title": "Nhãn bản dịch hoặc cảnh minh họa",
+      "topic": "Ngữ cảnh và lời nói",
+      "aliases": [
+        "ghi minh họa",
+        "nhãn bản dịch",
+        "mô tả tái hiện",
+        "có ghi thuyết minh",
+        "gắn nhãn lồng tiếng",
+        "chú thích bản dịch"
+      ],
+      "steps": [
+        "Lời giới thiệu về bản dịch hay cảnh minh họa cho biết cách người đăng mô tả đoạn phim.",
+        "Tìm bản đăng ban đầu để xem phần nào được dịch hoặc dựng lại rồi đối chiếu lời gốc trước khi trích dẫn."
+      ],
+      "refs": [
+        "SUB",
+        "SAT",
+        "AUDIO"
+      ]
+    },
+    "declared": {
+      "title": "Video có nhãn AI và điểm kỹ thuật cao",
+      "topic": "Nguồn gốc và nhãn video",
+      "aliases": [
+        "nhãn ai điểm cao",
+        "công bố ai và p1",
+        "có nhãn và dấu hiệu cao",
+        "điểm cao có dùng ai"
+      ],
+      "steps": [
+        "Nhãn AI cho biết có công bố về cách tạo hoặc sửa nội dung, còn điểm P1 cao phản ánh dấu hiệu kỹ thuật.",
+        "Kiểm tra phần mô tả và so sánh bản gốc, hai tín hiệu này chưa xác nhận người đăng có ý định lừa bạn."
+      ],
+      "refs": [
+        "LABEL",
+        "VEE",
+        "TECH"
+      ]
+    },
+    "definition": {
+      "title": "Deepfake là gì và vì sao có thể gây nhầm lẫn",
+      "topic": "Nguồn gốc và nhãn video",
+      "aliases": [
+        "deepfake nghĩa là gì",
+        "giả mạo bằng ai",
+        "deep fake là gì",
+        "định nghĩa deepfake",
+        "công nghệ deepfake"
+      ],
+      "steps": [
+        "Deepfake dùng trí tuệ nhân tạo để tạo hoặc chỉnh sửa hình ảnh, giọng nói hay video khiến người xem có thể tưởng ai đó đã nói hoặc làm điều họ không làm.",
+        "Nếu một clip được dùng để yêu cầu bạn hành động, hãy kiểm tra qua một kênh độc lập kể cả khi giọng và mặt có vẻ quen."
+      ],
+      "refs": [
+        "CALL",
+        "VOICE",
+        "LABEL"
+      ]
+    },
+    "device": {
+      "title": "Đã cài phần mềm đáng ngờ trên thiết bị khác",
+      "topic": "Ứng dụng và liên kết",
+      "aliases": [
+        "cài app trên điện thoại",
+        "cài phần mềm trên máy tính",
+        "lỡ cài phần mềm",
+        "hỗ trợ thiết bị",
+        "cài trên iphone"
+      ],
+      "steps": [
+        "Nếu nghi phần mềm vừa cài không an toàn, hãy ngừng sử dụng và tránh nhập thêm thông tin nhạy cảm trên thiết bị đó.",
+        "Từ một thiết bị tin cậy, tự tìm bộ phận hỗ trợ của nhà sản xuất để kiểm tra và đổi mật khẩu nếu đã để lộ."
+      ],
+      "refs": [
+        "MALWARE",
+        "SENT"
+      ]
+    },
+    "clicked": {
+      "title": "Đã mở liên kết đáng ngờ trên máy tính",
+      "topic": "Ứng dụng và liên kết",
+      "aliases": [
+        "đã bấm link",
+        "lỡ mở liên kết",
+        "vừa nhấp vào đường dẫn",
+        "trót mở tệp",
+        "link vừa bấm"
+      ],
+      "steps": [
+        "Nếu vừa mở liên kết lạ trên máy tính, hãy dừng nhập thông tin và tự mở kênh chính thức để kiểm tra yêu cầu.",
+        "Nếu nghi có phần mềm đã tải xuống, hãy cập nhật công cụ bảo mật rồi quét máy, đừng cài thêm phần mềm do người gửi gợi ý."
+      ],
+      "refs": [
+        "PHISH",
+        "MALWARE"
+      ]
+    },
+    "attribution": {
+      "title": "Kiểm tra một phát ngôn bị gán cho người khác",
+      "topic": "Ngữ cảnh và lời nói",
+      "aliases": [
+        "gán cho ai",
+        "gán lời",
+        "ai nói câu này",
+        "có thật họ nói",
+        "tên trên video",
+        "lời gán cho"
+      ],
+      "steps": [
+        "Tên chèn trên video chưa đủ để xác nhận người đó đã nói câu được trích.",
+        "Tìm bản ghi đầy đủ từ nơi phát hành ban đầu, nghe đúng đoạn phát biểu và kiểm tra xem câu chữ có phải phần dịch hay phụ đề được thêm sau không."
+      ],
+      "refs": [
+        "CONTEXT",
+        "SUB"
+      ]
+    }
+  }
+}

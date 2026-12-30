@@ -89,3 +89,22 @@ Trace trả vee.digest từ toàn bộ mốc đã lược trước giới hạn 
 | `SESSION / PAUSE_SENT` | Đo bằng đồng hồ đơn điệu từ lúc vào lớp bảo vệ HTTP tới lúc gửi thân phản hồi. Chỉ ghi khi phiên có thay đổi và hành động thắng là PAUSE. Tổng quan lấy phiên bản sớm nhất trên từng hồ sơ |
 | `SHADOW / RECORDED`, `EXPLAIN / RECORDED` | Thời gian chấm một lô hoặc tạo và kiểm đầu ra giả lập thành công. Không tăng số bản m18 hay số lượt m17 |
 | `latency` | rule, question, QUESTION_GATE, EXPLAIN_GATE, GUIDANCE, PAUSE_EXTRA, pause_first, SHADOW và EXPLAIN khi có mẫu. Một số phép đo lồng nhau. Không cộng phân vị |
+
+## RG04 · Tra cứu Vee trong hồ sơ mẫu
+
+[Điều kiện RG01–RG05](../../001-agent-orchestration/context-v2/contracts/rag-gemini.md) áp dụng cho lượt tra cứu chỉ đọc của chủ hồ sơ. Operator đọc cùng cửa sổ và phân quyền của 008 với `application/vnd.vetra.ops-v3+json`. Đọc tổng quan hoặc trace không khởi tạo chỉ mục, gửi câu hỏi hay ghi thêm lượt. Giữ hợp đồng v2 cũ.
+
+| Pha của `KNOWLEDGE` với `purpose=RAG` | Cách đọc |
+|---|---|
+| `GATE` | Kiểm chủ, hành động, dữ kiện, bản phát hành, câu trong danh sách và chống trùng. Chặn trước khi phát được tính riêng. Yêu cầu không xác thực không có quyền tạo sự kiện trên hồ sơ. |
+| `EMBED` và `SELECT` | `RESERVED` là lần giữ chỗ trong sổ. `DISPATCHED` xuất hiện sau khi gửi. `RECORDED` ghi kết quả. Khi lỗi, xem mã cụ thể. Đến muộn thì ghi chi phí nếu có và bỏ kết quả. |
+| `DENSE` | Thời gian xếp hạng và số thẻ sau lọc quyền, giai đoạn và chủ đề. |
+| `EVIDENCE` | Kiểm từng mã nguồn, độ phủ các ý và khớp nguyên văn. Tách yêu cầu sửa dữ liệu, thiếu ý, không đủ căn cứ, lỗi định dạng và lỗi dịch vụ. |
+| `RESPONSE` | Một quyết định trả trích dẫn, từ chối hoặc dự phòng. Thời lượng từ lúc vào hàm tra cứu đến quyết định cuối, chưa gồm vận chuyển HTTP và ghi nền. |
+
+`context.rag` chứa mã lượt ngẫu nhiên, chế độ `GEMINI` hoặc `TEST`, giai đoạn, pha và các số đếm có giới hạn. Gắn bước với hồ sơ, phiên bản và bản sửa dữ kiện hiện hành. Không ghi đơn vị văn bản, mã câu, trích dẫn, lịch sử, khóa, nội dung yêu cầu, số điểm hay vector. Mất phép đo không cản PAUSE, lưu dữ kiện hoặc chốt.
+
+- `vee.runtime.rag_configured` và `vee.runtime.rag` cho biết cấu hình và hiệu lực khi đọc. Số liệu `vee.rag` thuộc các hồ sơ đã lọc. Trường bằng null nếu nguồn đo không đọc được. Hiển thị thiếu dữ liệu riêng với giá trị 0.
+- Khử trùng theo hồ sơ, lượt và pha khi đếm gửi hoặc biên nhận. `attempts = grounded + abstained + fallback`. `blocked` không thuộc mẫu số này. `provider_calls = embed_calls + select_calls` chỉ đếm lượt Gemini đã gửi. `test_calls` tách riêng. Không cộng lượt tra cứu vào thẻ chính, EXPLAIN hoặc Shadow.
+- Token và phí ước tính lấy từ các biên nhận khớp lượt gửi. `tenths_micro_usd` chia 10.000.000 để ra USD. Báo riêng `unmetered`, không coi lượt thiếu biên nhận là miễn phí. Lập chỉ mục một lần cho cả lô, đối chiếu ở báo cáo lô. P50 và P95 lấy theo thứ hạng làm tròn lên cho từng pha, kèm số mẫu. Khi đo mục tiêu ba giây, dùng đồng hồ đơn điệu phía khách đến byte cuối của phản hồi tra cứu. Đo riêng thời gian upload đến chốt.
+- Trong `vee.rag`, `reasons` đếm kết quả cuối. `abstention_reasons` ghép đúng lượt từ chối với nguyên nhân ở bước kiểm căn cứ. Thiếu bước này ghi `NOT_MEASURED`. `blocked_reasons` chỉ đếm lượt bị chặn ở bước kiểm điều kiện. Đặt chỗ chưa phải mẫu thời gian. Đã gửi nhưng thiếu thời lượng kết thúc thì tính một mẫu thiếu cho tới khi nhận số đo. Nhận trùng không tăng mẫu hay phí.

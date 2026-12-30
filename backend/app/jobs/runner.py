@@ -1,6 +1,7 @@
 """Run native decoding on allowlisted examples. Scores are illustrative only."""
 
 import logging
+import os
 import subprocess
 import time
 from contextlib import asynccontextmanager
@@ -18,7 +19,13 @@ from ..storage.transactions import Problem
 from .leases import claim, complete
 
 
-def measure(digest):
+def fixture_decode_threads(workers):
+    """Bound the fixture decoder per worker, leaving room for the API and DB."""
+    cores = getattr(os, "process_cpu_count", os.cpu_count)() or 1
+    return max(1, min(3, cores // (2 * max(1, workers))))
+
+
+def measure(digest, worker_count=1):
     path = sample(digest)
     subprocess.run(
         [
@@ -30,7 +37,7 @@ def measure(digest):
             "-protocol_whitelist",
             "file",
             "-threads",
-            "1",
+            str(fixture_decode_threads(worker_count)),
             "-i",
             str(path),
             "-f",
@@ -64,7 +71,7 @@ def measure(digest):
 
 def run_once(worker, *, worker_count=1):
     with telemetry.worker_scope(worker_count):
-        return _run_once(worker)
+        return _run_once(worker, worker_count)
 
 
 def run_inference_once(worker, config, *, source=None, executor=None, test=False):
@@ -74,7 +81,7 @@ def run_inference_once(worker, config, *, source=None, executor=None, test=False
     return inference_once(worker, config, source=source, executor=executor, test=test)
 
 
-def _run_once(worker):
+def _run_once(worker, worker_count):
     with worker.begin() as c:
         job = claim(c, uuid4().hex, synthetic_only=True)
         if not job:
@@ -90,7 +97,7 @@ def _run_once(worker):
             )
         if not row:
             return True
-        result = measure(row.source_sha256)
+        result = measure(row.source_sha256, worker_count)
     except subprocess.CalledProcessError:
         result, failure = None, "DECODE_FAILED"
     except (Problem, OSError, subprocess.SubprocessError):

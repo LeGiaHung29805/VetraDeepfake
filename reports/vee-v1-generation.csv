@@ -1,0 +1,30 @@
+﻿batch,query,method,called,reason,gold,best,candidate1,candidate2,candidate3,selection,selected,local,first_local_ms,embedding_ms,provider_ms,elapsed_ms,total_ms,paid_input,paid_output,cost_usd,text
+choose01,q_867c786bb43e,hybrid,True,GROUNDED,install,install,shopqr,link,install,install,install,,,,1948.43,1953.731,,263,6,9.39e-05,"Lớp gửi một đường dẫn tải chương trình kiểm tra, tôi cần xem gì trước khi cài?"
+choose01,q_64a7f22ee31d,hybrid,True,GROUNDED,install,install,install,support,vneid,install,install,,,,1455.57,1458.753,,258,10,0.0001024,"chua cai app hoc truc tuyen, lay tep cai o dau cho dung"
+choose01,q_66fffdca803a,hybrid,True,LATE,installed,installed,vneid,support,installed,installed,,,,,3178.11,3180.88,,252,10,0.0001006,Em vừa cài xong phần mềm họ gửi và sợ máy Android dính mã độc.
+choose01,q_649470ad775a,hybrid,True,GROUNDED,screen,screen,screen,receipt,forward,screen,screen,,,,1781.33,1784.195,,261,10,0.0001033,"Họ muốn hướng dẫn chuyển khoản bằng cách nhìn màn hình của mình, chưa bật thì làm gì?"
+choose01,q_30a5884381c9,hybrid,True,GROUNDED,shared,shared,screen,shared,bank,shared,shared,,,,2353.28,2355.805,,275,10,0.0001075,"Đã mở app ngân hàng trong lúc màn hình đang phát cho người hỗ trợ xem, giờ làm gì?"
+choose01,q_d593cef31435,hybrid,True,GROUNDED,quote,quote,quote,subtitles,dub,quote,quote,,,,2856.34,2859.099,,257,10,0.0001021,"Muốn biết họ đã bỏ đi câu trước và sau lời người nói, cần đối chiếu phần nào?"
+choose01,q_469574e72c43,hybrid,True,HTTP_503,family,family,police,forward,family,,,,,,,2009.169,,,,,"Em trai gọi qua camera mượn tiền khẩn, cách nào kiểm tra đúng em?"
+choose01,q_ee26aee9ef07,hybrid,True,GROUNDED,voice,voice,abstain,voice,silent,voice,voice,,,,1657.36,1659.908,,250,10,0.0001,Giọng trong đoạn ghi âm y hệt chị gái thì đã đủ tin chưa?
+choose01,q_cb93c96831fb,hybrid,True,GROUNDED,recipient,recipient,shopqr,recipient,verified,recipient,recipient,,,,2483.53,2486.429,,262,6,9.36e-05,"Người cần thanh toán là chị Lan nhưng app hiện tên người khác, mình nên làm sao?"
+choose01,q_e66d2045c5e7,hybrid,True,GROUNDED,invoice,invoice,recipient,receipt,invoice,invoice,invoice,,,,1792.47,1795.178,,256,10,0.0001018,"Bên bán sửa số tài khoản trên hóa đơn gửi email, tôi cần đối chiếu gì?"
+choose01,q_80c72cc5a79d,hybrid,True,GROUNDED,sent,sent,forward,sent,receipt,sent,sent,,,,1559.87,1562.643,,259,6,9.27e-05,"Lỡ chuyển khoản mất tiền rồi, nên báo cho ai đầu tiên?"
+choose01,q_fe85b3e6a902,hybrid,True,GROUNDED,remoteqr,remoteqr,remoteqr,link,refund,remoteqr,remoteqr,,,,632.83,635.662,,255,10,0.0001015,"Tôi nhận ảnh mã quét qua chat yêu cầu đăng nhập nhận hoàn tiền, nên làm gì?"
+choose01,q_3746d6a92cdb,hybrid,True,GROUNDED,otp,otp,leaked,otp,official,otp,otp,,,,2229.99,2232.615,,259,6,9.27e-05,Nếu họ biết tên tôi thì tôi có thể đọc mã xác thực SMS cho họ chứ?
+choose01,q_4d281f2a9540,hybrid,True,GROUNDED,leaked,leaked,leaked,support,sent,leaked,leaked,,,,1947.21,1950.324,,272,6,9.66e-05,"Vừa đọc xong OTP cho người xưng là giao dịch viên, giờ em nên làm gì?"
+choose01,q_1f4b893f45eb,hybrid,True,GROUNDED,bank,bank,support,bank,bio,bank,bank,,,,2104.3,2106.839,,270,10,0.000106,"Cuộc gọi hiện tên ngân hàng thông báo sắp khóa thẻ, tôi xác nhận người gọi bằng cách nào?"
+choose01,q_2cab053dd0d7,hybrid,True,GROUNDED,silent,silent,face,noise,silent,silent,silent,,,,1757.36,1760.032,,259,10,0.0001027,"Video tắt âm hoàn toàn, vì sao không có thông tin về người nói?"
+choose01,q_79d185fca3de,hybrid,False,NO_CONFIDENT_MATCH,score,,,,,,,,,,,0.178,,,,,Chỉ số deepfake trên màn hình đo việc cắt sửa hay độ tin cậy của người nói?
+choose01,q_2ac18575c6bb,hybrid,False,LOCAL_ONLY,,,,,,,,,,,,0.085,,,,,Khôi phục video đã xóa trên máy tính.
+choose01,q_0a51e9fe161c,hybrid,False,LOCAL_ONLY,,,,,,,,,,,,0.058,,,,,Ngân hàng có chắc chắn hoàn tiền trong 24 giờ không?
+choose01,q_feee8c40abe8,hybrid,False,LOCAL_ONLY,,,,,,,,,,,,0.038,,,,,Tôi muốn gửi tiền kỳ hạn một năm.
+choose01,q_3638657dd59b,hybrid,False,NO_CONFIDENT_MATCH,,,,,,,,,,,,0.053,,,,,Bên kia nói vậy là sao?
+live01,q_43bb649422d5,hybrid_intent,True,GROUNDED,urgent,urgent,family,channel,urgent,urgent,urgent,urgent,7.952,802.14,900.31,903.03,1722.547,250,10,0.0001,"Cho minh ba phut de chuyen tien gap, co nen tin khong?"
+live01,q_a076c254110c,hybrid_intent,True,HTTP_503,low,low,score,unreachable,low,,,low,2.422,783.35,,1478.18,2277.624,,,,"P1 thap lam, co du biet viec nho gui tien la an toan khong?"
+live01,q_332fc6cb8098,hybrid_intent,True,ABSTAIN,high,high,compress,high,dub,,,high,2.613,801.52,903.78,906.663,1719.963,254,10,0.0001012,Thấy Vetra có nhiều dấu hiệu kỹ thuật nghi deepfake thì được kết luận chắc chắn giả không?
+live01,q_8356c89d03f5,hybrid_intent,True,HTTP_503,otp,otp,leaked,otp,channel,,,otp,4.221,706.46,,982.852,1705.035,,,,"Tôi đã được đề nghị gửi OTP qua Zalo mà chưa gửi, cần làm gì đây?"
+live01,q_ad70a975c3aa,hybrid_intent,True,GROUNDED,leaked,leaked,otp,leaked,shared,leaked,leaked,leaked,3.075,796.38,973.37,978.052,1787.424,262,10,0.0001036,vua gui ma otp ngan hang cho ho mat roi phai lam sao
+live01,q_e4bb07741493,hybrid_intent,True,GROUNDED,screen,screen,remote,screen,shared,screen,screen,screen,2.455,595.29,688.95,691.481,1298.48,284,10,0.0001102,"Được yêu cầu chia sẻ màn hình để họ giúp nhưng chưa chia sẻ, có an toàn không?"
+live01,q_854793508f3d,hybrid_intent,True,GROUNDED,shared,shared,screen,leaked,shared,shared,shared,shared,1.882,834.07,879.82,882.438,1727.572,270,10,0.000106,Đang chia sẻ màn hình lộ thông tin ngân hàng thì ưu tiên làm gì?
+live01,q_a5fe5f5669d7,hybrid_intent,True,GROUNDED,permissions,permissions,installed,install,permissions,permissions,permissions,permissions,3.449,626.42,1222.01,1224.714,1863.445,268,10,0.0001054,Làm thế nào để kiểm tra quyền dùng danh bạ của app điện thoại Android?

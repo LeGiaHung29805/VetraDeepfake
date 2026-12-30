@@ -2,7 +2,7 @@
 
 [Orchestrator](orchestrator.md) · [EXPLAIN linh hoạt](../006-agent-response-templates/explain.md#diễn-giải-linh-hoạt) · [Điểm rủi ro](risk-score.md) · [Câu hỏi](../004-agent-question-bank/catalog44.md)
 
-Mỗi dòng là một hồ sơ thử độc lập. Cột tín hiệu ghi đầu vào cho 003 tại thời điểm đang xét. Với ca nhiều bước, nêu rõ thời điểm tính. Câu Q là câu có sẵn khi đủ điều kiện hoặc câu trả lời đã ghi, thứ tự phát thực tế do 004 chọn. **Lượt** đếm lần giao bộ sinh mới theo đề xuất. Chế độ local dùng phản hồi giả lập. Mẫu dưới đây do người viết soạn để duyệt ý nghĩa.
+**[Phiếu nghiệm thu A1–F4](review-24.md)** · Mỗi dòng là một tình huống độc lập. E2, E4 kiểm trực tiếp ở tầng luật. Xem ghi chú P* và đề xuất chỉnh cách diễn đạt D3 trước khi khóa đáp án. Cột tín hiệu ghi đầu vào cho 003 tại thời điểm đang xét. Với ca nhiều bước, nêu rõ thời điểm tính. Câu Q là câu có sẵn khi đủ điều kiện hoặc câu trả lời đã ghi, thứ tự phát thực tế do 004 chọn. **Lượt** đếm lần giao bộ sinh mới theo đề xuất. Chế độ local dùng phản hồi giả lập. Mẫu dưới đây do người viết soạn để duyệt ý nghĩa.
 
 Ở các dòng có một lượt, giả định đã hoàn tất hỏi đáp, phiên còn mở, đủ quyền và chưa dùng ngân sách. Kho thử đọc thành công nhưng thiếu toàn bộ thẻ phù hợp. Mỗi ví dụ dùng hai căn cứ độc lập, cùng việc. Mẫu hành động do backend hiển thị trước. Các câu trong ngoặc kép ở nhóm C và D chỉ là phần giải thích bổ sung. Câu chữ có thể thay đổi theo [hợp đồng 006](../006-agent-response-templates/explain.md), sự kiện và nguồn phải giữ đúng.
 
@@ -41,7 +41,7 @@ B1 và C2 dùng cùng căn cứ. B1 có thẻ K10, C2 dùng kho mẫu thiếu th
 |---|---|---|---|---|
 | D1 | Có lời tự giới thiệu làm hỗ trợ, manh mối cài đặt | Q14 Có, yêu cầu cài ứng dụng | R08 VERIFY · 1 | “Người nói trong video tự giới thiệu là bên hỗ trợ. Bạn cho biết họ đề nghị bạn cài ứng dụng.” |
 | D2 | Có lời tự giới thiệu làm hỗ trợ, manh mối chia sẻ | Q15 Có, yêu cầu chia sẻ màn hình | R08 VERIFY · 1 | “Bạn cho biết họ đã đề nghị chia sẻ màn hình. Trong video, người nói tự nhận là bên hỗ trợ.” |
-| D3 | Nêu mục đích khôi phục tài khoản, chưa rõ điều kiện phí | Q02 DEPOSIT, chỉ có tín hiệu FIRST | R07 VERIFY · 1 | “Video đề cập đến việc lấy lại tài khoản. Bạn cho biết bên hỗ trợ yêu cầu đặt cọc trước.” |
+| D3 | Nêu mục đích khôi phục tài khoản, chưa rõ điều kiện phí | Q02 DEPOSIT, chỉ có tín hiệu FIRST | R07 VERIFY · 1 | “Video đề cập đến việc lấy lại tài khoản. Bạn cho biết họ yêu cầu đặt cọc trước.” |
 | D4 | PAY, có lời đề nghị thanh toán | Q05 FORWARDED | R06 VERIFY · 1 | “Theo bạn, yêu cầu này được chuyển tiếp qua tin nhắn riêng. Video có lời đề nghị thanh toán.” |
 
 D1 và D2 chỉ khác thao tác đã xác nhận. Đổi “đề nghị cài” thành “đã cài”, hoặc “chia sẻ” thành “điều khiển thiết bị” đều làm sai nghĩa. D3 có thêm PRESS cùng việc sẽ chuyển sang R05 nếu chỉ có FIRST + PRESS. Nếu còn PAY thì R02 thắng theo thứ tự luật.

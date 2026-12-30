@@ -1,3 +1,4 @@
+import { RagOverview } from './RagOverview'
 import { reasons } from './VeeTrace'
 import type { VeeMetrics } from './api'
 import { Activity, BookOpen, MessageCircle, ShieldCheck } from 'lucide-react'
@@ -81,7 +82,7 @@ const explanations: Record<string, string> = {
 const groups: Record<string, string> = {
   sessions: 'Phiên', finalizations: 'Chốt', questions: 'Hội thoại',
   decisions: 'Quyết định', knowledge: 'Kho ghim', shadow: 'Risk Shadow',
-  explain: 'EXPLAIN', latency: 'Thời lượng', v2: 'Vee',
+  rag: 'Tra cứu RAG', explain: 'EXPLAIN', latency: 'Thời lượng', v2: 'Vee',
 }
 function caption(key: string) {
   for (const prefix of ['EXPLAIN_GATE', 'QUESTION_GATE']) {
@@ -209,6 +210,7 @@ export function VeeOverview({ v }: { v: VeeMetrics }) {
           </article>
         ))}
       </div>
+      <RagOverview v={v} />
       <Breakdown title="Lý do dừng hỏi" values={v.stop_reasons} />
       <details>
         <summary>Xem luật, cấu hình, mẫu số và thời lượng</summary>

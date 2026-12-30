@@ -26,6 +26,7 @@ from .storage.db import engine
 from .storage.transactions import Problem, now, require_ready
 from .vee import api as vee
 from .vee import published_routes as vee_knowledge
+from .vee import rag_lookup
 from .verification import routes as verification
 
 USER = "/api/v1/deepfake"
@@ -80,6 +81,7 @@ def create_app(
     analysis_runtime=None,
     inference_config=None,
     vee_v2_samples=None,
+    vee_rag=None,
 ):
     from .analysis.runtime import Runtime
 
@@ -263,6 +265,11 @@ def create_app(
     media.mount(user_api, db, test, token)
     verification.mount(user_api, db, test, token)
     vee_config = {
+        "context_enabled": (
+            vee_v2_samples
+            and os.environ.get("VETRA_VEE_CONTEXT_V2") == "1"
+            and (test or origin.partition("://")[2].split(":")[0] in {"localhost", "127.0.0.1"})
+        ),
         "sample_kb": vee_v2_samples and os.environ.get("VETRA_VEE_V2_SAMPLE_KB") == "1",
         "published_kb": os.environ.get("VETRA_VEE_PUBLISHED_KB") == "1",
         "risk_local": vee_v2_samples
@@ -274,7 +281,11 @@ def create_app(
             and (test or origin.partition("://")[2].split(":")[0] in {"localhost", "127.0.0.1"})
         ),
     }
+    lookup = rag_lookup.configure(vee_rag, vee_config, origin, test)
+    api.state.vee_rag = lookup
     api.state.vee_runtime = {
+        "rag_configured": "ON" if os.getenv("VETRA_VEE_RAG") == "1" else "OFF",
+        "rag": "DISABLED",
         "v2": "V2" if vee_v2_samples else "DISABLED",
         "knowledge": "PUBLISHED"
         if vee_config["published_kb"]
@@ -284,7 +295,7 @@ def create_app(
         "explain": "SIMULATION" if vee_config["explain_enabled"] else "DISABLED",
         "risk_local": "ON" if vee_config["risk_local"] else "OFF",
     }
-    vee_transaction = vee.mount(user_api, db, test, **vee_config)
+    vee_transaction = vee.mount(user_api, db, test, rag=lookup, **vee_config)
     api.include_router(user_api)
     http_contracts.include_web(api, user_api)
 

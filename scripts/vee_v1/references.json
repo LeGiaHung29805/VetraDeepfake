@@ -1,0 +1,160 @@
+{
+  "checked_on": "2026-12-27",
+  "status": "AI_SCREENED_LOCAL_ONLY",
+  "access": "BROWSER_GET_200",
+  "expires_on": "2027-03-27",
+  "unconfirmed": [
+    "FCA",
+    "SENT",
+    "IT",
+    "AD",
+    "REFUND",
+    "QRMAIL",
+    "VOICE",
+    "RESTORE",
+    "SESSION",
+    "MALWARE",
+    "PHISH",
+    "SAT",
+    "CONTEXT",
+    "SUB",
+    "DATE",
+    "CHECK",
+    "INVOICE",
+    "REL",
+    "STAFF",
+    "REMOTE",
+    "VCB"
+  ],
+  "additional": {
+    "SCREENVN": {
+      "publisher": "Công an tỉnh Phú Thọ",
+      "title": "Cảnh báo giả danh hỗ trợ kỹ thuật",
+      "locator": "Đề nghị xem màn hình, cài công cụ và quyền điều khiển từ xa",
+      "url": "https://congan.phutho.gov.vn/article/KHONG-CHIA-SE-MAN-HINH-CHO-NGUOI-LA-THU-DOAN-GIA-36304-34",
+      "sections": [
+        "screen",
+        "shared",
+        "remote",
+        "support"
+      ]
+    },
+    "VERIFYVN": {
+      "publisher": "Bộ Công an",
+      "title": "Mạo danh người quen qua Zalo",
+      "locator": "Gọi lại số đã lưu và đối chiếu trực tiếp với người liên quan",
+      "url": "https://www.bocongan.gov.vn/bai-viet/phu-tho-canh-giac-thu-doan-dung-kich-ban-mao-danh-zalo-nguoi-quen-de-lua-dao-1788481818",
+      "sections": [
+        "samechat",
+        "nameonly",
+        "family",
+        "unreachable",
+        "newcontact",
+        "forward"
+      ]
+    },
+    "SOCIALVN": {
+      "publisher": "Công an tỉnh An Giang",
+      "title": "Xử lý mất quyền truy cập mạng xã hội",
+      "locator": "Khôi phục tài khoản, thay mật khẩu và kiểm tra thiết bị lạ",
+      "url": "https://congan.angiang.gov.vn/cong-an-tinh-an-giang-thong-bao-phuong-thuc-thu-doan-hack-tai-khoan-mang-xa-hoi-va-huong-dan-cach-lay-lai-tai-khoan",
+      "sections": [
+        "recover",
+        "hijack",
+        "password"
+      ]
+    },
+    "SAFEVN": {
+      "publisher": "Công an tỉnh Tây Ninh",
+      "title": "Khi tài khoản bị người khác sử dụng",
+      "locator": "Báo cho người quen, không thuê lấy lại tài khoản và dùng thiết bị an toàn",
+      "url": "https://congan.tayninh.gov.vn/vi/chi-tiet-tin-tuc?Id=290623",
+      "sections": [
+        "recover",
+        "hijack",
+        "device"
+      ]
+    },
+    "MSHELP": {
+      "publisher": "Microsoft",
+      "title": "Phòng tránh hỗ trợ giả và phần mềm độc hại",
+      "locator": "Xử lý khi đã chia sẻ thông tin, mở liên kết hoặc cho truy cập máy",
+      "url": "https://support.microsoft.com/vi-vn/support/protect-yourself-from-online-scams-and-attacks",
+      "sections": [
+        "screen",
+        "shared",
+        "support",
+        "remote",
+        "password",
+        "device",
+        "clicked",
+        "link"
+      ]
+    },
+    "VERIFYMEDIA": {
+      "publisher": "AAP FactCheck",
+      "title": "Cách kiểm tra nguồn phát và thông tin gốc",
+      "locator": "Tìm phiên bản xuất hiện sớm và bằng chứng cho lời được trích",
+      "url": "https://aap.com.au/factcheck/factcheck-resources/how-we-check-the-facts/",
+      "sections": [
+        "date",
+        "quote",
+        "attribution",
+        "original"
+      ]
+    },
+    "TRACEQUOTE": {
+      "publisher": "Thư viện Đại học Wayne State",
+      "title": "Đối chiếu câu trích trong bối cảnh ban đầu",
+      "locator": "Truy về phát ngôn, bản ghi và bối cảnh ban đầu",
+      "url": "https://guides.lib.wayne.edu/sift/trace",
+      "sections": [
+        "quote",
+        "attribution",
+        "date"
+      ]
+    },
+    "HUMOUR": {
+      "publisher": "AAP FactCheck",
+      "title": "Ví dụ nội dung châm biếm bị hiểu là tin thật",
+      "locator": "Lần theo nhãn châm biếm ở nơi phát hành ban đầu",
+      "url": "https://www.aap.com.au/factcheck/fake-stories-about-taylor-swift-beyonces-reactions-to-trump-win-shared-as-real-news/",
+      "sections": [
+        "satire",
+        "adapted"
+      ]
+    },
+    "ADVN": {
+      "publisher": "Ủy ban Cạnh tranh Quốc gia",
+      "title": "Quảng cáo sử dụng hình ảnh giả mạo",
+      "locator": "Sản phẩm được quảng cáo bằng hình ảnh chuyên gia hoặc người nổi tiếng",
+      "url": "https://vcc.gov.vn/default.aspx?category_id=9343771e-96be-48b5-a35d-b8ea9bc1aa93&do=detail&id=b6cbb3ea-1efb-440b-8b3b-91567c446e48&page=news",
+      "sections": [
+        "endorse"
+      ]
+    },
+    "CHATVN": {
+      "publisher": "Công an tỉnh Phú Thọ",
+      "title": "Thủ đoạn giả danh làm quen qua Telegram",
+      "locator": "Tạo lòng tin rồi đề nghị nạn nhân gửi tiền",
+      "url": "https://congan.phutho.gov.vn/article/-Triet-pha-o-nhom-hoat-dong-lua-dao-xuyen-quoc-15504-9",
+      "sections": [
+        "channel"
+      ]
+    },
+    "OTPVN": {
+      "publisher": "Ủy ban Cạnh tranh Quốc gia",
+      "title": "Phòng ngừa và xử lý gian lận thanh toán",
+      "locator": "Tình huống lộ mã OTP và cách liên hệ đúng tổng đài",
+      "url": "https://vcc.gov.vn/default.aspx?category_id=9343771e-96be-48b5-a35d-b8ea9bc1aa93&do=detail&id=04a6bd22-786c-4d56-983c-923cce86ec7c&page=news",
+      "sections": [
+        "otp",
+        "leaked",
+        "official",
+        "bank",
+        "sent",
+        "shopqr"
+      ]
+    }
+  }
+}

@@ -14,7 +14,6 @@ from .conftest import person
 from .test_vee_local_context import option, send
 from .test_vee_session_api import new_uploaded_case, open_session
 
-
 CONTEXTS = (
     ("Q16", {"FAMILY_GAP", "CHECK_UNREACHABLE"}, "FAMILY", "K17"),
     ("Q17", {"FEE_REASON_GAP"}, "CLAIM_BACK", "K21"),
@@ -38,7 +37,7 @@ def test_question_changes_the_primary_card_on_the_same_context(release, qid, fla
     assert start.open_issue.question_id == qid
     assert start.asked == 1
     question = next(row for row in bundle.questions if row["id"] == qid)
-    for code in (*[option["code"] for option in question["options"]], "SKIP"):
+    for code in (*[item["code"] for item in question["options"]], "SKIP"):
         after = start.answer(bundle, 0, start.open_issue.number, (code,), select_cards=selector)
         hit = after.result(bundle, select_cards=selector)[0]
         assert (hit.action, hit.rule) == (baseline.action, baseline.rule)

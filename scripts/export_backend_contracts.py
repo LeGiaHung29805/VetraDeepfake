@@ -34,6 +34,8 @@ def main():
         "VeeCaseTrace",
         "VeeEvent",
         "StepContext",
+        "RagObservation",
+        "RagTotals",
     ):
         spec["components"]["schemas"][key] = components[key]
     monitoring.write_text(

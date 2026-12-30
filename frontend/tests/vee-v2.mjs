@@ -1,5 +1,6 @@
 import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
+import { EventEmitter, once } from 'node:events'
 import fs from 'node:fs'
 import path from 'node:path'
 
@@ -17,7 +18,8 @@ try {
     viewport: { width: 360, height: 780 },
   })
   const page = await context.newPage()
-  page.setDefaultTimeout(18000)
+  const stepTimeout = 18000
+  page.setDefaultTimeout(stepTimeout)
   const errors = []
   page.on('pageerror', (error) => errors.push(error.message))
   const button = (name, tab = page) => tab.getByRole('button', { name, exact: true })
@@ -63,11 +65,22 @@ try {
     await keyButton(name)
     const retry = button('Thử lại thao tác')
     await retry.waitFor()
+    // React moves focus in an effect after the retry control is mounted.
+    await page.waitForFunction(
+      () => document.activeElement?.getAttribute('aria-describedby') === 'vee-v2-error',
+    )
     assert.equal(await retry.evaluate((node) => node === document.activeElement), true)
     assert.equal(await retry.getAttribute('aria-describedby'), 'vee-v2-error')
-    await page.keyboard.press('Enter')
+    assert.equal(writes.length, previous + 1)
+    const target = writes[previous].url()
+    const [reply] = await Promise.all([
+      page.waitForResponse((r) => r.request().method() === 'POST' && r.url() === target),
+      page.keyboard.press('Enter'),
+    ])
+    assert.equal(reply.status(), 200)
     assert.equal(writes.length, previous + 2)
     const [sent, repeated] = writes.slice(previous)
+    assert.ok(reply.request() === repeated)
     assert.equal(sent.headers()['idempotency-key'], repeated.headers()['idempotency-key'])
     assert.deepEqual(sent.postDataJSON(), repeated.postDataJSON())
   }
@@ -175,15 +188,22 @@ try {
     await edit.focus()
     let resumeRead
     const slowRead = new Promise((resolve) => { resumeRead = resolve })
+    // A request event alone does not establish that the route actually held this GET.
+    const barrier = new EventEmitter()
+    const heldRead = once(barrier, 'held', { signal: AbortSignal.timeout(stepTimeout) })
     await page.route('**' + sessionPath, async (route) => {
+      barrier.emit('held', route.request())
       await slowRead
       await route.abort().catch(() => {})
     }, { times: 1 })
     try {
-      await page.waitForRequest((request) => request.method() === 'GET' && request.url().endsWith(sessionPath))
+      const [read] = await heldRead
+      assert.equal(read.method(), 'GET')
+      assert.ok(read.url().endsWith(sessionPath))
       assert.equal(await edit.isEnabled(), true)
       await keyFocus('Sửa câu trả lời Q11')
       await page.keyboard.press('Enter')
+      await progress.waitFor()
       assert.equal(await progress.evaluate((node) => node === document.activeElement), true)
       await keyButton('Hủy sửa')
       await keyFocus('Sửa câu trả lời Q11')
@@ -248,6 +268,112 @@ try {
   await page.setViewportSize({ width: 1440, height: 900 })
   await fit()
   await page.screenshot({ path: path.join(shots, 'desktop-reopened.png'), fullPage: true })
+
+  // D09 UI projection. These intercepted responses test only the UI, and do
+  // not create a second attempt or contribute to the OR-A23 backend count.
+  const sessionResponse = await context.request.get(origin + sessionPath)
+  assert.equal(sessionResponse.status(), 200)
+  const view = await sessionResponse.json()
+  const pending = {
+    ...view,
+    state: 'ACTIVE',
+    question: null,
+    answers: [],
+    decision: { ...view.decision, action: 'VERIFY', text: 'Hãy kiểm tra qua kênh quen thuộc.' },
+    knowledge: null,
+    knowledge_deferred: false,
+    explanation: { status: 'PENDING' },
+  }
+  const committed = { ...pending, state: 'FINALIZED', version: pending.version + 1 }
+  const longSentence = 'Trong video, người nói tự nhận là bên hỗ trợ.'.padEnd(199, 'â') + '.'
+  const ready = {
+    ...committed,
+    explanation: { status: 'READY', sentences: [longSentence, 'Bạn cho biết họ đề nghị chia sẻ màn hình.'] },
+  }
+  const withdrawn = { ...committed, explanation: { status: 'FALLBACK', reason: 'SOURCE_REVOKED' } }
+  const explanation = page.getByRole('region', { name: 'Vì sao Vee đề nghị xác minh?' })
+  const waitText = advice().getByText('Đang chuẩn bị giải thích thêm.', { exact: true })
+  const refresh = button('Cập nhật lời giải thích')
+  const withdrawPattern = '**' + sessionPath + '/explanation/withdraw'
+  let simulated = pending
+  let offline = false
+  await page.route('**' + sessionPath, (route) =>
+    offline ? route.abort('internetdisconnected') : route.fulfill({ json: simulated }),
+  )
+  await page.route(commandPattern, (route) => {
+    assert.equal(route.request().postDataJSON().op, 'finalize')
+    assert.equal(route.request().postDataJSON().explain, undefined)
+    simulated = committed
+    return route.fulfill({ json: committed })
+  })
+  await page.route(withdrawPattern, (route) => {
+    simulated = withdrawn
+    return route.fulfill({ json: withdrawn })
+  })
+  await page.reload()
+  await waitText.waitFor()
+  assert.equal(await page.getByLabel('Giải thích thêm khi chốt').count(), 0)
+  await keyButton('Chốt hướng dẫn')
+  await finalized.waitFor()
+  // A slow / disconnected optional read leaves the V2 action and the
+  // technical result available. A manual refresh is a GET, never a resend.
+  offline = true
+  await refresh.waitFor()
+  await advice().getByText(pending.decision.text, { exact: true }).waitFor()
+  await technical.getByText('79%', { exact: true }).waitFor()
+  const beforeRefresh = writes.length
+  offline = false
+  simulated = ready
+  await keyButton('Cập nhật lời giải thích')
+  await explanation.getByText(longSentence, { exact: true }).waitFor()
+  assert.equal(writes.length, beforeRefresh)
+  for (const width of [360, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 })
+    await fit()
+    assert.ok(await explanation.evaluate((node) => node.scrollWidth <= node.clientWidth))
+  }
+  // An older command version and then a same-version PENDING must not
+  // overwrite READY. Keep focus while a background read is in flight.
+  await button('Rút căn cứ giải thích').focus()
+  for (const stale of [pending, committed]) {
+    simulated = stale
+    await page.waitForResponse(
+      (response) => response.request().method() === 'GET' && response.url().endsWith(sessionPath),
+    )
+    await keyFocus('Rút căn cứ giải thích')
+    await explanation.waitFor()
+  }
+  await keyButton('Rút căn cứ giải thích')
+  await advice().getByText('Căn cứ giải thích đã được thu hồi.', { exact: false }).waitFor()
+  assert.equal(await explanation.count(), 0)
+  // Returning to the tab hides private data first. Even a forged stale
+  // same-version success may not restore the withdrawn text.
+  simulated = ready
+  await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+  await finalized.waitFor()
+  assert.equal(await explanation.count(), 0)
+  // A scheduled read may complete before chốt. It must not steal focus,
+  // post a second command, or announce the decision as a new warning.
+  simulated = pending
+  await page.reload()
+  await waitText.waitFor()
+  const beforePoll = writes.length
+  await button('Chốt hướng dẫn').focus()
+  simulated = { ...pending, explanation: ready.explanation }
+  await explanation.waitFor()
+  await keyFocus('Chốt hướng dẫn')
+  assert.equal(writes.length, beforePoll)
+  assert.equal(await advice().getByRole('status').filter({ hasText: 'Giải thích mô phỏng' }).count(), 1)
+  // The owner may withdraw even before the first accepted result.
+  simulated = pending
+  await page.reload()
+  await waitText.waitFor()
+  await keyButton('Rút căn cứ giải thích')
+  await advice().getByText('Căn cứ giải thích đã được thu hồi.', { exact: false }).waitFor()
+  assert.equal(await explanation.count(), 0)
+  await page.unroute(withdrawPattern)
+  await page.unroute(commandPattern)
+  await page.unroute('**' + sessionPath)
 
   // Read-only technical area survives a Vee error and the rollout being disabled.
   await page.route('**' + sessionPath, (route) =>
@@ -346,9 +472,13 @@ try {
   await warning.waitFor()
   assert.equal(await warning.locator('p').textContent(), urgent.decision.text)
 
-  // Replay the real urgent view against both job states without the OTP banner.
+  // PAUSE was checked above, before waiting for the optional technical result.
+  // The COMPLETED projection below needs a finished fixture, even on a slow worker.
+  await technical.getByText(/Phiên bản mô hình ·/).waitFor()
   const urgentJob = await page.evaluate(async (id) =>
     (await fetch('/web/api/v1/deepfake/jobs/' + id)).json(), urgentId)
+  assert.equal(urgentJob.state, 'COMPLETED')
+  assert.ok(urgentJob.technical)
   for (const pending of [true, false]) {
     const job = '**/jobs/' + urgentId
     await page.route(job, (route) => route.fulfill({ json: {
@@ -368,7 +498,7 @@ try {
     await advice().getByText('Đã hỏi 0/3 câu', { exact: true }).waitFor()
     assert.equal(await warning.locator('p').textContent(), urgent.decision.text)
     if (pending) await technical.getByText('Đang chờ kết quả phân tích video.').waitFor()
-    else assert.ok(urgentJob.technical)
+    else await technical.getByText(/Phiên bản mô hình ·/).waitFor()
     const before = await technical.innerText()
     resume()
     const result = await (await request.response()).json()
@@ -397,9 +527,50 @@ try {
 
   await page.reload()
   await advice().getByText('Đã dừng hỏi thêm.', { exact: true }).waitFor()
-  await second.goto(origin + '/#tai-khoan')
-  await button('Đăng xuất', second).click()
+  // Account navigation starts a refresh. A user can click logout while this
+  // read is pending. Keep the authorized branch blocked until logout completes.
+  const accountReads = new EventEmitter()
+  const readPattern = '**/web/api/v1/deepfake/deletions?limit=20'
+  let releaseAccount
+  const resumeAccount = new Promise((resolve) => {
+    releaseAccount = resolve
+  })
+  if (authorized) {
+    await second.route(readPattern, async (route) => {
+      accountReads.emit('pending', route.request())
+      await resumeAccount
+      await route.abort('aborted')
+    })
+  }
+  const logoutRequests = []
+  const logoutPath = origin + '/api/v1/deepfake/auth/logout'
+  second.on('request', (r) => {
+    if (r.url() === logoutPath && r.method() === 'POST') logoutRequests.push(r)
+  })
+  try {
+    const [pending] = await Promise.all([
+      authorized ? once(accountReads, 'pending', { signal: AbortSignal.timeout(stepTimeout) }) : null,
+      second.goto(origin + '/#tai-khoan'),
+    ])
+    const signOut = button('Đăng xuất', second)
+    await signOut.waitFor()
+    if (pending) {
+      assert.equal(pending[0].method(), 'GET')
+      assert.equal(await signOut.isEnabled(), true)
+    }
+    const [signedOut] = await Promise.all([
+      second.waitForResponse((r) => r.url() === logoutPath && r.request().method() === 'POST'),
+      signOut.click(),
+    ])
+    assert.equal(signedOut.status(), 204)
+    assert.equal(logoutRequests.length, 1)
+  } finally {
+    releaseAccount()
+    if (authorized) await second.unrouteAll({ behavior: 'wait' })
+  }
   await page.getByRole('heading', { name: 'Đăng nhập', exact: true }).waitFor()
+  assert.equal((await context.request.get(origin + '/api/v1/deepfake/auth/me')).status(), 401)
+  await button('Đăng xuất', second).waitFor({ state: 'hidden' })
   assert.equal(await advice().count(), 0)
   assert.equal(await technical.count(), 0)
   assert.equal(writes.filter((r) => r.url().includes('/verify/start')).length, 0)

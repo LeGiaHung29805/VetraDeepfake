@@ -28,6 +28,8 @@ def initial_scopes(topic):
 
 
 def with_current_evidence(c, case, session):
+    if session.auto is not None:
+        return session  # Server fixture already bound to the pinned input revision.
     if session.explain_profile == explain.PROFILE and explain.payment_fixture(c, case):
         # A checked label from the exact local clip. It never runs ASR/OCR.
         return replace(
@@ -59,7 +61,13 @@ def with_current_evidence(c, case, session):
                 return session
             scopes = tuple(scope for scope in session.base if scope.action_ref != "ACT_UNKNOWN")
             return replace(
-                session, base=scopes + (replace(evidence[0], action_ref="ACT_OBSERVED"),)
+                session,
+                base=scopes
+                + (
+                    replace(
+                        evidence[0], action_ref="ACT_OBSERVED", origin_ref=str(segment.evidence_id)
+                    ),
+                ),
             )
     return session
 

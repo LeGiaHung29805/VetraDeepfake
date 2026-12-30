@@ -1,0 +1,22 @@
+{
+  "inputs": {
+    "code": "95053f4bf1e624f9a9e5fe4305dd4da75897d41251b8bfb435b34f5c655194ac",
+    "catalog": "5e05a46d673b440c14808496ae031b51ff3b2b7948adf52a420ff592fc442901",
+    "queries": "3e08fcdd85cad9477d2f7e7556990afaddc3f288ad6cc64d6d7197b56629587c",
+    "links": "9a57cc3e859095c3efaabd34d297410946eba4bcbcf67944d30731ffb2073698"
+  },
+  "metrics": {
+    "cases": 100,
+    "positive": 70,
+    "n": 70,
+    "correct": 68,
+    "wrong": 0,
+    "false_returns": 2,
+    "abstain_positive": 2,
+    "true_negative": 28,
+    "precision": 0.9714285714285714,
+    "recall": 0.9714285714285714,
+    "p95_ms": 22.7241
+  },
+  "table": "0f7419401202e7af66f2fde9257e8708f20d4f0605fa698ef780a04c188fcc4f"
+}

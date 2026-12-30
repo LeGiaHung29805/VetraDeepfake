@@ -39,7 +39,7 @@
 
 ## 7. Hoàn thiện Agent 008 sau duyệt
 
-[Đối chiếu M01–M11](../../../reports/vee-monitoring.md). Đã đo lại cả bốn cấu hình. Hai phép kết nối mới vượt ngưỡng ở lần đầu và đạt khi chạy lại riêng. Chưa xác nhận độ ổn định trước thí điểm hoặc kết quả 7/7 của người duyệt.
+[Đối chiếu M01–M11](../../../reports/vee-monitoring.md). Đã đo lại cả bốn cấu hình. Hai phép kết nối mới vượt ngưỡng ở lần đầu và đạt khi chạy lại riêng. [Sau tối ưu đạt 12/12 phép so tuần tự](../../../reports/vee-pause-stability.md). Chưa có số đo tải đồng thời hoặc kết quả 7/7 của người duyệt.
 
 - [x] T018 [US1] Tính tóm tắt ở vee_trace.py trước giới hạn 200 sự kiện, hiển thị thời điểm và phiên bản quyết định trong VeeTrace.tsx. Kiểm M01, M09.
 - [x] T019 [US1, US3] Diễn giải tiếng Việt R01–R14, trạng thái chờ đọc, kết quả kho và EXPLAIN quá hạn. Kiểm M04, M05, M07, quyền M08.
@@ -48,6 +48,19 @@
 - [x] T022 Chạy lại M01–M11 trên localhost, kiểm mất kết nối DB, biên PostgreSQL 5.001 hồ sơ và 50.001 hàng, giao diện HTTPS ở ba kích thước.
 - [x] T023 Đo lại P95 bốn cấu hình M001-04 và đối chiếu SC-01–06, lưu bằng chứng và phần chưa đo trong reports/vee-monitoring.md. [Kiểm lại P95 sau tối ưu](../../../reports/vee-pause-stability.md).
 
+## Kiểm lại PAUSE sau thay đổi 001
+
+- [x] LT1 Gộp kiểm giao thức và schema dưới khóa, kiểm số lượt đọc bằng chứng và kiểm lại khi mở lần sau. [Thiết kế](../001-agent-orchestration/context-v2/latency.md) · [Số đo từng vòng](../../../reports/vee-latency.md). Tách lượt có gắn bộ đếm SQL khỏi M11.
+- [x] LT1b Dời đăng ký ghi và việc cấp mã lô ra khỏi đường trả PAUSE. Năm ca kiểm giao phản hồi qua, bản A đạt 17/18, bản B đạt 18/18. Ghi riêng sai số giữa các vòng và hai lượt vượt trước thay đổi.
+
 ## Phụ thuộc và cách chia việc
 
 T001 → T002 và T003 → T004. Sau nền, ưu tiên T005 và T006 song song rồi T007 → T008 để duyệt M01. Đây là phần nhỏ nhất có thể trình diễn. T009 và T010 có thể làm song song theo dữ liệu cố định trước T011 → T012. T013 và T014 có thể làm song song trước T015, tránh sửa cùng tệp với T005/T007. T016 và T017 sau cả ba nhóm. Không chạy đồng thời các bộ tạo schema PostgreSQL.
+
+
+## Nối tra cứu Gemini theo hồ sơ thử
+
+- [x] T024 [RG04] Tách sự kiện RAG khỏi thẻ hướng dẫn và EXPLAIN. Đối chiếu số lượt gửi, token, phí, độ trễ, từ chối, lý do và hiệu lực cấu hình tại tổng quan lẫn trace.
+- [x] T025 [RG05] Kiểm quyền, dữ liệu mẫu, thiếu nguồn đo, không lộ văn bản và không nhân đôi khi đọc lại trên dashboard 008.
+
+[Đối chiếu hồ sơ và biên nhận](../../../reports/vee-001-rag-pipeline.md) · 36 lượt Gemini gắn với 18 hồ sơ. Tách 18 lượt lập chỉ mục. Đã kiểm số liệu gốc khi đọc lại, tổng hợp nguyên nhân từ chối và trường hợp biên nhận đến sau phản hồi.

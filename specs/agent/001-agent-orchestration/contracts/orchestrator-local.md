@@ -1,6 +1,6 @@
 # Agent 001 · Hợp đồng nội bộ Orchestrator local
 
-**Dự thảo lần 3 · AUTO_MISS và FLEX_V1 · OR-T1 đến OR-T4 · Chờ duyệt**
+**Lần 3 · AUTO_MISS và FLEX_V1 · Đã duyệt phạm vi OR-T1 đến OR-T4.** [Chi tiết đã duyệt](../implementation-review.md) · [Bảng OR-A23](../review-24.md). Tương thích đường API cũ.
 
 [Đặc tả và phiếu quyết định](../orchestrator.md) · [API Vee v2 hiện hành](session-api.md) · [Cổng EXPLAIN](../explain.md) · [Kiểm đầu ra 006](../../006-agent-response-templates/explain.md)
 
@@ -194,6 +194,23 @@ Không coi ô `knowledge: null` là một trạng thái tra cứu. Nếu cả vi
 5. Khi chốt trong lúc chờ, đối chiếu action_ref, bản ghim, căn cứ, revision hướng dẫn, quyền và trạng thái rút. Chỉ tăng phiên bản lệnh do chốt không làm mất kết quả. Nếu chốt thắng trước lệnh trả lời, lệnh cũ xung đột và không được giữ lượt. Mở sửa làm mất hiệu lực diễn giải.
 6. Đến hạn sớm hơn giữa 2,5 giây từ giao và 3 giây từ giữ lượt, loại kết quả kể cả khi đúng bằng hạn. Timeout, sai mã, sai nguồn, mất phụ thuộc hoặc không chắc đã giao đều đóng lượt về FALLBACK nếu còn quyền. Không thử lại, không hiện nút gửi lại. Hủy dữ liệu thô của bộ sinh. Chỉ ghi mã vận hành vào log. Nội dung đã kiểm thuộc hồ sơ, bị vô hiệu khi phụ thuộc thay đổi và xóa theo vòng đời hồ sơ.
 
+## Thứ tự khi nhiều điều kiện cùng sai
+
+**Thứ tự đã duyệt trong 001** · Áp dụng cho AUTO_MISS, giữ giao thức phiên cũ. Đây là thứ tự kiểm trên trạng thái hiện hành của từng thao tác. Không chờ bộ kiểm bổ trợ để trả PAUSE. Các dòng sau chỉ xét khi còn được tiếp tục. Một điều kiện chặn phần bổ sung không hủy cập nhật nghiệp vụ hợp lệ đã ghi.
+
+| Ưu tiên | Kiểm và giới hạn tác động | Ca đối chứng |
+|---|---|---|
+| 1. Quyền hồ sơ | Kiểm danh tính, tổ chức, chủ, hạn, xóa trước khi chiếu bất kỳ nội dung nào. Mất quyền thì từ chối cả V2 lẫn biên nhận, kể cả khi đã có kết quả đúng. Nếu không xác minh được do lỗi lưu trữ, giữ lỗi dịch vụ theo hợp đồng. Không suy ra hồ sơ đã bị xóa | OR-A09/19 |
+| 2. Đường ghi hợp lệ | Lệnh cùng ý định đã nhận thì chiếu lại theo quyền hiện tại. Lệnh mới sai phiên bản trả xung đột. Kết quả nền chỉ được tiêu thụ ở lượt đang chờ tương ứng. Bỏ callback lặp hoặc đã đóng, không ghi đè trạng thái kết thúc | OR-A08/18/27 |
+| 3. Hành động hiện tại | Thay đổi căn cứ hợp lệ đi qua 003 theo từng việc. Nếu PAUSE thì ưu tiên cảnh báo, đóng câu chủ động, bỏ phần bổ sung không còn khớp. Không chạy lại Rule vì callback. Không ghép PRESS khác việc vào D2 | OR-A01/03/19/21 |
+| 4. Hiệu lực phần bổ sung | Kiểm lệnh dừng, rút, mở sửa, cờ, bản ghim, nguồn và hai revision liên quan. Mất nguồn chặn nội dung phụ thuộc kể cả khi đúng ngữ pháp. Chỉ chốt mà không đổi căn cứ vẫn có thể nhận kết quả. Đổi việc khác phải chứng minh quyết định chính và căn cứ liên quan vẫn tương đương | OR-A15/17–19/22/27 |
+| 5. Lượt và hạn | Trước đặt kiểm đủ cổng và ngân sách. Trước giao chỉ một tiến trình được chuyển trạng thái. Khi nhận và ngay trước ghi chấp nhận, kiểm hạn trước khi sử dụng kết quả. Đến đúng hạn thì loại, kể cả khi chữ đúng. Không thử lại | OR-A13/20/27 |
+| 6. Nghĩa và hiển thị | 006 kiểm toàn bộ cấu trúc và căn cứ của lời. 001 chỉ chiếu phần đã được chấp nhận và còn hiệu lực. Sai một vế thì giữ V2 còn quyền. Tải lại sau hạn vẫn đọc được lời đã chấp nhận đúng hạn nếu còn hiệu lực | OR-A20/24/25/28 |
+
+**Cách phân xử** · Ở một bước, dùng nguyên nhân chặn đầu tiên đã chứng minh. Cùng hàng 4, xét dừng hoặc rút trước, rồi đến khả năng dùng tính năng và bản ghim, quyền nguồn, sau cùng là thay đổi căn cứ. Luôn ẩn nội dung mất quyền dù có lý do chặn khác. Nếu ở lúc nhận đã hết hạn và nội dung cũng có thể sai, ghi TIMEOUT, không phân tích thêm để đoán lý do khác. Nếu nhận trước hạn nhưng quá hạn khi kiểm xong, không chấp nhận. Rút quyền sau thành công thì che phần đã mất quyền trên lần đọc kế tiếp, giữ lịch sử được phép theo chính sách. Không sửa lý do của bước trước bằng trạng thái hiện tại.
+
+**Quan sát** · Chỉ đọc kết quả đã phát sinh. Không tăng phiên bản, cấp lượt, kích hoạt tác vụ hoặc sửa trạng thái qua đường đọc operator. [Quy tắc bằng chứng](../implementation-review.md#or-t4--kiểm-quyết-định-và-bằng-chứng) tách lỗi nghiệp vụ khỏi mất quan sát.
+
 ## Ma trận nghiệm thu được đề xuất
 
 | Ca | Kịch bản | Kỳ vọng | Yêu cầu |
@@ -227,4 +244,4 @@ Không coi ô `knowledge: null` là một trạng thái tra cứu. Nếu cả vi
 | OR-A27 | Hai tiến trình tranh quyền giao. Đổi định dạng cũ và mới, mất từ điển kiểm hoặc nguồn trước trả lời. | Tối đa một giao. Từ chối định dạng lạ. Chỉ chiếu nội dung đã kiểm còn quyền. | OR-07/08/09/12 |
 | OR-A28 | So cùng ca giữa V2, pilot mã câu và FLEX_V1. | Tách số liệu local khỏi đánh giá người dùng. Báo đủ mẫu số, tỷ lệ đúng, fallback, thời gian và lượt dùng. | OR-10/12 |
 
-Ma trận OR-A01–OR-A28 là ca sẽ chạy sau khi duyệt Orchestrator. Kết quả EX-01–EX-14 hiện có thuộc pilot giả lập và tiếp tục dùng làm kiểm hồi quy.
+[Biên bản OR-A01–OR-A28](../../../../reports/vee-auto-miss.md) phân biệt từng tầng đã kiểm. Kết quả EX-01–EX-14 hiện có thuộc pilot giả lập và tiếp tục dùng làm kiểm hồi quy.

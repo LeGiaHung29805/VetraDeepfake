@@ -14,4 +14,6 @@ Bằng chứng T003-1 và T003-2 trong [bộ kiểm lõi](../../../backend/tests
 **Thử lỗi** · Tách yêu cầu chung khỏi yêu cầu cá nhân, đối chiếu các tổ hợp chồng luật và thiếu dữ liệu.
 Kiểm mẫu tài liệu không đóng các task triển khai.
 
-- [ ] ENG03 v4.4 · Chạy 10 tình huống protocol44, tách hai thao tác APP và kiểm MISMATCH. Giữ cùng hành động khi thay thẻ hoặc bật EXPLAIN.
+- [x] ENG03 v4.4 · Chạy 10 tình huống protocol44, tách hai thao tác APP và kiểm MISMATCH. Giữ cùng hành động khi thay thẻ hoặc bật EXPLAIN.
+
+[Kiểm trực tiếp engine](../../../scripts/vee_context/test_grounding_regression.py) · 10/10 ca khớp tín hiệu, mã luật và hành động trên hai bản kho. [Đối chiếu AUTO_MISS qua phiên](../../../reports/vee-grounding.md) ghi riêng các ca đủ điều kiện giao.

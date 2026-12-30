@@ -2,7 +2,7 @@
 
 ## Diễn giải linh hoạt
 
-**Đề xuất lần 3 · Chờ duyệt.** Áp dụng cho phiên mới ghim AUTO_MISS với hợp đồng nội bộ `FLEX_V1`. [001 giữ ngân sách và quyết định thời điểm](../001-agent-orchestration/explain.md). [Xem 24 ca theo nhóm](../001-agent-orchestration/scenarios.md). Phần pilot phía dưới là đối chứng m17.
+**Lần 3 · Phạm vi thử local đã duyệt cùng OR-T3.** [Bộ kiểm đã duyệt và kết quả local](flex-review.md). Áp dụng cho phiên mới ghim AUTO_MISS với hợp đồng nội bộ `FLEX_V1`. [001 giữ ngân sách và quyết định thời điểm](../001-agent-orchestration/explain.md). [Xem 24 ca theo nhóm](../001-agent-orchestration/scenarios.md). Phần pilot phía dưới là đối chứng m17.
 
 **Người xem nhận gì?** Khối **Cần xác minh** và bước tiếp theo do 003 và mẫu V2 quyết định. Phần “Vì sao?” chỉ ra căn cứ của video và ngữ cảnh người dùng vừa xác nhận. Trong ví dụ thanh toán, người xem có thể nhận một trong hai cách diễn đạt sau từ cùng dữ kiện.
 
@@ -59,7 +59,7 @@ Tất cả khóa trong mỗi đối tượng đều bắt buộc, từ chối kh
 
 Đây là danh mục nghĩa nội bộ của bộ thử. Cần giữ chi tiết loại thanh toán trong nguồn. Với PAY chung, chỉ cho phép diễn đạt thanh toán chung. Nếu cần nêu riêng chuyển tiền thì dùng mã chi tiết TRANSFER_REQUEST có căn cứ chuyển tiền rõ ràng. C3 và C4 dùng mã này, 003 vẫn nhận PAY. Mã diễn giải không tự mở Rule, thẻ hay câu hỏi. Mọi mã quan sát chỉ dùng với OBSERVED, các mã từ câu trả lời chỉ dùng với CONFIRMED. Bộ thử chỉ chấp nhận các cách diễn đạt giữ đúng trạng thái khẳng định của từng mã, kể cả ý “chưa liên hệ được”. Xung đột, trích dẫn, phủ định thao tác, nguồn chưa chắc và mệnh đề chưa có mã đều không đủ để gửi như khẳng định dương.
 
-**Chỉ dẫn bộ sinh đề xuất.** Viết ngắn gọn cho người đang xem video. Nêu điều được ghi nhận và phần người xem xác nhận, giữ đúng nguồn của từng ý. Dùng đúng thông tin trong clauses và kèm bí danh cho từng câu. Trả JSON theo FLEX_V1. Khi không diễn đạt đủ với căn cứ được cấp, trả danh sách câu rỗng để backend dùng V2. Mảng rỗng là tín hiệu từ chối, không phải kết quả đạt.
+**Nội dung tóm tắt của [chỉ dẫn đã ghim](generation-contract.md).** Viết ngắn gọn cho người đang xem video. Nêu điều được ghi nhận và phần người xem xác nhận, giữ đúng nguồn của từng ý. Dùng đúng thông tin trong clauses và kèm bí danh cho từng câu. Trả JSON theo FLEX_V1. Khi không diễn đạt đủ với căn cứ được cấp, trả danh sách câu rỗng để backend dùng V2. Mảng rỗng là tín hiệu từ chối, không phải kết quả đạt.
 
 ### Kiểm nghĩa trước hiển thị
 

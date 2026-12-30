@@ -1,0 +1,8 @@
+# Vee V2 m20 · Biên bản kỹ thuật localhost
+
+Ngày 27/12/2026, chạy `python -B -m scripts.vee_or24_loopback` với PostgreSQL test, worker fixture, Uvicorn TLS 127.0.0.1 và hai tài khoản tách biệt. 233 yêu cầu HTTPS, 24/24 ca đạt ở tầng đã chỉ định trong 83,75 giây. [Bảng từng ca](../specs/agent/001-agent-orchestration/review-24.md) giữ nguyên đáp án của b93113c. Tắt nhà cung cấp, không dùng kết quả này để đánh giá AI.
+
+- 21 phiên chạy từ upload đến chốt, đọc lại và đọc trace 008. Cả 21 giữ P1, đúng Rule cuối, có Shadow và không gọi mạng ngoài. Năm PAUSE chỉ ghi một lần gửi khẩn mỗi ca. B4 đổi K35 thành K39. E3 nhận HINT trước chốt rồi 004 phát Q05 một lần.
+- 8 phiên có giữ lượt, giành quyền giao và bộ giả lập nhận. 7 lời được chấp nhận và trả, F4 sai nghĩa bị loại. E2/E4 chỉ kiểm luật. C4 dừng ở điều kiện phát Q16 trên HTTPS vì bỏ K17 và K22 cũng mất lý do hỏi. Một lượt giả lập riêng ở tầng hợp đồng, không giữ lượt trong DB.
+- 28 kiểm thử vòng đời và đối chứng trong `test_vee_auto_miss.py` đạt. Hai tab tranh trả lời, Q07 độc lập, dừng, mất quyền, thu hồi, hết hạn, lỗi định dạng và chính sách cũ đều được kiểm. Trên cùng đầu vào Q10, V2, MFI-01 và pilot không chọn đều có 0 lượt. Pilot có chọn và AUTO_MISS mỗi bên 1 lượt. Hai cấu hình trình duyệt đã qua Playwright, riêng trạng thái chờ và thu hồi ở giao diện dùng phản hồi dựng. Không tính 24 ca trình duyệt.
+- Chưa nghiệm thu đầy đủ OR-T4. Lượt đo tuần tự first01 bị công cụ chặn do mã thay đổi giữa lần đo. Không dùng để kết luận P95. Tạm dừng đo tải và mở rộng giả lập theo thay đổi phạm vi. Các số đo Gemini thuộc thí nghiệm độc lập.

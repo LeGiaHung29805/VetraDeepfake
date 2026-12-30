@@ -1,5 +1,15 @@
 # operations/001 · Diễn tập vận hành và nghiệm thu thí điểm
 
+## Bổ sung D10
+
+[Đã duyệt D10 ngày 27/12/2026](../../agent/review-rag-llm-ci.md) · [CI-01 đến CI-06](vee-ci.md). Kết luận theo phạm vi, commit và tập ca đã duyệt. Thiếu ca, bằng chứng sai bản hoặc môi trường không an toàn phải chặn nghiệm thu. Số đo hiệu năng có đối chứng riêng.
+
+[Giám sát trong 001](../../agent/001-agent-orchestration/implementation-review.md#một-nơi-điều-phối) · CI kiểm bằng chứng của 001 sau chạy. Ghi nhận riêng sai nghiệp vụ và thiếu dữ liệu quan sát. Không điều khiển phiên từ CI hoặc dashboard.
+
+## Phạm vi hiện có
+
+**Kế hoạch thử local đã duyệt** · [OPS-L1–L4 · Tải, lỗi và phục hồi trên localhost](local-review.md). Đã bổ sung [CI D10](vee-ci.md#bằng-chứng-triển-khai). Giữ riêng phần nghiệm thu vận hành.
+
 **Trạng thái** Đã đặc tả · chờ triển khai/nghiệm thu. **Nguồn đối chiếu** 02 PID, 09 MLOps, 10 AgentOps, 11 Testing.
 
 ## User story US1 · Ưu tiên P1

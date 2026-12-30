@@ -69,6 +69,25 @@
   min-height: 44px;
   white-space: normal;
 }
+.vee-v2-explanation {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+  min-width: 0;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.vee-v2-explanation > :is(h3, p, small) {
+  margin: 0;
+  max-width: 100%;
+}
+.vee-v2-explanation button,
+.service-vee-v2 .actions button {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
 .vee-v2-explain-options {
   width: 100%;
   display: grid;
@@ -101,4 +120,231 @@
   .vee-v2-columns {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.vee-memory {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  line-height: 1.55;
+}
+.vee-memory :is(h3, p, ul) {
+  margin: 0;
+}
+.vee-memory ul {
+  list-style: none;
+  padding: 0;
+}
+.vee-memory li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  column-gap: 16px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.vee-memory li > div:first-child {
+  flex: 1 1 13rem;
+  min-width: 0;
+}
+.vee-memory li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.vee-memory strong, .vee-memory-source {
+  display: block;
+}
+.vee-memory-source {
+  font-weight: 600;
+  color: #236557;
+  font-size: .84rem;
+  margin-bottom: .22rem;
+}
+.vee-memory > p {
+  margin-top: .7rem;
+  color: #455e59;
+}
+.vee-memory .actions .link {
+  min-width: 44px;
+  padding: 4px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.vee-draft {
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+  padding: clamp(14px, 3vw, 20px);
+  border: 1px solid #93baab;
+  border-radius: 14px;
+  background: #f7fbf9;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.vee-draft :is(h3, h4, p, dl, dd, ul, .actions) {
+  margin: 0;
+}
+.vee-draft h4, .vee-draft label {
+  font-size: 1rem;
+  font-weight: 650;
+}
+.vee-draft .vee-pending {
+  justify-self: start;
+  padding: .16rem .6rem;
+  color: #6b4108;
+  background: #ffefcc;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: .88rem;
+}
+.vee-draft textarea {
+  width: 100%;
+  min-width: 0;
+  resize: vertical;
+  padding: .75rem;
+  border: 1px solid #71988d;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 1rem;
+  background: white;
+}
+.vee-draft :is(textarea, h3, button):focus-visible {
+  outline: 3px solid #1c695b;
+  outline-offset: 3px;
+}
+.vee-draft dl > div {
+  padding: 10px 12px;
+  border-inline-start: 3px solid #97aaa5;
+  background: white;
+}
+.vee-draft dl > div + div {
+  border-color: #287964;
+  margin-top: 6px;
+}
+.vee-draft dt {
+  color: #405952;
+  font-size: .9rem;
+  font-weight: 600;
+}
+.vee-draft dd {
+  margin-top: 3px;
+  font-weight: 600;
+}
+.vee-draft ul {
+  padding-inline-start: 1.25rem;
+}
+.vee-draft li {
+  margin-block-start: .25rem;
+}
+.vee-draft-warning {
+  color: #6c380e;
+  background: #fff2db;
+  padding: .75rem;
+  border-radius: 10px;
+}
+.vee-support mark {
+  background: #d6f3e6;
+  color: #134d41;
+}
+.vee-memory .actions, .vee-draft .actions {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.vee-memory button, .vee-draft button {
+  min-height: 44px;
+  line-height: 1.45;
+  white-space: normal;
+}
+@media (max-width: 420px) {
+  .vee-draft .actions > button, .vee-v2-form .actions > button {
+    width: 100%;
+  }
+  .vee-memory li > .actions {
+    flex-basis: 100%;
+    margin-top: .25rem;
+  }
+}
+
+.vee-draft-fields, .vee-choice-current {
+  display: grid;
+  gap: .5rem;
+  min-width: 0;
+}
+.vee-draft-fields button {
+  text-align: left;
+  justify-content: flex-start;
+}
+.vee-choice-current strong {
+  color: #744509;
+}
+
+.vee-lookup {
+  display: grid;
+  gap: 12px;
+  padding: clamp(14px, 3vw, 20px);
+  margin-block: 16px;
+  background: #f6f9ff;
+  border: 1px solid #ccdbee;
+  border-radius: 14px;
+  min-width: 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.vee-lookup h3, .vee-lookup p, .vee-lookup fieldset {
+  margin: 0;
+}
+.vee-lookup small, .vee-lookup cite {
+  color: #405774;
+  font-size: 0.875rem;
+  font-style: normal;
+}
+.vee-lookup fieldset {
+  border: 0;
+  padding: 0;
+  min-inline-size: 0;
+}
+.vee-lookup legend {
+  font-weight: 600;
+  padding: 0;
+}
+.vee-lookup label {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 0;
+  min-height: 44px;
+  border-bottom: 1px solid #dbe5f1;
+  cursor: pointer;
+}
+.vee-lookup input[type="radio"] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0.24em 0 0;
+  accent-color: #005c55;
+}
+.vee-lookup button {
+  justify-self: start;
+  min-height: 44px;
+}
+.vee-lookup blockquote {
+  border-inline-start: 3px solid #128073;
+  margin: 12px 0;
+  padding: 10px 14px;
+  background: white;
+}
+.vee-lookup [role="status"]:empty {
+  display: none;
+}
+.vee-lookup [role="status"] strong {
+  display: block;
+  margin-bottom: 6px;
+}
+.vee-lookup [role="status"] small {
+  display: block;
+  margin-top: 8px;
 }

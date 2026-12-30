@@ -2,7 +2,17 @@
 
 **[007 · Eval V2, đã duyệt](007-agent-evaluation/spec.md#eval-v2)** · [Kiểm V9](007-agent-evaluation/plan.md#v9) · [Cách chấm](007-agent-evaluation/data-model.md#eval-v2) · [H01–H16](007-agent-evaluation/quickstart.md#eval-v2).
 
-**[C01–C05 trong 001](https://github.com/LeGiaHung29805/VetraDeepfake/blob/eb4404da874b64e6fd3085559628aa4bd99a466b/specs/agent/001-agent-orchestration/context-v2/spec.md)** · P0 cho hồ sơ mẫu gồm bộ nhớ, hiểu tiếng Việt và sửa/rút. [Kiểm tra 12 cặp](https://github.com/LeGiaHung29805/VetraDeepfake/blob/eb4404da874b64e6fd3085559628aa4bd99a466b/specs/agent/001-agent-orchestration/context-v2/quickstart.md). C04–C05 đã duyệt cho thử nghiệm riêng, phần nghiệm thu độc lập vẫn mở.
+**[C01–C05 trong 001](001-agent-orchestration/context-v2/spec.md)** · P0 cho hồ sơ mẫu gồm bộ nhớ, hiểu tiếng Việt và sửa/rút. [Kiểm tra 12 cặp](001-agent-orchestration/context-v2/quickstart.md). C04–C05 đã duyệt cho thử nghiệm riêng, phần nghiệm thu độc lập vẫn mở.
+
+**[V1 · kết quả và việc còn thiếu](007-agent-evaluation/spec.md#đánh-giá-hướng-dẫn-v1)** · [005 · cách tìm](005-agent-knowledge-base/spec.md#thư-viện-v1-và-kiểm-điều-kiện-truy-hồi) · [006 · điều kiện hiển thị](006-agent-response-templates/spec.md#chọn-hướng-dẫn-v1-có-nguồn) · [Bản thử và dữ liệu đối chiếu](../../reports/vee-v1.md).
+
+**[Vee và Gemini · đã cải thiện gì, còn thiếu gì](007-agent-evaluation/spec.md#vee-và-gemini)** · [Ba lượt trên cùng 44 câu](../../reports/vee-gemini.md) và [kế hoạch đối chứng](007-agent-evaluation/plan.md#đối-chứng-gemini). Thử nghiệm dùng 18 bài viết riêng. Không gửi nội dung TEST_R8 hoặc hồ sơ người dùng.
+
+**[Giám sát trong 001](001-agent-orchestration/implementation-review.md)** · Đã duyệt D01–D10, giữ một Orchestrator.
+
+**[D08–D10](review-rag-llm-ci.md)** · Kho TEST_R8, bộ kiểm FLEX_V1 và CI trên nhánh tính năng.
+
+**[Vee V2 · D01–D07](review-vee-v2.md)** · [24 ca theo tầng](001-agent-orchestration/review-24.md) và [kết quả](../../reports/vee-auto-miss.md). Chỉ bật tự động trên bộ mẫu local.
 
 **[Agent 008 · Phiếu duyệt trace M01](008-vee-monitoring/quickstart.md)** · [Đặc tả nối Vee V2 vào Backend 008](008-vee-monitoring/spec.md) · [Đối chiếu FIN19](008-vee-monitoring/research.md). [Đã duyệt và triển khai trên localhost](../../reports/vee-monitoring.md).
 
@@ -12,7 +22,7 @@
 
 [Duyệt EXPLAIN của Agent 001 và 006](review-explain.md) · [Đã thử giả lập cục bộ](../../reports/vee-explain-acceptance.md), có ca từ chốt đến diễn giải và fallback.
 
-**[Duyệt Orchestrator lần 3](001-agent-orchestration/orchestrator.md)** · [24 tình huống](001-agent-orchestration/scenarios.md) · [EXPLAIN linh hoạt](006-agent-response-templates/explain.md) · [Risk Policy v1.0 · 36 ca và 12 đối chứng](001-agent-orchestration/risk-score.md) · [28 nhóm nghiệm thu](001-agent-orchestration/contracts/orchestrator-local.md#ma-trận-nghiệm-thu-được-đề-xuất).
+**[Orchestrator lần 3 · đã duyệt phạm vi](001-agent-orchestration/orchestrator.md)** · [24 tình huống](001-agent-orchestration/scenarios.md) · [EXPLAIN linh hoạt](006-agent-response-templates/explain.md) · [Risk Policy v1.0 · 36 ca và 12 đối chứng](001-agent-orchestration/risk-score.md) · [28 nhóm nghiệm thu](001-agent-orchestration/contracts/orchestrator-local.md#ma-trận-nghiệm-thu-được-đề-xuất).
 
 **[Vee V2 · Tiến độ và đánh giá 73 chỉ số ngày 24/12](metric-review.md)**
 
