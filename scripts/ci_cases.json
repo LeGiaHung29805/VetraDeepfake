@@ -279,6 +279,10 @@
     "count": 37,
     "keys": "5dc02fc9713b082c7ee16abd3bdda8d5bdcb86006a9b2e186b172171323b3fe2"
   },
+  "scripts/vee_context/test_owner_locator_suffix.py": {
+    "count": 68,
+    "keys": "9fc6493fe2da417f2638d2adc90621402ae5130cc6a2a46fb0ca48c504d8ccc3"
+  },
   "scripts/vee_context/test_owner_plan.py": {
     "count": 10,
     "keys": "0baee82247f47225178b4ffcf65ccebeedba1b4567a2ece4f54d292f6b2d2294"
@@ -294,6 +298,10 @@
   "scripts/vee_context/test_owner_reopening.py": {
     "count": 46,
     "keys": "d3685f074c64671366faf97dbd65128e824a6c5edda407b793e23273acdcda7a"
+  },
+  "scripts/vee_context/test_owner_restart_intent.py": {
+    "count": 30,
+    "keys": "b28bac02e6729d2ce4eb737f98d5a03ea1bd22ac48389bbedf383b1c309b949e"
   },
   "scripts/vee_context/test_owner_series.py": {
     "count": 16,

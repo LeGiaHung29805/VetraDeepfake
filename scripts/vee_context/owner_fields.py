@@ -47,13 +47,17 @@ def editing(item):
     return bool(_EDIT.search(text) or _EDIT_TARGET.search(text))
 
 
+def _activity(item):
+    return activity._activity(item, containers=True) or activity._activity(
+        item, containers=True, title_pattern=location._CRAFT_TITLE
+    )
+
+
 def visible_field(item):
     """Match the whole, accented, single-field request on the current view."""
     if item.row.work != "screen" or not gate.ready(item) or editing(item):
         return None
-    binding = activity._activity(item, containers=True) or activity._activity(
-        item, containers=True, title_pattern=location._CRAFT_TITLE
-    )
+    binding = _activity(item)
     if not binding:
         return None
     stage = item.row.stage
@@ -177,15 +181,13 @@ _TIMELINE = {
 _WHERE_AFTER = r" (?:tra|tìm|xem) " + activity._LOCATOR + activity._END
 
 
-def _direct_heading(item, options):
+def _direct_heading(item, options, *, suffix=location._WHERE + "|" + _WHERE_AFTER):
     """One whole Vietnamese locator. No guessing from a topic or a keyword."""
     if item.row.work != "screen" or not gate.ready(item) or editing(item):
         return None
     if _single_inviter(item, options):
         return next(k for k, c in options.items() if c.aspect == "origin")
-    binding = activity._activity(item, containers=True) or activity._activity(
-        item, containers=True, title_pattern=location._CRAFT_TITLE
-    )
+    binding = _activity(item)
     if not binding:
         return None
     noun, _, fields = binding
@@ -208,13 +210,7 @@ def _direct_heading(item, options):
             intent.nfc(card.title) == heading
             and heading in intent.nfc(card.lines[0])
             and re.fullmatch(
-                location._QUERY
-                + re.escape(heading)
-                + "(?:"
-                + location._WHERE
-                + "|"
-                + _WHERE_AFTER
-                + ")",
+                location._QUERY + re.escape(heading) + "(?:" + suffix + ")",
                 question,
             )
         ):
@@ -269,82 +265,196 @@ def checked(item, similarity, chosen):
     return activity.recheck(item, similarity, chosen, prior, reading)
 
 
-# Only read-only positions are in scope. Distinguish “xem lại cửa sổ”
-# (locate the entry) from a request to reopen/resume the presentation.
-_RESTART = (
-    r"(?:mo lai|khoi phuc|phuc hoi|khoi dong lai|phat lai|(?:trinh )?chieu lai|"
-    r"chia se lai|bat lai|(?:hien thi|hien) lai|tai lai)"
+# A verified position cannot answer how to reopen or replay. Check the verb
+# and the screen object independently of word order or the question's ending.
+_SCREEN_OBJECT = re.compile(
+    r"\b(?:cua so|man hinh|bai|phan|doan|buoi chieu|video|trinh chieu)\b"
 )
-_OBJECT = r"(?:cua so|man hinh|bai|phan|doan|buoi chieu|video|trinh chieu)"
-_REQUEST = (
-    r"(?:^|\b(?:cach|de|muon|can|hay|vui long|nho|giup|lam sao|thi|roi|"
-    r"va|ho|bam dau|bam gi|nut nao|co the|thu|cho|huong dan|bay gio|gio|xin|lam on|chi dan|chi) )"
+_RESTART = re.compile(
+    r"\b(?:khoi phuc|phuc hoi|"
+    r"(?:mo|khoi dong|phat|(?:trinh )?chieu|chia se|bat|hien(?: thi)?|tai|(?:su )?dung)"
+    r" (?:tro )?lai|"
+    r"mo (?:(?:ho|giup|dum|gium|cho|toi|minh|ban|anh|chi|chu|co|bac|chau|con|em|"
+    r"cai|dung|mot|chinh) ){0,5}(?:cua so|man hinh))\b"
 )
-_POLITE = (
-    r"(?:(?:ho|giup|dum|gium|cho|toi|minh|ban|anh|chi|chu|co|bac|chau|con|em|"
-    r"cai|dung|mot|chinh) ){0,5}"
+# “Dạ” in a title and “da” in a material name are not the past marker “đã”.
+# Accept an unmarked past marker only next to a pronoun, not after a title.
+_PERSON = r"(?:toi|minh|ban|anh|chi|chu|co|bac|chau|con|em)"
+_PAST = re.compile(
+    rf"\b(?:(?:đã|vừa|từng|{_PERSON} (?:da|vua|tung))(?: moi| từng| tung)?(?: duoc)?|"
+    rf"sau khi(?: {_PERSON})?) $"
 )
-_REOPEN = re.compile(
-    _REQUEST
-    + _POLITE
-    + r"(?:"
-    + _RESTART
-    + " "
-    + _POLITE
-    + _OBJECT
-    + r"|mo "
-    + _POLITE
-    + r"(?:cua so|man hinh))\b"
-)
-_REOPEN_AFTER = re.compile(
-    r"\b"
-    + _OBJECT
-    + r"\b.*\b"
-    + _RESTART
-    + r" (?:the nao|sao|bang cach nao|duoc khong|kieu gi|giup|ho|di|nhe|nhu the nao)\b"
-)
-_REOPEN_IMPLIED = re.compile(
-    r"\b"
-    + _OBJECT
-    + r"\b.*\b(?:de|muon|lam sao|cach|roi|va) "
-    + _POLITE
-    + _RESTART
-    + r"\b"
-)
+_KEEP_MARKS = frozenset({"đã", "dạ", "đá", "đa", "vừa", "từng", "mờ", "dừng"})
 
 
 def reopening(item):
-    """Reject commands on a screen while preserving genuine past-tense lookups."""
+    """Inspect each operation separately. A past action cannot excuse a new one."""
     if item.row.work != "screen":
         return False
     raw = intent.command_view(item.row.probe, item.pool)
-    # Separate the adjective “mờ” from the imperative “mở” before folding.
-    text = fold(re.sub(r"\bmờ\b", "nhòe", raw))
-    return bool(
-        _REOPEN.search(text)
-        or _REOPEN_AFTER.search(text)
-        or _REOPEN_IMPLIED.search(text)
+    if not _SCREEN_OBJECT.search(fold(raw)):
+        return False
+    # In “chờ đã, mở lại …” the first clause does not mark a past operation.
+    for clause in re.split(r"[,;:.!?\n]", raw):
+        # Keep “mờ” distinct from “mở”, and “dừng lại” distinct from “dùng lại”.
+        text = " ".join(
+            word if word in _KEEP_MARKS else fold(word)
+            for word in re.findall(r"[^\W_]+", clause)
+        )
+        for action in _RESTART.finditer(text):
+            if not _PAST.search(text, 0, action.start()):
+                return True
+    return False
+
+
+# Read-only verification also recognizes an omitted preposition, e.g.
+# “nằm chỗ nào?”. Keep the sealed hint and the provider input unchanged.
+_LOOKUP_END = (
+    _WHERE_AFTER + r"| nằm (?:đâu|(?:chỗ|mục|ô|dòng|vị trí) nào)" + activity._END
+)
+_SOUND_TITLE = re.compile(
+    r"\b(?:mức loa|âm lượng|mức âm thanh) (?:của )?(?P<past>đã phát )?(?:bài|phần) "
+)
+_PLAIN_HEADING = re.compile(
+    r"\b(?:(?:muc loa|am luong|muc am thanh) (?:cua )?(?:da phat )?(?:bai|phan)|"
+    r"cua so (?:duoc chon|da chieu) (?:cho )?(?:bai|phan)|"
+    r"gio nhan loi moi xem|gio ket thuc buoi chieu|danh sach nguoi se xem|"
+    r"nhung nguoi da xem buoi chieu) (.+)$"
+)
+
+
+def _unmarked_title(item):
+    """An ASCII location alone is fine. Extra words cannot attest a named lesson."""
+    if item.row.work != "screen":
+        return False
+    raw = intent.nfc(item.row.probe)
+    if any(c.isalpha() and not c.isascii() for c in raw):
+        return False
+    match = _PLAIN_HEADING.search(fold(raw))
+    if not match:
+        return False
+    # In “muc loa phan nao” the last word belongs to the locator.
+    tail = match[1]
+    return not (
+        gate.locative_tail(tail)
+        or re.fullmatch(r"(?:nao|dau)(?: (?:a|vay|nhi|the|nha|ha|voi))*", tail)
     )
 
 
+def _unbound_sound(item, chosen):
+    """A named volume reading must belong to the selected activity and phase."""
+    if item.row.work != "screen":
+        return False
+    raw = intent.nfc(item.row.probe).strip()
+    labels = list(_SOUND_TITLE.finditer(raw))
+    if not labels:
+        return False
+    if len(labels) != 1:
+        return True
+    field = labels[0]
+    tail = raw[field.end() :]
+    if field.group().endswith("phần ") and re.fullmatch("nào" + activity._END, tail):
+        return False
+    binding = _activity(item)
+    if not binding or "sound" not in binding[2]:
+        return True
+    card = next((c for c in chosen if c.aspect == "sound"), None)
+    if not card:
+        return True
+    title = intent.nfc(card.title)
+    header = _SOUND_TITLE.match(title)
+    done = item.row.stage == "done"
+    if (
+        not header
+        or bool(header["past"]) != done
+        or bool(field["past"]) != done
+        or title[header.end() :] != binding[0]
+        or title not in intent.nfc(card.lines[0])
+    ):
+        return True
+    end = "(?:" + location._WHERE + "|" + _LOOKUP_END + ")"
+    if re.fullmatch(re.escape(binding[0]) + end, tail):
+        return False
+    # The earlier gate has already checked coverage of both fields. The
+    # second heading must refer to the same activity even when the name is elided.
+    if len(chosen) == 2:
+        other = next(c for c in chosen if c != card)
+        label = intent.nfc(other.title)
+        name = " " + binding[0]
+        if (
+            label.endswith(name)
+            and label in intent.nfc(other.lines[0])
+            and re.fullmatch(
+                re.escape(binding[0] + " và " + label.removesuffix(name)) + end,
+                tail,
+            )
+        ):
+            return False
+    # Existing complete grammars for “thì tìm …” and “trước khi chiếu”.
+    reading = location.speaker_location(item, binding=binding) or activity.interpret(
+        item, containers=True
+    )
+    return not reading or "sound" not in reading.fields
+
+
 def current(item, similarity, chosen):
-    """Use the same exact title and location grammar before and after selection."""
+    """Keep the original selection, its score checks and its signed source."""
     attested, prior = checked(item, similarity, chosen)
-    if not attested.topics and not prior.topics:
+    if not prior.topics and prior.reason not in {"UNBOUND_ASPECT", "WRONG_STAGE"}:
         return prior, prior
     if reopening(item):
         return prior, gate.Verdict("UNSUPPORTED_OPERATION") if prior.topics else prior
+    if prior.topics and (_unmarked_title(item) or _unbound_sound(item, chosen)):
+        return prior, gate.Verdict("UNBOUND_ASPECT")
 
-    # A trailing “tra ở đâu” is a locator, never part of an activity name.
-    # The earlier gate must already have approved exactly the one selected
-    # audience card on this view. No hint, missing proposal or weak match can
-    # supply a source, replace an ID, or bypass the original evidence checks.
+    # A trailing locator can look like part of a title. Revisit only this
+    # ambiguity, for one verbatim heading and its one already selected card.
+    if prior.topics or len(chosen) != 1:
+        return prior, prior
+    card = chosen[0]
+    if card not in item.pool or card.aspect not in {
+        "recipient",
+        "selection",
+        "history",
+        "sound",
+    }:
+        return prior, prior
+    options = {card.topic: card}
+    if prior.reason == "WRONG_STAGE":
+        # “Búp sen dạ xem ở đâu?” folds to “da xem”. Only a live title
+        # ending in an accented noun can establish this exact boundary.
+        stage = item.row.stage
+        heading = intent.nfc(card.title)
+        if (
+            stage not in {"before", "preparing"}
+            or not heading.endswith((" dạ", " đá", " đa"))
+            or gate.conflicts(stage, fold(heading), "screen")
+            or _direct_heading(
+                item, options, suffix=" xem " + activity._LOCATOR + activity._END
+            )
+            != card.topic
+        ):
+            return prior, prior
+        # Recheck the same ID, view, score and grants. The proof binds the
+        # original question, including “xem”, not the canonical locator.
+        reading = activity.Reading(card.title + " ở đâu?", frozenset({card.aspect}))
+        return activity.recheck(item, similarity, chosen, prior, reading)
     if (
-        prior.reason == "UNBOUND_ASPECT"
-        and len(chosen) == 1
-        and chosen[0].aspect == "recipient"
-        and attested.topics == (chosen[0].topic,)
-        and _direct_heading(item, {chosen[0].topic: chosen[0]}) == chosen[0].topic
+        card.aspect == "sound"
+        or _direct_heading(item, options, suffix=_LOOKUP_END) != card.topic
     ):
-        return prior, attested
-    return prior, prior
+        return prior, prior
+
+    if card.aspect != "recipient":
+        # Window and time titles are split earlier than audience titles.
+        # Require the proof on the original full query before that split.
+        if (
+            attested.reason != "UNBOUND_ASPECT"
+            or not location.other_subject(item)
+            or location.changes_setting(item)
+        ):
+            return prior, prior
+        _, attested = location.checked(item, similarity, chosen)
+    if attested.topics != (card.topic,):
+        return prior, prior
+    return prior, attested

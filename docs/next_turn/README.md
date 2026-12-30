@@ -6,9 +6,11 @@
 
 - [V9 sau chấm](../../reports/vee-001-l11-read-only.csv) sửa FA03 và FC01 ngoại tuyến. Không đổi 489 quyết định còn lại, giữ 12 lượt dự phòng. Tám đợt đầy đủ và năm đợt gián đoạn được báo riêng. Không phát lại. Đã khớp 7.500 lượt gửi, loại thêm 4.126 phương án chưa phát. Sổ L11 gồm dự phòng là 84.651 micro-USD. Quyền phát một đợt đã dùng hết.
 - Tính lại 20 CSV từ gốc kho bằng `python -B -m scripts.vee_l11_audit`. Thêm `--receipts` tại worktree có sổ riêng khi còn quyền. Bản xem chỉ đọc nằm ở `artifacts/vee-l11/Vee-L11.html` trong worktree Codex. Không đưa sổ, vector hay bản HTML cục bộ vào Git.
-- Đã kiểm tại máy 1.325 ca ngữ cảnh, 82 ca backend trên PostgreSQL 15, build và 23 ca frontend. Kiểm bảng tra cứu tại sáu độ rộng 320–1.440 px. Xem CI theo đúng SHA. Cần rà độc lập thay đổi danh sách kiểm thử theo D10 trước tích hợp. Chưa bật mặc định, chưa triển khai. Lần đánh giá mới cần quyền riêng, đặc biệt cho câu sau khi dừng, tải CPU cao và bộ kín hai người chấm của 007.
+- Đã kiểm tại máy 1.423 ca ngữ cảnh, 82 ca backend trên PostgreSQL 15, build, 23 ca frontend và 11 ca trình duyệt trên Windows. Kiểm bảng tra cứu tại sáu độ rộng 320–1.440 px. Xem CI theo đúng SHA. Cần rà độc lập thay đổi danh sách kiểm thử theo D10 trước tích hợp. Chưa bật mặc định, chưa triển khai. Lần đánh giá mới cần quyền riêng, đặc biệt cho câu sau khi dừng, tải CPU cao và bộ kín hai người chấm của 007.
 
 [CI lần đầu](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52756571932) qua G1–G3, G4 đạt 10/11. Ca Vee dùng kho đã duyệt hết thời gian chờ tab một trở về đăng nhập. Đã sửa [quản lý phiên](../../frontend/src/shared/workspace.ts) và bổ sung [kiểm thử hai tab](../../frontend/tests/vee-v2.mjs). Tại máy, cả hai chế độ kho đều qua. Kiểm thêm ba lượt lấy lại tiêu điểm giữa nhấn và nhả chuột và hai lượt đổi trang khi chờ đăng xuất. Mỗi lượt nhận đúng một phản hồi 204 và phiên cũ trả 401. Kiểm CI ở SHA mới trước khi tích hợp. Không gửi thêm dữ liệu cho Gemini.
+
+[98 ca hồi quy T056](../../specs/agent/001-agent-orchestration/context-v2/tasks.md) kiểm riêng các câu hỏi vị trí và thao tác. Với đúng hai tệp kiểm mới đặt trên mã `b0865bf`, 38/98 đạt. Bản sửa đạt 98/98. Bản kê CI giữ 2.506 ca trước đó và thêm 98 ca G3. Đây là kiểm thử phần mềm. Không dùng thay số đo Gemini. Kiểm lại 491 hồ sơ với mạng bị chặn vẫn chỉ đổi FA03 và FC01 so với V8.
 
 ## 30/12/2026 · Vee V2 tra cứu Gemini trong hồ sơ mẫu
 
