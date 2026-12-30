@@ -1,5 +1,13 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 31/12/2026 · Đánh giá Vee theo giai đoạn và theo nguồn
+
+Khi rà [Eval V2](../../specs/agent/007-agent-evaluation/spec.md#eval-v2), đếm lại [FA–FC](https://github.com/LeGiaHung29805/VetraDeepfake/blob/eb4404da874b64e6fd3085559628aa4bd99a466b/reports/vee-001-l11-timeline.csv) theo giai đoạn Q11. Cả hai lỗi rơi vào DONE. Điểm gộp 26/27 cho cả hai tỷ lệ từ chối dễ che 8/9 của nhóm này. Một lỗi bỏ sót trên chín ca đã dưới 90%, một từ chối thừa dù đúng đủ chín cũng chỉ đạt Precision 90%. Theo bản đã duyệt, chấm riêng từng giai đoạn và công bố cỡ mẫu, giữ nguyên RG08 lịch sử.
+
+Khi kiểm [hợp đồng chấm](../../specs/agent/007-agent-evaluation/data-model.md#eval-v2), đối chiếu lớp từ chối với tập mã đã giao. TN về quyết định trả lời vẫn có thể sai nguồn. FALLBACK ở ca cần từ chối vừa là lỗi dịch vụ vừa là FN. Không cộng hai lần vào số hồ sơ. Kết quả sau sửa trên cùng đề xuất chỉ là đối chiếu ngoại tuyến, không tạo thêm quan sát thời gian.
+
+Khi ghép tài liệu, kiểm chênh lệch với nhánh đích trước. Nhánh duyệt có thêm 114 commit tiền đề ngoài phần Eval V2. Tách riêng thay đổi của `eb4404d`, giữ nội dung cũ của `develop` và ghim các liên kết phụ thuộc theo commit. Kiểm số tệp, mục đã duyệt và đường dẫn sau khi xử lý xung đột.
+
 ## 24/12/2026 · Phân biệt chờ kết nối và chi phí xử lý PAUSE
 
 Đọc đúng phản hồi hạng 152/160 của từng nhánh. Có lần tổng thời gian lấy kết nối giảm nhưng P95 phản hồi vẫn tăng. Khi bỏ thử từng cặp, hai lượt vượt cũ vẫn vượt trong cả 160 cách. Đếm riêng mỗi lần lấy kết nối, đọc cấu hình và chạy SQL, tách phép chẩn đoán khỏi phép xét đạt. Ghép kiểm tra phục hồi vào giao dịch Vee, giữ kiểm tra trước xác thực, kiểm lỗi commit và dọn giá trị cấu hình trước khi giao việc nền. Xoay thứ tự bốn phép so giữa ba vòng, dùng thư mục mới và giữ cả lần vượt. [Bằng chứng](../../reports/vee-pause-stability.md).

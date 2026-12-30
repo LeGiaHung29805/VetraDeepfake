@@ -1,5 +1,9 @@
 # Vee · Agent 001–008
 
+**[007 · Eval V2, đã duyệt](007-agent-evaluation/spec.md#eval-v2)** · [Kiểm V9](007-agent-evaluation/plan.md#v9) · [Cách chấm](007-agent-evaluation/data-model.md#eval-v2) · [H01–H16](007-agent-evaluation/quickstart.md#eval-v2).
+
+**[C01–C05 trong 001](https://github.com/LeGiaHung29805/VetraDeepfake/blob/eb4404da874b64e6fd3085559628aa4bd99a466b/specs/agent/001-agent-orchestration/context-v2/spec.md)** · P0 cho hồ sơ mẫu gồm bộ nhớ, hiểu tiếng Việt và sửa/rút. [Kiểm tra 12 cặp](https://github.com/LeGiaHung29805/VetraDeepfake/blob/eb4404da874b64e6fd3085559628aa4bd99a466b/specs/agent/001-agent-orchestration/context-v2/quickstart.md). C04–C05 đã duyệt cho thử nghiệm riêng, phần nghiệm thu độc lập vẫn mở.
+
 **[Agent 008 · Phiếu duyệt trace M01](008-vee-monitoring/quickstart.md)** · [Đặc tả nối Vee V2 vào Backend 008](008-vee-monitoring/spec.md) · [Đối chiếu FIN19](008-vee-monitoring/research.md). [Đã duyệt và triển khai trên localhost](../../reports/vee-monitoring.md).
 
 [Tiến độ triển khai và lệnh chạy thử lõi Vee](../../backend/app/vee/README.md) · Thiết kế R8 đã được chủ dự án duyệt.
