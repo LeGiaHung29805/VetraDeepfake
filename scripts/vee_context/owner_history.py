@@ -49,8 +49,14 @@ STUDIES = (
 )
 
 
+# This plan had no credential or outbox. Its directory name was reserved by 007.
+UNSENT_PIN = "4cdacb9c1aca0a271cb9e366c3bf585e95eb2e1fb5eba9e601832109b0a7fb60"
+
+
 def ensure_open(pin):
-    require(all(pin != study[1] for study in STUDIES), "CLOSED_COHORT")
+    require(
+        pin != UNSENT_PIN and all(pin != study[1] for study in STUDIES), "CLOSED_COHORT"
+    )
 
 
 def _stopped(root, pin, seal_hash, groups):

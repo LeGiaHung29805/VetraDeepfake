@@ -292,8 +292,8 @@
     "keys": "e9694d63feeb5670cce2b3b17ad7928749392c10a8c4d0b140ccd3e9d6b4ba54"
   },
   "scripts/vee_context/test_owner_series.py": {
-    "count": 15,
-    "keys": "8970ead4fd6c08cc5e397a9bcc18dc4fb0eda662b281cdfa67484066fb66cc09"
+    "count": 16,
+    "keys": "cf2361b36207884c021d3a3cae7dade16ffadcc384b40e64c30225c43ad84495"
   },
   "scripts/vee_context/test_owner_verified.py": {
     "count": 14,

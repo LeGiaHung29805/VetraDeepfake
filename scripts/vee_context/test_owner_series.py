@@ -209,3 +209,13 @@ def test_session_is_not_reattempted(socket_stub, reason, monkeypatch):
         reason in {"TIMEOUT", "HTTP_429", "RESPONSE_LIMIT"}
     )
     assert obj._conn is None and opener.call_count <= 1
+
+
+def test_reserved_lab_folder_cannot_lock_new_plans(tmp_path, monkeypatch):
+    root = tmp_path / "final"
+    monkeypatch.setattr(series, "NEXT", root)
+    with pytest.raises(ValueError, match="CLOSED_COHORT"):
+        series.freeze_series()
+    assert not root.exists()
+    with pytest.raises(ValueError, match="CLOSED_COHORT"):
+        series.verified(plan.owner_history.UNSENT_PIN)

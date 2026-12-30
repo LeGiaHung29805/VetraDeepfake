@@ -233,4 +233,6 @@ CA–CC dùng `artifacts/vee-bridge001/concise`, seed `30122620`, chín giao di�
 
 ### Đối chiếu bản đầu vào rút gọn trên DA–DC
 
-Lượt lập chỉ mục đầu tiên của CA nhận HTTP 503. CA–CC dừng trước upload, giữ 168 micro-USD dự phòng và khóa toàn bộ 432 phương án của đợt. Giữ nguyên cách xử lý cho đợt mới DA–DC ở `artifacts/vee-bridge001/final`, seed `30122621`. Áp dụng RG06–RG08 trên chín giao diện mới, 54 câu có nhãn gồm chín câu gần L11. Loại 7.095 lượt đã gửi, 3.235 phương án chưa dùng và 5.679 chuỗi so trùng. Khóa 46.820 micro-USD trong 48.199 micro-USD còn lại. Không phát lại các phiên cũ.
+Lượt lập chỉ mục đầu tiên của CA nhận HTTP 503. CA–CC dừng trước upload, giữ 168 micro-USD dự phòng và khóa toàn bộ 432 phương án của đợt. Giữ nguyên cách xử lý cho đợt mới DA–DC ở `artifacts/vee-bridge001/field-check`, seed `30122621`. Áp dụng RG06–RG08 trên chín giao diện mới, 54 câu có nhãn gồm chín câu gần L11. Loại 7.095 lượt đã gửi, 3.235 phương án chưa dùng và 5.679 chuỗi so trùng. Khóa 46.820 micro-USD trong 48.199 micro-USD còn lại. Không phát lại các phiên cũ.
+
+Tên thư mục tạm ban đầu trùng `final` của 007 nên bị chặn trước khi nhập khóa, chưa có sổ phát. Bản kê chưa phát bị vô hiệu hóa. Trước khi khóa tên mới, đối chiếu nguyên vẹn ba danh mục và nhãn DA–DC. Kiểm tên bảo lưu ngay lúc lập kế hoạch.

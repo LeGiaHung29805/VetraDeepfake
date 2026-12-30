@@ -4,6 +4,7 @@ A study gets one immutable envelope, three isolated databases and three
 independent durable outboxes. Only freeze_series reads the sealed labels.
 """
 
+from .evidence007 import study
 from .latency.report import receipts
 from .owner_history import OUTAGE_SEAL, SPENT, ensure_open
 from .owner_plan import LIMITS, NEXT, Catalog, batch_inputs, compile_plan
@@ -73,6 +74,10 @@ def envelope(catalogs, plans):
 
 
 def freeze_series():
+    # Reject a lab directory that would collide with an archived 007 cohort
+    # before committing any multi-window manifests.
+    for name in (NEXT.name, *WINDOWS):
+        study.require_open(name)
     require(
         not any(
             (NEXT / k).exists()
