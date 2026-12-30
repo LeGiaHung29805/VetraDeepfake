@@ -5,6 +5,7 @@ import csv
 import io
 import math
 from collections import Counter
+from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
 from types import SimpleNamespace
@@ -41,32 +42,49 @@ def times(values):
     return len(values), percentile(values, 0.5), percentile(values, 0.95)
 
 
-def sealed():
-    plan = read(HOME / "plan.json")
+@dataclass(frozen=True)
+class Proof:
+    """Address and immutable commitments for one completed window."""
+
+    root: Path
+    pin: str
+    catalog: str
+    labels: str
+    run: str
+    closed: str
+    prefix: str
+
+
+LEGACY = Proof(HOME, PIN, CATALOG, LABELS, RUN, CLOSED_SHA, "L")
+
+
+def sealed(proof=LEGACY):
+    plan = read(proof.root / "plan.json")
     require(
-        digest(plan) == PIN
-        and plan["catalog"] == CATALOG
-        and plan["gold"] == LABELS
-        and plan["run"] == RUN,
+        digest(plan) == proof.pin
+        and plan["catalog"] == proof.catalog
+        and plan["gold"] == proof.labels
+        and plan["run"] == proof.run,
         "PLAN_CHANGED",
     )
     require(
-        read(HOME / "started.json") == {"pin": PIN, "models": MODEL_METADATA},
+        read(proof.root / "started.json")
+        == {"pin": proof.pin, "models": MODEL_METADATA},
         "MODEL_CHANGED",
     )
-    closed = read(HOME / "closed.json")
-    require(digest(closed) == CLOSED_SHA, "CLOSURE_CHANGED")
+    closed = read(proof.root / "closed.json")
+    require(digest(closed) == proof.closed, "CLOSURE_CHANGED")
     require(closed["cases"] == 18 and closed["adapter"] == "GEMINI", "INCOMPLETE")
-    overview = read(HOME / "overview.json")
+    overview = read(proof.root / "overview.json")
     require(closed["report"] == digest(overview), "OVERVIEW_CHANGED")
-    files = sorted((HOME / "cases").glob("*.json"))
+    files = sorted((proof.root / "cases").glob("*.json"))
     require(
         len(files) == 18
         and digest([digest(p.read_text(encoding="utf-8")) for p in files])
         == closed["case_digest"],
         "TRACE_CHANGED",
     )
-    rows = receipts(HOME, RUN)
+    rows = receipts(proof.root, proof.run)
     require(digest(rows) == closed["receipts"], "RECEIPTS_CHANGED")
     require(
         len(rows) == len({r["wire"] for r in rows}) == len({r["task"] for r in rows}),
@@ -80,13 +98,13 @@ def sealed():
             (ref, step) not in calls
             and d["kind"] == "LIVE"
             and d["wire"] == r["wire"]
-            and r["task"] == digest([RUN, ref, step])
+            and r["task"] == digest([proof.run, ref, step])
             and r["hold"] == plan["allow"][ref + "/" + step][r["wire"]]
             and d["model"] == {"EMB": EMBED, "G3": LITE}[step],
             "UNEXPECTED_CALL",
         )
         if r["state"] == "SUCCEEDED" and step == "EMB":
-            values = read(HOME / "vectors" / (r["wire"] + ".json"))
+            values = read(proof.root / "vectors" / (r["wire"] + ".json"))
             require(
                 digest(values) == d["vector"]
                 and len(values) == 768
@@ -104,7 +122,7 @@ def sealed():
         sum(r["hold"] for r in rows) <= plan["reserved_max"] <= plan["budget"],
         "BAD_RESERVATION",
     )
-    catalog = Catalog(read(HOME / "catalog.json"))
+    catalog = Catalog(read(proof.root / "catalog.json"), expected=proof.catalog)
     index = [calls[c.key, "EMB"] for c in catalog.cards]
     require(
         len(index) == 18 and all(r["state"] == "SUCCEEDED" for r in index), "BAD_INDEX"
@@ -243,16 +261,18 @@ def check_provider(code, case, calls, steps):
     return totals, durations
 
 
-def reconcile():
+def reconcile(proof=LEGACY, *, details=None):
     from .vee_context.evidence007 import gate, screen_context, study
     from .vee_context.owner_provider import checked_sources
     from .vee_context.retrieve import cosine
 
-    catalog, calls, overview, closed = sealed()
+    catalog, calls, overview, closed = sealed(proof)
     v = overview["vee"]
     rag = v["rag"]
     index = {
-        card.topic: read(HOME / "vectors" / (calls[card.key, "EMB"]["wire"] + ".json"))
+        card.topic: read(
+            proof.root / "vectors" / (calls[card.key, "EMB"]["wire"] + ".json")
+        )
         for card in catalog.cards
     }
     cost_index = sum(
@@ -288,8 +308,8 @@ def reconcile():
     snapshots = []
     for n, q in enumerate(catalog.questions, 1):
         code = q.ref
-        case = read(HOME / "cases" / (code + ".json"))
-        http = read(HOME / "http" / (code + ".json"))
+        case = read(proof.root / "cases" / (code + ".json"))
+        http = read(proof.root / "http" / (code + ".json"))
         require(
             all(case[k] == val for k, val in http.items())
             and case["code"] == code
@@ -301,10 +321,10 @@ def reconcile():
         steps = steps_for(case)
         bill, timing = check_provider(code, case, calls, steps)
         totals.update(bill)
-        record = read(HOME / "results" / (code + ".json"))
+        record = read(proof.root / "results" / (code + ".json"))
         generated = calls[code, "G3"]["data"]
         item = catalog.item(q.view_id, code)
-        vector = read(HOME / "vectors" / (calls[code, "EMB"]["wire"] + ".json"))
+        vector = read(proof.root / "vectors" / (calls[code, "EMB"]["wire"] + ".json"))
         dense = {c.topic: cosine(vector, index[c.topic]) for c in item.pool}
         ranked = gate.order(item, dense)
         shortlist = gate.shortlist(item, ranked)
@@ -334,13 +354,20 @@ def reconcile():
             require(
                 offline == {topics[s.reference] for s in visible}, "BAD_OFFLINE_PROOF"
             )
+        # A new experiment may add timings or an offline comparator, never labels.
+        more = (
+            details(item, dense, proposal, case, calls, changed)
+            if details is not None
+            else {}
+        )
         # Freeze predictions before looking at the author labels.
         output.append(
             (
                 code,
                 {
-                    "case": f"L{n:02}",
+                    "case": f"{proof.prefix}{n:02}",
                     "stage": q.view_id,
+                    **more,
                     "decision": case["status"],
                     "reason": record["reason"],
                     "sources": len(shown),
@@ -398,9 +425,9 @@ def reconcile():
         "traces and events", len(snapshots), sum(len(steps_for(c)) for c in snapshots)
     )
     print("abstention_reasons", measured["abstention_reasons"])
-    labels = read(HOME / "referee" / "gold.json")
+    labels = read(proof.root / "referee" / "gold.json")
     require(
-        digest(labels) == LABELS and set(labels) == {x[0] for x in output},
+        digest(labels) == proof.labels and set(labels) == {x[0] for x in output},
         "LABEL_DRIFT",
     )
     data = []

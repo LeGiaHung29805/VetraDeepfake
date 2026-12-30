@@ -235,6 +235,10 @@
     "count": 29,
     "keys": "2e3668f533cf9b5e087722605f7ab015caa79c9219b8d975049c6fbf6a28836a"
   },
+  "scripts/vee_context/test_l11_audit.py": {
+    "count": 3,
+    "keys": "30a98bf75e861bbc9bcc16605a9c8f2935a4ae87213e649ee21f857ba9486c73"
+  },
   "scripts/vee_context/test_latency.py": {
     "count": 46,
     "keys": "e7704e1f42698603611ac3406f470130824ff8b94184f17c1b492b9da8c51856"
@@ -247,6 +251,10 @@
     "count": 4,
     "keys": "853e6b14eefc600947dbb553d1bc4962f85b13a5b6db2d81afbaf46a5fee4e78"
   },
+  "scripts/vee_context/test_owner_history.py": {
+    "count": 3,
+    "keys": "cc2b3e55f49dc2710e7462c945d4662b2e6b4c96a11c586204507d00de33ee82"
+  },
   "scripts/vee_context/test_owner_plan.py": {
     "count": 10,
     "keys": "0baee82247f47225178b4ffcf65ccebeedba1b4567a2ece4f54d292f6b2d2294"
@@ -254,6 +262,10 @@
   "scripts/vee_context/test_owner_provider.py": {
     "count": 9,
     "keys": "460a9cdde0ab8e67cdff5163c552dcd9888bb002325cc38e07bb70da38a2d56e"
+  },
+  "scripts/vee_context/test_owner_reading.py": {
+    "count": 25,
+    "keys": "e9694d63feeb5670cce2b3b17ad7928749392c10a8c4d0b140ccd3e9d6b4ba54"
   },
   "scripts/vee_context/test_owner_series.py": {
     "count": 15,

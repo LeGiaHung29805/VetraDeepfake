@@ -5,12 +5,14 @@ independent durable outboxes. Only freeze_series reads the sealed labels.
 """
 
 from .latency.report import receipts
+from .owner_history import CLOSURE, SPENT
 from .owner_plan import LIMITS, NEXT, Catalog, batch_inputs, compile_plan
 from .pairs import check_groups, digest, exclusive, fingerprint, read, require
 
-WINDOWS = ("a", "b", "c")
+WINDOWS = ("d", "e", "f")
 PROTOCOL = {
-    "seed": 30122611,
+    "seed": 30122612,
+    "parent": CLOSURE,
     "thresholds": {
         "pipeline_p95_ms_lt": 3000,
         "precision_min": 0.95,
@@ -60,11 +62,13 @@ def no_overlap(catalogs, plans):
 
 def envelope(catalogs, plans):
     no_overlap(catalogs, plans)
+    remaining = len(WINDOWS) * LIMITS["budget"] - SPENT
+    require(sum(p["reserved_max"] for p in plans) <= remaining, "SERIES_BUDGET")
     return {
         "protocol": PROTOCOL,
         "pins": {w: digest(p) for w, p in zip(WINDOWS, plans, strict=True)},
         "reserved_max": sum(p["reserved_max"] for p in plans),
-        "budget": len(WINDOWS) * LIMITS["budget"],
+        "budget": remaining,
     }
 
 

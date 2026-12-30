@@ -25,7 +25,10 @@ def source(prefix):
                     "topic": topic,
                     "aspect": aspect,
                     "title": f"Chỉ mục {label}",
-                    "lines": [f"Chỉ mục {label} nằm ở cột trái.", f"Cột của thẻ {label}."],
+                    "lines": [
+                        f"Chỉ mục {label} nằm ở cột trái.",
+                        f"Cột của thẻ {label}.",
+                    ],
                 }
             )
             data["questions"].append(
@@ -48,6 +51,11 @@ def archive(monkeypatch, tmp_path):
             return datetime(2026, 12, 1, tzinfo=UTC)
 
     monkeypatch.setattr(corpus, "datetime", Clock)
+    monkeypatch.setattr(
+        plan.owner_history,
+        "extend",
+        lambda root, catalog, previous, history: (previous, history),
+    )
     monkeypatch.setitem(plan.study.POLICY, "expires", "2099-01-01T00:00:00+00:00")
     old, new = source("Orchid"), source("Lakeside")
     calls = [{"wire": digest(i)} for i in range(5956, 6010)]

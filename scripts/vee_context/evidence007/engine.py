@@ -27,6 +27,10 @@ from .views import project
 
 
 class Runner:
+    selection_message = staticmethod(message)
+    check_selection = staticmethod(screen_context.checked)
+    comparison_key = PREVIOUS_FILTER
+
     def __init__(self, root, plan, book, embed, lite):
         self.root = root
         self.plan = plan
@@ -178,7 +182,7 @@ class Runner:
         if on_dense is not None:
             on_dense(dense_start, len(selected))
         options = refs(selected)
-        body = message(item, options)
+        body = self.selection_message(item, options)
         if not open_view():
             return
         proposed = self.request(
@@ -192,8 +196,8 @@ class Runner:
         record["raw"] = [c.topic for c in proposed]
         # Both filters see the same live proposal. The previous version is
         # a counterfactual only. Never display it or send the request twice.
-        previous, verdict = screen_context.checked(item, similarity, proposed)
-        record[PREVIOUS_FILTER] = previous.reason
+        previous, verdict = self.check_selection(item, similarity, proposed)
+        record[self.comparison_key] = previous.reason
         if not open_view():
             return
         lines = gate.render(item, verdict, *live())

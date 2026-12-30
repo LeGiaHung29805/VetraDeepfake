@@ -1,0 +1,88 @@
+"""Closed L11 reference set. Only read the sealed metadata and receipts."""
+
+from .latency.report import receipts
+from .pairs import check_groups, digest, fingerprint, read, require
+
+MANIFEST = "c751e320f905aa05d36210a8a814653511d426b864ab74e64dfcbff412fbb5da"
+CLOSURE = "cda7933a134ee221be001f2d5e00db52a1e8dbcf03e75205e9fd786ddf7f06e4"
+SPENT = 12559  # Per-call rounding in the durable ledger, micro-USD.
+RELEASES = ("a", "b", "c")
+
+
+def extend(root, catalog, previous, history):
+    from .owner_plan import Catalog
+
+    top = read(root / "series.json")
+    closed = read(root / "closed.json")
+    require(
+        digest(top) == MANIFEST
+        and digest(closed) == CLOSURE
+        and closed["pin"] == MANIFEST
+        and read(root / "started.json") == {"pin": MANIFEST},
+        "SERIES_CHANGED",
+    )
+    texts = []
+    old_topics = set()
+    titles = set()
+    interfaces = set()
+    codes = set()
+    wires = set(previous)
+    spent = 0
+    reserved = set()
+    for wave, seal in zip(RELEASES, closed["windows"], strict=True):
+        folder = root / wave
+        plan = read(folder / "plan.json")
+        end = read(folder / "closed.json")
+        require(
+            digest(plan) == top["pins"][wave]
+            and digest(end) == seal
+            and end["cases"] == 18
+            and end["adapter"] == "GEMINI"
+            and not end["outbox"]["halt"]
+            and not end["outbox"]["held"],
+            "PARENT_CHANGED",
+        )
+        ledger = receipts(folder, plan["run"])
+        require(
+            len(ledger) == 54
+            and digest(ledger) == end["receipts"]
+            and all(
+                r["state"] == "SUCCEEDED" and r["paid"] is not None for r in ledger
+            ),
+            "PARENT_INCOMPLETE",
+        )
+        spent += sum(r["paid"] for r in ledger)
+        wires.update(r["wire"] for r in ledger)
+        reserved.update(w for opts in plan["allow"].values() for w in opts)
+        old = Catalog(read(folder / "catalog.json"), expected=plan["catalog"])
+        interfaces.update(fingerprint(v) for v in old.interfaces.values())
+        old_topics.update(c.topic for c in old.cards)
+        titles.update(fingerprint(c.title) for c in old.cards)
+        texts.extend(q.probe for q in old.questions)
+        codes.update(q.ref for q in old.questions)
+    require(
+        len(wires) == len(previous) + 162 and len(reserved) == 432 and spent == SPENT,
+        "PARENT_CHANGED",
+    )
+    require(
+        old_topics.isdisjoint(c.topic for c in catalog.cards)
+        and titles.isdisjoint(fingerprint(c.title) for c in catalog.cards)
+        and interfaces.isdisjoint(fingerprint(v) for v in catalog.interfaces.values())
+        and codes.isdisjoint(q.ref for q in catalog.questions),
+        "SOURCE_REUSE",
+    )
+    check_groups(
+        [{"text": s, "split": "old", "family": "old", "groups": ["old"]} for s in texts]
+        + [
+            {"text": q.probe, "split": "test", "family": "test", "groups": ["test"]}
+            for q in catalog.questions
+        ]
+    )
+    return wires | reserved, {
+        "count": len(wires),
+        "digest": digest(sorted(wires)),
+        "previous_texts": history["previous_texts"] + len(texts),
+        "excluded_variants": len(reserved - wires),
+        "parent": CLOSURE,
+        "spent": spent,
+    }

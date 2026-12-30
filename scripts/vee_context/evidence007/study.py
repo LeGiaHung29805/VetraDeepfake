@@ -350,7 +350,7 @@ def refs(candidates):
     return {f"s{i}": c for i, c in enumerate(sorted(candidates, key=lambda c: c.key))}
 
 
-def message(item, options):
+def message(item, options, *, hint_reader=hints):
     authorized(item)
     require(
         set(options.values()) <= set(item.pool) and refs(options.values()) == options,
@@ -359,7 +359,7 @@ def message(item, options):
     # Each displayed heading must be grounded in a visible authorized passage.
     for c in options.values():
         require(c.title.casefold() in c.lines[0].casefold(), "UNSUPPORTED_TITLE")
-    subjects = hints(item, options)
+    subjects = hint_reader(item, options)
     body = decode(
         generation(
             "G3",

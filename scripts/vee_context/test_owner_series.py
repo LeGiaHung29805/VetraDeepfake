@@ -19,6 +19,11 @@ def series_input(tmp_path, monkeypatch):
     monkeypatch.setattr(series, "NEXT", tmp_path)
     monkeypatch.setattr(plan, "NEXT", tmp_path)
     monkeypatch.setattr(adapter, "HOME", tmp_path)
+    monkeypatch.setattr(
+        plan.owner_history,
+        "extend",
+        lambda root, catalog, previous, history: (previous, history),
+    )
     monkeypatch.setitem(plan.study.POLICY, "expires", "2099-01-01T00:00:00+00:00")
     monkeypatch.setattr(plan, "history_for", lambda catalog: (set(), {"n": 9}))
     for wave, prefix in zip(
@@ -38,7 +43,9 @@ def test_series_is_pinned_before_sending_and_never_reads_gold_live(
     series.freeze_series()
     top = read(root / "series.json")
     pin = digest(top)
-    assert top["budget"] == 120000 and top["reserved_max"] <= top["budget"]
+    assert (
+        top["budget"] == 120000 - series.SPENT and top["reserved_max"] <= top["budget"]
+    )
     assert list(top["pins"]) == list(series.WINDOWS)
     with pytest.raises(ValueError, match="ALREADY_STARTED"):
         series.freeze_series()
@@ -48,7 +55,7 @@ def test_series_is_pinned_before_sending_and_never_reads_gold_live(
         series.verified(digest({}))
     monkeypatch.setattr(adapter, "validate_release", lambda p: None)
     with pytest.raises(ValueError, match="SERIES_LOCKED"):
-        adapter.GeminiOwner(top["pins"]["a"])
+        adapter.GeminiOwner(top["pins"]["d"])
 
     def restricted(path):
         assert "referee" not in path.parts
@@ -56,13 +63,13 @@ def test_series_is_pinned_before_sending_and_never_reads_gold_live(
 
     monkeypatch.setattr(adapter, "read", restricted)
     monkeypatch.setattr(series, "read", restricted)
-    first = adapter.GeminiOwner(pin, wave="a")
-    assert first.root == root / "a" and first.stopped
+    first = adapter.GeminiOwner(pin, wave="d")
+    assert first.root == root / "d" and first.stopped
     with pytest.raises(FileNotFoundError):
-        series.resolve(pin, "b")
-    data = read(root / "c" / "catalog.json")
+        series.resolve(pin, "e")
+    data = read(root / "f" / "catalog.json")
     data["interfaces"]["DONE"] = "Changed"
-    (root / "c" / "catalog.json").write_text(json.dumps(data), encoding="utf-8")
+    (root / "f" / "catalog.json").write_text(json.dumps(data), encoding="utf-8")
     with pytest.raises(ValueError, match="CATALOG_DRIFT"):
         series.verified(pin)
 
@@ -107,11 +114,11 @@ def test_wave_must_reconcile_before_next(tmp_path, monkeypatch, problem):
 
 
 def test_cross_window_reuse_fails_before_lock(series_input):
-    card = read(series_input / "b" / "catalog.json")
-    card["questions"][0]["text"] = read(series_input / "a" / "catalog.json")[
+    card = read(series_input / "e" / "catalog.json")
+    card["questions"][0]["text"] = read(series_input / "d" / "catalog.json")[
         "questions"
     ][0]["text"]
-    (series_input / "b" / "catalog.json").write_text(json.dumps(card), encoding="utf-8")
+    (series_input / "e" / "catalog.json").write_text(json.dumps(card), encoding="utf-8")
     with pytest.raises(ValueError, match="SERIES_OVERLAP"):
         series.freeze_series()
     assert not list(series_input.glob("*/plan.json"))
