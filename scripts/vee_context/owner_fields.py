@@ -267,3 +267,84 @@ def checked(item, similarity, chosen):
     if not reading:
         return prior, prior
     return activity.recheck(item, similarity, chosen, prior, reading)
+
+
+# Only read-only positions are in scope. Distinguish “xem lại cửa sổ”
+# (locate the entry) from a request to reopen/resume the presentation.
+_RESTART = (
+    r"(?:mo lai|khoi phuc|phuc hoi|khoi dong lai|phat lai|(?:trinh )?chieu lai|"
+    r"chia se lai|bat lai|(?:hien thi|hien) lai|tai lai)"
+)
+_OBJECT = r"(?:cua so|man hinh|bai|phan|doan|buoi chieu|video|trinh chieu)"
+_REQUEST = (
+    r"(?:^|\b(?:cach|de|muon|can|hay|vui long|nho|giup|lam sao|thi|roi|"
+    r"va|ho|bam dau|bam gi|nut nao|co the|thu|cho|huong dan|bay gio|gio|xin|lam on|chi dan|chi) )"
+)
+_POLITE = (
+    r"(?:(?:ho|giup|dum|gium|cho|toi|minh|ban|anh|chi|chu|co|bac|chau|con|em|"
+    r"cai|dung|mot|chinh) ){0,5}"
+)
+_REOPEN = re.compile(
+    _REQUEST
+    + _POLITE
+    + r"(?:"
+    + _RESTART
+    + " "
+    + _POLITE
+    + _OBJECT
+    + r"|mo "
+    + _POLITE
+    + r"(?:cua so|man hinh))\b"
+)
+_REOPEN_AFTER = re.compile(
+    r"\b"
+    + _OBJECT
+    + r"\b.*\b"
+    + _RESTART
+    + r" (?:the nao|sao|bang cach nao|duoc khong|kieu gi|giup|ho|di|nhe|nhu the nao)\b"
+)
+_REOPEN_IMPLIED = re.compile(
+    r"\b"
+    + _OBJECT
+    + r"\b.*\b(?:de|muon|lam sao|cach|roi|va) "
+    + _POLITE
+    + _RESTART
+    + r"\b"
+)
+
+
+def reopening(item):
+    """Reject commands on a screen while preserving genuine past-tense lookups."""
+    if item.row.work != "screen":
+        return False
+    raw = intent.command_view(item.row.probe, item.pool)
+    # Separate the adjective “mờ” from the imperative “mở” before folding.
+    text = fold(re.sub(r"\bmờ\b", "nhòe", raw))
+    return bool(
+        _REOPEN.search(text)
+        or _REOPEN_AFTER.search(text)
+        or _REOPEN_IMPLIED.search(text)
+    )
+
+
+def current(item, similarity, chosen):
+    """Use the same exact title and location grammar before and after selection."""
+    attested, prior = checked(item, similarity, chosen)
+    if not attested.topics and not prior.topics:
+        return prior, prior
+    if reopening(item):
+        return prior, gate.Verdict("UNSUPPORTED_OPERATION") if prior.topics else prior
+
+    # A trailing “tra ở đâu” is a locator, never part of an activity name.
+    # The earlier gate must already have approved exactly the one selected
+    # audience card on this view. No hint, missing proposal or weak match can
+    # supply a source, replace an ID, or bypass the original evidence checks.
+    if (
+        prior.reason == "UNBOUND_ASPECT"
+        and len(chosen) == 1
+        and chosen[0].aspect == "recipient"
+        and attested.topics == (chosen[0].topic,)
+        and _direct_heading(item, {chosen[0].topic: chosen[0]}) == chosen[0].topic
+    ):
+        return prior, attested
+    return prior, prior

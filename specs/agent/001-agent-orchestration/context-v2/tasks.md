@@ -132,4 +132,7 @@ T001 và T002 xác định mốc. T003 và T004 có thể làm song song, sau đ
 
 [Bảng kiểm T041–T054 và biên nhận](../../../../reports/vee-001-l11-latency.md). EA–EC đã đo đủ 54 hồ sơ, đúng 9/9 câu gần L11. P95 2.023,598 ms, Precision từ chối 27/30 và Recall 27/27. Chưa đạt RG08. Giữ riêng T048, T049 và T051–T053 vì năm đợt đó không hoàn tất. Không phát lại.
 
-- [ ] T055 [RG06–RG08] Kiểm câu hỏi tra lịch sử sau khi dừng, giữ nhánh không có nguồn và kiểm chứng FA–FC mới bằng Gemini thật tới chốt, đối chiếu 008 và chi phí.
+- [x] T055 [RG06–RG08] Kiểm câu hỏi tra lịch sử sau khi dừng, giữ nhánh không có nguồn và kiểm chứng FA–FC mới bằng Gemini thật tới chốt, đối chiếu 008 và chi phí.
+- [x] T056 [RG03, RG08] Chặn thao tác mở lại khi chỉ có thẻ vị trí, kiểm cùng quy tắc đối với cụm “tra ở đâu” sau tên bài. [Đối chiếu ngoại tuyến](../../../../reports/vee-001-l11-read-only.csv) giữ nguyên Gemini, thứ hạng, quyền và nguồn. Trong 491 hồ sơ, chỉ FA03 và FC01 đổi quyết định.
+
+[FA–FC](../../../../reports/vee-001-l11-timeline.csv) chốt 54/54, đúng 52/54, P95 1,917 giây, Precision và Recall từ chối cùng 26/27 (96,30%). Đạt ba chỉ tiêu trên tập này, chưa đạt RG08 vì FA03. T055 xác nhận đã đo và công bố, T056 chỉ kiểm lại tại máy. [Báo cáo](../../../../reports/vee-001-l11-latency.md) giữ riêng kết quả thật, năm đợt gián đoạn và kết quả sau khi biết lỗi. Không còn lượt được phép phát.

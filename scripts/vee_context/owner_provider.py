@@ -135,8 +135,8 @@ class Observed(Runner):
     """Reuse the same sealed Dense, selection and citation gates as 007."""
 
     selection_message = staticmethod(owner_fields.lookup_message)
-    check_selection = staticmethod(owner_fields.checked)
-    comparison_key = "filter_attested"
+    check_selection = staticmethod(owner_fields.current)
+    comparison_key = "filter_timeline"
 
     def __init__(self, provider, book, live, trace):
         super().__init__(

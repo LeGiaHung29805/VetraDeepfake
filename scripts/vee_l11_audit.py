@@ -62,6 +62,7 @@ COMPARISONS = {
     "filter_compact": owner_location.verified,
     "filter_verified": owner_location.attested,
     "filter_attested": owner_fields.checked,
+    "filter_timeline": owner_fields.current,
 }
 
 
@@ -137,10 +138,10 @@ FIELDS = Study(
 
 
 TIMELINE = Study(
-    owner_plan.NEXT,
-    "5e738d024465014f24dab8f824c883c6f4feca99ddd7d5cee1d4a1f1025f3f8d",
-    "2ae6fb154c6e574a4256836cb2a1b3756a87652e3fb2d10cdf3a9be6c19f5f71",
-    ("fa", "fb", "fc"),
+    owner_plan.TIMELINE,
+    owner_history.TIMELINE_PIN,
+    owner_history.TIMELINE_SEAL,
+    owner_history.TIMELINE_GROUPS,
     30122629,
     Path("reports/vee-001-l11-timeline.csv"),
     "fd2320a652b6593d5afbe8d28e4f65c07d1fce4df79b2ace87482ddf44968b52",
@@ -677,6 +678,89 @@ def check_partial(private):
     return rows + limited + timeout
 
 
+def verify_history():
+    """Reconstruct all reservations and spent totals without opening a provider."""
+    from .vee_context.evidence007 import study
+
+    first = TIMELINE.root / TIMELINE.groups[0]
+    for name, _, _, groups in owner_history.STUDIES:
+        root = owner_plan.HOME / name
+        study.permit(root, "local")
+        for key in groups:
+            study.permit(root / key, "local")
+    catalog = owner_plan.Catalog(
+        read(first / "catalog.json"), expected=read(first / "plan.json")["catalog"]
+    )
+    sent, history = owner_plan.history_for(catalog)
+    reserved = set()
+    codes = set()
+    spent = 0
+    for name, pin, seal, groups in owner_history.STUDIES:
+        root = owner_plan.HOME / name
+        top = read(root / "series.json")
+        fetch = (
+            owner_history._archive
+            if (root / "closed.json").exists()
+            else owner_history._stopped
+        )
+        planned = 0
+        for key, (snapshot, plan, ledger) in zip(
+            groups, fetch(root, pin, seal, groups), strict=True
+        ):
+            ids = {q.ref for q in snapshot.questions}
+            allowed = {wire for options in plan["allow"].values() for wire in options}
+            ceiling = sum(max(options.values()) for options in plan["allow"].values())
+            issued = {r["wire"] for r in ledger}
+            require(
+                digest(plan) == top["pins"][key]
+                and plan["history"] == history
+                and ceiling == plan["reserved_max"]
+                and len(ids) == 18
+                and ids.isdisjoint(codes)
+                and len(allowed) == 144
+                and allowed.isdisjoint(sent)
+                and allowed.isdisjoint(reserved)
+                and len(issued) == len(ledger)
+                and issued <= allowed,
+                "REPLAY_OR_RESERVATION_DRIFT",
+            )
+            reserved.update(allowed)
+            sent.update(issued)
+            codes.update(ids)
+            planned += ceiling
+            spent += sum(
+                r["paid"] if r["paid"] is not None else r["hold"] for r in ledger
+            )
+        require(
+            planned
+            == top["reserved_max"]
+            <= top["budget"]
+            == 120000 - history.get("spent", 0)
+            and spent - history.get("spent", 0) <= planned,
+            "LEDGER_DRIFT",
+        )
+        history = {
+            "count": len(sent),
+            "digest": digest(sorted(sent)),
+            "previous_texts": history["previous_texts"] + 54,
+            "excluded_variants": len(reserved - sent),
+            "parent": seal,
+            "spent": spent,
+        }
+    require(
+        len(sent) == 7500
+        and len(reserved - sent) == 4126
+        and spent == owner_history.SPENT,
+        "CLOSED_ARCHIVE_DRIFT",
+    )
+    print(
+        "Distinct dispatches incl. previous studies",
+        len(sent),
+        "reserved but unsent",
+        len(reserved - sent),
+    )
+
+
 def index_rows():
     """Include the rejected index and unused windows in the accounting."""
     ordered = []
@@ -868,6 +952,84 @@ def compare_guards(private, observations):
     print(
         "Changed decisions", [r["case"] for r in rows if r["observed"] != r["decision"]]
     )
+
+    return rows
+
+
+def local_changes(baseline):
+    """Compare only the final source decision. Omit raw queries, IDs and timings."""
+    from . import vee_l11_review
+
+    revised = list(vee_l11_review.rows(read_only=True))
+    require(len(revised) == len(baseline) == 491, "REVIEW_COVERAGE")
+    changes = []
+    for old, new in zip(baseline, revised, strict=True):
+        require(
+            old["case"] == new["case"]
+            and int(old["expected_sources"]) == new["expected_sources"]
+            and (old["decision"] == "FALLBACK") == (new["decision"] == "FALLBACK"),
+            "REVIEW_MISMATCH",
+        )
+        if old["decision"] == new["decision"]:
+            require(
+                int(old["delivered_exact"]) == new["delivered_exact"],
+                "SUBSTITUTED_SOURCE",
+            )
+            continue
+        changes.append(
+            {
+                "case": new["case"],
+                "proposal_size": new["proposal_size"],
+                "expected_sources": new["expected_sources"],
+                "v8_decision": old["decision"],
+                "v8_exact": int(old["delivered_exact"]),
+                "v9_decision": new["decision"],
+                "v9_exact": new["delivered_exact"],
+            }
+        )
+    return changes
+
+
+def compare_read_only(private, baseline):
+    """Only the V8/V9 difference, never a new service response or latency sample."""
+    changes = diagnostic_table(
+        "read-only", "1e15c02295cd5be51f81a18bfef016845885d51280568a9243fcdcce82007f56"
+    )
+    if private:
+        require(
+            owner.table(local_changes(baseline)) == owner.table(changes),
+            "READ_ONLY_DRIFT",
+        )
+    revised = {row["case"]: row for row in baseline}
+    require(len(revised) == len(baseline) == 491, "BAD_BASELINE")
+    for change in changes:
+        row = revised[change["case"]]
+        require(
+            change["expected_sources"] == row["expected_sources"]
+            and change["v8_decision"] == row["decision"]
+            and change["v8_exact"] == row["delivered_exact"]
+            and change["proposal_size"] == "1"
+            and {change["v8_decision"], change["v9_decision"]}
+            == {"GROUNDED", "ABSTAIN"}
+            and change["v9_exact"] == "1"
+            and (change["v9_decision"] == "ABSTAIN")
+            == (row["expected_sources"] == "0"),
+            "INVALID_LOCAL_CHANGE",
+        )
+        revised[row["case"]] = dict(
+            row, decision=change["v9_decision"], delivered_exact=change["v9_exact"]
+        )
+    print("Offline changes", [r["case"] for r in changes])
+    for version, rows in (("V8", baseline), ("V9", list(revised.values()))):
+        for subset in (rows, rows[-54:]):
+            print(
+                "Offline only",
+                version,
+                len(subset),
+                score(subset),
+                "exact",
+                sum(int(r["delivered_exact"]) for r in subset),
+            )
 
 
 def probe_diagnostics():
@@ -1069,6 +1231,8 @@ def main():
         help="Also require original private snapshots",
     )
     args = parser.parse_args()
+    if args.receipts:
+        verify_history()
     diagnostics()
     interrupted = check_partial(args.receipts)
     probe_diagnostics()
@@ -1099,7 +1263,13 @@ def main():
         for r in observed
         if r["case"][:-2].lower() not in (FIELDS.groups + TIMELINE.groups)
     ]
-    compare_guards(args.receipts, development + interrupted)
+    dev_guards = compare_guards(args.receipts, development + interrupted)
+    later = [
+        r
+        for r in observed
+        if r["case"][:-2].lower() in (FIELDS.groups + TIMELINE.groups)
+    ]
+    compare_read_only(args.receipts, dev_guards + later)
     utilization(observed)
 
 

@@ -1,5 +1,13 @@
 # Tiếp tục train VetraDeepfake
 
+## 30/12/2026 · L11 và tra lịch sử chia sẻ màn hình
+
+[Báo cáo](../../reports/vee-001-l11-latency.md) · [Số đo FA–FC](../../reports/vee-001-l11-timeline.csv) · [T041–T056](../../specs/agent/001-agent-orchestration/context-v2/tasks.md). Nhánh `fix/agent-001-l11-latency` dựa trên `feature/agent-001-rag-pipeline` tại `bd9bf41`. Đợt thực nghiệm FA–FC dùng `911734e`, Gemini Embedding 2 và Gemini 3.5 Flash-Lite. Đã chốt 54/54, khớp 540 sự kiện RAG với 008. Precision và Recall từ chối cùng 26/27 (96,30%). P95 từ upload đến chốt 1,917 giây, 53/54 dưới 3 giây. Đúng 9/9 câu gần L11, 52/54 toàn đợt. Đạt ba ngưỡng trên tập mới, chưa qua RG08 do FA03 trả thẻ thiếu căn cứ.
+
+- [V9 sau chấm](../../reports/vee-001-l11-read-only.csv) sửa FA03 và FC01 ngoại tuyến. Không đổi 489 quyết định còn lại, giữ 12 lượt dự phòng. Tám đợt đầy đủ và năm đợt gián đoạn được báo riêng. Không phát lại. Đã khớp 7.500 lượt gửi, loại thêm 4.126 phương án chưa phát. Sổ L11 gồm dự phòng là 84.651 micro-USD. Quyền phát một đợt đã dùng hết.
+- Tính lại 20 CSV từ gốc kho bằng `python -B -m scripts.vee_l11_audit`. Thêm `--receipts` tại worktree có sổ riêng khi còn quyền. Bản xem chỉ đọc nằm ở `artifacts/vee-l11/Vee-L11.html` trong worktree Codex. Không đưa sổ, vector hay bản HTML cục bộ vào Git.
+- Đã kiểm tại máy 1.325 ca ngữ cảnh, 82 ca backend trên PostgreSQL 15, build và 23 ca frontend. Kiểm bảng tra cứu tại sáu độ rộng 320–1.440 px. Xem CI theo đúng SHA. Cần rà độc lập thay đổi danh sách kiểm thử theo D10 trước tích hợp. Chưa bật mặc định, chưa triển khai. Lần đánh giá mới cần quyền riêng, đặc biệt cho câu sau khi dừng, tải CPU cao và bộ kín hai người chấm của 007.
+
 ## 30/12/2026 · Vee V2 tra cứu Gemini trong hồ sơ mẫu
 
 [Hồ sơ L01–L18](../../reports/vee-001-rag-pipeline.md) · [CSV](../../reports/vee-001-rag-pipeline.csv) · `feature/agent-001-rag-pipeline` từ `fix/agent-007-screen-evidence` tại `c601b22`. Agent 001 T038–T040 và 008 T024–T025 đã nối trên localhost. 18/18 hồ sơ chốt, 17/18 đúng nhãn, P95 tra cứu 2,193 giây, upload đến chốt 4,117 giây. Precision từ chối 6/7, Recall 6/6. L11 qua khi kiểm lại bộ lọc ngoại tuyến. Chưa đạt 007, chưa bật cho người dùng, chưa merge.

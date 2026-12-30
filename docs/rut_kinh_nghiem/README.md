@@ -1,5 +1,11 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 30/12/2026 · Tra lịch sử khác yêu cầu mở lại
+
+[FA–FC](../../reports/vee-001-l11-latency.md) có đủ nguồn Dense trong cả 27 câu cần trả lời. Với 27 câu cần từ chối, Gemini trả rỗng đúng chín lần, lớp kiểm tại máy chặn thêm 17 lần. FA03 lọt qua vì thẻ chỉ vị trí khớp đối tượng nhưng không hướng dẫn mở lại. FC01 bị từ chối dù đúng mã vì cụm “tra ở đâu” được nhận khi gợi ý rồi lại bị tính vào tên bài lúc kiểm. Kiểm yêu cầu trên toàn câu, giữ dấu và đối chiếu cùng tiêu đề, đoạn nguồn, giai đoạn và mã đã được chọn. So sánh ngoại tuyến sau khi biết lỗi phải giữ nguyên đề xuất, quyền, dự phòng và tách hẳn khỏi số đo thật.
+
+Giữ hồ sơ đầu trong P95. FA01 hết 2,675 giây ngoài tra cứu khi CPU toàn máy trung bình 98,8%. Tách thời gian kiểm định dạng, worker và mạng, không suy nguyên nhân chỉ từ CPU. Kiểm ba định dạng độc lập, giới hạn luồng giải mã và chỉ dùng lại metadata sau khi xác minh tệp mẫu. Không dùng lại kết quả giải mã hoặc câu trả lời. Sổ giữ chỗ vẫn tính ba lượt 503 và một lượt chưa có biên nhận. Kiểm ngân sách trong unit test bằng dự phòng của chính bộ thử, gồm cả trường hợp thiếu một micro-USD và trường hợp vừa đủ.
+
 ## 30/12/2026 · Tách lỗi chọn nguồn, kiểm căn cứ và độ trễ
 
 [L11 trong lô L](../../reports/vee-001-rag-pipeline.md) bị từ chối dù Dense và Flash-Lite đều chọn đúng. Bỏ dấu quá sớm nối đuôi tên bài với cụm hỏi vị trí. Giữ dấu và ranh giới vế, chỉ đọc lại khi xác nhận được tên trong thẻ và câu chỉ hỏi nơi xem tên người mời. Đo lại bộ lọc trên vector cùng đề xuất đã lưu, giữ nguyên sai số chạy thật.

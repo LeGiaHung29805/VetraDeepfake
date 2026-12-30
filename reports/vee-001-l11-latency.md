@@ -1,8 +1,34 @@
 # Vee V2 · Kiểm nghiệm L11 từ upload đến chốt
 
-**30/12/2026 trên localhost** · **EA–EC chưa đạt điều kiện thăm dò**. P95 2,024 giây, Precision từ chối 90,00%, Recall 100,00%. 51/54 hồ sơ trả đúng nguồn hoặc từ chối đúng. 0 lượt dự phòng. Kết quả chỉ áp dụng cho bài chia sẻ màn hình tổng hợp. Bảy đợt hoàn tất được chấm riêng. Có năm đợt gián đoạn được báo riêng, gồm hai đợt dừng trước khi tải lên, hai đợt dừng sau nhóm đầu và một đợt dừng giữa nhóm thứ hai.
+**30/12/2026 trên localhost** · **FA–FC đạt ba ngưỡng, chưa đạt toàn bộ RG08**. P95 1,917 giây, Precision từ chối 96,30%, Recall 96,30%. 52/54 hồ sơ trả đúng nguồn hoặc từ chối đúng. 0 lượt dự phòng. Kết quả chỉ áp dụng cho bài chia sẻ màn hình tổng hợp. Đợt mới chốt đủ 54/54 hồ sơ và khớp 540 sự kiện RAG trên dashboard 008 cùng 162 biên nhận Gemini. Tám đợt hoàn tất được chấm riêng. Có năm đợt gián đoạn được báo riêng, gồm hai đợt dừng trước khi tải lên, hai đợt dừng sau nhóm đầu và một đợt dừng giữa nhóm thứ hai.
 
-[54 hồ sơ A–C](vee-001-l11-latency.csv) · [54 hồ sơ D–F](vee-001-l11-confirm.csv) · [54 hồ sơ G–I](vee-001-l11-validation.csv) · [54 hồ sơ U–W](vee-001-l11-locations.csv) · [54 hồ sơ X–Z](vee-001-l11-compact.csv) · [54 hồ sơ AA–AC](vee-001-l11-verified.csv) · [54 hồ sơ EA–EC](vee-001-l11-inviter.csv) · [Bộ đối chiếu chỉ đọc](../scripts/vee_l11_audit.py) · [RG06–RG08](../specs/agent/001-agent-orchestration/context-v2/contracts/rag-gemini.md)
+[54 hồ sơ A–C](vee-001-l11-latency.csv) · [54 hồ sơ D–F](vee-001-l11-confirm.csv) · [54 hồ sơ G–I](vee-001-l11-validation.csv) · [54 hồ sơ U–W](vee-001-l11-locations.csv) · [54 hồ sơ X–Z](vee-001-l11-compact.csv) · [54 hồ sơ AA–AC](vee-001-l11-verified.csv) · [54 hồ sơ EA–EC](vee-001-l11-inviter.csv) · [54 hồ sơ FA–FC](vee-001-l11-timeline.csv) · [Bộ đối chiếu chỉ đọc](../scripts/vee_l11_audit.py) · [RG06–RG08](../specs/agent/001-agent-orchestration/context-v2/contracts/rag-gemini.md)
+
+## So sánh trước và sau khi sửa câu hỏi về lịch sử
+
+| Tập | Khớp | Từ chối nhầm | Bỏ sót | Precision | Recall | P95 toàn luồng ms |
+|---|---:|---:|---:|---:|---:|---:|
+| EA–EC | 51/54 | 3 | 0 | 90,00% | 100,00% | 2.023,598 |
+| FA–FC | 52/54 | 1 | 1 | 96,30% | 96,30% | 1.916,546 |
+| Đã dừng · EA–EC | 15/18 | 3 | 0 | 75,00% | 100,00% | 2.252,418 |
+| Đã dừng · FA–FC | 16/18 | 1 | 1 | 88,89% | 88,89% | 1.853,456 |
+
+Khi kết thúc chia sẻ, người dùng vẫn có thể tra xem ai đã xem, cửa sổ đã chiếu hoặc mức loa đã phát. Đợt FA–FC làm rõ đây là thông tin lịch sử. Ánh xạ nguyên cụm vị trí với trường có đoạn nguồn hợp lệ. Khi khớp duy nhất, gửi gợi ý để Gemini kiểm lại, cho phép trả rỗng. Giữ nguyên câu gốc, giai đoạn, cả năm tiêu đề và kiểm tra mã sau khi nhận. Không điền mã nếu Gemini không chọn. Không thay đổi trạng thái P1 hay Rule. Chi phí riêng đợt FA–FC theo token là 0,0048779 USD, gồm lập chỉ mục.
+
+So với EA–EC, P95 gộp giảm 107,052 ms (5,29%). Precision từ chối tăng 6,30 điểm phần trăm và Recall giảm 3,70 điểm. Ở FA–FC, cả 36 câu trước khi chiếu hoặc đang chuẩn bị đều đúng. Trong riêng nhóm đã dừng, Precision và Recall đều là 8/9 (88,89%), chưa đạt hai mục tiêu chất lượng.
+
+Hai tập có câu hỏi, tiêu đề, độ dài thẻ và tải máy khác nhau. Thẻ mới dùng dòng đầu nêu đầy đủ trường, vị trí và giao diện. Dòng thứ hai nhắc vị trí ngắn gọn. Chưa thể gán chênh lệch cho riêng một thay đổi. Chỉ đo trên dữ liệu tổng hợp cùng một bài thực hành. Các hồ sơ sai hoặc dự phòng FA–FC gồm FA03, FC01.
+
+### Hai quyết định sai và cách khắc phục
+
+| Hồ sơ | Kết quả thật của V8 | Kiểm ngoại tuyến V9 trên đề xuất đã lưu |
+|---|---|---|
+| FA03 | Hỏi cách mở lại cửa sổ đã chiếu. Nguồn cho biết cửa sổ nằm ở đâu. Vee đã trả nguồn này dù thiếu hướng dẫn thao tác. | Từ chối thao tác không được nguồn hỗ trợ. Vẫn phân biệt “xem lại” và “mở lại”. |
+| FC01 | Hỏi danh sách người đã xem, kết thúc bằng “tra ở đâu nhỉ”. Gemini chọn đúng thẻ đầu tiên. Bộ kiểm nhầm chữ “tra” là một phần tên bài và từ chối. | Nhận đúng câu hỏi vị trí. Chỉ giữ chính thẻ người xem mà Gemini đã chọn và đã qua kiểm nguồn, giai đoạn, điểm và quyền. |
+
+[Hai thay đổi sau khi chấm](vee-001-l11-read-only.csv) là kết quả kiểm lại cục bộ, **không có lượt Gemini hay đo độ trễ mới**. Trên 491 hồ sơ, V8 và V9 khớp nhãn lần lượt 469 và 471, gồm cả 12 lượt dự phòng vẫn tính lỗi. Giữ nguyên 489 quyết định còn lại. Riêng 54 đề xuất FA–FC, bộ kiểm V9 khớp 54/54 sau khi đã biết lỗi. Kết quả thực nghiệm ở trên vẫn là 52/54. RG08 yêu cầu không trả bất kỳ nguồn thiếu căn cứ nào nên FA03 chặn nghiệm thu.
+
+Bảng ngoại tuyến lấy 383 dòng `decision` trong [lần kiểm đến DB05](vee-001-l11-guards.csv), cộng kết quả EA–EC và FA–FC cùng phiên bản bộ kiểm V8. Áp dụng đúng hai thay đổi theo mã hồ sơ để tái lập V9. Khi có sổ riêng, chương trình đối chiếu lại độc lập từ vector và đề xuất ban đầu. Không suy ra hiệu năng trên tập chưa gặp từ kết quả này.
 
 ## Số đo HTTPS có gọi Gemini thật
 
@@ -37,9 +63,14 @@
 | EB | 17/18 | 9/10 · 90,00% | 9/9 · 100,00% | 1.523,434 | 2.185,181 | 2.185,181 | 18/18 |
 | EC | 16/18 | 9/11 · 81,82% | 9/9 · 100,00% | 1.565,551 | 2.252,418 | 2.252,418 | 18/18 |
 | **Đợt EA–EC** | **51/54** | **27/30 · 90,00%** | **27/27 · 100,00%** | **1.623,437** | **2.023,598** | **2.252,418** | **54/54** |
+| FA | 17/18 | 8/8 · 100,00% | 8/9 · 88,89% | 1.547,967 | 3.991,469 | 3.991,469 | 17/18 |
+| FB | 18/18 | 9/9 · 100,00% | 9/9 · 100,00% | 1.526,599 | 1.900,878 | 1.900,878 | 18/18 |
+| FC | 17/18 | 9/10 · 90,00% | 9/9 · 100,00% | 1.485,964 | 1.916,546 | 1.916,546 | 18/18 |
+| **Đợt FA–FC** | **52/54** | **26/27 · 96,30%** | **26/27 · 96,30%** | **1.526,599** | **1.916,546** | **3.991,469** | **53/54** |
 
-- **So với [lô L](vee-001-rag-pipeline.md)**, P95 đợt EA–EC giảm 50,8%. Lô L có 18 ca, gồm sáu câu cần từ chối. Bảy đợt hoàn tất có 54 ca mỗi đợt, gồm 27 ca cần từ chối. Đây là so sánh mô tả trên các tập khác nhau. Thứ hạng P95 lấy theo `ceil(0,95 × n)`, tức hồ sơ thứ 18 khi n = 18 và thứ 52 khi n = 54. Tính lại trên thời gian từng hồ sơ, gồm cả hồ sơ đầu của từng nhóm.
-- Lớp dương là câu **cần từ chối**. Precision là số lượt từ chối đúng trên số lượt từ chối. Recall là số lượt từ chối đúng trên số câu phải từ chối. Khớp hoàn toàn đòi hỏi đúng tập nguồn hoặc từ chối đúng. Dự phòng, mất phản hồi, lỗi hay thiếu biên nhận không được tính là đúng. Ca trả nguồn sai chặn kết luận đạt.
+- **So với [lô L](vee-001-rag-pipeline.md)**, P95 đợt FA–FC giảm 53,4%. Lô L có 18 ca, gồm sáu câu cần từ chối. Tám đợt hoàn tất có 54 ca mỗi đợt, gồm 27 ca cần từ chối. Đây là so sánh mô tả trên các tập khác nhau. Thứ hạng P95 lấy theo `ceil(0,95 × n)`, tức hồ sơ thứ 18 khi n = 18 và thứ 52 khi n = 54. Tính lại trên thời gian từng hồ sơ, gồm cả hồ sơ đầu của từng nhóm.
+- Lớp dương là câu **cần từ chối**. Precision là số lượt từ chối đúng trên số lượt từ chối. Recall là số lượt từ chối đúng trên số câu phải từ chối. Khớp hoàn toàn đòi hỏi đúng tập nguồn hoặc từ chối đúng. Dự phòng, mất phản hồi, lỗi hay thiếu biên nhận không được tính là đúng. Ca trả nguồn sai chặn kết luận đạt RG08.
+
 Khoảng 95% lấy mẫu lại theo chín cụm giao diện, 10.000 lần mỗi đợt. Khoảng có hai đầu cùng 100% chỉ cho thấy trên mẫu hiện tại chưa quan sát sai số. Mỗi đợt có 27 câu cần từ chối nên chưa đủ chứng minh ngưỡng trên người dùng thật.
 
 - A–C có P95 2.143,340–2.562,467 ms · Precision 71,05–100,00% · Recall 100,00–100,00%.
@@ -49,6 +80,7 @@ Khoảng 95% lấy mẫu lại theo chín cụm giao diện, 10.000 lần mỗi 
 - X–Z có P95 2.800,052–3.299,801 ms · Precision 84,38–100,00% · Recall 100,00–100,00%.
 - AA–AC có P95 2.120,393–2.411,307 ms · Precision 83,33–100,00% · Recall 88,89–100,00%.
 - EA–EC có P95 1.881,134–2.252,418 ms · Precision 79,41–100,00% · Recall 100,00–100,00%.
+- FA–FC có P95 1.841,626–3.991,469 ms · Precision 89,66–100,00% · Recall 88,89–100,00%.
 
 ## Năm đợt gián đoạn, được giữ nguyên
 
@@ -87,6 +119,7 @@ Khoảng 95% lấy mẫu lại theo chín cụm giao diện, 10.000 lần mỗi 
 | X–Z · vị trí → kiểm cả tiêu đề trường giờ | 93,10% | 93,10% | 2 → 2 | 0 → 0 | không có |
 | AA–AC · xác minh động từ trong tiêu đề | 61,90% | 92,86% | 16 → 2 | 1 → 1 | AA01, AA04, AA06, AA08, AA13, AB02, AB05, AB06, AB09, AB11, AB14, AB16, AC04, AC07 |
 | EA–EC · phân biệt xem với sửa danh sách | 87,10% | 90,00% | 4 → 3 | 0 → 0 | EB06 |
+| FA–FC · kiểm bổ sung danh sách người xem | 100,00% | 96,30% | 0 → 1 | 1 → 1 | FC01 |
 
 Mỗi phép so cặp chỉ thay bộ kiểm tra cục bộ, giữ nguyên đề xuất thật, quyền, điểm Dense, thứ tự và thẻ. Gợi ý cho Gemini áp dụng theo đúng bản đã khóa của mỗi đợt. So cặp này không đo được riêng tác động của gợi ý hoặc chỉ dẫn. Cả hai cột được chấm ngoại tuyến sau khi nhận đủ biên nhận. H15 và U03 có đề xuất đến sau hạn nên chỉ có thể chấm bộ lọc ngoại tuyến. Trong số đo thật, các lượt đó là lỗi. Không gửi lại đề xuất cũ.
 
@@ -106,6 +139,7 @@ Mỗi phép so cặp chỉ thay bộ kiểm tra cục bộ, giữ nguyên đề 
 - **Sửa sau AA–AC** kiểm trường giờ theo đúng tiêu đề và trạng thái. Phân biệt “thấy” và “thay” trong yêu cầu về danh sách người xem. Giữ cách kiểm riêng cho câu ghép. Đối chiếu lại 341 đề xuất có biên nhận cho thấy chỉ AB10 và AC03 thay đổi, cả hai được sửa. AC10 vẫn không có mã, không tự điền. Số byte yêu cầu chọn thẻ trung bình giảm 7,30% trên cùng đề xuất. Hạ giới hạn JSON từ 64 xuống 32 token sau khi xác nhận mức sử dụng trước đó từ 4 đến 24 token. Không đổi năm nguồn, câu hỏi hay thời hạn.
 - **Sau BA** khôi phục trần 64 token. Hai lượt không hoàn tất có 16 và 17 token ra được ghi nhận, không đủ để xác định nguyên nhân duy nhất. Rút gọn cấu trúc JSON đầu vào, giữ đúng câu hỏi gốc, trạng thái, gợi ý và mã của năm tiêu đề đầy đủ. Không thay đổi bộ lọc của BA.
 - **EA–EC** có 9/9 câu gần L11 đúng. EB16 hỏi cửa sổ đã chiếu. EC05 hỏi nơi tra mức loa đã phát. EC18 hỏi nơi xem những người đã xem buổi chiếu. Cả ba câu đều ở giai đoạn đã dừng, Dense xếp nguồn đúng đầu tiên và đưa vào danh sách, Gemini trả mã rỗng. Bộ kiểm tại máy không được tự điền mã. Vẫn có đủ 54 lần chốt, 540 sự kiện 008 và 162 biên nhận. Không trả nguồn sai. Precision từ chối còn thiếu 5 điểm phần trăm.
+- **FA–FC** có 9/9 câu gần L11 đúng. Nguồn có mặt trong Dense top 5 ở 27/27 câu cần trả lời. Trong 18 hồ sơ đã dừng, đúng 16/18. FA03 trả thẻ xác định cửa sổ cho một yêu cầu mở lại. FC01 hỏi nơi tra người đã xem. Dense xếp đúng hạng đầu và Gemini chọn đúng, bộ kiểm tại máy vẫn từ chối vì tách sai đuôi “tra ở đâu nhỉ”. Không có lượt dự phòng.
 
 ### Nguồn và đề xuất Gemini
 
@@ -118,27 +152,31 @@ Mỗi phép so cặp chỉ thay bộ kiểm tra cục bộ, giữ nguyên đề 
 | X–Z | 27/27 | 26/27 | 15/27 | 41/54 | 52/54 |
 | AA–AC | 27/27 | 26/27 | 21/27 | 47/54 | 51/54 |
 | EA–EC | 27/27 | 24/27 | 17/27 | 41/54 | 51/54 |
+| FA–FC | 27/27 | 27/27 | 9/27 | 36/54 | 52/54 |
+
+Với FA–FC, Flash-Lite chọn đúng nguồn ở 27/27 câu có căn cứ. Tuy nhiên, trên 27 câu cần từ chối, số lần mô hình tự trả rỗng giảm từ 17 ở EA–EC xuống 9. Bộ kiểm của Vee chặn thêm 17 đề xuất, gồm 7 yêu cầu thao tác, 4 câu chỉ có căn cứ một phần, 4 câu chưa xác định đủ trường cần tra và 2 câu sai giai đoạn. Một đề xuất còn lọt qua là FA03. Vì vậy 96,30% là chỉ số của hệ thống có kiểm nguồn. Cần giữ bước kiểm này khi thay mô hình hoặc rút gọn chỉ dẫn.
 
 Flash-Lite chỉ chọn mã, Vee kiểm căn cứ và hiển thị nguyên đoạn được phép. Số đề xuất gồm cả những mã về muộn, không dùng cho người xem. Không suy rộng sang sinh tự do.
 
 ## Thời gian từng bước
 
-| Phép đo | X–Z P50 ms | X–Z P95 ms | AA–AC P50 ms | AA–AC P95 ms | EA–EC P50 ms | EA–EC P95 ms |
+| Phép đo | AA–AC P50 ms | AA–AC P95 ms | EA–EC P50 ms | EA–EC P95 ms | FA–FC P50 ms | FA–FC P95 ms |
 |---|---:|---:|---:|---:|---:|---:|
-| Chính sách lưu trữ và upload | 203,434 | 392,860 | 130,454 | 333,246 | 121,402 | 311,423 |
-| Mở phiên Vee | 29,013 | 51,192 | 19,629 | 33,484 | 17,806 | 27,847 |
-| Worker gồm giải mã | 188,015 | 563,452 | 139,398 | 201,596 | 134,534 | 196,169 |
-| Gắn kết quả và xác nhận Q15, Q11 | 103,676 | 188,994 | 73,590 | 94,994 | 67,800 | 78,774 |
-| Tra cứu trọn lượt từ phía khách | 1.592,661 | 2.012,610 | 1.424,580 | 1.782,717 | 1.202,965 | 1.641,122 |
-| Kiểm lại phiên và chốt | 38,987 | 74,415 | 29,606 | 33,745 | 26,312 | 29,995 |
-| Khoảng còn lại gồm ghi biên nhận HTTP | 6,018 | 10,073 | 4,521 | 6,107 | 4,104 | 4,920 |
-| Trong tra cứu · mạng nhúng câu | 482,664 | 868,718 | 439,341 | 827,625 | 437,657 | 521,731 |
-| Trong tra cứu · mạng chọn nguồn | 840,018 | 1.002,815 | 846,199 | 1.021,991 | 628,761 | 1.053,020 |
-| Trong tra cứu · bộ đo 008 phía máy chủ | 1.576,000 | 1.993,000 | 1.415,000 | 1.772,000 | 1.193,000 | 1.631,000 |
-| Từ trước upload đến sau chốt | 2.225,399 | 3.069,080 | 1.825,944 | 2.222,963 | 1.623,437 | 2.023,598 |
+| Chính sách lưu trữ và upload | 130,454 | 333,246 | 121,402 | 311,423 | 127,969 | 322,683 |
+| Mở phiên Vee | 19,629 | 33,484 | 17,806 | 27,847 | 19,353 | 30,310 |
+| Worker gồm giải mã | 139,398 | 201,596 | 134,534 | 196,169 | 140,217 | 221,680 |
+| Gắn kết quả và xác nhận Q15, Q11 | 73,590 | 94,994 | 67,800 | 78,774 | 75,076 | 112,743 |
+| Tra cứu trọn lượt từ phía khách | 1.424,580 | 1.782,717 | 1.202,965 | 1.641,122 | 1.113,988 | 1.490,914 |
+| Kiểm lại phiên và chốt | 29,606 | 33,745 | 26,312 | 29,995 | 28,366 | 34,820 |
+| Khoảng còn lại gồm ghi biên nhận HTTP | 4,521 | 6,107 | 4,104 | 4,920 | 4,423 | 6,891 |
+| Trong tra cứu · mạng nhúng câu | 439,341 | 827,625 | 437,657 | 521,731 | 402,223 | 484,804 |
+| Trong tra cứu · mạng chọn nguồn | 846,199 | 1.021,991 | 628,761 | 1.053,020 | 566,496 | 922,493 |
+| Trong tra cứu · bộ đo 008 phía máy chủ | 1.415,000 | 1.772,000 | 1.193,000 | 1.631,000 | 1.104,000 | 1.481,000 |
+| Từ trước upload đến sau chốt | 1.825,944 | 2.222,963 | 1.623,437 | 2.023,598 | 1.526,599 | 1.916,546 |
 
-Không cộng các phân vị thành phần. Các số đo mạng nằm trong bước tra cứu trừ phản hồi muộn. EA–EC không có hồ sơ nào từ 3 giây trở lên.
+Không cộng các phân vị thành phần. Các số đo mạng nằm trong bước tra cứu trừ phản hồi muộn. Hồ sơ FA–FC từ 3 giây trở lên gồm FA01.
 
+- **FA01** là hồ sơ duy nhất của FA–FC vượt ngưỡng. Trong 3.991,469 ms, phần tải lên và kiểm sẵn sàng tốn 1.666,685 ms, worker 653,210 ms, tra cứu 1.316,579 ms. Ngoài tra cứu đã hết 2.674,890 ms. CPU toàn máy trung bình 98,80% trong khoảng trace. Giữ nguyên lần đầu và không loại điểm chậm. P95 FA vượt ngưỡng dù P95 gộp đạt. Khoảng bootstrap 95% của P95 gộp còn chạm 3.991,469 ms, nên chưa thể khẳng định ổn định khi tải cao.
 - **H15** mất 3.199,188 ms đến chốt. Máy chủ trả dự phòng ở 2.763 ms, phía khách nhận ở 2.772,716 ms. Flash-Lite mất 4.483,236 ms ở lớp mạng, gồm 4.482,497 ms tới khi có tiêu đề phản hồi. Trace ghi `TIMEOUT` rồi `RAG_LATE` và vẫn khớp chi phí. Không đủ dữ liệu tách mạng khỏi thời gian xử lý tại Google.
 - **H18** mất 3.502,656 ms. Worker mất 991,268 ms, tải lên mất 354,667 ms và tra cứu mất 1.764,021 ms. Mẫu đo hai giây một lần trên toàn máy có lúc ghi 100% CPU. Đây là tương quan về thời điểm. Chưa thể quy cho riêng worker hay Gemini.
 - **U05, V08 và W01** lần lượt mất 862,574, 765,626 và 782,870 ms ở worker. W01 còn mất 1.149,551 ms khi tải lên và kiểm định dạng lần đầu. Cả ba đều dưới 1,8 giây ở bước tra cứu.
@@ -156,25 +194,26 @@ Không cộng các phân vị thành phần. Các số đo mạng nằm trong b�
 | X–Z | 52,0% | 12/54 | 1.212,216 | 2.012,610 | 3.069,080 |
 | AA–AC | 15,8% | 0/54 | 679,825 | 1.782,717 | 2.222,963 |
 | EA–EC | 6,7% | 0/54 | 650,155 | 1.641,122 | 2.023,598 |
+| FA–FC | 17,4% | 1/54 | 751,288 | 1.490,914 | 1.916,546 |
 
-Phân tích bổ sung trên bảy đợt, không dùng để chấm đạt. Nhóm CPU ≥ 90% có 54 hồ sơ · P95 3.502,656 ms · P95 ngoài tra cứu 1.738,635 ms. Nhóm còn lại có 324 hồ sơ · P95 2.413,664 ms · P95 ngoài tra cứu 899,664 ms. Phân nhóm sau đo có thể bị ảnh hưởng bởi chính thời gian xử lý hồ sơ.
+Phân tích bổ sung trên tám đợt, không dùng để chấm đạt. Nhóm CPU ≥ 90% có 55 hồ sơ · P95 3.822,540 ms · P95 ngoài tra cứu 1.747,056 ms. Nhóm còn lại có 377 hồ sơ · P95 2.409,820 ms · P95 ngoài tra cứu 887,205 ms. Phân nhóm sau đo có thể bị ảnh hưởng bởi chính thời gian xử lý hồ sơ.
 
 ### Kiểm tra nguyên nhân tại máy
 
 - [72 phép đo cục bộ](vee-001-l11-local.csv) dùng bốn tiến trình mới × sáu lượt cho mỗi cấu hình trên cùng video. Đo tổng trừ thời gian tra cứu của bộ thử. P95 còn lại lần lượt 1.454,813 ms ở mã cũ, 1.417,261 ms khi kiểm MP4, MOV và WebM đồng thời và 818,577 ms khi giới hạn thêm số luồng giải mã. Thời gian trung vị kiểm ba định dạng lúc đầu giảm từ 415,063 xuống 146,897 ms. Giữ khóa kiểm tra, đủ ba định dạng, thư mục riêng và hủy kết quả nếu bất kỳ kiểm tra nào lỗi.
-- [64 phép giải mã](vee-001-l11-decode.csv), 16 lượt mỗi cấu hình, thứ tự xáo với seed `301210`. P95 với 1, 2, 3, 4 luồng lần lượt là 328,841, 246,777, 189,975, 209,926 ms. Chọn tối đa ba luồng mỗi worker và giảm theo số CPU cùng số worker. Giữ kiểm lỗi và giải mã đủ tệp. Hai phép thử này **không phải số đo AI**.
-- Dùng lại kết nối TLS đã xác minh cho truy vấn nhúng và chọn thẻ trên cùng máy chủ Google. Trong đợt EA–EC có 54/54 lượt nhúng và 54/54 lượt chọn dùng lại kết nối. Không gửi song song, không thử lại và không dùng câu trả lời cũ làm kết quả mới.
+- [64 phép giải mã](vee-001-l11-decode.csv), 16 lượt mỗi cấu hình, thứ tự xáo với seed `301210`. P95 với 1, 2, 3, 4 luồng lần lượt là 328,841, 246,777, 189,975, 209,926 ms. Chọn tối đa ba luồng mỗi worker và giảm theo số CPU cùng số worker. Giữ kiểm lỗi và giải mã đủ tệp. Hai phép thử này chỉ đo xử lý cục bộ.
+- Dùng lại kết nối TLS đã xác minh cho truy vấn nhúng và chọn thẻ trên cùng máy chủ Google. Trong đợt FA–FC có 54/54 lượt nhúng và 54/54 lượt chọn dùng lại kết nối. Không gửi song song, không thử lại và không dùng câu trả lời cũ làm kết quả mới.
 - [72 lần kiểm tra bổ sung](vee-001-l11-filters.csv) dùng ba luồng giải mã, 24 lượt mỗi cấu hình, thứ tự ngẫu nhiên với seed `301215`. Giới hạn luồng bộ lọc hoặc giới hạn thêm luồng đầu ra cho P95 293,741 và 273,288 ms, cao hơn 264,651 ms mặc định. Không áp dụng hai tùy chỉnh này.
 - Từ U–W sang X–Z, giảm 45,9% token vào Flash-Lite bằng chỉ dẫn riêng cho bảng chia sẻ màn hình. Vẫn gửi đúng câu hỏi, năm thẻ và lược đồ chọn mã. Chênh lệch độ trễ giữa hai đợt còn chịu ảnh hưởng của tải máy, mạng và các câu hỏi khác nhau. P95 X–Z vẫn cao hơn ngưỡng 69,080 ms.
-- [72 phép đo metadata](vee-001-l11-metadata.csv) so 36 lượt gọi mới với 36 lượt có thể dùng lại metadata. Sáu đợt, mỗi đợt sáu cặp, ngẫu nhiên seed `30122616`. P95 của bước kiểm tệp giảm từ 126,192 xuống 110,828 ms khi tính cả lần đầu mỗi đợt và từ 126,192 xuống 32,149 ms ở các lượt sau. Mỗi lần kiểm đều băm lại tệp nhận lẫn tệp trong danh sách mẫu, kiểm giới hạn và kiểm công cụ. Chỉ lưu metadata đã kiểm, xóa đầu mỗi nhóm AA–AC. Ba nhóm AA–AC đều ghi một lượt kiểm mới và 17 lượt dùng lại metadata. EA–EC cũng có 3 lượt kiểm mới và 51 lượt dùng lại metadata. Giải mã bằng worker được giữ nguyên cho mọi hồ sơ.
+- [72 phép đo metadata](vee-001-l11-metadata.csv) so 36 lượt gọi mới với 36 lượt có thể dùng lại metadata. Sáu đợt, mỗi đợt sáu cặp, ngẫu nhiên seed `30122616`. P95 của bước kiểm tệp giảm từ 126,192 xuống 110,828 ms khi tính cả lần đầu mỗi đợt và từ 126,192 xuống 32,149 ms ở các lượt sau. Mỗi lần kiểm đều băm lại tệp nhận lẫn tệp trong danh sách mẫu, kiểm giới hạn và kiểm công cụ. Chỉ lưu metadata đã kiểm, xóa đầu mỗi nhóm AA–AC. Ba nhóm AA–AC đều ghi một lượt kiểm mới và 17 lượt dùng lại metadata. EA–EC cũng có 3 lượt kiểm mới và 51 lượt dùng lại metadata. FA–FC có 3 lượt kiểm mới và 51 lượt dùng lại metadata. Giải mã bằng worker được giữ nguyên cho mọi hồ sơ.
 
-- [576 phép đo khởi động bộ kiểm định dạng](vee-001-l11-probes.csv), sáu đợt, mỗi đợt 32 bộ ba theo thứ tự xáo trộn. Các seed 30122622–24 dùng luồng nhận đầu ra cho cả tiến trình. Các seed 30122625–27 chỉ đọc JSON của ffprobe. Trên ba đợt sau, phương án tạo ba tệp một lần, kiểm và giải mã riêng (`batch`) nhanh hơn `separate` ở 87/96 cặp, giảm P50 từ 158,805 xuống 137,300 ms và P95 từ 344,393 xuống 290,022 ms. P95 từng đợt từ 549,206 xuống 506,285 ms, 207,474 xuống 189,184 ms và 196,892 xuống 157,342 ms. Gộp luôn giải mã (`quiet`) có P95 340,646 ms. Chọn `batch` cho EA–EC. Đây là thời gian kiểm sẵn sàng trên tệp tự tạo, không phải P95 của người dùng.
+- [576 phép đo khởi động bộ kiểm định dạng](vee-001-l11-probes.csv), sáu đợt, mỗi đợt 32 bộ ba theo thứ tự xáo trộn. Các seed 30122622–24 dùng luồng nhận đầu ra cho cả tiến trình. Các seed 30122625–27 chỉ đọc JSON của ffprobe. Trên ba đợt sau, phương án tạo ba tệp một lần, kiểm và giải mã riêng (`batch`) nhanh hơn `separate` ở 87/96 cặp, giảm P50 từ 158,805 xuống 137,300 ms và P95 từ 344,393 xuống 290,022 ms. P95 từng đợt từ 549,206 xuống 506,285 ms, 207,474 xuống 189,184 ms và 196,892 xuống 157,342 ms. Gộp luôn giải mã (`quiet`) có P95 340,646 ms. Chọn `batch` cho EA–EC và FA–FC. Đây là thời gian kiểm sẵn sàng trên tệp tự tạo. P95 toàn luồng nằm ở bảng HTTPS.
 
 ## Phạm vi, chống lặp và chi phí
 
-Trong bảy đợt hoàn tất, mỗi nhóm có lược đồ PostgreSQL `vetra_test` mới, dịch vụ HTTPS loopback, chỉ mục 18 thẻ và 18 hồ sơ. Cùng tệp mẫu `01-voice.mp4`, FFmpeg giải mã thật. Tín hiệu P1 là mẫu. Hỏi Q15 cả khi đang chờ, gắn kết quả worker, xác nhận Q15 và Q11, kiểm R08/VERIFY, chủ hồ sơ chủ động tra cứu và chốt. Đo từ trước lấy chính sách lưu trữ đến sau nhận phản hồi chốt. Không tính khởi tạo dịch vụ, lập chỉ mục dùng chung, giãn lượt, thời gian người dùng suy nghĩ hay xem 008 sau chốt. Không thử tải đồng thời, video khác, mạng thiết bị, ML/DL, ASR/OCR hoặc triển khai.
+Trong tám đợt hoàn tất, mỗi nhóm có lược đồ PostgreSQL `vetra_test` mới, dịch vụ HTTPS loopback, chỉ mục 18 thẻ và 18 hồ sơ. Cùng tệp mẫu `01-voice.mp4`, FFmpeg giải mã thật. Tín hiệu P1 là mẫu. Hỏi Q15 cả khi đang chờ, gắn kết quả worker, xác nhận Q15 và Q11, kiểm R08/VERIFY, chủ hồ sơ chủ động tra cứu và chốt. Đo từ trước lấy chính sách lưu trữ đến sau nhận phản hồi chốt. Không tính khởi tạo dịch vụ, lập chỉ mục dùng chung, giãn lượt, thời gian người dùng suy nghĩ hay xem 008 sau chốt. Không thử tải đồng thời, video khác, mạng thiết bị, ML/DL, ASR/OCR hoặc triển khai.
 
-Riêng bảy đợt hoàn tất đã đối chiếu 378 phiên, 378 lần chốt và 3.780 sự kiện RAG với 008. Có 756 lượt gọi khi tra cứu và 378 lượt lập chỉ mục. Có 2 lượt dự phòng. Không lượt giả, không thất lạc biên nhận, không đổi hành động Rule hoặc kết quả kỹ thuật sau tra cứu. Nhãn do người soạn xác định trước, tách khỏi máy chủ tra cứu. Tập mới độc lập về giao diện, câu, thẻ và lượt gửi trong cùng bài kiểm. Chưa có hai người chấm độc lập và phân xử của Agent 007. Không bật mặc định hoặc coi là nghiệm thu phát hành.
+Riêng tám đợt hoàn tất đã đối chiếu 432 phiên, 432 lần chốt và 4.320 sự kiện RAG với 008. Có 864 lượt gọi khi tra cứu và 432 lượt lập chỉ mục. Có 2 lượt dự phòng. Không lượt giả, không thất lạc biên nhận, không đổi hành động Rule hoặc kết quả kỹ thuật sau tra cứu. Nhãn do người soạn xác định trước, tách khỏi máy chủ tra cứu. Tập mới độc lập về giao diện, câu, thẻ và lượt gửi trong cùng bài kiểm. Chưa có hai người chấm độc lập và phân xử của Agent 007. Không bật mặc định hoặc coi là nghiệm thu phát hành.
 
 | Đợt | Token lập chỉ mục | Token nhúng câu | Flash-Lite vào | Flash-Lite ra | USD gồm chỉ mục |
 |---|---:|---:|---:|---:|---:|
@@ -185,8 +224,9 @@ Riêng bảy đợt hoàn tất đã đối chiếu 378 phiên, 378 lần chốt
 | X–Z | 5914 | 2344 | 16261 | 626 | 0,0080949 |
 | AA–AC | 5364 | 2259 | 13619 | 561 | 0,0070128 |
 | EA–EC | 5228 | 2256 | 7820 | 501 | 0,0050953 |
+| FA–FC | 4311 | 2171 | 5130 | 817 | 0,0048779 |
 
-Bảy đợt hoàn tất dùng **0,0705411 USD** theo token. Tính thêm năm đợt gián đoạn với 0,0073972 USD có số token, tổng ước tính là **0,0779383 USD**, chưa gồm giá thực tế ba lượt lỗi 503 và một lượt nhúng quá hạn. Sau làm tròn từng lượt và giữ thêm 1.215 micro-USD cho bốn khoản chưa có số token, sổ ghi **0,079706 USD**. [Sổ theo nhóm](vee-001-l11-index.csv) ghi riêng cả nhóm chưa gửi. Với EA, EB, EC, thời gian từ lượt nhúng thẻ đầu đến biên nhận cuối lần lượt khoảng 44, 44, 44 giây, bao gồm giãn lượt. Sổ thời gian dùng độ phân giải một giây.
+Tám đợt hoàn tất dùng **0,0754190 USD** theo token. Tính thêm năm đợt gián đoạn với 0,0073972 USD có số token, tổng ước tính là **0,0828162 USD**, chưa gồm giá thực tế ba lượt lỗi 503 và một lượt nhúng quá hạn. Sau làm tròn từng lượt và giữ thêm 1.215 micro-USD cho bốn khoản chưa có số token, sổ ghi **0,084651 USD**. FA–FC chi 4.945 micro-USD sau khi làm tròn, không giữ thêm khoản chờ. Còn 35.349 micro-USD theo trần số học. Quyền phát một đợt đã dùng hết. [Sổ theo nhóm](vee-001-l11-index.csv) ghi riêng cả nhóm chưa gửi. Với FA, FB, FC, thời gian từ lượt nhúng thẻ đầu đến biên nhận cuối lần lượt khoảng 43, 44, 43 giây, bao gồm giãn lượt. Sổ thời gian dùng độ phân giải một giây.
 
 Đơn giá theo [bảng giá Google](https://aistudio.google.com/docs/pricing) với 0,20 USD mỗi triệu token nhúng, 0,30 USD mỗi triệu token văn bản đầu vào và 2,50 USD mỗi triệu token đầu ra. Sổ dự phòng làm tròn lên từng lượt. Số tiền ước tính có thể khác hóa đơn. Trần chung 0,12 USD. Gemini Embedding 2, 768 chiều, K2/Q1, Dense top 5 trong sáu thẻ đúng giai đoạn và Gemini 3.5 Flash-Lite `3.5-flash-lite-07-2026`.
 
@@ -204,12 +244,13 @@ Bảy đợt hoàn tất dùng **0,0705411 USD** theo token. Tính thêm năm đ
 | CA–CC | [c28498d](https://github.com/LeGiaHung29805/VetraDeepfake/commit/c28498d755a56c920bb36f0736191f2264f86e4a) | 30122620 | 7.094 / 5.625 | `249c8e77bcb3ab150573cce09f1131e7f05923e22479c13e30c707abde2029ce` |
 | DA–DC | [619b41d](https://github.com/LeGiaHung29805/VetraDeepfake/commit/619b41d76bbbca50d782ad64d7be14c8c0d18a16) | 30122621 | 7.095 / 5.679 | `ba6da215ffc006093bd36bfeedebfc826b621379246108a40073e688aa9e8410` |
 | EA–EC | [d6a561c](https://github.com/LeGiaHung29805/VetraDeepfake/commit/d6a561c90e530f4073b074fc8f019c692bd404a2) | 30122628 | 7.176 / 5.733 | `007ba160193ee5a523baf1c16e21e3fb14f403de1a5cea503ef7afcc0c851b58` |
+| FA–FC | [911734e](https://github.com/LeGiaHung29805/VetraDeepfake/commit/911734e0b6c10f19463a94ef12971c721f0adb3a) | 30122629 | 7.338 / 5.787 | `5e738d024465014f24dab8f824c883c6f4feca99ddd7d5cee1d4a1f1025f3f8d` |
 
-Mỗi đợt khóa 432 yêu cầu có thể phát trước khi gọi. Mỗi đợt hoàn tất gửi đúng 162 lượt riêng biệt. R–T gửi 4 lượt, J gửi 54 lượt, BA gửi 54 lượt, CA gửi 1 lượt và DA–DC gửi 81 lượt. D–F loại thêm 270 phương án chưa được chọn của A–C. G–I loại 540 phương án chưa chọn của hai đợt trước. U–W loại 810 phương án của cả ba đợt. X–Z loại 1.080 phương án của bốn đợt trước. R–T loại 1.350 phương án của năm đợt trước. J, K, N loại 1.778 phương án. AA–AC loại 2.156 phương án, gồm 428 của R–T và 378 của J, K, N. BA–BC loại 2.426 phương án. CA–CC loại 2.804, DA–DC loại 3.235 và EA–EC loại 3.586 phương án. Các chuỗi so trùng gồm cả ví dụ trong bộ kiểm thử cục bộ, không đồng nghĩa với số câu từng gửi Gemini.
+Mỗi đợt khóa 432 yêu cầu có thể phát trước khi gọi. Mỗi đợt hoàn tất gửi đúng 162 lượt riêng biệt. R–T gửi 4 lượt, J gửi 54 lượt, BA gửi 54 lượt, CA gửi 1 lượt và DA–DC gửi 81 lượt. D–F loại thêm 270 phương án chưa được chọn của A–C. G–I loại 540 phương án chưa chọn của hai đợt trước. U–W loại 810 phương án của cả ba đợt. X–Z loại 1.080 phương án của bốn đợt trước. R–T loại 1.350 phương án của năm đợt trước. J, K, N loại 1.778 phương án. AA–AC loại 2.156 phương án, gồm 428 của R–T và 378 của J, K, N. BA–BC loại 2.426 phương án. CA–CC loại 2.804, DA–DC loại 3.235 và EA–EC loại 3.586 phương án. FA–FC loại 3.856 phương án của các đợt trước. Các chuỗi so trùng gồm cả ví dụ trong bộ kiểm thử cục bộ, không đồng nghĩa với số câu từng gửi Gemini.
 
 DA–DC có hai lần chuẩn bị chưa phát đầu vào mô hình. Lần đầu trùng tên thư mục bảo lưu của 007 và bị chặn trước khi nhập khóa. Lần sau hết thời gian khi đọc thông tin mô hình. Đã khóa hai bản kê cũ, đối chiếu cả ba danh mục, nhãn và 432 phương án giữ nguyên. Bản chạy chỉ có một sổ gửi cho từng nhóm.
 
-Tính cả 5 đợt gián đoạn, đã đối chiếu 437 hồ sơ chốt và 4.366 sự kiện RAG trên 008, gồm cả 12 lượt dự phòng. Có 1.328 yêu cầu mô hình được ghi sổ, gồm 455 lượt nhúng thẻ, 437 lượt nhúng câu và 436 lượt chọn mã. Trong 455 lượt lập chỉ mục, có 453 lượt thành công. Mẫu DB05 thiếu biên nhận và không có lượt chọn mã.
+Tính cả năm đợt gián đoạn, đã đối chiếu 491 hồ sơ chốt và 4.906 sự kiện RAG trên 008, gồm cả 12 lần dùng dự phòng. Có 1.490 yêu cầu mô hình được ghi sổ, gồm 509 lượt nhúng thẻ, 491 lượt nhúng câu và 490 lượt chọn mã. Trong 509 lượt lập chỉ mục, có 507 lượt thành công. Sau FA–FC, đối chiếu các bản kê đã khóa và sổ gửi xác nhận tổng cộng 7.500 yêu cầu khác nhau, gồm 6.010 lượt có từ trước L11 và 1.490 lượt trong báo cáo này. Còn 4.126 phương án chưa gửi cũng bị loại khỏi lần lập kế hoạch sau. DB05 thiếu biên nhận và không có lượt chọn mã.
 
 ## Tính lại, không phát yêu cầu AI
 
@@ -220,4 +261,4 @@ python -B -m scripts.vee_l11_audit
 python -B -m scripts.vee_l11_audit --receipts
 ```
 
-Lệnh đầu xác minh SHA-256 của 18 CSV và tính lại các bảng. Lệnh thứ hai cần sổ riêng tại máy, đối chiếu thêm chi phí, phiên, trace, 008, nhãn, vector, gợi ý và nguồn. Trong các CSV từng đợt, cột `before_*` là so sánh ngoại tuyến, `decision` và `delivered_exact` là kết quả thật. Chi phí từng hồ sơ chia `tenths_micro_usd` cho 10.000.000, chưa gồm lập chỉ mục. Không ghi khóa, dữ liệu thô, nhãn riêng hoặc định danh thật vào Git.
+Lệnh đầu xác minh SHA-256 của 20 CSV và tính lại các bảng. Lệnh thứ hai cần sổ riêng tại máy và quyền đọc còn hiệu lực, đối chiếu thêm chi phí, phiên, trace, 008, nhãn, vector, gợi ý và nguồn. Bản đối chiếu ngoại tuyến dùng `v8_decision` và `v9_decision`. Trong các CSV từng đợt, cột `before_*` là so sánh ngoại tuyến, `decision` và `delivered_exact` là kết quả thật. Chi phí từng hồ sơ chia `tenths_micro_usd` cho 10.000.000, chưa gồm lập chỉ mục. Không ghi khóa, dữ liệu thô, nhãn riêng hoặc định danh thật vào Git.

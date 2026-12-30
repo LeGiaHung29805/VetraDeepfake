@@ -1,0 +1,3 @@
+case,proposal_size,expected_sources,v8_decision,v8_exact,v9_decision,v9_exact
+FA03,1,0,GROUNDED,0,ABSTAIN,1
+FC01,1,1,ABSTAIN,0,GROUNDED,1

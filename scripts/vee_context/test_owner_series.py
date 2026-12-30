@@ -40,12 +40,24 @@ def test_series_is_pinned_before_sending_and_never_reads_gold_live(
     series_input, monkeypatch
 ):
     root = series_input
+    # The synthetic history has no connection to real API spend. Exercise
+    # both sides of the cap using this test's own reservation, including a
+    # rejection by one micro-USD before the first manifest can be written.
+    maximum = sum(
+        plan.compile_plan(*plan.batch_inputs(root / wave))["reserved_max"]
+        for wave in series.WINDOWS
+    )
+    assert 0 < maximum < 120000
+    monkeypatch.setattr(series, "SPENT", 120000 - maximum + 1)
+    with pytest.raises(ValueError, match="SERIES_BUDGET"):
+        series.freeze_series()
+    assert not (root / "series.json").exists()
+    assert not list(root.glob("*/plan.json"))
+    monkeypatch.setattr(series, "SPENT", 120000 - maximum)
     series.freeze_series()
     top = read(root / "series.json")
     pin = digest(top)
-    assert (
-        top["budget"] == 120000 - series.SPENT and top["reserved_max"] <= top["budget"]
-    )
+    assert top["reserved_max"] == top["budget"] == maximum == 120000 - series.SPENT
     assert list(top["pins"]) == list(series.WINDOWS)
     with pytest.raises(ValueError, match="ALREADY_STARTED"):
         series.freeze_series()
@@ -221,3 +233,8 @@ def test_reserved_lab_folder_cannot_lock_new_plans(tmp_path, monkeypatch):
         series.verified(plan.owner_history.UNSENT_PIN)
     with pytest.raises(ValueError, match="CLOSED_COHORT"):
         series.verified(plan.owner_history.METADATA_ONLY_PIN)
+    for _, pin, _, _ in plan.owner_history.STUDIES:
+        with pytest.raises(ValueError, match="CLOSED_COHORT"):
+            series.verified(pin)
+        with pytest.raises(ValueError, match="CLOSED_COHORT"):
+            adapter.validate_release(pin)
