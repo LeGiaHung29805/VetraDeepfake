@@ -1,5 +1,14 @@
 # Tiếp tục train VetraDeepfake
 
+## 31/12/2026 · Agent 007, dự thảo Eval V2
+
+Nhánh `docs/agent-007-eval-v2` từ `fix/agent-001-l11-latency` tại `70bfa39`. [Ba quyết định và EV2-01–10](../../specs/agent/007-agent-evaluation/spec.md#eval-v2) · [H01–H16](../../specs/agent/007-agent-evaluation/quickstart.md#eval-v2) · [VT01–VT10](../../specs/agent/007-agent-evaluation/tasks.md#eval-v2). Chỉ bổ sung cách nghiệm thu trong 007. Giữ 2/12 ô gốc đã xong. Không sửa mã, tạo dữ liệu kín hay gửi AI.
+
+Kiểm `python -B scripts/reference.py` với 42 tệp gốc và `python -B specs/agent/validate_review.py` với 46 cặp schema, 1.471 dòng, 73 mã. Đối chiếu tại máy từ [CSV FA–FC](../../reports/vee-001-l11-timeline.csv) cho 26 TP, 1 FP, 1 FN, 26 TN, 36 đề xuất đúng, 52 lần giao đúng và P95 hạng 52 bằng 1.916,546 ms. V9 chưa có phép đo mới. M11 bản B đạt 18/18 tuần tự. Tải đồng thời là phép đo khác.
+
+Chờ chủ dự án duyệt trước triển khai và tích hợp. Sau duyệt bắt đầu phần cục bộ của VT01, VT02 và VT09. Quyền chạy FA–FC đã dùng hết. Không mở lại lô gián đoạn hay phát lại yêu cầu. Phép thử V9 mới cần cấp quyền và trần riêng. Nghiệm thu độc lập cần người giữ tập, hai người chấm và phân xử. Không đổi mặc định hoặc triển khai dịch vụ.
+
+
 ## 30/12/2026 · L11 và tra lịch sử chia sẻ màn hình
 
 [Báo cáo](../../reports/vee-001-l11-latency.md) · [Số đo FA–FC](../../reports/vee-001-l11-timeline.csv) · [T041–T056](../../specs/agent/001-agent-orchestration/context-v2/tasks.md). Nhánh `fix/agent-001-l11-latency` dựa trên `feature/agent-001-rag-pipeline` tại `bd9bf41`. Đợt thực nghiệm FA–FC dùng `911734e`, Gemini Embedding 2 và Gemini 3.5 Flash-Lite. Đã chốt 54/54, khớp 540 sự kiện RAG với 008. Precision và Recall từ chối cùng 26/27 (96,30%). P95 từ upload đến chốt 1,917 giây, 53/54 dưới 3 giây. Đúng 9/9 câu gần L11, 52/54 toàn đợt. Đạt ba ngưỡng trên tập mới, chưa qua RG08 do FA03 trả thẻ thiếu căn cứ.

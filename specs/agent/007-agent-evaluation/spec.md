@@ -1,5 +1,61 @@
 # Agent 007 · Đánh giá độc lập và điều kiện phát hành
 
+<a id="eval-v2"></a>
+
+## Eval V2 · Khi nào đủ bằng chứng để nâng Vee?
+
+**Dự thảo ngày 31/12/2026, chờ chủ dự án duyệt.** Đây là lần sửa thứ hai của cách đánh giá trong Agent 007. Vee V2 vẫn là Orchestrator đang dùng. V9 là bộ kiểm cục bộ sau khi Gemini chọn nguồn trong bài tập chia sẻ màn hình. V3 là nhánh EXPLAIN tùy chọn của ENG03, có phép thử riêng.
+
+[Ca để duyệt](quickstart.md#eval-v2) · [Thiết kế đo và cách tính](plan.md#eval-v2) · [Dữ liệu và bằng chứng](data-model.md#eval-v2) · [Thứ tự thực hiện](tasks.md#eval-v2)
+
+**Quyết định đề xuất** · Giữ V2 cục bộ cho hồ sơ người dùng. Làm trước bộ chấm, thử cặp hội thoại và kiểm căn cứ tại máy. Chỉ kiểm nghiệm V9 trực tuyến trên dữ liệu tổng hợp **mới** khi có quyền và hạn mức riêng. Quyết định thay bộ truy hồi, mở nhà cung cấp hoặc phát hành cần bằng chứng và quyết định riêng. Duyệt tài liệu này không cấp lượt API, quyền tuyển người, quyền xuất dữ liệu hay quyền triển khai.
+
+**Ba lựa chọn cần duyệt trong V2**
+
+1. Ưu tiên bộ chấm và ca đối chứng tại máy, sau đó mới thử V9 trên một đợt riêng gồm 54 hồ sơ. Xem [thiết kế thử V9](plan.md#v9).
+2. Để mở rộng sau V9, yêu cầu Precision và Recall từ chối đạt cả ở từng giai đoạn Q11. Với chín ca phải từ chối mỗi giai đoạn, điều này đòi đúng cả chín và không từ chối nhầm. Nếu chỉ đạt gộp, báo đúng kết quả RG08 và giữ phạm vi thử hiện tại.
+3. Đo lợi ích truy hồi bằng tỷ lệ câu còn **đủ ý và nguồn sau đóng gói**, so Hybrid RRF với bộ chọn 005 hiện tại. Top 5 chỉ giúp xác định nguồn bị mất ở bước nào.
+
+### Những điểm cần sửa sau L11
+
+| Bằng chứng đã có | Việc cần chứng minh tiếp |
+|---|---|
+| [FA–FC, V8 tại 911734e](../../../reports/vee-001-l11-latency.md) chốt 54/54, đúng 52/54, Precision và Recall từ chối 26/27, P95 1,917 giây. Chỉ 16/18 đúng sau khi dừng, cả hai tỷ lệ nhóm này 8/9. | Một ca chỉ có nguồn chỉ vị trí nhưng được dùng trả lời thao tác (FA03). Một ca hỏi vị trí bị từ chối nhầm (FC01). Kiểm kết quả theo giai đoạn và cả hai chiều sai. Một nguồn thiếu căn cứ chặn RG08 dù đủ ba ngưỡng số. |
+| [V9 tại 70bfa39](../../../reports/vee-001-l11-read-only.csv) khớp 54/54 khi dùng lại đề xuất sau khi biết hai lỗi. | Chỉ là hồi quy sau sửa. Cần tập chưa thấy, khóa mã trước, không dùng kết quả lưu để công bố độ trễ hay tỷ lệ đúng mới. |
+| [54 dòng gốc](../../../reports/vee-001-l11-timeline.csv) có đủ nguồn trong Top 5 ở 27/27 câu có đáp án, nhưng chỉ có 6 ứng viên mỗi giai đoạn. Đề xuất Gemini khớp 36/54. | Tách lỗi xếp hạng khỏi chọn nguồn, xét điều kiện và trình bày. Đo thêm trên kho có nhiều nguồn gần đúng và ca cần nhiều ý. Không thay embedding chỉ dựa trên lỗi của bước kiểm nguồn. |
+| [M11 bản B](../../../reports/vee-latency.md) đạt 18/18 phép so tuần tự. [CI tại 70bfa39](https://github.com/LeGiaHung29805/VetraDeepfake/actions/runs/52763316416/attempts/2) kiểm hồi quy phần mềm. | Kiểm tải đồng thời, thời gian tới màn hình, suy giảm khi thiếu dịch vụ và ích lợi với người đọc. CI xanh chưa đóng các mục này. |
+
+### Yêu cầu và tiêu chí nghiệm thu
+
+Mỗi dòng dưới đây có một đầu ra kiểm được và một gói việc cùng số trong [bảng thực hiện](tasks.md#eval-v2). Các ngưỡng kế thừa [C01–C05](../001-agent-orchestration/context-v2/spec.md#success-criteria), [RG01–08 của 001](../001-agent-orchestration/context-v2/contracts/rag-gemini.md), [EV-01–04](evaluation-review.md) và [M001–M007](../metrics.md). Phần ghi **đề xuất** chỉ áp dụng sau duyệt. Không sửa điểm hay điều kiện của đợt cũ.
+
+| Mã | Tình huống cần giải quyết | Điều kiện kiểm được |
+|---|---|---|
+| EV2-01 · P0 | Người giữ tập tạo bộ chuẩn tiếng Việt, tách nhãn và phân xử trước khi chạy. | Không giao nhóm hoặc lộ nhãn. 100% ca tính điểm có hai phiếu mù, phân xử khi cần, đúng quyền. Cohen κ bốn hành động trước phân xử ≥0,80. Thiếu biến thiên hoặc thiếu cỡ mẫu thì chưa kết luận. |
+| EV2-02 · P0 | QA phân biệt lỗi của bộ tìm, Gemini, V9 và giao diện. | Từ cùng dòng quyết định dựng lại được nguồn kỳ vọng, hạng, mã đề xuất, mã hiển thị, lý do và tầng sai đầu tiên. Bộ chấm phát hiện đầy đủ lỗi cố ý trong [ca kiểm](quickstart.md#eval-v2). Không tính lỗi dịch vụ thành từ chối đúng. |
+| EV2-03 · P0 | Người dùng hỏi nối tiếp, sửa hoặc rút một dữ kiện mà vẫn giữ các việc độc lập. | SC-001–005. Đề xuất đúng ≥95%, độ phủ đúng ≥90%, đúng cực tính ≥95%, khẳng định nhầm ≤2% riêng từng nhóm phủ định và trích dẫn. Cặp đúng cả bốn lượt ≥90%, đúng toàn hội thoại ≥85% trên tập độc lập. 100% ca bắt buộc đúng, không tự ghi hoặc phục hồi dữ kiện đã rút. |
+| EV2-04 · P0 | Người dùng nhận đúng chỉ dẫn theo ý định, việc, thời điểm và quyền. | 100% ý bắt buộc có nguồn phù hợp, 0 ý bịa hoặc gán sai thao tác, 0 rò khi rút quyền. Mỗi KB1–KB6 có cặp dương và âm cùng quyết định dùng lại thẻ, bổ sung có kiểm duyệt hoặc giữ dự phòng. |
+| EV2-05 · P0 | Chủ dự án cần biết V9 có khắc phục được cả hai loại lỗi trên ca mới. | Một đợt đủ 54/54 theo RG08, Precision từ chối ≥95%, Recall ≥90%, P95 toàn luồng <3.000 ms, 0 lỗi và 0 lần trả sai nguồn. **Đề xuất** yêu cầu thêm cả hai ngưỡng chất lượng cho từng giai đoạn Q11 trước khi mở rộng bài thử. |
+| EV2-06 · P1 | Nhóm KB chọn cấu hình tìm và chia đoạn có ích. | So ghép cặp trên cùng tập đủ quyền. Thẻ chính theo M005-01 đạt Precision ≥95%, Recall ≥90%. Chỉ thay cấu hình nếu cải thiện đáng tin trên phép so đã khóa, không mất ngoại lệ, không sinh lỗi trọng yếu và trong giới hạn chi phí, độ trễ. |
+| EV2-07 · P0 | Chủ hồ sơ cần PAUSE ngay và lời hướng dẫn an toàn khi dịch vụ lỗi. | 100% PAUSE bắt buộc đúng cơ hội đầu, cả khi P1 đang chờ. Không phụ thuộc mạng, không đổi P1 hay quyết định Rule do RAG hoặc Shadow. 100% dự phòng đúng khi còn quyền, 0 hiển thị khi mất quyền. |
+| EV2-08 · P1 | Operator phân biệt chậm ở upload, worker, AI, ghi trace hay hiển thị. | Tái lập thời gian từng hồ sơ và chi phí từ biên nhận. M11 tăng P95 ≤10% mỗi phép so. Đối chiếu toàn bộ bước dự kiến với 008, không mất hay nhân đôi lượt. Báo riêng tải 2/4 worker, sự cố và phục hồi. |
+| EV2-09 · P1 | Người duyệt thay đổi biết kết quả nào còn hiệu lực. | D10 đối chiếu đúng SHA, phạm vi, ca thiếu và bản kê. Mọi thay đổi prompt, model, kho, quyền, bộ kiểm hoặc cách chấm có phép kiểm tương ứng. CI dùng dữ liệu công khai, 0 lượt Gemini, 0 nhãn kín hoặc dữ liệu riêng trong artifact. |
+| EV2-10 · P1 | Người xem nêu được bước tiếp theo. Người duyệt biết có nên nâng phiên bản. | Đo trực tiếp theo M006-03, trung bình ≥4,3/5 và ≥90% nêu đúng bước. Tách người xem và người chấm. Báo đủ 73 mã cùng phần chưa đo. Đánh giá V3 chỉ khi được duyệt theo M007-01/02. |
+
+### Cách ra quyết định
+
+1. **Đúng chức năng** cần EV2-02/03/04/07 đạt trên các ca bắt buộc tại tầng thực sự chạy được và EV2-09 kiểm đúng bản. Tách HTTP, UI, luật và hợp đồng. Một ca chỉ kiểm bằng hợp đồng vẫn để mở phần HTTP/UI.
+2. **Qua bài thử Gemini** cần EV2-05 và đối soát EV2-08 của đúng đợt đó. Ghi riêng ba kết luận “đạt ba ngưỡng số”, “đạt RG08” và “đạt điều kiện mở rộng theo giai đoạn”. Cả ba đều thuộc phạm vi bài thử tổng hợp.
+3. **Đủ căn cứ đề nghị nâng bản** cần EV2-01, kết quả độc lập của từng thay đổi, các ngưỡng áp dụng trong EV2-03–10 và không có lỗi chặn. Thiếu bằng chứng thì giữ đường cục bộ. Không lấy tỷ lệ task đã tích, số lần chốt hay trung bình các chỉ số để suy ra mức sẵn sàng.
+4. Khi có sai quyền, P1 bị đối thoại sửa, PAUSE bị chậm do phụ thuộc, trích sai, hướng dẫn nguy hiểm hoặc dùng lời đã rút, khóa ứng viên và bảo toàn bằng chứng được phép. Tách lỗi để sửa trên dev. Sau khi xem đáp án, tập đó chỉ còn giá trị hồi quy. [Kế hoạch](plan.md#eval-v2) quy định cách xác nhận lại.
+
+**Giới hạn** · Giữ một Orchestrator V2, không thêm Supervisor, không đổi API công khai, luật 003, mặc định Gemini hoặc dashboard 008. ML/DL, ASR/OCR và deploy nằm ngoài lần duyệt. Khi có P1 thật, cần đợt riêng có quyền, khóa model, calibration, kênh thiếu và nhóm người/nguồn. Tỷ lệ trên dữ kiện mẫu không được chuyển sang kết quả nhận diện video.
+
+---
+
+Các phần sau giữ kết quả từng giai đoạn trước Eval V2. Khi đọc tiến độ, đối chiếu ngày, bản mã và phạm vi của từng phép đo.
+
+
 ## Đánh giá hướng dẫn V1
 
 **Đã triển khai phép thử giáo dục ngày 27/12/2026.** [Báo cáo và cách kiểm lại](../../../reports/vee-v1.md) · [Đối chiếu 94 câu](../../../reports/vee-v1-coverage.json) · [100 câu ngắn](../../../reports/vee-v1-short.json). Đây là bằng chứng phát triển cho 005–006. Không đóng M007-01–04, OR-T4 hay điều kiện phát hành.

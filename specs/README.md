@@ -1,5 +1,7 @@
 # Danh mục đặc tả
 
+**[Agent 007 · Eval V2, dự thảo chờ duyệt](agent/007-agent-evaluation/spec.md#eval-v2)** · [Hồ sơ mẫu và ca kiểm](agent/007-agent-evaluation/quickstart.md#eval-v2) · [Thứ tự thực hiện](agent/007-agent-evaluation/tasks.md#eval-v2).
+
 **[Vee V2 · Ngữ cảnh nhiều lượt](agent/001-agent-orchestration/context-v2/spec.md)** · [Thử sửa và rút trên localhost](agent/001-agent-orchestration/context-v2/quickstart.md) · [Thiết kế thử Gemini và RAG](agent/001-agent-orchestration/context-v2/contracts/rag-gemini.md).
 
 **[Vee V1 · kiểm nghiệm truy hồi](agent/007-agent-evaluation/spec.md#đánh-giá-hướng-dẫn-v1)** · [70 hướng dẫn, nguồn và kết quả](../reports/vee-v1.md). Thử tại máy, chưa gắn vào phiên hồ sơ.
@@ -33,7 +35,7 @@ Sau workspace/001 có thể làm song song frontend/001 bằng mẫu và trainin
 | 004 | [Ngân hàng câu hỏi xác minh](agent/004-agent-question-bank/spec.md) | [Plan](agent/004-agent-question-bank/plan.md) | [Tasks](agent/004-agent-question-bank/tasks.md) | [M004](agent/metric-review.md#m004) · 18 câu nền, khớp 33/33 quyết định ở bước đầu. Còn so QB-B, thử trình đọc màn hình và hội thoại tự nhiên. |
 | 005 | [Nguồn và thẻ tri thức](agent/005-agent-knowledge-base/spec.md) | [Plan](agent/005-agent-knowledge-base/plan.md) | [Tasks](agent/005-agent-knowledge-base/tasks.md) | [M005](agent/metric-review.md#m005) · Đã thử TEST_R8 và quyền mô phỏng cho K35/K39. Chưa đủ chứng từ phát hành thật. |
 | 006 | [Mẫu hội thoại và giải thích](agent/006-agent-response-templates/spec.md) | [Plan](agent/006-agent-response-templates/plan.md) | [Tasks](agent/006-agent-response-templates/tasks.md) | [M006](agent/metric-review.md#m006) · V2 và EXPLAIN giả lập đã có kiểm thử. Còn đo đọc hiểu, độ trễ giao diện và chi phí. |
-| 007 | [Đánh giá độc lập và cải tiến](agent/007-agent-evaluation/spec.md) | [Plan](agent/007-agent-evaluation/plan.md) | [Tasks](agent/007-agent-evaluation/tasks.md) | [M007](agent/metric-review.md#m007) · T007-4 đã xong trên mẫu. Tiếp theo khóa thiết kế và nhãn độc lập theo T007-1, T007-R8-1 và T007-R8-2. |
+| 007 | [Đánh giá độc lập và cải tiến](agent/007-agent-evaluation/spec.md) | [Plan](agent/007-agent-evaluation/plan.md) | [Tasks](agent/007-agent-evaluation/tasks.md) | [M007](agent/metric-review.md#m007) · T007-4 xong trên mẫu, T007-8 xong phần kiểm bảng điểm. [Eval V2](agent/007-agent-evaluation/spec.md#eval-v2) chờ duyệt. Tiếp theo khóa thiết kế và nhãn độc lập theo T007-1, T007-R8-1 và T007-R8-2. |
 | 008 | [Trace và giám sát Vee V2](agent/008-vee-monitoring/spec.md) | [Plan](agent/008-vee-monitoring/plan.md) | [Tasks](agent/008-vee-monitoring/tasks.md) | [Hồ sơ duyệt M01](agent/008-vee-monitoring/quickstart.md) · [Đã nối Backend 008 trên localhost](../reports/vee-monitoring.md) |
 
 [Tiến độ và bằng chứng 73 chỉ số](agent/metric-review.md) · [Bảng chỉ số Agent](agent/metrics.md) · [Nguồn tham khảo](agent/sources.md)

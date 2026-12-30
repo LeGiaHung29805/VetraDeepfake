@@ -1,6 +1,8 @@
 # Vee · Agent 001–008
 
-**[C01–C05 trong 001](001-agent-orchestration/context-v2/spec.md)** · P0 cho hồ sơ mẫu gồm bộ nhớ, hiểu tiếng Việt và sửa/rút. [Kiểm tra 12 cặp](001-agent-orchestration/context-v2/quickstart.md). C04–C05 còn mở.
+**[007 · Eval V2, dự thảo](007-agent-evaluation/spec.md#eval-v2)** · [Kiểm V9](007-agent-evaluation/plan.md#v9) · [Cách chấm](007-agent-evaluation/data-model.md#eval-v2) · [H01–H16](007-agent-evaluation/quickstart.md#eval-v2).
+
+**[C01–C05 trong 001](001-agent-orchestration/context-v2/spec.md)** · P0 cho hồ sơ mẫu gồm bộ nhớ, hiểu tiếng Việt và sửa/rút. [Kiểm tra 12 cặp](001-agent-orchestration/context-v2/quickstart.md). C04–C05 đã duyệt cho thử nghiệm riêng, phần nghiệm thu độc lập vẫn mở.
 
 **[V1 · kết quả và việc còn thiếu](007-agent-evaluation/spec.md#đánh-giá-hướng-dẫn-v1)** · [005 · cách tìm](005-agent-knowledge-base/spec.md#thư-viện-v1-và-kiểm-điều-kiện-truy-hồi) · [006 · điều kiện hiển thị](006-agent-response-templates/spec.md#chọn-hướng-dẫn-v1-có-nguồn) · [Bản thử và dữ liệu đối chiếu](../../reports/vee-v1.md).
 

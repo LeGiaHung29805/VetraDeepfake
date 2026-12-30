@@ -1,5 +1,12 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 31/12/2026 · Đánh giá Vee theo giai đoạn và theo nguồn
+
+Khi rà [Eval V2](../../specs/agent/007-agent-evaluation/spec.md#eval-v2), đếm lại [FA–FC](../../reports/vee-001-l11-timeline.csv) theo giai đoạn Q11. Cả hai lỗi rơi vào DONE. Điểm gộp 26/27 cho cả hai tỷ lệ từ chối dễ che 8/9 của nhóm này. Một lỗi bỏ sót trên chín ca đã dưới 90%, một từ chối thừa dù đúng đủ chín cũng chỉ đạt Precision 90%. Vì vậy đề xuất chấm riêng từng giai đoạn và công bố cỡ mẫu, giữ nguyên RG08 lịch sử.
+
+Khi kiểm [hợp đồng chấm](../../specs/agent/007-agent-evaluation/data-model.md#eval-v2), đối chiếu lớp từ chối với tập mã đã giao. TN về quyết định trả lời vẫn có thể sai nguồn. FALLBACK ở ca cần từ chối vừa là lỗi dịch vụ vừa là FN. Không cộng hai lần vào số hồ sơ. Kết quả sau sửa trên cùng đề xuất chỉ là đối chiếu ngoại tuyến, không tạo thêm quan sát thời gian.
+
+
 ## 30/12/2026 · Tra lịch sử khác yêu cầu mở lại
 
 [FA–FC](../../reports/vee-001-l11-latency.md) có đủ nguồn Dense trong cả 27 câu cần trả lời. Với 27 câu cần từ chối, Gemini trả rỗng đúng chín lần, lớp kiểm tại máy chặn thêm 17 lần. FA03 lọt qua vì thẻ chỉ vị trí khớp đối tượng nhưng không hướng dẫn mở lại. FC01 bị từ chối dù đúng mã vì cụm “tra ở đâu” được nhận khi gợi ý rồi lại bị tính vào tên bài lúc kiểm. Kiểm yêu cầu trên toàn câu, giữ dấu và đối chiếu cùng tiêu đề, đoạn nguồn, giai đoạn và mã đã được chọn. So sánh ngoại tuyến sau khi biết lỗi phải giữ nguyên đề xuất, quyền, dự phòng và tách hẳn khỏi số đo thật.
