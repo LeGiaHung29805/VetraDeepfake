@@ -12,7 +12,7 @@ from backend.app.vee.api_models import VeeRagSource
 from backend.app.vee.gemini import ContextGemini, ProviderError
 from backend.app.vee.rag_lookup import Evidence
 
-from . import owner_history, owner_location
+from . import owner_fields, owner_history
 from .evidence007 import gate, study
 from .evidence007.audit import MODEL_METADATA
 from .evidence007.engine import Runner
@@ -134,9 +134,9 @@ class SourceIndex(Runner):
 class Observed(Runner):
     """Reuse the same sealed Dense, selection and citation gates as 007."""
 
-    selection_message = staticmethod(owner_location.lookup_message)
-    check_selection = staticmethod(owner_location.attested)
-    comparison_key = "filter_verified"
+    selection_message = staticmethod(owner_fields.message)
+    check_selection = staticmethod(owner_fields.checked)
+    comparison_key = "filter_attested"
 
     def __init__(self, provider, book, live, trace):
         super().__init__(

@@ -216,3 +216,11 @@ J đã chốt đủ 18 hồ sơ. Năm lượt quá hạn và một lần Flash-L
 Chấp nhận thêm các động từ thủ công trong tiêu đề đã đối chiếu. Phải khớp tên có dấu trên ít nhất ba trường được phép gồm người mời, khớp phương pháp khi hỏi bên mời, đúng loại cửa sổ và trạng thái. Không rút gọn câu hỏi, thay thẻ do Gemini đề xuất hoặc bỏ yêu cầu phụ. Rút ngắn chỉ dẫn, giữ trần 64 token trả về, năm thẻ, 768 chiều, quyền, thời hạn và kiểm trích dẫn.
 
 Đợt AA–AC tại `artifacts/vee-bridge001/attested`, seed `30122618`, ba nhóm theo RG06–RG08 gồm chín giao diện mới. Khóa trước 54 câu và 54 thẻ, loại 6.878 lượt đã phát, 2.156 phương án chưa dùng và 5.517 chuỗi so trùng. Trừ 62.358 micro-USD gồm hai khoản giữ chỗ chưa rõ chi phí. Dự phòng thêm tối đa 53.679 micro-USD dưới mức còn lại 57.642 micro-USD. Không thay thế R–T hay J, K, N bằng nhóm mới. Dùng lại đúng cách đo từ hồ sơ đầu và báo cả tải máy.
+
+### Phân biệt xem và sửa danh sách, kiểm nghiệm BA–BC
+
+AA–AC đạt thời gian và Recall, thiếu Precision. Sau AB10 kiểm tên hoạt động có dấu ở thẻ thời gian và loại dấu hiệu giao diện lẫn trong tên. Sau AC03 và AC10 tách yêu cầu đọc danh sách người xem với thay, xóa hay cập nhật. Không cho phép áp thẻ của bài khác. Câu ghép tiếp tục cần đủ nguồn. Khi không có mã do Gemini chọn, Vee không tự điền.
+
+Chỉ trong bộ thực hành này, giới hạn phản hồi JSON chọn thẻ ở 32 token. Trong 341 lượt đã có số đo, mức cao nhất là 24. Giữ nguyên lược đồ, năm thẻ, câu hỏi, giới hạn thời gian, thẩm quyền và cách tính giá. Dự phòng đủ 32 token ra mỗi lượt cộng số byte yêu cầu và 256 token đệm đầu vào. Nếu bị cắt hoặc không hợp lệ, dùng dự phòng và tính lỗi.
+
+Khóa BA–BC tại `artifacts/vee-bridge001/fields`, seed `30122619`. Giữ RG06–RG08 trên 54 hồ sơ mới gồm chín giao diện, 27 câu cần từ chối và chín câu gần L11. Loại 7.040 lượt đã phát, 2.426 phương án chưa gửi và 5.571 chuỗi so trùng. Dự phòng tối đa 48.075 micro-USD trong 50.563 micro-USD còn lại. Không dùng lại lượt cũ, không bỏ lỗi hoặc thay nhóm.
