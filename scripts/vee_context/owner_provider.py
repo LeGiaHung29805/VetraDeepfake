@@ -52,9 +52,8 @@ REASONS = {
 
 
 def validate_release(pin):
-    require(
-        pin not in {CLOSED_PIN, *(s[1] for s in owner_history.STUDIES)}, "CLOSED_COHORT"
-    )
+    require(pin != CLOSED_PIN, "CLOSED_COHORT")
+    owner_history.ensure_open(pin)
     study.permit(ARCHIVE, "local")
     require(
         not os.getenv("CI")

@@ -5,14 +5,14 @@ independent durable outboxes. Only freeze_series reads the sealed labels.
 """
 
 from .latency.report import receipts
-from .owner_history import COMPACT_SEAL, SPENT
+from .owner_history import SPENT, STOPPED_SEAL, ensure_open
 from .owner_plan import LIMITS, NEXT, Catalog, batch_inputs, compile_plan
 from .pairs import check_groups, digest, exclusive, fingerprint, read, require
 
-WINDOWS = ("r", "s", "t")
+WINDOWS = ("j", "k", "n")
 PROTOCOL = {
-    "seed": 30122616,
-    "parent": COMPACT_SEAL,
+    "seed": 30122617,
+    "parent": STOPPED_SEAL,
     "thresholds": {
         "pipeline_p95_ms_lt": 3000,
         "precision_min": 0.95,
@@ -101,6 +101,7 @@ def freeze_series():
 
 
 def verified(pin):
+    ensure_open(pin)
     top = read(NEXT / "series.json")
     require(pin == digest(top) and not (NEXT / "plan.json").exists(), "SERIES_CHANGED")
     plans = [read(NEXT / name / "plan.json") for name in WINDOWS]

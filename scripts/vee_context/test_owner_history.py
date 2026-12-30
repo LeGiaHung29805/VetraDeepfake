@@ -11,7 +11,12 @@ def test_closed_study_cannot_access_network_or_credentials(monkeypatch):
     monkeypatch.setattr(
         owner_provider, "read", lambda p: pytest.fail("opened closed study")
     )
+    monkeypatch.setattr(
+        owner_series, "read", lambda p: pytest.fail("reopened closed series")
+    )
     for _, pin, _, groups in owner_history.STUDIES:
+        with pytest.raises(ValueError, match="CLOSED_COHORT"):
+            owner_series.verified(pin)
         with pytest.raises(ValueError, match="CLOSED_COHORT"):
             owner_provider.GeminiOwner(pin)
         with pytest.raises(ValueError, match="CLOSED_COHORT"):
@@ -83,3 +88,72 @@ def test_forbidden_variants_new_case_and_history_integrity(tmp_path, monkeypatch
     ledger["b"][0]["paid"] = None
     with pytest.raises(ValueError, match="PARENT_INCOMPLETE"):
         extend("Azalea")
+
+
+def test_interrupted_index_blocks_all_three_windows_and_retains_hold(
+    tmp_path, monkeypatch
+):
+    pins = {}
+    ledgers = []
+    for i, (wave, topic) in enumerate(
+        zip(("r", "s", "t"), ("Reed", "Sage", "Timber"), strict=True)
+    ):
+        data = source(topic)
+        keys = [digest([wave, j]) for j in range(144)]
+        plan = {
+            "run": wave,
+            "catalog": digest(data),
+            "allow": {"test": dict.fromkeys(keys, 1)},
+        }
+        exclusive(tmp_path / wave / "plan.json", plan)
+        exclusive(tmp_path / wave / "catalog.json", data)
+        pins[wave] = digest(plan)
+        if not i:
+            ledgers = [
+                {"step": "EMB", "state": "SUCCEEDED", "wire": k, "paid": 2}
+                for k in keys[:3]
+            ]
+            ledgers.append(
+                {
+                    "step": "EMB",
+                    "state": "REJECTED",
+                    "wire": keys[3],
+                    "paid": None,
+                    "hold": 7,
+                    "data": {"error": "HTTP_503"},
+                }
+            )
+    top = {"pins": pins}
+    pin = digest(top)
+    started = {"pin": pins["r"]}
+    exclusive(tmp_path / "series.json", top)
+    exclusive(tmp_path / "started.json", {"pin": pin})
+    exclusive(tmp_path / "r" / "started.json", started)
+    seal = digest({"pin": pin, "started": started, "ledger": ledgers})
+    monkeypatch.setattr(
+        owner_history,
+        "receipts",
+        lambda p, w: ledgers if w == "r" else pytest.fail("untouched"),
+    )
+    monkeypatch.setattr(owner_history, "STOPPED_PIN", pin)
+    monkeypatch.setattr(owner_history, "STUDIES", ((".", pin, seal, ("r", "s", "t")),))
+    monkeypatch.setattr(owner_history, "SPENT", 13)
+
+    def exclude(topic):
+        data = source(topic)
+        catalog = owner_plan.Catalog(data, expected=digest(data))
+        return owner_history.extend(tmp_path, catalog, set(), {"previous_texts": 0})
+
+    blocked, info = exclude("Marigold")
+    assert len(blocked) == 432 and info["count"] == 4
+    assert info["spent"] == 13 and info["excluded_variants"] == 428
+    assert info["previous_texts"] == 54 and digest(["t", 143]) in blocked
+    with pytest.raises(ValueError, match="SOURCE_REUSE"):
+        exclude("Timber")
+    ledgers[-1]["paid"] = 0
+    with pytest.raises(ValueError, match="STOPPED_CHANGED"):
+        exclude("Marigold")
+    ledgers[-1]["paid"] = None
+    exclusive(tmp_path / "s" / "started.json", {"pin": pins["s"]})
+    with pytest.raises(ValueError, match="STOPPED_CHANGED"):
+        exclude("Marigold")

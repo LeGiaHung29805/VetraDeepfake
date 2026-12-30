@@ -5,7 +5,8 @@ from .pairs import check_groups, digest, fingerprint, read, require
 
 MANIFEST = "c751e320f905aa05d36210a8a814653511d426b864ab74e64dfcbff412fbb5da"
 CLOSURE = "cda7933a134ee221be001f2d5e00db52a1e8dbcf03e75205e9fd786ddf7f06e4"
-SPENT = 58772  # Per-call rounding in the durable ledger, micro-USD.
+# Per-call rounding, including the entire hold on the rejected embedding.
+SPENT = 59002
 RELEASES = ("a", "b", "c")
 CONFIRM_GROUPS = ("d", "e", "f")
 CONFIRM_PIN = "5b662db1552eb818bf56a8a0de40249453a92dbad279ecc19f416b78490c0dae"
@@ -19,13 +20,70 @@ LOCATION_SEAL = "abc5a2e76356b8065f0749c417845e6f36cb78524e796d7fb95991edcd74493
 COMPACT_GROUPS = ("x", "y", "z")
 COMPACT_PIN = "3a92dd28766a13f8517a609ef597d39441b45349469db517e206c1fc7970349d"
 COMPACT_SEAL = "14a7839f55da0cf03a9ce916306b46527c179dd97298800648d7bb7162e5b8ac"
+STOPPED_PIN = "6d6acc7ccb96985416e67e0b89c3e0b62e823c0af3c63a13c99cda0234166d16"
+STOPPED_SEAL = "568f8bd8b9e288e74945400627ef4a03fe8e22175d7f5466b11899aabaa1d043"
+STOPPED = ("verified", STOPPED_PIN, STOPPED_SEAL, ("r", "s", "t"))
 STUDIES = (
     ("next", MANIFEST, CLOSURE, RELEASES),
     ("confirmation", CONFIRM_PIN, CONFIRM_SEAL, CONFIRM_GROUPS),
     ("validation", VALIDATION_PIN, VALIDATION_SEAL, VALIDATION_GROUPS),
     ("locations", LOCATION_PIN, LOCATION_SEAL, LOCATION_GROUPS),
     ("compact", COMPACT_PIN, COMPACT_SEAL, COMPACT_GROUPS),
+    STOPPED,
 )
+
+
+def ensure_open(pin):
+    require(all(pin != study[1] for study in STUDIES), "CLOSED_COHORT")
+
+
+def _stopped(root, pin, seal_hash, groups):
+    """Quarantine R–T intact, including every unsent plan and alternate wire."""
+    from .owner_plan import Catalog
+
+    top = read(root / "series.json")
+    require(
+        digest(top) == pin
+        and read(root / "started.json") == {"pin": pin}
+        and not (root / "closed.json").exists(),
+        "STOPPED_CHANGED",
+    )
+    for i, wave in enumerate(groups):
+        folder = root / wave
+        plan = read(folder / "plan.json")
+        require(
+            digest(plan) == top["pins"][wave]
+            and not (folder / "closed.json").exists()
+            and not (folder / "cases").exists(),
+            "STOPPED_CHANGED",
+        )
+        ledger = []
+        if i == 0:
+            started = read(folder / "started.json")
+            ledger = receipts(folder, plan["run"])
+            require(
+                started["pin"] == top["pins"][wave]
+                and digest({"pin": pin, "started": started, "ledger": ledger})
+                == seal_hash
+                and [r["state"] for r in ledger] == ["SUCCEEDED"] * 3 + ["REJECTED"]
+                and all(r["step"] == "EMB" for r in ledger)
+                and all(r["paid"] is not None for r in ledger[:3])
+                and ledger[-1]["data"]["error"] == "HTTP_503"
+                and ledger[-1]["paid"] is None
+                and ledger[-1]["hold"] > 0,
+                "STOPPED_CHANGED",
+            )
+        else:
+            require(
+                not (folder / "started.json").exists()
+                and not (folder / "outbox.sqlite3").exists(),
+                "STOPPED_CHANGED",
+            )
+        yield (
+            Catalog(read(folder / "catalog.json"), expected=plan["catalog"]),
+            plan,
+            ledger,
+        )
 
 
 def _archive(root, pin, seal_hash, groups):
@@ -78,9 +136,15 @@ def extend(root, catalog, previous, history):
     wires = set(previous)
     reserved = set()
     spent = 0
+    sent_count = 0
     for name, pin, seal, groups in STUDIES:
-        for old, plan, ledger in _archive(root / name, pin, seal, groups):
-            spent += sum(r["paid"] for r in ledger)
+        interrupted = pin == STOPPED_PIN
+        fetch = _stopped if interrupted else _archive
+        sent_count += 4 if interrupted else 162
+        for old, plan, ledger in fetch(root / name, pin, seal, groups):
+            spent += sum(
+                r["paid"] if r["paid"] is not None else r["hold"] for r in ledger
+            )
             wires.update(r["wire"] for r in ledger)
             reserved.update(w for opts in plan["allow"].values() for w in opts)
             interfaces.update(fingerprint(v) for v in old.interfaces.values())
@@ -89,7 +153,7 @@ def extend(root, catalog, previous, history):
             texts.extend(q.probe for q in old.questions)
             codes.update(q.ref for q in old.questions)
     require(
-        len(wires) == len(previous) + 162 * len(STUDIES)
+        len(wires) == len(previous) + sent_count
         and len(reserved) == 432 * len(STUDIES)
         and spent == SPENT,
         "PARENT_CHANGED",
