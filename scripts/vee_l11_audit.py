@@ -43,6 +43,7 @@ class Study:
     checksum: str
     index_tokens: int
     activity: bool = False
+    containers: bool = False
 
 
 FIRST = Study(NEXT, MANIFEST, CLOSURE, WINDOWS, 30122611, OUTPUT, CSV_SHA, 6306)
@@ -57,13 +58,34 @@ CONFIRM = Study(
     6640,
     True,
 )
+VALIDATION = Study(
+    owner_plan.NEXT,
+    "1b237ce0dbe10dc2df00b0e3e5a248b1a901d77526d3c235169d498dc7e49d5b",
+    "dd68f6d9284ac9a1e91066acd28304e5a726f7b721276697050b582765f80cb1",
+    ("g", "h", "i"),
+    30122613,
+    Path("reports/vee-001-l11-validation.csv"),
+    "7a5dce3bdf58630317c1f296ffca8b7344c7d47296d5f3326f109679bcb58721",
+    6438,
+    True,
+    True,
+)
 
 
-def details(item, dense, proposal, case, calls, changed, *, activity):
+def name_boundary(probe):
+    """Registered single location of an inviter's name, independent of labels."""
+    return bool(
+        re.search(r"\b(?:đá|đa|dạ), xem (?:(?:họ|lại) )?tên (?:ở|tại|trong)\b", probe)
+    )
+
+
+def details(item, dense, proposal, case, calls, changed, *, activity, containers):
     # L11 added a single branch after WRONG_STAGE in 1ea6937. For every
     # other reason, the final verdict in that revision and L11 is identical.
     prior, l11 = screen_context.checked(item, dense, proposal)
-    if activity:
+    if containers:
+        _, before = owner_reading.checked(item, dense, proposal)
+    elif activity:
         before = l11
     else:
         before = prior if prior.reason == "WRONG_STAGE" else l11
@@ -81,7 +103,7 @@ def details(item, dense, proposal, case, calls, changed, *, activity):
         require(
             {refs[k] for k in case["sources"]} == set(changed.topics), "DECISION_DRIFT"
         )
-    target = bool(re.search(r"\b(?:đá|đa|dạ), xem\b", item.row.probe))
+    target = name_boundary(item.row.probe)
     parts = case["parts"]
     require(
         set(parts) == set(PARTS) and all(0 < t < 60000 for t in parts.values()),
@@ -136,8 +158,15 @@ def windows(study=FIRST):
         )
         part, index_fee = owner.reconcile(
             proof,
-            details=partial(details, activity=study.activity),
-            selection=owner_reading.checked if study.activity else None,
+            details=partial(
+                details, activity=study.activity, containers=study.containers
+            ),
+            selection=owner_reading.current
+            if study.containers
+            else owner_reading.checked
+            if study.activity
+            else None,
+            comparison_key="filter_activity" if study.containers else "filter_l11",
         )
         report = read(root / "overview.json")
         trace_ids.update(r["trace_id"] for r in report["case_traces"])
@@ -270,7 +299,12 @@ def summary(rows, study=FIRST):
             sum(int(r["delivered_exact"]) for r in batch),
         )
     print(
-        "L11 offline" if study.activity else "pre-L11 offline", score(rows, prior=True)
+        "activity offline"
+        if study.containers
+        else "L11 offline"
+        if study.activity
+        else "pre-L11 offline",
+        score(rows, prior=True),
     )
     print(
         "paired changes",
@@ -393,7 +427,7 @@ def main():
     )
     args = parser.parse_args()
     diagnostics()
-    for study in (FIRST, CONFIRM):
+    for study in (FIRST, CONFIRM, VALIDATION):
         text = study.csv_file.read_text(encoding="utf8")
         require(
             sha256(text.encode("utf8")).hexdigest() == study.checksum,

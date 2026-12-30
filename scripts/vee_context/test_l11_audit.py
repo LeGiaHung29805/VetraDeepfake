@@ -51,3 +51,39 @@ def test_wrong_source_blocks_success_even_when_refusal_metrics_pass():
         row.update(decision="ABSTAIN", delivered_exact=0)
     assert audit.score(sample)["precision"] == 93.1034
     assert not audit.passes(sample)
+
+
+def test_late_selection_needs_both_timeout_steps_and_no_display():
+    def event(phase, reason, sources=None):
+        return {
+            "context": {"rag": {"phase": phase, "sources": sources}},
+            "reason": reason,
+        }
+
+    case = {"status": "FALLBACK", "reason": "TIMEOUT", "sources": []}
+    prefix = [
+        event(x, "") for x in ["GATE", "EMBED", "EMBED", "EMBED", "DENSE", "SELECT", "SELECT"]
+    ]
+    late = event("SELECT", "RAG_LATE")
+    decision = [event("EVIDENCE", "TIMEOUT", 0), event("RESPONSE", "TIMEOUT", 0)]
+    steps = prefix + decision + [late]
+    audit.owner.verify_order(case, steps)
+    for malformed in (
+        steps[:-1],
+        prefix + [late] + decision,
+        steps + [late],
+        steps[:-1] + [event("SELECT", "RECORDED")],
+        prefix + [event("EVIDENCE", "RAG_RETURNED", 1), decision[-1], late],
+    ):
+        with pytest.raises(ValueError, match="UNVERIFIED_LATE"):
+            audit.owner.verify_order(case, malformed)
+    with pytest.raises(ValueError, match="UNVERIFIED_LATE"):
+        audit.owner.verify_order(dict(case, sources=["extra"]), steps)
+    with pytest.raises(ValueError, match="INCOMPLETE_TURN"):
+        audit.owner.verify_order(dict(case, status="ABSTAIN"), steps)
+
+
+def test_name_subgroup_excludes_windows_and_additional_biography():
+    assert audit.name_boundary("Mời xem đèn gắn đá, xem họ tên ở dòng nào?")
+    assert not audit.name_boundary("Bảng bọc dạ, xem ở mục nào?")
+    assert not audit.name_boundary("Ép lá đa, xem tên và ngày sinh tại đâu?")

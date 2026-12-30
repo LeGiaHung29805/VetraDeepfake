@@ -183,23 +183,29 @@ def steps_for(case):
         ),
         "WRONG_REVISION",
     )
+    verify_order(case, steps)
+    return steps
+
+
+def verify_order(case, steps):
+    """A billed completion after timeout is observable, never a delivered answer."""
+    phases = [e["context"]["rag"]["phase"] for e in steps]
+    prefix = ["GATE", "EMBED", "EMBED", "EMBED", "DENSE", "SELECT", "SELECT"]
+    if case["status"] == "FALLBACK":
+        require(
+            case["reason"] == "TIMEOUT"
+            and not case["sources"]
+            and phases == prefix + ["EVIDENCE", "RESPONSE", "SELECT"]
+            and [s["reason"] for s in steps[-3:]] == ["TIMEOUT", "TIMEOUT", "RAG_LATE"]
+            and all(s["context"]["rag"]["sources"] == 0 for s in steps[-3:-1]),
+            "UNVERIFIED_LATE",
+        )
+        return
     require(
-        [e["context"]["rag"]["phase"] for e in steps]
-        == [
-            "GATE",
-            "EMBED",
-            "EMBED",
-            "EMBED",
-            "DENSE",
-            "SELECT",
-            "SELECT",
-            "SELECT",
-            "EVIDENCE",
-            "RESPONSE",
-        ],
+        phases == prefix + ["SELECT", "EVIDENCE", "RESPONSE"]
+        and steps[-3]["reason"] == "RECORDED",
         "INCOMPLETE_TURN",
     )
-    return steps
 
 
 def project(cases, original):
@@ -261,7 +267,9 @@ def check_provider(code, case, calls, steps):
     return totals, durations
 
 
-def reconcile(proof=LEGACY, *, details=None, selection=None):
+def reconcile(
+    proof=LEGACY, *, details=None, selection=None, comparison_key="filter_l11"
+):
     from .vee_context.evidence007 import gate, screen_context, study
     from .vee_context.owner_provider import checked_sources
     from .vee_context.retrieve import cosine
@@ -323,6 +331,17 @@ def reconcile(proof=LEGACY, *, details=None, selection=None):
         totals.update(bill)
         record = read(proof.root / "results" / (code + ".json"))
         generated = calls[code, "G3"]["data"]
+        late = case["status"] == "FALLBACK"
+        if late:
+            require(
+                not record["claims"]
+                and record["reason"] == "TIMEOUT"
+                and "raw" not in record
+                and record["display"] is True,
+                "LATE_DISPLAY",
+            )
+        # Only the settled ledger contains a selection that completed too late.
+        raw = generated["proposal"] if late else record["raw"]
         item = catalog.item(q.view_id, code)
         vector = read(proof.root / "vectors" / (calls[code, "EMB"]["wire"] + ".json"))
         dense = {c.topic: cosine(vector, index[c.topic]) for c in item.pool}
@@ -334,7 +353,8 @@ def reconcile(proof=LEGACY, *, details=None, selection=None):
             and [c.topic for c in shortlist] == record["shortlist"]
             and [c.topic for c in study.refs(shortlist).values()]
             == generated["candidates"]
-            and record["raw"] == generated["proposal"],
+            and raw == generated["proposal"]
+            and set(raw) <= set(generated["candidates"]),
             "RANK_CHANGED",
         )
         by_topic = {c.topic: c for c in item.pool}
@@ -345,12 +365,12 @@ def reconcile(proof=LEGACY, *, details=None, selection=None):
             "BAD_EVIDENCE",
         )
         require(all(len(x["context"]["rag"]) > 0 for x in steps), "INCOMPLETE_TRACE")
-        proposal = tuple(by_topic[k] for k in record["raw"])
+        proposal = tuple(by_topic[k] for k in raw)
         compare = selection or screen_context.checked
         previous, changed = compare(item, dense, proposal)
-        if selection:
+        if selection and not late:
             require(
-                record["filter_l11"] == previous.reason
+                record[comparison_key] == previous.reason
                 and record["reason"] == changed.reason,
                 "BAD_COMPARISON",
             )
@@ -389,7 +409,7 @@ def reconcile(proof=LEGACY, *, details=None, selection=None):
                     "output_tokens": bill["output_tokens"],
                     "tenths_micro_usd": bill["tenths_micro_usd"],
                 },
-                record,
+                (record, raw),
                 shown,
                 offline,
             )
@@ -438,7 +458,7 @@ def reconcile(proof=LEGACY, *, details=None, selection=None):
         "LABEL_DRIFT",
     )
     data = []
-    for code, row, record, shown, offline in output:
+    for code, row, (record, raw), shown, offline in output:
         expected = set(labels[code])
         data.append(
             row
@@ -450,7 +470,7 @@ def reconcile(proof=LEGACY, *, details=None, selection=None):
                 "shortlist_all": int(expected <= set(record["shortlist"]))
                 if expected
                 else "",
-                "model_exact": int(set(record["raw"]) == expected),
+                "model_exact": int(set(raw) == expected),
                 "delivered_exact": int(
                     shown == expected and row["decision"] != "FALLBACK"
                 ),

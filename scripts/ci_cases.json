@@ -236,8 +236,8 @@
     "keys": "2e3668f533cf9b5e087722605f7ab015caa79c9219b8d975049c6fbf6a28836a"
   },
   "scripts/vee_context/test_l11_audit.py": {
-    "count": 3,
-    "keys": "30a98bf75e861bbc9bcc16605a9c8f2935a4ae87213e649ee21f857ba9486c73"
+    "count": 5,
+    "keys": "c9af81f1ff15f08f23a918cc584f07b1158b99849ce222479596eff60ce249c7"
   },
   "scripts/vee_context/test_latency.py": {
     "count": 46,
