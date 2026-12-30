@@ -219,3 +219,5 @@ def test_reserved_lab_folder_cannot_lock_new_plans(tmp_path, monkeypatch):
     assert not root.exists()
     with pytest.raises(ValueError, match="CLOSED_COHORT"):
         series.verified(plan.owner_history.UNSENT_PIN)
+    with pytest.raises(ValueError, match="CLOSED_COHORT"):
+        series.verified(plan.owner_history.METADATA_ONLY_PIN)

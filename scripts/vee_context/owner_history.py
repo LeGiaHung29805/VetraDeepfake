@@ -53,9 +53,15 @@ STUDIES = (
 UNSENT_PIN = "4cdacb9c1aca0a271cb9e366c3bf585e95eb2e1fb5eba9e601832109b0a7fb60"
 
 
+# Metadata GET timed out before creating the first window or reserving a call.
+METADATA_ONLY_PIN = "e66feb5b6e140dc7cb1f9ede76bf9aa56313f106ac12d2d837cc3eb2bd549799"
+
+
 def ensure_open(pin):
     require(
-        pin != UNSENT_PIN and all(pin != study[1] for study in STUDIES), "CLOSED_COHORT"
+        pin not in {UNSENT_PIN, METADATA_ONLY_PIN}
+        and all(pin != study[1] for study in STUDIES),
+        "CLOSED_COHORT",
     )
 
 
