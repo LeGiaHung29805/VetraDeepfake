@@ -456,6 +456,8 @@ def write_report(report):
 
 
 def plan():
+    from scripts.vee_context.eval_v2.audit import invalidate
+
     sha = output("git", "rev-parse", "HEAD")
     base = os.getenv("VEE_BASE", "")
     head = os.getenv("VEE_HEAD") or sha
@@ -492,6 +494,7 @@ def plan():
             "uv": output("uv", "--version"),
         },
         "reviewer": "PENDING_INDEPENDENT_REVIEW",
+        "revalidate": invalidate(paths) if paths else ["ALL"],
         "previous_attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]) - 1 or None,
         "inputs": {
             "locked": manifest(

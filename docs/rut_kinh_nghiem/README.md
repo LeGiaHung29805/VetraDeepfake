@@ -1,5 +1,9 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 31/12/2026 · Tách nhận đúng câu hỏi khỏi nhớ đúng việc
+
+Trong [Eval V2 đợt 1](../../reports/vee-007-wave1.md), ba cửa sổ cùng nhận đúng 48 lượt công khai. Khi giữ nguyên câu và việc gần nhất, chỉ đổi giá trị của việc cũ, M0 và M1 đề xuất ghi đè cả dữ kiện trùng. Giữ hai cặp này cho hồi quy. Lưu lần SCREEN_GAP trượt riêng dù kiểm lại nhóm 20 ca đã qua. Không suy ra nguyên nhân từ thời lượng của cả bộ.
+
 ## 31/12/2026 · Đối chiếu hai nhánh trước khi tích hợp
 
 Bảy tệp xung đột ở phần mở đầu do Eval V2 đã được ghép riêng. Giữ phần phê duyệt của develop, nối với lịch sử của Vee, so lại toàn bộ cây với 70bfa39. Chênh lệch chỉ được nằm trong chín tài liệu.

@@ -219,6 +219,10 @@
     "count": 3,
     "keys": "72926d47f51bb27a76cc6d108caf7b65a4e40a54e3172069d824bd0bb15f80e8"
   },
+  "scripts/vee_context/test_eval_v2.py": {
+    "count": 42,
+    "keys": "9a626d495213ab6613e60799d6e79b8669bf685f5e722a6727da37c4173574ba"
+  },
   "scripts/vee_context/test_evidence007.py": {
     "count": 332,
     "keys": "16c1e1137eb52ce3f0ff61ff17b11170d7bcb055ffc19756f23040e455bfb5d1"

@@ -1,5 +1,9 @@
 # Tiếp tục train VetraDeepfake
 
+## 31/12/2026 · Agent 007 Eval V2 đợt 1
+
+Nền develop `302d602` đã nhận đủ 114 commit. [Báo cáo đợt 1](../../reports/vee-007-wave1.md) ghi các phép kiểm cục bộ VT01–04, VT07, VT09 trên `feature/agent-007-eval-wave1`. CT và OR cùng qua 24/24 theo tầng. Cần rà độc lập bản kê và bộ chấm. Giữ C4 toàn phiên, pilot, tập kín và V9 mới ở trạng thái chưa nghiệm thu. Không phát lại AI.
+
 ## 31/12/2026 · Tích hợp 114 commit Vee cho Eval V2
 
 Ghép `fix/agent-001-l11-latency` tại `70bfa39` với `develop` tại `6bbde50` trên `chore/agent-007-vee-dependencies`. Giữ đặc tả đã duyệt, lịch sử Vee và bằng chứng T007-8. Kiểm CI đúng cây tích hợp trước khi cập nhật develop. Đợt 1 chỉ dùng dữ liệu công khai và phép kiểm cục bộ. Không phát lại AI.

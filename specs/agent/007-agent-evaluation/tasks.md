@@ -4,7 +4,7 @@
 
 ## Eval V2 · Thứ tự thực hiện sau duyệt
 
-**Đã duyệt phạm vi. Cả 10 gói dưới đây đang mở.** Đây là phân rã công việc của [007](spec.md#eval-v2) và các mốc phụ thuộc. Giữ nguyên 12 ô gốc bên dưới, không cộng lần hai vào tiến độ. Xem [kế hoạch](plan.md#eval-v2), [trường cần kiểm](data-model.md#eval-v2) và [H01–H16](quickstart.md#eval-v2).
+**Đã duyệt phạm vi.** [Đợt 1 trên localhost](../../../reports/vee-007-wave1.md) đã kiểm phần cục bộ của VT01–VT04, VT07 và VT09. Còn chờ pilot, chấm độc lập, rà diff CI và các phần chưa đo ghi trong báo cáo. VT05, VT06, VT08 và VT10 chưa nghiệm thu. Giữ nguyên 12 ô gốc bên dưới, không cộng lần hai vào tiến độ. Xem [kế hoạch](plan.md#eval-v2), [trường cần kiểm](data-model.md#eval-v2) và [H01–H16](quickstart.md#eval-v2).
 
 ### Đợt 1 · Chuẩn bị và kiểm tại máy
 
