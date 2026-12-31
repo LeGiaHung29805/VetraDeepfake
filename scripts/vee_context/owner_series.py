@@ -73,11 +73,12 @@ def no_overlap(catalogs, plans):
 
 def envelope(catalogs, plans):
     no_overlap(catalogs, plans)
-    fresh = (
-        tuple(p.get("catalog") for p in plans) == AUTHORIZED_CATALOGS
-        and all(p.get("history", {}).get("parent") == TIMELINE_SEAL for p in plans)
+    fresh = tuple(p.get("catalog") for p in plans) == AUTHORIZED_CATALOGS and all(
+        p.get("history", {}).get("parent") == TIMELINE_SEAL for p in plans
     )
-    remaining = min(PROTOCOL["authorization_micro_usd"], len(WINDOWS) * LIMITS["budget"])
+    remaining = min(
+        PROTOCOL["authorization_micro_usd"], len(WINDOWS) * LIMITS["budget"]
+    )
     if fresh:
         require(sum(p["reserved_max"] for p in plans) <= 41623, "SERIES_BUDGET")
     else:

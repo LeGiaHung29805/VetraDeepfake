@@ -13,7 +13,11 @@ from scripts.vee_context import owner_series as series
 def test_grant_bound_to_fresh_ordered_catalogs_and_history(monkeypatch):
     monkeypatch.setattr(series, "no_overlap", lambda *_: None)
     plans = [
-        dict(catalog=c, history={"parent": series.TIMELINE_SEAL}, reserved_max=13874)
+        {
+            "catalog": c,
+            "history": {"parent": series.TIMELINE_SEAL},
+            "reserved_max": 13874,
+        }
         for c in series.AUTHORIZED_CATALOGS
     ]
     assert series.envelope([], plans)["reserved_max"] == 41622
