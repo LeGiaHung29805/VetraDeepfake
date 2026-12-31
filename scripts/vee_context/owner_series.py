@@ -6,14 +6,20 @@ independent durable outboxes. Only freeze_series reads the sealed labels.
 
 from .evidence007 import study
 from .latency.report import receipts
-from .owner_history import INVITER_SEAL, SPENT, ensure_open
+from .owner_history import TIMELINE_SEAL, ensure_open
 from .owner_plan import LIMITS, NEXT, Catalog, batch_inputs, compile_plan
 from .pairs import check_groups, digest, exclusive, fingerprint, read, require
 
-WINDOWS = ("fa", "fb", "fc")
+# A separate authorization. Historical spend is still verified by owner_history.
+SPENT = 0
+WINDOWS = ("ga", "gb", "gc")
 PROTOCOL = {
-    "seed": 30122629,
-    "parent": INVITER_SEAL,
+    "seed": 31122671,
+    "parent": TIMELINE_SEAL,
+    "candidate": "70bfa3995ab6f6d182827f51bb8f6ea2d2b7afa2",
+    "baseline": "911734e",
+    "authorization_micro_usd": 120000,
+    "judges": ["gpt-5.6-luna", "gpt-6.3-astra"],
     "thresholds": {
         "pipeline_p95_ms_lt": 3000,
         "precision_min": 0.95,
@@ -63,7 +69,10 @@ def no_overlap(catalogs, plans):
 
 def envelope(catalogs, plans):
     no_overlap(catalogs, plans)
-    remaining = len(WINDOWS) * LIMITS["budget"] - SPENT
+    remaining = (
+        min(PROTOCOL["authorization_micro_usd"], len(WINDOWS) * LIMITS["budget"])
+        - SPENT
+    )
     require(sum(p["reserved_max"] for p in plans) <= remaining, "SERIES_BUDGET")
     return {
         "protocol": PROTOCOL,
@@ -107,6 +116,11 @@ def freeze_series():
 
 def verified(pin):
     ensure_open(pin)
+    return verified_after_close(pin)
+
+
+def verified_after_close(pin):
+    """Read-only evidence check. Never use this function to authorize a dispatch."""
     top = read(NEXT / "series.json")
     require(pin == digest(top) and not (NEXT / "plan.json").exists(), "SERIES_CHANGED")
     plans = [read(NEXT / name / "plan.json") for name in WINDOWS]

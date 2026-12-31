@@ -343,7 +343,10 @@ class GeminiOwner:
                     )
                 finally:
                     if book.settings()["halt"] or any(
-                        r["state"] in {"UNKNOWN_SENT", "IN_FLIGHT"} for r in book.rows()
+                        r["state"] in {"UNKNOWN_SENT", "IN_FLIGHT"}
+                        or r["data"].get("error") in {"HTTP_429", "HTTP_503"}
+                        or r["paid"] is None
+                        for r in book.rows()
                     ):
                         self.stopped = True
         except Stop as exc:
