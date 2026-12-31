@@ -355,6 +355,10 @@
     "count": 293,
     "keys": "6eb3a9490bc0cd1cd33658c6fa0b8d099bba0cdef904773f49fecd03d8827ab0"
   },
+  "scripts/vee_context/test_wave2_evidence.py": {
+    "count": 4,
+    "keys": "80ba2ec98a0eae62553c134ddabb96f5efe76fcd751db2556d812f3d76c1c22e"
+  },
   "tests/contracts/test_analysis_api.py": {
     "count": 1,
     "keys": "f38521f91e3c2b9cbc4c46de4ca73ef8bbc38ec197306fbcca2e6fb6d7fa9a12"

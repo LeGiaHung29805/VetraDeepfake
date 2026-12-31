@@ -6,13 +6,17 @@ independent durable outboxes. Only freeze_series reads the sealed labels.
 
 from .evidence007 import study
 from .latency.report import receipts
-from .owner_history import TIMELINE_SEAL, ensure_open
+from .owner_history import SPENT, TIMELINE_SEAL, ensure_open
 from .owner_plan import LIMITS, NEXT, Catalog, batch_inputs, compile_plan
 from .pairs import check_groups, digest, exclusive, fingerprint, read, require
 
-# A separate authorization. Historical spend is still verified by owner_history.
-SPENT = 0
 WINDOWS = ("ga", "gb", "gc")
+# Only these three ordered catalogs share the new grant with VT06.
+AUTHORIZED_CATALOGS = (
+    "861bcc67c0796600794372f7a841e275a1f26e93bb62daf5552ee659dabbe889",
+    "6d3674740faf00a596a15706c1baaba9bd0255284122b304812963a4757d4cb2",
+    "3848c1066e3d0d8af808b876c53759d34effdbea12f1b87ad7ac15b972858fd0",
+)
 PROTOCOL = {
     "seed": 31122671,
     "parent": TIMELINE_SEAL,
@@ -69,10 +73,15 @@ def no_overlap(catalogs, plans):
 
 def envelope(catalogs, plans):
     no_overlap(catalogs, plans)
-    remaining = (
-        min(PROTOCOL["authorization_micro_usd"], len(WINDOWS) * LIMITS["budget"])
-        - SPENT
+    fresh = (
+        tuple(p.get("catalog") for p in plans) == AUTHORIZED_CATALOGS
+        and all(p.get("history", {}).get("parent") == TIMELINE_SEAL for p in plans)
     )
+    remaining = min(PROTOCOL["authorization_micro_usd"], len(WINDOWS) * LIMITS["budget"])
+    if fresh:
+        require(sum(p["reserved_max"] for p in plans) <= 41623, "SERIES_BUDGET")
+    else:
+        remaining -= SPENT
     require(sum(p["reserved_max"] for p in plans) <= remaining, "SERIES_BUDGET")
     return {
         "protocol": PROTOCOL,
