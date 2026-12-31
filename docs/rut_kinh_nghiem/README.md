@@ -1,5 +1,11 @@
 # Nhật ký kinh nghiệm VetraDeepfake
 
+## 31/12/2026 · Đối soát Agent 007 đợt 2
+
+Trong [bài đo mới](../../reports/vee-007-wave2.md), đặt lại tổng chi chung làm hỏng kiểm thử giới hạn tích lũy. Đã ràng buộc khoản riêng vào đúng ba tập có thứ tự, lịch sử và mức dự phòng. Đổi mã trước phát phải so lại cả nhãn, yêu cầu và các phương án dự phòng. Sau phát chỉ đọc sổ.
+
+Khi nhiều worker cùng chọn việc, kết quả trống với SKIP LOCKED chưa chứng minh hàng đợi đã hết. Sau lần dừng ở 420 mẫu, đã chờ 25 ms giữa hai lần hỏi có hạn, đối soát đủ 5.040 mã khác nhau. Không tải lại hồ sơ. M11 trượt ở ba phép so khi có tải khác trên máy. Giữ cả lần trượt và đo riêng kết nối, SQL cùng phần ghi quan sát trước khi kết luận nguyên nhân. Khi so R0 với R4, dùng cùng bộ lọc đầu vào để tránh tính nhầm thay đổi chính sách thành lợi thế truy hồi.
+
 ## 31/12/2026 · Tách nhận đúng câu hỏi khỏi nhớ đúng việc
 
 Trong [Eval V2 đợt 1](../../reports/vee-007-wave1.md), ba cửa sổ cùng nhận đúng 48 lượt công khai. Khi giữ nguyên câu và việc gần nhất, chỉ đổi giá trị của việc cũ, M0 và M1 đề xuất ghi đè cả dữ kiện trùng. Giữ hai cặp này cho hồi quy. Lưu lần SCREEN_GAP trượt riêng dù kiểm lại nhóm 20 ca đã qua. Không suy ra nguyên nhân từ thời lượng của cả bộ.

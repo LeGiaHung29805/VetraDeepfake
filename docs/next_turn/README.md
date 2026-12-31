@@ -1,5 +1,11 @@
 # Tiếp tục train VetraDeepfake
 
+## 31/12/2026 · Agent 007 Eval V2 đợt 2
+
+Đợt 1 đã vào develop tại `33d958e`. [Báo cáo VT05, VT06, VT08](../../reports/vee-007-wave2.md) trên `feature/agent-007-eval-wave2`, mã đo `61bba4f`. V9 chốt 54/54, Precision và Recall từ chối cùng 100%, P95 2,184 giây. Đã đóng hai tập, 234 lượt Gemini khác nhau. Không phát lại, không dùng số dư. Trước đợt khác cần nối cả hai sổ và các biến thể bị khóa vào lịch sử cấm phát. Chỉ đọc các phép đối soát trong báo cáo.
+
+Chưa chuyển cấu hình truy hồi. Cần ánh xạ R0 thật, cùng bộ lọc và tập kín sau pilot VT10. M11 đạt 15/18, cần tách tải, kiểm SQL và đo UI. Chưa nghiệm thu vận hành hoặc tích hợp đợt 2 vào develop.
+
 ## 31/12/2026 · Agent 007 Eval V2 đợt 1
 
 Nền develop `302d602` đã nhận đủ 114 commit. [Báo cáo đợt 1](../../reports/vee-007-wave1.md) ghi các phép kiểm cục bộ VT01–04, VT07, VT09 trên `feature/agent-007-eval-wave1`. CT và OR cùng qua 24/24 theo tầng. Cần rà độc lập bản kê và bộ chấm. Giữ C4 toàn phiên, pilot, tập kín và V9 mới ở trạng thái chưa nghiệm thu. Không phát lại AI.

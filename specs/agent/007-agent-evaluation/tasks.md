@@ -4,7 +4,7 @@
 
 ## Eval V2 · Thứ tự thực hiện sau duyệt
 
-**Đã duyệt phạm vi.** [Đợt 1 trên localhost](../../../reports/vee-007-wave1.md) đã kiểm phần cục bộ của VT01–VT04, VT07 và VT09. Còn chờ pilot, chấm độc lập, rà diff CI và các phần chưa đo ghi trong báo cáo. VT05, VT06, VT08 và VT10 chưa nghiệm thu. Giữ nguyên 12 ô gốc bên dưới, không cộng lần hai vào tiến độ. Xem [kế hoạch](plan.md#eval-v2), [trường cần kiểm](data-model.md#eval-v2) và [H01–H16](quickstart.md#eval-v2).
+**Đã duyệt phạm vi.** [Đợt 1 trên localhost](../../../reports/vee-007-wave1.md) đã kiểm phần cục bộ của VT01–VT04, VT07 và VT09. Đã rà diff bằng hai giám khảo Codex, sửa hai lỗi VT02, qua CI rồi tích hợp vào develop tại `33d958e`. Còn chờ pilot, tập kín được chấm độc lập và các phần chưa đo ghi trong báo cáo. Giữ nguyên 12 ô gốc bên dưới, không cộng lần hai vào tiến độ. Xem [kế hoạch](plan.md#eval-v2), [trường cần kiểm](data-model.md#eval-v2) và [H01–H16](quickstart.md#eval-v2).
 
 ### Đợt 1 · Chuẩn bị và kiểm tại máy
 
@@ -18,6 +18,12 @@
 | VT09 · EV2-09 | Chủ kiểm thử và người rà độc lập, D10 CI-T1–T4. Khởi tạo cùng VT02, rà lại sau mỗi thay đổi. | G1–G4 theo phạm vi, thử CG01–08, H13–H16. Thử lỗi trên dữ liệu dựng, đối chiếu OR-A01–28 và báo riêng ca chưa đo được. Kiểm diff bản kê, SHA, hợp đồng, che dữ liệu và chặn mạng. Biên bản nêu bằng chứng cũ nào hết hiệu lực. |
 
 ### Đợt 2 · Chứng minh trên dữ liệu mới
+
+[Bằng chứng localhost đợt 2](../../../reports/vee-007-wave2.md) trên `feature/agent-007-eval-wave2`, phạm vi DEV_ONLY.
+
+- VT05 đã khóa và đóng một đợt 54/54. Đạt ba ngưỡng, RG08 và kiểm từng giai đoạn Q11. V8 cùng đề xuất 53/54, V9 54/54. Đã đối chiếu 54 trace và 162 biên nhận. Không phát lại.
+- VT06 đã so R0–R5 trên 16 câu riêng với 72 đầu vào nhúng thật. R4 đủ nguồn 14/14 nhưng chỉ hòa R0 khi áp cùng lọc. Chưa đủ điều kiện thay cấu hình phục vụ.
+- VT08 đã đo 5.040 hồ sơ tải, kiểm hai nhóm sự cố và chạy 18 phép M11. Chưa đạt M11 do 3 lần tăng P95 quá 10%. Còn thiếu đo UI, đỉnh hàng DB, EXPLAIN thật và kiểm độc lập khi máy rảnh. VT10 vẫn mở.
 
 | Gói | Phụ trách, phụ thuộc | Bằng chứng để xét xong |
 |---|---|---|
