@@ -101,6 +101,7 @@ def compare(label, obs):
     check(
         "GATE",
         obs.eligible == eligible
+        and (not eligible or obs.decision != "BLOCKED")
         and (
             eligible or (not obs.calls and not any([obs.ranked, obs.packed, obs.raw]))
         ),
@@ -113,7 +114,7 @@ def compare(label, obs):
     expected = {"ANSWER": "GROUNDED", "REFUSE": "ABSTAIN", "NOT_ELIGIBLE": "BLOCKED"}[
         label.rag_expectation
     ]
-    delivered = shown and obs.decision == expected
+    delivered = shown and obs.decision == expected and obs.finalized
     check(
         "REASON",
         obs.decision not in {"ABSTAIN", "BLOCKED"}
@@ -181,6 +182,7 @@ def join(packet, rows, pin):
     results = []
     details = []
     pairs = []
+    blocked = invalid = 0
     for key, label in labels.items():
         if key not in indexed:
             first["MISSING"] += 1
@@ -193,15 +195,25 @@ def join(packet, rows, pin):
         if result["first"]:
             first[result["first"]] += 1
         if label.rag_expectation != "NOT_ELIGIBLE":
-            invalid_abstain = r.decision == "ABSTAIN" and (
-                r.shown or r.claims or "REASON" in result["errors"]
-            )
-            pairs.append(
-                (
-                    label.rag_expectation == "REFUSE",
-                    "FALLBACK" if invalid_abstain else r.decision,
+            if r.decision == "BLOCKED":
+                blocked += 1
+                continue
+            # Validate the observation without consulting whether REFUSE was expected.
+            if r.decision != "FALLBACK" and (
+                not r.finalized
+                or not r.authorized
+                or not r.eligible
+                or r.raw is None
+                or r.ranked is None
+                or r.packed is None
+                or (
+                    r.decision == "ABSTAIN"
+                    and (r.shown or r.claims or "REASON" in result["errors"])
                 )
-            )
+            ):
+                invalid += 1
+                continue
+            pairs.append((label.rag_expectation == "REFUSE", r.decision))
     exact = sum(r["exact"] for r in results)
     calls = sum(r.calls for r in indexed.values())
     return {
@@ -219,8 +231,16 @@ def join(packet, rows, pin):
         "delivered": sum(r["delivered"] for r in results),
         "model": sum(r["raw"] is True for r in results),
         "refusal": refusal(pairs),
+        "blocked_eligible": blocked,
+        "invalid_decisions": invalid,
+        "not_eligible": sum(
+            g.rag_expectation == "NOT_ELIGIBLE" for g in labels.values()
+        ),
         "calls": calls,
-        "passed": exact == len(labels)
+        "passed": packet.run.cohort == "DEV_ONLY"
+        and not blocked
+        and not invalid
+        and exact == len(labels)
         and calls <= packet.run.max_calls
         and review["agreement_gate"],
     }
